@@ -201,12 +201,12 @@
        "correct": true
       },
       {
-       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
-       "why": "Ez a fordított irány."
+       "text": "$\\sigma = \\frac{1 - |r|}{1 + |r|}$",
+       "why": "Ez a reciproka, legfeljebb 1 lehetne, pedig $U_{\\max} \\ge U_{\\min}$."
       },
       {
-       "text": "$r_L = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
-       "why": "Ez a reflexiós tényező a lezárásból."
+       "text": "$\\sigma = \\frac{1 + |r|^2}{1 - |r|^2}$",
+       "why": "A feszültségek amplitúdója adódik össze, nem a négyzetük: $U_{\\max} = |U^+|(1 + |r|)$."
       }
      ]
     },
@@ -226,12 +226,12 @@
        "correct": true
       },
       {
-       "text": "$\\sigma = \\frac{1 + |r|}{1 - |r|}$",
-       "why": "Ez az állóhullámarány a reflexiós tényezőből."
+       "text": "$|r| = \\frac{\\sigma + 1}{\\sigma - 1}$",
+       "why": "Ez 1-nél nagyobb, passzív lezárásnál viszont $|r| \\le 1$."
       },
       {
-       "text": "$r = \\frac{Z_{w2} - Z_{w1}}{Z_{w2} + Z_{w1}}$",
-       "why": "Ez a síkhullám reflexiója közeghatáron."
+       "text": "$|r| = \\frac{\\sigma}{\\sigma + 1}$",
+       "why": "Illesztésnél ($\\sigma = 1$) nullát kellene adnia, de felet ad."
       }
      ]
     },
@@ -440,9 +440,9 @@
    },
    {
     "id": "gamma",
-    "prompt": "Mennyi a terjedési tényező?",
+    "prompt": "Mennyi a terjedési tényező, ha $Z' = R' + j\\omega L'$ és $Y' = G' + j\\omega C'$?",
     "hints": [
-     "Szorzat alatt gyök."
+     "Deriváld a $\\mathrm{d}U/\\mathrm{d}z$ egyenletet, helyettesítsd be $\\mathrm{d}I/\\mathrm{d}z$-t, és vesd össze a $\\mathrm{d}^2U/\\mathrm{d}z^2 = \\gamma^2U$ alakkal."
     ],
     "answer": {
      "kind": "choice",

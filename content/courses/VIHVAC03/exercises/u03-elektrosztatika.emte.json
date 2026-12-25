@@ -39,7 +39,7 @@
     "id": "ter",
     "prompt": "Hogyan kapjuk a potenciálból a térerősséget?",
     "hints": [
-     "Negatív gradiens."
+     "A térerősség arra mutat, amerre a potenciál a leggyorsabban csökken."
     ],
     "answer": {
      "kind": "choice",
@@ -49,12 +49,12 @@
        "correct": true
       },
       {
-       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$",
-       "why": "Így kapjuk a vektorpotenciálból a mágneses indukciót."
+       "text": "$\\mathbf{E} = \\nabla\\Phi$",
+       "why": "Előjelhiba: a térerősség a csökkenő potenciál felé mutat."
       },
       {
-       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
-       "why": "Ez a Poisson-egyenlet, a potenciál meghatározására szolgál."
+       "text": "$\\mathbf{E} = -\\Delta\\Phi$",
+       "why": "A $\\Delta\\Phi$ skalár, a Poisson-egyenletben a töltéssűrűséget adja, a térerősség viszont vektor."
       }
      ]
     },
@@ -134,24 +134,24 @@
      "kind": "choice",
      "options": [
       {
-       "text": "nemnegatívak és szimmetrikusak: $C_{ij} \\ge 0$, $C_{i0} \\ge 0$, $C_{ij} = C_{ji}$",
+       "text": "Nemnegatívak és szimmetrikusak, $C_{ij}=C_{ji}$",
        "correct": true
       },
       {
-       "text": "$c_{ij} \\le 0$ ($i \\ne j$)",
-       "why": "Ez a kölcsönös kapacitási együttható előjele, nem a részkapacitásé."
+       "text": "Nempozitívak és szimmetrikusak, $C_{ij}=C_{ji}$",
+       "why": "Ez a kölcsönös kapacitási együtthatókra igaz, nem a részkapacitásokra."
       },
       {
-       "text": "$[c] = [p]^{-1}$",
-       "why": "Ez a kapacitási és a potenciálegyütthatók mátrixának kapcsolata."
+       "text": "Nemnegatívak, de általában $C_{ij}\\ne C_{ji}$",
+       "why": "A két elektróda csatolása kölcsönös, a két irányban ugyanaz a kapacitás hat."
       }
      ]
     },
-    "explain": "$C_{ij} = -c_{ij} \\ge 0$, és szimmetrikusak."
+    "explain": "$C_{ij}\\ge0$, $C_{i0}\\ge0$ és $C_{ij}=C_{ji}$, mint a valódi kondenzátoroknál."
    },
    {
     "id": "c12",
-    "prompt": "Hogyan kapjuk a két elektróda közötti részkapacitást a kapacitási együtthatókból?",
+    "prompt": "A kapacitási együtthatókkal $Q_i=\\sum_j c_{ij}\\Phi_j$. Hogyan kapjuk ezekből a két elektróda közötti $C_{ij}$ részkapacitást ($i\\ne j$)?",
     "hints": [
      "A kölcsönös együttható nempozitív, a részkapacitás nemnegatív."
     ],
@@ -163,12 +163,12 @@
        "correct": true
       },
       {
-       "text": "$C_{i0} = \\sum_j c_{ij}$",
-       "why": "Ez a földhöz mért részkapacitás."
+       "text": "$C_{ij} = c_{ij}$",
+       "why": "A kölcsönös együttható nempozitív, a részkapacitás viszont nem lehet negatív."
       },
       {
-       "text": "$c_{ii}$",
-       "why": "Ez a saját kapacitási együttható, nem részkapacitás."
+       "text": "$C_{ij} = \\sum_j c_{ij}$",
+       "why": "A sor összege a földhöz mért $C_{i0}$ részkapacitást adja."
       }
      ]
     },

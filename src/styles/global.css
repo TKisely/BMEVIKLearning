@@ -649,3 +649,6 @@ details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary::before { content: '▸'; display: inline-block; transition: transform .15s; }
 details.fold[open] > summary::before { transform: rotate(90deg); }
 details.fold > :not(summary) { margin: 6px 0; }
+
+/* typed bits shown as matrix rows */
+.bit-rows { font: 600 1.05rem/1.5 var(--mono, monospace); letter-spacing: 0.05em; margin: 6px 0; }

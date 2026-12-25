@@ -24,11 +24,11 @@
       },
       {
        "text": "A gyökértől az ágakra $0$-t és $1$-et írok",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés: a kész fán osztod ki a biteket."
+       "why": "Ez egy későbbi lépés: a kész fán osztod ki a biteket."
       },
       {
        "text": "Kiszámolom az átlagos kódszóhosszat",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés: ehhez már kellenek a kódszavak."
+       "why": "Ez egy későbbi lépés: ehhez már kellenek a kódszavak."
       }
      ]
     },
@@ -47,11 +47,11 @@
       },
       {
        "text": "A gyökértől az ágakra $0$-t és $1$-et írok",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés: csak akkor jön, ha a fa kész (az összeg már 1)."
+       "why": "Ez egy későbbi lépés: csak akkor jön, ha a fa kész (az összeg már 1)."
       },
       {
        "text": "Két csoportra vágok, közel egyenlő összeggel",
-       "why": "Ez akkor helyes, ha ez a Shannon–Fano-kód lépése: felülről lefelé osztja a listát, nem alulról von össze."
+       "why": "Ez a Shannon–Fano-kód lépése: felülről lefelé osztja a listát, nem alulról von össze."
       }
      ]
     },
@@ -70,15 +70,15 @@
       },
       {
        "text": "A kumulált valószínűség bináris törtjének első $l_i$ bitjét veszem",
-       "why": "Ez akkor helyes, ha ez a Shannon-kód: $l_i=\\lceil\\log_2(1/p_i)\\rceil$ hosszal."
+       "why": "Ez a Shannon-kód: $l_i=\\lceil\\log_2(1/p_i)\\rceil$ hosszal."
       },
       {
        "text": "A rövidtől a hosszú felé a következő szabad bináris számot veszem",
-       "why": "Ez akkor helyes, ha Így készül prefix kód adott kódszóhosszakból (Kraft szerint létező hosszakkal)."
+       "why": "Így készül prefix kód adott kódszóhosszakból (Kraft szerint létező hosszakkal)."
       }
      ]
     },
-    "explain": "Minden összevonás egy elágazás, az egyik ága $0$, a másik $1$. A gyökértől a levélig olvasott bitek adják a kódszót: gyerek $\\to0$, nő $\\to10$, férfi $\\to11$.\n\n**Jelölések:** $l_i$ az $i$-edik szimbólum kódszavának hossza [bit], $p_i$ az $i$-edik szimbólum valószínűsége [–]"
+    "explain": "Minden összevonás egy elágazás, az egyik ága $0$, a másik $1$. A gyökértől a levélig olvasott bitek adják a kódszót: a $0{,}66$-os szimbólumé $0$, a $0{,}20$-asé $10$, a $0{,}14$-esé $11$.\n\n**Jelölések:** $l_i$ az $i$-edik szimbólum kódszavának hossza [bit], $p_i$ az $i$-edik szimbólum valószínűsége [–]"
    },
    {
     "id": "s4",
@@ -93,11 +93,11 @@
       },
       {
        "text": "$H=-\\sum_i p_i\\log_2 p_i$",
-       "why": "Ez akkor helyes, ha ez a forrás entrópiája, a következő lépés: az átlagos kódszóhossz alsó korlátja."
+       "why": "Ez a forrás entrópiája: az egy szimbólumra jutó átlagos információ. A kódszavak hossza nincs benne."
       },
       {
        "text": "$\\sum_i 2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez a Kraft–McMillan-egyenlőtlenség: adott kódszóhosszakkal létezik-e prefix kód."
+       "why": "Ez a Kraft–McMillan-egyenlőtlenség: adott kódszóhosszakkal létezik-e prefix kód."
       }
      ]
     },
@@ -116,11 +116,11 @@
       },
       {
        "text": "A Kraft-összeghez: $\\sum_i 2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez azt dönti el, létezik-e prefix kód adott kódszóhosszakkal; a kód jóságát nem méri."
+       "why": "Ez azt dönti el, létezik-e prefix kód adott kódszóhosszakkal; a kód jóságát nem méri."
       },
       {
        "text": "A csatornakapacitáshoz: $C=B\\log_2(1+S/N)$",
-       "why": "Ez akkor helyes, ha ez a Shannon–Hartley-tétel: egy zajos csatorna átviteli korlátja, nem a forráskódé."
+       "why": "Ez a Shannon–Hartley-tétel: egy zajos csatorna átviteli korlátja, nem a forráskódé."
       }
      ]
     },
@@ -153,11 +153,11 @@
       },
       {
        "text": "Kiszámolom az állapotok entrópiáját",
-       "why": "Ez akkor helyes, ha ez a második lépés: az entrópiához előbb az állapotok és a valószínűségük kell."
+       "why": "Az entrópiához előbb az állapotok és a valószínűségük kell."
       },
       {
        "text": "Felírom a kódszóhosszak Kraft-összegét",
-       "why": "Ez akkor helyes, ha ez a feladat végén az ellenőrzés: kész kódszóhosszakra mutatja meg, létezik-e prefix kód."
+       "why": "Kódszóhosszak még nincsenek. Előbb tudni kell, mit kódolsz."
       }
      ]
     },
@@ -165,7 +165,7 @@
    },
    {
     "id": "s2",
-    "prompt": "Mi az átlagos kódszóhossz alsó korlátja?",
+    "prompt": "Mi az átlagos kódszóhossz alsó korlátja? ($\\operatorname{ld}$ a kettes alapú logaritmus)",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -176,11 +176,11 @@
       },
       {
        "text": "A fix hosszú kód: $\\lceil\\operatorname{ld}M\\rceil$ bit",
-       "why": "Ez akkor helyes, ha ez az egyenletes kód hossza: felső korlát, ennél a Huffman-kód nem rosszabb."
+       "why": "Ez az egyenletes kód hossza: felső korlát, ennél a Huffman-kód nem rosszabb."
       },
       {
        "text": "A Kraft-összeg: $\\sum_i2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez a prefix kód létezésének feltétele adott kódszóhosszakra."
+       "why": "Ez csak a kódszóhosszakra ad feltételt, a valószínűségek nincsenek benne, ezért az átlagos hosszt nem korlátozza."
       }
      ]
     },
@@ -199,11 +199,11 @@
       },
       {
        "text": "Részösszegekből: $S_i=\\sum_{j<i}2^{-l_j}$",
-       "why": "Ez akkor helyes, ha ez prefix kód szerkesztése előre adott kódszóhosszakból; itt a hosszakat is meg kell találni."
+       "why": "Ez prefix kód szerkesztése előre adott kódszóhosszakból; itt a hosszakat is meg kell találni."
       },
       {
        "text": "Paritásbitet adok minden kódszóhoz",
-       "why": "Ez akkor helyes, ha ez hibavédő kódolás: hosszabb lesz tőle a kód, cserébe hibát jelez."
+       "why": "Ez hibavédő kódolás: hosszabb lesz tőle a kód, cserébe hibát jelez."
       }
      ]
     },
@@ -222,11 +222,11 @@
       },
       {
        "text": "Átlagos hossz: $\\bar L=\\sum_ip_il_i$",
-       "why": "Ez akkor helyes, ha ez a kód átlagos hossza: az entrópiával vetjük össze, nem a prefix tulajdonsággal."
+       "why": "Ez a kód átlagos hossza: az entrópiával vetjük össze, nem a prefix tulajdonsággal."
       },
       {
        "text": "Kódtávolság: $d_{\\min}$",
-       "why": "Ez akkor helyes, ha ez a hibavédő kód jellemzője: $d_{\\min}-1$ hibát jelez."
+       "why": "Ez a hibavédő kód jellemzője: $d_{\\min}-1$ hibát jelez."
       }
      ]
     },
@@ -258,11 +258,11 @@
       },
       {
        "text": "A $011$ kódszava: $11100100$",
-       "why": "Ez akkor helyes, ha ez a feladatban megadott kódszó; a $011$ üzenetben a 2. és a 3. bit is 1-es, így ez a 2. és a 3. sor összege."
+       "why": "Ez a feladatban megadott kódszó; a $011$ üzenetben a 2. és a 3. bit is 1-es, így ez a 2. és a 3. sor összege."
       },
       {
        "text": "A $011$ és a $100$ kódszavának XOR-ja: $00110101$",
-       "why": "Ez akkor helyes, ha ez a $111$ üzenet kódszava (mindhárom sor összege); a végén ez lesz a javított kódszó."
+       "why": "Ez a $111$ üzenet kódszava, mert $011$ XOR $100=111$."
       }
      ]
     },
@@ -281,15 +281,15 @@
       },
       {
        "text": "Nem; oszlopcserével hozom $[I_3\\mid B]$ alakra",
-       "why": "Ez akkor helyes, ha oszlopcserével ekvivalens, de más kód jön ki: a bitek sorrendje változik, így a vett szó szindrómája mást jelentene. Akkor jó, ha csak a kód tulajdonságai (pl. $d_{\\min}$) kellenek."
+       "why": "Oszlopcserével ekvivalens, de más kód jön ki: a bitek sorrendje változik, így a vett szó szindrómája mást jelentene. Akkor jó, ha csak a kód tulajdonságai (pl. $d_{\\min}$) kellenek."
       },
       {
-       "text": "A paritásellenőrző mátrixot írom fel: $H=[B^\\mathrm{T}\\mid I_5]$",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a szisztematikus $G_\\mathrm{sz}=[I_3\\mid B]$-ből írható fel."
+       "text": "Igen, rögtön a paritásellenőrző mátrixot írom fel",
+       "why": "Az első három oszlop nem egységmátrix, tehát ez az alak nem szisztematikus. A paritásellenőrző mátrix a szisztematikus alakból írható fel."
       }
      ]
     },
-    "explain": "Az első három oszlop $110$, $101$, $010$: nem egységmátrix. Sorcsere és sorösszeadás a kódszavak halmazát nem változtatja; olyan kódszavakat keresel, amelyek $100$-val, $010$-val, $001$-gyel kezdődnek:\n- $10001011$ (1. és 3. sor XOR),\n- $01011010$ (3. sor),\n- $00110101$ (mindhárom sor XOR).\n\nÍgy $G_\\mathrm{sz}=[I_3\\mid B]$, $B$ sorai $01011$, $11010$, $10101$.\n\n**Jelölések:** $I_3$ $3\\times3$-as egységmátrix, $B$ a szisztematikus generátormátrix paritásrésze ($3\\times5$), $d_{\\min}$ kódtávolság: a legkisebb Hamming-távolság két kódszó között, $H$ paritásellenőrző mátrix ($5\\times8$), $I_5$ $5\\times5$-ös egységmátrix, $G_\\mathrm{sz}$ szisztematikus generátormátrix"
+    "explain": "Az első három oszlop $110$, $101$, $010$: nem egységmátrix. Sorcsere és sorösszeadás a kódszavak halmazát nem változtatja; olyan kódszavakat keresel, amelyek $100$-val, $010$-val, $001$-gyel kezdődnek:\n- $10001011$ (1. és 3. sor XOR),\n- $01011010$ (3. sor),\n- $00110101$ (mindhárom sor XOR).\n\nÍgy $G_\\mathrm{sz}=[I_3\\mid B]$, $B$ sorai $01011$, $11010$, $10101$.\n\n**Jelölések:** $I_3$ $3\\times3$-as egységmátrix, $B$ a szisztematikus generátormátrix paritásrésze ($3\\times5$), $d_{\\min}$ kódtávolság: a legkisebb Hamming-távolság két kódszó között, $G_\\mathrm{sz}$ szisztematikus generátormátrix"
    },
    {
     "id": "s3",
@@ -304,11 +304,11 @@
       },
       {
        "text": "$H^\\mathrm{T}$: felül $I_5$, alatta $B$",
-       "why": "Ez akkor helyes, ha ez a $G=[B\\mid I_3]$ alakú (paritásbitekkel kezdődő) szisztematikus kódhoz tartozna; itt $G_\\mathrm{sz}=[I_3\\mid B]$, ezért $B$ kerül felülre."
+       "why": "Ez a $G=[B\\mid I_3]$ alakú (paritásbitekkel kezdődő) szisztematikus kódhoz tartozna; itt $G_\\mathrm{sz}=[I_3\\mid B]$, ezért $B$ kerül felülre."
       },
       {
-       "text": "$s=v\\,H^\\mathrm{T}$: a vett szó szindrómája",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a kész $H^\\mathrm{T}$-vel számolod a vett szó szindrómáját."
+       "text": "$H^\\mathrm{T}$: balra $B$, jobbra $I_5$",
+       "why": "$B$-nek 3 sora, $I_5$-nek 5 sora van, ezért egymás mellé nem írhatók. A transzponáltban egymás alatt állnak."
       }
      ]
     },
@@ -322,16 +322,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$d_{\\min}=4$, így $t=\\lfloor(4-1)/2\\rfloor=1$ hibát",
+       "text": "1 hibát: $\\lfloor(4-1)/2\\rfloor$",
        "correct": true
       },
       {
-       "text": "$d_{\\min}-1=3$ hibát: ennyit jelez biztosan",
-       "why": "Ez akkor helyes, ha ez a biztosan jelezhető hibák száma; javítani csak $\\lfloor(d_{\\min}-1)/2\\rfloor$-et tud."
+       "text": "3 hibát: $4-1$",
+       "why": "Ennyi hibát jelez biztosan a kód. Javításhoz a vett szónak a küldött kódszóhoz kell a legközelebb maradnia."
       },
       {
-       "text": "$2^{n-k}-1=31$ hibamintát: ennyi a nem nulla szindróma",
-       "why": "Ez akkor helyes, ha ennyi különböző hibamintához rendelhető saját szindróma (a Hamming-korlát egyik oldala); a biztosan javítható hibák számát a kódtávolság adja."
+       "text": "2 hibát: $4/2$",
+       "why": "Két hibánál a vett szó két kódszótól is 2 távolságra lehet, így a javítás nem egyértelmű."
       }
      ]
     },
@@ -349,12 +349,12 @@
        "correct": true
       },
       {
-       "text": "$s=00000$ esetén $v$ maga a kódszó",
-       "why": "Ez akkor helyes, ha nulla szindrómánál a vett szó kódszó (nincs észlelhető hiba); itt a $10110101$ nincs a $8$ kódszó között."
+       "text": "$s=00000$: kódszó $10110101$",
+       "why": "Nulla szindróma csak akkor jön ki, ha a vett szó maga is kódszó. A $10110101$ nincs a $8$ kódszó között."
       },
       {
-       "text": "$s=01011$, a $H^\\mathrm{T}$ 1. sora: üzenet $001$",
-       "why": "Ez akkor helyes, ha ez a javított kódszó üzenete a szisztematikus mátrix szerint (az eredetivel $111$); a kérdés a $8$ bites kódszó."
+       "text": "$s=10101$, a $H^\\mathrm{T}$ 3. sora: kódszó $10010101$",
+       "why": "A vett szó egyesei az 1., 3., 4., 6. és 8. helyen állnak. Az ezekhez tartozó öt sor XOR-ja $01011$, nem $10101$, és a $10010101$ nem is kódszó."
       }
      ]
     },
@@ -385,12 +385,12 @@
        "correct": true
       },
       {
-       "text": "A = 01, B = 10, C = 001, D = 110 (hosszak 2, 2, 3, 3)",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó részének kódja: legfeljebb 3 egyforma bit jöhet egymás után."
+       "text": "A = 0, B = 100, C = 101, D = 11 (hosszak 1, 3, 3, 2)",
+       "why": "A 2 bites kódszót itt a ritkább D kapja a gyakoribb B helyett, ezért az átlagos hossz nagyobb a szükségesnél."
       },
       {
        "text": "A = 00, B = 01, C = 10, D = 11 (fix 2 bit)",
-       "why": "Ez akkor helyes, ha ez a fix hosszú kód: 4 szimbólumhoz $\\log_2 4=2$ bit, a valószínűségeket nem használja."
+       "why": "Ez a fix hosszú kód: 4 szimbólumhoz $\\log_2 4=2$ bit, a valószínűségeket nem használja."
       }
      ]
     },
@@ -468,16 +468,16 @@
        "correct": true
       },
       {
-       "text": "$\\eta=H/\\bar L'=1{,}75/2{,}25\\approx77{,}8\\,\\%$",
-       "why": "Ez akkor helyes, ha ez a futáshossz-korlátos kód (utolsó rész) hatásfoka."
+       "text": "$H=1{,}75$ bit $<\\bar L=2$ bit: $87{,}5\\,\\%$",
+       "why": "A 2 bit a fix hosszú kód hossza. A Huffman-kód átlaga $1{,}75$ bit."
       },
       {
-       "text": "$H=\\log_2 4=2$ bit: egyenletes eloszlással",
-       "why": "Ez akkor helyes, ha ez a 4 szimbólumos forrás legnagyobb entrópiája (egyenlő valószínűségeknél); itt a valószínűségek nem egyenlők."
+       "text": "$H=1{,}75$ bit $>\\bar L$: az alsó határ alá megy",
+       "why": "Veszteségmentes kód átlagos hossza nem lehet kisebb az entrópiánál. Itt a kettő egyenlő."
       }
      ]
     },
-    "explain": "Az alsó határ az entrópia: $H=-\\sum_i p_i\\log_2 p_i=0{,}5\\cdot1+0{,}25\\cdot2+2\\cdot0{,}125\\cdot3=1{,}75$ bit, vagyis $17\\,500$ bit/s. Minden $p_i$ 2 egész kitevős hatványa, ezért $l_i=-\\log_2 p_i$ pontosan teljesül, és $\\bar L=H$.\n\n**Jelölések:** $H$ a forrás entrópiája [bit/szimbólum], $\\bar L$ átlagos kódszóhossz [bit/szimbólum], $\\bar L'$ a futáshossz-korlátos kód átlagos kódszóhossza [bit/szimbólum], $\\eta$ a forráskód hatásfoka [–], $p_i$ az $i$-edik szimbólum valószínűsége [–], $l_i$ az $i$-edik kódszó hossza [bit], $i$ szimbólumindex"
+    "explain": "Az alsó határ az entrópia: $H=-\\sum_i p_i\\log_2 p_i=0{,}5\\cdot1+0{,}25\\cdot2+2\\cdot0{,}125\\cdot3=1{,}75$ bit, vagyis $17\\,500$ bit/s. Minden $p_i$ 2 egész kitevős hatványa, ezért $l_i=-\\log_2 p_i$ pontosan teljesül, és $\\bar L=H$.\n\n**Jelölések:** $H$ a forrás entrópiája [bit/szimbólum], $\\bar L$ átlagos kódszóhossz [bit/szimbólum], $p_i$ az $i$-edik szimbólum valószínűsége [–], $l_i$ az $i$-edik kódszó hossza [bit], $i$ szimbólumindex"
    },
    {
     "id": "s4",
@@ -492,11 +492,11 @@
       },
       {
        "text": "A Kraft-egyenlőtlenség a hosszakra: $\\sum_i 2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez a prefix kód létezésének feltétele a hosszakra; az 1, 2, 3, 3-as hosszak teljesítik (az összeg pontosan 1)."
+       "why": "Ez a prefix kód létezésének feltétele a hosszakra; az 1, 2, 3, 3-as hosszak teljesítik (az összeg pontosan 1)."
       },
       {
        "text": "Shannon entrópiakorlátja az átlagos hosszra: $\\bar L\\ge H$",
-       "why": "Ez akkor helyes, ha ez Shannon korlátja az átlagos hosszra; 1 bites kódszót nem tilt (a Huffman-kód 1 bittel el is éri)."
+       "why": "Ez Shannon korlátja az átlagos hosszra; 1 bites kódszót nem tilt (a Huffman-kód 1 bittel el is éri)."
       }
      ]
     },
@@ -514,12 +514,12 @@
        "correct": true
       },
       {
-       "text": "A = 0, B = 10, C = 110, D = 111: $17\\,500$ bit/s",
-       "why": "Ez akkor helyes, ha ez a korlát nélküli Huffman-kód (első rész); a korlátot sérti: négy A egymás után $0000$, két D $111111$."
+       "text": "A = 01, B = 10, C = 0010, D = 1101: $25\\,000$ bit/s",
+       "why": "A korlátnak megfelel, de nem a legtömörebb: C és D 3 bites kódszóval is megoldható."
       },
       {
-       "text": "A = 00, B = 01, C = 10, D = 11: $20\\,000$ bit/s",
-       "why": "Ez akkor helyes, ha ez a fix 2 bites kód; a korlátot is sérti (két A egymás után $0000$)."
+       "text": "A = 01, B = 10, C = 000, D = 111: $22\\,500$ bit/s",
+       "why": "A korlátot sérti: két C egymás után $000000$, két D pedig $111111$."
       }
      ]
     },
@@ -564,12 +564,12 @@
        "correct": true
       },
       {
-       "text": "$\\bar L=\\sum_i p_i\\,l_i$",
-       "why": "Ez akkor helyes, ha ez az átlagos kódszóhossz: a kódszóhosszak valószínűséggel súlyozott átlaga (3. téma)."
+       "text": "$H=\\sum_i p_i\\log_2 p_i$",
+       "why": "Ez negatív lenne, mert az 1-nél kisebb valószínűségek logaritmusa negatív."
       },
       {
-       "text": "$I=-\\log_2 p$",
-       "why": "Ez akkor helyes, ha ez egyetlen $p$ valószínűségű esemény információtartalma; az entrópia ennek az átlaga (3. téma)."
+       "text": "$H=-\\sum_i\\log_2 p_i$",
+       "why": "Hiányzik a valószínűségekkel való súlyozás, pedig az entrópia átlag."
       }
      ]
     },
@@ -601,11 +601,11 @@
       },
       {
        "text": "bit/s",
-       "why": "Ez akkor helyes, ha ez a bitsebesség és a csatornakapacitás egysége, pl. $C=B\\log_2(1+S/N)$ (3. téma, Shannon–Hartley)."
+       "why": "Ez a bitsebesség és a csatornakapacitás egysége, pl. $C=B\\log_2(1+S/N)$."
       },
       {
        "text": "baud (Bd)",
-       "why": "Ez akkor helyes, ha ez a jelzési (szimbólum)sebesség egysége: szimbólum per másodperc, $R_s=1/T$ (8. téma)."
+       "why": "Ez a jelzési (szimbólum)sebesség egysége: szimbólum per másodperc, $R_s=1/T$."
       }
      ]
     },
@@ -637,11 +637,11 @@
       },
       {
        "text": "a listát két közel egyenlő összegű részre vágod",
-       "why": "Ez akkor helyes, ha ez a Shannon–Fano-kódolás lépése: csökkenő sorrend után felezel, és a részeket tovább felezed (3. téma)."
+       "why": "Ez a Shannon–Fano-kódolás lépése: csökkenő sorrend után felezel, és a részeket tovább felezed."
       },
       {
        "text": "mindig a következő szabad bináris számot veszed",
-       "why": "Ez akkor helyes, ha Így készítesz prefix kódot adott kódszóhosszakból: a rövid kódszavaktól a hosszabbak felé haladva mindig a következő szabad bináris számot adod (3. téma)."
+       "why": "Így készítesz prefix kódot adott kódszóhosszakból: a rövid kódszavaktól a hosszabbak felé haladva mindig a következő szabad bináris számot adod."
       }
      ]
     },
@@ -673,11 +673,11 @@
       },
       {
        "text": "$\\bar L\\ge H$",
-       "why": "Ez akkor helyes, ha ez Shannon forráskódolási tétele: az átlagos kódszóhossz nem lehet kisebb az entrópiánál (3. téma)."
+       "why": "Ez Shannon forráskódolási tétele: az átlagos kódszóhossz nem lehet kisebb az entrópiánál."
       },
       {
        "text": "$1+n\\le2^{\\,n-k}$",
-       "why": "Ez akkor helyes, ha ez a Hamming-korlát egy hiba javítására: a szindrómák száma legalább $1+n$ legyen (4. téma)."
+       "why": "Ez a Hamming-korlát egy hiba javítására: a szindrómák száma legalább $1+n$ legyen."
       }
      ]
     },
@@ -709,11 +709,11 @@
       },
       {
        "text": "az átlagos kódszóhossz épp az entrópia",
-       "why": "Ez akkor helyes, ha ez akkor igaz, ha minden $p_i=2^{-l_i}$, vagyis a valószínűségek 2 negatív hatványai (3. téma)."
+       "why": "Ez akkor igaz, ha minden $p_i=2^{-l_i}$, vagyis a valószínűségek 2 negatív hatványai."
       },
       {
        "text": "a hibavédő kód perfekt",
-       "why": "Ez akkor helyes, ha perfekt a hibavédő kód, ha a Hamming-korlát egyenlőséggel teljesül (4. téma)."
+       "why": "Perfekt a hibavédő kód, ha a Hamming-korlát egyenlőséggel teljesül."
       }
      ]
     },
@@ -744,12 +744,12 @@
        "correct": true
       },
       {
-       "text": "$H=-\\sum_i p_i\\log_2 p_i$",
-       "why": "Ez akkor helyes, ha ez a forrás entrópiája: az információtartalom valószínűséggel súlyozott átlaga, az átlagos kódszóhossz alsó korlátja (3. téma)."
+       "text": "$\\bar L=\\dfrac1M\\sum_i l_i$",
+       "why": "Ez csak akkor igaz, ha mind az $M$ szimbólum egyformán valószínű."
       },
       {
-       "text": "$\\eta=H/\\bar L$",
-       "why": "Ez akkor helyes, ha ez a forráskód hatásfoka: az entrópia és az átlagos kódszóhossz hányadosa (3. téma)."
+       "text": "$\\bar L=-\\sum_i p_i\\log_2 p_i$",
+       "why": "Ez a forrás entrópiája, az átlagos kódszóhossz alsó korlátja."
       }
      ]
     },
@@ -781,11 +781,11 @@
       },
       {
        "text": "az egyenletes kód $\\lceil\\log_2M\\rceil$ bitje",
-       "why": "Ez akkor helyes, ha ez a viszonyítási alap: ennyi bit kell $M$ szimbólumhoz azonos hosszú kóddal; a jó kód ennél rövidebb (3. téma)."
+       "why": "Ez a viszonyítási alap: ennyi bit kell $M$ szimbólumhoz azonos hosszú kóddal; a jó kód ennél rövidebb."
       },
       {
        "text": "a $C$ csatornakapacitás",
-       "why": "Ez akkor helyes, ha ez a csatornán hibamentesen átvihető bitsebesség felső korlátja, pl. $C=B\\log_2(1+S/N)$ (3. téma)."
+       "why": "Ez a csatornán hibamentesen átvihető bitsebesség felső korlátja, pl. $C=B\\log_2(1+S/N)$."
       }
      ]
     },
@@ -817,11 +817,11 @@
       },
       {
        "text": "két kódszó mod 2 összege is kódszó",
-       "why": "Ez akkor helyes, ha ez a lineáris (hibavédő) kód tulajdonsága (4. téma)."
+       "why": "Ez a lineáris (hibavédő) kód tulajdonsága."
       },
       {
        "text": "bármely bitsor csak egyféleképpen bontható",
-       "why": "Ez akkor helyes, ha ez az egyértelműen megfejthető kód definíciója; a prefix kód ennek egy fajtája (3. téma)."
+       "why": "Ez az egyértelműen megfejthető kód definíciója; a prefix kód ennek egy fajtája."
       }
      ]
     },
@@ -852,12 +852,12 @@
        "correct": true
       },
       {
-       "text": "$H=-\\sum_i p_i\\log_2 p_i$",
-       "why": "Ez akkor helyes, ha ez a forrás entrópiája: az egyes szimbólumok információtartalmának átlaga (3. téma)."
+       "text": "$I=-p\\log_2 p$",
+       "why": "Ez az esemény járuléka az entrópiához, vagyis a súlyozott információtartalom."
       },
       {
-       "text": "$L_{\\max}=\\lceil\\log_2 M\\rceil$",
-       "why": "Ez akkor helyes, ha ennyi bit kell $M$ szimbólum egyenletes (azonos hosszú) bináris kódjához (3. téma)."
+       "text": "$I=\\log_2 p$",
+       "why": "Ez negatív lenne, mert $p<1$. Ráadásul a ritkább esemény hordoz több információt."
       }
      ]
     },
@@ -888,12 +888,12 @@
        "correct": true
       },
       {
-       "text": "$R=L_{\\max}-H$",
-       "why": "Ez akkor helyes, ha ez a forrás redundanciája: az egyenletes kód hossza és az entrópia különbsége (3. téma)."
+       "text": "$\\eta=\\bar L/H$",
+       "why": "Fordított arány: ez legalább 1, a hatásfok viszont legfeljebb 1 lehet."
       },
       {
-       "text": "$\\bar L=\\sum_i p_i\\,l_i$",
-       "why": "Ez akkor helyes, ha ez az átlagos kódszóhossz, a hatásfok nevezője (3. téma)."
+       "text": "$\\eta=\\bar L-H$",
+       "why": "Ez a felesleges bitek átlagos száma szimbólumonként, nem arány."
       }
      ]
     },
@@ -925,21 +925,21 @@
       },
       {
        "text": "a gyakoribb szimbólum rövidebb kódszót kap",
-       "why": "Ez akkor helyes, ha ez a Huffman-kód alapelve, egyesével kódolva is így van (3. téma)."
+       "why": "Ez a Huffman-kód alapelve, egyesével kódolva is így van."
       },
       {
        "text": "a kódszóhosszakra teljesül a Kraft-egyenlőtlenség",
-       "why": "Ez akkor helyes, ha ez minden prefix kódra igaz, így a Huffman-kódra párok nélkül is (3. téma)."
+       "why": "Ez minden prefix kódra igaz, így a Huffman-kódra párok nélkül is."
       }
      ]
     },
-    "explain": "Egyesével kódolva minden kódszó legalább 1 bit, így $\\bar L\\ge1$ akkor is, ha $H$ jóval kisebb. Párokkal egy szimbólumra $\\bar L_\\text{pár}/2$ jut, ami 1 alá mehet (egy mintafeladatban két szimbólum $0{,}9$ és $0{,}1$ valószínűséggel: $H=-(0{,}9\\log_20{,}9+0{,}1\\log_20{,}1)=0{,}469$ bit, a párok Huffman-kódja $1{,}29$ bit/pár, azaz $1{,}29/2=0{,}645$ bit/szimbólum). Nagyobb blokkal $\\bar L\\to H$.\n\n**Jelölések:** $\\bar L$ átlagos kódszóhossz [bit/szimbólum], $H$ a forrás entrópiája [bit/szimbólum], $\\bar L_\\text{pár}$ a szimbólumpárok átlagos kódszóhossza [bit/pár]"
+    "explain": "Egyesével kódolva minden kódszó legalább 1 bit, így $\\bar L\\ge1$ akkor is, ha $H$ jóval kisebb. Párokkal egy szimbólumra $\\bar L_\\text{pár}/2$ jut, ami 1 alá mehet (például két szimbólum $0{,}9$ és $0{,}1$ valószínűséggel: $H=-(0{,}9\\log_20{,}9+0{,}1\\log_20{,}1)=0{,}469$ bit, a párok Huffman-kódja $1{,}29$ bit/pár, azaz $1{,}29/2=0{,}645$ bit/szimbólum). Nagyobb blokkal $\\bar L\\to H$.\n\n**Jelölések:** $\\bar L$ átlagos kódszóhossz [bit/szimbólum], $H$ a forrás entrópiája [bit/szimbólum], $\\bar L_\\text{pár}$ a szimbólumpárok átlagos kódszóhossza [bit/pár]"
    }
   ]
  },
  {
   "id": "ik-q-kv03-012",
-  "title": "Hány bit kell szimbólumonként egyenletes (azonos hosszú) bináris kódhoz, ha a szimbólumok ",
+  "title": "Hány bit kell szimbólumonként egyenletes bináris kódhoz?",
   "unit": "u03-kodolas",
   "tipus": "kartya",
   "tema": [
@@ -961,11 +961,11 @@
       },
       {
        "text": "$-\\log_2 p_i$ bit",
-       "why": "Ez akkor helyes, ha ez az $i$-edik szimbólum információtartalma; ha $p_i=2^{-l_i}$, a Huffman-kódszó pontosan ilyen hosszú (3. téma)."
+       "why": "Ez az $i$-edik szimbólum információtartalma; ha $p_i=2^{-l_i}$, a Huffman-kódszó pontosan ilyen hosszú."
       },
       {
        "text": "$n-k$ bit",
-       "why": "Ez akkor helyes, ha ennyi paritásbit van egy $(n,k)$ blokk-kód kódszavában (4. téma)."
+       "why": "Ennyi paritásbit van egy $(n,k)$ blokk-kód kódszavában."
       }
      ]
     },
@@ -997,11 +997,11 @@
       },
       {
        "text": "ha $\\sum_i 2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez a Kraft-feltétel: ekkor csak az biztos, hogy ilyen hosszakkal létezik prefix kód (3. téma)."
+       "why": "Ez a Kraft-feltétel: ekkor csak az biztos, hogy ilyen hosszakkal létezik prefix kód."
       },
       {
        "text": "ha a Hamming-korlát egyenlőséggel teljesül",
-       "why": "Ez akkor helyes, ha ekkor perfekt egy hibavédő kód: minden szindróma ki van használva (4. téma)."
+       "why": "Ekkor perfekt egy hibavédő kód: minden szindróma ki van használva."
       }
      ]
     },
@@ -1033,11 +1033,11 @@
       },
       {
        "text": "a két legkisebb valószínűség ismételt összevonása",
-       "why": "Ez akkor helyes, ha ez a Huffman-kód építése: alulról, a legritkább szimbólumoktól indul (3. téma)."
+       "why": "Ez a Huffman-kód építése: alulról, a legritkább szimbólumoktól indul."
       },
       {
        "text": "a kódszóhossz a $\\log_2(1/p_i)$ felfelé kerekítve",
-       "why": "Ez akkor helyes, ha ez a Shannon-kód: $l_i=\\lceil\\log_2(1/p_i)\\rceil$, a kódszó a kumulált valószínűség kettedes törtjének első $l_i$ bitje (3. téma)."
+       "why": "Ez a Shannon-kód: $l_i=\\lceil\\log_2(1/p_i)\\rceil$, a kódszó a kumulált valószínűség kettedes törtjének első $l_i$ bitje."
       }
      ]
     },
@@ -1069,12 +1069,12 @@
        "correct": true
       },
       {
-       "text": "$N_\\text{bit}\\ge N\\cdot H$",
-       "why": "Ez akkor helyes, ha ez az elvi alsó határ: ennyi bit kellene, ha a kód átlagos hossza elérné az entrópiát (3. téma)."
+       "text": "$N_\\text{bit}=N\\cdot H$",
+       "why": "Ez az elvi alsó határ: ennyi bit kellene, ha a kód átlagos hossza elérné az entrópiát."
       },
       {
        "text": "$N_\\text{egy}=N\\cdot\\lceil\\log_2M\\rceil$",
-       "why": "Ez akkor helyes, ha ennyi bit kell egyenletes (azonos hosszú) kóddal; ehhez képest mérjük a Huffman-kód nyereségét (3. téma)."
+       "why": "Ennyi bit kell egyenletes (azonos hosszú) kóddal; ehhez képest mérjük a Huffman-kód nyereségét."
       }
      ]
     },
@@ -1106,11 +1106,11 @@
       },
       {
        "text": "a Sardinas–Patterson-teszttel",
-       "why": "Ez akkor helyes, ha ezzel egy konkrét, már megadott kódról döntöd el, hogy egyértelműen megfejthető-e (3. téma)."
+       "why": "Ezzel egy konkrét, már megadott kódról döntöd el, hogy egyértelműen megfejthető-e."
       },
       {
        "text": "a Hamming-korláttal",
-       "why": "Ez akkor helyes, ha ezzel döntöd el, létezhet-e adott $n$, $k$ mellett egy hibát javító kód (4. téma)."
+       "why": "Ezzel döntöd el, létezhet-e adott $n$, $k$ mellett egy hibát javító kód."
       }
      ]
     },
@@ -1142,11 +1142,11 @@
       },
       {
        "text": "az egyes bithibák szindrómái, sorban",
-       "why": "Ez akkor helyes, ha ezek a $H^\\mathrm{T}$ sorai: az $i$-edik sor az $i$-edik bit hibájának szindrómája (4. téma)."
+       "why": "Ezek a $H^\\mathrm{T}$ sorai: az $i$-edik sor az $i$-edik bit hibájának szindrómája."
       },
       {
        "text": "a legkisebb súlyú nem nulla kódszavak",
-       "why": "Ez akkor helyes, ha ezek súlya adja lineáris kódnál a $d_{\\min}$ kódtávolságot (4. téma)."
+       "why": "Ezek súlya adja lineáris kódnál a $d_{\\min}$ kódtávolságot."
       }
      ]
     },
@@ -1178,11 +1178,11 @@
       },
       {
        "text": "elöl egységmátrix, utána $B$",
-       "why": "Ez akkor helyes, ha ez maga a szisztematikus $G$ generátormátrix: az üzenetbitekhez $I$, a paritásbitekhez $B$ tartozik (4. téma)."
+       "why": "Ez maga a szisztematikus $G$ generátormátrix: az üzenetbitekhez $I$, a paritásbitekhez $B$ tartozik."
       },
       {
        "text": "elöl az üzenet, utána $u\\,B$",
-       "why": "Ez akkor helyes, ha ez a szisztematikus kódszó felépítése: $c=[\\,u\\mid u\\,B\\,]$, az $u\\,B$ a paritásbitek (4. téma)."
+       "why": "Ez a szisztematikus kódszó felépítése: $c=[\\,u\\mid u\\,B\\,]$, az $u\\,B$ a paritásbitek."
       }
      ]
     },
@@ -1213,12 +1213,12 @@
        "correct": true
       },
       {
-       "text": "$c=v\\oplus e$",
-       "why": "Ez akkor helyes, ha ez a javítás lépése: a vett szóhoz XOR-olod a szindrómából kiolvasott hibavektort (4. téma)."
+       "text": "$s=v\\cdot G^\\mathrm{T}$",
+       "why": "A generátormátrix a kódoláshoz kell. A hibát a paritásellenőrző mátrix mutatja meg."
       },
       {
-       "text": "$c=u\\cdot G$",
-       "why": "Ez akkor helyes, ha ez a kódolás: az üzenetből a generátormátrixszal kapod a kódszót (4. téma)."
+       "text": "$s=v\\oplus e$",
+       "why": "Ez a javítás lépése: a hibavektor levonásával a kódszót kapod vissza, nem a szindrómát."
       }
      ]
     },
@@ -1249,12 +1249,12 @@
        "correct": true
       },
       {
-       "text": "a két hibás helyhez tartozó sor XOR-ja",
-       "why": "Ez akkor helyes, ha ez a kétbites hiba szindrómája: $s=e\\cdot H^\\mathrm{T}$ két sor összege (4. téma)."
+       "text": "a hibás bit sorszáma kettes számrendszerben",
+       "why": "Ez csak annál a kódnál igaz, amelynél $H^\\mathrm{T}$ sorai éppen a sorszámok kettes számrendszerben. Általában $H^\\mathrm{T}$ hibás helyhez tartozó sora jön ki."
       },
       {
        "text": "a csupa nulla vektor",
-       "why": "Ez akkor helyes, ha ez a hibátlan vétel szindrómája: minden kódszóra $s=0$ (4. téma)."
+       "why": "Ez a hibátlan vétel szindrómája: minden kódszóra $s=0$."
       }
      ]
     },
@@ -1286,11 +1286,11 @@
       },
       {
        "text": "két szó eltérő bitjeinek száma",
-       "why": "Ez akkor helyes, ha ez két szó Hamming-távolsága; $d_{\\min}$ ennek a legkisebb értéke a kódszópárok között (4. téma)."
+       "why": "Ez két szó Hamming-távolsága; $d_{\\min}$ ennek a legkisebb értéke a kódszópárok között."
       },
       {
        "text": "a paritásbitek száma plusz egy",
-       "why": "Ez akkor helyes, ha ez a Singleton-korlát: $d_{\\min}\\le n-k+1$, ennél nagyobb nem lehet (4. téma)."
+       "why": "Ez a Singleton-korlát: $d_{\\min}\\le n-k+1$, ennél nagyobb nem lehet."
       }
      ]
     },
@@ -1322,11 +1322,11 @@
       },
       {
        "text": "$e=d_{\\min}-1$",
-       "why": "Ez akkor helyes, ha ennyi hibát jelez biztosan a kód: ennyi hiba még nem visz át másik kódszóba (4. téma)."
+       "why": "Ennyi hibát jelez biztosan a kód: ennyi hiba még nem visz át másik kódszóba."
       },
       {
-       "text": "$d_{\\min}\\le n-k+1$",
-       "why": "Ez akkor helyes, ha ez a Singleton-korlát: a kódtávolság legfeljebb ennyi lehet (4. téma)."
+       "text": "$t=\\left\\lfloor\\dfrac{d_{\\min}}{2}\\right\\rfloor$",
+       "why": "Páros $d_{\\min}$-nél eggyel többet ad. Ha $d_{\\min}=4$, két hiba után a vett szó két kódszótól is egyforma távol lehet, ezért csak 1 hiba javítható biztosan."
       }
      ]
     },
@@ -1358,11 +1358,11 @@
       },
       {
        "text": "$t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$",
-       "why": "Ez akkor helyes, ha ennyi hibát javít biztosan a kód (4. téma)."
+       "why": "Ennyi hibát javít biztosan a kód."
       },
       {
-       "text": "$d_{\\min}\\le n-k+1$",
-       "why": "Ez akkor helyes, ha ez a Singleton-korlát: a kódtávolság legfeljebb ennyi lehet (4. téma)."
+       "text": "$e=d_{\\min}$",
+       "why": "$d_{\\min}$ hiba már átvihet egy másik kódszóba, és ezt a vevő nem veszi észre."
       }
      ]
     },
@@ -1394,11 +1394,11 @@
       },
       {
        "text": "$d_{\\min}\\le n-k+1$",
-       "why": "Ez akkor helyes, ha ez a Singleton-korlát: a kódtávolság felső korlátja $(n,k)$ kódnál (4. téma)."
+       "why": "Ez a Singleton-korlát: a kódtávolság felső korlátja $(n,k)$ kódnál."
       },
       {
        "text": "$\\sum_i 2^{-l_i}\\le1$",
-       "why": "Ez akkor helyes, ha ez a Kraft–McMillan-egyenlőtlenség: létezik-e adott hosszakkal prefix kód (3. téma)."
+       "why": "Ez a Kraft–McMillan-egyenlőtlenség: létezik-e adott hosszakkal prefix kód."
       }
      ]
     },
@@ -1430,11 +1430,11 @@
       },
       {
        "text": "ha $H^\\mathrm{T}$ minden sora különböző és nem nulla",
-       "why": "Ez akkor helyes, ha ez az egy hiba javíthatóságának feltétele; ettől még maradhat kihasználatlan szindróma (4. téma)."
+       "why": "Ez az egy hiba javíthatóságának feltétele; ettől még maradhat kihasználatlan szindróma."
       },
       {
        "text": "ha a Kraft-összeg pontosan 1",
-       "why": "Ez akkor helyes, ha ekkor a prefix kód hézag nélkül kitölti a kódfát (3. téma)."
+       "why": "Ekkor a prefix kód hézag nélkül kitölti a kódfát."
       }
      ]
     },
@@ -1466,11 +1466,11 @@
       },
       {
        "text": "$1+n\\le2^{\\,n-k}$",
-       "why": "Ez akkor helyes, ha ez a Hamming-korlát egy hiba javítására (4. téma)."
+       "why": "Ez a Hamming-korlát egy hiba javítására."
       },
       {
        "text": "$d_{\\min}\\ge t+1$",
-       "why": "Ez akkor helyes, ha ennyi kódtávolság kell $t$ hiba biztos jelzéséhez (4. téma)."
+       "why": "Ennyi kódtávolság kell $t$ hiba biztos jelzéséhez."
       }
      ]
     },
@@ -1502,11 +1502,11 @@
       },
       {
        "text": "mod 2 osztást végzel a generátor bitjeivel",
-       "why": "Ez akkor helyes, ha ez a második lépés: a nullákkal kiegészített üzenetet osztod $g(x)$-szel, XOR-ral (4. téma)."
+       "why": "Ez a második lépés: a nullákkal kiegészített üzenetet osztod $g(x)$-szel, XOR-ral."
       },
       {
        "text": "az osztás maradékát az üzenet után írod",
-       "why": "Ez akkor helyes, ha ez az utolsó lépés: a maradék (FCS) kerül a nullák helyére (4. téma)."
+       "why": "Ez az utolsó lépés: a maradék (FCS) kerül a nullák helyére."
       }
      ]
     },
@@ -1538,11 +1538,11 @@
       },
       {
        "text": "a maradéka lesz az $r$ bites FCS",
-       "why": "Ez akkor helyes, ha ez az osztás eredményének felhasználása: a maradékot fűzöd az üzenethez (4. téma)."
+       "why": "Ez az osztás eredményének felhasználása: a maradékot fűzöd az üzenethez."
       },
       {
        "text": "ellenőrzéskor a maradéka nulla",
-       "why": "Ez akkor helyes, ha ez a vevő ellenőrzése: hibátlan kódszót $g(x)$-szel osztva $0$ marad (4. téma)."
+       "why": "Ez a vevő ellenőrzése: hibátlan kódszót $g(x)$-szel osztva $0$ marad."
       }
      ]
     },
@@ -1574,11 +1574,11 @@
       },
       {
        "text": "$n=23$, $k=12$, $d_{\\min}=7$",
-       "why": "Ez akkor helyes, ha ez a Golay-kód: 3 hibát javít, és szintén perfekt (4. téma)."
+       "why": "Ez a Golay-kód: 3 hibát javít, és szintén perfekt."
       },
       {
        "text": "$k$ üzenetbit és $1$ paritásbit, $d_{\\min}=2$",
-       "why": "Ez akkor helyes, ha ez az egyetlen paritásbites kód: 1 hibát jelez, javítani nem tud (4. téma)."
+       "why": "Ez az egyetlen paritásbites kód: 1 hibát jelez, javítani nem tud."
       }
      ]
     },
@@ -1610,11 +1610,11 @@
       },
       {
        "text": "két hibát jelez, egyet javít",
-       "why": "Ez akkor helyes, ha ezt tudja egy $d_{\\min}=3$ kódtávolságú kód, pl. a $(7,4)$ Hamming-kód (4. téma)."
+       "why": "Ezt tudja egy $d_{\\min}=3$ kódtávolságú kód, pl. a $(7,4)$ Hamming-kód."
       },
       {
        "text": "egy hibát javít, és a kód perfekt",
-       "why": "Ez akkor helyes, ha ez a Hamming-kódok tulajdonsága: $n=2^m-1$, minden szindróma kihasználva (4. téma)."
+       "why": "Ez a Hamming-kódok tulajdonsága: $n=2^m-1$, minden szindróma kihasználva."
       }
      ]
     },
@@ -1646,11 +1646,11 @@
       },
       {
        "text": "az egyik helyen a hiba észre sem vehető",
-       "why": "Ez akkor helyes, ha ez akkor van, ha $H^\\mathrm{T}$-nak csupa nulla sora van: annak a bitnek a hibája $s=0$-t ad (4. téma)."
+       "why": "Ez akkor van, ha $H^\\mathrm{T}$-nak csupa nulla sora van: annak a bitnek a hibája $s=0$-t ad."
       },
       {
        "text": "a kódfában két kódszó ütközik",
-       "why": "Ez akkor helyes, ha ez a forráskódolás esete: ha $\\sum2^{-l_i}>1$, nincs elég hely prefix kódhoz (3. téma)."
+       "why": "Ez a forráskódolás esete: ha $\\sum2^{-l_i}>1$, nincs elég hely prefix kódhoz."
       }
      ]
     },
@@ -1682,11 +1682,11 @@
       },
       {
        "text": "a legkisebb súlyú nem nulla kódszó súlya",
-       "why": "Ez akkor helyes, ha ez csak lineáris kódnál igaz rövidítés: ott két kódszó XOR-ja is kódszó, így a távolság egy kódszó súlya."
+       "why": "Ez csak lineáris kódnál igaz rövidítés: ott két kódszó XOR-ja is kódszó, így a távolság egy kódszó súlya."
       },
       {
        "text": "a paritásbitek száma plusz egy",
-       "why": "Ez akkor helyes, ha ez a Singleton-korlát: $d_{\\min}\\le n-k+1$, csak felső korlát a kódtávolságra."
+       "why": "Ez a Singleton-korlát: $d_{\\min}\\le n-k+1$, csak felső korlát a kódtávolságra."
       }
      ]
     },
@@ -1718,11 +1718,11 @@
       },
       {
        "text": "$R_{\\min}=R_s\\,H$",
-       "why": "Ez akkor helyes, ha ez az elvi legkisebb bitsebesség: az entrópiával számolva, ennél kisebb semmilyen kóddal nem érhető el."
+       "why": "Ez az elvi legkisebb bitsebesség: az entrópiával számolva, ennél kisebb semmilyen kóddal nem érhető el."
       },
       {
        "text": "$R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez az $M$ szintű PAM-jel bitsebessége a jelzési sebességből."
+       "why": "Ez az $M$ szintű PAM-jel bitsebessége a jelzési sebességből."
       }
      ]
     },
@@ -1754,16 +1754,16 @@
        "correct": true
       },
       {
-       "text": "$H_{\\text{pár}}=2H$",
-       "why": "Ez akkor helyes, ha ez független szimbólumok párjának entrópiája: a pár információtartalma kétszeres."
+       "text": "$\\bar L=\\bar L_{\\text{pár}}$",
+       "why": "Ez egy párra jutó hossz, de egy párban két szimbólum van."
       },
       {
-       "text": "$L_{\\text{pár,fix}}=\\lceil2\\log_2N\\rceil$",
-       "why": "Ez akkor helyes, ha ez a fix hosszú kód hossza szimbólumpárokra: $N^2$ pár kódolásához ennyi bit kell."
+       "text": "$\\bar L=2\\bar L_{\\text{pár}}$",
+       "why": "Fordítva: egy pár kódszava két szimbólumot visz, ezért egy szimbólumra kevesebb bit jut, nem több."
       }
      ]
     },
-    "explain": "Egy kódszó két szimbólumot visz, ezért a páronkénti átlagos hosszat felezed, és ezt hasonlítod az entrópiához (bit/szimbólum). Pl. $\\bar L_{\\text{pár}}=1{,}29$ bit/pár, azaz $0{,}645$ bit/szimbólum: kevesebb, mint az egyenkénti kódolás $1$ bitje.\n\n**Jelölések:** $\\bar L$ átlagos kódszóhossz egy szimbólumra [bit/szimbólum], $\\bar L_{\\text{pár}}$ átlagos kódszóhossz egy szimbólumpárra [bit/pár], $H_{\\text{pár}}$ a szimbólumpár entrópiája [bit/pár], $H$ egy szimbólum entrópiája [bit/szimbólum], $N$ a forrás szimbólumainak száma [–]"
+    "explain": "Egy kódszó két szimbólumot visz, ezért a páronkénti átlagos hosszat felezed, és ezt hasonlítod az entrópiához (bit/szimbólum). Pl. $\\bar L_{\\text{pár}}=1{,}29$ bit/pár, azaz $0{,}645$ bit/szimbólum: kevesebb, mint az egyenkénti kódolás $1$ bitje.\n\n**Jelölések:** $\\bar L$ átlagos kódszóhossz egy szimbólumra [bit/szimbólum], $\\bar L_{\\text{pár}}$ átlagos kódszóhossz egy szimbólumpárra [bit/pár]"
    }
   ]
  },
@@ -1791,12 +1791,12 @@
        "correct": true
       },
       {
-       "text": "$I_i=\\log_2\\dfrac1{p_i}$",
-       "why": "Ez akkor helyes, ha ez a szimbólum információtartalma; a Shannon-kód ennek felfelé kerekítésével adja a hosszt."
+       "text": "$l_i=\\left\\lfloor\\log_2\\dfrac1{p_i}\\right\\rfloor$",
+       "why": "Lefelé kerekítve túl rövidek lennének a kódszavak, sérülhetne a Kraft-egyenlőtlenség."
       },
       {
-       "text": "$F_i=\\sum_{k<i}p_k$",
-       "why": "Ez akkor helyes, ha ez a szimbólumot megelőző valószínűségek összege; ennek kettes számrendszerbeli törtjéből olvasod ki a kódszó bitjeit."
+       "text": "$l_i=\\left\\lceil p_i\\log_2\\dfrac1{p_i}\\right\\rceil$",
+       "why": "A valószínűséggel az átlag képzésekor súlyozol, az egyes kódszavak hosszánál nem."
       }
      ]
     },
@@ -1827,12 +1827,12 @@
        "correct": true
       },
       {
-       "text": "$n=\\lceil\\log_2M\\rceil$",
-       "why": "Ez akkor helyes, ha ennyi bit kell egy fix hosszú (egyenletes) bináris kód kódszavához: egész bitre, felfelé kerekítve."
+       "text": "$H=M\\log_2M$",
+       "why": "Az $M$ egyforma tag mindegyike $\\dfrac1M$ súlyú, ezért az $M$ szorzó kiesik."
       },
       {
-       "text": "$R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez az $M$ szintű PAM bitsebessége a jelzési sebességből."
+       "text": "$H=\\dfrac1M\\log_2M$",
+       "why": "Ez csak egyetlen kimenet járuléka, ezekből $M$ darabot kell összeadni."
       }
      ]
     },
@@ -1864,11 +1864,11 @@
       },
       {
        "text": "a kódszó hossza és az üzenethossz különbsége",
-       "why": "Ez akkor helyes, ha ez a paritásbitek száma, $n-k$ (a $H^\\mathrm{T}$ oszlopainak száma)."
+       "why": "Ez a paritásbitek száma, $n-k$ (a $H^\\mathrm{T}$ oszlopainak száma)."
       },
       {
        "text": "a legkisebb nem nulla kódszósúly",
-       "why": "Ez akkor helyes, ha ez lineáris kódnál a $d_{\\min}$ kódtávolság."
+       "why": "Ez lineáris kódnál a $d_{\\min}$ kódtávolság."
       }
      ]
     },
@@ -1899,16 +1899,16 @@
        "correct": true
       },
       {
-       "text": "$r_\\text{red}=\\dfrac{n-k}{n}$",
-       "why": "Ez akkor helyes, ha ez a redundancia aránya: a paritásbitek hányada a kódszóban."
+       "text": "$R=\\dfrac{n-k}{n}$",
+       "why": "Ez a paritásbitek aránya a kódszóban."
       },
       {
-       "text": "$t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$",
-       "why": "Ez akkor helyes, ha ez a biztosan javítható hibák száma a kódtávolságból."
+       "text": "$R=\\dfrac{n}{k}$",
+       "why": "Fordított arány: ez azt mutatja, hányszorosára nő a bitek száma a kódolással."
       }
      ]
     },
-    "explain": "$n$ bites kódszóban $k$ bit az üzenet, a többi paritás. Hamming(7,4)-nél $4/7$; a DVB-T belső kódjánál ugyanilyen arány ($3/4$) szorozza a bitsebességet.\n\n**Jelölések:** $k$ üzenetbitek száma, $n$ a kódszó hossza [bit], $d_{\\min}$ kódtávolság [bit], $R$ kódsebesség (kódarány) [–], $r_\\text{red}$ a paritásbitek aránya a kódszóban [–], $t$ a biztosan javítható hibák száma [db]"
+    "explain": "$n$ bites kódszóban $k$ bit az üzenet, a többi paritás. Hamming(7,4)-nél $4/7$, a DVB-T belső kódjánál lehet például $3/4$, és ezzel az aránnyal kell szorozni a bitsebességet.\n\n**Jelölések:** $k$ üzenetbitek száma, $n$ a kódszó hossza [bit], $d_{\\min}$ kódtávolság [bit], $R$ kódsebesség (kódarány) [–], $r_\\text{red}$ a paritásbitek aránya a kódszóban [–], $t$ a biztosan javítható hibák száma [db]"
    }
   ]
  },
@@ -1935,12 +1935,12 @@
        "correct": true
       },
       {
-       "text": "$\\bar i=n\\,p$",
-       "why": "Ez akkor helyes, ha ez a hibás bitek várható száma a blokkban."
+       "text": "$P_i=p^i(1-p)^{n-i}$",
+       "why": "Ez egyetlen adott hibaminta valószínűsége. Az $i$ hiba $\\binom{n}{i}$ féleképpen helyezkedhet el."
       },
       {
-       "text": "$N_t=\\sum_{i=0}^{t}\\binom{n}{i}$",
-       "why": "Ez akkor helyes, ha ez a legfeljebb $t$ hibás minták száma: a Hamming-korlát bal oldala."
+       "text": "$P_i=\\binom{n}{i}\\,p^i$",
+       "why": "Így a többi bit bármilyen lehetne. A pontosan $i$ hibához az is kell, hogy a többi $n-i$ bit hibátlan legyen."
       }
      ]
     },

@@ -40,26 +40,26 @@
     "id": "ertek",
     "prompt": "Mennyi egyenáramon, homogén áramsűrűségű hengeres vezetőre, hosszegységenként?",
     "hints": [
-     "Nemmágneses huzalra $\\mu_0/(8\\pi) = 50\\,\\mathrm{nH/m}$."
+     "Írd fel az energiát: $\\tfrac12L_b'I^2=\\int_A\\tfrac12\\mu H^2\\,\\mathrm{d}A$, ahol a vezetőben $H=\\dfrac{Ir}{2\\pi r_0^2}$."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$L_b' = \\frac{\\mu}{8\\pi}$, a sugártól függetlenül",
+       "text": "$\\frac{\\mu}{8\\pi}$",
        "correct": true
       },
       {
-       "text": "$L' = \\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$",
+       "text": "$\\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$",
        "why": "Ez a koax külső induktivitása."
       },
       {
-       "text": "$L' \\approx \\frac{\\mu}{\\pi}\\ln(d/r_0)$",
+       "text": "$\\frac{\\mu}{\\pi}\\ln(d/r_0)$",
        "why": "Ez a kéteres vezeték induktivitása."
       }
      ]
     },
-    "explain": "$L_b' = \\mu/(8\\pi)$, nemmágneses huzalra 50 nH/m."
+    "explain": "$L_b' = \\mu/(8\\pi)$, a sugártól függetlenül. Nemmágneses huzalra 50 nH/m."
    }
   ]
  },
@@ -88,12 +88,12 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
-       "why": "Ez az elektrosztatikai Poisson-egyenlet."
+       "text": "$\\Delta\\mathbf{A} = \\mu\\mathbf{J}$",
+       "why": "Az előjel hibás: $\\nabla\\times\\nabla\\times\\mathbf{A} = \\nabla(\\nabla\\cdot\\mathbf{A}) - \\Delta\\mathbf{A}$, és az első tag nulla."
       },
       {
-       "text": "$\\Delta\\Phi = \\nabla\\cdot\\mathbf{E}_b$",
-       "why": "Ez az áramlási tér Poisson-egyenlete."
+       "text": "$\\Delta\\mathbf{A} = -\\frac{\\mathbf{J}}{\\mu}$",
+       "why": "A permeabilitás szorzó: $\\nabla\\times\\mathbf{B} = \\mu\\mathbf{J}$, mert $\\mathbf{B} = \\mu\\mathbf{H}$."
       }
      ]
     },
@@ -103,7 +103,7 @@
     "id": "miert",
     "prompt": "Miért vezethető be a vektorpotenciál?",
     "hints": [
-     "Forrásmentes mező rotációként írható."
+     "Mennyi bármely vektormező rotációjának a divergenciája?"
     ],
     "answer": {
      "kind": "choice",
@@ -160,7 +160,7 @@
       }
      ]
     },
-    "explain": "Nyugalmi indukció: $-\\int_A \\partial_t\\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A}$, mozgási: $\\oint(\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$."
+    "explain": "A hurok áll, a fluxusa csak azért változik, mert $\\mathbf{B}$ időben változik."
    },
    {
     "id": "mozgasi",

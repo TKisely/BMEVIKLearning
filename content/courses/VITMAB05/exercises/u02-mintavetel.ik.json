@@ -9,7 +9,7 @@
   ],
   "ev": "2013",
   "origin": "2013/1 · 2013.12.16. elővizsga, 1. feladat (VikWiki, szkennelt)",
-  "statement": "Egy 8 kHz mintavételi frekvenciával működő digitális rendszer a bemenetére adott, 2 V amplitúdójú, 1,5 kHz frekvenciájú jelet amplitúdóhelyesen továbbítja. Az előszűrő és a visszaállító szűrő is jó minőségű (zárótartománybeli csillapítása 40 dB), 4 kHz sávhatárú aluláteresztő.\n\n- a) Milyen frekvenciájú komponensek jelenhetnek meg a kimeneten, ha a bemenetre 3,5 kHz amplitúdójú szinuszjelet kapcsolunk? (Miért?)\n- b) Milyen frekvenciájú, 2 mV-nál nagyobb amplitúdójú komponensekre számíthatunk a kimeneten, ha a bemenetre 1,5 kHz frekvenciájú négyszögjelet adunk?\n- c) Ha az előszűrőt eltávolítjuk a rendszerből, a rendszer a bemenetére adott, 2 V amplitúdójú, 1,5 kHz frekvenciájú jelet továbbra is amplitúdóhelyesen továbbítja. Ebben az esetben milyen frekvenciájú, 2 mV-nál nagyobb amplitúdójú komponensekre számíthatunk a kimeneten, ha a bemenetre 1,5 kHz frekvenciájú négyszögjelet adunk?\n\n**[HIÁNYOS ADAT]** Az a) pontban a lapon „3,5 kHz amplitúdójú” áll (az amplitúdó helyén frekvencia), a b)–c) pontban a négyszögjel amplitúdója nincs megadva. Mindenhol a feladat elején szereplő **2 V-ot feltételezzük** (a négyszögjel $\\pm2\\ \\mathrm{V}$ között vált). Más amplitúdónál minden kimeneti érték arányosan változik.",
+  "statement": "Egy 8 kHz mintavételi frekvenciával működő digitális rendszer a bemenetére adott, 2 V amplitúdójú, 1,5 kHz frekvenciájú jelet amplitúdóhelyesen továbbítja. Az előszűrő és a visszaállító szűrő is jó minőségű (zárótartománybeli csillapítása 40 dB), 4 kHz sávhatárú aluláteresztő.\n\n- a) Milyen frekvenciájú komponensek jelenhetnek meg a kimeneten, ha a bemenetre 3,5 kHz amplitúdójú szinuszjelet kapcsolunk? (Miért?)\n- b) Milyen frekvenciájú, 2 mV-nál nagyobb amplitúdójú komponensekre számíthatunk a kimeneten, ha a bemenetre 1,5 kHz frekvenciájú négyszögjelet adunk?\n- c) Ha az előszűrőt eltávolítjuk a rendszerből, a rendszer a bemenetére adott, 2 V amplitúdójú, 1,5 kHz frekvenciájú jelet továbbra is amplitúdóhelyesen továbbítja. Ebben az esetben milyen frekvenciájú, 2 mV-nál nagyobb amplitúdójú komponensekre számíthatunk a kimeneten, ha a bemenetre 1,5 kHz frekvenciájú négyszögjelet adunk?\n\n:::lenyithato Feltételezett adatok\nAz a) pontban 3,5 kHz a szinuszjel **frekvenciája**, az amplitúdója 2 V. A négyszögjel $\\pm2\\ \\mathrm{V}$ között vált. Más amplitúdónál minden kimeneti érték arányosan változik.\n:::",
   "start": "Rajzolj frekvenciatengelyt 0-tól kb. 20 kHz-ig! Jelöld be: $f_s/2=4$ kHz (mindkét szűrő sávhatára), $f_s=8$ kHz, $2f_s=16$ kHz.\n\n- Két dolog kelt „idegen” összetevőt: (1) a mintavett jel spektruma $f_s$-enként ismétlődik ($m f_s\\pm f$), és ezeket a **visszaállító** szűrő csak csillapítja, nem tünteti el; (2) a 4 kHz fölötti bemenő összetevőket az **előszűrő** csak csillapítja, ezek a mintavétel után a 0–4 kHz-es sávba **lapolódnak**.\n- A 40 dB-es csillapítást először váltsd át feszültségszorzóra: ezzel számolod az összes kis amplitúdót.\n- Haladás: a) szinusz képei → b) négyszög páratlan felharmonikusai, melyik hova lapolódik, melyik nagyobb 2 mV-nál → c) ugyanez előszűrő nélkül.",
   "steps": [
    {
@@ -18,7 +18,7 @@
     "hints": [
      "Amplitúdóval (V, mV) számolunk, ezért feszültség-dB kell: ott a logaritmus szorzója 20.",
      "$H_z=10^{-a/20}$",
-     "$H_z=10^{-40/20}=10^{-2}$"
+     "$H_z=10^{-40/20}$"
     ],
     "answer": {
      "kind": "number",
@@ -52,11 +52,11 @@
       "msg": "A dB logaritmikus mérték, nem lehet egyszerűen 1/40-et venni. Használd: $H_z=10^{-a/20}$."
      }
     ],
-    "explain": "**Képlet:** $H_z=10^{-a/20}$\n\n**Behelyettesítés:** $a\\mapsto40\\ \\mathrm{dB}$\n\n**Számolva:** $H_z=10^{-2}=0{,}01$\n\nMinden 4 kHz fölötti összetevő a szűrőn a századára csökken: 2 V-ból 20 mV lesz."
+    "explain": "**Képlet:** $H_z=10^{-a/20}$\n\n**Behelyettesítés:** $a\\mapsto40\\ \\mathrm{dB}$\n\n**Számolva:** $H_z=10^{-2}=0{,}01$\n\nMinden 4 kHz fölötti összetevő a szűrőn a századára csökken."
    },
    {
     "id": "a_miert",
-    "prompt": "a) A 3,5 kHz-es szinusz esetén mi a helyzet?",
+    "prompt": "a) Mi jelenik meg a kimeneten a 3,5 kHz-es szinusz hatására?",
     "hints": [
      "Hasonlítsd a 3,5 kHz-et az előszűrő sávhatárához (4 kHz). Utána gondold végig, mit csinál a mintavétel a spektrummal, és mit tud ezzel kezdeni a visszaállító szűrő."
     ],
@@ -68,8 +68,8 @@
        "correct": true
       },
       {
-       "text": "A 3,5 kHz átlapolódik 4,5 kHz-re, mert közel van $f_s/2$-höz.",
-       "why": "Átlapolódás csak $f_s/2=4$ kHz **fölötti** bemenő összetevőnél van. A 4,5 kHz itt nem alias, hanem a 3,5 kHz-es vonal **képe** ($8-3{,}5$), amit a visszaállító szűrő 0,01-szeresen átenged."
+       "text": "A 3,5 kHz átlapolódik, mert közel van $f_s/2$-höz.",
+       "why": "Átlapolódás csak $f_s/2=4$ kHz **fölötti** bemenő összetevőnél van, a 3,5 kHz ez alatt van."
       },
       {
        "text": "Csak a 3,5 kHz jelenik meg, mert a jel a sávban van és a szűrők jók.",
@@ -299,7 +299,7 @@
       "msg": "Az $f_s/2$-re kell tükrözni, nem 4-et kivonni: $f_a=8-4{,}5$. (A 0,5 kHz az 5. felharmonikusé: $8-7{,}5$.)"
      }
     ],
-    "explain": "**Képlet:** $f_a=|k f_0-m f_s|$, ahol $m$ úgy választott, hogy $f_a\\le f_s/2$\n\n**Behelyettesítés:** $k f_0\\mapsto4{,}5\\ \\mathrm{kHz}$, $f_s\\mapsto8\\ \\mathrm{kHz}$, $m\\mapsto1$\n\n**Számolva:** $f_a=3{,}5\\ \\mathrm{kHz}$\n\n| $k$ | $k f_0$ [kHz] | előszűrő után | $f_a$ [kHz] |\n|---|---|---|---|\n| 3 | 4,5 | 8,49 mV | 3,5 |\n| 5 | 7,5 | 5,09 mV | 0,5 |\n| 7 | 10,5 | 3,64 mV | 2,5 |\n| 9 | 13,5 | 2,83 mV | 2,5 |\n| 11 | 16,5 | 2,31 mV | 0,5 |\n| 13 | 19,5 | 1,96 mV | 3,5 |"
+    "explain": "**Képlet:** $f_a=|k f_0-m f_s|$, ahol $m$ úgy választott, hogy $f_a\\le f_s/2$\n\n**Behelyettesítés:** $k f_0\\mapsto4{,}5\\ \\mathrm{kHz}$, $f_s\\mapsto8\\ \\mathrm{kHz}$, $m\\mapsto1$\n\n**Számolva:** $f_a=3{,}5\\ \\mathrm{kHz}$\n\n| $k$ | $k f_0$ [kHz] | $f_a$ [kHz] |\n|---|---|---|\n| 3 | 4,5 | 3,5 |\n| 5 | 7,5 | 0,5 |\n| 7 | 10,5 | 2,5 |\n| 9 | 13,5 | 2,5 |\n| 11 | 16,5 | 0,5 |\n| 13 | 19,5 | 3,5 |"
    },
    {
     "id": "b_kmax",
@@ -340,7 +340,7 @@
       "msg": "Ez a határ, de a sorszám egész és páratlan kell legyen."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{4U H_z}{\\pi k}\\ge2\\ \\mathrm{mV}\\iff k\\le\\dfrac{4U H_z}{\\pi\\cdot2\\ \\mathrm{mV}}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $k\\le12{,}7\\Rightarrow k_{\\max}=11$\n\nA 3., 5., 7., 9., 11. felharmonikus (öt összetevő) lépi át a 2 mV-ot. A 2 mV-os határt a feladat éppen erre választotta."
+    "explain": "**Képlet:** $\\dfrac{4U H_z}{\\pi k}\\ge2\\ \\mathrm{mV}\\iff k\\le\\dfrac{4U H_z}{\\pi\\cdot2\\ \\mathrm{mV}}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $k\\le12{,}7\\Rightarrow k_{\\max}=11$\n\nAmplitúdók az előszűrő után ($k=3,5,7,9,11,13$): 8,49, 5,09, 3,64, 2,83, 2,31 és 1,96 mV.\n\nA 3., 5., 7., 9., 11. felharmonikus (öt összetevő) lépi át a 2 mV-ot. A 2 mV-os határt a feladat éppen erre választotta."
    },
    {
     "id": "b_lista",
@@ -352,7 +352,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "1,5 kHz (2,55 V), valamint 0,5; 2,5; 3,5 kHz (néhány mV)",
+       "text": "0,5; 1,5; 2,5; 3,5 kHz",
        "correct": true
       },
       {
@@ -369,7 +369,7 @@
       }
      ]
     },
-    "explain": "Mivel $1{,}5/8=3/16$, minden felharmonikus a 0,5; 1,5; 2,5 vagy 3,5 kHz valamelyikére lapolódik. Az egy helyre eső összetevők fázishelyes összegével (szkript, a vizsgán nem kell): 3,5 kHz ≈ 9,0 mV, 0,5 kHz ≈ 6,0 mV, 2,5 kHz ≈ 5,1 mV. Ezek **nem harmonikus** összetevők: a jó előszűrő ellenére is megjelennek."
+    "explain": "Mivel $1{,}5/8=3/16$, minden felharmonikus a 0,5; 1,5; 2,5 vagy 3,5 kHz valamelyikére lapolódik. Az egy helyre eső összetevők fázishelyes összegével (a vizsgán nem kell): 3,5 kHz ≈ 9,0 mV, 0,5 kHz ≈ 6,0 mV, 2,5 kHz ≈ 5,1 mV. Ezek **nem harmonikus** összetevők: a jó előszűrő ellenére is megjelennek."
    },
    {
     "id": "b_kep",
@@ -524,7 +524,7 @@
   "ev": "2014",
   "origin": "2014/4 · 2014.12.15. elővizsga, 4. feladat (VikWiki, fényképezett lap hallgatói megoldással)",
   "statement": "Szabályozástechnika vizsgán az Ön mellett ülő hallgatónak egy egyenletes kvantálót/mintavevőt kell terveznie MATLAB-ban, amellyel egy valós, gyök 3-as csúcstényezőjű, teljes kivezérlésű bemenő jel visszaállítása esetén legalább 70 dB-es a jel-zaj viszony. A jel 60 kHz és 108 kHz között tartalmaz komponenseket. Sajnos az ENTER billentyű megnyomásának a pillanatában társa gépe lefagy.\n\n- a) Adja meg az átlapolódás-mentességet biztosító összes lehetséges mintavételi frekvenciát!\n- b) Adja meg egy, a fentiekből tetszőlegesen választott mintavételi frekvencia esetén az egyenletes kvantáló bitszámát!",
-  "start": "A jel nem 0-tól, hanem 60 kHz-től indul: ez **sáváteresztő** jel, ezért a „klasszikus” $2f_H$ alatt is lehetnek jó mintavételi frekvenciák.\n\n- a) Számold ki a sávszélességet ($B=f_H-f_L$) és azt, hány Nyquist-zónát kell megvizsgálni ($k_{\\max}=\\lfloor f_H/B\\rfloor$). Minden $k$-ra: $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$.\n- b) A kvantálási jel-zaj viszony a tárgy konvenciójával: $\\mathrm{SNR}=6{,}02\\,n+4{,}77-20\\lg c$ dB. Nézd meg, mennyi a korrekció $c=\\sqrt3$-ra, oldd meg $n$-re, és kerekíts **felfelé**.",
+  "start": "A jel nem 0-tól, hanem 60 kHz-től indul: ez **sáváteresztő** jel, ezért a „klasszikus” $2f_H$ alatt is lehetnek jó mintavételi frekvenciák.\n\n- a) Számold ki a sávszélességet ($B=f_H-f_L$) és azt, hány Nyquist-zónát kell megvizsgálni ($k_{\\max}=\\lfloor f_H/B\\rfloor$). Minden $k$-ra az a feltétel, hogy a teljes jel a $k$-adik, $f_s/2$ széles zónába essen.\n- b) A kvantálási jel-zaj viszony a bitszámtól és a jel csúcstényezőjétől függ. Nézd meg, mennyi a korrekció ennél a jelnél, oldd meg $n$-re, és kerekíts **felfelé**.",
   "steps": [
    {
     "id": "tipus",
@@ -536,24 +536,24 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$f_s\\ge216$ kHz, és zónánként 216 kHz alatti tartományok is.",
+       "text": "A legnagyobb frekvencia kétszerese fölött minden, alatta csak egyes tartományok",
        "correct": true
       },
       {
-       "text": "Csak $f_s\\ge2\\cdot108=216$ kHz, a legnagyobb frekvencia kétszerese.",
-       "why": "Ez alapsávi jelre igaz. Itt 0–60 kHz-ig nincs összetevő, ezért a képek ide is eshetnek: 216 kHz alatt is van átlapolódásmentes tartomány. A feladat az **összes** lehetségeset kéri."
+       "text": "Csak a legnagyobb frekvencia kétszerese és az annál nagyobb értékek",
+       "why": "Ez alapsávi jelre igaz. Itt 0 és 60 kHz között nincs összetevő, ezért a képek oda is eshetnek, és kisebb $f_s$ is jó lehet. A feladat az **összes** lehetségeset kéri."
       },
       {
-       "text": "Minden $f_s\\ge2B=96$ kHz, mert a sávszélesség 48 kHz.",
-       "why": "A $2B$ csak elméleti minimum, és csak akkor érhető el, ha $f_H/B$ egész. A 96–216 kHz között sem jó minden érték: pl. 150 kHz-nél a kép (42–90 kHz) belelóg a jelbe."
+       "text": "Minden érték, ami legalább a sávszélesség kétszerese",
+       "why": "A $2B$ csak elvi minimum, és csak akkor érhető el, ha $f_H/B$ egész. Fölötte sem jó minden érték: 150 kHz-nél például a kép (42…90 kHz) belelóg a jelbe."
       },
       {
-       "text": "Minden $f_s\\ge2\\cdot60=120$ kHz.",
-       "why": "A Nyquist-feltétel a **legnagyobb** frekvenciára vonatkozik, nem a legkisebbre; és sáváteresztő esetben csak bizonyos tartományok jók."
+       "text": "Minden érték, ami legalább a legkisebb frekvencia kétszerese",
+       "why": "A Nyquist-feltétel a **legnagyobb** frekvenciára vonatkozik, nem a legkisebbre. Sáváteresztő jelnél ráadásul csak bizonyos tartományok jók."
       }
      ]
     },
-    "explain": "Sáváteresztő jelnél a jó $f_s$-ek tartományokat alkotnak: $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$, ahol $k$ a Nyquist-zóna sorszáma, amelybe a teljes jel esik."
+    "explain": "Sáváteresztő jelnél a jó $f_s$ értékek tartományokat alkotnak. A teljes jelnek egyetlen, $f_s/2$ széles Nyquist-zónába kell esnie, és $k$ ennek a zónának a sorszáma."
    },
    {
     "id": "B",
@@ -855,7 +855,7 @@
       },
       {
        "text": "$\\mathrm{SNR}=6{,}02\\,n+1{,}76$ dB",
-       "why": "Ez a **szinuszos** jelé ($c=\\sqrt2$). A hallgatói megoldás is ezzel számolt: itt véletlenül ugyanaz a bitszám jön ki, de más számokkal egy bit eltérést okozhat."
+       "why": "Ez a **szinuszos** jelé ($c=\\sqrt2$). Itt véletlenül ugyanaz a bitszám jön ki, de más számokkal egy bit eltérést okozhat."
       },
       {
        "text": "$\\mathrm{SNR}=6{,}02\\,n+4{,}77+20\\lg c$ dB",
@@ -863,7 +863,7 @@
       },
       {
        "text": "$\\mathrm{SNR}=20\\lg(2^n)$ dB, a csúcstényező nem számít",
-       "why": "A csúcstényező számít: ugyanazon csúcsérték mellett a teljesítmény $1/c^2$-tel arányos. Itt csak az a véletlen, hogy $c=\\sqrt3$-nál a korrekció éppen 0."
+       "why": "A csúcstényező számít: ugyanazon csúcsérték mellett a teljesítmény $1/c^2$-tel arányos."
       }
      ]
     },
@@ -1387,7 +1387,7 @@
    },
    {
     "id": "c_set",
-    "prompt": "c) Sorold fel a hasznos sávba (0,3…3,4 kHz) eső álképeket az $n=1$ és $n=2$ körüli másolatokból (kHz-ben, vesszővel és szóközzel elválasztva, pl. „0,8, 1,6, …”)!",
+    "prompt": "c) Mely álképek esnek a hasznos sávba (0,3…3,4 kHz) az $n=1$ és $n=2$ körüli másolatokból? (kHz)",
     "hints": [
      "$n=1$: $8-7{,}2$ és $10{,}8-8$.",
      "$n=2$: $16-14{,}4$ és $18-16$."
@@ -1397,45 +1397,31 @@
      "options": [
       {
        "text": "0,8",
-       "correct": true,
-       "accept": [
-        "0,8",
-        "0,8 kHz",
-        "0.8"
-       ]
+       "correct": true
+      },
+      {
+       "text": "1,2",
+       "why": "Ez a 25,2 kHz-es felharmonikusból, az $n=3$ körüli másolatból jönne."
       },
       {
        "text": "1,6",
-       "correct": true,
-       "accept": [
-        "1,6",
-        "1,6 kHz",
-        "1.6"
-       ]
+       "correct": true
       },
       {
        "text": "2,0",
-       "correct": true,
-       "accept": [
-        "2,0",
-        "2",
-        "2 kHz",
-        "2,0 kHz",
-        "2.0"
-       ]
+       "correct": true
+      },
+      {
+       "text": "2,4",
+       "why": "Ez a 21,6 kHz-es felharmonikusból, az $n=3$ körüli másolatból jönne."
       },
       {
        "text": "2,8",
-       "correct": true,
-       "accept": [
-        "2,8",
-        "2,8 kHz",
-        "2.8"
-       ]
+       "correct": true
       }
      ]
     },
-    "explain": "| felharmonikus | álkép |\n|---|---|\n| 7,2 kHz ($k=2$) | $8-7{,}2=0{,}8$ kHz |\n| 10,8 kHz ($k=3$) | $10{,}8-8=2{,}8$ kHz |\n| 14,4 kHz ($k=4$) | $16-14{,}4=1{,}6$ kHz |\n| 18 kHz ($k=5$) | $18-16=2{,}0$ kHz |\n\nA források csak a 0,8 és 2,8 kHz-et említik; a $2f_s$ körüli 1,6 és 2,0 kHz is a sávba esik (kiegészítés)."
+    "explain": "| felharmonikus | álkép |\n|---|---|\n| 7,2 kHz ($k=2$) | $8-7{,}2=0{,}8$ kHz |\n| 10,8 kHz ($k=3$) | $10{,}8-8=2{,}8$ kHz |\n| 14,4 kHz ($k=4$) | $16-14{,}4=1{,}6$ kHz |\n| 18 kHz ($k=5$) | $18-16=2{,}0$ kHz |\n\nA $2f_s$ körüli 1,6 és 2,0 kHz is a sávba esik."
    }
   ],
   "summary": "- a) $U_{6{,}2}=2\\cdot0{,}01=20$ mV (a 40 dB amplitúdóban 0,01).\n- b) $n\\cdot8\\pm1{,}8$ kHz: 1,8 (2 V); 6,2; 9,8; 14,2; 17,8; … (20 mV).\n- c) Egyenirányítva $f_0=3{,}6$ kHz; a sávba eső álképek: 0,8; 1,6; 2,0; 2,8 kHz.\n\n**Csapdák:** $10\\lg$ amplitúdóra ($10^{-4}$); az egyenirányított jel alapfrekvenciája kétszeres.",
@@ -1541,7 +1527,7 @@
    },
    {
     "id": "b_u2",
-    "prompt": "b) Mekkora a feszültségnégyzet-sűrűség mV²/kHz-ben? (csak a számot írd)",
+    "prompt": "b) Mekkora a feszültségnégyzet-sűrűség mV²/kHz-ben?",
     "hints": [
      "$P=U^2/R$, ezért $s_0'=R\\cdot s_0$.",
      "$50\\cdot25\\cdot10^{-9}\\ \\mathrm{V^2/Hz}$, majd váltsd mV²/kHz-re."
@@ -1663,7 +1649,7 @@
   ],
   "origin": "TK 2.4 · Tankönyv 2. fejezet, 4. feladat · Vizsga 2016.01.05/1, régi jegyzet F12",
   "statement": "Egy jelnek $45$ és $75$ kHz között vannak komponensei.\n\n- a) Mekkora legyen $f_s$, ha aluláteresztő szűrővel állítjuk vissza?\n- b) Sáváteresztő szűrő esetén mekkora lehet?\n- c) Mekkora a legkisebb $f_s$?",
-  "start": "A jel 30 kHz széles, de magasan van: **sáváteresztő** jel.\n\n- Számold ki $B=f_H-f_L$-t és $k_{\\max}=\\lfloor f_H/B\\rfloor$-t (a Nyquist-zónák száma).\n- Minden $k$-ra: $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$. A $k=1$ a közönséges aluláteresztős eset.\n- c) A legnagyobb $k$-hoz tartozó tartomány alsó széle a legkisebb $f_s$. Ne higgy a $2B$-nek, ha $f_H/B$ nem egész!",
+  "start": "A jel 30 kHz széles, de magasan van: **sáváteresztő** jel.\n\n- Számold ki $B=f_H-f_L$-t és $k_{\\max}=\\lfloor f_H/B\\rfloor$-t (a Nyquist-zónák száma).\n- Minden $k$-ra az a feltétel, hogy a teljes jel a $k$-adik, $f_s/2$ széles zónába essen. A $k=1$ a közönséges aluláteresztős eset.\n- c) A legnagyobb $k$-hoz tartozó tartomány alsó széle a legkisebb $f_s$. Ne higgy a $2B$-nek, ha $f_H/B$ nem egész!",
   "steps": [
    {
     "id": "a",
@@ -1691,7 +1677,7 @@
    },
    {
     "id": "kmax",
-    "prompt": "b) Mekkora $k_{\\max}=\\lfloor f_H/B\\rfloor$?",
+    "prompt": "b) Legfeljebb hányadik Nyquist-zónába eshet a teljes jel ($k_{\\max}$)?",
     "hints": [
      "$B=75-45=30$ kHz.",
      "$\\lfloor75/30\\rfloor=\\lfloor2{,}5\\rfloor$"
@@ -1724,7 +1710,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "b) Írd fel a $k$-adik zóna **alsó** határát $f_H$-val és $k$-val!",
+    "prompt": "b) Írd fel a $k$-adik zónához tartozó mintavételi tartomány **alsó** határát $f_H$-val és $k$-val!",
     "hints": [
      "A jel teljes sávja a $k$-adik zónában van: $f_H\\le k\\,f_s/2$."
     ],
@@ -1785,7 +1771,7 @@
       "msg": "Kimaradt a 2-es szorzó: $2f_L/(k-1)=90$ kHz."
      }
     ],
-    "explain": "**Képlet:** $f_{s,\\max}=\\dfrac{2f_L}{k-1}$\n\n**Behelyettesítés:** $f_L\\mapsto45\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\max}=90$ kHz, tehát $75\\le f_s\\le90$ kHz.\n\nAz alsó határ $2f_H/k=150/2=75$ kHz."
+    "explain": "**Képlet:** $f_{s,\\max}=\\dfrac{2f_L}{k-1}$\n\n**Behelyettesítés:** $f_L\\mapsto45\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\max}=90$ kHz, tehát $k=2$-nél $f_s\\le90$ kHz."
    },
    {
     "id": "c",
@@ -1961,7 +1947,7 @@
    },
    {
     "id": "c_kepl",
-    "prompt": "c) Írd fel a szükséges bitszám alsó korlátját a kért jel-zaj viszonnyal ($S$, dB-ben, írd `S`-ként), ha $10\\lg(f_s/2B)=0$ és $C=\\sqrt2$!",
+    "prompt": "c) Írd fel a szükséges bitszám alsó korlátját a kért jel-zaj viszonnyal ($S$, dB-ben), ha $10\\lg(f_s/2B)=0$ és $C=\\sqrt2$!",
     "hints": [
      "$1{,}76+6{,}02\\,n\\ge S$"
     ],
@@ -2051,7 +2037,7 @@
   ],
   "origin": "TK 2.7 · Tankönyv 2. fejezet, 7. feladat · Koma gyak6/4, 5-ösöm 3. fejezet",
   "statement": "A láncban ideális aluláteresztő bemenő ($f_{AA}$) és visszaállító ($f_R$) szűrő van, a sávszélességük nem egyezik. A bemenetre $1$ kHz-es szimmetrikus négyszögjelet adunk. A kimeneten csak $1$, $3$, $7$ és $9$ kHz-es komponensek jelennek meg.\n\n- a) Mekkora lehet a két szűrő sávszélessége?\n- b) Mekkora a mintavételi frekvencia?",
-  "start": "Visszafelé kell következtetni: mi van a bemeneten, mi hiányzik a kimeneten?\n\n- A szimmetrikus négyszögjelnek csak **páratlan** felharmonikusai vannak: 1, 3, 5, 7, 9, … kHz.\n- Az 5 kHz hiányzik → a bemenő szűrő 5 kHz alatt vág. Akkor a 7 és a 9 csak **álkép** lehet.\n- Keresd meg azt az $f_s$-t, amelyre $f_s-3$ és $f_s-1$ éppen 7 és 9, majd a visszaállító szűrő határát.",
+  "start": "Visszafelé kell következtetni: mi van a bemeneten, mi hiányzik a kimeneten?\n\n- Írd fel, milyen felharmonikusai vannak a szimmetrikus négyszögjelnek.\n- Vesd össze a kimenettel. Ami hiányzik, azt a bemenő szűrő vágta le. Ami nem juthatott át a szűrőn, és mégis ott van, csak **álkép** lehet.\n- Keresd meg azt az $f_s$-t, amelynél az álképek éppen a kimeneten látott frekvenciákra esnek, majd a visszaállító szűrő határát.",
   "steps": [
    {
     "id": "harm",
@@ -2080,7 +2066,7 @@
    },
    {
     "id": "atjut",
-    "prompt": "a) Mely bemenő felharmonikusok jutnak át a bemenő szűrőn? (kHz-ben, vesszővel)",
+    "prompt": "a) Mely bemenő felharmonikusok jutnak át a bemenő szűrőn? (kHz)",
     "hints": [
      "Az 5 kHz a kimeneten nincs ott, pedig 5 kHz-es álkép sem tűnhetne el egy ideális aluláteresztőn, ha átjutott volna."
     ],
@@ -2089,23 +2075,24 @@
      "options": [
       {
        "text": "1",
-       "correct": true,
-       "accept": [
-        "1",
-        "1 kHz"
-       ]
+       "correct": true
       },
       {
        "text": "3",
-       "correct": true,
-       "accept": [
-        "3",
-        "3 kHz"
-       ]
+       "correct": true
+      },
+      {
+       "text": "5"
+      },
+      {
+       "text": "7"
+      },
+      {
+       "text": "9"
       }
      ]
     },
-    "explain": "Csak az 1 és a 3 kHz jut át: az 5 kHz hiányzik, tehát $3<f_{AA}<5$ kHz. A 7 és 9 kHz ezért nem lehet a négyszög saját felharmonikusa."
+    "explain": "Csak az 1 és a 3 kHz jut át: az 5 kHz hiányzik a kimenetről. A 7 és 9 kHz ezért nem lehet a négyszög saját felharmonikusa."
    },
    {
     "id": "faa",
@@ -2239,7 +2226,7 @@
    },
    {
     "id": "k",
-    "prompt": "b) Melyik a legnagyobb szóba jöhető $k$ ($k_{\\max}$)?",
+    "prompt": "b) Legfeljebb hányadik Nyquist-zónába eshet a teljes jel ($k_{\\max}$)?",
     "hints": [
      "$k_{\\max}=\\lfloor f_H/(f_H-f_L)\\rfloor=\\lfloor10B/3B\\rfloor$"
     ],
@@ -2429,7 +2416,7 @@
   "steps": [
    {
     "id": "k",
-    "prompt": "a) Mekkora $k_{\\max}$?",
+    "prompt": "a) Legfeljebb hányadik Nyquist-zónába eshet a teljes jel ($k_{\\max}$)?",
     "hints": [
      "$B=25-19=6$ kHz; $\\lfloor25/6\\rfloor$"
     ],
@@ -2780,10 +2767,10 @@
        ],
        "display": "igen"
       },
-      "msg": "A mintavétel rendben van, de a 4 kHz feletti hangösszetevők elvesznek, és a kvantálási zaj sem tűnik el soha."
+      "msg": "Nézd végig a láncot: szűrés, mintavétel, kvantálás. Bármelyik fokozat visszafordíthatatlanul elvehet a jelből."
      }
     ],
-    "explain": "Nem tökéletes: a 4 kHz-es sávkorlát a beszéd magasabb összetevőit levágja (az érthetőséghez elég), és a kvantálási zaj mindig ott van."
+    "explain": "Nem tökéletes: a lánc az eredeti hangból visszafordíthatatlanul veszít."
    },
    {
     "id": "b",
@@ -2799,7 +2786,7 @@
        "correct": true
       },
       {
-       "text": "Az átlapolódás, mert $f_s<2\\cdot4{,}5$ kHz",
+       "text": "Az átlapolódás, mert $f_s$ túl közel van $2\\cdot4$ kHz-hez",
        "why": "A jel 4 kHz-re van szűrve, és $9>2\\cdot4$: nincs átlapolódás."
       },
       {
@@ -2807,8 +2794,8 @@
        "why": "A több bit kisebb zajt ad, nem torzít."
       },
       {
-       "text": "Semmi, a felvétel tökéletes",
-       "why": "A 4 kHz feletti összetevők elvesznek, és a kvantálási zaj sosem nulla."
+       "text": "Csak a sávkorlát, a 14 bites kvantálás hibátlan",
+       "why": "A kvantálás mindig kerekít, ezért a zaja 14 bitnél is megmarad."
       }
      ]
     },
@@ -2869,7 +2856,7 @@
       "msg": "Ez egy bit. Hat bitet hagyunk el: $6\\cdot6{,}02$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\mathrm{SNR}=6{,}02\\cdot\\Delta n$\n\n**Behelyettesítés:** $\\Delta n\\mapsto6$\n\n**Számolva:** $\\Delta\\mathrm{SNR}=6\\cdot6{,}02\\approx36$ dB, azaz $2^{12}=4096\\approx4000$-szeres zajteljesítmény: hallható sistergés."
+    "explain": "**Képlet:** $\\Delta\\mathrm{SNR}=6{,}02\\cdot\\Delta n$\n\n**Behelyettesítés:** $\\Delta n\\mapsto6$\n\n**Számolva:** $\\Delta\\mathrm{SNR}=6\\cdot6{,}02\\approx36$ dB."
    },
    {
     "id": "d_x",
@@ -3000,48 +2987,6 @@
     "explain": "**Képlet:** $f_k=k\\cdot f_\\mathrm{be}$\n\n**Behelyettesítés:** $k\\mapsto3$, $f_\\mathrm{be}\\mapsto1{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $f_k=3\\cdot1{,}5=4{,}5$ kHz\n\nA harmadik felharmonikus az $f_s/2=4$ kHz fölött van, álképe $8-4{,}5=3{,}5$ kHz. **Igen**, a túlvezérlés megmagyarázza."
    },
    {
-    "id": "a_ig",
-    "prompt": "a) Magyarázható-e tehát a jelenség túlvezérléssel? (igen / nem)",
-    "hints": [
-     "Az előző lépésben megtaláltad a forrást."
-    ],
-    "answer": {
-     "kind": "term",
-     "accept": [
-      "igen",
-      "i",
-      "yes",
-      "y",
-      "van",
-      "alkalmas",
-      "lehet",
-      "igaz",
-      "létezik"
-     ],
-     "display": "igen"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "nem",
-        "n",
-        "no",
-        "nincs",
-        "nem alkalmas",
-        "nem lehet",
-        "hamis",
-        "nem létezik"
-       ],
-       "display": "nem"
-      },
-      "msg": "A 3,5 kHz épp a vágás keltette 4,5 kHz-es harmadik felharmonikus álképe."
-     }
-    ],
-    "explain": "Igen: a 4,5 kHz-es harmadik felharmonikus a bemenő szűrőn részben átjut, és $8-4{,}5=3{,}5$ kHz-re lapolódik."
-   },
-   {
     "id": "b_75",
     "prompt": "b) A 7,5 kHz-es felharmonikus álképe hova esik?",
     "hints": [
@@ -3063,7 +3008,7 @@
       "msg": "Ez $8+7{,}5$, a szűrő levágja. A 4 kHz alatti álkép $8-7{,}5$."
      }
     ],
-    "explain": "**Képlet:** $f_a=f_s-f_k$\n\n**Behelyettesítés:** $f_s\\mapsto8\\ \\mathrm{kHz}$, $f_k\\mapsto7{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $f_a=8-7{,}5=0{,}5$ kHz.\n\nHasonlóan: $10{,}5-8=2{,}5$ kHz, a magasabbak ($16-13{,}5=2{,}5$, $|16-16{,}5|=0{,}5$) ugyanezekre esnek."
+    "explain": "**Képlet:** $f_a=f_s-f_k$\n\n**Behelyettesítés:** $f_s\\mapsto8\\ \\mathrm{kHz}$, $f_k\\mapsto7{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $f_a=8-7{,}5=0{,}5$ kHz."
    },
    {
     "id": "b_105",
@@ -3100,7 +3045,7 @@
    },
    {
     "id": "b_set",
-    "prompt": "b) Sorold fel az összes 4 kHz alatti kimenő frekvenciát (kHz-ben, vesszővel és szóközzel, pl. „0,5, 1,5, …”)!",
+    "prompt": "b) Mely 4 kHz alatti frekvenciák jelennek meg a kimeneten? (kHz)",
     "hints": [
      "$n\\cdot8\\pm(2k+1)\\cdot1{,}5$: $8-4{,}5$, $8-7{,}5$, $10{,}5-8$, és ne felejtsd az eredetit."
     ],
@@ -3109,39 +3054,28 @@
      "options": [
       {
        "text": "0,5",
-       "correct": true,
-       "accept": [
-        "0,5",
-        "0,5 kHz",
-        "0.5"
-       ]
+       "correct": true
+      },
+      {
+       "text": "1,0"
       },
       {
        "text": "1,5",
-       "correct": true,
-       "accept": [
-        "1,5",
-        "1,5 kHz",
-        "1.5"
-       ]
+       "correct": true
+      },
+      {
+       "text": "2,0"
       },
       {
        "text": "2,5",
-       "correct": true,
-       "accept": [
-        "2,5",
-        "2,5 kHz",
-        "2.5"
-       ]
+       "correct": true
+      },
+      {
+       "text": "3,0"
       },
       {
        "text": "3,5",
-       "correct": true,
-       "accept": [
-        "3,5",
-        "3,5 kHz",
-        "3.5"
-       ]
+       "correct": true
       }
      ]
     },
@@ -3167,7 +3101,7 @@
   ],
   "origin": "TK 2.13 · Tankönyv 2. fejezet, 13. feladat · ALL-IN 92…93. oldal",
   "statement": "Egy $8$ kHz-es digitális rendszer a 2 V-os 1,5 kHz-es jelet amplitúdóhelyesen továbbítja. Az elő- és a visszaállító szűrő 4 kHz sávhatárú aluláteresztő, a zárótartományban 40 dB csillapítással.\n\n- a) Mi jelenik meg a kimeneten 3,5 kHz-es, 2 V-os bemenetre?\n- b) Milyen 2 mV-nál nagyobb komponensek várhatók, ha a bemenet 1, 3 és 5 kHz-es, egyenként 2 V-os?\n- c) Mi változik b)-hez képest 1,5 és 3 kHz-es bemenetnél, ha az előszűrőt elhagyjuk?",
-  "start": "A 40 dB amplitúdóban 0,01-es szorzó: ami egyszer esik a zárótartományba, 20 mV lesz, ami kétszer, 0,2 mV.\n\n- Minden komponensre: előszűrő az **eredeti** frekvencián → $n\\cdot8\\pm f$ másolatok → utószűrő az **új** frekvencián.\n- b) Az 5 kHz-es bemenet a zárótartományban van – nézd meg, hova esik az álképe, és mi történik a saját vonalával.\n- c) Átlapolódás csak 4 kHz feletti bemenetből lehet.",
+  "start": "A 40 dB amplitúdóban 0,01-es szorzó. Annyiszor szorozz vele, ahányszor az összetevő egy szűrő zárótartományába esik.\n\n- Minden komponensre: előszűrő az **eredeti** frekvencián → $n\\cdot8\\pm f$ másolatok → utószűrő az **új** frekvencián.\n- b) Az 5 kHz-es bemenet a zárótartományban van. Nézd meg, hova esik az álképe, és mi történik a saját vonalával.\n- c) Átlapolódás csak 4 kHz feletti bemenetből lehet.",
   "steps": [
    {
     "id": "a_f",
@@ -3376,7 +3310,7 @@
   ],
   "origin": "TK 2.14 · Tankönyv 2. fejezet, 14. feladat · ALL-IN 18. oldal, ai2016_01_05_1",
   "statement": "Egy jelet, amelynek 45 kHz és 75 kHz között vannak komponensei, közvetlenül digitálissá kell alakítani és úgy továbbítani.\n\n- a) Mekkora legyen a mintavételi frekvencia aluláteresztő szűrővel?\n- b) Sávszűrő esetén?\n- c) A legkisebb mintavételi frekvenciával rajzolja fel a spektrumképet!",
-  "start": "A jel nem 0-tól indul, hanem 45 kHz-től: ez **sáváteresztő** jel, ezért aluláteresztő és sávszűrős visszaállításnál más-más mintavételi frekvencia jó.\n\n- Először a sávszélességet és a szóba jöhető Nyquist-zónák számát ($k_{\\max}=\\lfloor f_H/B\\rfloor$) határozd meg.\n- a) $k=1$: a szokásos Nyquist-feltétel a legnagyobb frekvenciára.\n- b) $k=2$: a sáváteresztő képlet, $2f_H/k\\le f_s\\le2f_L/(k-1)$.\n- c) A b)-beli legkisebb $f_s$-sel írd fel a képek helyét: $n f_s\\pm(f_L\\ldots f_H)$.",
+  "start": "A jel nem 0-tól indul, hanem 45 kHz-től: ez **sáváteresztő** jel, ezért aluláteresztő és sávszűrős visszaállításnál más-más mintavételi frekvencia jó.\n\n- Először a sávszélességet és a szóba jöhető Nyquist-zónák számát ($k_{\\max}=\\lfloor f_H/B\\rfloor$) határozd meg.\n- a) $k=1$: a szokásos Nyquist-feltétel a legnagyobb frekvenciára.\n- b) $k=2$: a teljes jel a 2., $f_s/2$ széles zónába essen. Ebből jön az alsó és a felső határ.\n- c) A b)-beli legkisebb $f_s$-sel írd fel a képek helyét: $n f_s\\pm(f_L\\ldots f_H)$.",
   "steps": [
    {
     "id": "B",
@@ -3576,7 +3510,7 @@
       },
       {
        "text": "0…30 és 105…120 kHz",
-       "why": "A példatár régi, hibás változata írta így. $n=2$-re $150-(45\\ldots75)=75\\ldots105$ kHz, $n=1$-re $75+(45\\ldots75)=120\\ldots150$ kHz."
+       "why": "$n=2$-re $150-(45\\ldots75)=75\\ldots105$ kHz, $n=1$-re $75+(45\\ldots75)=120\\ldots150$ kHz."
       },
       {
        "text": "30…60, 90…120 és 120…150 kHz",
@@ -3612,8 +3546,8 @@
    "ik-mintavetel"
   ],
   "origin": "TK 2.15 · Tankönyv 2. fejezet, 15. feladat · ALL-IN 55…56., 80…81., 93., 94., 97. oldal (ai2014_12_15_4 és változatai)",
-  "statement": "Egyenletes kvantálót kell tervezni, amellyel egy valós jel közvetlenül digitálissá alakítható. A jel 60 és 108 kHz között tartalmaz komponenseket.\n\n- a) Mik a büntetlenül választható mintavételi frekvenciák?\n- b) Milyen szűrők kellenek az egyes tartományokban?\n- c) Válasszunk célszerű mintavételi frekvenciát, és rajzoljuk fel a mintasorozat spektrumát!\n\n(A gyűjtemény egyik változatában a jel csúcstényezője $\\sqrt6$.)",
-  "start": "Sáváteresztő jel: 0 és 60 kHz között nincs összetevő, ezért a képek oda is eshetnek, és 216 kHz alatt is lehet jó $f_s$.\n\n- a) $B$ és $k_{\\max}=\\lfloor f_H/B\\rfloor$, majd minden $k$-ra $2f_H/k\\le f_s\\le2f_L/(k-1)$.\n- b) Gondold végig, hova esik az első kép az egyes tartományokban: ebből derül ki, elég-e az aluláteresztő.\n- c) A $k=2$-es tartomány **közepét** érdemes választani, hogy mindkét oldalon legyen tartalék; ezzel írd fel a képek helyét.",
+  "statement": "Egyenletes kvantálót kell tervezni, amellyel egy valós jel közvetlenül digitálissá alakítható. A jel 60 és 108 kHz között tartalmaz komponenseket.\n\n- a) Mik a büntetlenül választható mintavételi frekvenciák?\n- b) Milyen szűrők kellenek az egyes tartományokban?\n- c) Válasszunk célszerű mintavételi frekvenciát, és rajzoljuk fel a mintasorozat spektrumát!",
+  "start": "Sáváteresztő jel: 0 és 60 kHz között nincs összetevő, ezért a képek oda is eshetnek, és $2f_H$ alatt is lehet jó $f_s$.\n\n- a) $B$ és $k_{\\max}=\\lfloor f_H/B\\rfloor$, majd minden $k$-ra $2f_H/k\\le f_s\\le2f_L/(k-1)$.\n- b) Gondold végig, hova esik az első kép az egyes tartományokban: ebből derül ki, elég-e az aluláteresztő.\n- c) A $k=2$-es tartomány **közepét** érdemes választani, hogy mindkét oldalon legyen tartalék; ezzel írd fel a képek helyét.",
   "steps": [
    {
     "id": "kmax",
@@ -3711,8 +3645,8 @@
        "why": "Sáváteresztő jelnél $2f_H$ alatt is lehet jó $f_s$ (pl. 108…120 kHz). A baj az, hogy 96 kHz egyik zónatartományba sem esik."
       },
       {
-       "text": "Választható, mert $f_s\\ge2B$ mindig elegendő",
-       "why": "A $2B$ nem elégséges feltétel: 96 kHz-nél a $96+\\ldots$ képek belelógnak a jelbe ($192-108=84$ kHz < 108 kHz)."
+       "text": "Mert 96 kHz-nél a jel teljes egészében a 3. Nyquist-zónába esne",
+       "why": "A 3. zóna ekkor 96…144 kHz lenne. A 60…108 kHz-es jel két zónára lóg át, éppen ez a baj."
       }
      ]
     },
@@ -3722,7 +3656,7 @@
     "id": "szuro",
     "prompt": "b) Milyen elő- és utószűrő kell a $108\\ldots120$ kHz-es tartományban?",
     "hints": [
-     "$f_s=114$ kHz-nél hova esik az első kép? $114-(60\\ldots108)$"
+     "Hova esik az első kép, $f_s-(60\\ldots108)$ kHz? Melyik szűrő engedné át?"
     ],
     "answer": {
      "kind": "choice",
@@ -3733,11 +3667,11 @@
       },
       {
        "text": "Mindkettő 108 kHz-es aluláteresztő",
-       "why": "Az alapsávban (6…54 kHz) is lesz kép, ezt egy aluláteresztő utószűrő átengedné. Aluláteresztő csak $f_s\\ge216$ kHz-nél elég."
+       "why": "Az alapsávban is lesz kép, ezt egy aluláteresztő utószűrő átengedné. Aluláteresztő csak $f_s\\ge216$ kHz-nél elég."
       },
       {
-       "text": "Mindkettő $f_s/2=57$ kHz-es aluláteresztő",
-       "why": "Ez a hasznos 60…108 kHz-es jelet vágná le, és a 6…54 kHz-es képet engedné át."
+       "text": "Mindkettő $f_s/2$ határú aluláteresztő",
+       "why": "Ez a hasznos 60…108 kHz-es jelet vágná le, és az alapsávi képet engedné át."
       },
       {
        "text": "Előszűrő nem kell, utószűrőnek sávszűrő",
@@ -3745,7 +3679,7 @@
       }
      ]
     },
-    "explain": "$k=1$ ($f_s\\ge216$ kHz): elő- és utószűrő is 108 kHz-es aluláteresztő. $k=2$ ($108\\ldots120$ kHz): mindkettő 60…108 kHz-es sávszűrő, mert az alapsávban (6…54 kHz) is lesz kép."
+    "explain": "$k=1$ ($f_s\\ge216$ kHz): elő- és utószűrő is 108 kHz-es aluláteresztő. $k=2$ ($108\\ldots120$ kHz): mindkettő 60…108 kHz-es sávszűrő, mert az alapsávban is lesz kép."
    },
    {
     "id": "fs_valaszt",
@@ -3856,7 +3790,7 @@
   ],
   "origin": "TK 2.16 · Tankönyv 2. fejezet, 16. feladat · ALL-IN 56…57., 81…82., 94…95. oldal; 5-ösöm 13. oldal (5o_13_2, 5o_13_3)",
   "statement": "Egyenletes kvantálót, illetve mintavevőt kell tervezni, amellyel egy 60 és 108 kHz között komponenseket tartalmazó valós jel közvetlenül digitálissá alakítható.\n\n- a) A jel $\\sqrt3$ csúcstényezőjű (háromszög alakú), teljes kivezérlésű, és a visszaállítás után legalább 70 dB legyen a jel-zaj viszony. Hány bites kvantáló kell?\n- b) Szinuszos jelre, 70 dB-es jel-zaj viszonyhoz: minden választható mintavételi tartományhoz adja meg a szükséges bitszámot!\n- c) A jel csúcstényezője $\\sqrt6$, a mintavételi frekvencia 432 kHz, és legalább 60 dB-es jel-zaj viszony kell. Hány bites egyenletes kvantáló kell?",
-  "start": "A kvantálási jel-zaj viszony három tagból áll (dB-ben összeadva):\n\n- $6{,}02\\,n$ (bitenként 6 dB),\n- a csúcstényező korrekciója: $10\\lg(3/C^2)$ (szinuszra 1,76 dB, $\\sqrt3$-ra 0 dB),\n- a túlmintavételezési nyereség: $10\\lg\\dfrac{f_s}{2B_z}$, ahol $B_z$ a visszaállító szűrő szélessége (ennyi zajt enged át).\n\nA választható $f_s$-ek (előző feladat): $108\\ldots120$ kHz sávszűrővel, vagy $f_s\\ge216$ kHz. Mindig a legrosszabb esetre számolj, oldd meg $n$-re, és kerekíts **felfelé**. A c)-ben a 60 dB teljesítményarány: $10^{6}$.",
+  "start": "A kvantálási jel-zaj viszony három tagból áll (dB-ben összeadva):\n\n- $6{,}02\\,n$ (bitenként 6 dB),\n- a csúcstényező korrekciója: $10\\lg(3/C^2)$,\n- a túlmintavételezési nyereség: $10\\lg\\dfrac{f_s}{2B_z}$, ahol $B_z$ a visszaállító szűrő szélessége (ennyi zajt enged át).\n\nA választható $f_s$-ek: $108\\ldots120$ kHz sávszűrővel, vagy $f_s\\ge216$ kHz. Mindig a legrosszabb esetre számolj, oldd meg $n$-re, és kerekíts **felfelé**. A c)-ben vigyázz: a jel-zaj viszony teljesítményarány.",
   "steps": [
    {
     "id": "a_korr",
@@ -4049,7 +3983,7 @@
        "value": 1000,
        "unit": ""
       },
-      "msg": "Ez $10^{60/20}$, feszültségarány. Az SNR teljesítményarány, $10^{60/10}=10^6$. (A gyűjtemény egyik megjegyzése is ezt rontotta el.)"
+      "msg": "Ez $10^{60/20}$, feszültségarány. Az SNR teljesítményarány, $10^{60/10}=10^6$."
      }
     ],
     "explain": "**Képlet:** $\\mathrm{SNR}=10^{\\mathrm{SNR_{dB}}/10}$\n\n**Behelyettesítés:** $\\mathrm{SNR_{dB}}\\mapsto60\\ \\mathrm{dB}$\n\n**Számolva:** $10^6$"
@@ -4115,7 +4049,7 @@
        "value": 8,
        "unit": "bit"
       },
-      "msg": "A gyűjtemény kézírása is 8-at ad, de ez hibás: $\\log_4 444\\,444=9{,}38$, felfelé kerekítve 10."
+      "msg": "A 8 bit kevés: $\\log_4 444\\,444=9{,}38$, felfelé kerekítve 10."
      },
      {
       "when": {
@@ -4410,7 +4344,7 @@
        ],
        "display": "igen"
       },
-      "msg": "A gyűjtemény is ezt írja, de hibásan: pontosan $f_s=2f$-nél a minták a nullátmenetekre is eshetnek, ezért az eredmény a fázistól függ."
+      "msg": "Pontosan $f_s=2f$-nél a minták a nullátmenetekre is eshetnek, ezért az eredmény a fázistól függ."
      }
     ],
     "explain": "Nem biztosan: $f_s=2f$-nél a minták a kezdőfázistól függnek, $\\varphi=0$-nál mind nullák. A tétel szigorú egyenlőtlenséget kíván."
@@ -4480,7 +4414,7 @@
       "msg": "$11{,}3\\ \\mathrm{kHz}>2\\cdot4\\ \\mathrm{kHz}$: a mintavételi tétel teljesül."
      }
     ],
-    "explain": "Igen: $f_{s2}=11{,}3\\ \\mathrm{kHz}>2f=8\\ \\mathrm{kHz}$. (A gyűjtemény indoklásában az „$f_{s2}>2f_{s1}$” elírás, helyesen $f_{s2}>2f$.)"
+    "explain": "Igen: $f_{s2}=11{,}3\\ \\mathrm{kHz}>2f=8\\ \\mathrm{kHz}$."
    }
   ],
   "summary": "| $T$ | $f_s$ | visszaállítható? |\n|---|---|---|\n| 125 µs | 8 kHz $=2f$ | nem biztosan (fázisfüggő) |\n| 88,4 µs | 11,3 kHz $>2f$ | igen |\n\n**Csapda:** pontosan $f_s=2f$-nél a minták a nullátmenetekre is eshetnek.",
@@ -4883,7 +4817,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Az előszűrő 9,5 kHz-es csillapítását (vagy nagyobb $f_s$-t)",
+       "text": "Az előszűrő 9,5 kHz-es csillapítását növelném",
        "correct": true
       },
       {
@@ -4900,7 +4834,7 @@
       }
      ]
     },
-    "explain": "Az átlapolódást csak a mintavétel előtt lehet megakadályozni: meredekebb előszűrő (nagyobb csillapítás 9,5 kHz-en), vagy nagyobb $f_s$, hogy a 9,5 kHz képe ne essen a sávba. A gyűjtemény is ezt adja."
+    "explain": "Az átlapolódást csak a mintavétel előtt lehet megakadályozni: meredekebb előszűrő (nagyobb csillapítás 9,5 kHz-en), vagy nagyobb $f_s$, hogy a 9,5 kHz képe ne essen a sávba."
    }
   ],
   "summary": "| mennyiség | érték |\n|---|---|\n| $H_\\text{utó}(9{,}5)$ | 0,01 |\n| $H_\\text{elő}(9{,}5)$ | 0,02 |\n| b) $U_{9{,}5\\,\\mathrm{kHz}}$ | 0,4 mV |\n| c) | előszűrő (vagy nagyobb $f_s$) |\n\n**Csapda:** az átlapolódott vonalat az utószűrő nem tudja megkülönböztetni a hasznos jeltől, ezen csak az előszűrő segít.",
@@ -4942,7 +4876,7 @@
       },
       {
        "text": "Nem, mert 9 kHz-nél átlapolódás lép fel",
-       "why": "Átlapolódás nincs, mert $9>2\\cdot4$ kHz, és a 4 kHz-es ideális szűrő levág minden mást. (A javító ezért pontot vont le.)"
+       "why": "Átlapolódás nincs, mert $9>2\\cdot4$ kHz, és a 4 kHz-es ideális szűrő levág minden mást."
       },
       {
        "text": "Igen, mert teljesül a mintavételi tétel",
@@ -4950,7 +4884,7 @@
       },
       {
        "text": "Nem, mert a D/A utáni szűrés torzít",
-       "why": "A D/A utáni szűrés nem oka a hibának (a javító ezért is pontot vont le). Az okok: a levágott 4 kHz feletti sáv és a kvantálási zaj."
+       "why": "A D/A utáni szűrés nem oka a hibának. Az okok: a levágott 4 kHz feletti sáv és a kvantálási zaj."
       }
      ]
     },
@@ -5108,7 +5042,7 @@
    "ik-mintavetel"
   ],
   "origin": "TK 2.22 · Tankönyv 2. fejezet, 22. feladat · ALL-IN 97. oldal, aiD_2_13",
-  "statement": "Egy jel 70 és 100 kHz között tartalmaz komponenseket. Milyen mintavételi frekvenciák választhatók aluláteresztő, illetve sáváteresztő visszaállító szűrővel?\n\n*A gyűjteményben csak a megoldás szerepel, a feladat szövegét a megoldásból rekonstruálták.*",
+  "statement": "Egy jel 70 és 100 kHz között tartalmaz komponenseket. Milyen mintavételi frekvenciák választhatók aluláteresztő, illetve sáváteresztő visszaállító szűrővel?",
   "start": "Sáváteresztő jel ($f_L=70$, $f_H=100$ kHz). Számold ki a sávszélességet és a szóba jöhető zónák számát, $k_{\\max}=\\lfloor f_H/B\\rfloor$. Minden $k$-ra: $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$. A $k=1$ az aluláteresztős eset, a többi sávszűrőt igényel.",
   "steps": [
    {
@@ -5188,7 +5122,7 @@
     "id": "k2_felso",
     "prompt": "$k=2$: és a felső határa?",
     "hints": [
-     "$2f_L/(k-1)=140/1$"
+     "A felső határ $2f_L/(k-1)$. Helyettesítsd be a $k=2$ értéket!"
     ],
     "answer": {
      "kind": "number",
@@ -5206,7 +5140,7 @@
       "msg": "Elmaradt a 2-es szorzó: $2f_L/(k-1)=2\\cdot70/1$."
      }
     ],
-    "explain": "**Képlet:** $f_{s,\\max}=\\dfrac{2f_L}{k-1}$\n\n**Behelyettesítés:** $f_L\\mapsto70\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\max}=140\\ \\mathrm{kHz}$, tehát $100\\le f_s\\le140$ kHz (sávszűrővel).\n\nA gyűjtemény kézírása ezt a tartományt nem írja le."
+    "explain": "**Képlet:** $f_{s,\\max}=\\dfrac{2f_L}{k-1}$\n\n**Behelyettesítés:** $f_L\\mapsto70\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\max}=140\\ \\mathrm{kHz}$, tehát $100\\le f_s\\le140$ kHz (sávszűrővel)."
    },
    {
     "id": "k3_also",
@@ -5257,7 +5191,7 @@
     "explain": "**Képlet:** $f_{s,\\max}=\\dfrac{2f_L}{k-1}$\n\n**Behelyettesítés:** $f_L\\mapsto70\\ \\mathrm{kHz}$, $k\\mapsto3$\n\n**Számolva:** $f_{s,\\max}=70\\ \\mathrm{kHz}$, tehát $66{,}7\\le f_s\\le70$ kHz.\n\nA legkisebb választható $f_s$ így 66,7 kHz (csak sávszűrővel)."
    }
   ],
-  "summary": "| $k$ | tartomány | szűrő |\n|---|---|---|\n| 1 | $f_s\\ge200$ kHz | aluláteresztő |\n| 2 | $100\\ldots140$ kHz | sávszűrő |\n| 3 | $66{,}7\\ldots70$ kHz | sávszűrő |\n\n**Csapda:** a $2B=60$ kHz nem érhető el; a zónaszámot lefelé kerekítjük.",
+  "summary": "| $k$ | tartomány | szűrő |\n|---|---|---|\n| 1 | $f_s\\ge200$ kHz | aluláteresztő |\n| 2 | $100\\ldots140$ kHz | sávszűrő |\n| 3 | $66{,}7\\ldots70$ kHz | sávszűrő |\n\n**Csapda:** a $2B=60$ kHz nem érhető el; a zónaszámot lefelé kerekítjük.\n\nA feladat szövege a gyűjteményben szereplő megoldásból készült.",
   "jelek": {
    "k_{\\max}": "legnagyobb sávsorszám",
    "f_H": "felső határfrekvencia",
@@ -5399,8 +5333,8 @@
        "why": "Ez nem feltétel: a jó $f_s$-ek folytonos tartományokat alkotnak (pl. 12,6 kHz is jó)."
       },
       {
-       "text": "Jó, mert nagyobb, mint $2f_L=38$ kHz",
-       "why": "A $2f_L$ a $k=2$-es tartomány **felső** határa. 38 és 50 kHz között a képek belelógnak a jelbe."
+       "text": "Mert a képei a jel alatti 0…19 kHz-es résbe esnek",
+       "why": "Az éppen jó lenne. A baj az, hogy a $39-(19\\ldots25)=14\\ldots20$ kHz-es kép kilóg a résből, és belelóg a jelbe."
       }
      ]
     },
@@ -5744,7 +5678,7 @@
    },
    {
     "id": "kmax",
-    "prompt": "Mekkora a legnagyobb megengedett $k$, azaz $k_{\\max}$?",
+    "prompt": "Legfeljebb hányadik Nyquist-zónába eshet a teljes jel ($k_{\\max}$)?",
     "hints": [
      "$k_{\\max}=\\lfloor f_H/B\\rfloor$ (egészrész, lefelé kerekítve).",
      "$k_{\\max}=\\lfloor70/30\\rfloor=\\lfloor2{,}33\\rfloor$"
@@ -6022,7 +5956,7 @@
    },
    {
     "id": "fs_tag",
-    "prompt": "Mekkora a $10\\lg\\dfrac{f_s}{2B_z}$ tag ($G$)?",
+    "prompt": "Mekkora a $10\\lg\\dfrac{f_s}{2B_z}$ tag ($G$)? $B_z$ a visszaállító szűrő sávszélessége.",
     "hints": [
      "$f_s=216\\ \\mathrm{kHz}$, $B_z=108\\ \\mathrm{kHz}$ (az aluláteresztő szűrő sávja).",
      "$10\\lg\\dfrac{216}{2\\cdot108}$"
@@ -6121,7 +6055,7 @@
   "steps": [
    {
     "id": "kmax",
-    "prompt": "Mekkora $k_{\\max}$? ($B=f_H-f_L$)",
+    "prompt": "Legfeljebb hányadik Nyquist-zónába eshet a teljes jel ($k_{\\max}$)? ($B=f_H-f_L$)",
     "hints": [
      "$B=36-20=16\\ \\mathrm{kHz}$",
      "$k_{\\max}=\\lfloor36/16\\rfloor=\\lfloor2{,}25\\rfloor$"
@@ -6150,7 +6084,7 @@
       "msg": "Felfelé kerekítettél. $k$ legfeljebb $\\lfloor f_H/B\\rfloor$ lehet."
      }
     ],
-    "explain": "**Képlet:** $k_{\\max}=\\left\\lfloor\\dfrac{f_H}{B}\\right\\rfloor$, $B=f_H-f_L$\n\n**Behelyettesítés:** $B\\mapsto16\\ \\mathrm{kHz}$: $\\left\\lfloor\\dfrac{36}{16}\\right\\rfloor=\\lfloor2{,}25\\rfloor$\n\n**Számolva:** $k_{\\max}=2$, tehát $k=1$ vagy $k=2$."
+    "explain": "**Képlet:** $k_{\\max}=\\left\\lfloor\\dfrac{f_H}{B}\\right\\rfloor$\n\n**Behelyettesítés:** $f_H\\mapsto36\\ \\mathrm{kHz}$, $B\\mapsto16\\ \\mathrm{kHz}$\n\n**Számolva:** $k_{\\max}=\\lfloor2{,}25\\rfloor=2$, tehát $k=1$ vagy $k=2$.\n\nA sávszélesség $B=f_H-f_L=36-20=16$ kHz."
    },
    {
     "id": "k2_also",
@@ -6257,7 +6191,7 @@
   ],
   "origin": "K 008 · vizsga 2009.12.22., 1. d)",
   "statement": "Egy jelet egyenletes kvantálóval digitalizálunk. A jel teljesítményét $P$-ről $P/3$-ra csökkentjük, a kvantálón nem változtatunk.\n\n**Kérdés:** Hányszorosára változik a kvantálási zaj teljesítménye?",
-  "start": "Írd fel, mitől függ a kvantálási zaj teljesítménye. Egyenletes kvantálónál ez csak a **lépcsőmérettől** függ.\n\n- Változik-e a lépcső, ha a kvantáló ugyanaz?\n- Figyelj, mire kérdez rá a feladat: a zajra vagy a jel-zaj viszonyra.",
+  "start": "Írd fel, mitől függ a kvantálási zaj teljesítménye.\n\n- Változik-e a lépcső, ha a kvantáló ugyanaz?\n- Figyelj, mire kérdez rá a feladat: a zajra vagy a jel-zaj viszonyra.",
   "steps": [
    {
     "id": "kepl",
@@ -6371,7 +6305,7 @@
   ],
   "origin": "K 009 · Marosi 2016, mgP\\_2",
   "statement": "Egy előadást $n=14$ bites mintákkal rögzítünk, majd a minták alsó $6$ bitjét elhagyjuk, így $8$ bit marad.\n\n**Kérdés:** Hány dB-lel változik a kvantálási jel-zaj viszony ($\\Delta\\mathrm{SNR}$)?",
-  "start": "Írd fel a SNR képletét: $\\mathrm{SNR}=10\\lg\\dfrac{3}{C^2}+10\\lg\\dfrac{f_s}{2B}+6{,}02\\,n$ dB.\n\n- A jelet nem ismerjük, de nem is kell: ugyanaz a jel, ugyanaz az $f_s$ és $B$, csak $n$ változik.\n- Vedd a két SNR különbségét: a konstans tagok kiesnek.\n- Figyelj az előjelre: kevesebb bit, rosszabb SNR.",
+  "start": "Írd fel a SNR képletét: $\\mathrm{SNR}=10\\lg\\dfrac{3}{C^2}+10\\lg\\dfrac{f_s}{2B}+6{,}02\\,n$ dB.\n\n- A jelet nem ismerjük, de nem is kell.\n- Vedd a két SNR különbségét, és nézd meg, mi marad benne.\n- Figyelj az előjelre: kevesebb bit, rosszabb SNR.",
   "steps": [
    {
     "id": "kiesik",
@@ -6400,7 +6334,7 @@
       }
      ]
     },
-    "explain": "Ugyanaz a jel ($C$), ugyanaz az $f_s$ és $B$: ezek a tagok mindkét SNR-ben azonosak, így a különbségben kiesnek. Marad: $\\Delta\\mathrm{SNR}=6{,}02\\cdot(8-14)$."
+    "explain": "Ugyanaz a jel ($C$), ugyanaz az $f_s$ és $B$: ezek a tagok mindkét SNR-ben azonosak, így a különbségben kiesnek. Marad a $6{,}02\\,n$ tag."
    },
    {
     "id": "dsnr",
@@ -6441,7 +6375,7 @@
       "msg": "Bitenként $6{,}02\\ \\mathrm{dB}$ a változás ($20\\lg2$), nem $3{,}01$. $6\\cdot6{,}02=36{,}1\\ \\mathrm{dB}$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\mathrm{SNR}=6{,}02\\cdot(8-14)$\n\n**Behelyettesítés:** $8-14\\mapsto-6$\n\n**Számolva:** $\\Delta\\mathrm{SNR}=-36{,}1\\ \\mathrm{dB}$, a jel-zaj viszony romlik."
+    "explain": "**Képlet:** $\\Delta\\mathrm{SNR}=6{,}02\\cdot(n_2-n_1)$\n\n**Behelyettesítés:** $n_2\\mapsto8$, $n_1\\mapsto14$\n\n**Számolva:** $\\Delta\\mathrm{SNR}=-36{,}1\\ \\mathrm{dB}$, a jel-zaj viszony romlik."
    },
    {
     "id": "zaj",
@@ -6472,9 +6406,10 @@
   "summary": "- $\\Delta\\mathrm{SNR}=6{,}02\\cdot(8-14)=-36{,}1\\ \\mathrm{dB}$ (romlik)\n- A zaj $2^{12}=4096$-szorosára nő (a lépcső 64-szeresére).\n\n**Csapda:** a jelet nem kell ismerni, a konstans tagok kiesnek; a zaj a lépcső **négyzetével** nő.",
   "jelek": {
    "\\Delta\\mathrm{SNR}": "jel-zaj viszony változása",
-   "8-14": "bitszám változása",
    "\\frac{N_q'}{N_q}": "kvantálási zaj aránya",
-   "\\frac{\\Delta'}{\\Delta}": "kvantálási lépcső aránya"
+   "\\frac{\\Delta'}{\\Delta}": "kvantálási lépcső aránya",
+   "n_1": "eredeti bitszám",
+   "n_2": "új bitszám"
   }
  },
  {
@@ -6532,7 +6467,7 @@
    },
    {
     "id": "kimenet",
-    "prompt": "Sorold fel a kimeneten megjelenő frekvenciákat (kHz-ben, vesszővel)!",
+    "prompt": "Milyen frekvenciák jelennek meg a kimeneten? (kHz)",
     "hints": [
      "A szűrő csak a 2 kHz alattiakat engedi át: az eredeti 1 kHz-et és a 3 kHz-es összetevő képét.",
      "Hová esik a 3 kHz-es összetevő képe?"
@@ -6542,10 +6477,18 @@
      "options": [
       {
        "text": "1",
-       "correct": true,
-       "accept": [
-        "1"
-       ]
+       "correct": true
+      },
+      {
+       "text": "2"
+      },
+      {
+       "text": "3",
+       "why": "A 3 kHz-es hang nem jut át: $3>f_s/2=2\\ \\mathrm{kHz}$, a szűrő levágja. Helyette a képe 1 kHz-re esik, és ott összeadódik az eredeti 1 kHz-essel."
+      },
+      {
+       "text": "5",
+       "why": "Az $f_s+1=5$ kHz-es képet a 2 kHz-es visszaállító szűrő levágja."
       }
      ]
     },
@@ -6556,17 +6499,11 @@
        "options": [
         {
          "text": "1",
-         "correct": true,
-         "accept": [
-          "1"
-         ]
+         "correct": true
         },
         {
          "text": "3",
-         "correct": true,
-         "accept": [
-          "3"
-         ]
+         "correct": true
         }
        ]
       },

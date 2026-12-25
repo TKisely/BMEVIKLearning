@@ -131,7 +131,7 @@
    },
    {
     "id": "rs_kepl",
-    "prompt": "b) Írd fel a szimbólumsebességet a bitsebességgel (`v`) és a pontok számával (`M`)!",
+    "prompt": "b) Írd fel a szimbólumsebességet a bitsebességgel ($v$) és a pontok számával ($M$)!",
     "hints": [
      "Egy szimbólum hány bitet visz? $2^{?}=M$."
     ],
@@ -249,7 +249,7 @@
     "prompt": "b) Mekkora a legkisebb (vivőfrekvenciás) sávszélesség?",
     "hints": [
      "A 16-PSK modulált jel: $B=R_s(1+\\alpha)$ már mindkét oldalsávot tartalmazza.",
-     "$B_{\\min}=125\\ \\mathrm{kBd}\\cdot(1+0)$"
+     "A legkisebb sávszélesség az $\\alpha=0$ esethez tartozik, ekkor $B_{\\min}=R_s$."
     ],
     "answer": {
      "kind": "number",
@@ -353,7 +353,7 @@
    },
    {
     "id": "c",
-    "prompt": "Mekkora a csúcstényező? (szám, pl. `√2` alakban is írhatod)",
+    "prompt": "Mekkora a csúcstényező ($c$)?",
     "hints": [
      "$c=\\dfrac{U_\\text{csúcs}}{U_\\mathrm{eff}}$",
      "$c=\\dfrac{2\\ \\mathrm{V}}{1{,}414\\ \\mathrm{V}}$"
@@ -410,8 +410,8 @@
   ],
   "ev": "2014",
   "origin": "2014/6 · 2014.12.15. elővizsga, 6. feladat (VikWiki, fényképezett lap; koordináták a 2014.01.14-i azonos feladatból)",
-  "statement": "Az ábrán látható 8QAM elrendezésekre, konstellációkra határozza meg az átlagos adóteljesítményt! Melyikük a legenergiatakarékosabb? Két pont közti minimális távolság mindhárom esetben $2A$.\n\nAz ábra helyett a pontok koordinátái ($A$ egységben, $(I,Q)$):\n\n| elrendezés | pontok |\n|---|---|\n| (a) | $(\\pm2,0)$, $(0,\\pm2)$, $(\\pm2,\\pm2)$ |\n| (b) | $(\\pm1,0)$, $(0,\\pm2)$, $(\\pm2,\\pm2)$ |\n| (c) | $(\\pm1,\\pm1)$, $(\\pm3,\\pm1)$ |\n\n(Az (a) egy $3\\times3$-as rács közepe nélkül; a (b) ugyanez, de a két vízszintes tengelyi pont befelé húzva; a (c) egy $4\\times2$-es téglalaprács.)",
-  "start": "Az átlagteljesítmény a pontok origótól mért távolságának **négyzetével** arányos, a 8 pont egyformán valószínű, ezért $P=\\frac18\\sum(I_i^2+Q_i^2)$.\n\nHaladj elrendezésenként: csoportosítsd a pontokat azonos távolság szerint (tengelyi, sarok, belső, külső), számold ki a $d^2$-eket, súlyozd a darabszámmal, oszd 8-cal. Az eredmény $A^2$ egységben jön ki. A végén hasonlítsd össze a hármat: mivel $d_{\\min}$ mindegyiknél $2A$ (azonos zajtűrés), a legkisebb átlagteljesítményű a legtakarékosabb.",
+  "statement": "Az ábrán látható 8QAM elrendezésekre, konstellációkra határozza meg az átlagos adóteljesítményt! Melyikük a legenergiatakarékosabb? Két pont közti minimális távolság mindhárom esetben $2A$.\n\n:::lenyithato Az ábra pontjai\nA pontok koordinátái ($A$ egységben, $(I,Q)$):\n\n| elrendezés | pontok |\n|---|---|\n| (a) | $(\\pm2,0)$, $(0,\\pm2)$, $(\\pm2,\\pm2)$ |\n| (b) | $(\\pm1,0)$, $(0,\\pm2)$, $(\\pm2,\\pm2)$ |\n| (c) | $(\\pm1,\\pm1)$, $(\\pm3,\\pm1)$ |\n\n(Az (a) egy $3\\times3$-as rács közepe nélkül; a (b) ugyanez, de a két vízszintes tengelyi pont befelé húzva; a (c) egy $4\\times2$-es téglalaprács.)\n:::",
+  "start": "Az átlagteljesítmény a pontok origótól mért távolságának **négyzetével** arányos, a 8 pont pedig egyformán valószínű.\n\nHaladj elrendezésenként: csoportosítsd a pontokat azonos távolság szerint (tengelyi, sarok, belső, külső), számold ki a $d^2$-eket, súlyozd a darabszámmal, oszd 8-cal. Az eredmény $A^2$ egységben jön ki. A végén hasonlítsd össze a hármat: mivel $d_{\\min}$ mindegyiknél $2A$ (azonos zajtűrés), a legkisebb átlagteljesítményű a legtakarékosabb.",
   "steps": [
    {
     "id": "kepl",
@@ -444,7 +444,7 @@
    },
    {
     "id": "d2_sarok",
-    "prompt": "Mekkora egy sarokpont, pl. $(2A,2A)$ távolságának négyzete? (csak a számot írd, $A^2$ egységben)",
+    "prompt": "Hányszorosa $A^2$-nek egy sarokpont, például $(2A,2A)$ távolságának négyzete?",
     "hints": [
      "$d^2=I^2+Q^2$"
     ],
@@ -476,7 +476,7 @@
    },
    {
     "id": "pa",
-    "prompt": "(a) Mekkora az átlagteljesítmény? (csak a számot írd, $A^2$ egységben, $P_a$)",
+    "prompt": "(a) Hányszorosa $A^2$-nek az átlagteljesítmény ($P_a$)?",
     "hints": [
      "(a): 4 tengelyi pont ($d^2=4$) és 4 sarokpont ($d^2=8$).",
      "$P_a=\\dfrac{4\\cdot4+4\\cdot8}{8}$"
@@ -494,7 +494,7 @@
        "value": 2.414,
        "unit": ""
       },
-      "msg": "Ez a távolságok átlaga ($\\frac48\\cdot2+\\frac48\\sqrt8$): az átlagos **amplitúdó**. A teljesítményhez a **négyzetes** távolságokat kell átlagolni. (Ezt a hibát a lapra írt hallgatói megoldás és az ALL-IN is elköveti.)"
+      "msg": "Ez a távolságok átlaga ($\\frac48\\cdot2+\\frac48\\sqrt8$): az átlagos **amplitúdó**. A teljesítményhez a **négyzetes** távolságokat kell átlagolni."
      },
      {
       "when": {
@@ -509,7 +509,7 @@
    },
    {
     "id": "pb",
-    "prompt": "(b) Mekkora az átlagteljesítmény? (csak a számot írd, $A^2$ egységben, $P_b$)",
+    "prompt": "(b) Hányszorosa $A^2$-nek az átlagteljesítmény ($P_b$)?",
     "hints": [
      "(b): 2 pont $(\\pm A,0)$ ($d^2=1$), 2 pont $(0,\\pm2A)$ ($d^2=4$), 4 sarokpont ($d^2=8$).",
      "$P_b=\\dfrac{2\\cdot1+2\\cdot4+4\\cdot8}{8}$"
@@ -550,7 +550,7 @@
    },
    {
     "id": "pc",
-    "prompt": "(c) Mekkora az átlagteljesítmény? (csak a számot írd, $A^2$ egységben, $P_c$)",
+    "prompt": "(c) Hányszorosa $A^2$-nek az átlagteljesítmény ($P_c$)?",
     "hints": [
      "(c): 4 belső pont $(\\pm A,\\pm A)$ és 4 külső $(\\pm3A,\\pm A)$.",
      "$d_\\text{belső}^2=1+1$, $d_\\text{külső}^2=9+1$; $P_c=\\dfrac{4\\cdot2+4\\cdot10}{8}$"
@@ -568,7 +568,7 @@
        "value": 2.288,
        "unit": ""
       },
-      "msg": "Ez a távolságok átlaga ($\\frac48\\sqrt2+\\frac48\\sqrt{10}$, a lapon 2,28A): átlagos amplitúdó. A teljesítményhez a **négyzetes** távolságok átlaga kell."
+      "msg": "Ez a távolságok átlaga ($\\frac48\\sqrt2+\\frac48\\sqrt{10}$): átlagos amplitúdó. A teljesítményhez a **négyzetes** távolságok átlaga kell."
      },
      {
       "when": {
@@ -585,13 +585,13 @@
     "id": "legjobb",
     "prompt": "Melyik a legenergiatakarékosabb elrendezés?",
     "hints": [
-     "Azonos $d_{\\min}=2A$ mellett (azonos hibaarány) a kisebb átlagteljesítményű a jobb: $6$, $5{,}25$, $6$."
+     "Azonos $d_{\\min}=2A$ mellett azonos a zajtűrés. Vesd össze a három kiszámolt átlagteljesítményt."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "(b): $P_b=5{,}25A^2<P_a=P_c=6A^2$",
+       "text": "(b)",
        "correct": true
       },
       {
@@ -600,7 +600,7 @@
       },
       {
        "text": "(c)",
-       "why": "$P_c=6A^2$, ugyanannyi, mint (a); a (b) $5{,}25A^2$-tel kevesebbet fogyaszt."
+       "why": "$P_c=6A^2$, ugyanannyi, mint az (a). A (b) átlagteljesítménye $0{,}75A^2$-tel kisebb."
       },
       {
        "text": "Mindhárom egyforma, mert a minimális távolság azonos.",
@@ -638,7 +638,7 @@
   "ev": "2014",
   "origin": "2014/7 · 2014.12.15. elővizsga, 7. feladat (VikWiki, fényképezett lap)",
   "statement": "64QAM használatával hány 1,5 Mbps bitsebességű DVB-C TV-csatorna fér el a kábeltelevíziózás hagyományos 8 MHz-es raszterében? Vegye figyelembe, hogy az ISI elkerülése érdekében 15%-os emelt koszinuszos elemi jelet, és a hibák felismeréséhez RS(204,188) paraméterű Reed–Solomon kódolást használunk (azaz minden 188 bájtnyi információt 204 bájtra egészítünk ki, és így, a vezérlőbitekkel együtt, a forrásbitek a csatornán továbbított bitek mennyiségének jó közelítéssel a 90%-át teszik ki).",
-  "start": "A sávszélességből indulj, és haladj a hasznos bitek felé:\n\n1. a 8 MHz-es sávba férő legnagyobb **szimbólumsebesség** ($B=R_s(1+\\alpha)$, vivőfrekvenciás jel);\n2. **bruttó** bitsebesség: hány bit/szimbólum a 64QAM?\n3. **nettó** bitsebesség: a forrásbitek aránya kb. 90 %;\n4. ezt osztod egy TV-csatorna bitsebességével, és **lefelé** kerekítesz.\n\nMenet közben ne kerekíts felfelé: ami nem fér bele a 8 MHz-be, az nem használható.",
+  "start": "A sávszélességből indulj, és haladj a hasznos bitek felé:\n\n1. a 8 MHz-es sávba férő legnagyobb **szimbólumsebesség** (vivőfrekvenciás jel, a lekerekítés is számít);\n2. **bruttó** bitsebesség: hány bit/szimbólum a 64QAM?\n3. **nettó** bitsebesség: a forrásbitek aránya kb. 90 %;\n4. ezt osztod egy TV-csatorna bitsebességével, és **lefelé** kerekítesz.\n\nMenet közben ne kerekíts felfelé: ami nem fér bele a 8 MHz-be, az nem használható.",
   "steps": [
    {
     "id": "b_kepl",
@@ -671,7 +671,7 @@
    },
    {
     "id": "rs",
-    "prompt": "Mekkora a 8 MHz-be beleférő legnagyobb szimbólumsebesség? (3 tizedesre, MBd-ben) Az emelt koszinuszos lekerekítés $\\alpha=15\\,\\%=0{,}15$.",
+    "prompt": "Mekkora a 8 MHz-be beleférő legnagyobb szimbólumsebesség? Az emelt koszinuszos lekerekítés $\\alpha=15\\,\\%=0{,}15$.",
     "hints": [
      "$R_s=\\dfrac{B}{1+\\alpha}$, $\\alpha=0{,}15$.",
      "$R_s=\\dfrac{8\\ \\mathrm{MHz}}{1{,}15}$"
@@ -689,7 +689,7 @@
        "value": 7,
        "unit": "MBd"
       },
-      "msg": "Ne kerekíts felfelé! 7 MBd-hoz már $7\\cdot1{,}15=8{,}05\\ \\mathrm{MHz}$ kellene, ami nem fér el a 8 MHz-es raszterben. (Az ALL-IN gyűjtemény is így hibázik.)"
+      "msg": "Ne kerekíts felfelé! 7 MBd-hoz már $7\\cdot1{,}15=8{,}05\\ \\mathrm{MHz}$ kellene, ami nem fér el a 8 MHz-es raszterben."
      },
      {
       "when": {
@@ -858,8 +858,8 @@
   ],
   "ev": "2020",
   "origin": "2020/7 · 2020.05.26. elővizsga, 7. feladat (ALL-IN, Moodle)",
-  "statement": "- a) Rajzolja le egy NRZ (négyszög)jellel vezérelt olyan BPSK jel 10110 bemenethez tartozó időfüggvényét, melynél a szimbólumsebességet számértékileg a vivőfrekvencia kétharmadára állítottuk! Szaggatott vonallal ábrázolja a modulálatlan vivőjelet is (ugyanazon az ábrán)! (2 pont)\n- b) Definiálja egyértelműen az alkalmazott összerendelési szabályt!\n\n*(A rajz helyett a lépésekben a rajz jellemzőit kérdezzük: hány vivőperiódus esik egy bitre, mi történik a bithatárokon.)*",
-  "start": "A rajzhoz két dolog kell:\n\n- **Időarány:** hány vivőperiódus fér egy bitbe? Ezt a szimbólumsebesség és a vivőfrekvencia aránya adja ($T/T_v=f_v/R_s$).\n- **Összerendelés (b):** melyik bithez melyik fázis tartozik. BPSK-nál az NRZ-jel $\\pm1$ szintje szorozza a **szinuszos** vivőt: az egyik bitnél a jel egybeesik a vivővel, a másiknál annak ellentettje.\n\nEzután bitenként végigmész: a bithatárokon csak ott ugrik a jel, ahol a bit értéke változik. Számold ki, hova esik a vivő a bithatárokon (csúcs, völgy?).",
+  "statement": "- a) Rajzolja le egy NRZ (négyszög)jellel vezérelt olyan BPSK jel 10110 bemenethez tartozó időfüggvényét, melynél a szimbólumsebességet számértékileg a vivőfrekvencia kétharmadára állítottuk! Szaggatott vonallal ábrázolja a modulálatlan vivőjelet is (ugyanazon az ábrán)! (2 pont)\n- b) Definiálja egyértelműen az alkalmazott összerendelési szabályt!",
+  "start": "A rajzhoz két dolog kell:\n\n- **Időarány:** hány vivőperiódus fér egy bitbe? Ezt a szimbólumsebesség és a vivőfrekvencia aránya adja ($T/T_v=f_v/R_s$).\n- **Összerendelés (b):** melyik bithez melyik fázis tartozik. Gondold végig, mit csinál az NRZ-jel $\\pm1$ szintje a vivővel.\n\nEzután bitenként végigmész: a bithatárokon csak ott ugrik a jel, ahol a bit értéke változik. Számold ki, hova esik a vivő a bithatárokon (csúcs, völgy?).",
   "steps": [
    {
     "id": "periodus",
@@ -925,7 +925,7 @@
       },
       {
        "text": "Négyszögjel, mert NRZ-vel vezéreljük.",
-       "why": "Az NRZ (négyszög) a **vezérlő** jel, nem a vivő. A vivő szinuszos; az ALL-IN-ben szereplő hallgatói válasz itt hibázott."
+       "why": "Az NRZ (négyszög) a **vezérlő** jel, nem a vivő. A vivő szinuszos."
       },
       {
        "text": "Impulzussorozat, bitenként egy rövid impulzus.",
@@ -966,7 +966,7 @@
    },
    {
     "id": "hatar_T",
-    "prompt": "a) A rajz pontosításához: mekkora a (normált, $U=1$) modulálatlan vivő értéke az első bithatáron, $t=T=1{,}5\\,T_v$-nél?",
+    "prompt": "a) A rajz pontosításához: mekkora a modulálatlan $\\cos(2\\pi t/T_v)$ vivő értéke az első bithatáron, $t=T=1{,}5\\,T_v$-nél?",
     "hints": [
      "A vivő $\\cos(2\\pi t/T_v)$; helyettesítsd be $t=1{,}5\\,T_v$-t.",
      "$\\cos(2\\pi\\cdot1{,}5)=\\cos(3\\pi)$"
@@ -995,7 +995,7 @@
       "msg": "Nullátmenet a negyed periódusoknál van; 1,5 periódus után a koszinusz szélsőértékben van: $\\cos(3\\pi)=-1$."
      }
     ],
-    "explain": "**Képlet:** $u_v=\\cos\\left(360^\\circ\\cdot\\dfrac{T}{T_v}\\right)$ (az első bithatár a $t=T$ pontban van, a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$\n\n**Számolva:** $u_v=\\cos540^\\circ=\\cos(3\\pi)=-1$\n\nA bithatárok felváltva a vivő völgyére ($T$, $3T$) és csúcsára ($2T$, $4T$) esnek. Az $T$-nél az 1-es bit után ($s=-1$) a 0-s bit jön ($s=-(-1)=+1$): ugrás $-1$-ről $+1$-re."
+    "explain": "**Képlet:** $u_v=\\cos\\left(360^\\circ\\cdot\\dfrac{T}{T_v}\\right)$ (az első bithatár a $t=T$ pontban van, a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$\n\n**Számolva:** $u_v=\\cos540^\\circ=\\cos(3\\pi)=-1$\n\nA bithatárok felváltva a vivő völgyére ($T$, $3T$) és csúcsára ($2T$, $4T$) esnek. A $T$ határon az 1-es bit után ($s=-1$) a 0-s bit jön ($s=-(-1)=+1$): ugrás $-1$-ről $+1$-re."
    },
    {
     "id": "ugrasok",
@@ -1051,7 +1051,7 @@
   "ev": "2021",
   "origin": "2021/K18 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K18; kézírásos megoldáslap: K09), pontosítva",
   "statement": "Egy BPSK modulátort bipoláris NRZ (négyszög)jel vezérel. A modulálatlan vivő $A\\sin(2\\pi f_vt)$. A szimbólumsebesség számértékileg a vivőfrekvencia kétharmada: $R_s\\,[\\mathrm{Bd}]=\\tfrac23f_v\\,[\\mathrm{Hz}]$. Az átvitt bitsorozat 001101; balról jobbra küldjük, az első (bal szélső) bit $t=0$-ban kezdődik. Az összerendelés: az 1-es bitnél a jel a modulálatlan vivővel azonos fázisú, a 0-s bitnél ellentétes fázisú (180°-kal eltolt).\n\n- a) Rajzolja le a modulált jel időfüggvényét a hat bit idejére! Ugyanazon az ábrán szaggatott vonallal rajzolja be a modulálatlan vivőt is, és jelölje a szimbólumhatárokat! Hol van a rajzon fázisugrás?\n- b) Írja fel az összerendelési szabályt egyértelműen, képlettel: mi a modulált jel a $k$-adik szimbólumidőben?",
-  "start": "A rajz két dolgon múlik: hány vivőperiódus esik egy szimbólumra, és mit csinál a jel a szimbólumhatárokon.\n\n- Számold ki $T/T_v$-t a $R_s=\\tfrac23f_v$ feltételből.\n- A feladat rögzíti a szabályt (1 ↔ a vivővel azonos fázis); írd fel képlettel: $s(t)=d_kA\\sin(2\\pi f_vt)$, $d_k=\\pm1$ a bit NRZ-képe.\n- Nézd meg, hol vannak a határok a vivő periódusához képest, és melyik bitváltásnál fordul meg a jel.",
+  "start": "A rajz két dolgon múlik: hány vivőperiódus esik egy szimbólumra, és mit csinál a jel a szimbólumhatárokon.\n\n- Számold ki $T/T_v$-t a $R_s=\\tfrac23f_v$ feltételből.\n- A feladat rögzíti a szabályt (1 ↔ a vivővel azonos fázis); írd fel képlettel, ha $d_k=\\pm1$ a bit NRZ-szintje.\n- Nézd meg, hol vannak a határok a vivő periódusához képest, és melyik bitváltásnál fordul meg a jel.",
   "steps": [
    {
     "id": "arany",
@@ -1076,7 +1076,7 @@
       "msg": "Fordítva: ez $R_s/f_v$. A szimbólum **hosszabb** a vivőperiódusnál, mert a szimbólumsebesség kisebb a vivőfrekvenciánál: $T/T_v=f_v/R_s=3/2$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $T/T_v=3/2=1{,}5$\n\nA K09 kézírásos lap fejléce is ezt írja: $T_{sz}=\\tfrac32T_v$."
+    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $T/T_v=3/2=1{,}5$"
    },
    {
     "id": "osszes",
@@ -1138,14 +1138,14 @@
       }
      ]
     },
-    "explain": "**Képlet:** $s(t)=d_k\\,A\\sin(2\\pi f_vt)$, $kT\\le t<(k+1)T$\n\nAz 1-es bitnél a jel egybeesik a szaggatott vivővel, a 0-snál annak ellentettje. (Az eredeti feladatban a fordított szabály is helyes lett volna, a pontosított szöveg rögzíti ezt.) A K09 lap bekeretezett szabálya ($S_0=-A\\sin$, $S_1=A\\sin$) ezzel egyezik. A rajz alatti mondata („a szaggatott a 0-hoz tartozó modulálatlan jel”) viszont ellentmond neki: egy szabályt kell megadni."
+    "explain": "**Képlet:** $s(t)=d_k\\,A\\sin(2\\pi f_vt)$, $kT\\le t<(k+1)T$\n\nAz 1-es bitnél a jel egybeesik a szaggatott vivővel, a 0-snál annak ellentettje."
    },
    {
     "id": "hatar",
-    "prompt": "a) Mennyi a vivő értéke a szimbólumhatárokon ($t=1{,}5k\\,T_v$)? (A-hoz viszonyítva, pl. 0 vagy 1)",
+    "prompt": "a) Mennyi a modulálatlan vivő értéke a szimbólumhatárokon ($t=1{,}5k\\,T_v$, $k$ egész), $A$-hoz viszonyítva?",
     "hints": [
      "$\\sin(2\\pi f_v\\cdot1{,}5kT_v)=\\sin(3\\pi k)$",
-     "A szinusz a $\\pi$ egész többszöröseinél nulla."
+     "A $3\\pi k$ mindig a $\\pi$ egész többszöröse. Hol tart ilyenkor a szinusz?"
     ],
     "answer": {
      "kind": "number",
@@ -1196,7 +1196,7 @@
       "msg": "Hat bit között csak öt határ van, és ugrás csak ott, ahol a bit változik."
      }
     ],
-    "explain": "| szimbólum | bit | $d_k$ | idő ($T_v$) | a vivőhöz képest | a jel indul |\n|---|---|---|---|---|---|\n| 1 | 0 | −1 | 0–1,5 | ellentétes | lefelé |\n| 2 | 0 | −1 | 1,5–3 | ellentétes | felfelé |\n| 3 | 1 | +1 | 3–4,5 | egybeesik | felfelé (törés) |\n| 4 | 1 | +1 | 4,5–6 | egybeesik | lefelé |\n| 5 | 0 | −1 | 6–7,5 | ellentétes | lefelé (törés) |\n| 6 | 1 | +1 | 7,5–9 | egybeesik | lefelé (törés) |\n\nTörések: $t=3T_v$, $6T_v$ és $7{,}5T_v$-nél. A K09 rajz pontatlan: a 3. (1-es) bitnél a két görbe eltér, a 4. (1-es) és az 5. (0-s) bitnél szinte egybeesik; ez egyik szabállyal sem következetes."
+    "explain": "| szimbólum | bit | $d_k$ | idő ($T_v$) | a vivőhöz képest | a jel indul |\n|---|---|---|---|---|---|\n| 1 | 0 | −1 | 0–1,5 | ellentétes | lefelé |\n| 2 | 0 | −1 | 1,5–3 | ellentétes | felfelé |\n| 3 | 1 | +1 | 3–4,5 | egybeesik | felfelé (törés) |\n| 4 | 1 | +1 | 4,5–6 | egybeesik | lefelé |\n| 5 | 0 | −1 | 6–7,5 | ellentétes | lefelé (törés) |\n| 6 | 1 | +1 | 7,5–9 | egybeesik | lefelé (törés) |\n\nTörések: $t=3T_v$, $6T_v$ és $7{,}5T_v$-nél."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) lépték | $T=1{,}5\\,T_v$, a 6 bit 9 vivőperiódus |\n| a) határok | a vivő nullátmeneteinél; törés a bitváltásoknál ($3T_v$, $6T_v$, $7{,}5T_v$) |\n| b) szabály | $s(t)=d_kA\\sin(2\\pi f_vt)$; $1\\mapsto+A\\sin$, $0\\mapsto-A\\sin$ |\n\n**Csapdák:** $T/T_v=f_v/R_s=1{,}5$ (nem 2/3); a szabályt egyértelműen, egyféleképpen kell megadni (a K09 lapon a mondat és a képlet ellentmond egymásnak); a jel a határokon folytonos, mert azok nullátmenetek.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A vivő alakja és kezdőfázisa hiányzott, pedig a rajz ettől függ. $A\\sin$ vivővel a szimbólumhatárok nullátmenetek, és a jel folytonos. $A\\cos$ vivővel a bitváltásnál $+A$-ból $-A$-ba ugrana. Pontosítva: $A\\sin(2\\pi f_vt)$, az első bit $t=0$-ban kezdődik (mint a K09 lapon).\n- „Definiálja … az alkalmazott összerendelési szabályt”: a szabályt a megoldóra bízta, így két helyes rajz volt. Pontosítva: 1 ↔ azonos fázis, 0 ↔ ellentétes fázis (a K09 lap bekeretezett szabálya). A b) így a képletes felírást kéri.\n- „NRZ (négyszög)jel”: unipoláris jellel OOK lenne, nem BPSK. Pontosítva: bipoláris (±1).\n- A bitsorrend hiányzott, pontosítva: balról jobbra.\n- Az eredmény nem változott: $T=1{,}5\\,T_v$, 9 vivőperiódus, fázisugrás $3T_v$-nél, $6T_v$-nél és $7{,}5T_v$-nél.",
@@ -1225,10 +1225,10 @@
   "steps": [
    {
     "id": "amp",
-    "prompt": "iv) előkészítés: a völgyek éppen a −2 V-os alsó keretet érintik, a kurzor ±1,4142 V. Mekkora a jel amplitúdója ($A$)?",
+    "prompt": "iv) előkészítés: Mekkora a jel amplitúdója ($A$)? A völgyek alja és a ±1,4142 V-os kurzor is segít.",
     "hints": [
-     "A kurzor nem a csúcsnál van, hanem feljebb.",
-     "$1{,}4142=\\sqrt2$, és $2/\\sqrt2=\\sqrt2$."
+     "Nézd meg az ábrán, meddig érnek le a völgyek. A kurzor nem a csúcsnál van, hanem feljebb.",
+     "$1{,}4142=\\sqrt2$. Egy szinusz effektív értéke a csúcsérték $1/\\sqrt2$-szerese."
     ],
     "answer": {
      "kind": "number",
@@ -1309,7 +1309,7 @@
       }
      ]
     },
-    "explain": "A völgy helye ($t/T_v$ törtrésze) minden osztásban nyolcadra kerek, a fázis $\\varphi_k=270^\\circ-360^\\circ\\cdot\\{t_\\text{völgy}/T_v\\}$.\n\n| osztás | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $\\varphi_k$ | 0° | 180° | 45° | 90° | 135° | 315° | 270° | 270° | 180° | 225° |\n\nAz amplitúdó és a frekvencia állandó, csak a fázis ugrik: PSK. A lépcső 45°: $M=8$. A hallgató „PSK”-t írt helyes indoklással, az $M$-et nem adta meg."
+    "explain": "A völgy helye ($t/T_v$ törtrésze) minden osztásban nyolcadra kerek, a fázis $\\varphi_k=270^\\circ-360^\\circ\\cdot\\{t_\\text{völgy}/T_v\\}$.\n\n| osztás | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $\\varphi_k$ | 0° | 180° | 45° | 90° | 135° | 315° | 270° | 270° | 180° | 225° |\n\nAz amplitúdó és a frekvencia állandó, csak a fázis ugrik: PSK. A lépcső 45°: $M=8$."
    },
    {
     "id": "rs",
@@ -1342,7 +1342,7 @@
       "msg": "Ez a **bitsebesség** 8-PSK-val ($600\\cdot\\log_28$ bit/s). A jelzési sebesség szimbólum/s: 600 Bd."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{1}{T}$, $T=T_\\text{oszt}$\n\n**Behelyettesítés:** $T\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $R_s=600\\ \\mathrm{Bd}$\n\nEgy szimbólumra $900/600=1{,}5$ vivőperiódus jut, mint a K18 feladatban. 8-PSK-val $R_b=600\\cdot3=1800$ bit/s. A hallgató is 600 Bd-t kapott (helyes)."
+    "explain": "**Képlet:** $R_s=\\dfrac{1}{T}$, $T=T_\\text{oszt}$\n\n**Behelyettesítés:** $T\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $R_s=600\\ \\mathrm{Bd}$\n\nEgy szimbólumra $900/600=1{,}5$ vivőperiódus jut. 8-PSK-val $R_b=600\\cdot3=1800$ bit/s."
    },
    {
     "id": "dupla",
@@ -1355,7 +1355,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Nem zárható ki: ha minden szimbólum párban ismétlődik, ugyanez a kép jönne ki (bár valószínűtlen)",
+       "text": "Nem zárható ki: ha minden szimbólum párban ismétlődik, ugyanez a kép jönne ki",
        "correct": true
       },
       {
@@ -1372,7 +1372,7 @@
       }
      ]
     },
-    "explain": "1200 Bd-nél $T=0{,}833\\ \\mathrm{ms}$ (fél osztás, $0{,}75\\,T_v$). A látott ugrások mind egész osztásnál vannak, ezek a fél osztásos rácson is rajta vannak. A legkisebb, biztosan leolvasható érték 600 Bd. Ahol egy osztás mindkét felét látjuk (4., 5., 8.), mindenütt ugyanaz a fázis; véletlen 8-PSK adatnál ennek esélye $(1/8)^3\\approx0{,}2\\,\\%$. A hallgató válasza („lehet, ha 2-2 egyforma szimbólum jött”) helyes; a pontosított kérdésre ez a „nem zárható ki” válasz."
+    "explain": "1200 Bd-nél $T=0{,}833\\ \\mathrm{ms}$ (fél osztás, $0{,}75\\,T_v$). A látott ugrások mind egész osztásnál vannak, ezek a fél osztásos rácson is rajta vannak. A legkisebb, biztosan leolvasható érték 600 Bd. Ahol egy osztás mindkét felét látjuk (4., 5., 8.), mindenütt ugyanaz a fázis; véletlen 8-PSK adatnál ennek esélye $(1/8)^3\\approx0{,}2\\,\\%$. A dupla sebesség tehát valószínűtlen, de nem zárható ki."
    },
    {
     "id": "patl",
@@ -1394,7 +1394,7 @@
        "value": 1,
        "unit": "W"
       },
-      "msg": "A hallgatói megoldás ezt adja: $A^2/2$ $A=1{,}4142$ V-tal. A 1,4142 V azonban az effektív érték, az amplitúdó 2 V: $P=2^2/2=2$ W."
+      "msg": "Ez $A^2/2$ lenne $A=1{,}4142$ V-tal. A 1,4142 V azonban az effektív érték, az amplitúdó 2 V: $P=2^2/2=2$ W."
      },
      {
       "when": {
@@ -1423,7 +1423,7 @@
       },
       {
        "text": "állandó 2 W, mert az amplitúdó állandó",
-       "why": "Ezt írta a hallgató ($1{,}4142^2$). A 2 W az **átlag**, illetve a vivőperiódusra átlagolt (burkoló-)teljesítmény. A pillanatnyi $u^2(t)/R$ a vivő ütemében 0 és 4 W között változik."
+       "why": "A 2 W az **átlag**, illetve a vivőperiódusra átlagolt (burkoló-)teljesítmény. A pillanatnyi $u^2(t)/R$ a vivő ütemében 0 és 4 W között változik."
       },
       {
        "text": "állandó 4 W, mert a burkoló végig 2 V-os",
@@ -1461,7 +1461,7 @@
   ],
   "origin": "TK 7.2 · Tankönyv 7. fejezet, 2. feladat · ALL-IN 12., 27–28., 52. o. (ai2020_06_02_Q3, ai2016_06_07_4, ai2014_12_15_1)",
   "statement": "Bináris FSK, illetve MSK, a jelzőfrekvenciák $f_1=22\\,200$ Hz és $f_2=24\\,200$ Hz.\n\n- a) Mekkora a frekvencialöket?\n- b) Mekkora a vivőfrekvencia (indoklással)?\n- c) MSK esetén mekkora a bitsebesség?\n- d) Miért előnyösebb az MSK az egyszerű FSK-nál? Hol használnak GMSK-t?",
-  "start": "Rajzolj egy frekvenciatengelyt a két jelzőfrekvenciával! Az FSK két frekvenciája **szimmetrikusan** áll a vivő körül:\n\n- a vivő a kettő **átlaga**, a löket a vivőtől mért eltérés, vagyis a két frekvencia távolságának **fele**;\n- c) az „MSK” szó köti össze a löketet és a bitidőt: $f_DT=1/4$, ebből jön a bitsebesség;\n- d) gondold végig, mi történik a fázissal a bithatáron, és milyen közel lehet a két frekvencia egymáshoz.\n\nSorrend: löket → vivő → MSK-feltétel → bitsebesség → indoklás.",
+  "start": "Rajzolj egy frekvenciatengelyt a két jelzőfrekvenciával! Az FSK két frekvenciája **szimmetrikusan** áll a vivő körül:\n\n- a vivő a kettő **átlaga**, a löket a vivőtől mért eltérés, vagyis a két frekvencia távolságának **fele**;\n- c) az „MSK” szó egy feltételt jelent a löketre és a bitidőre, ebből jön a bitsebesség;\n- d) gondold végig, mi történik a fázissal a bithatáron, és milyen közel lehet a két frekvencia egymáshoz.\n\nSorrend: löket → vivő → MSK-feltétel → bitsebesség → indoklás.",
   "steps": [
    {
     "id": "loket",
@@ -1594,7 +1594,7 @@
        "why": "Épp ellenkezőleg: az MSK a **legkisebb** még ortogonális löketet használja. Az előnye a keskeny, gyorsan lecsengő spektrum."
       },
       {
-       "text": "Bitenként két bitet visz át, ezért kétszer gyorsabb.",
+       "text": "Szimbólumonként két bitet visz át, ezért kétszer gyorsabb.",
        "why": "Az MSK bináris moduláció, szimbólumonként egy bitet visz. Az előnye a spektrumhatékonyság és a folytonos fázis."
       },
       {
@@ -1619,7 +1619,13 @@
       "GSM-rendszer",
       "GSM-hálózat"
      ],
-     "display": "GSM"
+     "display": "GSM",
+     "choices": [
+      "GSM",
+      "UMTS",
+      "LTE",
+      "Wi-Fi"
+     ]
     },
     "explain": "A **GSM** GMSK-t használ: a bitjelet Gauss-szűrővel simítják az MSK-modulátor előtt, így a spektrum még keskenyebb."
    }
@@ -1642,8 +1648,8 @@
    "ik-psk"
   ],
   "origin": "TK 7.3 · Tankönyv 7. fejezet, 3. feladat · ALL-IN 36–39. o. (ai2015_12_16_4b)",
-  "statement": "FSK-modulációnál a vivőfrekvencia $F=150$ kHz és a frekvencialöket $f_D=50$ kHz. A jelzési idő 20 µs, a modulált jel amplitúdója 2 V.\n\n- a) $f_0$, $f_1$ = ? Rajzolja fel a modulált jelet a „0110” bitfolyamra!\n- b) Mekkora a sávszélesség?\n- c) Mit kell változtatni, hogy MSK legyen belőle?\n- d) Rajzolja fel az MSK jelet is!\n\n*(A rajz helyett a lépésekben azt kérdezzük, hány vivőperiódus fér egy bitbe.)*",
-  "start": "Rajzold fel a frekvenciatengelyt: középen a vivő, tőle **löketnyire** fölötte és alatta a két jelzőfrekvencia.\n\n- a) A két frekvencia $F\\pm f_D$. A rajzhoz azt kell tudni, hány periódus fér egy bitidőbe: $f\\cdot T$.\n- b) Carson-jellegű becslés: $B\\approx2(f_D+f_m)$, ahol $f_m$ a **moduláló bitjel** alapharmonikusa (nem a vivő!).\n- c) A bitidőt megtartva a löketet kell az MSK-feltételhez ($f_DT=1/4$) igazítani, majd újra kiszámolni a két frekvenciát.",
+  "statement": "FSK-modulációnál a vivőfrekvencia $F=150$ kHz és a frekvencialöket $f_D=50$ kHz. A jelzési idő 20 µs, a modulált jel amplitúdója 2 V.\n\n- a) $f_0$, $f_1$ = ? Rajzolja fel a modulált jelet a „0110” bitfolyamra!\n- b) Mekkora a sávszélesség?\n- c) Mit kell változtatni, hogy MSK legyen belőle?\n- d) Rajzolja fel az MSK jelet is!",
+  "start": "Rajzold fel a frekvenciatengelyt: középen a vivő, tőle **löketnyire** fölötte és alatta a két jelzőfrekvencia.\n\n- a) A két frekvencia $F\\pm f_D$. A rajzhoz azt kell tudni, hány periódus fér egy bitidőbe: $f\\cdot T$.\n- b) Carson-jellegű becslés: a löket mellett a moduláló frekvencia is számít. Gondold meg, mi itt a moduláló jel.\n- c) A bitidőt megtartva a löketet kell az MSK-feltételhez ($f_DT=1/4$) igazítani, majd újra kiszámolni a két frekvenciát.",
   "steps": [
    {
     "id": "f_fel",
@@ -1668,7 +1674,7 @@
       "msg": "A löket a vivőtől mért **teljes** eltérés, nem a két frekvencia távolságának fele: $F+f_D=150+50$."
      }
     ],
-    "explain": "**Képlet:** $f=F+f_D$\n\n**Behelyettesítés:** $F\\mapsto150\\ \\mathrm{kHz}$, $f_D\\mapsto50\\ \\mathrm{kHz}$\n\n**Számolva:** $200\\ \\mathrm{kHz}$\n\nA kisebbik ugyanígy $150-50=100\\ \\mathrm{kHz}$ (a tankönyv rajzán 0 → 200 kHz, 1 → 100 kHz)."
+    "explain": "**Képlet:** $f=F+f_D$\n\n**Behelyettesítés:** $F\\mapsto150\\ \\mathrm{kHz}$, $f_D\\mapsto50\\ \\mathrm{kHz}$\n\n**Számolva:** $200\\ \\mathrm{kHz}$"
    },
    {
     "id": "f_le",
@@ -1734,7 +1740,7 @@
       },
       {
        "text": "$B\\approx2(F+f_D)$",
-       "why": "A Carson-képletbe a **moduláló** frekvencia kell, nem a vivő. (A gyűjtemény ezzel 400 kHz-et kapott, hibásan.)"
+       "why": "A Carson-képletbe a **moduláló** frekvencia kell, nem a vivő."
       },
       {
        "text": "$B\\approx2f_D$",
@@ -1746,7 +1752,7 @@
       }
      ]
     },
-    "explain": "Carson-jellegű becslés: $B\\approx2(f_D+f_m)$, ahol a moduláló bitjel (0101… négyszög) alapharmonikusa $f_m=\\frac{1}{2T}$. A tárgy egyes megoldásai $1/T$-vel számolnak (lásd a következő lépést)."
+    "explain": "Carson-jellegű becslés: $B\\approx2(f_D+f_m)$, ahol a moduláló bitjel (0101… négyszög) alapharmonikusa $f_m=\\frac{1}{2T}$. Durvább becslésnél $f_m=\\frac1T$ is használható."
    },
    {
     "id": "savszel",
@@ -1782,7 +1788,7 @@
       "msg": "Ez csak $2f_D$. A moduláló bitjel sávját ($1/(2T)=25$ kHz) is hozzá kell adni a lökethez."
      }
     ],
-    "explain": "**Képlet:** $B\\approx2\\left(f_D+\\frac{1}{2T}\\right)$\n\n**Behelyettesítés:** $f_D\\mapsto50\\ \\mathrm{kHz}$, $\\frac{1}{2T}\\mapsto25\\ \\mathrm{kHz}$\n\n**Számolva:** $B\\approx2\\cdot75=150\\ \\mathrm{kHz}$\n\nHa a moduláló frekvenciát $1/T=50$ kHz-nek veszed, $200$ kHz jön ki. Ezt is elfogadjuk (a tárgy konvenciója nem egységes)."
+    "explain": "**Képlet:** $B\\approx2\\left(f_D+\\frac{1}{2T}\\right)$\n\n**Behelyettesítés:** $f_D\\mapsto50\\ \\mathrm{kHz}$, $\\frac{1}{2T}\\mapsto25\\ \\mathrm{kHz}$\n\n**Számolva:** $B\\approx2\\cdot75=150\\ \\mathrm{kHz}$\n\nHa a moduláló frekvenciát $1/T=50$ kHz-nek veszed, $200$ kHz jön ki. Ez durvább becslés, de szintén elfogadható."
    },
    {
     "id": "msk_loket",
@@ -1895,14 +1901,14 @@
    "ik-psk"
   ],
   "origin": "TK 7.4 · Tankönyv 7. fejezet, 4. feladat · ALL-IN 126. o. (aiD_7_9, hivatalos megoldás)",
-  "statement": "Rajzolja fel egymás alá a $d_k=\\{1,0,1,1,0\\}$ bitsorozathoz tartozó OOK, BPSK és FSK jelet! Az első kettőnél a vivőfrekvencia a jelzési sebesség, FSK-nál $f_0=1/T$, $f_1=1{,}5/T$. Mekkora az FSK frekvencialökete?\n\n*(A rajz helyett a lépésekben a jelalakok jellemzőit kérdezzük.)*",
-  "start": "Rajzolj öt bitidőt egymás mellé, és alá három sort (OOK, BPSK, FSK).\n\n- **OOK:** a bit be- vagy kikapcsolja a vivőt.\n- **BPSK:** a bit a vivő előjelét választja ($\\pm\\cos$); nézd meg, mely bithatárokon vált a bit.\n- **FSK:** bitenként $f\\cdot T$ periódus: a 0-nál és az 1-nél más.\n\nVégül a löket: a két frekvencia különbségének fele. Vesd össze az MSK-feltétellel!",
+  "statement": "Rajzolja fel egymás alá a $d_k=\\{1,0,1,1,0\\}$ bitsorozathoz tartozó OOK, BPSK és FSK jelet! Az első kettőnél a vivőfrekvencia a jelzési sebesség, FSK-nál $f_0=1/T$, $f_1=1{,}5/T$. Mekkora az FSK frekvencialökete?",
+  "start": "Rajzolj öt bitidőt egymás mellé, és alá három sort (OOK, BPSK, FSK).\n\n- **OOK:** a név az On-Off Keying rövidítése.\n- **BPSK:** a bit a vivő előjelét választja ($\\pm\\cos$); nézd meg, mely bithatárokon vált a bit.\n- **FSK:** bitenként $f\\cdot T$ periódus: a 0-nál és az 1-nél más.\n\nVégül a löket: a két frekvencia különbségének fele.",
   "steps": [
    {
     "id": "ook",
     "prompt": "OOK: mi a jel a 0-s bitek alatt?",
     "hints": [
-     "On-Off Keying: a bit ki-be kapcsolja a vivőt."
+     "On-Off Keying. Mit jelent az „off” a vivőre nézve?"
     ],
     "answer": {
      "kind": "choice",
@@ -2010,9 +2016,9 @@
    },
    {
     "id": "fsk_fazis",
-    "prompt": "FSK: mi történik a jel fázisával a bithatáron (a hivatalos megoldás rajza szerint)?",
+    "prompt": "FSK: a modulátor egyetlen oszcillátor frekvenciáját hangolja át bitenként. Mi történik a jel fázisával a bithatáron?",
     "hints": [
-     "Az 1-es bitnél másfél periódus telik el; a következő bit ott folytatja, ahol az előző abbahagyta."
+     "Az 1-es bitnél másfél periódus telik el. Gondold végig, hol tart ekkor az oszcillátor, és mi változik benne a bithatáron."
     ],
     "answer": {
      "kind": "choice",
@@ -2027,11 +2033,11 @@
       },
       {
        "text": "Minden bit nulla fázissal újraindul.",
-       "why": "Ez a nem folytonos (kapcsolt) FSK lenne, ami 1,5 periódus után ugrást okozna. A rajz folytonos fázisú FSK-t mutat."
+       "why": "Ez két külön, kapcsolgatott oszcillátornál fordulhatna elő, és 1,5 periódus után ugrást okozna. Itt egyetlen oszcillátor jár tovább, csak a frekvenciája változik."
       }
      ]
     },
-    "explain": "A hivatalos rajzon az FSK fázisa a bithatáron folytonos. Ez és a $f_DT=1/4$ együtt éppen MSK-t ad."
+    "explain": "Egyetlen oszcillátornál csak a frekvencia vált, a fázis onnan folytatódik, ahol a bit végén tartott. Ez a folytonos fázisú FSK."
    },
    {
     "id": "loket_kepl",
@@ -2069,7 +2075,7 @@
    },
    {
     "id": "msk",
-    "prompt": "Az $f_DT=1/4$ feltétel miatt milyen különleges FSK ez? (rövidítés)",
+    "prompt": "Az $f_DT=1/4$ feltétel miatt milyen különleges FSK ez?",
     "hints": [
      "A legkisebb még ortogonális frekvenciatávolságú, folytonos fázisú FSK."
     ],
@@ -2080,7 +2086,13 @@
       "Minimum Shift Keying",
       "minimális frekvenciabillentyűzés"
      ],
-     "display": "MSK"
+     "display": "MSK",
+     "choices": [
+      "MSK",
+      "GMSK",
+      "QPSK",
+      "OOK"
+     ]
     },
     "explain": "$f_DT=1/4$ az **MSK**-feltétel: a két frekvencia távolsága $1/(2T)$, bitenként $\\pi$ fáziskülönbség."
    }
@@ -2281,7 +2293,7 @@
   ],
   "origin": "TK 7.7 · Tankönyv 7. fejezet, 7. feladat · ALL-IN 124–126. o. (aiD_7_3, aiD_7_8), 5-ösöm 9. o.",
   "statement": "Egy QAM rendszer két csatornájában az elemi jelek amplitúdóit a bitsorozat tribitjei határozzák meg ($d$ a vízszintes, $c$ a függőleges koordináta):\n\n| tribit | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $d$ | +1 | 0 | −1 | −3 | −1 | 0 | +1 | +3 |\n| $c$ | +1 | +3 | +1 | 0 | −1 | −3 | −1 | 0 |\n\n- a) Rajzolja fel a konstellációs diagramot!\n- b) A várt párok helyett $(-0{,}20;\\ +2{,}99)$, $(-0{,}94;\\ -1{,}07)$, $(-1{,}08;\\ +0{,}93)$, $(-2{,}98;\\ -0{,}21)$ figyelhető meg. Rajzolja be őket! Mi lehetett a tribitsorozat?\n- c) Van-e erősítéshiba?\n- d) Van-e fázishiba?\n- e) Becsülje meg a zaj szórását!",
-  "start": "Rajzold fel a nyolc ideális pontot, és mellé a négy vett pontot!\n\n- b) Minden vett pontot a **legközelebbi** ideális ponthoz rendelj.\n- c) Erősítéshiba: a vett és az ideális pont origótól mért **távolságának** aránya. Ha mind ≈ 1, nincs erősítéshiba.\n- d) Fázishiba: a vett és az ideális pont **szögének** különbsége. A szöget $\\mathrm{atan2}(c,d)$ adja (a síknegyedre figyelj!).\n- e) Ha a hiba minden pontnál ugyanaz (rendszeres), a maradék szórás a zaj.",
+  "start": "Rajzold fel a nyolc ideális pontot, és mellé a négy vett pontot!\n\n- b) Nézd meg a rajzon, melyik ideális ponthoz tartozhat egy-egy vett pont.\n- c) Erősítéshiba: a vett és az ideális pont origótól mért **távolságának** aránya. Ha mind ≈ 1, nincs erősítéshiba.\n- d) Fázishiba: a vett és az ideális pont **szögének** különbsége. A szöget $\\mathrm{atan2}(c,d)$ adja (a síknegyedre figyelj!).\n- e) Ha a hiba minden pontnál ugyanaz (rendszeres), a maradék szórás a zaj.",
   "steps": [
    {
     "id": "dontes",
@@ -2457,7 +2469,7 @@
        "value": 130.7,
        "unit": "°"
       },
-      "msg": "Ez $\\mathrm{arctg}(-1{,}08/0{,}93)+180^\\circ$: felcserélted a tengelyeket (a gyűjtemény hibája). A szög $\\mathrm{atan2}(c,d)=\\mathrm{atan2}(0{,}93;\\ -1{,}08)=139{,}3^\\circ$."
+      "msg": "Ez $\\mathrm{arctg}(-1{,}08/0{,}93)+180^\\circ$: felcserélted a tengelyeket. A szög $\\mathrm{atan2}(c,d)=\\mathrm{atan2}(0{,}93;\\ -1{,}08)=139{,}3^\\circ$."
      },
      {
       "when": {
@@ -2489,7 +2501,7 @@
       },
       {
        "text": "Van, nagy: kb. 14°.",
-       "why": "Ez a gyűjtemény hibája ($130{,}7^\\circ$ vs. $145^\\circ$): felcserélt tengelyek és rossz síknegyed. Helyesen kb. 4°."
+       "why": "Ekkora szög felcserélt tengelyekből és rossz síknegyedből jön ki ($130{,}7^\\circ$ és $145^\\circ$). A négy pont elfordulása kb. 4°."
       },
       {
        "text": "Nem, ez csak zaj, mert irányuk véletlen.",
@@ -2551,8 +2563,8 @@
    "ik-qam"
   ],
   "origin": "TK 7.8 · Tankönyv 7. fejezet, 8. feladat · ALL-IN 127. o. (aiD_7_11 d)",
-  "statement": "Mekkora a 64-QAM ($\\pm1,\\pm3,\\pm5,\\pm7$ szintű négyzetrács) megengedett fázishibája, erősítéshibája és csillapításhibája zajmentes esetben? (A feladat a DVB-C 256-QAM-ről szóló feladat d) része.)",
-  "start": "Rajzold fel a konstelláció egyik negyedét: szintek 1, 3, 5, 7, döntési határok félúton: 0, 2, 4, 6.\n\n- **Fázis:** elforgatáskor a legmesszebb lévő **sarokpont** $(7,7)$ lép ki elsőként; egyik koordinátája a 6-os határra esik.\n- **Csillapítás:** a legkülső szint (7) ér le a 6-os határra.\n- **Erősítés:** a legkülső előtti szint (5) ér fel a 6-os határra (a 7-es fölött nincs határ).",
+  "statement": "Mekkora a 64-QAM ($\\pm1,\\pm3,\\pm5,\\pm7$ szintű négyzetrács) megengedett fázishibája, erősítéshibája és csillapításhibája zajmentes esetben?",
+  "start": "Rajzold fel a konstelláció egyik negyedét: szintek 1, 3, 5, 7, döntési határok félúton: 0, 2, 4, 6.\n\n- **Fázis:** elforgatáskor minden pont köríven mozog. Keresd meg azt, amelyik a legkisebb szögnél éri el a határát.\n- **Csillapítás:** minden szint befelé mozdul. Melyik ér le először a belső határára?\n- **Erősítés:** minden szint kifelé mozdul. Melyik fölött van egyáltalán határ?",
   "steps": [
    {
     "id": "sarok",
@@ -2585,7 +2597,7 @@
    },
    {
     "id": "cos",
-    "prompt": "Mekkora $\\cos(45^\\circ+\\varphi)$ a határesetben?",
+    "prompt": "A $(7,7)$ sarokpontot $\\varphi$ szöggel elforgatjuk. Mekkora $\\cos(45^\\circ+\\varphi)$, amikor a pont éppen eléri a döntési határt?",
     "hints": [
      "Elforgatva a pont egyik koordinátája $7\\sqrt2\\cos(45^\\circ+\\varphi)$; ennek a 6-os határ felett kell maradnia.",
      "$\\cos(45^\\circ+\\varphi)=\\dfrac{6}{7\\sqrt2}$"
@@ -2628,7 +2640,7 @@
        "value": 9.46,
        "unit": "°"
       },
-      "msg": "Ez a $(7,7)$ és a $(7,5)$ pont közötti szög (a gyűjtemény hibája). A tűrést a **döntési határig** kell mérni."
+      "msg": "Ez a $(7,7)$ és a $(7,5)$ pont közötti szög. A tűrést a **döntési határig** kell mérni."
      },
      {
       "when": {
@@ -2846,7 +2858,7 @@
       },
       {
        "text": "Ennek a legnagyobb a fázistűrése.",
-       "why": "A sarokpontok miatt a fázistűrés éppen korlátozott (10,6°). Nem ez az előnye."
+       "why": "A sarokpontok miatt a fázistűrés éppen korlátozott. Nem ez az előnye."
       }
      ]
     },
@@ -2938,7 +2950,7 @@
        "value": 11.5,
        "unit": "°"
       },
-      "msg": "Ez $\\arcsin(1/5)$: az $(5,1)$ pontot vizsgáltad (a gyűjtemény hibája). Elsőként a **sarokpont** $(5,5)$ lép ki."
+      "msg": "Ez $\\arcsin(1/5)$: az $(5,1)$ pontot vizsgáltad. Elsőként a **sarokpont** $(5,5)$ lép ki."
      },
      {
       "when": {
@@ -2971,10 +2983,10 @@
        "value": 10.6,
        "unit": "°"
       },
-      "msg": "A fázistűrés nem marad ugyanaz (a gyűjtemény szerint igen, de hibásan): a $(7,1)$ pont már $\\mathrm{arctg}(1/7)$ szögnél a 0-s határra ér."
+      "msg": "A fázistűrés nem marad ugyanaz: a $(7,1)$ pont már $\\mathrm{arctg}(1/7)$ szögnél a 0-s határra ér."
      }
     ],
-    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{Q}{I}$ (a pont szöge a vízszintes tengelytől)\n\n**Behelyettesítés:** $Q\\mapsto1$, $I\\mapsto7$\n\n**Számolva:** $\\varphi\\approx8{,}1^\\circ<10{,}6^\\circ$\n\nA fázistűrés **romlik**."
+    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{Q}{I}$ (a pont szöge a vízszintes tengelytől)\n\n**Behelyettesítés:** $Q\\mapsto1$, $I\\mapsto7$\n\n**Számolva:** $\\varphi\\approx8{,}1^\\circ<10{,}6^\\circ$"
    },
    {
     "id": "d_ertekeles",
@@ -2990,8 +3002,8 @@
        "correct": true
       },
       {
-       "text": "Teljesítmény csökken, fázistűrés nem változik.",
-       "why": "$\\sqrt{7^2+1^2}=\\sqrt{50}=5\\sqrt2$: a pont ugyanolyan messze van, a teljesítmény nem csökken. A fázistűrés viszont 8,1°-ra romlik."
+       "text": "Teljesítmény csökken, fázistűrés romlik.",
+       "why": "$\\sqrt{7^2+1^2}=\\sqrt{50}=5\\sqrt2$: a pont ugyanolyan messze van az origótól, ezért a teljesítmény nem csökken."
       },
       {
        "text": "Fázistűrés javul, mert a pont a tengelyre kerül.",
@@ -3031,8 +3043,8 @@
    "ik-qam"
   ],
   "origin": "TK 7.10 · Tankönyv 7. fejezet, 10. feladat · ALL-IN 124. o. (aiD_7_4), 5-ösöm 8. o.",
-  "statement": "64-QAM esetén azonos hibaarány mellett csökkenteni kell az adóteljesítményt. Adjon tippeket, hogyan lehetne! (A konstelláció $8\\times8$-as rács, $\\pm1,\\pm3,\\pm5,\\pm7$ szintekkel.)",
-  "start": "A hibaarányt a pontok **legkisebb távolsága** (itt 2) szabja meg; ezt meg kell tartani. A teljesítmény a pontok origótól mért távolságának **négyzetes** átlaga.\n\nElőször számold ki, mennyi az átlag, és mennyit visz el egy sarokpont. Ebből látszik, hova érdemes nyúlni: a konstelláció alakjához. Utána gondold végig, mi segít a konstelláción kívül (kódolás, vevő, antenna).",
+  "statement": "64-QAM esetén azonos hibaarány mellett csökkenteni kell az adóteljesítményt. Adjon tippeket, hogyan lehetne!\n\n:::lenyithato A konstelláció\n$8\\times8$-as rács, $\\pm1,\\pm3,\\pm5,\\pm7$ szintekkel.\n:::",
+  "start": "A hibaarányt a pontok **legkisebb távolsága** (itt 2) szabja meg; ezt meg kell tartani. A teljesítmény a pontok origótól mért távolságának **négyzetes** átlaga.\n\nElőször számold ki, mennyi az átlag, és mennyit visz el egy sarokpont. Ebből látszik, hova érdemes nyúlni: a konstelláció alakjához. Utána gondold végig, mi segít a konstelláción kívül.",
   "steps": [
    {
     "id": "atlag",
@@ -3132,7 +3144,7 @@
     "id": "mas",
     "prompt": "A konstelláción kívül mi ad ugyanakkora hibaarányt kisebb adóteljesítménnyel?",
     "hints": [
-     "Gondolj a csatornakódolásra és a vevő oldalára."
+     "Mitől lesz elég kisebb jel-zaj viszony ugyanahhoz a hibaarányhoz?"
     ],
     "answer": {
      "kind": "choice",
@@ -3176,8 +3188,8 @@
    "ik-qam"
   ],
   "origin": "TK 7.11 · Tankönyv 7. fejezet, 11. feladat · ALL-IN 125. o., aiD_7_5, aiD_7_6 (beugró)",
-  "statement": "- a) Az ábrán egy alapsávi, négyszintű PAM szemábrája látható (három egymás feletti szemnyílás, 0…1,4 ms tengely, a szemek közepe kb. 0,35 és 1,05 ms-nál). Melyik állítás igaz? A) A rendszerben használt elemi jel ISI-mentes. B) A jelzési idő 0,0007 s volt. C) RZ jelet használ. D) A bitsebesség épp a szimbólumsebesség négyszerese.\n- b) Egy 16-QAM rendszer kétdimenziós szemábrájáról (konstelláció zajfelhőkkel) melyik állítás igaz? A) Négy időrés alatt 1 bitet visz át. B) Egy időrés alatt 16 bitet visz át. C) Egyszerre 2 bitet visz át, hiszen QAM. D) 100 kbaud-os csatornán 400 kbit/s-ot visz át.",
-  "start": "Két gyors beugró, mindkettő a szimbólum és a bit viszonyáról szól.\n\n- a) A szemábrán két szomszédos szem közepe között **egy jelzési idő** telik el; olvasd le a tengelyről. A nyitott, éles szem az ISI-mentességre utal. Hány bitet visz egy négyszintű szimbólum?\n- b) Egy $M$ pontos konstelláció egy szimbóluma $\\log_2M$ bitet visz; ebből a bitsebesség = szimbólumsebesség × bit/szimbólum.\n\nMinden állítást külön ellenőrizz, csak utána válassz.",
+  "statement": "- a) Az ábrán egy alapsávi, négyszintű PAM szemábrája látható. Melyik állítás igaz? A) A rendszerben használt elemi jel ISI-mentes. B) A jelzési idő 0,0007 s volt. C) RZ jelet használ. D) A bitsebesség épp a szimbólumsebesség négyszerese.\n- b) Egy 16-QAM rendszer kétdimenziós szemábrájáról (konstelláció zajfelhőkkel) melyik állítás igaz? A) Négy időrés alatt 1 bitet visz át. B) Egy időrés alatt 16 bitet visz át. C) Egyszerre 2 bitet visz át, hiszen QAM. D) 100 kbaud-os csatornán 400 kbit/s-ot visz át.\n\n:::lenyithato Mi látszik az a) ábráján?\nHárom egymás feletti, élesen nyitott szemnyílás. Az időtengely 0…1,4 ms, a szemek közepe kb. 0,35 és 1,05 ms-nál van.\n:::",
+  "start": "Két gyors beugró, mindkettő a szimbólum és a bit viszonyáról szól.\n\n- a) A szemábrán két szomszédos szem közepe között **egy jelzési idő** telik el; olvasd le a tengelyről. Gondold meg, mit árul el a szem nyitottsága. Hány bitet visz egy négyszintű szimbólum?\n- b) Egy $M$ pontos konstelláció egy szimbóluma $\\log_2M$ bitet visz; ebből a bitsebesség = szimbólumsebesség × bit/szimbólum.\n\nMinden állítást külön ellenőrizz, csak utána válassz.",
   "steps": [
    {
     "id": "T",
@@ -3210,7 +3222,7 @@
       "msg": "Ez a teljes ábrázolt tengely (két jelzési idő). Egy szem egy $T$."
      }
     ],
-    "explain": "**Képlet:** $T=t_2-t_1$ (két szomszédos szem közepe)\n\n**Behelyettesítés:** $t_2\\mapsto1{,}05\\ \\mathrm{ms}$, $t_1\\mapsto0{,}35\\ \\mathrm{ms}$\n\n**Számolva:** $T=0{,}7\\ \\mathrm{ms}=0{,}0007\\ \\mathrm{s}$\n\nTehát a B) állítás igaz."
+    "explain": "**Képlet:** $T=t_2-t_1$ (két szomszédos szem közepe)\n\n**Behelyettesítés:** $t_2\\mapsto1{,}05\\ \\mathrm{ms}$, $t_1\\mapsto0{,}35\\ \\mathrm{ms}$\n\n**Számolva:** $T=0{,}7\\ \\mathrm{ms}=0{,}0007\\ \\mathrm{s}$"
    },
    {
     "id": "bit_pam",
@@ -3235,13 +3247,13 @@
       "msg": "A 4 a **szintek** száma, nem a bitek száma. Négy szint $\\log_24=2$ bitet kódol (00, 01, 10, 11)."
      }
     ],
-    "explain": "**Képlet:** $n_b=\\log_2M$\n\n**Behelyettesítés:** $M\\mapsto4$\n\n**Számolva:** $n_b=2\\ \\mathrm{bit}$\n\nA bitsebesség tehát a szimbólumsebesség **kétszerese**, a D) állítás (négyszeres) hamis."
+    "explain": "**Képlet:** $n_b=\\log_2M$\n\n**Behelyettesítés:** $M\\mapsto4$\n\n**Számolva:** $n_b=2\\ \\mathrm{bit}$\n\nA bitsebesség tehát a szimbólumsebesség **kétszerese**."
    },
    {
     "id": "a_valasz",
     "prompt": "a) Melyik állítások igazak a szemábrára?",
     "hints": [
-     "B-t és D-t már eldöntötted. A nyitott, éles szem mit árul el az elemi jelről?"
+     "A jelzési idő és a bitszám alapján B és D eldönthető. A nyitott, éles szem mit árul el az elemi jelről?"
     ],
     "answer": {
      "kind": "choice",
@@ -3330,7 +3342,7 @@
       "msg": "Ez csak az egyik csatorna (2 bit). A 16-QAM szimbólum 4 bitet visz."
      }
     ],
-    "explain": "**Képlet:** $v=R_s\\log_2M$\n\n**Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $\\log_2M\\mapsto4$\n\n**Számolva:** $v=400\\ \\mathrm{kbit/s}$, tehát a D) állítás igaz."
+    "explain": "**Képlet:** $v=R_s\\log_2M$\n\n**Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $\\log_2M\\mapsto4$\n\n**Számolva:** $v=400\\ \\mathrm{kbit/s}$"
    },
    {
     "id": "b_valasz",
@@ -3384,7 +3396,7 @@
   ],
   "origin": "TK 7.12 · Tankönyv 7. fejezet, 12. feladat · ALL-IN 13. o., ai2020_06_02_Q4 (Moodle 2020)",
   "statement": "Mekkora nettó (a forrásnál érzékelhető) bitsebességre képes egy QAM-16 modulációt használó rendszer, amely emelt koszinuszos elemi spektrumú jellel dolgozik, hibadetekcióhoz [160,100] kódolást használ, és a rendelkezésre álló teljes sávszélesség 20 MHz?",
-  "start": "Három szorzóból áll össze a nettó bitsebesség: **szimbólumsebesség × bit/szimbólum × kódarány**.\n\n- A szimbólumsebességet a sávszélességből kapod: vivőfrekvenciás emelt koszinuszos jelnél $B=(1+\\alpha)/T$. Rendezd át óvatosan!\n- A lekerekítést ($\\alpha$) a feladat nem adja meg: számolj $\\alpha=1$-gyel (biztonságos), és nézd meg az $\\alpha=0$-s elméleti felső korlátot is.\n- A $[n,k]$ kód $n$ bitből $k$ hasznos bitet visz.",
+  "start": "Három szorzóból áll össze a nettó bitsebesség: **szimbólumsebesség × bit/szimbólum × kódarány**.\n\n- A szimbólumsebességet a sávszélességből kapod. Idézd fel a vivőfrekvenciás emelt koszinuszos jel sávszélességét, és rendezd át óvatosan!\n- A lekerekítést ($\\alpha$) a feladat nem adja meg: számolj $\\alpha=1$-gyel (biztonságos), és nézd meg az $\\alpha=0$-s elméleti felső korlátot is.\n- A $[n,k]$ kód $n$ bitből $k$ hasznos bitet visz.",
   "steps": [
    {
     "id": "sav_kepl",
@@ -3435,7 +3447,7 @@
        "value": 40,
        "unit": "MBd"
       },
-      "msg": "Rossz átrendezés: szoroztál $(1+\\alpha)$-val ahelyett, hogy osztanál. $B=(1+\\alpha)/T$ → $1/T=B/(1+\\alpha)$. (Ez volt a javított hallgatói hiba.)"
+      "msg": "Rossz átrendezés: szoroztál $(1+\\alpha)$-val ahelyett, hogy osztanál. $B=(1+\\alpha)/T$ → $1/T=B/(1+\\alpha)$."
      },
      {
       "when": {
@@ -3663,7 +3675,7 @@
       },
       {
        "text": "Nem, mert 100 MHz kellene, és az több 72-nél",
-       "why": "Ez csak $\\alpha=1$-re igaz. A feladat nem rögzíti az $\\alpha$-t; kisebb lekerekítéssel belefér. (Ez volt a javított hallgatói hiba.)"
+       "why": "Ez csak $\\alpha=1$-re igaz. A feladat nem rögzíti az $\\alpha$-t; kisebb lekerekítéssel belefér."
       },
       {
        "text": "Igen, tetszőleges lekerekítéssel",
@@ -3720,7 +3732,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A pontok sűrűsödnek: romlik a zaj-, erősítés- és fázistűrés",
+       "text": "Mert a pontok sűrűsödnek: romlik a zaj-, erősítés- és fázistűrés",
        "correct": true
       },
       {
@@ -4032,14 +4044,14 @@
        "value": 0.000565,
        "unit": "°"
       },
-      "msg": "Ez a **radiánban** számolt érték ($2\\pi\\Delta fT$). Fokban $360^\\circ\\cdot\\Delta f\\,T$; vagy írd mögé: rad."
+      "msg": "Ez a **radiánban** számolt érték ($2\\pi\\Delta fT$). Fokban $360^\\circ\\cdot\\Delta f\\,T$."
      }
     ],
     "explain": "**Képlet:** $\\Delta\\varphi=360\\,\\Delta f\\,T$\n\n**Behelyettesítés:** $\\Delta f\\mapsto9\\ \\mathrm{Hz}$, $T\\mapsto10^{-5}\\ \\mathrm{s}$\n\n**Számolva:** $\\Delta\\varphi=360^\\circ\\cdot9\\cdot10^{-5}=0{,}0324^\\circ$ ($5{,}65\\cdot10^{-4}$ rad) jelzési időnként."
    },
    {
     "id": "halmoz",
-    "prompt": "d) Az elfordulás halmozódik. Hány jelzési idő alatt érné el a c)-beli fázistűrést korrekció nélkül?",
+    "prompt": "Kiegészítés: az elfordulás halmozódik. Hány jelzési idő alatt érné el a c)-beli fázistűrést korrekció nélkül?",
     "hints": [
      "$N=\\varphi_{\\max}/\\Delta\\varphi$",
      "$3{,}7/0{,}0324$"
@@ -4090,7 +4102,7 @@
     "id": "idofv",
     "prompt": "Rajz helyett: mi látszik a BPSK időfüggvényén egy bitváltásnál (NRZ moduláló jel)?",
     "hints": [
-     "A BPSK a bitet a vivő előjelével (fázisával) kódolja, az amplitúdó állandó."
+     "A két bit jele $+A\\cos(2\\pi f_vt)$ és $-A\\cos(2\\pi f_vt)$. Miben különböznek?"
     ],
     "answer": {
      "kind": "choice",
@@ -4490,8 +4502,8 @@
    "ik-qam"
   ],
   "origin": "TK 7.18 · Tankönyv 7. fejezet, 18. feladat · TMIT gyakorlatanyag P.6.5",
-  "statement": "Számoljuk ki, mekkora lehet a Doppler effektus okozta frekvenciahiba a 900 MHz-es sávban operáló GSM rendszerben, ha a telefonáló jár-kel, vagy autóban utazik! (Gyalogos: 1,5 m/s, autó: 30 m/s.)",
-  "start": "Ha szembe haladunk a hullámmal, másodpercenként $v/\\lambda$-val több periódus ér el, távolodva ennyivel kevesebb. A frekvenciahiba tehát $\\Delta f=\\pm f\\,v/c$.\n\nSzámold ki gyalogosra és autóra (a sebességeket m/s-ban add meg), végül nézd meg, mekkora szögelfordulást okoz az autós hiba egy 10 µs-os jelzési idő alatt.",
+  "statement": "Számoljuk ki, mekkora lehet a Doppler effektus okozta frekvenciahiba a 900 MHz-es sávban operáló GSM rendszerben, ha a telefonáló jár-kel, vagy autóban utazik!\n\n:::lenyithato A sebességek\nGyalogos: 1,5 m/s, autó: 30 m/s.\n:::",
+  "start": "Mozgás közben másodpercenként $v/\\lambda$-val más számú periódus ér el, mint állva. Ez az eltérés a frekvenciahiba. Fejezd ki a vivőfrekvenciával és a fénysebességgel!\n\nSzámold ki gyalogosra és autóra (a sebességeket m/s-ban add meg), végül nézd meg, mekkora szögelfordulást okoz az autós hiba egy 10 µs-os jelzési idő alatt.",
   "steps": [
    {
     "id": "kepl",
@@ -4561,7 +4573,7 @@
       "msg": "Fordítva: a relatív eltolódás $v/c$, ami nagyon kicsi szám."
      }
     ],
-    "explain": "$\\Delta f=f\\dfrac vc=\\dfrac v\\lambda$: közeledve plusz, távolodva mínusz előjellel."
+    "explain": "$\\Delta f=f\\dfrac vc=\\dfrac v\\lambda$: az előjelet a mozgás iránya adja."
    },
    {
     "id": "gyalog",
@@ -4625,7 +4637,7 @@
     "id": "elojel",
     "prompt": "Ha a telefonáló a bázisállomás felé halad, milyen a vett vivő az adotthoz képest?",
     "hints": [
-     "Szembe haladva másodpercenként több hullámhegy ér el."
+     "Képzeld el, hogy szembe haladsz a hullámokkal. Hány hullámhegy ér el másodpercenként ahhoz képest, mintha állnál?"
     ],
     "answer": {
      "kind": "choice",
@@ -4666,7 +4678,7 @@
        "value": 0.00565,
        "unit": "°"
       },
-      "msg": "Ez a radiánban kapott érték ($2\\pi\\Delta fT$). Fokban: $360^\\circ\\cdot\\Delta f\\,T$, vagy írd mögé: rad."
+      "msg": "Ez a radiánban kapott érték ($2\\pi\\Delta fT$). Fokban: $360^\\circ\\cdot\\Delta f\\,T$."
      },
      {
       "when": {
@@ -4702,12 +4714,12 @@
    "ik-psk"
   ],
   "origin": "TK 7.19 · Tankönyv 7. fejezet, 19. feladat · TMIT gyakorlatanyag P.6.1",
-  "statement": "Korábban megismertük a fázistolós-szorzós FM demodulátort. Vizsgáljuk meg, alkalmazható-e ez az eszköz FSK jelek demodulálására!\n\n(A demodulátor: a jelet egy $T$ késleltetésű, $\\varphi$ fázistolású ág kimenetével összeszorozzuk, majd aluláteresztő szűrő után $T$ közönként mintavételezzük.)",
-  "start": "Folytonos fázisú FSK-nál a fázis $m(t)$ egyenes szakaszokból áll, a meredekségük $2\\pi f_Dd_k$, ahol $d_k=\\pm1$.\n\n- Szorozd össze a jelet a $T$-vel késleltetett, $\\varphi$-vel eltolt önmagával: a szűrő után a **fázis különbsége** marad.\n- Egy időrés alatt ez a különbség meredekség × idő.\n- Válaszd meg $\\varphi$-t úgy, hogy a kimenet előjele adja az adatot, majd $f_D$-t úgy, hogy a két minta a legtávolabb legyen.",
+  "statement": "Korábban megismertük a fázistolós-szorzós FM demodulátort. Vizsgáljuk meg, alkalmazható-e ez az eszköz FSK jelek demodulálására!\n\n:::lenyithato A demodulátor felépítése\nA jelet egy $T$ késleltetésű, $\\varphi$ fázistolású ág kimenetével összeszorozzuk, majd aluláteresztő szűrő után $T$ közönként mintavételezzük. Itt $T$ a jelzési idő.\n:::",
+  "start": "Folytonos fázisú FSK-nál a fázis $m(t)$ egyenes szakaszokból áll, a meredekségük $2\\pi f_Dd_k$, ahol $d_k=\\pm1$.\n\n- Szorozd össze a jelet a $T$-vel késleltetett, $\\varphi$-vel eltolt önmagával. Nézd meg, melyik tag jut át a szűrőn.\n- A fázis egy időrés alatti megváltozása: meredekség × idő.\n- Válaszd meg $\\varphi$-t úgy, hogy a kimenet előjele adja az adatot, majd $f_D$-t úgy, hogy a két minta a legtávolabb legyen.",
   "steps": [
    {
     "id": "szuro_utan",
-    "prompt": "Mi marad a szorzás és az aluláteresztő szűrés után (kettővel szorozva)?",
+    "prompt": "A jel $\\cos(2\\pi Ft+m(t))$, ahol $F$ a vivőfrekvencia, $m(t)$ a modulált fázis. A $T$-vel késleltetett ág teljes állandó fázistolása $\\varphi$. Mi marad a szorzás és az aluláteresztő szűrés után (kettővel szorozva)?",
     "hints": [
      "$2\\cos a\\cos b=\\cos(a-b)+\\cos(a+b)$; melyik tag esik ki a szűrőn?"
     ],
@@ -4736,7 +4748,7 @@
    },
    {
     "id": "fazisvalt",
-    "prompt": "Írd fel az egy időrés alatti fázisváltozást, $m(t_k)-m(t_k-T)$-t $f_D$, $T$ és $d_k$ jelekkel!",
+    "prompt": "Írd fel az egy időrés alatti fázisváltozást, $m(t_k)-m(t_k-T)$-t az $f_D$ lökettel, a $T$ jelzési idővel és a $d_k=\\pm1$ adattal!",
     "hints": [
      "A fázis meredeksége $2\\pi f_Dd_k$; meredekség × idő."
     ],
@@ -4787,7 +4799,7 @@
     "id": "fazistolo",
     "prompt": "Mekkora legyen a fázistoló $\\varphi$ szöge, hogy a kimenet $y_k=\\sin(2\\pi f_DTd_k)$ legyen?",
     "hints": [
-     "$\\cos(x+3\\pi/2)=\\sin x$. Miért nem jó a $\\cos x$ önmagában?"
+     "A kimenet $\\cos(\\varphi+x)$ alakú, ahol $x=2\\pi f_DTd_k$. Melyik eltolás csinál a koszinuszból szinuszt? Miért nem jó a $\\cos x$ önmagában?"
     ],
     "answer": {
      "kind": "choice",
@@ -4847,7 +4859,7 @@
    },
    {
     "id": "msk",
-    "prompt": "Hogy hívják az $f_DT=1/4$ löketű FSK-t? (rövidítés)",
+    "prompt": "Hogy hívják az $f_DT=1/4$ löketű FSK-t?",
     "hints": [
      "Ez a legkisebb löket, amellyel a két jel még ortogonális: „Minimum … Keying”."
     ],
@@ -4857,7 +4869,13 @@
       "MSK",
       "Minimum Shift Keying"
      ],
-     "display": "MSK"
+     "display": "MSK",
+     "choices": [
+      "MSK",
+      "GMSK",
+      "QPSK",
+      "BPSK"
+     ]
     },
     "mistakes": [
      {
@@ -4924,7 +4942,7 @@
      "unit": "",
      "tol": 0.001
     },
-    "explain": "**Képlet:** $E=x^2+y^2$\n\n**Behelyettesítés:** $x\\mapsto5$, $y\\mapsto1$\n\n**Számolva:** $E=5^2+1^2=26$\n\n$26>18$: 16 pontnál az áthelyezés **rontana**."
+    "explain": "**Képlet:** $E=x^2+y^2$\n\n**Behelyettesítés:** $x\\mapsto5$, $y\\mapsto1$\n\n**Számolva:** $E=5^2+1^2=26$"
    },
    {
     "id": "e64_regi",
@@ -4962,7 +4980,7 @@
       "msg": "Négyzetre kell emelni a koordinátákat: $9^2+1^2$."
      }
     ],
-    "explain": "**Képlet:** $E=x^2+y^2$\n\n**Behelyettesítés:** $x\\mapsto9$, $y\\mapsto1$\n\n**Számolva:** $E=9^2+1^2=82$\n\n$82<98$: 64 pontnál az áthelyezés **megéri**."
+    "explain": "**Képlet:** $E=x^2+y^2$\n\n**Behelyettesítés:** $x\\mapsto9$, $y\\mapsto1$\n\n**Számolva:** $E=9^2+1^2=82$"
    },
    {
     "id": "megeri",
@@ -5046,7 +5064,7 @@
        "value": 26,
        "unit": ""
       },
-      "msg": "Nem a pontok számával kell osztani a különbséget a négy pontra, hanem az átlagból a $4\\cdot16/64$-et levonni."
+      "msg": "Egyetlen pont teljes nyereségét (16) vontad le az átlagból. A négy sarok nyeresége 64 pontra oszlik el: $4\\cdot16/64$."
      }
     ],
     "explain": "**Képlet:** $\\bar E'=\\bar E-\\dfrac{4\\,\\Delta E}{M}$\n\n**Behelyettesítés:** $\\bar E\\mapsto42$, $\\Delta E\\mapsto16$, $M\\mapsto64$\n\n**Számolva:** $\\bar E'=42-1=41$\n\nEgy sarokpont áthelyezése $\\Delta E=98-82=16$-tal csökkenti az amplitúdónégyzetet, négy sarok összesen 64-gyel, ez 64 pontra elosztva 1."
@@ -5139,7 +5157,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a frekvencialöketet a két jelzőfrekvenciával! (írd: `f_1`, `f_2`)",
+    "prompt": "Írd fel a frekvencialöketet a két jelzőfrekvenciával! (jelek: $f_1$, $f_2$)",
     "hints": [
      "A jel $f_v\\pm f_D$ között vált, tehát a két frekvencia távolsága $2f_D$."
     ],
@@ -5252,7 +5270,7 @@
   ],
   "origin": "K 057 · elővizsga 2014.12.15., 1. b)",
   "statement": "Egy bináris MSK-modulátor két jelzőfrekvenciája $f_1=22{,}2\\,\\mathrm{kHz}$ és $f_2=24{,}2\\,\\mathrm{kHz}$.\n\nElőző részből: a frekvencialöket $f_D=1\\,\\mathrm{kHz}$.\n\n**Kérdés:** Mekkora az $R_b$ bitsebesség (adatsebesség)?",
-  "start": "Az MSK (Minimum Shift Keying) neve maga a feltétel: a **legkisebb** löket, amelynél a két jel egy bit alatt még ortogonális. Ez a löket és a bitidő szorzatára ad egy rögzített értéket.\n\n- Idézd fel a feltételt ($f_D\\,T=?$).\n- Rendezd $1/T$-re. Binárisnál egy szimbólum egy bit, így $R_b=R_s=1/T$ (a tankönyvben $v$).",
+  "start": "Az MSK (Minimum Shift Keying) neve maga a feltétel: a **legkisebb** löket, amelynél a két jel egy bit alatt még ortogonális. Ez a löket és a bitidő szorzatára ad egy rögzített értéket.\n\n- Idézd fel a feltételt ($f_D\\,T=?$).\n- Rendezd $1/T$-re. Binárisnál egy szimbólum egy bit, így $R_b=R_s=1/T$.",
   "steps": [
    {
     "id": "feltetel",
@@ -5276,8 +5294,8 @@
        "why": "Ennyi löket fölösleges sávszélességet foglal. Az MSK a legkisebb ortogonális löketet használja: $f_DT=\\frac14$."
       },
       {
-       "text": "$f_D=\\dfrac1T$",
-       "why": "Ez $f_DT=1$ lenne. Az MSK-nál a két frekvencia távolsága ($2f_D$) a bitsebesség fele."
+       "text": "$f_D\\,T=\\dfrac18$",
+       "why": "Ekkor a két frekvencia távolsága csak $\\dfrac1{4T}$, és a két jel egy bit alatt még nem ortogonális. Az MSK a legkisebb löket, amelynél már az."
       }
      ]
     },
@@ -5285,7 +5303,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel az $R_b=1/T$ bitsebességet a lökettel! (írd: `f_D`)",
+    "prompt": "Írd fel az $R_b=1/T$ bitsebességet a lökettel! (jelek: $f_D$)",
     "hints": [
      "$f_D\\,T=\\dfrac14$ → $\\dfrac1T=?$"
     ],
@@ -5473,7 +5491,7 @@
     "explain": "**Képlet:** $\\Delta\\varphi_{\\max}=45^\\circ-\\arcsin\\dfrac{k}{r}$\n\n**Behelyettesítés:** $k\\mapsto2$, $r\\mapsto4{,}24$\n\n**Számolva:** $\\Delta\\varphi_{\\max}=45^\\circ-28{,}13^\\circ=16{,}87^\\circ$\n\nA $(3,3)$ pont elforgatva akkor lép ki, amikor $y=r\\sin(45^\\circ-\\Delta)$ eléri a $k=2$ küszöböt. A határszög $\\beta=\\arcsin\\dfrac kr=\\arcsin\\dfrac{2}{4{,}24}=\\arcsin0{,}471=28{,}13^\\circ$.\n\nSzimmetria miatt mindkét irányban ugyanennyi."
    }
   ],
-  "summary": "- Legérzékenyebb: $(3,3)$, $r=\\sqrt{18}\\approx4{,}24$\n- $\\Delta\\varphi_{\\max}=45^\\circ-\\arcsin(2/r)=$ **16,87°**, mindkét irányban\n\n**Csapda:** az $\\arcsin(2/r)=28{,}13^\\circ$ a küszöb szöge, nem a megengedett forgatás; abból még $45^\\circ$-ot kell kivonni.",
+  "summary": "- Legérzékenyebb: $(3,3)$, $r=\\sqrt{18}\\approx4{,}24$\n- $\\Delta\\varphi_{\\max}=45^\\circ-\\arcsin(2/r)=$ **16,87°**, mindkét irányban\n\n**Csapda:** az $\\arcsin(2/r)=28{,}13^\\circ$ a küszöb szöge, nem a megengedett forgatás; azt még ki kell vonni a pont $45^\\circ$-os szögéből.",
   "jelek": {
    "k": "döntési küszöb",
    "\\Delta\\varphi_{\\max}": "megengedett fázishiba",
@@ -5563,7 +5581,7 @@
    },
    {
     "id": "szazalek",
-    "prompt": "Hány százalékos csillapítást visel el legfeljebb? (negatív szám, %, $\\delta$)",
+    "prompt": "Hány százalékos csillapítást visel el legfeljebb? ($\\delta$, a csillapítás előjele negatív)",
     "hints": [
      "$(g_{\\min}-1)\\cdot100\\,\\%$",
      "$\\left(\\dfrac23-1\\right)\\cdot100\\,\\%$"
@@ -5641,7 +5659,7 @@
   ],
   "origin": "K 060 · Moodle 2020.06.02., Q4",
   "statement": "Egy rendszer 16-QAM modulációt és $[n,k]=[160,100]$ paraméterű blokk-kódot használ, a rendelkezésre álló sávszélesség $B=20\\,\\mathrm{MHz}$. Feltesszük, hogy az adó $\\alpha=1$ lekerekítésű emelt koszinuszos szűrőt használ.\n\n**Kérdés:** Mekkora a $R_{b,\\text{nettó}}$ hasznos bitsebesség?",
-  "start": "Három lépésben haladj: sávszélesség → szimbólumsebesség → bruttó bitsebesség → hasznos bitsebesség.\n\n- Vivős (modulált) jelnél a sávszélesség $B=(1+\\alpha)R_s$, ebből $R_s$.\n- Egy 16-QAM szimbólum $\\log_2M$ bitet visz.\n- A kód $n$ bitjéből csak $k$ az üzenet. ($R_{b,\\text{nettó}}$ a tankönyvben $v_\\text{nettó}$.)\n\nÍrd le a feltevést ($\\alpha$), mert az eredmény ezen múlik.",
+  "start": "Három lépésben haladj: sávszélesség → szimbólumsebesség → bruttó bitsebesség → hasznos bitsebesség.\n\n- Vivős (modulált) jelnél a sávszélesség $B=(1+\\alpha)R_s$, ebből $R_s$.\n- Egy 16-QAM szimbólum $\\log_2M$ bitet visz.\n- A kód $n$ bitjéből csak $k$ az üzenet.",
   "steps": [
    {
     "id": "rs",
@@ -5671,7 +5689,7 @@
        "value": 40,
        "unit": "MBd"
       },
-      "msg": "Ez az alapsávi $B=\\frac{1}{2T}$ képletből jönne, $\\alpha$ nélkül. A javító ezért pontot vont le: vivős jelnél $B=(1+\\alpha)R_s$."
+      "msg": "Ez az alapsávi $B=\\frac{1}{2T}$ képletből jönne, $\\alpha$ nélkül. Vivős jelnél $B=(1+\\alpha)R_s$."
      },
      {
       "when": {
@@ -5686,7 +5704,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel a hasznos bitsebességet! (írd: `R_s`, `M`, `k`, `n`, a kettes alapú logaritmus `log2(...)`)",
+    "prompt": "Írd fel a hasznos bitsebességet! (jelek: $R_s$, $M$, $k$, $n$)",
     "hints": [
      "Bruttó: $R_s\\log_2M$. A kód $n$ bitjéből $k$ hasznos."
     ],
@@ -5867,7 +5885,7 @@
       }
      ]
     },
-    "explain": "QPSK-nál minden pont döntési tartománya a saját síknegyede, a küszöb a két tengely. Ezért a vevő elvisel $\\pm45^\\circ$ fázishibát és bármilyen pozitív erősítést, amíg a pont a saját síknegyedében marad."
+    "explain": "QPSK-nál minden pont döntési tartománya a saját síknegyede, a küszöb a két tengely. A döntés addig helyes, amíg a pont a saját síknegyedében marad."
    },
    {
     "id": "bitek",
@@ -6135,7 +6153,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel az egy szimbólumidő alatti fázisfordulást **fokban**! (írd: `Delta_f`, `T`)",
+    "prompt": "Írd fel az egy szimbólumidő alatti fázisfordulást **fokban**! (jelek: $\\Delta f$, $T$)",
     "hints": [
      "Egy teljes periódus ($1/\\Delta f$ idő) $360^\\circ$; $T$ idő alatt ennek $\\Delta f\\,T$-szerese."
     ],
@@ -6384,13 +6402,13 @@
   ],
   "origin": "K 065 · Koma ea05 (többszörös hozzáférés)",
   "statement": "Egy rádiós rendszerben sok felhasználó osztozik ugyanazon a frekvenciasávon.\n\n**Kérdés:** Hogyan választja szét a felhasználókat az FDMA, a TDMA, a CDMA és az OFDMA?",
-  "start": "Gondold végig, milyen „erőforrást” lehet felosztani a felhasználók között: frekvenciát, időt, kódot, vagy ortogonális alvivőket.\n\n- Az **F**, **T**, **C** betű a névben pontosan megmondja, mi szerint osztunk.\n- Az OFDMA a frekvenciaosztás okos változata: az alvivők sűrűn, védősáv nélkül követik egymást.",
+  "start": "Gondold végig, milyen „erőforrást” lehet felosztani a felhasználók között.\n\n- A rövidítések első betűi angol szavak kezdőbetűi, ezek mondják meg, mi szerint osztunk.\n- Az OFDMA-nál azt gondold meg, milyen viszonyban vannak egymással az alvivők.",
   "steps": [
    {
     "id": "tdma",
-    "prompt": "Melyik eljárásnál adnak a felhasználók ugyanazon a vivőn felváltva, mindenki a saját időrésében? (rövidítés)",
+    "prompt": "Melyik eljárásnál adnak a felhasználók ugyanazon a vivőn felváltva, mindenki a saját időrésében?",
     "hints": [
-     "Time Division Multiple Access. A GSM így osztja a vivőt 8 időrésre."
+     "Az eljárások neve angol szóval kezdődik: Frequency, Time, Code. Melyik illik az időrésekre?"
     ],
     "answer": {
      "kind": "term",
@@ -6399,7 +6417,13 @@
       "időosztás",
       "időosztásos többszörös hozzáférés"
      ],
-     "display": "TDMA"
+     "display": "TDMA",
+     "choices": [
+      "TDMA",
+      "FDMA",
+      "CDMA",
+      "OFDMA"
+     ]
     },
     "mistakes": [
      {
@@ -6475,7 +6499,7 @@
    },
    {
     "id": "frekvencia",
-    "prompt": "Melyik kettő osztja a felhasználókat frekvenciában (sávra vagy alvivőre)? (vesszővel)",
+    "prompt": "Melyik kettő osztja a felhasználókat frekvenciában (sávra vagy alvivőre)?",
     "hints": [
      "Az egyik saját sávot ad mindenkinek, a másik alvivőket oszt ki."
     ],
@@ -6484,17 +6508,19 @@
      "options": [
       {
        "text": "FDMA",
-       "correct": true,
-       "accept": [
-        "FDMA"
-       ]
+       "correct": true
       },
       {
        "text": "OFDMA",
-       "correct": true,
-       "accept": [
-        "OFDMA"
-       ]
+       "correct": true
+      },
+      {
+       "text": "TDMA",
+       "why": "A TDMA időben oszt: mindenki a saját időrésében ad."
+      },
+      {
+       "text": "CDMA",
+       "why": "A CDMA kóddal oszt, mindenki ugyanazt a sávot használja."
       }
      ]
     },

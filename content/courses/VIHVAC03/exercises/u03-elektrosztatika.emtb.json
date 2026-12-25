@@ -13,7 +13,7 @@
   "ev": "2023",
   "origin": "2023 ősz ZH A, 1. feladat",
   "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1$ m távolságra van, a gömb töltése $Q=3$ nC.\n\n- a) Mekkora a gömb és a fémsík közötti kapacitás?\n- b) Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában?\n- c) Egy $l$ görbe a gömb felszínén indul, és olyan pontban végződik, amely a gömb középpontjától és a fémsíktól is $h$ távolságra van. Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
-  "start": "Mivel $a/h=0{,}05$, a gömb ponttöltésnek vehető. A földelt síkot tükrözéssel helyettesítjük, ezután minden kérdés ponttöltések szuperpozíciója.",
+  "start": "A gömb sugara sokkal kisebb a síktól mért távolságnál ($a/h=0{,}05$). A földelt sík azt a feltételt adja, hogy ott a potenciál nulla, ezt kell a helyettesítő töltéselrendezésnek is teljesítenie.",
   "steps": [
    {
     "id": "modell",
@@ -26,7 +26,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A gömb helyett $Q$ ponttöltés a középpontban, a sík helyett $-Q$ tükörtöltés a sík alatt $h$ mélyen",
+       "text": "$Q$ ponttöltés a középpontban és $-Q$ tükörtöltés a sík alatt $h$ mélyen",
        "correct": true,
        "why": "A két töltés a sík minden pontjában nulla potenciált ad, és $a\\ll h$ miatt a gömb ponttöltésnek vehető."
       },
@@ -161,7 +161,7 @@
   "ev": "2023",
   "origin": "2023 ősz ZH B, 1. feladat",
   "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1$ m távolságra van, a gömb töltése $Q=6$ nC.\n\n- a) Mekkora a gömb és a fémsík közötti kapacitás?\n- b) Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában?\n- c) Egy $l$ görbe a gömb felszínén indul, és olyan pontban végződik, amely a gömb középpontjától és a fémsíktól is $h$ távolságra van. Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
-  "start": "Ugyanaz a modell, mint az A csoportban: ponttöltés és $-Q$ tükörtöltés a sík alatt $h$ mélyen.",
+  "start": "A gömb helyett $Q$ ponttöltéssel számolunk a középpontban, a földelt sík helyett pedig $-Q$ tükörtöltéssel a sík alatt $h$ mélyen.",
   "steps": [
    {
     "id": "c",
@@ -255,7 +255,7 @@
   "ev": "2022",
   "origin": "2022 ősz ZH A, 1. feladat",
   "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1{,}2$ m távolságra van. A gömb és a fémsík közé $U=3$ kV egyenfeszültséget kapcsolunk.\n\n- a) Mekkora töltés halmozódik fel a fémgömbön?\n- b) Mekkora a gömb és a fémsík közötti kapacitás?\n\nA továbbiakban a gömb töltése legyen $Q=50$ pC (ez nem a fenti feszültséghez tartozik).\n\n- c) Mekkora a térerősség abban a pontban, amely a fémsíktól és a gömb középpontjától egyaránt $h/2$ távolságra van?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
-  "start": "Ugyanaz a modell, mint a töltött gömbnél: ponttöltés a középpontban és $-Q$ tükörtöltés. Most a potenciál adott, abból jön a töltés.",
+  "start": "A gömb helyett ponttöltéssel számolunk a középpontban, a földelt sík helyett ellentétes tükörtöltéssel a sík alatt $h$ mélyen. Az a) részben a potenciál adott, abból jön a töltés.",
   "steps": [
    {
     "id": "qu",
@@ -287,7 +287,7 @@
      "unit": "pF",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $C=\\dfrac{Q_U}{U}=\\dfrac{4\\pi\\,\\varepsilon_0}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $Q_U\\mapsto17{,}04\\ \\mathrm{nC}$, $U\\mapsto3\\ \\mathrm{kV}$\n\n**Számolva:** $C=\\dfrac{17{,}04\\cdot10^{-9}}{3000}\\approx5{,}68\\ \\mathrm{pF}$\n\nKicsit kisebb, mint $h=1$ m esetén, mert a távolabbi tükörtöltés hatása gyengébb."
+    "explain": "**Képlet:** $C=\\dfrac{Q_U}{U}=\\dfrac{4\\pi\\,\\varepsilon_0}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $Q_U\\mapsto17{,}04\\ \\mathrm{nC}$, $U\\mapsto3\\ \\mathrm{kV}$\n\n**Számolva:** $C=\\dfrac{17{,}04\\cdot10^{-9}}{3000}\\approx5{,}68\\ \\mathrm{pF}$\n\nA kapacitás csak a geometriától függ."
    },
    {
     "id": "e",
@@ -414,7 +414,7 @@
        "unit": "nAs/m²",
        "tol": 0.02
       },
-      "msg": "Előjelhiba: a negatív vonaltöltés pozitív töltést gyűjt a fémfelületre. A megoldókulcs ezért pontot von le."
+      "msg": "Előjelhiba: a negatív vonaltöltés pozitív töltést gyűjt a fémfelületre."
      }
     ]
    },
@@ -491,12 +491,12 @@
        "why": "Minden darab $\\sqrt{R^2+z^2}$ távolságban van, és terének $z$ komponense $\\cos\\alpha=z/\\sqrt{R^2+z^2}$-szerese a teljes nagyságnak."
       },
       {
-       "text": "$E=\\dfrac{q}{2\\pi\\varepsilon_0 r}$",
-       "why": "Ez egyenes, végtelen hosszú vonaltöltés tere."
+       "text": "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{R}{(R^2+z^2)^{3/2}}$",
+       "why": "Itt a sugárirányú vetítés szorzója szerepel, pedig a sugárirányú összetevők páronként kiesnek."
       },
       {
-       "text": "$E=\\dfrac{Q}{4\\pi\\varepsilon_0 z^2}$",
-       "why": "Ez ponttöltés tere, a gyűrűre csak nagy távolságban jó közelítés."
+       "text": "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{1}{R^2+z^2}$",
+       "why": "Ez a darabok terének teljes nagyságát adja össze, pedig csak a tengelyirányú vetületük marad meg."
       }
      ]
     },
@@ -512,11 +512,11 @@
     ],
     "answer": {
      "kind": "number",
-     "value": 431,
+     "value": 430,
      "unit": "V/m",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $E_z=\\dfrac{q\\,R}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$, $z\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $E_z=112{,}9\\cdot3{,}811\\approx431\\ \\mathrm{V/m}$\n\nTehát a tengely mentén a gyűrűtől elfelé mutat."
+    "explain": "**Képlet:** $E_z=\\dfrac{q\\,R}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$, $z\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $E_z=112{,}9\\cdot3{,}811\\approx430\\ \\mathrm{V/m}$\n\nTehát a tengely mentén a gyűrűtől elfelé mutat."
    },
    {
     "id": "phif",
@@ -641,7 +641,7 @@
      "unit": "V",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\sqrt{r^2+z^2}}$\n\n**Behelyettesítés:** $Q\\mapsto-9{,}425\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=\\dfrac{8{,}988\\cdot10^9\\cdot-9{,}425\\cdot10^{-9}}{12{,}81}\\approx-6{,}61\\ \\mathrm{V}$\n\nMessziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx-9{,}425$ nC."
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\sqrt{r^2+z^2}}$\n\n**Behelyettesítés:** $Q\\mapsto-9{,}425\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=\\dfrac{8{,}988\\cdot10^9\\cdot(-9{,}425)\\cdot10^{-9}}{12{,}81}\\approx-6{,}61\\ \\mathrm{V}$\n\nMessziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx-9{,}425$ nC."
    },
    {
     "id": "ef",
@@ -649,7 +649,7 @@
     "hints": [
      "Ugyanaz a pontszerű közelítés.",
      "$E\\approx\\dfrac{|Q|}{4\\pi\\varepsilon_0(r^2+z^2)}$",
-     "$\\dfrac{8{,}988\\cdot10^9\\cdot-9{,}425\\cdot10^{-9}}{12{,}81^2}$"
+     "$\\dfrac{8{,}988\\cdot10^9\\cdot9{,}425\\cdot10^{-9}}{12{,}81^2}$"
     ],
     "answer": {
      "kind": "number",
@@ -738,7 +738,7 @@
    },
    {
     "id": "phif",
-    "prompt": "Becsülje meg a potenciált az $r=10$ m, $z=10$ m pontban ($\\varphi$)!",
+    "prompt": "Becsülje meg a potenciált az $r=10$ m, $z=10$ m pontban ($\\varphi$)! Messziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx10{,}05\\ \\mathrm{nC}$.",
     "hints": [
      "A pont távolsága sokszorosa a gyűrű sugarának, innen a gyűrű pontszerű töltésnek látszik.",
      "$Q=2\\pi Rq$, és $\\varphi\\approx\\dfrac{Q}{4\\pi\\varepsilon_0\\sqrt{r^2+z^2}}$",
@@ -825,16 +825,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Három tükörtöltés: mindkét síkra tükrözött $-Q$, és a sarokponthoz képest átellenben $+Q$",
+       "text": "Három tükörtöltés: két $-Q$ és átlósan $+Q$",
        "correct": true,
        "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
       },
       {
-       "text": "Csak a két síkra tükrözött $-Q$",
-       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+       "text": "Három tükörtöltés: mindhárom $-Q$",
+       "why": "Az átlós töltés kétszeres tükrözésből jön, az előjel kétszer vált."
       },
       {
-       "text": "Egyetlen $-Q$ tükörkép a vízszintes sík alatt",
+       "text": "Két tükörtöltés: mindkét síkra egy $-Q$",
+       "why": "Két tükörképpel a síkokon nem lesz nulla a potenciál, mert az egyik tükörképnek nincs párja a másik síkra nézve."
+      },
+      {
+       "text": "Egy tükörtöltés: $-Q$ a vízszintes sík alatt",
        "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
       }
      ]
@@ -855,7 +859,7 @@
      "unit": "mN",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $F=\\sqrt2\\,\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac{1}{(2a)^2}-\\dfrac{1}{\\sqrt2\\,(2\\sqrt2\\,a)^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $F=\\sqrt2\\cdot0{,}03595\\cdot0{,}2525\\approx12{,}8\\ \\mathrm{mN}$\n\nA két szomszédos negatív tükörkép $2a$ távolságból vonz, az átlós pozitív tükörkép $2\\sqrt2\\,a$ távolságból taszít. Egy komponens $F_x=F_y$, az eredő ennek $\\sqrt2$-szerese, az átló mentén a sarok felé mutat."
+    "explain": "**Képlet:** $F=\\sqrt2\\,\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac{1}{(2a)^2}-\\dfrac{1}{\\sqrt2\\,(2\\sqrt2\\,a)^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $F=\\sqrt2\\cdot0{,}03595\\cdot0{,}2525\\approx12{,}8\\ \\mathrm{mN}$\n\nA két szomszédos negatív tükörkép $2a$ távolságból vonz, az átlós pozitív tükörkép $2\\sqrt2\\,a$ távolságból taszít. Egy komponens $F_x=F_y$, az eredő nagysága ennek $\\sqrt2$-szerese."
    },
    {
     "id": "irany",
@@ -887,7 +891,7 @@
     "id": "sigma",
     "prompt": "Mekkora a felületi töltéssűrűség a vízszintes sík A pontjában, közvetlenül a töltés alatt, előjellel ($\\sigma_A$)?",
     "hints": [
-     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a bal oldali kettő $\\sqrt5\\,a$ távolságra.",
+     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a másik két tükörtöltés $\\sqrt5\\,a$ távolságra.",
      "$\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+2\\cdot\\dfrac{1}{5a^2}\\cdot\\dfrac{1}{\\sqrt5}\\right)$",
      "$2{,}487\\cdot10^{-7}\\cdot(-2+0{,}1789)$"
     ],
@@ -906,7 +910,7 @@
        "unit": "µAs/m²",
        "tol": 0.02
       },
-      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze. A megoldókulcs ezért pontot von le."
+      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze."
      }
     ]
    },
@@ -951,7 +955,7 @@
   "ev": "2022",
   "origin": "2022 ősz pót pótZH, I. feladat",
   "statement": "Két merőlegesen metsződő, végtelen kiterjedésű földelt fémsík által határolt, levegővel kitöltött térnegyedben $Q=3$ µAs pontszerű töltés van, mindkét síktól $a=70$ cm távolságra.\n\n- a) Vegyen fel helyettesítő töltéselrendezést, amelynek tere a térnegyedben megegyezik az eredetivel!\n- b) Mekkora és milyen irányú erő hat a $Q$ töltésre?\n- c) Mekkora a felületi töltéssűrűség a vízszintes fémsíkon a töltéshez legközelebbi A pontban?\n- d) Mekkora a potenciál a két fémsíktól egyaránt $a/2$ távolságra lévő B pontban?",
-  "start": "Ugyanaz a helyettesítő elrendezés: négy töltés egy $2a$ oldalú négyzet csúcsain.",
+  "start": "A két síkot három tükörtöltés helyettesíti: mindkét síkra tükrözve $-Q$, átlósan szemben $+Q$. A négy töltés egy $2a$ oldalú négyzet csúcsain ül.",
   "steps": [
    {
     "id": "f",
@@ -973,7 +977,7 @@
     "id": "sigma",
     "prompt": "Mekkora a felületi töltéssűrűség a vízszintes sík A pontjában, közvetlenül a töltés alatt, előjellel ($\\sigma_A$)?",
     "hints": [
-     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a bal oldali kettő $\\sqrt5\\,a$ távolságra.",
+     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a másik két tükörtöltés $\\sqrt5\\,a$ távolságra.",
      "$\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+2\\cdot\\dfrac{1}{5a^2}\\cdot\\dfrac{1}{\\sqrt5}\\right)$",
      "$4{,}872\\cdot10^{-7}\\cdot(-2+0{,}1789)$"
     ],
@@ -992,7 +996,7 @@
        "unit": "µAs/m²",
        "tol": 0.02
       },
-      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze. A megoldókulcs ezért pontot von le."
+      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze."
      }
     ]
    },
@@ -1036,7 +1040,7 @@
   "ev": "2021",
   "origin": "2021 ősz ZH A, 1. feladat",
   "statement": "Két merőlegesen metsződő földelt fémsík alkotta sarokban $R=5$ cm sugarú, $Q=10$ nC töltésű fémgömb van. A gömb középpontja a vízszintes síktól $a=1$ m, a függőleges síktól $b=1{,}5$ m távolságra van. A közeg levegő. A P pont a függőleges síkon van, a gömb középpontjával egy magasságban.\n\n- a) Vegyen fel ekvivalens töltéselrendezést!\n- b) Mekkora és milyen irányú erő hat a gömbre?\n- c) Mekkora a gömb potenciálja?\n- d) Mekkora a felületi töltéssűrűség a P pontban?",
-  "start": "A gömb sugara a távolságok huszad része, ezért ponttöltésnek vehető. A tükörtöltések egy $2b$ széles, $2a$ magas téglalap csúcsain ülnek.",
+  "start": "A gömb sugara legfeljebb huszada a síkoktól mért távolságoknak, ezért ponttöltésnek vehető.",
   "steps": [
    {
     "id": "modell",
@@ -1049,16 +1053,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Három tükörtöltés: mindkét síkra tükrözött $-Q$, és a sarokponthoz képest átellenben $+Q$",
+       "text": "Három tükörtöltés: két $-Q$ és átlósan $+Q$",
        "correct": true,
        "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
       },
       {
-       "text": "Csak a két síkra tükrözött $-Q$",
-       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+       "text": "Három tükörtöltés: mindhárom $-Q$",
+       "why": "Az átlós töltés kétszeres tükrözésből jön, az előjel kétszer vált."
       },
       {
-       "text": "Egyetlen $-Q$ tükörkép a vízszintes sík alatt",
+       "text": "Két tükörtöltés: mindkét síkra egy $-Q$",
+       "why": "Két tükörképpel a síkokon nem lesz nulla a potenciál, mert az egyik tükörképnek nincs párja a másik síkra nézve."
+      },
+      {
+       "text": "Egy tükörtöltés: $-Q$ a vízszintes sík alatt",
        "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
       }
      ]
@@ -1067,7 +1075,7 @@
    },
    {
     "id": "fy",
-    "prompt": "Mekkora a gömbre ható erő függőleges komponense, előjellel ($F_y$)?",
+    "prompt": "Mekkora a gömbre ható erő függőleges komponense, előjellel ($F_y$, felfelé pozitív)?",
     "hints": [
      "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
      "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
@@ -1117,8 +1125,8 @@
     "id": "sigma",
     "prompt": "Mekkora a felületi töltéssűrűség a függőleges sík P pontjában, a gömbbel egy magasságban, előjellel ($\\sigma_P$)?",
     "hints": [
-     "A normális itt $+x$ irányú, tehát $\\sigma_P=\\varepsilon_0E_x$. A felső két töltés $b$ távolságra van, mindkettő tere balra mutat.",
-     "Az alsó kettő $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
+     "A normális a síktól a gömb felé mutat, $\\sigma_P=D_n$. A gömb és a függőleges síkra tükrözött párja $b$ távolságra van, mindkettő tere a normálissal ellentétes irányú.",
+     "A másik két tükörtöltés $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
      "$7{,}958\\cdot10^{-10}\\cdot2\\cdot(0{,}096-0{,}4444)$"
     ],
     "answer": {
@@ -1162,8 +1170,24 @@
   "start": "Ponttöltés és három tükörtöltés egy $2b$ széles, $2a$ magas téglalap csúcsain.",
   "steps": [
    {
+    "id": "fy",
+    "prompt": "Mekkora a gömbre ható erő függőleges komponense, előjellel ($F_y$, felfelé pozitív)?",
+    "hints": [
+     "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
+     "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
+     "$d=5\\,\\mathrm{m}$, $\\dfrac{Q^2}{4\\pi\\varepsilon_0}=2{,}022\\cdot10^{-6}\\,\\mathrm{N\\,m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.176,
+     "unit": "µN",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{\\left(2\\sqrt{a^2+b^2}\\right)^3}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto15\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $F_y=2{,}022\\cdot10^{-6}\\cdot(-0{,}0871)\\approx-0{,}176\\ \\mathrm{\\mu N}$\n\nLefelé mutat. Főleg a közelebbi vízszintes sík tükörképe vonzza a gömböt, az átlós pozitív tükörkép kicsit taszítja."
+   },
+   {
     "id": "f",
-    "prompt": "Mekkora a gömbre ható erő nagysága ($F$)? A tükörtöltésekből számolt komponensek $F_x\\approx-0{,}0617\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-0{,}176\\ \\mu\\mathrm{N}$ (függőleges).",
+    "prompt": "Mekkora a gömbre ható erő nagysága ($F$)? A vízszintes komponens a tükörtöltésekből $F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)\\approx-0{,}0617\\ \\mu\\mathrm{N}$, ahol $d=2\\sqrt{a^2+b^2}$, a függőleges $F_y$ az előző lépésből jön.",
     "hints": [
      "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
      "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
@@ -1197,8 +1221,8 @@
     "id": "sigma",
     "prompt": "Mekkora a felületi töltéssűrűség a függőleges sík P pontjában, a gömbbel egy magasságban, előjellel ($\\sigma_P$)?",
     "hints": [
-     "A normális itt $+x$ irányú, tehát $\\sigma_P=\\varepsilon_0E_x$. A felső két töltés $b$ távolságra van, mindkettő tere balra mutat.",
-     "Az alsó kettő $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
+     "A normális a síktól a gömb felé mutat, $\\sigma_P=D_n$. A gömb és a függőleges síkra tükrözött párja $b$ távolságra van, mindkettő tere a normálissal ellentétes irányú.",
+     "A másik két tükörtöltés $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
      "$1{,}194\\cdot10^{-9}\\cdot2\\cdot(0{,}0427-0{,}25)$"
     ],
     "answer": {
@@ -1251,16 +1275,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Három tükörtöltés: mindkét síkra tükrözött $-q$, és a sarokponthoz képest átellenben $+q$",
+       "text": "Három tükörtöltés: két $-q$ és átlósan $+q$",
        "correct": true,
        "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
       },
       {
-       "text": "Csak a két síkra tükrözött $-q$",
-       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+       "text": "Három tükörtöltés: mindhárom $-q$",
+       "why": "Az átlós töltés kétszeres tükrözésből jön, az előjel kétszer vált."
       },
       {
-       "text": "Egyetlen $-q$ tükörkép a vízszintes sík alatt",
+       "text": "Két tükörtöltés: mindkét síkra egy $-q$",
+       "why": "Két tükörképpel a síkokon nem lesz nulla a potenciál, mert az egyik tükörképnek nincs párja a másik síkra nézve."
+      },
+      {
+       "text": "Egy tükörtöltés: $-q$ a vízszintes sík alatt",
        "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
       }
      ]
@@ -1268,8 +1296,24 @@
     "explain": "A valódi $q$ töltést mindkét síkra tükrözzük $-q$ előjellel, majd az egyik tükörképet a másik síkra is tükrözzük, így a sarokponthoz képest átellenben $+q$ adódik. A négy töltés egy téglalap (szimmetrikus esetben négyzet) csúcsain ül, és mindkét síkon $\\varphi=0$."
    },
    {
+    "id": "fy",
+    "prompt": "Mekkora a henger $l$ hosszú szakaszára ható erő függőleges komponense, előjellel ($F_y$, felfelé pozitív)?",
+    "hints": [
+     "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
+     "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
+     "$\\dfrac{q^2l}{2\\pi\\varepsilon_0}=17{,}98\\,\\mathrm{\\mu N\\,m}$, $d=3{,}606\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -6.22,
+     "unit": "µN",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{q^2\\,l}{2\\pi\\,\\varepsilon_0}\\left(-\\dfrac{1}{2a}+\\dfrac{2a}{4\\,(a^2+b^2)}\\right)$\n\n**Behelyettesítés:** $q\\mapsto-10\\cdot10^{-9}\\ \\mathrm{C/m}$, $l\\mapsto10\\ \\mathrm{m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $F_y=17{,}98\\cdot(-0{,}346)\\approx-6{,}22\\ \\mathrm{\\mu N}$\n\nLefelé mutat. A vízszintes síkra tükrözött henger vonzza, az átlós tükörkép kicsit taszítja."
+   },
+   {
     "id": "f",
-    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A három tükörkép teréből számolt komponensek $F_x\\approx-1{,}84\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-6{,}22\\ \\mu\\mathrm{N}$ (függőleges).",
+    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A vízszintes komponens a tükörképekből $F_x=\\dfrac{q^2l}{2\\pi\\varepsilon_0}\\left(-\\dfrac{1}{2b}+\\dfrac{2b}{d^2}\\right)\\approx-1{,}84\\ \\mu\\mathrm{N}$, ahol $d=2\\sqrt{a^2+b^2}$, a függőleges $F_y$ az előző lépésből jön.",
     "hints": [
      "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
      "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
@@ -1287,7 +1331,7 @@
     "id": "phip",
     "prompt": "Mekkora a potenciál a henger tengelye alatt $a/2$ távolságra lévő P pontban ($\\varphi_P$)?",
     "hints": [
-     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a bal felső $-q$, $d_3$ a bal alsó $+q$.",
+     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a függőleges síkra tükrözött $-q$, $d_3$ az átlós $+q$.",
      "$\\varphi_P=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{d_1d_2}{d_3d_4}$",
      "$d_1=1{,}5$, $d_2=3{,}041$, $d_3=3{,}354$, $d_4=0{,}5\\,\\mathrm{m}$"
     ],
@@ -1323,7 +1367,7 @@
       }
      ]
     },
-    "explain": "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\left(\\ln\\dfrac1R-\\ln\\dfrac1{2b}-\\ln\\dfrac1{2a}+\\ln\\dfrac1d\\right)=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\,d}$. A kulcs végső képletében egy zárójel elírás van, ez a helyes alak."
+    "explain": "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\left(\\ln\\dfrac1R-\\ln\\dfrac1{2b}-\\ln\\dfrac1{2a}+\\ln\\dfrac1d\\right)=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\,d}$."
    },
    {
     "id": "u",
@@ -1354,7 +1398,8 @@
    "b": "távolság a függőleges síktól",
    "U": "henger és síkok feszültsége",
    "R": "henger sugara",
-   "d": "átlós tükörkép távolsága"
+   "d": "átlós tükörkép távolsága",
+   "l": "szakasz hossza"
   }
  },
  {
@@ -1374,8 +1419,24 @@
   "start": "Vonaltöltés a henger tengelyében, és három tükörkép a sarok miatt.",
   "steps": [
    {
+    "id": "fy",
+    "prompt": "Mekkora a henger $l$ hosszú szakaszára ható erő függőleges komponense, előjellel ($F_y$, felfelé pozitív)?",
+    "hints": [
+     "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
+     "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
+     "$\\dfrac{q^2l}{2\\pi\\varepsilon_0}=60{,}67\\,\\mathrm{\\mu N\\,m}$, $d=5\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -12.9,
+     "unit": "µN",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{q^2\\,l}{2\\pi\\,\\varepsilon_0}\\left(-\\dfrac{1}{2a}+\\dfrac{2a}{4\\,(a^2+b^2)}\\right)$\n\n**Behelyettesítés:** $q\\mapsto-15\\cdot10^{-9}\\ \\mathrm{C/m}$, $l\\mapsto15\\ \\mathrm{m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $F_y=60{,}67\\cdot(-0{,}2133)\\approx-12{,}9\\ \\mathrm{\\mu N}$\n\nLefelé mutat. A vízszintes síkra tükrözött henger vonzza, az átlós tükörkép kicsit taszítja."
+   },
+   {
     "id": "f",
-    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A három tükörkép teréből számolt komponensek $F_x\\approx-5{,}46\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-12{,}9\\ \\mu\\mathrm{N}$ (függőleges).",
+    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A vízszintes komponens a tükörképekből $F_x=\\dfrac{q^2l}{2\\pi\\varepsilon_0}\\left(-\\dfrac{1}{2b}+\\dfrac{2b}{d^2}\\right)\\approx-5{,}46\\ \\mu\\mathrm{N}$, ahol $d=2\\sqrt{a^2+b^2}$, a függőleges $F_y$ az előző lépésből jön.",
     "hints": [
      "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
      "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
@@ -1393,7 +1454,7 @@
     "id": "phip",
     "prompt": "Mekkora a potenciál a henger tengelye alatt $a/2$ távolságra lévő P pontban ($\\varphi_P$)?",
     "hints": [
-     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a bal felső $-q$, $d_3$ a bal alsó $+q$.",
+     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a függőleges síkra tükrözött $-q$, $d_3$ az átlós $+q$.",
      "$\\varphi_P=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{d_1d_2}{d_3d_4}$",
      "$d_1=2{,}25$, $d_2=4{,}07$, $d_3=4{,}589$, $d_4=0{,}75\\,\\mathrm{m}$"
     ],
@@ -1433,7 +1494,8 @@
    "b": "távolság a függőleges síktól",
    "U": "henger és síkok feszültsége",
    "R": "henger sugara",
-   "d": "átlós tükörkép távolsága"
+   "d": "átlós tükörkép távolsága",
+   "l": "szakasz hossza"
   }
  },
  {
@@ -1450,7 +1512,7 @@
   "ev": "2017",
   "origin": "2017 ősz ZH B, 1. feladat",
   "statement": "Levegőben áll egy $a=8$ cm sugarú, $Q_a=10$ nC töltésű és egy $b=12$ cm sugarú, $Q_b=-10$ nC töltésű fémgömb. A középpontok távolsága $h=110$ cm.\n\n- a) Hol a legnagyobb a felületi töltéssűrűség nagysága, és mekkora?\n- b) Mekkora a gömbök közötti feszültség?\n- c) Mekkora a gömbök közötti kapacitás?\n- d) Mekkora erő hat a középpontokat összekötő szakasz felezőpontjába tett $Q_0=20$ pC ponttöltésre?\n- e) (IMSc) Mekkora munka árán lehet a gömbök közötti feszültséget kétszeresére növelni?",
-  "start": "A sugarak a távolság tizedénél kisebbek, ezért mindkét gömb tere a középpontjába tett ponttöltés tere.",
+  "start": "A sugarak kicsik a középpontok távolságához képest, ezért mindkét gömb tere a középpontjába tett ponttöltés tere.",
   "steps": [
    {
     "id": "hely",
@@ -1586,7 +1648,7 @@
   "ev": "2017",
   "origin": "2017 ősz ZH A, 1. feladat",
   "statement": "Levegőben áll egy $R_1=5$ cm sugarú, $Q_1=5$ nC töltésű és egy $R_2=10$ cm sugarú, $Q_2=-5$ nC töltésű fémgömb. A középpontok távolsága $d=75$ cm.\n\n- a) Hol a legnagyobb a felületi töltéssűrűség nagysága, és mekkora?\n- b) Mekkora a gömbök közötti feszültség?\n- c) Mekkora a gömbök közötti kapacitás?\n- d) Mekkora erő hat a felezőpontba tett $Q_0=10$ pC ponttöltésre?\n- e) (IMSc) Mekkora munkával vihető át további $\\Delta Q=2$ nC a 2. gömbről az 1.-re?",
-  "start": "Ugyanaz a modell, mint a B csoportban: két ponttöltés a gömbök középpontjában.",
+  "start": "A sugarak kicsik a középpontok távolságához képest, ezért mindkét gömb tere a középpontjába tett ponttöltés tere.",
   "steps": [
    {
     "id": "sigma",
@@ -1654,7 +1716,7 @@
     "prompt": "(IMSc) Mekkora munkával vihető át további $\\Delta Q=2$ nC a 2. gömbről az 1.-re ($\\Delta W$)?",
     "hints": [
      "A munka a kondenzátor energiájának megváltozása, $W=\\dfrac{Q^2}{2C}$.",
-     "$\\Delta W=\\dfrac{(Q_1+\\Delta Q)^2-Q_1^2}{2C_{12}}$",
+     "$\\Delta W=\\dfrac{(Q_1+\\Delta Q)^2-Q_1^2}{2C}$",
      "$\\dfrac{(49-25)\\cdot10^{-18}}{2\\cdot4{,}07\\cdot10^{-12}}$"
     ],
     "answer": {
@@ -1786,7 +1848,7 @@
    },
    {
     "id": "dfx",
-    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A b) részhez képest a tükörtöltések most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szörösek, ezért a tükörképektől jövő erők is a felükre csökkennek.",
+    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A tükörtöltések szorzója most $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, fémnél $-1$ volt.",
     "hints": [
      "A tükörtöltések szorzója $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, ezért minden tükörerő a felére csökken.",
      "$F_x=\\dfrac{0{,}5\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$"
@@ -1797,7 +1859,7 @@
      "unit": "N",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $F_x=\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $F_{21'}\\mapsto1{,}079\\ \\mathrm{N}$, $F_{21}\\mapsto2{,}696\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-1{,}67\\ \\mathrm{N}$\n\nA tükörtöltés most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szerese a fémes esetének, ugyanígy $F_y=\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-\\alpha F_{22'}$."
+    "explain": "**Képlet:** $F_x=-\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto-0{,}5$, $F_{21'}\\mapsto1{,}079\\ \\mathrm{N}$, $F_{21}\\mapsto2{,}696\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-1{,}67\\ \\mathrm{N}$\n\nA tükörtöltések feleakkorák, mint fémnél, ugyanígy $F_y=-\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}+\\alpha F_{22'}$."
    }
   ],
   "summary": "Fém B közegnél $\\mathbf F_2\\approx(-1{,}42,\\,-1{,}84)$ N, $\\varepsilon_r=3$ esetén $(-1{,}67,\\,-1{,}87)$ N. A dielektrikum esete a fém és a levegő között van.",
@@ -1829,7 +1891,7 @@
   "ev": "2018",
   "origin": "2018 ősz ZH B, I. feladat",
   "statement": "Az A és B közeget az $xz$ sík választja el, a B közeg az $y<0$ félteret tölti ki, az A közeg levegő. Az $xy$ síkban $Q_1=5$ µAs töltés van a $(d,\\,d/2)$ pontban és $Q_2=-2$ µAs a $(2d,\\,3d/2)$ pontban, $d=5$ cm.\n\n- a) Ha a B közeg is levegő, mekkora a $Q_2$-re ható erő vektora?\n- b) Ha a B közeg fém, mekkora a $Q_2$-re ható erő vektora?\n- c) Ha a B közeg fém, mekkora a $P=(d,\\,\\frac32d,\\,0)$ pont potenciálja, ha a fém potenciálja nulla?\n- d) (IMSc) Ha a B közeg $\\varepsilon_r=3$ szigetelő, mekkora a $Q_2$-re ható erő vektora?",
-  "start": "A geometria azonos az A csoportéval: fémnél $\\alpha=-1$, szigetelőnél $\\alpha=(1-\\varepsilon_r)/(1+\\varepsilon_r)$ szorzójú tükörtöltések.",
+  "start": "A B közeg hatását a határsíkra tükrözött, $\\alpha$-szoros töltések adják. Fémnél $\\alpha=-1$, szigetelőnél $\\alpha=(1-\\varepsilon_r)/(1+\\varepsilon_r)$.",
   "steps": [
    {
     "id": "afx",
@@ -1894,7 +1956,7 @@
    },
    {
     "id": "dfx",
-    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A b) részhez képest a tükörtöltések most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szörösek, ezért a tükörképektől jövő erők is a felükre csökkennek.",
+    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A tükörtöltések szorzója most $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, fémnél $-1$ volt.",
     "hints": [
      "A tükörtöltések szorzója $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, ezért minden tükörerő a felére csökken.",
      "$F_x=\\dfrac{0{,}5\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$"
@@ -1905,7 +1967,7 @@
      "unit": "N",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $F_x=\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $F_{21'}\\mapsto7{,}190\\ \\mathrm{N}$, $F_{21}\\mapsto17{,}98\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-11{,}1\\ \\mathrm{N}$\n\nA tükörtöltés most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szerese a fémes esetének, ugyanígy $F_y=\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-\\alpha F_{22'}$."
+    "explain": "**Képlet:** $F_x=-\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto-0{,}5$, $F_{21'}\\mapsto7{,}190\\ \\mathrm{N}$, $F_{21}\\mapsto17{,}98\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-11{,}1\\ \\mathrm{N}$\n\nA tükörtöltések feleakkorák, mint fémnél, ugyanígy $F_y=-\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}+\\alpha F_{22'}$."
    }
   ],
   "jelek": {
@@ -2386,11 +2448,11 @@
     ],
     "answer": {
      "kind": "number",
-     "value": 45,
+     "value": 45.3,
      "unit": "pA",
      "tol": 0.02
     },
-    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2{,}25$, $C\\mapsto4{,}515\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0227\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx45{,}0\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
+    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2{,}25$, $C\\mapsto4{,}515\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0227\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx45{,}3\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
    }
   ],
   "summary": "Itt a $\\sigma$ a fajlagos vezetőképesség, nem a felületi töltéssűrűség. A mértékegység dönt: S/m vezetőképesség, As/m$^2$ töltéssűrűség.",
@@ -2480,11 +2542,11 @@
     ],
     "answer": {
      "kind": "number",
-     "value": 49,
+     "value": 49.2,
      "unit": "pA",
      "tol": 0.02
     },
-    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$, $C\\mapsto6{,}534\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0246\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx49{,}0\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
+    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$, $C\\mapsto6{,}534\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0246\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx49{,}2\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
    }
   ],
   "summary": "Itt a $\\sigma$ a fajlagos vezetőképesség, nem a felületi töltéssűrűség. A mértékegység dönt: S/m vezetőképesség, As/m$^2$ töltéssűrűség.",
@@ -2888,7 +2950,7 @@
        "unit": "kV",
        "tol": 0.05
       },
-      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$. Ez az elírás a megoldókulcsban is szerepel."
+      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$."
      }
     ]
    },
@@ -3010,7 +3072,7 @@
        "unit": "kV",
        "tol": 0.05
       },
-      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$. Ez az elírás a megoldókulcsban is szerepel."
+      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$."
      }
     ]
    },
@@ -3133,7 +3195,7 @@
       }
      ]
     },
-    "explain": "$E(R_1)=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}\\approx1{,}01\\,\\mathrm{MV/m}$, $E(R_2^+)\\approx0{,}27\\,\\mathrm{MV/m}$, a maximum a belső fegyverzet felszínén van."
+    "explain": "A két jelölt aránya $\\dfrac{E(R_1)}{E(R_2^+)}=\\dfrac{\\varepsilon_2R_2^2}{\\varepsilon_1R_1^2}\\approx3{,}7$, a maximum a belső fegyverzet felszínén van."
    },
    {
     "id": "emax",
@@ -3219,7 +3281,7 @@
        "unit": "V",
        "tol": 0.02
       },
-      "msg": "Ez ezerszer túl nagy: a potenciál voltban értendő. A B csoport kulcsában is ez az elírás szerepel (kV a V helyett)."
+      "msg": "Ez ezerszer túl nagy, a mértékegység itt volt, nem kilovolt."
      }
     ]
    },

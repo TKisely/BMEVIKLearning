@@ -26,8 +26,8 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
-       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+       "text": "$\\mathbf E=\\operatorname{grad}\\phi$",
+       "why": "Előjelhiba: a térerősség a csökkenő potenciál felé mutat."
       },
       {
        "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
@@ -86,8 +86,8 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
-       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+       "text": "$\\mathbf E=\\operatorname{grad}\\phi$",
+       "why": "Előjelhiba: a térerősség a csökkenő potenciál felé mutat."
       },
       {
        "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
@@ -146,8 +146,8 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
-       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+       "text": "$\\mathbf E=\\operatorname{grad}\\phi$",
+       "why": "Előjelhiba: a térerősség a csökkenő potenciál felé mutat."
       },
       {
        "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
@@ -248,7 +248,7 @@
       },
       {
        "text": "$\\Delta\\phi=\\dfrac{\\rho}{\\varepsilon}$",
-       "why": "Előjelhiba (az 5. előadás jegyzetében így szerepel). Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
+       "why": "Előjelhiba. Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
       },
       {
        "text": "$\\Delta\\phi=0$",
@@ -290,7 +290,7 @@
        "value": 35.9,
        "unit": "pC/m³"
       },
-      "msg": "A kulcsban ez szerepel, de számolási hiba: $4\\cdot8{,}854=35{,}4$."
+      "msg": "Számolási hiba: $4\\cdot8{,}854=35{,}4$."
      },
      {
       "when": {
@@ -340,7 +340,7 @@
       },
       {
        "text": "$\\Delta\\phi=\\dfrac{\\rho}{\\varepsilon}$",
-       "why": "Előjelhiba (az 5. előadás jegyzetében így szerepel). Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
+       "why": "Előjelhiba. Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
       },
       {
        "text": "$\\Delta\\phi=0$",
@@ -484,7 +484,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Logaritmikusan, $\\ln(r_0/r)$ szerint",
+       "text": "Logaritmikusan, $\\ln r$ szerint",
        "correct": true
       },
       {
@@ -561,7 +561,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Nem, kevés az adat, mert az irányok ismeretlenek",
+       "text": "Nem, kevés hozzá az adat",
        "correct": true
       },
       {
@@ -574,7 +574,7 @@
       }
      ]
     },
-    "explain": "A kulcs válasza: nem lehetséges, kevés az adat."
+    "explain": "A $\\mathbf P=\\mathbf D-\\varepsilon_0\\mathbf E$ vektoriális különbség nagysága a két vektor által bezárt szögtől is függ, ez pedig nincs megadva."
    }
   ]
  },
@@ -753,12 +753,12 @@
        "correct": true
       },
       {
-       "text": "$Q_1=C_{12}\\phi_1$",
-       "why": "Ez csak akkor igaz, ha a 2. elektróda földelt és nincs földkapacitás."
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}(\\phi_1+\\phi_2)$",
+       "why": "A $C_{12}$ kapacitáson a két potenciál különbsége esik, nem az összege."
       },
       {
-       "text": "$Q_1=\\gamma_{11}\\phi_1$",
-       "why": "A kapacitásegyütthatós alakban a $\\gamma_{12}\\phi_2$ tag is kell, és $\\gamma_{11}\\ne C_{10}$."
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}\\phi_1$",
+       "why": "Ez csak akkor igaz, ha a 2. elektróda is földpotenciálon van."
       }
      ]
     },
@@ -829,12 +829,12 @@
        "correct": true
       },
       {
-       "text": "$Q_1=C_{12}\\phi_1$",
-       "why": "Ez csak akkor igaz, ha a 2. elektróda földelt és nincs földkapacitás."
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}(\\phi_1+\\phi_2)$",
+       "why": "A $C_{12}$ kapacitáson a két potenciál különbsége esik, nem az összege."
       },
       {
-       "text": "$Q_1=\\gamma_{11}\\phi_1$",
-       "why": "A kapacitásegyütthatós alakban a $\\gamma_{12}\\phi_2$ tag is kell, és $\\gamma_{11}\\ne C_{10}$."
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}\\phi_1$",
+       "why": "Ez csak akkor igaz, ha a 2. elektróda is földpotenciálon van."
       }
      ]
     },
@@ -1110,7 +1110,7 @@
    },
    {
     "id": "W",
-    "prompt": "Mivel kell megszorozni?",
+    "prompt": "Mivel kell megszorozni az energiasűrűséget, hogy a tér teljes energiáját kapd?",
     "hints": [
      "A tér csak a lemezek között van."
     ],
@@ -1671,7 +1671,7 @@
    "emt-gauss"
   ],
   "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 23. feladat (EMT gyakorlati tankönyv 4. fejezet)",
-  "statement": "Végtelennek tekinthető vezető sík felületi töltéssűrűsége $\\sigma=10^{-10}$ C/m$^2$. Mekkora a térerősség a síktól $3$ m távolságban? ($\\varepsilon=\\varepsilon_0$, vékony lemez, a tér mindkét oldalon kialakul.)",
+  "statement": "Végtelennek tekinthető vezető sík felületi töltéssűrűsége $\\sigma=10^{-10}$ C/m$^2$. Mekkora a térerősség a síktól $3$ m távolságban? ($\\varepsilon=\\varepsilon_0$)\n\n:::lenyithato Értelmezés\nA vezető síkot vékony, önmagában álló lemeznek tekintjük.\n:::",
   "steps": [
    {
     "id": "gauss",
@@ -1691,8 +1691,8 @@
        "why": "Ez vastag fémtest felületére igaz, ahol bent $E=0$, és a fluxus csak egy oldalon lép ki."
       },
       {
-       "text": "$E=\\frac{q}{2\\pi\\varepsilon_0r}$",
-       "why": "Ez a vonaltöltés tere."
+       "text": "$2\\varepsilon_0E=2\\sigma$",
+       "why": "A dobozban csak egyszer van benne az egységnyi felület töltése, ezért a jobb oldalon $\\sigma$ áll."
       }
      ]
     },
@@ -1764,7 +1764,10 @@
       }
      ]
     },
-    "explain": "$U_1=\\frac{C_{12}U_2}{C_{12}+C_{10}}$, kapacitív feszültségosztó."
+    "explain": "$U_1=\\frac{C_{12}U_2}{C_{12}+C_{10}}$, kapacitív feszültségosztó.",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "U1",
@@ -1810,15 +1813,15 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Kissugarú közelítés: a gömbök ponttöltéssel helyettesíthetők",
+       "text": "A gömböket a középpontjukba tett ponttöltéssel helyettesítjük",
        "correct": true
       },
       {
-       "text": "Tükrözés síkra",
+       "text": "A gömböket fémsíkra tükrözött töltésekkel helyettesítjük",
        "why": "Nincs fémsík az elrendezésben."
       },
       {
-       "text": "Vonaltöltés közelítés",
+       "text": "A gömböket hosszú vonaltöltésekkel helyettesítjük",
        "why": "Hengeres vezetőknél használjuk."
       }
      ]
@@ -1827,7 +1830,7 @@
    },
    {
     "id": "phi1",
-    "prompt": "Mekkora $\\varphi_1$?",
+    "prompt": "Mekkora az 1. gömb potenciálja ($\\varphi_1$)?",
     "hints": [
      "$\\varphi_1=\\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{Q_1}{r_0}+\\frac{Q_2}{d}\\right)$"
     ],
@@ -1913,7 +1916,7 @@
      "value": 1.41,
      "unit": "kV/cm"
     },
-    "explain": "**Képlet:** $E=\\sqrt{E_x^2+E_y^2}$\n\n**Behelyettesítés:** $E_x\\mapsto1\\ \\mathrm{kV/cm}$, $E_y\\mapsto1\\ \\mathrm{kV/cm}$\n\n**Számolva:** $E=\\sqrt{1^2+1^2}\\approx1{,}41\\ \\mathrm{kV/cm}$\n\n$E\\approx\\sqrt{1^2+1^2}\\approx1{,}41$ kV/cm, $45^\\circ$-ban jobbra lefelé, a csökkenő potenciál felé."
+    "explain": "**Képlet:** $E=\\sqrt{E_x^2+E_y^2}$\n\n**Behelyettesítés:** $E_x\\mapsto1\\ \\mathrm{kV/cm}$, $E_y\\mapsto-1\\ \\mathrm{kV/cm}$\n\n**Számolva:** $E=\\sqrt{1^2+(-1)^2}\\approx1{,}41\\ \\mathrm{kV/cm}$\n\n$E\\approx\\sqrt{1^2+(-1)^2}\\approx1{,}41$ kV/cm, $45^\\circ$-ban jobbra lefelé, a csökkenő potenciál felé."
    }
   ],
   "jelek": {
@@ -1956,7 +1959,7 @@
       },
       {
        "text": "$\\varphi(r)=\\dfrac{q}{2\\pi\\varepsilon}\\ln\\dfrac1r$",
-       "why": "A forrás így írja, de ebből ellentmondó egyenletek jönnek: a vonaltöltés potenciáljához mindig kell alappont."
+       "why": "Ebből ellentmondó egyenletek jönnek, mert a vonaltöltés potenciáljához mindig kell alappont."
       },
       {
        "text": "$\\varphi(r)=\\dfrac{Q}{4\\pi\\varepsilon r}$",
@@ -1968,7 +1971,7 @@
    },
    {
     "id": "U",
-    "prompt": "Mekkora a feszültség?",
+    "prompt": "Mekkora a feszültség ($U$)? A belső vezető sugara $R_1=2$ cm, a nullaszinté $R_0=4$ cm, a külső vezetőé $R_2=8$ cm, a belső vezető potenciálja $\\varphi_1=1$ kV.",
     "hints": [
      "$U=\\varphi(2\\text{ cm})-\\varphi(8\\text{ cm})=\\frac{q}{2\\pi\\varepsilon}\\ln\\frac82$"
     ],

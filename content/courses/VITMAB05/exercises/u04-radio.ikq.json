@@ -24,11 +24,11 @@
       },
       {
        "text": "A zónahatár: $r_0=4h_Th_R/\\lambda$",
-       "why": "Ez akkor helyes, ha ez a következő lépés; ehhez már kell a hullámhossz."
+       "why": "Ez a következő lépés; ehhez már kell a hullámhossz."
       },
       {
        "text": "A csillapítás: $20\\lg\\dfrac{r^2}{h_Th_R}$",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés; a képlet csak akkor érvényes, ha a vevő a zónán túl van."
+       "why": "Ez egy későbbi lépés; a képlet csak akkor érvényes, ha a vevő a zónán túl van."
       }
      ]
     },
@@ -47,11 +47,11 @@
       },
       {
        "text": "Maximumban van-e: $\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\dfrac{\\pi}{2}$",
-       "why": "Ez akkor helyes, ha ez a térerősség-maximum feltétele a zónán belül (erre utal, ha a feladat szerint az antennát akár emeljük, akár süllyesztjük, a vétel romlik)."
+       "why": "Ez a térerősség-maximum feltétele a zónán belül (erre utal, ha a feladat szerint az antennát akár emeljük, akár süllyesztjük, a vétel romlik)."
       },
       {
        "text": "Szabad-e az első Fresnel-zóna: $F_1=\\sqrt{\\lambda d_1d_2/r}$",
-       "why": "Ez akkor helyes, ha ez az akadály melletti szabad terjedés feltétele (5. téma): a zóna $60\\,\\%$-a legyen szabad."
+       "why": "Ez az akadály melletti szabad terjedés feltétele: a zóna $60\\,\\%$-a legyen szabad."
       }
      ]
     },
@@ -69,20 +69,20 @@
        "correct": true
       },
       {
-       "text": "$a_0=20\\lg\\dfrac{4\\pi r}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez a szabadtéri csillapítás (5. téma): visszavert hullám nélküli terjedésnél."
+       "text": "$a=20\\lg\\dfrac{4\\pi r}{\\lambda}-G_T-G_R$",
+       "why": "Ez a szabadtéri terjedés csillapítása, a visszavert hullám nélkül. A zónán túl a két hullám majdnem kioltja egymást."
       },
       {
-       "text": "$r_0=\\dfrac{4h_Th_R}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez a zónahatár, amelyet az előző lépésben ellenőriztél."
+       "text": "$a=20\\lg\\dfrac{r}{h_Th_R}-G_T-G_R$",
+       "why": "A távolság négyzete kell: $r^2/(h_Th_R)$ dimenzió nélküli, és ebből jön a $40\\lg r$-es növekedés."
       }
      ]
     },
-    "explain": "A zónán túl $E\\sim h_Th_R/r^2$, ezért a vett teljesítmény $1/r^4$-nel csökken; a nyereségeket dB-ben levonod (itt $20\\lg\\frac{(10^4)^2}{10\\cdot10}=20\\lg10^6=120\\,\\mathrm{dB}$, a vizsgafeladatban $G_T=5\\,\\mathrm{dB}$, $G_R=3\\,\\mathrm{dB}$, így $120-5-3=112\\,\\mathrm{dB}$).\n\n**Jelölések:** $a$ szakaszcsillapítás [dB], $r$ távolság [m], $h_T$ adóantenna-magasság [m], $h_R$ vevőantenna-magasság [m], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $E$ a vett térerősség [V/m], $a_0$ szabadtéri csillapítás [dB], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\lambda$ hullámhossz [m], $r_0$ a zónahatár: a legtávolabbi térerősség-maximum távolsága [m]"
+    "explain": "A zónán túl $E\\sim h_Th_R/r^2$, ezért a vett teljesítmény $1/r^4$-nel csökken; a nyereségeket dB-ben levonod (itt $20\\lg\\frac{(10^4)^2}{10\\cdot10}=20\\lg10^6=120\\,\\mathrm{dB}$, a vizsgafeladatban $G_T=5\\,\\mathrm{dB}$, $G_R=3\\,\\mathrm{dB}$, így $120-5-3=112\\,\\mathrm{dB}$).\n\n**Jelölések:** $a$ szakaszcsillapítás [dB], $r$ távolság [m], $h_T$ adóantenna-magasság [m], $h_R$ vevőantenna-magasság [m], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $E$ a vett térerősség [V/m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\lambda$ hullámhossz [m]"
    },
    {
     "id": "s4",
-    "prompt": "Mire figyelj ennél a képletnél?",
+    "prompt": "Melyik állítás igaz az $a=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$ képletre?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -93,11 +93,11 @@
       },
       {
        "text": "A szinusz argumentuma radiánban van",
-       "why": "Ez akkor helyes, ha ez a zónán belüli kétutas tényező, $F=2\\lvert\\sin(2\\pi h_Th_R/(\\lambda r))\\rvert$ számolásának csapdája."
+       "why": "Ez a zónán belüli kétutas tényező, $F=2\\lvert\\sin(2\\pi h_Th_R/(\\lambda r))\\rvert$ számolásának csapdája."
       },
       {
        "text": "A legtávolabbi kioltás $2h_Th_R/\\lambda$-nál van",
-       "why": "Ez akkor helyes, ha ez a minimum helye; a zónahatár (maximum) $4h_Th_R/\\lambda$. Figyeld meg, melyiket kérdezik."
+       "why": "Ez a minimum helye; a zónahatár (maximum) $4h_Th_R/\\lambda$. Figyeld meg, melyiket kérdezik."
       }
      ]
     },
@@ -116,15 +116,18 @@
       },
       {
        "text": "$a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez a közelítő síkföldi képlet: csak a zónahatáron túl ($r>4h_Th_R/\\lambda$) érvényes, ahol $\\sin x\\approx x$."
+       "why": "Ez a közelítő síkföldi képlet: csak a zónahatáron túl ($r>4h_Th_R/\\lambda$) érvényes, ahol $\\sin x\\approx x$."
       },
       {
-       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$",
-       "why": "Ez akkor helyes, ha ez a térerősség ingadozása nem tökéletes reflexiónál ($|\\Gamma|<1$), nem csillapítás."
+       "text": "$a_\\mathrm{sz}=20\\lg\\dfrac{4\\pi r}{\\lambda}-G_T-G_R$",
+       "why": "Ez a szabadtéri terjedésre igaz, itt viszont a talajról visszavert hullám is megérkezik."
       }
      ]
     },
-    "explain": "A zónán belül a $\\sin$ nem közelíthető az argumentumával, ezért a pontos képlet kell. Az első tag a szabadtéri csillapítás; a második a kétutas tényező, $F=2\\left|\\sin\\frac{2\\pi h_Th_R}{\\lambda r}\\right|$: $\\Gamma=-1$ esetén a direkt és a visszavert hullám összege a szabadtéri térerősség $F$-szerese. A szinusz argumentuma radiánban van. Maximumban $F=2$, így $20\\lg2\\approx6\\,\\mathrm{dB}$-lel kisebb a csillapítás a szabadtérinél.\n\n**Jelölések:** $a_\\mathrm{sz}$ szakaszcsillapítás [dB], $F$ kétutas tényező: a térerősség és a szabadtéri térerősség aránya [–], $h_T$ adóantenna-magasság [m], $h_R$ vevőantenna-magasság [m], $\\lambda$ hullámhossz [m], $r$ távolság [m], $\\pi$ ≈3,14, $G_T$ adóantenna nyeresége [dB], $G_R$ vevőantenna nyeresége [dB], $x$ a szinusz argumentuma [rad], $\\Gamma$ a talaj reflexiós tényezője [–], $E_{\\max}$ a térerősség maximuma az interferenciazónában [V/m], $E_{\\min}$ a térerősség minimuma az interferenciazónában [V/m]"
+    "explain": "A zónán belül a $\\sin$ nem közelíthető az argumentumával, ezért a pontos képlet kell. Az első tag a szabadtéri csillapítás; a második a kétutas tényező, $F=2\\left|\\sin\\frac{2\\pi h_Th_R}{\\lambda r}\\right|$: $\\Gamma=-1$ esetén a direkt és a visszavert hullám összege a szabadtéri térerősség $F$-szerese. A szinusz argumentuma radiánban van. Maximumban $F=2$, így $20\\lg2\\approx6\\,\\mathrm{dB}$-lel kisebb a csillapítás a szabadtérinél.\n\n**Jelölések:** $a_\\mathrm{sz}$ szakaszcsillapítás [dB], $F$ kétutas tényező: a térerősség és a szabadtéri térerősség aránya [–], $h_T$ adóantenna-magasság [m], $h_R$ vevőantenna-magasság [m], $\\lambda$ hullámhossz [m], $r$ távolság [m], $\\pi$ ≈3,14, $G_T$ adóantenna nyeresége [dB], $G_R$ vevőantenna nyeresége [dB], $x$ a szinusz argumentuma [rad], $\\Gamma$ a talaj reflexiós tényezője [–]",
+    "reviewed": [
+     "V4"
+    ]
    }
   ]
  },
@@ -152,11 +155,11 @@
       },
       {
        "text": "A zónahatárral: $r_0=4h_Th_R/\\lambda$",
-       "why": "Ez akkor helyes, ha ez a legtávolabbi maximum helye: a harmadik–negyedik lépésben kell, és már használja $\\lambda$-t."
+       "why": "Ez a legtávolabbi maximum helye: a harmadik–negyedik lépésben kell, és már használja $\\lambda$-t."
       },
       {
        "text": "A szakaszcsillapítással: $a_\\mathrm{sz}=10\\lg\\dfrac{P_T}{P_R}$",
-       "why": "Ez akkor helyes, ha ez a vizsgafeladat egy másik kérdésének képlete a mért $80\\,\\mathrm{nW}$-ból; a szerelő kiválasztásához nem kell."
+       "why": "Ez a vizsgafeladat egy másik kérdésének képlete a mért $80\\,\\mathrm{nW}$-ból; a szerelő kiválasztásához nem kell."
       }
      ]
     },
@@ -164,7 +167,7 @@
    },
    {
     "id": "s2",
-    "prompt": "A maximum helyét a kereszteződéstől adták meg. Mire figyelsz?",
+    "prompt": "A maximum helyét a kereszteződéstől adták meg. Mit jelent ez a kétutas képletben szereplő távolságra?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -175,11 +178,11 @@
       },
       {
        "text": "A vevőmagasság a szerelő fejmagassága",
-       "why": "Ez akkor helyes, ha ez a másik fordítási lépés: a mérőfej a szerelő fejénél van, így a vevőmagasság a testmagasság (a negyedik lépésben kell)."
+       "why": "Ez a másik fordítási lépés: a mérőfej a szerelő fejénél van, így a vevőmagasság a testmagasság (a negyedik lépésben kell)."
       },
       {
        "text": "Nagy távolságon a föld görbülete számít",
-       "why": "Ez akkor helyes, ha ez a rádióhorizont: nagy távolságnál korlátoz; $3\\,\\mathrm{km}$-en sík földdel számolunk."
+       "why": "Ez a rádióhorizont: nagy távolságnál korlátoz; $3\\,\\mathrm{km}$-en sík földdel számolunk."
       }
      ]
     },
@@ -198,11 +201,11 @@
       },
       {
        "text": "Zónahatáron túl nincs: a teljesítmény $r^{-4}$-nel csökken",
-       "why": "Ez akkor helyes, ha ez a zónahatáron túli tartomány (a kereszteződés felőli rész): ott már nincs maximum."
+       "why": "Ez a zónahatáron túli tartomány (a kereszteződés felőli rész): ott már nincs maximum."
       },
       {
        "text": "A minimumok helyén: $\\psi=k\\pi$",
-       "why": "Ez akkor helyes, ha itt a két hullám kioltja egymást ($\\sin\\psi=0$): ezek a maximumok közötti minimumok."
+       "why": "Itt a két hullám kioltja egymást ($\\sin\\psi=0$): ezek a maximumok közötti minimumok."
       }
      ]
     },
@@ -221,11 +224,11 @@
       },
       {
        "text": "$h_R=\\dfrac{\\lambda r}{2h_T}=4{,}2\\,\\mathrm{m}$: ilyen magasan van a mérőfej, egyik szerelő sem ilyen magas",
-       "why": "Ez akkor helyes, ha ez $\\psi=\\pi$ volna: ott a két hullám kioltja egymást (minimum), nem maximum."
+       "why": "Ez a $\\psi=\\pi$ feltételből jönne: ott a két hullám kioltja egymást (minimum), nem maximum."
       },
       {
        "text": "$r=\\dfrac{4h_Th_R}{\\lambda}$ a $h_R=1{,}5\\,\\mathrm{m}$-rel: $600\\,\\mathrm{m}$, tehát az alacsony szerelő mért",
-       "why": "Ez akkor helyes, ha a képlet jó, de a következtetés fordított: a $600\\,\\mathrm{m}$ nem egyezik a mért $840\\,\\mathrm{m}$-rel, tehát éppen nem az alacsony szerelő mért."
+       "why": "A képlet jó, de a következtetés fordított: a $600\\,\\mathrm{m}$ nem egyezik a mért $840\\,\\mathrm{m}$-rel, tehát éppen nem az alacsony szerelő mért."
       }
      ]
     },
@@ -257,16 +260,16 @@
        "correct": true
       },
       {
-       "text": "$a_\\mathrm{sz}=a_0-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez a szakaszcsillapítás: a szabadtéri csillapításból levonod a valódi antennák nyereségét."
+       "text": "$a_0=10\\lg\\dfrac{4\\pi r}{\\lambda}$",
+       "why": "A teljesítményarány a $4\\pi r/\\lambda$ négyzete, ezért a szorzó 20, nem 10."
       },
       {
-       "text": "$a=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez a kétutas terjedés csillapítása az interferenciazónán túl (6. téma)."
+       "text": "$a_0=20\\lg\\dfrac{r^2}{h_Th_R}$",
+       "why": "Ez a kétutas terjedésből jön, az interferenciazónán túl. A szabadtéri csillapítás nem függ az antennák magasságától."
       }
      ]
     },
-    "explain": "Az izotróp adó teljesítménye egy $4\\pi r^2$ felületű gömbön oszlik el, az izotróp vevőantenna ebből $\\lambda^2/(4\\pi)$ hatásos felületnyit fog fel. A kettő aránya $\\left(\\lambda/(4\\pi r)\\right)^2$, a reciproka dB-ben $20\\lg(4\\pi r/\\lambda)$.\n\n**Jelölések:** $a_0$ szabadtéri csillapítás két izotróp antenna között [dB], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $a_\\mathrm{sz}$ szakaszcsillapítás: a valódi antennák közötti csillapítás [dB], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a$ kétutas csillapítás az interferenciazónán túl [dB], $h_T$ az adóantenna magassága [m], $h_R$ a vevőantenna magassága [m]\n\n**Példa:** $\\lambda=1/3\\,\\mathrm{m}$ (900 MHz), $r=10\\,\\mathrm{km}$: $a_0=20\\lg\\dfrac{4\\pi\\cdot10^4}{1/3}=20\\lg(3{,}77\\cdot10^5)\\approx111{,}53\\,\\mathrm{dB}$."
+    "explain": "Az izotróp adó teljesítménye egy $4\\pi r^2$ felületű gömbön oszlik el, az izotróp vevőantenna ebből $\\lambda^2/(4\\pi)$ hatásos felületnyit fog fel. A kettő aránya $\\left(\\lambda/(4\\pi r)\\right)^2$, a reciproka dB-ben $20\\lg(4\\pi r/\\lambda)$.\n\n**Jelölések:** $a_0$ szabadtéri csillapítás két izotróp antenna között [dB], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $h_T$ az adóantenna magassága [m], $h_R$ a vevőantenna magassága [m]\n\n**Példa:** $\\lambda=1/3\\,\\mathrm{m}$ (900 MHz), $r=10\\,\\mathrm{km}$: $a_0=20\\lg\\dfrac{4\\pi\\cdot10^4}{1/3}=20\\lg(3{,}77\\cdot10^5)\\approx111{,}53\\,\\mathrm{dB}$."
    }
   ]
  },
@@ -293,22 +296,22 @@
        "correct": true
       },
       {
-       "text": "$M=P_R-P_{R,\\min}$",
-       "why": "Ez akkor helyes, ha ez a link tartaléka (fading margin): a vett teljesítmény és a vevő érzékenységének különbsége."
+       "text": "$P_R=P_T-G_T-G_R-a_0$",
+       "why": "Az antennanyereség növeli a vett teljesítményt, ezért hozzá kell adni."
       },
       {
-       "text": "$P_{T,\\mathrm{dBW}}=10\\lg\\dfrac{P_T}{1\\,\\mathrm{W}}$",
-       "why": "Ez akkor helyes, ha ez az adóteljesítmény átváltása wattból dBW-be, a teljesítménymérleg előkészítő lépése."
+       "text": "$P_R=\\dfrac{P_T\\,G_T\\,G_R}{a_0}$",
+       "why": "Szorozni és osztani lineáris mennyiségekkel kell. dB-ben ebből összeadás és kivonás lesz."
       }
      ]
     },
-    "explain": "Lineáris mennyiségekkel a vett teljesítmény $P_T\\cdot G_T\\cdot G_R/A_0$: a nyereségek szoroznak, a csillapítás oszt. dB-ben a szorzásból összeadás, az osztásból kivonás lesz; ez a teljesítménymérleg.\n\n**Jelölések:** $P_R$ vett teljesítmény [dBW vagy dBm], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás [dB], $A_0$ szabadtéri csillapítás lineárisan [–], $M$ a link tartaléka (fading margin) [dB], $P_{R,\\min}$ a vevő érzékenysége: a legkisebb még vehető teljesítmény [dBW vagy dBm], $P_{T,\\mathrm{dBW}}$ az adóteljesítmény dBW-ben [dBW]\n\n**Példa:** $P_T=10\\,\\mathrm{dBW}$, $G_T=G_R=20\\,\\mathrm{dB}$, $a_0=120\\,\\mathrm{dB}$: $P_R=10+20+20-120=-70\\,\\mathrm{dBW}$."
+    "explain": "Lineáris mennyiségekkel a vett teljesítmény $P_T\\cdot G_T\\cdot G_R/A_0$: a nyereségek szoroznak, a csillapítás oszt. dB-ben a szorzásból összeadás, az osztásból kivonás lesz; ez a teljesítménymérleg.\n\n**Jelölések:** $P_R$ vett teljesítmény [dBW vagy dBm], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás [dB], $A_0$ szabadtéri csillapítás lineárisan [–]\n\n**Példa:** $P_T=10\\,\\mathrm{dBW}$, $G_T=G_R=20\\,\\mathrm{dB}$, $a_0=120\\,\\mathrm{dB}$: $P_R=10+20+20-120=-70\\,\\mathrm{dBW}$."
    }
   ]
  },
  {
   "id": "ik-q-kv05-003",
-  "title": "A vett teljesítményt decibelben számolod: $P_R=P_T+G_T+G_R-a_0$ (teljesítménymérleg). Miér",
+  "title": "A vett teljesítményt decibelben számolod: $P_R=P_T+G_T+G_R-a_0$ (teljesítménymérleg). Miért lehet ilyenkor a tagokat egyszerűen összeadni és kivonni?",
   "unit": "u04-radio",
   "tipus": "kartya",
   "tema": [
@@ -329,16 +332,16 @@
        "correct": true
       },
       {
-       "text": "Mert a hatásos felület a hullámhossz négyzetével nő, nem a fizikai mérettel",
-       "why": "Ez akkor helyes, ha ez magyarázza, miért ekkora egy $G=3$ nyereségű, $600\\,\\mathrm{kHz}$-es botantenna hatásos felülete: $\\lambda=c/f=500\\,\\mathrm{m}$, $A_h=3\\cdot500^2/(4\\pi)\\approx60\\,000\\,\\mathrm{m}^2$."
+       "text": "Mert mindegyik tag ugyanabban a mértékegységben, wattban áll",
+       "why": "A tagok dB-ben állnak, nem wattban. Lineáris mennyiségekkel éppen szorozni és osztani kellene."
       },
       {
-       "text": "Mert a keskeny nyaláb nem fedné le a műholdról látható Földet",
-       "why": "Ez akkor helyes, ha ezért nem kap a GPS-műhold nagyon nagy nyereségű antennát."
+       "text": "Mert a nyereség mindig fix wattnyi többletet ad a jelhez",
+       "why": "A nyereség arányszám: a teljesítményt megszorozza, nem fix értékkel növeli."
       }
      ]
     },
-    "explain": "A nyereségek szoroznak, a csillapítás oszt; a logaritmus a szorzatot összeggé, a hányadost különbséggé alakítja: $10\\lg(ab)=10\\lg a+10\\lg b$.\n\n**Jelölések:** $P_R$ vett teljesítmény [dBW vagy dBm], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás két izotróp antenna között [dB], $a$ egy tetszőleges pozitív arányszám [–], $b$ egy másik pozitív arányszám [–], $G$ antennanyereség lineárisan [–], $\\lambda$ hullámhossz [m], $c$ fénysebesség, $3\\cdot10^8\\,\\mathrm{m/s}$, $f$ frekvencia [Hz], $A_h$ hatásos felület [m²], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]"
+    "explain": "A nyereségek szoroznak, a csillapítás oszt; a logaritmus a szorzatot összeggé, a hányadost különbséggé alakítja: $10\\lg(ab)=10\\lg a+10\\lg b$.\n\n**Jelölések:** $P_R$ vett teljesítmény [dBW vagy dBm], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás két izotróp antenna között [dB], $a$ egy tetszőleges pozitív arányszám [–], $b$ egy másik pozitív arányszám [–]"
    }
   ]
  },
@@ -366,11 +369,11 @@
       },
       {
        "text": "A tartalék kiszámítása: $M=P_R-P_{R,\\min}$",
-       "why": "Ez akkor helyes, ha ez a teljesítménymérleg utolsó lépése: mennyi járulékos csillapítást bír még el az összeköttetés."
+       "why": "Ez a teljesítménymérleg utolsó lépése: mennyi járulékos csillapítást bír még el az összeköttetés."
       },
       {
        "text": "A zónahatár ellenőrzése: $r>4h_Th_R/\\lambda$",
-       "why": "Ez akkor helyes, ha ez a kétutas feladat második lépése, a hullámhossz után: ezzel döntöd el, használható-e a zónán túli képlet."
+       "why": "Ez a kétutas feladat második lépése, a hullámhossz után: ezzel döntöd el, használható-e a zónán túli képlet."
       }
      ]
     },
@@ -402,15 +405,15 @@
       },
       {
        "text": "$A_h\\approx R^2\\pi$",
-       "why": "Ez akkor helyes, ha ez a parabolaantenna hatásos felülete a tükör sugarából: közel a tükör felülete."
+       "why": "Ez a parabolaantenna hatásos felülete a tükör sugarából: közel a tükör felülete."
       },
       {
-       "text": "$G=\\left(\\dfrac{\\pi d}{\\lambda}\\right)^2$",
-       "why": "Ez akkor helyes, ha ez a parabolaantenna nyeresége a tükör átmérőjéből."
+       "text": "$A_h=\\dfrac{4\\pi G}{\\lambda^2}$",
+       "why": "Rosszul rendezted a $G=4\\pi A_h/\\lambda^2$ összefüggést: $\\lambda^2$ a számlálóba, $4\\pi$ a nevezőbe kerül."
       }
      ]
     },
-    "explain": "Egy izotróp antenna ($G=1$) hatásos felülete $\\lambda^2/(4\\pi)$; a $G$ nyereségű antenna ennek $G$-szeresét fogja fel. Ezért nő a hatásos felület a hullámhossz négyzetével.\n\n**Jelölések:** $A_h$ az antenna hatásos felülete [$\\mathrm{m}^2$], $G$ az antenna nyeresége (lineáris arányszám) [–], $\\lambda$ hullámhossz [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $R$ a parabolatükör sugara [m], $d$ a parabolatükör átmérője [m]\n\n**Példa:** $G=100$, $\\lambda=0{,}1\\,\\mathrm{m}$: $A_h=\\dfrac{100\\cdot0{,}1^2}{4\\pi}\\approx0{,}0796\\,\\mathrm{m}^2$."
+    "explain": "Egy izotróp antenna ($G=1$) hatásos felülete $\\lambda^2/(4\\pi)$; a $G$ nyereségű antenna ennek $G$-szeresét fogja fel. Ezért nő a hatásos felület a hullámhossz négyzetével.\n\n**Jelölések:** $A_h$ az antenna hatásos felülete [$\\mathrm{m}^2$], $G$ az antenna nyeresége (lineáris arányszám) [–], $\\lambda$ hullámhossz [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $R$ a parabolatükör sugara [m]\n\n**Példa:** $G=100$, $\\lambda=0{,}1\\,\\mathrm{m}$: $A_h=\\dfrac{100\\cdot0{,}1^2}{4\\pi}\\approx0{,}0796\\,\\mathrm{m}^2$."
    }
   ]
  },
@@ -438,11 +441,11 @@
       },
       {
        "text": "Kb. $20\\,\\mathrm{dB}$-lel nő",
-       "why": "Ez akkor helyes, ha ennyit nő a szabadtéri csillapítás tízszeres távolságnál (vagy tízszeres frekvenciánál): $20\\lg10=20\\,\\mathrm{dB}$."
+       "why": "Ennyit nő a szabadtéri csillapítás tízszeres távolságnál (vagy tízszeres frekvenciánál): $20\\lg10=20\\,\\mathrm{dB}$."
       },
       {
        "text": "Kb. $12\\,\\mathrm{dB}$-lel nő",
-       "why": "Ez akkor helyes, ha ennyit nő a kétutas csillapítás kétszeres távolságnál a zónán túl: $40\\lg2\\approx12\\,\\mathrm{dB}$."
+       "why": "Ennyit nő a kétutas csillapítás kétszeres távolságnál a zónán túl: $40\\lg2\\approx12\\,\\mathrm{dB}$."
       }
      ]
     },
@@ -475,11 +478,11 @@
       },
       {
        "text": "A valódi antennák közötti csillapításra, a nyereségeket levonva",
-       "why": "Ez akkor helyes, ha ez a szakaszcsillapítás: $a_\\mathrm{sz}=a_0-G_T-G_R$."
+       "why": "Ez a szakaszcsillapítás: $a_\\mathrm{sz}=a_0-G_T-G_R$."
       },
       {
        "text": "Két antenna közötti csillapításra, a talajról visszavert hullámmal együtt",
-       "why": "Ez akkor helyes, ha ez a kétutas terjedés csillapítása (6. téma)."
+       "why": "Ez a kétutas terjedés csillapítása."
       }
      ]
     },
@@ -511,11 +514,11 @@
       },
       {
        "text": "A szabadtéri csillapítás és a két antennanyereség különbségét",
-       "why": "Ez akkor helyes, ha ez a szakaszcsillapítás: $a_\\mathrm{sz}=a_0-G_T-G_R$."
+       "why": "Ez a szakaszcsillapítás: $a_\\mathrm{sz}=a_0-G_T-G_R$."
       },
       {
        "text": "A legnagyobb és a legkisebb térerősség arányát dB-ben",
-       "why": "Ez akkor helyes, ha ez a kétutas terjedés térerősség-ingadozása: $20\\lg(E_{\\max}/E_{\\min})$."
+       "why": "Ez a kétutas terjedés térerősség-ingadozása: $20\\lg(E_{\\max}/E_{\\min})$."
       }
      ]
     },
@@ -547,11 +550,11 @@
       },
       {
        "text": "Teljesítményszintet $1\\,\\mathrm{mW}$-hoz viszonyítva",
-       "why": "Ez akkor helyes, ha ez a dBm: $0\\,\\mathrm{dBm}=1\\,\\mathrm{mW}=-30\\,\\mathrm{dBW}$."
+       "why": "Ez a dBm: $0\\,\\mathrm{dBm}=1\\,\\mathrm{mW}=-30\\,\\mathrm{dBW}$."
       },
       {
        "text": "Antennanyereséget az izotróp antennához viszonyítva",
-       "why": "Ez akkor helyes, ha ez a dBi: $G_\\mathrm{dB}=10\\lg G$, ahol az izotróp antenna $G=1$, azaz $0\\,\\mathrm{dBi}$."
+       "why": "Ez a dBi: $G_\\mathrm{dB}=10\\lg G$, ahol az izotróp antenna $G=1$, azaz $0\\,\\mathrm{dBi}$."
       }
      ]
     },
@@ -582,16 +585,16 @@
        "correct": true
       },
       {
-       "text": "$G=\\dfrac{4\\pi A_h}{\\lambda^2}$",
-       "why": "Ez akkor helyes, ha ez a nyereség a hatásos felületből; a parabolánál a hatásos felület kiszámolása után ez a következő lépés."
+       "text": "$A_h\\approx2R\\pi$",
+       "why": "Ez a kör kerülete, a hatásos felülethez a kör területe kell."
       },
       {
-       "text": "$G\\approx\\dfrac{4}{\\mathrm{tg}^2(\\alpha/2)}$",
-       "why": "Ez akkor helyes, ha ez a parabola nyeresége a nyaláb teljes nyílásszögéből, nagy távolságban."
+       "text": "$A_h\\approx4R^2\\pi$",
+       "why": "Ez egy $R$ sugarú gömb felszíne. A tükör nyílása kör, a területe $R^2\\pi$."
       }
      ]
     },
-    "explain": "A parabola hatásos felülete jó közelítéssel a tükör (kör) felülete, $R^2\\pi$; ebből a nyereség $G=4\\pi A_h/\\lambda^2$.\n\n**Jelölések:** $A_h$ hatásos felület [$\\mathrm{m}^2$], $R$ a parabolatükör sugara [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $G$ az antenna nyeresége (lineáris) [–], $\\lambda$ hullámhossz [m], $\\alpha$ a nyaláb teljes nyílásszöge [rad]\n\n**Példa:** $R=0{,}5\\,\\mathrm{m}$: $A_h\\approx0{,}5^2\\cdot\\pi\\approx0{,}785\\,\\mathrm{m}^2$."
+    "explain": "A parabola hatásos felülete jó közelítéssel a tükör (kör) felülete, $R^2\\pi$; ebből a nyereség $G=4\\pi A_h/\\lambda^2$.\n\n**Jelölések:** $A_h$ hatásos felület [$\\mathrm{m}^2$], $R$ a parabolatükör sugara [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $G$ az antenna nyeresége (lineáris) [–], $\\lambda$ hullámhossz [m]\n\n**Példa:** $R=0{,}5\\,\\mathrm{m}$: $A_h\\approx0{,}5^2\\cdot\\pi\\approx0{,}785\\,\\mathrm{m}^2$."
    }
   ]
  },
@@ -619,11 +622,11 @@
       },
       {
        "text": "A frekvenciával fordítottan arányosan csökken",
-       "why": "Ez akkor helyes, ha Így függ a frekvenciától a hullámhossz: $\\lambda=c/f$."
+       "why": "Így függ a frekvenciától a hullámhossz: $\\lambda=c/f$."
       },
       {
        "text": "Egyáltalán nem függ a frekvenciától",
-       "why": "Ez akkor helyes, ha Így viselkedik a kétutas csillapítás a zónán túl: a $20\\lg(r^2/h_Th_R)$ képletben nincs $\\lambda$."
+       "why": "Így viselkedik a kétutas csillapítás a zónán túl: a $20\\lg(r^2/h_Th_R)$ képletben nincs $\\lambda$."
       }
      ]
     },
@@ -654,16 +657,16 @@
        "correct": true
       },
       {
-       "text": "Mert a hatásos felület a hullámhossz négyzetével nő, nem a fizikai mérettel",
-       "why": "Ez akkor helyes, ha ez magyarázza, miért ekkora egy $G=3$ nyereségű, $600\\,\\mathrm{kHz}$-es botantenna hatásos felülete: $\\lambda=c/f=500\\,\\mathrm{m}$, $A_h=3\\cdot500^2/(4\\pi)\\approx60\\,000\\,\\mathrm{m}^2$."
+       "text": "Mert a nagyobb nyereség nagyobb adóteljesítményt igényelne",
+       "why": "A nyereség az irányítottságból jön: ugyanazt a teljesítményt kisebb térszögbe koncentrálja."
       },
       {
        "text": "Mert a vett jelnek tartalék kell a lombozat és az eső miatt",
-       "why": "Ez akkor helyes, ha ezért számolunk link-tartalékot: $M=P_R-P_{R,\\min}$."
+       "why": "Ezért számolunk link-tartalékot: $M=P_R-P_{R,\\min}$."
       }
      ]
     },
-    "explain": "A nagy nyereség keskeny nyalábot jelent. A műholdnak a róla látható teljes földfelszínt be kell sugároznia, ezért csak mérsékelt nyereségű (a feladatban adott kb. $13\\,\\mathrm{dB}$-es) antennája van.\n\n**Jelölések:** $M$ a link tartaléka (fading margin) [dB], $P_R$ vett teljesítmény [dBW vagy dBm], $P_{R,\\min}$ a vevő érzékenysége [dBW vagy dBm], $G$ antennanyereség lineárisan [–], $\\lambda$ hullámhossz [m], $c$ fénysebesség, $3\\cdot10^8\\,\\mathrm{m/s}$, $f$ frekvencia [Hz], $A_h$ hatásos felület [m²], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]"
+    "explain": "A nagy nyereség keskeny nyalábot jelent. A műholdnak a róla látható teljes földfelszínt be kell sugároznia, ezért csak mérsékelt nyereségű (a feladatban adott kb. $13\\,\\mathrm{dB}$-es) antennája van.\n\n**Jelölések:** $M$ a link tartaléka (fading margin) [dB], $P_R$ vett teljesítmény [dBW vagy dBm], $P_{R,\\min}$ a vevő érzékenysége [dBW vagy dBm]"
    }
   ]
  },
@@ -690,16 +693,16 @@
        "correct": true
       },
       {
-       "text": "$P_R=P_T+G_T+G_R-a_0$",
-       "why": "Ez akkor helyes, ha ez a teljesítménymérleg: a vett teljesítmény dB-ben."
+       "text": "$a_0=32{,}45+10\\lg f_{\\mathrm{MHz}}+10\\lg d_{\\mathrm{km}}$",
+       "why": "A szabadtéri csillapítás $20\\lg(4\\pi r/\\lambda)$, ezért a frekvencia és a távolság logaritmusa is 20-as szorzót kap."
       },
       {
-       "text": "$a=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez a kétutas csillapítás az interferenciazónán túl."
+       "text": "$a_0=32{,}45-20\\lg f_{\\mathrm{MHz}}+20\\lg d_{\\mathrm{km}}$",
+       "why": "Nagyobb frekvencián kisebb a hullámhossz, ezért $20\\lg(4\\pi r/\\lambda)$ nő. A frekvencia tagját hozzá kell adni."
       }
      ]
     },
-    "explain": "Ugyanaz, mint $20\\lg(4\\pi r/\\lambda)=20\\lg(4\\pi rf/c)$, csak a konstansokat összevontuk: $20\\lg\\dfrac{4\\pi\\cdot10^6\\cdot10^3}{3\\cdot10^8}\\approx32{,}45$. GHz-cel a konstans $32{,}45+20\\lg10^3=92{,}45$.\n\n**Jelölések:** $a_0$ szabadtéri csillapítás [dB], $f_{\\mathrm{MHz}}$ a frekvencia MHz-ben (mértékegység nélküli számérték), $d_{\\mathrm{km}}$ a távolság km-ben (mértékegység nélküli számérték), $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $f$ frekvencia [Hz], $c$ fénysebesség, $3\\cdot10^8\\,\\mathrm{m/s}$, $P_R$ vett teljesítmény [dBW vagy dBm], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a$ kétutas csillapítás az interferenciazónán túl [dB], $h_T$ az adóantenna magassága [m], $h_R$ a vevőantenna magassága [m]\n\n**Példa:** $f_{\\mathrm{MHz}}=900$, $d_{\\mathrm{km}}=10$: $a_0=32{,}45+20\\lg900+20\\lg10=32{,}45+59{,}08+20\\approx111{,}53\\,\\mathrm{dB}$."
+    "explain": "Ugyanaz, mint $20\\lg(4\\pi r/\\lambda)=20\\lg(4\\pi rf/c)$, csak a konstansokat összevontuk: $20\\lg\\dfrac{4\\pi\\cdot10^6\\cdot10^3}{3\\cdot10^8}\\approx32{,}45$. GHz-cel a konstans $32{,}45+20\\lg10^3=92{,}45$.\n\n**Jelölések:** $a_0$ szabadtéri csillapítás [dB], $f_{\\mathrm{MHz}}$ a frekvencia MHz-ben (mértékegység nélküli számérték), $d_{\\mathrm{km}}$ a távolság km-ben (mértékegység nélküli számérték), $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $f$ frekvencia [Hz], $c$ fénysebesség, $3\\cdot10^8\\,\\mathrm{m/s}$\n\n**Példa:** $f_{\\mathrm{MHz}}=900$, $d_{\\mathrm{km}}=10$: $a_0=32{,}45+20\\lg900+20\\lg10=32{,}45+59{,}08+20\\approx111{,}53\\,\\mathrm{dB}$."
    }
   ]
  },
@@ -727,11 +730,11 @@
       },
       {
        "text": "Decibel ($\\mathrm{dB}$)",
-       "why": "Ez akkor helyes, ha ebben adjuk meg az antenna nyereségét ($G_\\mathrm{dB}=10\\lg G$) és a csillapítást."
+       "why": "Ebben adjuk meg az antenna nyereségét ($G_\\mathrm{dB}=10\\lg G$) és a csillapítást."
       },
       {
        "text": "Méter ($\\mathrm{m}$)",
-       "why": "Ez akkor helyes, ha ez a hullámhossz ($\\lambda=c/f$) és a tükörsugár egysége."
+       "why": "Ez a hullámhossz ($\\lambda=c/f$) és a tükörsugár egysége."
       }
      ]
     },
@@ -763,11 +766,11 @@
       },
       {
        "text": "A legnagyobb és a legkisebb mérhető térerősség arányát",
-       "why": "Ez akkor helyes, ha ez $E_{\\max}/E_{\\min}=(1+|\\Gamma|)/(1-|\\Gamma|)$, amit a reflexiós tényezőből számolsz."
+       "why": "Ez $E_{\\max}/E_{\\min}=(1+|\\Gamma|)/(1-|\\Gamma|)$, amit a reflexiós tényezőből számolsz."
       },
       {
        "text": "A direkt és a talajról visszavert sugár úthosszának különbségét",
-       "why": "Ez akkor helyes, ha ez az útkülönbség, $\\Delta r\\approx2h_Th_R/r$; ez dönti el, hol van maximum és minimum."
+       "why": "Ez az útkülönbség, $\\Delta r\\approx2h_Th_R/r$; ez dönti el, hol van maximum és minimum."
       }
      ]
     },
@@ -799,16 +802,16 @@
        "correct": true
       },
       {
-       "text": "$a_0=20\\lg\\dfrac{4\\pi r}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez a szabadtéri csillapítás két izotróp antenna között."
+       "text": "$a=20\\lg\\dfrac{4\\pi r}{\\lambda}-G_T-G_R$",
+       "why": "Ez a szabadtéri terjedésre igaz, a visszavert hullám nélkül."
       },
       {
-       "text": "$r_h=\\dfrac{4h_Th_R}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez az interferenciazóna határa: ezzel ellenőrzöd, használható-e a zónán túli képlet."
+       "text": "$a=20\\lg\\dfrac{r}{h_Th_R}-G_T-G_R$",
+       "why": "A távolság négyzete kell: $r^2/(h_Th_R)$ dimenzió nélküli, és a vett teljesítmény $1/r^4$ szerint csökken."
       }
      ]
     },
-    "explain": "A zónán túl a direkt és a visszavert hullám majdnem kioltja egymást, a vett teljesítmény $r^4$-nel csökken: ezt írja le a $20\\lg\\left(r^2/(h_Th_R)\\right)$, ebből vonod le a két antennanyereséget. A tört nevezőjében nincs 2-es szorzó.\n\n**Jelölések:** $a$ a kétutas szakasz csillapítása [dB], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás [dB], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\lambda$ hullámhossz [m], $r_h$ az interferenciazóna határa, a legtávolabbi maximum távolsága [m]\n\n**Példa:** $r=10\\,\\mathrm{km}$, $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $G_T=G_R=10\\,\\mathrm{dB}$: $a=20\\lg\\dfrac{(10^4)^2}{30\\cdot10}-10-10\\approx110{,}46-20=90{,}46\\,\\mathrm{dB}$."
+    "explain": "A zónán túl a direkt és a visszavert hullám majdnem kioltja egymást, a vett teljesítmény $r^4$-nel csökken: ezt írja le a $20\\lg\\left(r^2/(h_Th_R)\\right)$, ebből vonod le a két antennanyereséget. A tört nevezőjében nincs 2-es szorzó.\n\n**Jelölések:** $a$ a kétutas szakasz csillapítása [dB], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\lambda$ hullámhossz [m]\n\n**Példa:** $r=10\\,\\mathrm{km}$, $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $G_T=G_R=10\\,\\mathrm{dB}$: $a=20\\lg\\dfrac{(10^4)^2}{30\\cdot10}-10-10\\approx110{,}46-20=90{,}46\\,\\mathrm{dB}$."
    }
   ]
  },
@@ -836,11 +839,11 @@
       },
       {
        "text": "Kétszeres frekvenciánál kb. $6\\,\\mathrm{dB}$-lel nő",
-       "why": "Ez akkor helyes, ha Így viselkedik a szabadtéri csillapítás: $a_0=20\\lg(4\\pi rf/c)$, ahol $f$ a számlálóban van."
+       "why": "Így viselkedik a szabadtéri csillapítás: $a_0=20\\lg(4\\pi rf/c)$, ahol $f$ a számlálóban van."
       },
       {
        "text": "A zóna határa a frekvenciával arányosan kijjebb kerül",
-       "why": "Ez akkor helyes, ha ez a zónahatárra igaz: $r_h=4h_Th_R/\\lambda=4h_Th_Rf/c$."
+       "why": "Ez a zónahatárra igaz: $r_h=4h_Th_R/\\lambda=4h_Th_Rf/c$."
       }
      ]
     },
@@ -872,11 +875,11 @@
       },
       {
        "text": "Tízszeres távolságnál $20\\,\\mathrm{dB}$-lel nő",
-       "why": "Ez akkor helyes, ha Így nő a szabadtéri csillapítás: a $20\\lg r$ tag miatt tízszeres távolságonként 20 dB-lel."
+       "why": "Így nő a szabadtéri csillapítás: a $20\\lg r$ tag miatt tízszeres távolságonként 20 dB-lel."
       },
       {
        "text": "Tízszeres antennamagasságnál $20\\,\\mathrm{dB}$-lel csökken",
-       "why": "Ez akkor helyes, ha ez a kétutas csillapítás magasságfüggése: tízszeres $h_T$ (vagy $h_R$) $20\\lg10=20\\,\\mathrm{dB}$-lel csökkenti a csillapítást."
+       "why": "Ez a kétutas csillapítás magasságfüggése: tízszeres $h_T$ (vagy $h_R$) $20\\lg10=20\\,\\mathrm{dB}$-lel csökkenti a csillapítást."
       }
      ]
     },
@@ -907,12 +910,12 @@
        "correct": true
       },
       {
-       "text": "$\\Delta r\\approx\\dfrac{2h_Th_R}{r}$",
-       "why": "Ez akkor helyes, ha ez a direkt és a visszavert sugár útkülönbsége $r$ távolságban."
+       "text": "$r_h=\\dfrac{2h_Th_R}{\\lambda}$",
+       "why": "Ez a legtávolabbi kioltás helye, ott az útkülönbség egy teljes hullámhossz. A zónahatár a legtávolabbi maximum."
       },
       {
-       "text": "$\\Delta h_R=\\dfrac{r\\lambda}{2h_T}$",
-       "why": "Ez akkor helyes, ha ez a maximumok magasság-periódusa, ha a vevőantennát függőlegesen mozgatod."
+       "text": "$r_h=\\dfrac{h_Th_R}{\\lambda}$",
+       "why": "Itt az útkülönbség két teljes hullámhossz: ez egy közelebbi kioltás, nem a legtávolabbi maximum."
       }
      ]
     },
@@ -943,22 +946,22 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{P_{\\max}}{P_{\\min}}=\\left(\\dfrac{E_{\\max}}{E_{\\min}}\\right)^2$",
-       "why": "Ez akkor helyes, ha ez a teljesítmény-ingadozás a térerősség-ingadozásból: a teljesítmény a térerősség négyzetével arányos."
+       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1-|\\Gamma|}{1+|\\Gamma|}$",
+       "why": "Fordítva van: a maximum kerül a számlálóba, az arány 1-nél nagyobb."
       },
       {
-       "text": "$E_R=2E_0\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}$",
-       "why": "Ez akkor helyes, ha ez a vett térerősség a távolság függvényében, $\\Gamma=-1$ esetén."
+       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\left(\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}\\right)^2$",
+       "why": "Ez a teljesítmények aránya, mert a teljesítmény a térerősség négyzetével arányos."
       }
      ]
     },
-    "explain": "Ha a direkt hullám térerősségét $1$-nek vesszük, a visszavert hullámé $|\\Gamma|$. Maximumban azonos fázisban összeadódnak ($1+|\\Gamma|$), minimumban ellenfázisban kivonódnak ($1-|\\Gamma|$).\n\n**Jelölések:** $E_{\\max}$ a legnagyobb mérhető térerősség [V/m], $E_{\\min}$ a legkisebb mérhető térerősség [V/m], $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $P_{\\max}$ a legnagyobb vett teljesítmény [W], $P_{\\min}$ a legkisebb vett teljesítmény [W], $E_R$ a vett térerősség [V/m], $E_0$ a szabadtéri (direkt hullám) térerősség [V/m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $\\lambda$ hullámhossz [m], $r$ az adó és a vevő távolsága [m]\n\n**Példa:** $|\\Gamma|=0{,}5$: $\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+0{,}5}{1-0{,}5}=3$ ($\\approx9{,}54\\,\\mathrm{dB}$)."
+    "explain": "Ha a direkt hullám térerősségét $1$-nek vesszük, a visszavert hullámé $|\\Gamma|$. Maximumban azonos fázisban összeadódnak ($1+|\\Gamma|$), minimumban ellenfázisban kivonódnak ($1-|\\Gamma|$).\n\n**Jelölések:** $E_{\\max}$ a legnagyobb mérhető térerősség [V/m], $E_{\\min}$ a legkisebb mérhető térerősség [V/m], $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–]\n\n**Példa:** $|\\Gamma|=0{,}5$: $\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+0{,}5}{1-0{,}5}=3$ ($\\approx9{,}54\\,\\mathrm{dB}$)."
    }
   ]
  },
  {
   "id": "ik-q-kv06-007",
-  "title": "A vett teljesítmény $P_{\\min}$ és $P_{\\max}$ között ingadozik. Mi az első lépés, ha ebből ",
+  "title": "A vett teljesítmény $P_{\\min}$ és $P_{\\max}$ között ingadozik. Mi az első lépés, ha ebből $\\Gamma$-t akarod meghatározni?",
   "unit": "u04-radio",
   "tipus": "kartya",
   "tema": [
@@ -980,11 +983,11 @@
       },
       {
        "text": "dB-be váltani: $10\\lg(P_{\\max}/P_{\\min})$",
-       "why": "Ez akkor helyes, ha Így adod meg az ingadozást decibelben, ha a kérdés ezt kéri."
+       "why": "Így adod meg az ingadozást decibelben, ha a kérdés ezt kéri."
       },
       {
        "text": "$|\\Gamma|$-ra rendezni: $|\\Gamma|=\\dfrac{E_{\\max}/E_{\\min}-1}{E_{\\max}/E_{\\min}+1}$",
-       "why": "Ez akkor helyes, ha ez ugyanennek a feladatnak a második lépése: a térerősség-arányból már $|\\Gamma|$-t kapod."
+       "why": "Ez ugyanennek a feladatnak a második lépése: a térerősség-arányból már $|\\Gamma|$-t kapod."
       }
      ]
     },
@@ -1016,15 +1019,15 @@
       },
       {
        "text": "A visszavert hullám gyengébb, a minimum nem nulla",
-       "why": "Ez akkor helyes, ha ez $|\\Gamma|<1$ esete: pl. $\\Gamma=-0{,}8$-nál $E_{\\max}/E_{\\min}=(1+0{,}8)/(1-0{,}8)=9$, véges."
+       "why": "Ez $|\\Gamma|<1$ esete: pl. $\\Gamma=-0{,}8$-nál $E_{\\max}/E_{\\min}=(1+0{,}8)/(1-0{,}8)=9$, véges."
       },
       {
-       "text": "Százszázalékos moduláció: a burkoló eléri a nullát",
-       "why": "Ez akkor helyes, ha ez az AM $m=1$ modulációs mélysége."
+       "text": "A visszavert hullám azonos fázisú és ugyanakkora, mint a beeső",
+       "why": "A negatív előjel fázisfordítást jelent. Az azonos fázisú, teljes visszaverődés $\\Gamma=+1$ volna."
       }
      ]
     },
-    "explain": "$|\\Gamma|=1$, tehát a visszavert hullám ugyanakkora, mint a beeső, a mínusz előjel pedig fordított fázist jelent. Így a minimumban $1-|\\Gamma|=0$, teljes a kioltás, és az $E_{\\max}/E_{\\min}$ arány végtelen.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $E_{\\max}$ a legnagyobb mérhető térerősség [V/m], $E_{\\min}$ a legkisebb mérhető térerősség [V/m], $m$ az AM modulációs mélysége [–]"
+    "explain": "$|\\Gamma|=1$, tehát a visszavert hullám ugyanakkora, mint a beeső, a mínusz előjel pedig fordított fázist jelent. Így a minimumban $1-|\\Gamma|=0$, teljes a kioltás, és az $E_{\\max}/E_{\\min}$ arány végtelen.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $E_{\\max}$ a legnagyobb mérhető térerősség [V/m], $E_{\\min}$ a legkisebb mérhető térerősség [V/m]"
    }
   ]
  },
@@ -1052,11 +1055,11 @@
       },
       {
        "text": "Két szomszédos térerősség-maximum magasságkülönbségét",
-       "why": "Ez akkor helyes, ha ez $\\Delta h_R=r\\lambda/(2h_T)$, ha a vevőantennát függőlegesen mozgatod."
+       "why": "Ez $\\Delta h_R=r\\lambda/(2h_T)$, ha a vevőantennát függőlegesen mozgatod."
       },
       {
        "text": "Az akadály távolságát az adótól és a vevőtől",
-       "why": "Ez akkor helyes, ha ez $d_1$ és $d_2$ az első Fresnel-zóna sugarában: $F_1=\\sqrt{\\lambda d_1d_2/r}$."
+       "why": "Ez $d_1$ és $d_2$ az első Fresnel-zóna sugarában: $F_1=\\sqrt{\\lambda d_1d_2/r}$."
       }
      ]
     },
@@ -1087,16 +1090,16 @@
        "correct": true
       },
       {
-       "text": "$r_h=\\dfrac{4h_Th_R}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez az interferenciazóna határa, a legtávolabbi maximum távolsága."
+       "text": "$\\Delta r\\approx\\dfrac{4h_Th_R}{\\lambda}$",
+       "why": "Ez az interferenciazóna határa, a legtávolabbi maximum távolsága. Az útkülönbség nem függ a hullámhossztól."
       },
       {
-       "text": "$E_R=2E_0\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}$",
-       "why": "Ez akkor helyes, ha ez a vett térerősség $\\Gamma=-1$ esetén; a szinusz argumentuma az útkülönbségből jön."
+       "text": "$\\Delta r\\approx\\dfrac{2r}{h_Th_R}$",
+       "why": "Fordítva van: az útkülönbség a magasságokkal nő, a távolsággal csökken."
       }
      ]
     },
-    "explain": "A visszavert sugár a talaj alatti tükörképből indul; $r\\gg h$ esetén a két úthossz különbsége $2h_Th_R/r$. Nagyobb antennamagasságnál nagyobb, nagyobb távolságnál kisebb az útkülönbség; ebből jön a $4h_Th_R/\\lambda$ is.\n\n**Jelölések:** $\\Delta r$ a két sugár útkülönbsége [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $r$ az adó és a vevő távolsága [m], $h$ antennamagasság ($h_T$ vagy $h_R$) [m], $\\lambda$ hullámhossz [m], $r_h$ az interferenciazóna határa, a legtávolabbi maximum távolsága [m], $E_R$ a vett térerősség [V/m], $E_0$ a szabadtéri (direkt hullám) térerősség [V/m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–]\n\n**Példa:** $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $r=10\\,\\mathrm{km}$: $\\Delta r\\approx\\dfrac{2\\cdot30\\cdot10}{10^4}=0{,}06\\,\\mathrm{m}$."
+    "explain": "A visszavert sugár a talaj alatti tükörképből indul; $r\\gg h$ esetén a két úthossz különbsége $2h_Th_R/r$. Nagyobb antennamagasságnál nagyobb, nagyobb távolságnál kisebb az útkülönbség; ebből jön a $4h_Th_R/\\lambda$ is.\n\n**Jelölések:** $\\Delta r$ a két sugár útkülönbsége [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $r$ az adó és a vevő távolsága [m], $h$ antennamagasság ($h_T$ vagy $h_R$) [m], $\\lambda$ hullámhossz [m]\n\n**Példa:** $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $r=10\\,\\mathrm{km}$: $\\Delta r\\approx\\dfrac{2\\cdot30\\cdot10}{10^4}=0{,}06\\,\\mathrm{m}$."
    }
   ]
  },
@@ -1124,15 +1127,15 @@
       },
       {
        "text": "Ahol az útkülönbség egy egész hullámhossz",
-       "why": "Ez akkor helyes, ha itt van $\\Gamma=-1$ mellett a térerősség-minimum (kioltás); a legtávolabbi minimum $r=2h_Th_R/\\lambda$-nál."
+       "why": "Itt van $\\Gamma=-1$ mellett a térerősség-minimum (kioltás); a legtávolabbi minimum $r=2h_Th_R/\\lambda$-nál."
       },
       {
-       "text": "Ahol az első Fresnel-zóna $60\\,\\%$-a szabad",
-       "why": "Ez akkor helyes, ha ez a szabadtéri terjedés feltétele akadály közelében: $0{,}6F_1$."
+       "text": "Ahol az útkülönbség negyed hullámhossz",
+       "why": "Ez $90^\\circ$ fáziseltérés. A fázisfordító visszaverődéssel együtt sem kerül azonos fázisba a két hullám."
       }
      ]
     },
-    "explain": "A visszavert hullám eleve ellenfázisú; a fél hullámhossznyi útkülönbség még egyszer megfordítja a fázisát, így a két hullám azonos fázisban, összeadódva érkezik: maximum.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $\\lambda$ hullámhossz [m], $F_1$ az első Fresnel-zóna sugara az akadálynál [m]"
+    "explain": "A visszavert hullám eleve ellenfázisú; a fél hullámhossznyi útkülönbség még egyszer megfordítja a fázisát, így a két hullám azonos fázisban, összeadódva érkezik: maximum.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $\\lambda$ hullámhossz [m]"
    }
   ]
  },
@@ -1160,11 +1163,11 @@
       },
       {
        "text": "Hogy teljesítmény- vagy térerősségarány van-e megadva",
-       "why": "Ez akkor helyes, ha ez a reflexiós tényezős feladat első kérdése: teljesítményarányból előbb gyököt vonsz."
+       "why": "Ez a reflexiós tényezős feladat első kérdése: teljesítményarányból előbb gyököt vonsz."
       },
       {
        "text": "Hogy az első Fresnel-zóna $60\\,\\%$-a szabad-e",
-       "why": "Ez akkor helyes, ha ez a szabadtéri csillapítás ($a_0$) érvényességének feltétele akadály mellett."
+       "why": "Ez a szabadtéri csillapítás ($a_0$) érvényességének feltétele akadály mellett."
       }
      ]
     },
@@ -1196,11 +1199,11 @@
       },
       {
        "text": "Hosszúság méterben, mint az útkülönbség",
-       "why": "Ez akkor helyes, ha méterben van az útkülönbség, $\\Delta r\\approx2h_Th_R/r$, és a zónahatár is."
+       "why": "Méterben van az útkülönbség, $\\Delta r\\approx2h_Th_R/r$, és a zónahatár is."
       },
       {
        "text": "Decibel, mint a szakasz csillapítása",
-       "why": "Ez akkor helyes, ha dB-ben van a kétutas csillapítás, $20\\lg(r^2/h_Th_R)-G_T-G_R$."
+       "why": "dB-ben van a kétutas csillapítás, $20\\lg(r^2/h_Th_R)-G_T-G_R$."
       }
      ]
     },
@@ -1232,11 +1235,11 @@
       },
       {
        "text": "A legtávolabbi maximumon túli tartomány, ahol a térerősség monoton csökken",
-       "why": "Ez akkor helyes, ha ez a zónán túli tartomány, $r>4h_Th_R/\\lambda$: itt érvényes a $20\\lg(r^2/h_Th_R)$ képlet."
+       "why": "Ez a zónán túli tartomány, $r>4h_Th_R/\\lambda$: itt érvényes a $20\\lg(r^2/h_Th_R)$ képlet."
       },
       {
        "text": "Az összeköttetés körüli tartomány, amelynek szabadnak kell lennie",
-       "why": "Ez akkor helyes, ha ez az első Fresnel-zóna, sugara $F_1=\\sqrt{\\lambda d_1d_2/r}$."
+       "why": "Ez az első Fresnel-zóna, sugara $F_1=\\sqrt{\\lambda d_1d_2/r}$."
       }
      ]
     },
@@ -1267,16 +1270,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta r\\approx\\dfrac{2h_Th_R}{r}$",
-       "why": "Ez akkor helyes, ha ez a két sugár útkülönbsége."
+       "text": "$\\Delta h_R=\\dfrac{r\\lambda}{4h_T}$",
+       "why": "Ez a legalsó maximum magassága. A szomszédos maximumok távolsága ennek kétszerese."
       },
       {
-       "text": "$r_h=\\dfrac{4h_Th_R}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez az interferenciazóna határa, a legtávolabbi maximum távolsága."
+       "text": "$\\Delta h_R=\\dfrac{r\\lambda}{h_T}$",
+       "why": "Ennyi emelésre a szinusz argumentuma $2\\pi$-vel nő. Az abszolút értéke viszont már $\\pi$ után ismétlődik."
       }
      ]
     },
-    "explain": "A térerősség $\\sin\\left(2\\pi h_Th_R/(\\lambda r)\\right)$ szerint változik; az argumentum $\\pi$-vel nő, ha $h_R$ ennyivel nő. Fordítva: a mért periódusból $h_T=r\\lambda/(2\\Delta h_R)$.\n\n**Jelölések:** $\\Delta h_R$ két szomszédos maximum magasságkülönbsége [m], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $r_h$ az interferenciazóna határa, a legtávolabbi maximum távolsága [m]\n\n**Példa:** $r=10\\,\\mathrm{km}$, $\\lambda=1/3\\,\\mathrm{m}$, $h_T=30\\,\\mathrm{m}$: $\\Delta h_R=\\dfrac{10^4\\cdot1/3}{2\\cdot30}\\approx55{,}6\\,\\mathrm{m}$."
+    "explain": "A térerősség $\\sin\\left(2\\pi h_Th_R/(\\lambda r)\\right)$ szerint változik; az argumentum $\\pi$-vel nő, ha $h_R$ ennyivel nő. Fordítva: a mért periódusból $h_T=r\\lambda/(2\\Delta h_R)$.\n\n**Jelölések:** $\\Delta h_R$ két szomszédos maximum magasságkülönbsége [m], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]\n\n**Példa:** $r=10\\,\\mathrm{km}$, $\\lambda=1/3\\,\\mathrm{m}$, $h_T=30\\,\\mathrm{m}$: $\\Delta h_R=\\dfrac{10^4\\cdot1/3}{2\\cdot30}\\approx55{,}6\\,\\mathrm{m}$."
    }
   ]
  },
@@ -1303,16 +1306,16 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$",
-       "why": "Ez akkor helyes, ha ez a térerősség-ingadozás a reflexiós tényezőből."
+       "text": "$E_R=E_0\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}$",
+       "why": "Hiányzik a 2-es szorzó: maximumban két egyforma hullám adódik össze, a térerősség a szabadtéri kétszerese."
       },
       {
-       "text": "$a_0=20\\lg\\dfrac{4\\pi r}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez a szabadtéri csillapítás két izotróp antenna között."
+       "text": "$E_R=2E_0\\cos\\dfrac{2\\pi h_Th_R}{\\lambda r}$",
+       "why": "Ez nagy távolságban maximumot adna. $\\Gamma=-1$ mellett ott a két hullám majdnem kioltja egymást, ezért szinusz kell."
       }
      ]
     },
-    "explain": "A direkt és az ellenfázisú visszavert hullám eredője szinuszos függvény: maximumban a térerősség a szabadtéri kétszerese ($20\\lg2\\approx6\\,\\mathrm{dB}$-lel jobb vétel), minimumban nulla. A szinusz argumentuma $2\\pi\\Delta r/(2\\lambda)$, $\\Delta r=2h_Th_R/r$.\n\n**Jelölések:** $E_R$ a vett térerősség [V/m], $E_0$ a szabadtéri (direkt hullám) térerősség [V/m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $\\lambda$ hullámhossz [m], $r$ az adó és a vevő távolsága [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $\\Delta r$ a direkt és a visszavert sugár útkülönbsége [m], $E_{\\max}$ a legnagyobb mérhető térerősség [V/m], $E_{\\min}$ a legkisebb mérhető térerősség [V/m], $a_0$ szabadtéri csillapítás [dB]\n\n**Példa:** $E_0=1\\,\\mathrm{mV/m}$, $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $\\lambda=1/3\\,\\mathrm{m}$, $r=10\\,\\mathrm{km}$: $E_R=2\\cdot1\\cdot\\sin\\dfrac{2\\pi\\cdot30\\cdot10}{(1/3)\\cdot10^4}=2\\sin0{,}565\\approx1{,}07\\,\\mathrm{mV/m}$."
+    "explain": "A direkt és az ellenfázisú visszavert hullám eredője szinuszos függvény: maximumban a térerősség a szabadtéri kétszerese ($20\\lg2\\approx6\\,\\mathrm{dB}$-lel jobb vétel), minimumban nulla. A szinusz argumentuma $2\\pi\\Delta r/(2\\lambda)$, $\\Delta r=2h_Th_R/r$.\n\n**Jelölések:** $E_R$ a vett térerősség [V/m], $E_0$ a szabadtéri (direkt hullám) térerősség [V/m], $h_T$ az adóantenna magassága a visszaverő talaj felett [m], $h_R$ a vevőantenna magassága a visszaverő talaj felett [m], $\\lambda$ hullámhossz [m], $r$ az adó és a vevő távolsága [m], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\Gamma$ a talaj reflexiós tényezője: visszavert / beeső térerősség [–], $\\Delta r$ a direkt és a visszavert sugár útkülönbsége [m]\n\n**Példa:** $E_0=1\\,\\mathrm{mV/m}$, $h_T=30\\,\\mathrm{m}$, $h_R=10\\,\\mathrm{m}$, $\\lambda=1/3\\,\\mathrm{m}$, $r=10\\,\\mathrm{km}$: $E_R=2\\cdot1\\cdot\\sin\\dfrac{2\\pi\\cdot30\\cdot10}{(1/3)\\cdot10^4}=2\\sin0{,}565\\approx1{,}07\\,\\mathrm{mV/m}$."
    }
   ]
  },
@@ -1339,16 +1342,16 @@
        "correct": true
       },
       {
-       "text": "$U=\\sqrt{P\\,R}$",
-       "why": "Ez akkor helyes, ha ez a vett feszültség illesztett, $R$ bemeneti ellenállású vevőn; a wattban kapott teljesítményből számolod."
+       "text": "$P=10^{P_\\mathrm{dBW}/20}\\,\\mathrm{W}$",
+       "why": "A 20-as osztó feszültségre és térerősségre való. Teljesítménynél 10-zel kell osztani."
       },
       {
-       "text": "$P_R=P_T+G_T+G_R-a_0$",
-       "why": "Ez akkor helyes, ha ez maga a teljesítménymérleg: ezzel kaptad a dBW-ben adott vett teljesítményt."
+       "text": "$P=10\\lg P_\\mathrm{dBW}\\,\\mathrm{W}$",
+       "why": "A logaritmus a wattból dBW-be váltáshoz kell. Visszafelé hatványozni kell, és negatív számnak nincs is logaritmusa."
       }
      ]
     },
-    "explain": "A dBW az $1\\,\\mathrm{W}$-hoz viszonyított szint: $P_\\mathrm{dBW}=10\\lg(P/1\\,\\mathrm{W})$, visszafelé $10^{P_\\mathrm{dBW}/10}$ watt. $-152\\,\\mathrm{dBW}$-ból $10^{-15{,}2}\\approx6{,}3\\cdot10^{-16}\\,\\mathrm{W}$. dBm-nél ugyanígy, csak mW-ot kapsz.\n\n**Jelölések:** $P$ teljesítmény [W], $P_\\mathrm{dBW}$ ugyanez a teljesítmény dBW-ben, $U$ a vevő bemeneti feszültsége [V], $R$ a vevő bemeneti ellenállása [Ω], $P_R$ vett teljesítmény [dBW], $P_T$ adóteljesítmény [dBW], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $a_0$ szabadtéri csillapítás [dB]"
+    "explain": "A dBW az $1\\,\\mathrm{W}$-hoz viszonyított szint: $P_\\mathrm{dBW}=10\\lg(P/1\\,\\mathrm{W})$, visszafelé $10^{P_\\mathrm{dBW}/10}$ watt. $-152\\,\\mathrm{dBW}$-ból $10^{-15{,}2}\\approx6{,}3\\cdot10^{-16}\\,\\mathrm{W}$. dBm-nél ugyanígy, csak mW-ot kapsz.\n\n**Jelölések:** $P$ teljesítmény [W], $P_\\mathrm{dBW}$ ugyanez a teljesítmény dBW-ben"
    }
   ]
  },
@@ -1376,11 +1379,11 @@
       },
       {
        "text": "$3\\,\\mathrm{dB}$-t",
-       "why": "Ez akkor helyes, ha ennyivel nő a szint, ha a teljesítmény a kétszeresére nő."
+       "why": "Ennyivel nő a szint, ha a teljesítmény a kétszeresére nő."
       },
       {
        "text": "$6\\,\\mathrm{dB}$-t",
-       "why": "Ez akkor helyes, ha ennyivel nő a szabadtéri csillapítás, ha a frekvencia vagy a távolság a kétszeresére nő."
+       "why": "Ennyivel nő a szabadtéri csillapítás, ha a frekvencia vagy a távolság a kétszeresére nő."
       }
      ]
     },
@@ -1411,16 +1414,16 @@
        "correct": true
       },
       {
-       "text": "$r_h=\\dfrac{4h_Th_R}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez a kétutas terjedés interferenciazónájának határa, ahol a legtávolabbi térerősség-maximum van."
+       "text": "$r_{\\max}=\\dfrac{\\lambda}{4\\pi}\\,10^{a_0/10}$",
+       "why": "A szabadtéri csillapítás képletében $20\\lg$ áll, ezért visszafelé 20-szal kell osztani a kitevőben."
       },
       {
-       "text": "$r=c\\,\\tau$",
-       "why": "Ez akkor helyes, ha ez a távolság a terjedési időből (pl. radarnál vagy visszhangnál): a jel $c$ sebességgel halad."
+       "text": "$r_{\\max}=\\dfrac{4\\pi}{\\lambda}\\,10^{a_0/20}$",
+       "why": "Rosszul rendezted a $4\\pi r/\\lambda=10^{a_0/20}$ egyenletet: $\\lambda/(4\\pi)$-vel kell szorozni."
       }
      ]
     },
-    "explain": "Az $a_0=20\\lg\\frac{4\\pi r}{\\lambda}$ képletet rendezed $r$-re: előbb $10^{a_0/20}$-nal visszaváltod arányra (a $20\\lg$ miatt $20$-szal osztasz a kitevőben), majd szorzol $\\lambda/(4\\pi)$-vel. A dB-értéket nem szabad közvetlenül osztani.\n\n**Jelölések:** $r_{\\max}$ a legnagyobb áthidalható távolság [m], $\\lambda$ hullámhossz [m], $\\pi$ a π szám, $a_0$ a megengedhető szabadtéri csillapítás [dB], $r$ az adó és a vevő távolsága [m], $r_h$ az interferenciazóna határa [m], $h_T$ az adóantenna magassága [m], $h_R$ a vevőantenna magassága [m], $c$ fénysebesség, $3\\cdot10^8\\,\\mathrm{m/s}$, $\\tau$ terjedési idő [s]\n\n**Példa:** $450\\,\\mathrm{MHz}$ ($\\lambda=0{,}667\\,\\mathrm{m}$), $a_0=100\\,\\mathrm{dB}$: $r_{\\max}=\\frac{0{,}667}{4\\pi}\\cdot10^{5}\\approx5305\\,\\mathrm{m}$."
+    "explain": "Az $a_0=20\\lg\\frac{4\\pi r}{\\lambda}$ képletet rendezed $r$-re: előbb $10^{a_0/20}$-nal visszaváltod arányra (a $20\\lg$ miatt $20$-szal osztasz a kitevőben), majd szorzol $\\lambda/(4\\pi)$-vel. A dB-értéket nem szabad közvetlenül osztani.\n\n**Jelölések:** $r_{\\max}$ a legnagyobb áthidalható távolság [m], $\\lambda$ hullámhossz [m], $\\pi$ a π szám, $a_0$ a megengedhető szabadtéri csillapítás [dB], $r$ az adó és a vevő távolsága [m]\n\n**Példa:** $450\\,\\mathrm{MHz}$ ($\\lambda=0{,}667\\,\\mathrm{m}$), $a_0=100\\,\\mathrm{dB}$: $r_{\\max}=\\frac{0{,}667}{4\\pi}\\cdot10^{5}\\approx5305\\,\\mathrm{m}$."
    }
   ]
  },
@@ -1448,22 +1451,22 @@
        "correct": true
       },
       {
-       "text": "$M_t=P_R-P_{R,\\min}$",
-       "why": "Ez akkor helyes, ha ez a tartalék (fading margin) egy meglévő linkben: a vett és a szükséges teljesítmény különbsége."
+       "text": "$a_0=P_T+G_T+G_R+L_k+M_t-P_{R,\\min}$",
+       "why": "A kábelveszteség és a tartalék is csökkenti azt, ami a szabadtéri csillapításra marad, ezért le kell vonni őket."
       },
       {
-       "text": "$a_\\mathrm{sz}=a_0-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez a szakaszcsillapítás: a szabadtéri csillapításból levonod a két antennanyereséget."
+       "text": "$a_0=P_T+G_T+G_R-L_k-M_t+P_{R,\\min}$",
+       "why": "Az érzékenységet le kell vonni: minél kisebb (negatívabb) szintet tud venni a vevő, annál nagyobb csillapítás engedhető meg."
       }
      ]
     },
-    "explain": "A teljesítménymérleget ($P_R=P_T+G_T+G_R-L_k-a_0$) a határesetre írod fel: a vett teljesítmény éppen az érzékenység plusz a tartalék, $P_R=P_{R,\\min}+M_t$. Ebből $a_0$-t kifejezve minden tag dB-ben adódik össze; utána $a_0$-ból kapod a távolságot.\n\n**Jelölések:** $a_0$ megengedhető szabadtéri csillapítás [dB], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $L_k$ kábel- és csatlakozóveszteség [dB], $M_t$ előírt tartalék (fading margin) [dB], $P_{R,\\min}$ a vevő érzékenysége: a legkisebb szükséges vett teljesítmény [dBW vagy dBm], $P_R$ vett teljesítmény [dBW vagy dBm], $a_\\mathrm{sz}$ szakaszcsillapítás [dB]\n\n**Példa:** $P_T=30\\,\\mathrm{dBm}$, $G_T=10$, $G_R=3$, $L_k=2$, $M_t=10\\,\\mathrm{dB}$, $P_{R,\\min}=-90\\,\\mathrm{dBm}$: $a_0=30+10+3-2-10+90=121\\,\\mathrm{dB}$."
+    "explain": "A teljesítménymérleget ($P_R=P_T+G_T+G_R-L_k-a_0$) a határesetre írod fel: a vett teljesítmény éppen az érzékenység plusz a tartalék, $P_R=P_{R,\\min}+M_t$. Ebből $a_0$-t kifejezve minden tag dB-ben adódik össze; utána $a_0$-ból kapod a távolságot.\n\n**Jelölések:** $a_0$ megengedhető szabadtéri csillapítás [dB], $P_T$ adóteljesítmény [dBW vagy dBm], $G_T$ az adóantenna nyeresége [dB], $G_R$ a vevőantenna nyeresége [dB], $L_k$ kábel- és csatlakozóveszteség [dB], $M_t$ előírt tartalék (fading margin) [dB], $P_{R,\\min}$ a vevő érzékenysége: a legkisebb szükséges vett teljesítmény [dBW vagy dBm], $P_R$ vett teljesítmény [dBW vagy dBm]\n\n**Példa:** $P_T=30\\,\\mathrm{dBm}$, $G_T=10$, $G_R=3$, $L_k=2$, $M_t=10\\,\\mathrm{dB}$, $P_{R,\\min}=-90\\,\\mathrm{dBm}$: $a_0=30+10+3-2-10+90=121\\,\\mathrm{dB}$."
    }
   ]
  },
  {
   "id": "ik-q-kv05-305",
-  "title": "Wattban megvan a vett teljesítmény, és ismert a vevő bemeneti ellenállása. Melyik képlette",
+  "title": "Wattban megvan a vett teljesítmény, és ismert a vevő bemeneti ellenállása. Melyik képlettel kapod a bemeneti feszültséget?",
   "unit": "u04-radio",
   "tipus": "kartya",
   "tema": [
@@ -1484,22 +1487,22 @@
        "correct": true
       },
       {
-       "text": "$S=\\dfrac{P_TG_T}{4\\pi r^2}$",
-       "why": "Ez akkor helyes, ha ez a teljesítménysűrűség az adótól $r$ távolságban: a gömbfelületre szétterülő, az antennanyereséggel megnövelt teljesítmény."
+       "text": "$U=\\sqrt{\\dfrac{P_R}{R}}$",
+       "why": "Ez az áram a $P=I^2R$ összefüggésből, nem a feszültség."
       },
       {
-       "text": "$P_R=S\\,A_h$",
-       "why": "Ez akkor helyes, ha ez a vett teljesítmény a teljesítménysűrűségből: a vevőantenna hatásos felülete ennyit gyűjt be."
+       "text": "$U=P_R\\,R$",
+       "why": "A teljesítmény a feszültség négyzetével arányos ($P=U^2/R$), ezért gyököt kell vonni."
       }
      ]
     },
-    "explain": "Illesztett vevőn $P=U^2/R$, ahol $U$ effektív érték; ebből $U=\\sqrt{P_RR}$. Előbb a dBW-ben kapott $P_R$-t wattba váltod, csak utána vonsz gyököt. Pl. $10^{-12}\\,\\mathrm{W}$ és $50\\,\\mathrm{\\Omega}$: $U=\\sqrt{10^{-12}\\cdot50}\\approx7\\,\\mu\\mathrm{V}$.\n\n**Jelölések:** $U$ a vevő bemeneti feszültsége (effektív érték) [V], $P_R$ vett teljesítmény [W], $R$ a vevő bemeneti ellenállása [Ω], $P$ teljesítmény [W], $S$ teljesítménysűrűség [W/m²], $P_T$ adóteljesítmény [W], $G_T$ az adóantenna nyeresége (lineáris) [–], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $r$ az adó és a vevő távolsága [m], $A_h$ a vevőantenna hatásos felülete [m²]"
+    "explain": "Illesztett vevőn $P=U^2/R$, ahol $U$ effektív érték; ebből $U=\\sqrt{P_RR}$. Előbb a dBW-ben kapott $P_R$-t wattba váltod, csak utána vonsz gyököt. Pl. $10^{-12}\\,\\mathrm{W}$ és $50\\,\\mathrm{\\Omega}$: $U=\\sqrt{10^{-12}\\cdot50}\\approx7\\,\\mu\\mathrm{V}$.\n\n**Jelölések:** $U$ a vevő bemeneti feszültsége (effektív érték) [V], $P_R$ vett teljesítmény [W], $R$ a vevő bemeneti ellenállása [Ω], $P$ teljesítmény [W]"
    }
   ]
  },
  {
   "id": "ik-q-kv06-301",
-  "title": "Megvan a legnagyobb és a legkisebb térerősség aránya. Melyik képlettel kapod belőle a refl",
+  "title": "Megvan a legnagyobb és a legkisebb térerősség aránya. Melyik képlettel kapod belőle a reflexiós tényező abszolút értékét?",
   "unit": "u04-radio",
   "tipus": "kartya",
   "tema": [
@@ -1520,22 +1523,22 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\sqrt{\\dfrac{P_{\\max}}{P_{\\min}}}$",
-       "why": "Ez akkor helyes, ha ez az előző lépés: a vett teljesítmények arányából adja a térerősségek arányát."
+       "text": "$|\\Gamma|=\\dfrac{E_{\\max}/E_{\\min}+1}{E_{\\max}/E_{\\min}-1}$",
+       "why": "Fordítva van: ez 1-nél nagyobb értéket ad, pedig $|\\Gamma|\\le1$."
       },
       {
-       "text": "$\\Delta h_R=\\dfrac{r\\lambda}{2h_T}$",
-       "why": "Ez akkor helyes, ha ez a maximumok magasság-periódusa: ha ezt mérik, ebből kapod az adóantenna magasságát."
+       "text": "$|\\Gamma|=\\dfrac{P_{\\max}/P_{\\min}-1}{P_{\\max}/P_{\\min}+1}$",
+       "why": "Ide a térerősségek aránya kell. A teljesítményarányból előbb gyököt kell vonni."
       }
      ]
     },
-    "explain": "Az $E_{\\max}/E_{\\min}=(1+|\\Gamma|)/(1-|\\Gamma|)$ összefüggést rendezed $|\\Gamma|$-ra. Pl. $P_{\\max}/P_{\\min}=90/10$: a térerősségarány $\\sqrt9=3$, így $|\\Gamma|=(3-1)/(3+1)=0{,}5$; a talajnál az előjel negatív, $\\Gamma=-0{,}5$.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője [–], $E_{\\max}$ a legnagyobb térerősség [V/m], $E_{\\min}$ a legkisebb térerősség [V/m], $P_{\\max}$ a legnagyobb vett teljesítmény [W], $P_{\\min}$ a legkisebb vett teljesítmény [W], $\\Delta h_R$ két szomszédos maximum magasságkülönbsége [m], $r$ az adó és a vevő távolsága [m], $\\lambda$ hullámhossz [m], $h_T$ az adóantenna magassága [m]"
+    "explain": "Az $E_{\\max}/E_{\\min}=(1+|\\Gamma|)/(1-|\\Gamma|)$ összefüggést rendezed $|\\Gamma|$-ra. Pl. $P_{\\max}/P_{\\min}=90/10$: a térerősségarány $\\sqrt9=3$, így $|\\Gamma|=(3-1)/(3+1)=0{,}5$; a talajnál az előjel negatív, $\\Gamma=-0{,}5$.\n\n**Jelölések:** $\\Gamma$ a talaj reflexiós tényezője [–], $E_{\\max}$ a legnagyobb térerősség [V/m], $E_{\\min}$ a legkisebb térerősség [V/m], $P_{\\max}$ a legnagyobb vett teljesítmény [W], $P_{\\min}$ a legkisebb vett teljesítmény [W]"
    }
   ]
  },
  {
   "id": "ik-q-kv06-302",
-  "title": "Milyen magasra tegyed a vevőantennát, hogy egy adott távolságban a legalsó térerősség-maxi",
+  "title": "Milyen magasra tegyed a vevőantennát, hogy egy adott távolságban a legalsó térerősség-maximumban legyen?",
   "unit": "u04-radio",
   "tipus": "kartya",
   "tema": [
@@ -1556,16 +1559,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta h_R=\\dfrac{\\lambda r}{2h_T}$",
-       "why": "Ez akkor helyes, ha ez a maximumok magasság-periódusa, és egyben a legalsó (talaj feletti) minimum magassága."
+       "text": "$h_R=\\dfrac{\\lambda r}{2h_T}$",
+       "why": "Ez a legalsó, talaj feletti minimum magassága, ott a szinusz argumentuma $\\pi$."
       },
       {
-       "text": "$\\Delta r\\approx\\dfrac{2h_Th_R}{r}$",
-       "why": "Ez akkor helyes, ha ez a direkt és a visszavert sugár útkülönbsége: a maximum feltételét ($\\Delta r=\\lambda/2$) ebből írod fel."
+       "text": "$h_R=\\dfrac{4h_T}{\\lambda r}$",
+       "why": "Rosszul rendezted a $4h_Th_R=\\lambda r$ egyenletet: $4h_T$-vel osztani kell."
       }
      ]
     },
-    "explain": "$\\Gamma=-1$ mellett ott van maximum, ahol $\\frac{2\\pi h_Th_R}{\\lambda r}=\\frac\\pi2$, azaz az útkülönbség fél hullámhossz; ebből $h_R=\\lambda r/(4h_T)$. Ez a zónahatár képlete $h_R$-re rendezve. A további maximumok $\\lambda r/(2h_T)$-nként követik egymást.\n\n**Jelölések:** $h_R$ a vevőantenna magassága [m], $\\lambda$ hullámhossz [m], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága [m], $\\Gamma$ a talaj reflexiós tényezője [–], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $\\Delta h_R$ két szomszédos maximum magasságkülönbsége [m], $\\Delta r$ a direkt és a visszavert sugár útkülönbsége [m]\n\n**Példa:** $900\\,\\mathrm{MHz}$ ($\\lambda=\\frac13\\,\\mathrm{m}$), $r=2\\,\\mathrm{km}$, $h_T=20\\,\\mathrm{m}$: $h_R=\\frac{(1/3)\\cdot2000}{4\\cdot20}\\approx8{,}33\\,\\mathrm{m}$."
+    "explain": "$\\Gamma=-1$ mellett ott van maximum, ahol $\\frac{2\\pi h_Th_R}{\\lambda r}=\\frac\\pi2$, azaz az útkülönbség fél hullámhossz; ebből $h_R=\\lambda r/(4h_T)$. Ez a zónahatár képlete $h_R$-re rendezve. A további maximumok $\\lambda r/(2h_T)$-nként követik egymást.\n\n**Jelölések:** $h_R$ a vevőantenna magassága [m], $\\lambda$ hullámhossz [m], $r$ az adó és a vevő távolsága [m], $h_T$ az adóantenna magassága [m], $\\Gamma$ a talaj reflexiós tényezője [–], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]\n\n**Példa:** $900\\,\\mathrm{MHz}$ ($\\lambda=\\frac13\\,\\mathrm{m}$), $r=2\\,\\mathrm{km}$, $h_T=20\\,\\mathrm{m}$: $h_R=\\frac{(1/3)\\cdot2000}{4\\cdot20}\\approx8{,}33\\,\\mathrm{m}$."
    }
   ]
  },
@@ -1593,11 +1596,11 @@
       },
       {
        "text": "$40\\lg2\\approx12\\,\\mathrm{dB}$-lel",
-       "why": "Ez akkor helyes, ha ennyivel nő a csillapítás a zónán túl, ha a távolság a kétszeresére nő (az $r^2$ miatt)."
+       "why": "Ennyivel nő a csillapítás a zónán túl, ha a távolság a kétszeresére nő (az $r^2$ miatt)."
       },
       {
        "text": "$10\\lg2\\approx3\\,\\mathrm{dB}$-lel",
-       "why": "Ez akkor helyes, ha ennyi a kétszeres teljesítményarány decibelben."
+       "why": "Ennyi a kétszeres teljesítményarány decibelben."
       }
      ]
     },
@@ -1628,12 +1631,12 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{P_{\\max}}{P_{\\min}}=10^{\\Delta L/10}$",
-       "why": "Ez akkor helyes, ha ez a teljesítmények aránya, $P_{\\max}/P_{\\min}$; a térerősségarány ennek a gyöke."
+       "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=10^{\\Delta L/10}$",
+       "why": "Ez a teljesítmények aránya. A térerősségarány ennek a gyöke, ezért 20-szal kell osztani."
       },
       {
        "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$",
-       "why": "Ez akkor helyes, ha ezzel kapod ugyanezt az arányt, ha a reflexiós tényező ismert; itt éppen $\\Gamma$ a kérdés."
+       "why": "Ezzel kapod ugyanezt az arányt, ha a reflexiós tényező ismert; itt éppen $\\Gamma$ a kérdés."
       }
      ]
     },
@@ -1664,12 +1667,12 @@
        "correct": true
       },
       {
-       "text": "$a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$",
-       "why": "Ez akkor helyes, ha ez az előző lépés: a zónán túli szakaszcsillapítás."
+       "text": "$P_T=P_{R,\\min}-a_\\mathrm{sz}$",
+       "why": "Az adónak többet kell adnia a vevő érzékenységénél, éppen annyival, amennyit a szakasz elnyel. A csillapítást hozzá kell adni."
       },
       {
-       "text": "$P_T=10^{P_T^\\mathrm{dBm}/10}\\,\\mathrm{mW}$",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a dBm-ben kapott adóteljesítmény átváltása mW-ra."
+       "text": "$P_T=P_{R,\\min}+a_\\mathrm{sz}-G_T-G_R$",
+       "why": "A szakaszcsillapítás már tartalmazza az antennanyereségeket, nem szabad őket még egyszer levonni."
       }
      ]
     },
@@ -1701,11 +1704,11 @@
       },
       {
        "text": "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\pi$",
-       "why": "Ez akkor helyes, ha ez a térerősség-minimum (kioltás) feltétele: ott a vétel a mozgatással javulna."
+       "why": "Ez a térerősség-minimum (kioltás) feltétele: ott a vétel a mozgatással javulna."
       },
       {
        "text": "$\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$",
-       "why": "Ez akkor helyes, ha ez a legnagyobb és a legkisebb térerősség aránya; akkor kell, ha a reflexiós tényezőt keresed."
+       "why": "Ez a legnagyobb és a legkisebb térerősség aránya; akkor kell, ha a reflexiós tényezőt keresed."
       }
      ]
     },

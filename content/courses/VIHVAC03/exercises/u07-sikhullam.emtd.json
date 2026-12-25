@@ -15,7 +15,7 @@
     "id": "z0",
     "prompt": "Mekkora $Z_0=\\sqrt{\\mu_0/\\varepsilon_0}$?",
     "hints": [
-     "$Z_0\\approx120\\pi\\ \\Omega$"
+     "$\\mu_0=4\\pi\\cdot10^{-7}$ H/m, $\\varepsilon_0\\approx8{,}854\\cdot10^{-12}$ F/m"
     ],
     "answer": {
      "kind": "number",
@@ -76,13 +76,13 @@
     "id": "komplex",
     "prompt": "Mi a komplex Poynting-vektor?",
     "hints": [
-     "Komplex amplitúdókkal a teljesítményhez $\\frac12$ szorzó és konjugált kell."
+     "Szinuszos jelek szorzatának időátlaga a csúcsértékektől és a két jel fáziskülönbségétől függ."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\mathbf{S}=\\tfrac12\\mathbf{E}\\times\\mathbf{H}^*$, valós része az átlagos teljesítménysűrűség",
+       "text": "$\\mathbf{S}=\\tfrac12\\mathbf{E}\\times\\mathbf{H}^*$",
        "correct": true
       },
       {
@@ -306,7 +306,7 @@
  },
  {
   "id": "emt-40-16",
-  "title": "Cirkulárisan polarizált hullám elektromos tere",
+  "title": "Elektromos tér két merőleges mágneses komponensből",
   "unit": "u07-sikhullam",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -406,7 +406,7 @@
    },
    {
     "id": "n",
-    "prompt": "Mekkora a törésmutató? Nemmágneses dielektrikumban a hullámimpedancia $1/n$-szeresére csökken. Jelölje $q=Z_{02}/Z_{01}$ az előző lépés arányát.",
+    "prompt": "Mekkora a nemmágneses dielektrikum törésmutatója ($n$)? Jelölje $q=Z_{02}/Z_{01}$ az előző lépés arányát.",
     "hints": [
      "Nem mágneses közegben $Z_{02}/Z_{01}=1/\\sqrt{\\varepsilon_r}$.",
      "$n=\\sqrt{\\varepsilon_r\\mu_r}$"
@@ -424,7 +424,7 @@
        "value": 0.3333,
        "unit": ""
       },
-      "msg": "A forrás $n=1/\\sqrt{\\varepsilon_r}$ definícióval $1/3$-ot kapott. A törésmutató $n=c/v$, dielektrikumban nagyobb $1$-nél."
+      "msg": "Ez $1/n$. A törésmutató $n=c/v$, dielektrikumban nagyobb $1$-nél."
      },
      {
       "when": {
@@ -538,11 +538,11 @@
      "value": 0.888,
      "unit": "1/m"
     },
-    "explain": "**Képlet:** $|\\gamma|=\\sqrt{2\\pi\\,f\\,\\mu_0\\,\\sigma}$\n\n**Behelyettesítés:** $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $|\\gamma|=\\sqrt{2\\pi\\cdot10^{6}\\cdot4\\pi\\cdot10^{-7}\\cdot0{,}1}=\\sqrt{0{,}789}\\approx0{,}888\\ \\mathrm{1/m}$\n\n$\\gamma\\approx\\sqrt{j\\cdot0{,}789}\\approx0{,}888\\,\\mathrm{e}^{j45^\\circ}$ 1/m."
+    "explain": "**Képlet:** $|\\gamma|=\\sqrt{2\\pi\\,f\\,\\mu_0\\,\\sigma}$\n\n**Behelyettesítés:** $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $|\\gamma|=\\sqrt{2\\pi\\cdot10^{6}\\cdot4\\pi\\cdot10^{-7}\\cdot0{,}1}=\\sqrt{0{,}789}\\approx0{,}888\\ \\mathrm{1/m}$\n\n$\\gamma\\approx\\sqrt{j\\cdot0{,}789}\\approx0{,}888\\,\\mathrm{e}^{j45^\\circ}$ 1/m, ezért a csillapítási tényező $\\alpha=0{,}888\\cdot\\cos45^\\circ\\approx0{,}628$ 1/m."
    },
    {
     "id": "delta",
-    "prompt": "19.: mekkora a behatolási mélység? Jó vezetőben $\\gamma$ szöge $45^\\circ$, ezért a csillapítási tényező $\\alpha=|\\gamma|\\cos45^\\circ\\approx0{,}628\\ \\mathrm{1/m}$.",
+    "prompt": "19.: mekkora a behatolási mélység ($\\delta$)?",
     "hints": [
      "$\\alpha\\approx\\beta\\approx0{,}628$ 1/m",
      "$\\delta=1/\\alpha$"
@@ -583,7 +583,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Melyik képlet adja a határhullámhosszat?",
+    "prompt": "Melyik képlet adja az $m,n$ indexű módus határhullámhosszát (a hozzá tartozó szabadtéri hullámhosszt)?",
     "hints": [
      "A határhullámhossz a módusindexektől és a méretektől függ."
     ],
@@ -599,12 +599,12 @@
        "why": "Ez a terjedő hullám hullámhossza, nem a határhullámhossz."
       },
       {
-       "text": "$f_k=k\\dfrac{v}{2l}$",
-       "why": "Ez a távvezeték rezonanciafrekvenciája."
+       "text": "$\\lambda_h=\\dfrac{2}{\\sqrt{\\varepsilon_r}\\sqrt{(m/a)^2+(n/b)^2}}$",
+       "why": "A kitöltő anyag csökkenti a határfrekvenciát, ezért a határhullámhossz nő, a $\\sqrt{\\varepsilon_r}$ a számlálóba kerül."
       },
       {
-       "text": "$\\delta=\\sqrt{\\dfrac{2}{\\omega\\mu\\sigma}}$",
-       "why": "Ez a behatolási mélység."
+       "text": "$\\lambda_h=\\dfrac{2\\sqrt{\\varepsilon_r}}{m/a+n/b}$",
+       "why": "A két keresztirányú hullámszám négyzete adódik össze, nem maguk a hullámszámok."
       }
      ]
     },
@@ -624,10 +624,24 @@
     "explain": "**Képlet:** $f_h=\\dfrac{c}{2a}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $a\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $f_h=\\dfrac{3\\cdot10^{8}}{0{,}04}=7{,}5\\cdot10^{9}\\ \\mathrm{Hz}$\n\n$f_h=\\frac{3\\cdot10^8}{0{,}04}=7{,}5$ GHz."
    },
    {
-    "id": "f21",
-    "prompt": "21.: mekkora a TM$_{11}$ módus határfrekvenciája? A TM$_{11}$ módus határhullámhossza $\\lambda_h=\\dfrac{2\\sqrt{\\varepsilon_r}}{\\sqrt{(1/a)^2+(1/b)^2}}\\approx0{,}092\\ \\mathrm{m}$.",
+    "id": "lam21",
+    "prompt": "21.: mekkora a TM$_{11}$ módus határhullámhossza ($\\lambda_h$)?",
     "hints": [
+     "$m=1$ és $n=1$, a kitöltés $\\varepsilon_r=3{,}2$.",
      "$\\lambda_h=\\frac{2\\sqrt{3{,}2}}{\\sqrt{33{,}3^2+20^2}}$ (méterben)"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 9.2,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $\\lambda_h=\\dfrac{2\\sqrt{\\varepsilon_r}}{\\sqrt{\\dfrac{1}{a^2}+\\dfrac{1}{b^2}}}$\n\n**Behelyettesítés:** $\\varepsilon_r\\mapsto3{,}2$, $a\\mapsto0{,}03\\ \\mathrm{m}$, $b\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $\\lambda_h=\\dfrac{2\\cdot1{,}789}{\\sqrt{1111+400}}\\approx0{,}092\\ \\mathrm{m}$"
+   },
+   {
+    "id": "f21",
+    "prompt": "21.: mekkora a TM$_{11}$ módus határfrekvenciája?",
+    "hints": [
+     "A határfrekvencia és a határhullámhossz szorzata a fénysebesség."
     ],
     "answer": {
      "kind": "number",
@@ -640,8 +654,8 @@
   "jelek": {
    "f_h": "határfrekvencia",
    "c": "fénysebesség",
-   "a": "szélesebb oldal",
-   "b": "keskenyebb oldal",
+   "a": "cső a oldala",
+   "b": "cső b oldala",
    "\\lambda_h": "határhullámhossz",
    "\\varepsilon_r": "relatív permittivitás"
   }
@@ -660,7 +674,7 @@
   "steps": [
    {
     "id": "beta",
-    "prompt": "Mekkora a csőbeli fázistényező, $2\\pi/\\Lambda$ ($\\beta$)?",
+    "prompt": "Mekkora a csőbeli fázistényező ($\\beta=2\\pi/\\Lambda$, ahol $\\Lambda$ a csőben mérhető hullámhossz)?",
     "hints": [
      "Diszperziós egyenlet: $\\left(\\frac{2\\pi}{\\lambda}\\right)^2\\varepsilon_r-\\left(\\frac{2\\pi}{\\Lambda}\\right)^2=\\left(\\frac{\\pi}{a}\\right)^2$",
      "$\\sqrt{98\\,696-24\\,674}$"
@@ -802,19 +816,19 @@
       }
      ]
     },
-    "explain": "$|E_\\vartheta|=Z_0\\frac{Il}{2\\lambda r}\\sin\\vartheta$, a tengely irányában nulla, merőlegesen a legnagyobb."
+    "explain": "$|E_\\vartheta|\\sim\\sin\\vartheta$, a tengely irányában nulla, merőlegesen a legnagyobb."
    },
    {
     "id": "r",
     "prompt": "Hogyan csökken a távoltéri térerősség a távolsággal?",
     "hints": [
-     "A távoltér az $1/r$ tagokból áll."
+     "A kisugárzott teljesítmény minden gömbfelületen ugyanannyi, a felület $r^2$-tel nő, a teljesítménysűrűség pedig a térerősség négyzetével arányos."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$1/r$ szerint, a Poynting-vektor $1/r^2$ szerint",
+       "text": "$1/r$ szerint",
        "correct": true,
        "why": "A gömbfelület $r^2$ szerint nő, így a kisugárzott teljesítmény megmarad."
       },
@@ -874,15 +888,15 @@
        "correct": true
       },
       {
-       "text": "$J=\\dfrac{I_m}{2\\pi R\\delta}$",
+       "text": "$|J(0)|=\\dfrac{I_m}{2\\pi R\\delta}$",
        "why": "Ez a $\\delta$ vastag egyenletes réteg modellje, az ellenállásra pontos, de a felszíni áramsűrűség ennek $\\sqrt2$-szerese."
       },
       {
-       "text": "$J=\\mathrm{e}\\cdot\\dfrac{I_m}{2\\pi R\\delta}$",
+       "text": "$|J(0)|=\\mathrm{e}\\cdot\\dfrac{I_m}{2\\pi R\\delta}$",
        "why": "A fázis is forog a mélységgel, ezért nem $\\mathrm{e}$, hanem $\\sqrt2$ a szorzó."
       },
       {
-       "text": "$J=\\dfrac{I_m}{R^2\\pi}$",
+       "text": "$|J(0)|=\\dfrac{I_m}{R^2\\pi}$",
        "why": "Ez az egyenletes eloszlás, áramkiszorítás nélkül."
       }
      ]
@@ -904,8 +918,8 @@
   "origin": "EMT gyakorlati tankönyv 8. fejezet, elméleti összefoglaló",
   "statement": "Adja meg a jó vezetőben ($\\sigma\\gg\\omega\\varepsilon$) a behatolási mélységet, és azt, hogy milyen mélyen csökken az áramsűrűség $1\\,\\%$ alá!",
   "jelek": {
-    "n": "mélység delta egységben",
-    "p": "megmaradó arány"
+   "n": "mélység delta egységben",
+   "p": "megmaradó arány"
   },
   "steps": [
    {
@@ -937,9 +951,9 @@
    },
    {
     "id": "ot",
-    "prompt": "Hány $\\delta$ mélyen csökken az áramsűrűség $1\\,\\%$ alá ($n$)?",
+    "prompt": "Hány egész $\\delta$ mélység kell ahhoz, hogy az áramsűrűség $1\\,\\%$ alá csökkenjen ($n$)?",
     "hints": [
-     "$\\mathrm{e}^{-5}\\approx0{,}0067$"
+     "$\\mathrm{e}^{-n}<0{,}01$, ebből $n>\\ln100$."
     ],
     "answer": {
      "kind": "number",

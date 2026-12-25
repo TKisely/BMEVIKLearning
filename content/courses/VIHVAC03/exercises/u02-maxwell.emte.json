@@ -147,7 +147,7 @@
       },
       {
        "text": "$\\varepsilon$ függ a frekvenciától",
-       "why": "Ez a diszperzív közeg."
+       "why": "A frekvenciafüggés nem irányfüggés, ilyen közeg izotrop is lehet."
       },
       {
        "text": "$\\varepsilon$ függ a helytől",
@@ -167,7 +167,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "ha az anyagjellemző függ a frekvenciától, pl. $\\varepsilon(\\omega)$",
+       "text": "ha az anyagjellemző függ a frekvenciától",
        "correct": true
       },
       {
@@ -218,7 +218,7 @@
       }
      ]
     },
-    "explain": "$0 = \\nabla\\cdot\\mathbf{J} + \\partial_t(\\nabla\\cdot\\mathbf{D})$, majd $\\nabla\\cdot\\mathbf{D} = \\rho$."
+    "explain": "$0 = \\nabla\\cdot\\mathbf{J} + \\partial_t(\\nabla\\cdot\\mathbf{D})$."
    },
    {
     "id": "melyik",
@@ -243,7 +243,10 @@
       }
      ]
     },
-    "explain": "$\\nabla\\cdot\\mathbf{J} + \\partial\\rho/\\partial t = 0$."
+    "explain": "$\\nabla\\cdot\\mathbf{J} + \\partial\\rho/\\partial t = 0$.",
+    "reviewed": [
+     "V10"
+    ]
    }
   ]
  },
@@ -261,7 +264,7 @@
   "steps": [
    {
     "id": "felbontas",
-    "prompt": "Mivel egyenlő $\\mathbf{E}\\cdot\\mathbf{J}$, ha $\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$?",
+    "prompt": "Mivel egyenlő $\\mathbf{E}\\cdot\\mathbf{J}$, ha $\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$ és $\\mathbf{E}_b$ a beiktatott térerősség?",
     "hints": [
      "Fejezd ki $\\mathbf{E}$-t: $\\mathbf{E} = \\mathbf{J}/\\sigma - \\mathbf{E}_b$."
     ],
@@ -278,7 +281,7 @@
       },
       {
        "text": "$\\mathbf{J}\\cdot\\mathbf{E}_b$",
-       "why": "Ez a beiktatott források által betáplált teljesítménysűrűség."
+       "why": "Ez csak a beiktatott térerősség által betáplált teljesítménysűrűség, hiányzik mellőle a Joule-hő."
       }
      ]
     },
@@ -395,7 +398,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "T (tesla)",
+       "text": "T",
        "correct": true
       },
       {

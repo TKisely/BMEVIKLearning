@@ -11,7 +11,7 @@
   "ev": "2009",
   "origin": "2009/3 · 2009.12.15. elővizsga, 3. feladat (VikWiki, szó szerint)",
   "statement": "Ön egy, a 900 MHz-es sávban működő GSM-szolgáltató vezető mérnöke mellett tölti szakmai gyakorlatát. A főnöke próbára akarván tenni az Ön tudását, egy furcsa kérdéssel lepi meg: a mérési adatok alapján meg kell mondania, hogy a cég két Kovács János nevű szerelője közül melyik végezte el egy, az Alföldön található bázisállomás karbantartását. A két szerelő között szembetűnő különbség, hogy egyikük nagyon alacsony, nagyjából 150 cm, míg a másik nagyon magas, kb. 210 cm. A bázisállomáshoz, amelynek antennája $33\\tfrac13$ méter magasan helyezkedik el, a pontosan É–D irányú főútról egy pontosan K-re vezető aszfaltozott, 3 km hosszúságú bekötőúton juthatunk el. A talajreflexiós tényező értéke $-1$.\n\n- a) Melyik szerelő dolgozott, ha a bekötőúton a kereszteződéstől számítva az első térerősségmaximumot 2160 m-nél tapasztalta? (4 pont)\n- b) Mekkora a szakaszcsillapítás decibelben kifejezve az a) pontban meghatározott helyen a karbantartó fejmagasságában, ha tudjuk, hogy az adóteljesítmény 10 W, a bázisállomás antennájának nyeresége 6 dB, a karbantartó által használt mérőfejé pedig 0 dB, és vele 80 nW vett teljesítményt mérünk? (5 pont)\n- c) Mekkora lesz a vett jel teljesítménye a karbantartó fejmagasságában, ha a toronyig hátralevő távolság egyharmadát megtesszük? (6 pont)\n- d) Mekkora lesz a szakaszcsillapítás, ha a b) feladatrészhez képest a hátralevő távolság további egynegyedét megtesszük? (5 pont)\n- e) Bónusz kérdés: Milyen megoldást javasolna arra, hogy a b) pontban említett helyzetben a szabadtéri terjedés esetén mérhető vett teljesítményt vizsgálni tudjuk? (+5 pont)",
-  "start": "Rajzold fel: torony a bekötőút végén ($h_T=33\\tfrac13$ m), a mérőfej a szerelő fejmagasságában ($h_R$ = testmagasság). Tökéletes reflexiónál ($\\Gamma=-1$) a vett tér a szabadtérinek\n$$\\frac{E_r}{E_0}=2\\left\\lvert\\sin\\psi\\right\\rvert,\\qquad \\psi=\\frac{2\\pi h_Th_R}{\\lambda r},$$\nahol $r$ a **toronytól** mért távolság (a feladat a kereszteződéstől méri!).\n\n- a) Az első maximum, amit a kereszteződéstől befelé haladva találunk, a $\\psi=\\pi/2$-es (legtávolabbi) maximum. Ebből $h_R$.\n- b) A szakaszcsillapítás a tárgy konvenciója szerint az antennanyereségeket is tartalmazza: csak a mért teljesítményarány kell.\n- c), d) Mivel $\\psi\\propto1/r$ és $E_0\\propto1/r$, a vett teljesítmény új helyen: $P\\propto\\sin^2\\psi/r^2$. Arányt számolj a b) pontbeli helyhez képest.",
+  "start": "Rajzold fel: torony a bekötőút végén ($h_T=33\\tfrac13$ m), a mérőfej a szerelő fejmagasságában ($h_R$ = testmagasság). Tökéletes reflexiónál ($\\Gamma=-1$) a vett tér a szabadtérinek\n$$\\frac{E_r}{E_0}=2\\left\\lvert\\sin\\psi\\right\\rvert,\\qquad \\psi=\\frac{2\\pi h_Th_R}{\\lambda r},$$\nahol $r$ a **toronytól** mért távolság (a feladat a kereszteződéstől méri!).\n\n- a) Döntsd el, melyik maximumot éred el elsőként, ha a kereszteződéstől a torony felé haladsz ($r$ csökken). Ennek a feltételéből jön $h_R$.\n- b) A szakaszcsillapítás a tárgy konvenciója szerint az antennanyereségeket is tartalmazza: csak a mért teljesítményarány kell.\n- c), d) Mivel $\\psi\\propto1/r$ és $E_0\\propto1/r$, a vett teljesítmény új helyen: $P\\propto\\sin^2\\psi/r^2$. Arányt számolj a b) pontbeli helyhez képest.",
   "steps": [
    {
     "id": "lambda",
@@ -109,7 +109,7 @@
    },
    {
     "id": "hr_kepl",
-    "prompt": "a) Fejezd ki a vevőmagasságot a $\\psi=\\pi/2$ feltételből! (jelek: `lambda`, `r`, `h_T`)",
+    "prompt": "a) Fejezd ki a vevőmagasságot a $\\psi=\\pi/2$ feltételből! (jelek: $\\lambda$, $r$, $h_T$)",
     "hints": [
      "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\dfrac{\\pi}{2}$; rendezd $h_R$-re."
     ],
@@ -401,7 +401,7 @@
        "value": 350,
        "unit": "m"
       },
-      "msg": "Ez az $1/3+1/4$ együtt olvasat. A fő megoldás a b)-beli 840 m-ből a negyedet veszi: $840-210$."
+      "msg": "Egyszerre vontad le a harmadot és a negyedet. A d) a b)-beli helyhez viszonyít, tehát 840 m-ből csak a negyedet tesszük meg: $840-210$."
      },
      {
       "when": {
@@ -412,7 +412,7 @@
       "msg": "A 210 m a megtett út. A toronyig hátralevő: $840-210$."
      }
     ],
-    "explain": "**Képlet:** $r_d=\\dfrac34\\,r_b$\n\n**Behelyettesítés:** $r_b\\mapsto840\\ \\mathrm{m}$\n\n**Számolva:** $r_d=840\\cdot\\tfrac34=630\\ \\mathrm{m}$\n\nA „hátralevő távolság” kétértelmű. A fő megoldás a szöveg „a b) feladatrészhez képest” fordulatát követi. A dolgozatban érdemes leírni az értelmezést."
+    "explain": "**Képlet:** $r_d=\\dfrac34\\,r_b$\n\n**Behelyettesítés:** $r_b\\mapsto840\\ \\mathrm{m}$\n\n**Számolva:** $r_d=840\\cdot\\tfrac34=630\\ \\mathrm{m}$\n\nA „hátralevő távolság” itt a b)-beli 840 m, mert a szöveg a b) feladatrészhez viszonyít. A dolgozatban érdemes leírni, honnan mérsz."
    },
    {
     "id": "asz_d",
@@ -450,7 +450,7 @@
        "value": 77.98,
        "unit": "dB"
       },
-      "msg": "Ez a 350 m-es ($1/3+1/4$) olvasat eredménye. A fő megoldás 630 m-rel számol."
+      "msg": "Ez a 350 m-es helyhez tartozó érték ($1/3$ és $1/4$ együtt). A b)-beli 840 m-ből csak a negyedet tesszük meg, a hely tehát 630 m."
      },
      {
       "when": {
@@ -462,6 +462,36 @@
      }
     ],
     "explain": "**Képlet:** $a_{sz,d}=a_{sz,b}-10\\lg\\Big(\\Big(\\dfrac{r_b}{r_d}\\Big)^2\\left(\\sin\\psi_d\\right)^2\\Big)$\n\n**Behelyettesítés:** $a_{sz,b}\\mapsto80{,}97\\ \\mathrm{dB}$, $r_b\\mapsto840\\ \\mathrm{m}$, $r_d\\mapsto630\\ \\mathrm{m}$, $\\psi_d\\mapsto120^\\circ$\n\n**Számolva:** $q_d=1{,}778\\cdot0{,}75=1{,}333$, $a_{sz,d}=80{,}97-1{,}25=79{,}72\\ \\mathrm{dB}$ ($P_R\\approx106{,}7\\ \\mathrm{nW}$)\n\nItt $\\psi_d=2\\pi/3$, ezért $\\sin^2\\psi_d=0{,}75$.\n\n| értelmezés | $r$ | $\\psi$ | $a_\\mathrm{sz}$ |\n|---|---|---|---|\n| 840 m-ből a negyed (fő) | 630 m | $2\\pi/3$ | 79,7 dB |\n| a c)-beli 560 m-ből a negyed | 420 m | $\\pi$ | $\\infty$ (kioltás) |\n| 840 m-ből $\\tfrac13+\\tfrac14$ | 350 m | $1{,}2\\pi$ | 78,0 dB |"
+   },
+   {
+    "id": "e_modszer",
+    "prompt": "e) Hogyan lehet ugyanezen a helyen, 840 m-re a toronytól megmérni azt a teljesítményt, amely szabadtéri terjedésnél érkezne?",
+    "hints": [
+     "A kétutas tér a szabadtérinek $2\\lvert\\sin\\psi\\rvert$-szerese. Mikor egyezik meg a kettő?",
+     "$\\psi$ a mérőfej magasságával arányos."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A mérőfejet olyan magasságba visszük, ahol $2\\lvert\\sin\\psi\\rvert=1$",
+       "correct": true
+      },
+      {
+       "text": "A mérőfejet olyan magasságba visszük, ahol $\\lvert\\sin\\psi\\rvert=1$",
+       "why": "Ott maximum van: a térerősség a szabadtéri kétszerese, a teljesítmény a négyszerese."
+      },
+      {
+       "text": "A mérőfejet olyan magasságba visszük, ahol $\\sin\\psi=0$",
+       "why": "Ott a két hullám kioltja egymást, nem a visszavert hullám tűnik el. A vett teljesítmény ideálisan nulla."
+      },
+      {
+       "text": "Változatlan magasságban megnöveljük az adó teljesítményét",
+       "why": "A direkt és a visszavert hullám ugyanannyiszorosára nő, a kétutas és a szabadtéri teljesítmény aránya nem változik."
+      }
+     ]
+    },
+    "explain": "A kétutas tér a szabadtérinek $2\\lvert\\sin\\psi\\rvert$-szerese. Ahol ez a tényező 1, ott a mért teljesítmény éppen a szabadtéri. Másik jó megoldás az irányított mérőantenna vagy a reflexiós pontba tett elnyelő, mert ezek kiszűrik a visszavert hullámot."
    },
    {
     "id": "e",
@@ -537,7 +567,7 @@
   "ev": "2020",
   "origin": "2020/1 · 2020.05.26. elővizsga (Moodle), 1. feladat (ALL-IN gyűjtemény, szó szerint)",
   "statement": "Egy sík föld feletti kétutas rádióösszeköttetés adóantennájának magassága 10 m, a szakasztávolság 10 km, az üzemi frekvencia 300 MHz, az adóantenna nyeresége 5 dB; a vevőantenna magassága 10 m és a vevőantenna nyeresége 3 dB, a reflexió tökéletes.\n\n- a) Mekkora a szakaszcsillapítás értéke?\n- b) A vevőantenna magasságának változtatásával mekkora lesz a minimális és maximális vételi térerősség abszolút értéke közötti arány, ha a földreflexiós tényező nem $-1$, hanem $-0{,}8$?",
-  "start": "Először a hullámhossz.\n\n- a) A kétutas csillapítás = szabadtéri csillapítás − $20\\lg(E_r/E_0)$, tökéletes reflexióval $E_r/E_0=2\\lvert\\sin(2\\pi h_Th_R/(\\lambda r))\\rvert$. A tárgy konvenciója szerint a **szakaszcsillapításból az antennanyereségeket levonjuk**.\n- b) Itt a reflexió már nem tökéletes: $\\Gamma=-0{,}8$ (a b) rész felülírja az a)-beli $-1$-et). Egyből: $E_{\\max}/E_{\\min}=(1+\\lvert\\Gamma\\rvert)/(1-\\lvert\\Gamma\\rvert)$.",
+  "start": "Először a hullámhossz.\n\n- a) A kétutas csillapítás = szabadtéri csillapítás − $20\\lg(E_r/E_0)$, tökéletes reflexióval $E_r/E_0=2\\lvert\\sin(2\\pi h_Th_R/(\\lambda r))\\rvert$. A tárgy konvenciója szerint a **szakaszcsillapításból az antennanyereségeket levonjuk**.\n- b) Itt a reflexió már nem tökéletes: $\\Gamma=-0{,}8$. A direkt hullámot vedd egységnyinek, és gondold végig, mekkora a két hullám összege azonos és mekkora ellentétes fázisban.",
   "steps": [
    {
     "id": "lambda",
@@ -707,36 +737,11 @@
       "msg": "Ez a szabadtéri csillapítás izotróp antennákkal. Hiányzik a kétutas tényező és a nyereségek."
      }
     ],
-    "explain": "**Képlet:** $a_\\mathrm{sz}=a-G_T-G_R$\n\n**Behelyettesítés:** $a\\mapsto120\\ \\mathrm{dB}$, $G_T\\mapsto5\\ \\mathrm{dB}$, $G_R\\mapsto3\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=120-5-3=112\\ \\mathrm{dB}$\n\nEz egyezik a teljes pontos hallgatói megoldással."
-   },
-   {
-    "id": "gamma",
-    "prompt": "b) Melyik reflexiós tényezővel számolsz a b) részben?",
-    "hints": [
-     "Olvasd el pontosan a b) szövegét."
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "$\\Gamma=-0{,}8$: a b) rész kifejezetten felülírja a tökéletes reflexiót",
-       "correct": true
-      },
-      {
-       "text": "$\\Gamma=-1$, mert a feladat első mondata szerint a reflexió tökéletes",
-       "why": "A tökéletes reflexió az a) részre vonatkozik. A b) szövege: „ha a földreflexiós tényező nem $-1$, hanem $-0{,}8$”. $\\Gamma=-1$-gyel ráadásul $E_{\\min}=0$, az arány végtelen."
-      },
-      {
-       "text": "$\\Gamma=+0{,}8$",
-       "why": "A feladat $-0{,}8$-at ad. (Az arányban csak $\\lvert\\Gamma\\rvert$ számít, de a fázis miatt az előjel dönti el, hol van maximum.)"
-      }
-     ]
-    },
-    "explain": "A b) részben $\\Gamma=-0{,}8$. Ez nem ellentmondás: az a) tökéletes reflexióval, a b) részleges reflexióval számol."
+    "explain": "**Képlet:** $a_\\mathrm{sz}=a-G_T-G_R$\n\n**Behelyettesítés:** $a\\mapsto120\\ \\mathrm{dB}$, $G_T\\mapsto5\\ \\mathrm{dB}$, $G_R\\mapsto3\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=120-5-3=112\\ \\mathrm{dB}$"
    },
    {
     "id": "arany_kepl",
-    "prompt": "b) Írd fel az $E_{\\max}/E_{\\min}$ arányt a reflexiós tényező abszolút értékével! (írd $\\lvert\\Gamma\\rvert$ helyett `G`-t)",
+    "prompt": "b) Írd fel az $E_{\\max}/E_{\\min}$ arányt a reflexiós tényező abszolút értékével!",
     "hints": [
      "A két hullám amplitúdójának aránya 1 : $\\lvert\\Gamma\\rvert$; azonos fázisban összeadódnak, ellentétesben kivonódnak."
     ],
@@ -748,6 +753,9 @@
        0.1,
        0.9
       ]
+     },
+     "symTex": {
+      "G": "|\\Gamma|"
      }
     },
     "mistakes": [
@@ -1010,7 +1018,7 @@
        "value": 55.96,
        "unit": "dB"
       },
-      "msg": "Ez a kétutas maximumbeli érték ($-20\\lg2$). A pontosított kérdés a **szabadtéri** értéket kéri (az eredeti szöveg ebben nem volt egyértelmű)."
+      "msg": "Ez a kétutas maximumbeli érték ($-20\\lg2$). A kérdés a **szabadtéri** terjedésre vonatkozik, a földreflexió hatása nélkül."
      }
     ],
     "explain": "**Képlet:** $a_\\mathrm{sz}=20\\lg\\dfrac{4\\pi r}{\\lambda}-G_T-G_R$\n\n**Behelyettesítés:** $r\\mapsto10^4\\ \\mathrm{m}$, $\\lambda\\mapsto1\\ \\mathrm{m}$, $G_T,G_R\\mapsto20\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=101{,}98-40=61{,}98\\approx62{,}0\\ \\mathrm{dB}$. A maximumhelyen a kétutas terjedés még 6,02 dB-t javít (55,96 dB)."
@@ -1185,13 +1193,13 @@
     "id": "osszes",
     "prompt": "a) Melyik az összes optimális magasság?",
     "hints": [
-     "$\\psi=\\pi/2+k\\pi$ → $h_R=(2k+1)\\cdot1\\ \\mathrm{m}$."
+     "$\\lvert\\sin\\psi\\rvert$ nemcsak $\\psi=\\pi/2$-nél 1. Mennyivel kell nőnie $\\psi$-nek a következő maximumig, és mekkora $h_R$-változás ez?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$h_R=1,\\,3,\\,5,\\,7,\\ldots$ m ($1+2k$ m)",
+       "text": "$h_R=1,\\,3,\\,5,\\,7,\\ldots$ m",
        "correct": true
       },
       {
@@ -1231,7 +1239,7 @@
        "value": 64.08,
        "unit": "dB"
       },
-      "msg": "Ez a távoli zónás $20\\lg\\frac{r^2}{h_Th_R}$ képlet (a képen látható hallgatói válasz, 64 dB). Az a $\\sin x\\approx x$ közelítésből jön, ami csak a zónahatáron jóval túl érvényes. Maximumban $\\sin=1$, nem $\\pi/2$: a különbség 3,92 dB."
+      "msg": "Ez a távoli zónás $20\\lg\\frac{r^2}{h_Th_R}$ képlet. Az a $\\sin x\\approx x$ közelítésből jön, ami csak a zónahatáron jóval túl érvényes. Maximumban $\\sin=1$, nem $\\pi/2$: a különbség 3,92 dB."
      },
      {
       "when": {
@@ -1272,7 +1280,7 @@
        "value": 500,
        "unit": "m"
       },
-      "msg": "Az 500 m a $\\psi=2\\pi$-hez tartozik: az a **második** kioltás. (A képen látható hallgatói megoldás is első kioltásnak nevezte.) Az első $\\psi=\\pi$-nél, $2\\cdot250\\cdot1/0{,}5=1000\\ \\mathrm{m}$-en van."
+      "msg": "Az 500 m a $\\psi=2\\pi$-hez tartozik: az a **második** kioltás. Az első $\\psi=\\pi$-nél, $2\\cdot250\\cdot1/0{,}5=1000\\ \\mathrm{m}$-en van."
      }
     ],
     "explain": "**Képlet:** $r_1=\\dfrac{2h_Th_R}{\\lambda}$. **Behelyettesítés:** $h_T\\mapsto250\\ \\mathrm{m}$, $h_R\\mapsto1\\ \\mathrm{m}$, $\\lambda\\mapsto0{,}5\\ \\mathrm{m}$. **Számolva:** $r_1=1000\\ \\mathrm{m}$."
@@ -1341,7 +1349,7 @@
   "ev": "2021",
   "origin": "2021/K13 (K20) · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K13; folytatása a hallgatói válasszal: K20), pontosítva",
   "statement": "Sík föld feletti kétutas rádió-összeköttetés: az adóantenna magassága $h_T=100$ m, nyeresége $G_T=5$ dB; a vevőantenna magassága $h_R=2$ m, nyeresége $G_R=3$ dB; a szakasztávolság $r=10$ km, az üzemi frekvencia $f=900$ MHz. Az a) és b) részben a földreflexió tökéletes ($\\Gamma=-1$).\n\n- a) Mekkora a szakaszcsillapítás (mindkét antennanyereséget beszámítva)? Egész dB-re kerekítve adja meg!\n- b) Az adótól milyen távolságra van a megadott antennamagasságokkal az interferenciazóna határa (az adótól legtávolabbi térerősség-maximum)?\n- c) A földreflexiós tényező most $\\Gamma=-0{,}8$, a többi adat változatlan. A vevőantenna magasságát változtatva a vett térerősség abszolút értéke ingadozik. Hányszorosa a legnagyobb érték a legkisebbnek ($E_{\\max}/E_{\\min}$)?",
-  "start": "Számold ki előbb a hullámhosszt és a zónahatárt ($r_0=4h_Th_R/\\lambda$, ez a b)): ebből látszik, hogy a 10 km-es vevő a zónán belül vagy kívül van.\n\n- a) Ha $r\\gg r_0$, a szinusz az argumentumával közelíthető: $a_\\mathrm{sz}=20\\lg\\frac{r^2}{h_Th_R}-G_T-G_R$.\n- c) Egyből: $E_{\\max}/E_{\\min}=(1+\\lvert\\Gamma\\rvert)/(1-\\lvert\\Gamma\\rvert)$.",
+  "start": "Számold ki előbb a hullámhosszt és a zónahatárt ($r_0=4h_Th_R/\\lambda$, ez a b)): ebből látszik, hogy a 10 km-es vevő a zónán belül vagy kívül van.\n\n- a) Ha $r\\gg r_0$, a szinusz az argumentumával közelíthető, és a csillapítás képletéből kiesik a frekvencia.\n- c) Egyből: $E_{\\max}/E_{\\min}=(1+\\lvert\\Gamma\\rvert)/(1-\\lvert\\Gamma\\rvert)$.",
   "steps": [
    {
     "id": "lambda",
@@ -1410,7 +1418,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$ (távoli zóna)",
+       "text": "$a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$",
        "correct": true
       },
       {
@@ -1464,7 +1472,7 @@
       "msg": "Ez a szabadtéri csillapítás a nyereségekkel. A vevő a zónahatáron túl van, a kétutas tényező itt rontja a szakaszt."
      }
     ],
-    "explain": "**Képlet:** $a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$\n\n**Behelyettesítés:** $r\\mapsto10^4\\ \\mathrm{m}$, $h_T\\mapsto100\\ \\mathrm{m}$, $h_R\\mapsto2\\ \\mathrm{m}$, $G_T\\mapsto5\\ \\mathrm{dB}$, $G_R\\mapsto3\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=20\\lg(5\\cdot10^5)-8=113{,}98-8\\approx106\\ \\mathrm{dB}$. Pontos szinusszal 106,2 dB, egész dB-re ez is 106. A képen látható hallgatói megoldás ($8\\cdot20-40-6-3-5=106$) helyes."
+    "explain": "**Képlet:** $a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R$\n\n**Behelyettesítés:** $r\\mapsto10^4\\ \\mathrm{m}$, $h_T\\mapsto100\\ \\mathrm{m}$, $h_R\\mapsto2\\ \\mathrm{m}$, $G_T\\mapsto5\\ \\mathrm{dB}$, $G_R\\mapsto3\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=20\\lg(5\\cdot10^5)-8=113{,}98-8\\approx106\\ \\mathrm{dB}$. Pontos szinusszal 106,2 dB, egész dB-re ez is 106."
    },
    {
     "id": "arany",
@@ -1499,7 +1507,7 @@
       "msg": "Ez az arány decibelben ($20\\lg9$). Arányszámként 9."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+\\lvert\\Gamma\\rvert}{1-\\lvert\\Gamma\\rvert}$\n\n**Behelyettesítés:** $\\lvert\\Gamma\\rvert\\mapsto0{,}8$\n\n**Számolva:** $\\dfrac{1{,}8}{0{,}2}=9$ (19,1 dB, fordítva $1/9=0{,}111$). Tökéletes reflexiónál végtelen lenne. A hallgatói megoldás (K20) helyes."
+    "explain": "**Képlet:** $\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+\\lvert\\Gamma\\rvert}{1-\\lvert\\Gamma\\rvert}$\n\n**Behelyettesítés:** $\\lvert\\Gamma\\rvert\\mapsto0{,}8$\n\n**Számolva:** $\\dfrac{1{,}8}{0{,}2}=9$ (19,1 dB, fordítva $1/9=0{,}111$). Tökéletes reflexiónál végtelen lenne."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $a_\\mathrm{sz}=113{,}98-5-3\\approx106$ dB (pontos szinusszal 106,2 dB) |\n| b) | $r_0=4h_Th_R/\\lambda=2400$ m |\n| c) | $E_{\\max}/E_{\\min}=9$ (19,1 dB) |\n\nA képeken (K13, K20) látható hallgatói megoldás mindhárom részben helyes. **Csapdák:** a távoli zónás képlet csak $r\\gg r_0$ esetén jó (ezt a b) igazolja); a nyereségeket levonjuk; $\\lvert\\Gamma\\rvert$-val számolunk.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A K20-as kép nem külön feladat: ugyanannak a Moodle-oldalnak a lejjebb görgetett képe (eleje levágva, azonos hallgatói válasz). Minden adat a K13-ból jön.\n- b) Az „interferencia-zóna határa” nem volt definiálva; a tárgy szerint a legtávolabbi maximum, ezt beírtuk.\n- a) Távoli zónás közelítéssel 106,0 dB, pontos szinusszal 106,2 dB; az „egész dB-re” előírással egy válasz marad: 106 dB. A nyereségek beszámítása kiírva.\n- c) „a minimális és maximális … közötti arány” szórend szerint $E_{\\min}/E_{\\max}=1/9$ is lehetne; pontosítva $E_{\\max}/E_{\\min}$ (a $0{,}111$-et is elfogadjuk). A $-0{,}8$ csak a c)-re vonatkozik.\n- Az eredmények nem változtak.",
@@ -1523,8 +1531,8 @@
   ],
   "ev": "2026",
   "origin": "2026/2. vizsga/1 · 2026-os 2. vizsga, 1. feladat (fotó; a megoldás kitakarva)",
-  "statement": "Egy sík föld feletti kétutas rádió-összeköttetés adóantennájának magassága $h_T=50\\ \\mathrm{m}$, az üzemi frekvencia $f=300\\ \\mathrm{MHz}$, az adóantenna nyeresége $G_T=5\\ \\mathrm{dB}$; a vevőantenna magassága $h_R=2\\ \\mathrm{m}$, nyeresége $G_R=3\\ \\mathrm{dB}$; a reflexió tökéletes. ($\\pi^2\\cong10$)\n\n- a) Milyen távol van az adóantennától az interferenciazóna határa, $r_0$?\n- b) Mekkora a szakaszcsillapítás $a_\\mathrm{sz}$ értéke az interferenciazóna határán?\n- c) Ha az interferenciazóna határától az adóantenna felé haladva megtesszük a távolság négyötödét és még egy lépést, akkor hányszor tapasztalunk kioltást?\n\n**Feltevés:** a vevőantenna végig 2 m magasan marad, egy lépés kb. 1 m.",
-  "start": "Tökéletes reflexióval $E_r/E_0=2\\lvert\\sin\\psi\\rvert$, ahol $\\psi=\\dfrac{2\\pi h_Th_R}{\\lambda r}$.\n\n- a) $\\lambda=c/f$. A zónahatár a legtávolabbi **maximum** ($\\psi=\\pi/2$).\n- b) A maximumban $E_r=2E_0$: a szabadtéri csillapításból $20\\lg2$ és a két nyereség jön le. A $\\pi^2\\cong10$ a $(4\\pi)^2\\approx160$-hoz kell.\n- c) Előbb számold ki, **hol** állsz meg (a négyötöd a megtett út), aztán sorold fel a kioltásokat ($\\psi=k\\pi$) a zónahatár és a megállás között.",
+  "statement": "Egy sík föld feletti kétutas rádió-összeköttetés adóantennájának magassága $h_T=50\\ \\mathrm{m}$, az üzemi frekvencia $f=300\\ \\mathrm{MHz}$, az adóantenna nyeresége $G_T=5\\ \\mathrm{dB}$; a vevőantenna magassága $h_R=2\\ \\mathrm{m}$, nyeresége $G_R=3\\ \\mathrm{dB}$; a reflexió tökéletes. ($\\pi^2\\cong10$)\n\n- a) Milyen távol van az adóantennától az interferenciazóna határa, $r_0$?\n- b) Mekkora a szakaszcsillapítás $a_\\mathrm{sz}$ értéke az interferenciazóna határán?\n- c) Ha az interferenciazóna határától az adóantenna felé haladva megtesszük a távolság négyötödét és még egy lépést, akkor hányszor tapasztalunk kioltást?\n\n:::lenyithato Feltevés\nA vevőantenna végig 2 m magasan marad, egy lépés kb. 1 m.\n:::",
+  "start": "Tökéletes reflexióval $E_r/E_0=2\\lvert\\sin\\psi\\rvert$, ahol $\\psi=\\dfrac{2\\pi h_Th_R}{\\lambda r}$.\n\n- a) $\\lambda=c/f$. Idézd fel, mi az interferenciazóna határa, és milyen $\\psi$ tartozik hozzá.\n- b) Nézd meg, hányszorosa a határon a vett tér a szabadtérinek, ezzel és a két nyereséggel javítsd a szabadtéri csillapítást. A $\\pi^2\\cong10$ a $(4\\pi)^2\\approx160$-hoz kell.\n- c) Előbb számold ki, **hol** állsz meg (a négyötöd a megtett út), aztán sorold fel a kioltásokat ($\\psi=k\\pi$) a zónahatár és a megállás között.",
   "steps": [
    {
     "id": "zona",
@@ -1752,7 +1760,7 @@
   ],
   "origin": "TK 4.2 · Tankönyv 4. fejezet, 2. feladat · ALL-IN 15. oldal, ai2020_06_02_Q7 (átirat alapján)",
   "statement": "Sík vidéken, Mezőkovácsházán a gabonatárolónál 96 m-rel a tengerszint felett üzemel a rádióadó, maga az adótorony 40 m magas. A Kossuth Rádiót sugározza 83,3 MHz-en, FM-mel. A 650 m-re lévő művelődési ház előtt 1 m magas asztalon van a szuperheterodin vevő, $f_\\mathrm{KF}=10{,}7$ MHz.\n\n- a) Felső keverésnél hová kell hangolni az oszcillátort?\n- b) Hol van a tükörfrekvencia?\n- c) A vevő túl van-e a kétutas terjedés interferenciazónáján (az adótól legtávolabbi lokális térerősség-maximumon)?\n- d) Mekkora a szakaszcsillapítás, ha az adóantenna nyeresége 20 dB, a vevőé 10 dB?",
-  "start": "Két független rész van: a keverés (a, b) és a terjedés (c, d).\n\n- a), b) Frekvenciatengelyen: adó → (+KF) → oszcillátor → (+KF) → tükör.\n- c) Számold ki a hullámhosszt, majd a zónahatárt: $r_0=4h_Th_R/\\lambda$. Ha a vevő messzebb van, a távoli zónában van.\n- d) A zóna dönti el a képletet: távoli zónában a kétutas $a_\\mathrm{sz}=20\\lg\\frac{r^2}{h_Th_R}-G_T-G_R$ kell.\n\nFigyelj: az antennamagasság a **visszaverő sík (a talaj)** fölött számít, a tengerszint feletti magasság érdektelen.",
+  "start": "Két független rész van: a keverés (a, b) és a terjedés (c, d).\n\n- a), b) Frekvenciatengelyen: adó → (+KF) → oszcillátor → (+KF) → tükör.\n- c) Számold ki a hullámhosszt, majd a zónahatárt: $r_0=4h_Th_R/\\lambda$. Ha a vevő messzebb van, a távoli zónában van.\n- d) A zóna dönti el a képletet: távoli zónában a kétutas $a_\\mathrm{sz}=20\\lg\\frac{r^2}{h_Th_R}-G_T-G_R$ kell.\n\nFigyelj arra, hogy a két megadott magasság közül melyik számít a kétutas modellben.",
   "steps": [
    {
     "id": "osc",
@@ -1818,38 +1826,31 @@
       "msg": "Ez az oszcillátor. A tükör még egy KF-nyi lépéssel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_\\mathrm{LO}+f_\\mathrm{KF}=f+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{LO}\\mapsto94\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=104{,}7\\ \\mathrm{MHz}$\n\nA javító megjegyzése: a tükör **mindkét** keverésnél $2f_\\mathrm{KF}$-re van a vett frekvenciától, csak más irányban. Az az indoklás, hogy „felső keverésnél messzebb a tükör”, pontatlan."
+    "explain": "**Képlet:** $f_t=f_\\mathrm{LO}+f_\\mathrm{KF}=f+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{LO}\\mapsto94\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=104{,}7\\ \\mathrm{MHz}$\n\nA tükör **mindkét** keverésnél $2f_\\mathrm{KF}$-re van a vett frekvenciától, csak más irányban."
    },
    {
     "id": "hT",
-    "prompt": "c) Mekkora adóantenna-magassággal ($h_T$) kell számolni a kétutas modellben?",
+    "prompt": "c) Melyik adóantenna-magassággal ($h_T$) kell számolni a kétutas modellben?",
     "hints": [
      "A kétutas modellben a földről visszavert hullám számít. Mihez képest mérjük a magasságot?"
     ],
     "answer": {
-     "kind": "number",
-     "value": 40,
-     "unit": "m",
-     "tol": 0.001
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$h_T=40\\ \\mathrm{m}$",
+       "correct": true
+      },
+      {
+       "text": "$h_T=136\\ \\mathrm{m}$",
+       "why": "A 96 m a talaj tengerszint feletti magassága. A kétutas modellben a **visszaverő sík (a talaj)** fölötti magasság számít, sík vidéken ez a torony 40 m-e."
+      },
+      {
+       "text": "$h_T=96\\ \\mathrm{m}$",
+       "why": "Ez a terep tengerszint feletti magassága, nem az antennáé a talaj fölött."
+      }
+     ]
     },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 136,
-       "unit": "m"
-      },
-      "msg": "A 96 m a talaj tengerszint feletti magassága. A kétutas modellben a **visszaverő sík (a talaj)** fölötti magasság számít, sík vidéken ez a torony 40 m-e."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 96,
-       "unit": "m"
-      },
-      "msg": "Ez a terep tengerszint feletti magassága, nem az antennáé a talaj fölött."
-     }
-    ],
     "explain": "A kétutas modellben a magasság a **visszaverő sík** fölött számít. Sík vidéken a talaj 96 m-es tengerszint feletti magassága érdektelen: $h_T=40\\ \\mathrm{m}$, $h_R=1\\ \\mathrm{m}$."
    },
    {
@@ -1913,7 +1914,7 @@
        "value": 4265,
        "unit": "m"
       },
-      "msg": "A gyűjteményben a hallgató ezt kapta, és a javító nem fogadta el. Ellenőrizd a behelyettesítést: $4\\cdot40\\cdot1/3{,}6$."
+      "msg": "A 96 m-t írtad a vevő magasságának helyére. A vevő az asztalon, $h_R=1\\ \\mathrm{m}$ magasan van: $4\\cdot40\\cdot1/3{,}6$."
      }
     ],
     "explain": "**Képlet:** $r_0=\\dfrac{4h_Th_R}{\\lambda}$\n\n**Behelyettesítés:** $h_T\\mapsto40\\ \\mathrm{m}$, $h_R\\mapsto1\\ \\mathrm{m}$, $\\lambda\\mapsto3{,}6\\ \\mathrm{m}$\n\n**Számolva:** $r_0=160/3{,}6\\approx44{,}4\\ \\mathrm{m}$"
@@ -1981,7 +1982,7 @@
        "value": 37.1,
        "unit": "dB"
       },
-      "msg": "Ez az **egyutas** (szabadtéri) képlettel jön ki, a gyűjtemény hallgatója is ezt írta. A vevő a távoli zónában van, ott a kétutas képlet érvényes."
+      "msg": "Ez az **egyutas** (szabadtéri) képlettel jön ki. A vevő a távoli zónában van, ott a kétutas képlet érvényes."
      },
      {
       "when": {
@@ -2043,7 +2044,7 @@
       },
       {
        "text": "$r=4h_Th_R/\\lambda$",
-       "why": "Ez a legtávolabbi **maximum** (zónahatár), ahol az argumentum $\\pi/2$. A forrás is ezt jelöli tipikus hibának."
+       "why": "Ez a legtávolabbi **maximum** (zónahatár), ahol az argumentum $\\pi/2$."
       },
       {
        "text": "$r=h_Th_R/\\lambda$",
@@ -2059,7 +2060,7 @@
    },
    {
     "id": "hT",
-    "prompt": "a) Mekkora az adóantenna magassága, ha a legtávolabbi kioltás éppen 1 km-en van?",
+    "prompt": "a) Mekkora az adóantenna magassága, ha a legtávolabbi kioltás éppen 1 km-en van? A hullámhossz $\\lambda=c/f=1/3\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=c/f=1/3\\ \\mathrm{m}$",
      "$h_T=\\dfrac{r\\lambda}{2h_R}=\\dfrac{1000\\cdot1/3}{2\\cdot1{,}66}$"
@@ -2271,7 +2272,7 @@
   "steps": [
    {
     "id": "r0",
-    "prompt": "a) Milyen távolságra van az interferenciazóna határa?",
+    "prompt": "a) Milyen távolságra van az interferenciazóna határa? A hullámhossz $\\lambda=c/f=2/3\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=3\\cdot10^8/450\\cdot10^6=2/3\\ \\mathrm{m}$",
      "$r_0=\\dfrac{4h_Th_R}{\\lambda}=\\dfrac{4\\cdot50\\cdot1{,}5}{2/3}$"
@@ -2563,7 +2564,7 @@
    "ik-ketutas"
   ],
   "origin": "TK 4.5 · Tankönyv 4. fejezet, 5. feladat · ALL-IN 18. oldal, ai2016_01_05_2 (emlékezetből leírt feladat)",
-  "statement": "Kétutas terjedésnél a vett jel egy adott távolságban (adott $h_T$, $h_R$ mellett, a távoli zónában) kétszerese volt a vételhez szükségesnek. Lehet-e még fogni a jelet, ha a vevőantenna magasságát a felére csökkentjük?\n\n*(A gyűjteményben a feladat csak emlékezetből van leírva; ez a megoldásból rekonstruált alak.)*",
+  "statement": "Kétutas terjedésnél a vett jel egy adott távolságban (adott $h_T$, $h_R$ mellett, a távoli zónában) kétszerese volt a vételhez szükségesnek. Lehet-e még fogni a jelet, ha a vevőantenna magasságát a felére csökkentjük?",
   "start": "Két dolgot kell dB-ben összevetni:\n\n- mennyi a **tartalék**: a vett teljesítmény a szükséges kétszerese;\n- mennyit **ront** a felezés: távoli zónában $a_\\mathrm{sz}=20\\lg\\frac{r^2}{h_Th_R}-G_T-G_R$, nézd meg, hogyan függ $h_R$-től.\n\nHa a romlás nagyobb a tartaléknál, a jel nem fogható.",
   "steps": [
    {
@@ -2690,7 +2691,7 @@
     "explain": "$6\\ \\mathrm{dB}>3\\ \\mathrm{dB}$: **nem** fogható, a vett teljesítmény a szükséges fele."
    }
   ],
-  "summary": "- Tartalék: $10\\lg2=3$ dB.\n- A $h_R$ felezése távoli zónában: $20\\lg2=6$ dB romlás.\n- **Nem fogható**, a vett teljesítmény a szükséges fele lesz.\n\n**Csapda:** a magasság a $20\\lg$-es tagban van (a teljesítmény $h_R^2$-tel arányos), ezért a felezés 6 dB, nem 3 dB.",
+  "summary": "- Tartalék: $10\\lg2=3$ dB.\n- A $h_R$ felezése távoli zónában: $20\\lg2=6$ dB romlás.\n- **Nem fogható**, a vett teljesítmény a szükséges fele lesz.\n\n**Csapda:** a magasság a $20\\lg$-es tagban van (a teljesítmény $h_R^2$-tel arányos), ezért a felezés 6 dB, nem 3 dB.\n\nA feladat szövege a gyűjteményben csak emlékezetből szerepel, ez a megoldásból visszaállított alak.",
   "jelek": {
    "t": "tartalék",
    "q": "teljesítményarány",
@@ -2710,7 +2711,7 @@
   ],
   "origin": "TK 4.6 · Tankönyv 4. fejezet, 6. feladat · ALL-IN 62., 102. oldal, ai2014_12_22_1, aiD_3_11",
   "statement": "- a) Egy 30 MHz-es antenna nyeresége $10\\lg(4\\pi)=11$ dB. Mekkora a hullámhossz és az antenna hatásos felülete?\n- b) Egy 1,5 GHz körüli parabolaantenna kör alakú apertúrájának sugara 1 m. Adja meg decibelben a nyereséget! ($\\pi\\cdot\\pi\\approx10$)",
-  "start": "A kulcsösszefüggés: $G=\\dfrac{4\\pi A_h}{\\lambda^2}$, illetve $A_h=\\dfrac{G\\lambda^2}{4\\pi}$.\n\n- a) Előbb $\\lambda=c/f$. A nyereséget **lineárisan** kell behelyettesíteni: a 11 dB éppen $4\\pi$, így szépen egyszerűsödik.\n- b) Parabolánál a hatásos felület közelítőleg a nyílás területe, $A_h\\approx R^2\\pi$. Ebből $G$, végül dB.",
+  "start": "A kulcsösszefüggés: $G=\\dfrac{4\\pi A_h}{\\lambda^2}$.\n\n- a) Előbb $\\lambda=c/f$. A nyereséget **lineárisan** kell behelyettesíteni: a 11 dB éppen $4\\pi$, így szépen egyszerűsödik.\n- b) Parabolánál a hatásos felület közelítőleg a nyílás területe, $A_h\\approx R^2\\pi$. Ebből $G$, végül dB.",
   "steps": [
    {
     "id": "lambda_a",
@@ -2738,7 +2739,7 @@
    },
    {
     "id": "Ah_kepl",
-    "prompt": "a) Írd fel a hatásos felületet a nyereséggel ($G$, lineáris) és a hullámhosszal ($\\lambda$ → írd: lambda)!",
+    "prompt": "a) Írd fel a hatásos felületet a nyereséggel ($G$, lineáris) és a hullámhosszal ($\\lambda$)!",
     "hints": [
      "A nyereség és a hatásos felület kapcsolata: $G=4\\pi A_h/\\lambda^2$. Fejezd ki $A_h$-t."
     ],
@@ -2779,7 +2780,7 @@
    },
    {
     "id": "Ah",
-    "prompt": "a) Mekkora a hatásos felület? (m²-ben, csak a számot írd)",
+    "prompt": "a) Mekkora a hatásos felület? (m²-ben)",
     "hints": [
      "A 11 dB lineárisan $4\\pi$.",
      "$A_h=\\dfrac{4\\pi\\cdot10^2}{4\\pi}$"
@@ -2836,7 +2837,7 @@
    },
    {
     "id": "Ah_b",
-    "prompt": "b) Mekkora a parabola hatásos felülete (≈ a nyílás területe)? (m²-ben, csak a számot)",
+    "prompt": "b) Mekkora a parabola hatásos felülete (≈ a nyílás területe)? (m²-ben)",
     "hints": [
      "Kör területe: $R^2\\pi$, $R=1\\ \\mathrm{m}$."
     ],
@@ -2914,7 +2915,7 @@
   ],
   "origin": "TK 4.7 · Tankönyv 4. fejezet, 7. feladat · ALL-IN 101. oldal, aiD_3_5 (beugró)",
   "statement": "Bátran használhatjuk-e a kétutas terjedésnél tanultakat egy műhold és egy földi antenna között?",
-  "start": "Idézd fel, milyen feltételekkel vezettük le a kétutas modellt: két, közel **vízszintesen** haladó hullám (direkt és talajról visszavert), $r\\gg h_T,h_R$, és mindkettő az antennák főnyalábjába érkezik. Nézd meg, teljesülnek-e ezek egy felfelé néző, erősen irányított földi antennánál.",
+  "start": "Idézd fel, milyen feltételekkel vezettük le a kétutas modellt: két, közel **vízszintesen** haladó hullám (direkt és talajról visszavert), $r\\gg h_T,h_R$, és mindkettő az antennák főnyalábjába érkezik. Nézd meg, teljesülnek-e ezek egy műhold és egy földi parabolaantenna között.",
   "steps": [
    {
     "id": "igen_nem",
@@ -2953,7 +2954,7 @@
        ],
        "display": "igen"
       },
-      "msg": "A földi antenna felfelé néz, a talajról visszavert hullám a főnyalábon kívülről érkezik; a modell feltételei nem teljesülnek."
+      "msg": "A modell azt feltételezi, hogy a direkt és a talajról visszavert hullám közel vízszintesen, hasonló súllyal jut a vevőbe. Műholdnál ez nem teljesül."
      }
     ],
     "explain": "**Nem**: szabadtéri (egyutas) terjedéssel kell számolni."
@@ -3005,7 +3006,7 @@
   "steps": [
    {
     "id": "PR_dB",
-    "prompt": "a) Mekkora a vett teljesítmény dBW-ben? (csak a számot írd, pl. −50)",
+    "prompt": "a) Mekkora a vett teljesítmény dBW-ben?",
     "hints": [
      "$P_R=P_T-a_\\mathrm{sz}$, mindkettő dB-ben.",
      "$20-85$"
@@ -3013,7 +3014,7 @@
     "answer": {
      "kind": "number",
      "value": -65,
-     "unit": "dB",
+     "unit": "dBW",
      "tol": 0.002
     },
     "mistakes": [
@@ -3021,7 +3022,7 @@
       "when": {
        "kind": "number",
        "value": -30,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "A nyereségeket ($22+13$) még egyszer hozzáadtad. A **mért** szakaszcsillapítás már tartalmazza őket."
      },
@@ -3029,7 +3030,7 @@
       "when": {
        "kind": "number",
        "value": 105,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "A csillapítást **kivonni** kell az adóteljesítményből."
      }
@@ -3053,10 +3054,10 @@
      {
       "when": {
        "kind": "number",
-       "value": 333333,
+       "value": 3162277.66,
        "unit": "W"
       },
-      "msg": "A kitevő előjele hibás (a gyűjtemény kézírása is ezt rontja el): $-65\\ \\mathrm{dBW}=10^{-6{,}5}\\ \\mathrm{W}$, nagyon kicsi teljesítmény."
+      "msg": "A kitevő előjele hibás: $-65\\ \\mathrm{dBW}=10^{-6{,}5}\\ \\mathrm{W}$, nagyon kicsi teljesítmény."
      },
      {
       "when": {
@@ -3207,7 +3208,7 @@
        "value": 147,
        "unit": "dB"
       },
-      "msg": "A 40 pW-ot $4\\cdot10^{-12}$ W-nak vetted (a gyűjtemény kézírása is így). Helyesen $40\\ \\mathrm{pW}=4\\cdot10^{-11}\\ \\mathrm{W}$."
+      "msg": "A 40 pW-ot $4\\cdot10^{-12}$ W-nak vetted. Helyesen $40\\ \\mathrm{pW}=4\\cdot10^{-11}\\ \\mathrm{W}$."
      },
      {
       "when": {
@@ -3222,7 +3223,7 @@
    },
    {
     "id": "GR",
-    "prompt": "Mekkora a földi parabola (1 m átmérő) nyeresége dB-ben 10 GHz-en?",
+    "prompt": "Mekkora a földi parabola (1 m átmérő) nyeresége dB-ben 10 GHz-en? A hullámhossz $\\lambda=c/f=0{,}03\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=0{,}03\\ \\mathrm{m}$, $A_{h,R}=\\pi\\cdot0{,}5^2=0{,}785\\ \\mathrm{m}^2$",
      "$G_R=\\dfrac{4\\pi\\cdot0{,}785}{0{,}03^2}\\approx1{,}1\\cdot10^4$, majd $10\\lg$."
@@ -3321,7 +3322,7 @@
    },
    {
     "id": "AhT",
-    "prompt": "a) Legalább mekkora az űrállomás antennájának hatásos felülete? (m²-ben, csak a számot)",
+    "prompt": "a) Legalább mekkora az űrállomás antennájának hatásos felülete? (m²-ben)",
     "hints": [
      "$A_{h,T}=\\dfrac{G_T\\lambda^2}{4\\pi}$, $G_T$ **lineárisan**: $10^{-1{,}41}\\approx0{,}039$.",
      "$\\dfrac{0{,}039\\cdot0{,}03^2}{4\\pi}$"
@@ -3350,7 +3351,7 @@
       "msg": "Pozitív 14,1 dB-ből (25,7-szeres) számoltál. A nyereség $-14{,}1\\ \\mathrm{dB}$, azaz $0{,}039$."
      }
     ],
-    "explain": "**Képlet:** $A_{h,T}=\\dfrac{G_T\\lambda^2}{4\\pi}$\n\n**Behelyettesítés:** $G_T\\mapsto0{,}039$, $\\lambda\\mapsto0{,}03\\ \\mathrm{m}$\n\n**Számolva:** $A_{h,T}\\approx2{,}8\\cdot10^{-6}\\ \\mathrm{m}^2$\n\nGyakorlatilag bármilyen antenna elég. A forrás szerint a feladat adatai ellenőrizendők, mert így a „legalább mekkora” kérdés triviális."
+    "explain": "**Képlet:** $A_{h,T}=\\dfrac{G_T\\lambda^2}{4\\pi}$\n\n**Behelyettesítés:** $G_T\\mapsto0{,}039$, $\\lambda\\mapsto0{,}03\\ \\mathrm{m}$\n\n**Számolva:** $A_{h,T}\\approx2{,}8\\cdot10^{-6}\\ \\mathrm{m}^2$\n\nEz néhány négyzetmilliméter, tehát ezekkel az adatokkal gyakorlatilag bármilyen antenna elég."
    },
    {
     "id": "kesleltetes",
@@ -3437,7 +3438,7 @@
   "steps": [
    {
     "id": "hT",
-    "prompt": "a) Mekkora az adóantenna magassága, ha a zónahatár 1 km?",
+    "prompt": "a) Mekkora az adóantenna magassága, ha a zónahatár 1 km? A hullámhossz $\\lambda=c/f=1/3\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=1/3\\ \\mathrm{m}$; $h_T=\\dfrac{r_0\\lambda}{4h_R}$",
      "$\\dfrac{1000\\cdot1/3}{4\\cdot1{,}66}$"
@@ -3546,7 +3547,7 @@
        "value": 40,
        "unit": "dB"
       },
-      "msg": "Ez a durva „$\\lg830\\approx3$” tippel jön ki (a gyűjtemény kézírása is így). Pontosabban $\\lg833\\approx2{,}92$, így $20\\cdot1{,}92=38{,}4$."
+      "msg": "Ez a durva „$\\lg830\\approx3$” tippel jön ki. Pontosabban $\\lg833\\approx2{,}92$, így $20\\cdot1{,}92=38{,}4$."
      }
     ],
     "explain": "**Képlet:** $L_h=20\\lg(h_Th_R)$\n\n**Behelyettesítés:** $h_T\\mapsto50\\ \\mathrm{m}$, $h_R\\mapsto1{,}66\\ \\mathrm{m}$\n\n**Számolva:** $L_h=20\\lg83{,}3=20\\cdot1{,}92\\approx38{,}4\\ \\mathrm{dB}$"
@@ -3617,7 +3618,7 @@
   ],
   "origin": "TK 4.11 · Tankönyv 4. fejezet, 11. feladat · 5-ösöm 15. oldal, 5o_15_1",
   "statement": "Egy 900 MHz-es vevőantenna az interferenciazóna határán, 5 m magasan van.\n\n- a) Hány dB-lel változik a vett teljesítmény, ha a vevőantenna magasságát a felére csökkentjük?\n- b) És ha a kétszeresére növeljük?",
-  "start": "Itt **nem** a távoli zóna $h_R^2$-es szabálya érvényes, mert a vevő éppen a zónahatáron van. Használd a pontos képletet: $|E_R|=2|E_0|\\,|\\sin x|$, $x=2\\pi h_Th_R/(r\\lambda)$.\n\n- A zónahatáron $x=\\pi/2$. Mivel $x\\propto h_R$, a magasság változásával $x$ ugyanannyiszorosára változik.\n- Számold ki az új $|\\sin x|$-et, és a teljesítményarányt ($P\\propto E^2$).",
+  "start": "Itt **nem** a távoli zóna $h_R^2$-es szabálya érvényes, mert a vevő éppen a zónahatáron van. Használd a pontos képletet: $|E_R|=2|E_0|\\,|\\sin x|$, $x=2\\pi h_Th_R/(r\\lambda)$.\n\n- Előbb állapítsd meg, mekkora $x$ a zónahatáron. Mivel $x\\propto h_R$, a magasság változásával $x$ ugyanannyiszorosára változik.\n- Számold ki az új $|\\sin x|$-et, és a teljesítményarányt ($P\\propto E^2$).",
   "steps": [
    {
     "id": "x0",
@@ -3785,7 +3786,7 @@
    },
    {
     "id": "Ah",
-    "prompt": "a) Mekkora a hatásos felület? (m²-ben, csak a számot)",
+    "prompt": "a) Mekkora a hatásos felület? (m²-ben)",
     "hints": [
      "$A_h=\\dfrac{G\\lambda^2}{4\\pi}$, $G=3$ (lineáris).",
      "$\\dfrac{3\\cdot500^2}{12{,}5}$"
@@ -3868,7 +3869,7 @@
   "steps": [
    {
     "id": "a0",
-    "prompt": "a) Mekkora a szabadtéri alapcsillapítás ($20\\lg(4\\pi r/\\lambda)$)?",
+    "prompt": "a) Mekkora a szabadtéri alapcsillapítás ($20\\lg(4\\pi r/\\lambda)$)? A hullámhossz $\\lambda=c/f=0{,}2\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=3\\cdot10^8/1{,}5\\cdot10^9=0{,}2\\ \\mathrm{m}$, $r=2\\cdot10^7\\ \\mathrm{m}$",
      "$20\\lg\\dfrac{4\\pi\\cdot2\\cdot10^7}{0{,}2}=20\\lg(1{,}26\\cdot10^9)$"
@@ -3925,14 +3926,14 @@
    },
    {
     "id": "PT",
-    "prompt": "a) Mennyi a 25 W-os adóteljesítmény dBW-ben? (csak a számot)",
+    "prompt": "a) Mennyi a 25 W-os adóteljesítmény dBW-ben?",
     "hints": [
      "$P_\\mathrm{dBW}=10\\lg(P/1\\ \\mathrm{W})=10\\lg25$"
     ],
     "answer": {
      "kind": "number",
      "value": 14,
-     "unit": "dB",
+     "unit": "dBW",
      "tol": 0.005
     },
     "mistakes": [
@@ -3940,7 +3941,7 @@
       "when": {
        "kind": "number",
        "value": 28,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "Teljesítménynél $10\\lg$ kell, nem $20\\lg$."
      },
@@ -3948,7 +3949,7 @@
       "when": {
        "kind": "number",
        "value": 44,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "Ez dBm-ben van (mW-hoz viszonyítva). dBW-ben: $10\\lg25\\approx14$."
      }
@@ -3957,14 +3958,14 @@
    },
    {
     "id": "PR",
-    "prompt": "a) Mekkora a vett teljesítmény dBW-ben? (csak a számot)",
+    "prompt": "a) Mekkora a vett teljesítmény dBW-ben?",
     "hints": [
      "$P_R=P_T-a_\\mathrm{sz}=14-166$"
     ],
     "answer": {
      "kind": "number",
      "value": -152,
-     "unit": "dB",
+     "unit": "dBW",
      "tol": 0.003
     },
     "mistakes": [
@@ -3972,7 +3973,7 @@
       "when": {
        "kind": "number",
        "value": -168,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "Az antennanyereségeket kétszer vontad le. Az $a_\\mathrm{sz}=166$ dB már tartalmazza őket."
      }
@@ -4005,7 +4006,7 @@
    },
    {
     "id": "Ah",
-    "prompt": "b) Mekkora a műhold antennájának hatásos felülete? (m²-ben, csak a számot)",
+    "prompt": "b) Mekkora a műhold antennájának hatásos felülete? (m²-ben)",
     "hints": [
      "$G_T=10^{1{,}3}\\approx19{,}95$ (lineáris)",
      "$A_h=\\dfrac{19{,}95\\cdot0{,}2^2}{4\\pi}$"
@@ -4147,7 +4148,7 @@
   ],
   "origin": "TK 4.14 · Tankönyv 4. fejezet, 14. feladat · 2022. május 24-i vizsga, 5. feladat",
   "statement": "Mezőkovácsházán a gabonatárolónál elhelyezett rádióadó 96 méterrel a tengerszint felett üzemel. Maga az adótorony 40 méter magasan van. A Kossuth Rádió adását sugározza, 88,3 MHz-es vivőfrekvencián, frekvenciamoduláció segítségével. A 650 méterre lévő művelődési ház előtt, egy 1 méter magas asztalon elhelyezett szuperheterodin vevőkészülékünk középfrekvenciája $F_{KF}=10{,}7\\ \\mathrm{MHz}$.\n\n- a) Felső keverést alkalmazva hová kell hangolni a vevő helyi oszcillátorát a tényszerű információk befogadásához?\n- b) Vajon a vevőkészülék elhelyezkedése a kétutas terjedés interferencia zónáján (az adótól legtávolabbi lokális térerősség-maximumon) túl van? (Válaszát itt is indokolja, mint mindig!)\n- c) Rajzolja fel az FM sztereó alapsávi, frekvenciatartományi képét!\n- d) Mi a szerepe ebben az FM sztereó alapsávi jelben a „pilotjelnek”? Mire használjuk?\n- e) Miért halljuk monó vevőkészülékünkkel mindkét (bal és jobb) csatorna jelét?",
-  "start": "Három független rész van benne.\n\n- a) Szuperheterodin: felső keverésnél az oszcillátor a vett vivő fölött jár, egy KF-nyire.\n- b) Kétutas terjedés: a zónahatár a legtávolabbi maximum, ahol a szinusz argumentuma $\\pi/2$. Ehhez kell a hullámhossz és a két antenna **talaj feletti** magassága (a tengerszint feletti 96 m csak zavaró adat). Utána vesd össze a 650 m-rel.\n- c)–e) FM-sztereó multiplex jel: rajzold fel a frekvenciatengelyt 0-tól 60 kHz-ig, és gondold végig, mi hol ül (összegjel, pilot, különbségi jel).",
+  "start": "Három független rész van benne.\n\n- a) Szuperheterodin: felső keverésnél az oszcillátor a vett vivő fölött jár, egy KF-nyire.\n- b) Kétutas terjedés: a zónahatár a legtávolabbi maximum, ahol a szinusz argumentuma $\\pi/2$. Ehhez kell a hullámhossz és a két antenna magassága (döntsd el, melyik megadott magasság számít). Utána vesd össze a 650 m-rel.\n- c)–e) FM-sztereó multiplex jel: rajzold fel a frekvenciatengelyt 0-tól 60 kHz-ig, és gondold végig, mit hall a monó vevő, és mi kell még a sztereó vételhez.",
   "steps": [
    {
     "id": "osc",
@@ -4322,47 +4323,33 @@
    },
    {
     "id": "spektrum",
-    "prompt": "c) Sorold fel az FM-sztereó alapsávi (multiplex) jel három sztereó-összetevőjét, alacsony frekvenciától felfelé! (vesszővel; pl. L+R szóköz nélkül)",
+    "prompt": "c) Mi az FM-sztereó alapsávi (multiplex) jel három sztereó-összetevője? ($L$ a bal, $R$ a jobb csatorna jele)",
     "hints": [
      "Alul a monó vevő is hallja; utána egy egyetlen vonal; legfelül a 38 kHz köré tolt jel.",
-     "Összegjel (0–15 kHz), pilot (19 kHz), különbségi jel (23–53 kHz)."
+     "A három összetevő helye: 0–15 kHz, 19 kHz és 23–53 kHz. Mit visznek ezek?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
        "text": "L+R",
-       "correct": true,
-       "accept": [
-        "L+R",
-        "M",
-        "összegjel",
-        "összeg",
-        "M=L+R"
-       ]
+       "correct": true
       },
       {
        "text": "pilot",
-       "correct": true,
-       "accept": [
-        "pilot",
-        "pilotjel",
-        "pilot jel",
-        "pilotvivő",
-        "19 kHz"
-       ]
+       "correct": true
       },
       {
        "text": "L-R",
-       "correct": true,
-       "accept": [
-        "L-R",
-        "S",
-        "különbségi jel",
-        "különbségi",
-        "különbség",
-        "S=L-R"
-       ]
+       "correct": true
+      },
+      {
+       "text": "38 kHz-es segédvivő",
+       "why": "A 38 kHz-es segédvivő el van nyomva, nincs jelen a jelben."
+      },
+      {
+       "text": "RDS",
+       "why": "Az RDS (57 kHz) is a multiplex jelben utazhat, de nem sztereó-összetevő."
       }
      ],
      "optional": [
@@ -4370,39 +4357,6 @@
      ]
     },
     "explain": "| összetevő | frekvencia |\n|---|---|\n| $M=L+R$ | 50 Hz – 15 kHz |\n| pilot | 19 kHz (egy vonal) |\n| $S=L-R$, elnyomott vivős AM-DSB | 23 – 53 kHz (38 kHz körül) |\n| RDS (nem sztereó-rész) | 57 kHz |\n\nA rajzon ezeket egy frekvenciatengelyen kell ábrázolni; a 38 kHz-es segédvivő elnyomott, csak szaggatottan jelöljük."
-   },
-   {
-    "id": "segedvivo",
-    "prompt": "d) Mekkora frekvenciájú segédvivőt állít elő a vevő a pilotjelből?",
-    "hints": [
-     "A különbségi jel egy elnyomott segédvivő két oldalsávja; a pilot ennek a fele.",
-     "$2\\cdot19$ kHz."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 38,
-     "unit": "kHz",
-     "tol": 0.001
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 19,
-       "unit": "kHz"
-      },
-      "msg": "Ez maga a pilot. A vevő ezt kiszűri és **megkétszerezi**."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 57,
-       "unit": "kHz"
-      },
-      "msg": "Az 57 kHz az RDS segédvivője (a pilot háromszorosa), nem a sztereó demodulációhoz kell."
-     }
-    ],
-    "explain": "**Képlet:** $f_s=2f_\\mathrm{pilot}$\n\n**Behelyettesítés:** $f_\\mathrm{pilot}\\mapsto19\\ \\mathrm{kHz}$\n\n**Számolva:** $f_s=2\\cdot19=38\\ \\mathrm{kHz}$\n\nA kétszerezéssel frekvencia- és fázishelyes segédvivő jön létre, ezzel demodulálható az $S=L-R$."
    },
    {
     "id": "pilot",
@@ -4579,7 +4533,7 @@
       "msg": "A nyereségeket hozzáadtad. A nyereség csökkenti a csillapítást, ezért le kell vonni."
      }
     ],
-    "explain": "**Képlet:** $a_\\mathrm{sz}=a_0-G_T-G_R$\n\n**Behelyettesítés:** $a_0\\mapsto105{,}5\\ \\mathrm{dB}$, $G_T,G_R\\mapsto20\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=105{,}5-20-20=65{,}5\\ \\mathrm{dB}$\n\nA forrás ezt az antennákkal együtti értéket hívja „szabadtéri csillapításnak”: a válaszban írd oda, melyiket adod meg."
+    "explain": "**Képlet:** $a_\\mathrm{sz}=a_0-G_T-G_R$\n\n**Behelyettesítés:** $a_0\\mapsto105{,}5\\ \\mathrm{dB}$, $G_T,G_R\\mapsto20\\ \\mathrm{dB}$\n\n**Számolva:** $a_\\mathrm{sz}=105{,}5-20-20=65{,}5\\ \\mathrm{dB}$\n\nEzt az antennákkal együtti értéket is szokták „szabadtéri csillapításnak” hívni, ezért a dolgozatban írd oda, melyiket adod meg."
    },
    {
     "id": "pr",
@@ -4671,7 +4625,7 @@
   ],
   "origin": "TK 4.16 · Tankönyv 4. fejezet, 16. feladat · 2021. március 1-jei gyakorlat, 2. példa",
   "statement": "Egy földfelszíni rádióösszeköttetésről ismert: szakasztávolság 10 km, vevőantennájának magassága maximális vételi jelszint mellett 10 m, adóantenna magassága 20 m, mindkét antenna nyeresége 10 dB.\n\n- a) Mekkora az üzemi hullámhossz?\n- b) Mekkora a szakaszcsillapítás?",
-  "start": "A „maximális vételi jelszint” azt jelenti, hogy a kétutas képletben $|\\sin(\\cdot)|=1$, vagyis az argumentum $\\pi/2$ páratlan többszöröse.\n\n- a) Írd fel ezt a feltételt, és fejezd ki belőle $\\lambda$-t. A legegyszerűbb az első maximum ($k=0$); a többi $k$ is megoldás.\n- b) A maximumban a térerősség a szabadtérinek a duplája. Ez teljesítményben hány dB? Ezzel javítsd a szabadtéri csillapítást, és vond le az antennákat.",
+  "start": "A „maximális vételi jelszint” azt jelenti, hogy a kétutas képletben $|\\sin(\\cdot)|=1$.\n\n- a) Írd fel ezt a feltételt, és fejezd ki belőle $\\lambda$-t. A legegyszerűbb az első maximum ($k=0$); a többi $k$ is megoldás.\n- b) A maximumban a térerősség a szabadtérinek a duplája. Ez teljesítményben hány dB? Ezzel javítsd a szabadtéri csillapítást, és vond le az antennákat.",
   "steps": [
    {
     "id": "feltetel",
@@ -4691,8 +4645,8 @@
        "why": "Ott a szinusz nulla: ez a **kioltás** feltétele, nem a maximumé."
       },
       {
-       "text": "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=2\\pi+k\\pi$",
-       "why": "$2\\pi$-nél is nulla a szinusz, ez szintén kioltás."
+       "text": "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\dfrac{\\pi}{2}+2k\\pi$",
+       "why": "Ez csak minden második maximumot adja. A szinusz **abszolút értéke** $3\\pi/2$-nél is 1, ezért a lépés $\\pi$."
       },
       {
        "text": "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\dfrac{\\pi}{4}+k\\pi$",
@@ -4704,7 +4658,7 @@
    },
    {
     "id": "lambda_kepl",
-    "prompt": "a) Fejezd ki a hullámhosszat az első maximumra ($k=0$)! Jelek: h_T, h_R, r",
+    "prompt": "a) Fejezd ki a hullámhosszat az első maximumra ($k=0$)! Jelek: $h_T$, $h_R$, $r$.",
     "hints": [
      "$\\dfrac{2\\pi h_Th_R}{\\lambda r}=\\dfrac{\\pi}{2}$, rendezd $\\lambda$-ra."
     ],
@@ -4778,7 +4732,7 @@
    },
    {
     "id": "f0",
-    "prompt": "a) Mekkora ehhez a frekvencia?",
+    "prompt": "Mekkora ehhez a frekvencia?",
     "hints": [
      "$f=c/\\lambda$.",
      "$f_0=3\\cdot10^8/0{,}08$ Hz."
@@ -4803,7 +4757,7 @@
    },
    {
     "id": "f1",
-    "prompt": "a) Mekkora a következő lehetséges frekvencia ($k=1$, második maximum)?",
+    "prompt": "Mekkora a következő lehetséges frekvencia ($k=1$, második maximum)?",
     "hints": [
      "$\\lambda_k=\\dfrac{4h_Th_R}{(2k+1)r}$, tehát $f_k=(2k+1)f_0$.",
      "$k=1$-nél a szorzó 3."
@@ -4821,7 +4775,7 @@
        "value": 7.5,
        "unit": "GHz"
       },
-      "msg": "A dián is ez állt, de hibás: a maximumok $\\pi/2$ **páratlan** többszörösei, ezért a következő a háromszoros, nem a kétszeres frekvencia."
+      "msg": "Ez kétszeres frekvencia lenne, de a maximumok $\\pi/2$ **páratlan** többszörösei, ezért a következő a háromszoros, nem a kétszeres frekvencia."
      }
     ],
     "explain": "**Képlet:** $f_k=(2k+1)f_0$\n\n**Behelyettesítés:** $k\\mapsto1$, $f_0\\mapsto3{,}75\\ \\mathrm{GHz}$\n\n**Számolva:** $f_1=3\\cdot3{,}75=11{,}25\\ \\mathrm{GHz}$"
@@ -4872,7 +4826,7 @@
        "value": 103.9,
        "unit": "dB"
       },
-      "msg": "Ez a szabadtéri érték az antennákkal (a dián is ez állt). A maximumban a kétszeres térerősség még 6 dB-t javít."
+      "msg": "Ez a szabadtéri érték az antennákkal. A maximumban a kétszeres térerősség még 6 dB-t javít."
      },
      {
       "when": {
@@ -5030,7 +4984,7 @@
    },
    {
     "id": "ht_kepl",
-    "prompt": "b) Fejezd ki az adóantenna magasságát! Jelek: lambda, r, Delta_h (a magasság szerinti periódus)",
+    "prompt": "b) Fejezd ki az adóantenna magasságát! Jelek: $\\lambda$, $r$, $\\Delta h$ (a magasság szerinti periódus).",
     "hints": [
      "Egy periódus alatt a szinusz argumentuma $\\pi$-vel nő: $\\dfrac{2\\pi h_T\\Delta h}{\\lambda r}=\\pi$.",
      "Rendezd $h_T$-re."
@@ -5080,7 +5034,7 @@
    },
    {
     "id": "ht",
-    "prompt": "b) Mekkora az adóantenna magassága?",
+    "prompt": "b) Mekkora az adóantenna magassága? A hullámhossz $\\lambda=c/f=2/3\\ \\mathrm{m}$, a magasság szerinti periódus $\\Delta h=5\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=c/f=2/3$ m.",
      "$h_T=\\dfrac{(2/3)\\cdot3000}{2\\cdot5}$ m."
@@ -5140,7 +5094,7 @@
   "steps": [
    {
     "id": "pt",
-    "prompt": "a) Mennyi az adóteljesítmény dBW-ben? (a számot dB-ként írd)",
+    "prompt": "a) Mennyi az adóteljesítmény dBW-ben?",
     "hints": [
      "$P[\\mathrm{dBW}]=10\\lg(P/1\\ \\mathrm{W})$.",
      "$10\\lg2$."
@@ -5148,7 +5102,7 @@
     "answer": {
      "kind": "number",
      "value": 3.01,
-     "unit": "dB",
+     "unit": "dBW",
      "tol": 0.005
     },
     "mistakes": [
@@ -5156,7 +5110,7 @@
       "when": {
        "kind": "number",
        "value": 6.02,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "Teljesítményre $10\\lg$ kell, nem $20\\lg$."
      }
@@ -5190,14 +5144,14 @@
    },
    {
     "id": "prmin_db",
-    "prompt": "a) Mennyi ez dBW-ben? (a számot dB-ként írd)",
+    "prompt": "a) Mennyi ez dBW-ben?",
     "hints": [
      "$10\\lg(7{,}2\\cdot10^{-7})$."
     ],
     "answer": {
      "kind": "number",
      "value": -61.43,
-     "unit": "dB",
+     "unit": "dBW",
      "tol": 0.002
     },
     "mistakes": [
@@ -5205,7 +5159,7 @@
       "when": {
        "kind": "number",
        "value": -122.85,
-       "unit": "dB"
+       "unit": "dBW"
       },
       "msg": "Teljesítményre $20\\lg$-t használtál. Teljesítménynél $10\\lg$ a helyes."
      }
@@ -5256,7 +5210,7 @@
    },
    {
     "id": "rmax",
-    "prompt": "a) Mekkora a legnagyobb szakasztávolság?",
+    "prompt": "a) Mekkora a legnagyobb szakasztávolság? A hullámhossz $\\lambda=c/f=0{,}075\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=c/f=0{,}075$ m.",
      "$a_0=20\\lg\\dfrac{4\\pi r}{\\lambda}\\Rightarrow r_{\\max}=\\dfrac{\\lambda}{4\\pi}10^{a_0/20}$.",
@@ -5280,7 +5234,7 @@
      {
       "when": {
        "kind": "number",
-       "value": 0.1873,
+       "value": 58860.0,
        "unit": "m"
       },
       "msg": "Tízes osztót használtál. A szabadtéri csillapítás $20\\lg$-es, ezért $10^{a_0/20}$ kell."
@@ -5422,11 +5376,11 @@
   ],
   "origin": "TK 4.19 · Tankönyv 4. fejezet, 19. feladat · 2021. március 1-jei gyakorlat, gyakorló példák 2.",
   "statement": "Egy mobil rádiórendszerben a bázisállomás antennájának magassága 50 m, az üzemi frekvencia 900 MHz. Az ismeretlen adatokat, ha szükséges, megválaszthatja.\n\n- a) Kétutas terjedést feltételezve becsülje meg, a bázisállomástól milyen távolságra lehet az interferencia zóna határa (a legtávolabbi térerősségmaximum helye)! ($h_v\\approx1{,}5$ m pl.)\n- b) A vevőantenna magasságának változtatásával mekkora lesz a maximális és minimális vételi térerősség abszolút értéke közötti arány?\n- c) Hogyan módosul ez az arány, ha a földreflexiós tényező nem $-1$, hanem $-0{,}9$?\n- d) Becsülje meg, mekkora a szakaszcsillapítás az interferencia zóna határán! (A földreflexiós tényező $-1$.) ($h_v\\approx1{,}5$ m és $G_v\\approx3$ dB)",
-  "start": "900 MHz-en $\\lambda=1/3$ m.\n\n- a) A zónahatár a legtávolabbi maximum: $r_0=4h_Th_v/\\lambda$.\n- b), c) A maximumban a két hullám összeadódik ($1+|\\Gamma|$), a minimumban kivonódik ($1-|\\Gamma|$).\n- d) A zónahatáron a szinusz éppen 1, tehát a vétel a szabadtérinél kétszeres térerősségű. Számold ki a szabadtéri csillapítást $r_0$-ban, és vond le ezt a többletet meg az antennákat. Az adóantenna nyeresége nincs megadva: válassz (pl. izotróp, 0 dB).",
+  "start": "900 MHz-en $\\lambda=1/3$ m.\n\n- a) A zónahatár a legtávolabbi maximum: $r_0=4h_Th_v/\\lambda$.\n- b), c) A maximumban a két hullám összeadódik ($1+|\\Gamma|$), a minimumban kivonódik ($1-|\\Gamma|$).\n- d) A zónahatáron a szinusz éppen 1. Gondold végig, mit jelent ez a szabadtéri térhez képest. Számold ki a szabadtéri csillapítást $r_0$-ban, majd javítsd ezzel és az antennákkal. Az adóantenna nyeresége nincs megadva: válassz (pl. izotróp, 0 dB).",
   "steps": [
    {
     "id": "r0",
-    "prompt": "a) Hol van az interferenciazóna határa ($h_v=1{,}5$ m)?",
+    "prompt": "a) Hol van az interferenciazóna határa ($h_v=1{,}5$ m)? A hullámhossz $\\lambda=c/f=1/3\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=c/f=1/3$ m.",
      "$r_0=\\dfrac{4h_Th_v}{\\lambda}=\\dfrac{4\\cdot50\\cdot1{,}5}{1/3}$ m."
@@ -5467,7 +5421,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "végtelen (a minimum 0)",
+       "text": "végtelen",
        "correct": true
       },
       {
@@ -5640,7 +5594,7 @@
   ],
   "origin": "TK 4.20 · Tankönyv 4. fejezet, 20. feladat · 2021. március 1-jei gyakorlat, gyakorló példák 4.",
   "statement": "Egy sík föld feletti kétutas rádióösszeköttetés adóantennájának magassága 10 m, a szakasztávolság 1 km, az üzemi frekvencia 300 MHz, az adóantenna nyeresége 5 dB.\n\n- a) A vevőantenna magasságának változtatásával mekkora lesz a minimális és maximális vételi térerősség abszolút értéke közötti arány?\n- b) Hogyan módosul ez az arány, ha a földreflexiós tényező nem $-1$, hanem $-0{,}7$?\n- c) Mekkora a szakaszcsillapítás, ha a vevőantenna magassága is 10 m és a vevőantenna nyeresége 3 dB (a földreflexiós tényező $-1$)?",
-  "start": "Figyeld meg a kérdés sorrendjét: itt a **minimumot** osztjuk a maximummal.\n\n- a), b) $E_{\\min}/E_{\\max}=(1-|\\Gamma|)/(1+|\\Gamma|)$.\n- c) Előbb nézd meg, hol van a vevő a zónahatárhoz képest ($\\lambda=1$ m). Ha csak kicsit van túl rajta, a $\\sin x\\approx x$ közelítés pontatlan: a pontos szinuszos képletet használd, $a_\\mathrm{sz}=a_0-20\\lg(2|\\sin x|)-G_T-G_R$.",
+  "start": "Figyeld meg a kérdés sorrendjét: itt a **minimumot** osztjuk a maximummal.\n\n- a), b) $E_{\\min}/E_{\\max}=(1-|\\Gamma|)/(1+|\\Gamma|)$.\n- c) Előbb nézd meg, hol van a vevő a zónahatárhoz képest ($\\lambda=1$ m). Ebből döntsd el, elég pontos-e a $\\sin x\\approx x$ közelítés, és ennek megfelelően válassz képletet.",
   "steps": [
    {
     "id": "arany_teljes",
@@ -5735,7 +5689,7 @@
    },
    {
     "id": "kepletvalasztas",
-    "prompt": "c) Melyik képlettel számolj, ha a vevő csak 2,5-szer messzebb van a zónahatárnál?",
+    "prompt": "c) Melyik képlettel számolj, ha a vevő csak 2,5-szer messzebb van a zónahatárnál? ($x=\\dfrac{2\\pi h_Th_R}{\\lambda r}$)",
     "hints": [
      "Mennyire pontos a $\\sin x\\approx x$ közelítés, ha $x$ nem kicsi?"
     ],
@@ -5743,7 +5697,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A pontos szinuszos képlettel: $a_0-20\\lg(2|\\sin x|)$",
+       "text": "A szinuszos képlettel: $a_0-20\\lg(2|\\sin x|)$",
        "correct": true
       },
       {
@@ -5879,7 +5833,7 @@
   ],
   "origin": "TK 4.21 · Tankönyv 4. fejezet, 21. feladat · 2021. március 1-jei gyakorlat, az utolsó gyakorló példa",
   "statement": "Egy kétutas rádióösszeköttetés adó és vevőantennájának nyeresége 5 dB, szakasztávolsága 10 km, az üzemi frekvencia 500 MHz. Az adó és a vevőantenna magassága 30, illetve 10 m.\n\n- a) Határozza meg a szükséges adóteljesítményt, ha a vevő érzékenysége $-56$ dBm!\n- b) Hányszorosára kell az adóteljesítményt változtatni, ha $-50$ dBm érzékenységű vevőt alkalmazunk?",
-  "start": "A szükséges adószint = érzékenység + szakaszcsillapítás (dBm-ben).\n\n1. $\\lambda=0{,}6$ m; nézd meg a zónahatárt, hogy eldöntsd, elég-e a távoli képlet.\n2. Kétutas szakaszcsillapítás: $20\\lg(r^2/h_Th_R)-G_T-G_R$.\n3. Add hozzá az érzékenységhez, és a végén válts wattba.\n4. b) A két érzékenység különbsége dB-ben megadja a szükséges változást; ezt váltsd arányra.",
+  "start": "A szükséges adószint = érzékenység + szakaszcsillapítás (dBm-ben).\n\n1. $\\lambda=0{,}6$ m; nézd meg a zónahatárt, hogy eldöntsd, melyik képlet érvényes.\n2. A zónának megfelelő képlettel számold ki a szakaszcsillapítást.\n3. Add hozzá az érzékenységhez, és a végén válts wattba.\n4. b) A két érzékenység különbsége dB-ben megadja a szükséges változást; ezt váltsd arányra.",
   "steps": [
    {
     "id": "r0",
@@ -6131,7 +6085,7 @@
   "steps": [
    {
     "id": "r0",
-    "prompt": "a) Hol van az interferenciazóna határa?",
+    "prompt": "a) Hol van az interferenciazóna határa? A hullámhossz $\\lambda=c/f=1/3\\ \\mathrm{m}$.",
     "hints": [
      "$r_0=4h_Th_R/\\lambda$, $\\lambda=1/3$ m.",
      "$r_0=\\dfrac{4\\cdot50\\cdot2}{1/3}$ m."
@@ -6181,7 +6135,7 @@
    },
    {
     "id": "hmax",
-    "prompt": "b) Milyen vevőmagasságnál van az első maximum adott $r$ távolságban? (képlet, jel: r, méterben)",
+    "prompt": "b) Milyen vevőmagasságnál van az első maximum adott $r$ távolságban? Az adatokat helyettesítsd be, csak $r$ maradjon jel (minden méterben).",
     "hints": [
      "$\\dfrac{2\\pi h_Th_{\\max}}{\\lambda r}=\\dfrac{\\pi}{2}\\Rightarrow h_{\\max}=\\dfrac{\\lambda r}{4h_T}$.",
      "$h_{\\max}=\\dfrac{(1/3)\\,r}{4\\cdot50}$."
@@ -6215,7 +6169,7 @@
    },
    {
     "id": "hmin",
-    "prompt": "b) Milyen vevőmagasságnál van a föld feletti első minimum? (képlet, jel: r)",
+    "prompt": "b) Milyen vevőmagasságnál van a föld feletti első minimum adott $r$ távolságban? Az adatokat helyettesítsd be, csak $r$ maradjon jel (minden méterben).",
     "hints": [
      "$\\dfrac{2\\pi h_Th_{\\min}}{\\lambda r}=\\pi$.",
      "$h_{\\min}=\\dfrac{\\lambda r}{2h_T}$."
@@ -6249,7 +6203,7 @@
    },
    {
     "id": "asz",
-    "prompt": "c) Írd fel a szakaszcsillapítást a zónán kívül! Jelek: r (méterben), G_T (dB-ben)",
+    "prompt": "c) Írd fel a szakaszcsillapítást a zónán kívül! A többi adatot helyettesítsd be. Jelek: $r$ (méterben), $G_T$ (dB-ben).",
     "hints": [
      "$a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_R-G_T$.",
      "$20\\lg\\dfrac{r^2}{100}=40\\lg r-40$. Az lg-t írhatod `lg(r)` alakban."
@@ -6347,7 +6301,7 @@
   "steps": [
    {
     "id": "modell",
-    "prompt": "Melyik a vett feszültség helyes modellje ($\\alpha$ dB/m, $h_R$ a kábelhossz is)?",
+    "prompt": "Melyik a vett feszültség helyes modellje? A kábel csillapítása $\\alpha$ (dB/m), hossza $h_R$, $U_0$ a kábel nélkül elérhető legnagyobb feszültség, és $a=\\dfrac{2h_T}{r\\lambda}$.",
     "hints": [
      "A dB-ben megadott csillapítás feszültségarányra húszas osztóval megy vissza."
     ],
@@ -6376,7 +6330,7 @@
    },
    {
     "id": "a",
-    "prompt": "Mekkora a segédmennyiség, $a=\\dfrac{2h_T}{r\\lambda}$?",
+    "prompt": "Mekkora a segédmennyiség, $a=\\dfrac{2h_T}{r\\lambda}$? A hullámhossz $\\lambda=c/f=2/3\\ \\mathrm{m}$.",
     "hints": [
      "$\\lambda=c/f=2/3$ m.",
      "$a=\\dfrac{2\\cdot20}{5000\\cdot2/3}$ 1/m."
@@ -6415,7 +6369,7 @@
       },
       {
        "text": "$h_R=\\dfrac{1}{2\\alpha}\\operatorname{arctg}\\dfrac{8{,}686\\pi a}{\\alpha}$",
-       "why": "A jegyzet végképletében ez áll, de hibás: a $\\operatorname{ctg}$ belső tényezője $\\pi a$, ezért $1/(\\pi a)$ kell. Csak így jön ki a jegyzet saját 27,12 m-e is."
+       "why": "A $\\operatorname{ctg}$ argumentumában $h_R$ szorzója $\\pi a$, ezért az átrendezésnél $\\pi a$-val kell osztani, nem $2\\alpha$-val."
       },
       {
        "text": "$h_R=\\dfrac{1}{\\pi a}\\operatorname{arctg}\\dfrac{20\\pi a}{\\alpha}$",
@@ -6538,7 +6492,7 @@
   ],
   "origin": "TK 4.24 · Tankönyv 4. fejezet, 24. feladat · TMIT gyakorlatanyag P.2.5",
   "statement": "Mekkora lehet az 1,1 m átmérőjű, 12 GHz-s műholdas műsorsugárzás vételére szolgáló parabolaantenna nyeresége? Milyen pontossággal kell ezt az antennát a szinkronpályán mozgó (látszólag álló) műholdra irányítani? Mekkora lehet a műholdon elhelyezett antenna nyeresége, ha az adott műsort egy kb. 2000 km átmérőjű körön belül élő közönségnek szánjuk?",
-  "start": "Három kérdés, két képlet.\n\n- Parabola: a hatásos felület közel a nyílás területe (az 1,1 m **átmérő**), és $G=4\\pi A_h/\\lambda^2$.\n- Ha az antenna egy keskeny, $\\alpha$ félnyílásszögű kúpba sugároz, a nyereség a gömbfelület és a kúp által kimetszett felület aránya: $G\\approx4/\\alpha^2$ (radiánban). Ebből a földi antennánál $\\alpha$, a műholdnál $G$ számolható.\n- A műhold 35 786 km magasan van; a kör **sugarával** (1000 km) számolj.",
+  "start": "Három kérdés, két képlet.\n\n- Parabola: a hatásos felület közel a nyílás területe (az 1,1 m **átmérő**), és $G=4\\pi A_h/\\lambda^2$.\n- Ha az antenna egy keskeny, $\\alpha$ félnyílásszögű kúpba sugároz, a nyereség a gömbfelület és a kúp által kimetszett felület aránya (kis szögnél a szög radiánban vett értékével közelíthetsz). Ebből a földi antennánál $\\alpha$, a műholdnál $G$ számolható.\n- A műhold 35 786 km magasan van; a kör **sugarával** (1000 km) számolj.",
   "steps": [
    {
     "id": "lambda",
@@ -6623,7 +6577,7 @@
       "msg": "A sugárnak vett 1,1 m-es felülettel számoltál. Az 1,1 m az átmérő."
      }
     ],
-    "explain": "**Képlet:** $G_R=\\dfrac{4\\pi A_h}{\\lambda^2}$\n\n**Behelyettesítés:** $A_h\\mapsto0{,}950\\ \\mathrm{m^2}$, $\\lambda\\mapsto0{,}025\\ \\mathrm{m}$\n\n**Számolva:** $G_R=11{,}94/6{,}25\\cdot10^{-4}=19\\,100$ (a jegyzet kerekítve $2\\cdot10^4$)"
+    "explain": "**Képlet:** $G_R=\\dfrac{4\\pi A_h}{\\lambda^2}$\n\n**Behelyettesítés:** $A_h\\mapsto0{,}950\\ \\mathrm{m^2}$, $\\lambda\\mapsto0{,}025\\ \\mathrm{m}$\n\n**Számolva:** $G_R=11{,}94/6{,}25\\cdot10^{-4}=19\\,100$ (kerekítve $2\\cdot10^4$)"
    },
    {
     "id": "gr_db",
@@ -6698,7 +6652,7 @@
        "value": 0.01447,
        "unit": "°"
       },
-      "msg": "Ez az érték radiánban van (0,0145 rad). Válts fokra ($\\cdot180/\\pi$), vagy írd mögé: rad."
+      "msg": "Ez az érték radiánban van (0,0145 rad). Válts fokra ($\\cdot180/\\pi$)."
      },
      {
       "when": {
@@ -6880,7 +6834,7 @@
    },
    {
     "id": "sigma_kepl",
-    "prompt": "Rendezd a radaregyenletet $\\sigma$-ra! Jelek: P_R, P_T, G, A_h, r",
+    "prompt": "Rendezd a radaregyenletet $\\sigma$-ra! Jelek: $P_R$, $P_T$, $G$, $A_h$, $r$.",
     "hints": [
      "$P_R=\\dfrac{P_TG}{4\\pi r^2}\\cdot\\sigma\\cdot\\dfrac{A_h}{4\\pi r^2}$."
     ],
@@ -7038,7 +6992,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel a szabadtéri csillapítás képletét dB-ben $r$ és $\\lambda$ jelekkel! ($\\lg$ = log10, $\\pi$ írható pi-ként)",
+    "prompt": "Írd fel a szabadtéri csillapítás képletét dB-ben $r$ és $\\lambda$ jelekkel!",
     "hints": [
      "A csillapítás a $4\\pi r/\\lambda$ arány logaritmusa.",
      "Térerősség-jellegű arány, ezért a szorzó $20$, nem $10$."
@@ -7408,7 +7362,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel a hatásos felület képletét $G$ és $\\lambda$ jelekkel! ($\\pi$ = pi)",
+    "prompt": "Írd fel a hatásos felület képletét $G$ és $\\lambda$ jelekkel!",
     "hints": [
      "Az izotróp antenna hatásos felülete $\\lambda^2/4\\pi$; egy $G$ nyereségű antennáé ennek $G$-szerese."
     ],
@@ -7518,7 +7472,7 @@
   ],
   "origin": "K 030 · vizsga 2014.12.22., 1.",
   "statement": "Egy antenna nyeresége $G=4\\pi$ (kb. $11\\,\\mathrm{dB}$), az üzemi frekvencia $f=30\\,\\mathrm{MHz}$.\n\nKérdés: Mekkora az antenna $A_h$ hatásos felülete?",
-  "start": "Ugyanaz a recept, mint mindig: hullámhossz a frekvenciából, majd $A_h=G\\lambda^2/4\\pi$. Itt a nyereség épp $4\\pi$, figyeld meg, mi egyszerűsödik ki. A végén érdemes ellenőrizni a megadott dB-értéket is.",
+  "start": "Ugyanaz a recept, mint mindig: hullámhossz a frekvenciából, majd $A_h=G\\lambda^2/4\\pi$. Itt a nyereség épp $4\\pi$, figyeld meg, mi egyszerűsödik ki.",
   "steps": [
    {
     "id": "lambda",
@@ -7576,31 +7530,6 @@
      }
     ],
     "explain": "**Képlet:** $A_h=\\dfrac{G\\,\\lambda^2}{4\\pi}$\n\n**Behelyettesítés:** $G\\mapsto4\\pi$, $\\lambda\\mapsto10\\ \\mathrm{m}$\n\n**Számolva:** $A_h=\\dfrac{4\\pi\\cdot10^2}{4\\pi}=100\\ \\mathrm{m^2}$\n\nTipp: ha $G=4\\pi$, a hatásos felület mindig $\\lambda^2$."
-   },
-   {
-    "id": "gdb",
-    "prompt": "Ellenőrzés: mennyi a $G=4\\pi$ nyereség dB-ben?",
-    "hints": [
-     "Nyereség (teljesítményarány) → $10\\lg$.",
-     "$10\\lg(4\\pi)=10\\lg12{,}57$."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 10.99,
-     "unit": "dB",
-     "tol": 0.01
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 21.98,
-       "unit": "dB"
-      },
-      "msg": "A nyereség teljesítményarány, ezért $10\\lg$, nem $20\\lg$."
-     }
-    ],
-    "explain": "**Képlet:** $G_\\mathrm{dB}=10\\lg(G)$\n\n**Behelyettesítés:** $G\\mapsto4\\pi$\n\n**Számolva:** $G_\\mathrm{dB}=10\\lg12{,}57\\approx11\\ \\mathrm{dB}$, egyezik a feladatban megadottal."
    }
   ],
   "summary": "- $\\lambda=10\\ \\mathrm m$, $A_h=G\\lambda^2/4\\pi=\\lambda^2=$ **100 m²**\n- $G=4\\pi\\approx11\\ \\mathrm{dB}$\n\n**Tipp:** $G=4\\pi$ esetén $A_h=\\lambda^2$.",
@@ -7944,7 +7873,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel $E_{\\max}/E_{\\min}$ képletét! ($|\\Gamma|$ helyett írj G-t vagy Γ-t)",
+    "prompt": "Írd fel $E_{\\max}/E_{\\min}$ képletét $|\\Gamma|$-val!",
     "hints": [
      "Oszd el a maximumot a minimummal."
     ],
@@ -7956,6 +7885,9 @@
        0.05,
        0.95
       ]
+     },
+     "symTex": {
+      "G": "|\\Gamma|"
      }
     },
     "mistakes": [
@@ -8081,7 +8013,7 @@
       },
       {
        "text": "$h_T=40\\ \\mathrm m$, $h_R=96\\ \\mathrm m$",
-       "why": "Ez a javító által elszámoltnak jelölt hiba: a 96 m nem a vevő magassága, hanem a terep tengerszint feletti magassága. A vevő antennája az 1 m-es asztalon van."
+       "why": "A 96 m nem a vevő magassága, hanem a terep tengerszint feletti magassága. A vevő antennája az 1 m-es asztalon van."
       },
       {
        "text": "$h_T=96\\ \\mathrm m$, $h_R=1\\ \\mathrm m$",
@@ -8135,7 +8067,7 @@
        "value": 4521,
        "unit": "m"
       },
-      "msg": "A 96 m-t írtad $h_R$ helyére: ez a 2020-as javító által elszámoltnak jelölt hiba. A vevő 1 m magasan van a talaj felett."
+      "msg": "A 96 m-t írtad $h_R$ helyére. A vevő 1 m magasan van a talaj felett."
      },
      {
       "when": {
@@ -8249,7 +8181,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "A legtávolabbi maximum $r=\\dfrac{4h_Th_R}{\\lambda}$. Rendezd $h_R$-re! (jelek: r, lambda, h_T)",
+    "prompt": "A legtávolabbi maximum $r=\\dfrac{4h_Th_R}{\\lambda}$. Rendezd $h_R$-re! (jelek: $r$, $\\lambda$, $h_T$)",
     "hints": [
      "Szorozz $\\lambda$-val, és oszd el $4h_T$-vel."
     ],
@@ -8416,7 +8348,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Rendezd $\\dfrac{2h_Th_R}{r}=\\lambda$-t $r$-re! (jelek: h_T, h_R, lambda)",
+    "prompt": "Rendezd $\\dfrac{2h_Th_R}{r}=\\lambda$-t $r$-re! (jelek: $h_T$, $h_R$, $\\lambda$)",
     "hints": [
      "Szorozz $r$-rel, oszd el $\\lambda$-val."
     ],
@@ -8701,7 +8633,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Jelöld $q=E_{\\max}/E_{\\min}$. Rendezd $q=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$-t $|\\Gamma|$-ra! (jel: q)",
+    "prompt": "Jelöld $q=E_{\\max}/E_{\\min}$. Rendezd $q=\\dfrac{1+|\\Gamma|}{1-|\\Gamma|}$-t $|\\Gamma|$-ra!",
     "hints": [
      "$q-q|\\Gamma|=1+|\\Gamma|$, gyűjtsd egy oldalra a $|\\Gamma|$-s tagokat."
     ],

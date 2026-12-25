@@ -23,11 +23,11 @@
       },
       {
        "text": "A színkülönbségi jeleket: $R-Y$ és $B-Y$",
-       "why": "Ez akkor helyes, ha ezek viszik a színinformációt (a színes vevő ezekből és $Y$-ból állítja vissza az alapszíneket); fekete-fehérben épp ezek hiányoznak."
+       "why": "Ezek viszik a színinformációt (a színes vevő ezekből és $Y$-ból állítja vissza az alapszíneket); fekete-fehérben épp ezek hiányoznak."
       },
       {
        "text": "A metamer színeket: eltérő spektrumú, azonos színérzetű színeket",
-       "why": "Ez akkor helyes, ha ez a metamer színek fogalma (a 2024.06.14-i színes feladat része); a szürkeárnyalathoz nincs köze."
+       "why": "Ez a metamer színek fogalma (a 2024.06.14-i színes feladat része); a szürkeárnyalathoz nincs köze."
       }
      ]
     },
@@ -46,11 +46,11 @@
       },
       {
        "text": "Mindháromra $1$, ahogy a fehérre ($R=G=B=1$)",
-       "why": "Ez akkor helyes, ha ez a fehér: mindhárom alapszín teljes, $Y=0{,}3+0{,}59+0{,}11=1$."
+       "why": "Ez a fehér: mindhárom alapszín teljes, $Y=0{,}3+0{,}59+0{,}11=1$."
       },
       {
        "text": "Pirosra $0{,}7$, kékre $0{,}89$: ezek a színkülönbségi jelek",
-       "why": "Ez akkor helyes, ha tiszta pirosra $R-Y=0{,}7$, tiszta kékre $B-Y=0{,}89$; ezek színinformációt visznek, a szürkét csak $Y$ adja."
+       "why": "Tiszta pirosra $R-Y=0{,}7$, tiszta kékre $B-Y=0{,}89$; ezek színinformációt visznek, a szürkét csak $Y$ adja."
       }
      ]
     },
@@ -69,15 +69,18 @@
       },
       {
        "text": "$B-Y=0{,}89>R-Y=0{,}7$: a kék jele a nagyobb",
-       "why": "Ez akkor helyes, ha ezek a színkülönbségi jelek tiszta kékre és pirosra; a fekete-fehér kép ezeket nem mutatja."
+       "why": "Ezek a színkülönbségi jelek tiszta kékre és pirosra; a fekete-fehér kép ezeket nem mutatja."
       },
       {
        "text": "$Y_\\text{zöld}=0{,}59$: a játékvezető szürkéje",
-       "why": "Ez akkor helyes, ha ez a zöld játékvezető világossága, a következő rész: ő mindkét csapatnál világosabb."
+       "why": "Ez a zöld játékvezető világossága, a következő rész: ő mindkét csapatnál világosabb."
       }
      ]
     },
-    "explain": "Fekete-fehérben csak $Y$ látszik: a piros ($0{,}3$) kb. $2{,}7$-szer világosabb a kéknél ($0{,}11$), tehát **a világosabb mezben játszók a mieink**. A kéket ne gondold „erős” színnek: fekete-fehérben szinte fekete.\n\n**Jelölések:** $Y_\\text{piros}$ a tiszta piros világosságjele [–], $Y_\\text{kék}$ a tiszta kék világosságjele [–], $Y_\\text{zöld}$ a tiszta zöld világosságjele [–], $Y$ világosságjel [–], $R$ vörös alapszín-összetevő [–], $B$ kék alapszín-összetevő [–]"
+    "explain": "Fekete-fehérben csak $Y$ látszik: a piros ($0{,}3$) kb. $2{,}7$-szer világosabb a kéknél ($0{,}11$), tehát **a világosabb mezben játszók a mieink**. A kéket ne gondold „erős” színnek: fekete-fehérben szinte fekete.\n\n**Jelölések:** $Y_\\text{piros}$ a tiszta piros világosságjele [–], $Y_\\text{kék}$ a tiszta kék világosságjele [–], $Y_\\text{zöld}$ a tiszta zöld világosságjele [–], $Y$ világosságjel [–], $R$ vörös alapszín-összetevő [–], $B$ kék alapszín-összetevő [–]",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "s4_szam",
@@ -119,22 +122,22 @@
    },
    {
     "id": "s4",
-    "prompt": "Hova esik a zöld játékvezető és a sárga labda a szürkék sorában?",
+    "prompt": "Mi a négy szín sorrendje a szürkék között, a legsötétebbtől a legvilágosabbig?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Zöld $0{,}59$, sárga $0{,}3+0{,}59=0{,}89$: kék < piros < zöld < sárga",
+       "text": "Kék < piros < zöld < sárga",
        "correct": true
       },
       {
-       "text": "Sárgára $B-Y=-0{,}89$: a sárga színkülönbségi jele",
-       "why": "Ez akkor helyes, ha tiszta sárgánál ($R=G=1$, $B=0$) a $B-Y$ jel $-0{,}89$; ez színinformáció, a szürkét az $Y=0{,}89$ adja."
+       "text": "Kék < zöld < piros < sárga",
+       "why": "A zöld világosságjele $0{,}59$, a pirosé csak $0{,}3$, ezért a zöld a világosabb."
       },
       {
-       "text": "Sárgára $R-Y=G-Y=0{,}11$: a vörös és a zöld különbségi jel",
-       "why": "Ez akkor helyes, ha ezek a sárga $R-Y$ és $G-Y$ színkülönbségi jelei ($1-0{,}89$); a szürkeárnyalatot nem ezek adják."
+       "text": "Kék < piros < sárga < zöld",
+       "why": "A sárgában a teljes zöld mellett a piros is benne van: $0{,}89>0{,}59$, tehát a sárga a világosabb."
       }
      ]
     },
@@ -171,16 +174,16 @@
        "correct": true
       },
       {
-       "text": "$I=\\dfrac{p^2}{\\rho c}$",
-       "why": "Ez akkor helyes, ha ez a hangintenzitás a hangnyomásból (síkhullámra); ezért arányos az intenzitás a hangnyomás négyzetével."
+       "text": "$L=10\\lg\\dfrac{p}{p_0}$",
+       "why": "A $10\\lg$ teljesítményszerű mennyiséghez való. Az intenzitás a hangnyomás négyzetével arányos, ezért itt $20$ a szorzó."
       },
       {
        "text": "$L=10\\lg\\dfrac{I}{I_0}$",
-       "why": "Ez akkor helyes, ha ez az intenzitásszint: ugyanaz a dB-érték, de az $I$ intenzitásból (teljesítményszerű mennyiség, ezért 10 a szorzó), $I_0=10^{-12}\\,\\mathrm{W/m^2}$."
+       "why": "Ez az intenzitásszint: ugyanaz a dB-érték, de az $I$ intenzitásból (teljesítményszerű mennyiség, ezért 10 a szorzó), $I_0=10^{-12}\\,\\mathrm{W/m^2}$."
       }
      ]
     },
-    "explain": "A hangnyomás „feszültségszerű” mennyiség, a teljesítmény (intenzitás) a négyzetével arányos, ezért 20 a szorzó; intenzitásnál ugyanez $10\\lg(I/I_0)$.\n\n**Jelölések:** $L$ hangnyomásszint [dB SPL], $p$ hangnyomás (effektív érték) [Pa], $p_0$ vonatkoztatási hangnyomás, $20\\,\\mu\\mathrm{Pa}$ [Pa], $I$ hangintenzitás [W/m²], $I_0$ vonatkoztatási intenzitás, $10^{-12}$ [W/m²], $\\rho$ a levegő sűrűsége [kg/m³], $c$ hangsebesség [m/s]\n\n**Példa:** $p=2\\,\\mathrm{Pa}$: $L=20\\lg\\dfrac{2}{20\\cdot10^{-6}}=20\\lg10^5=100\\,\\mathrm{dB}$."
+    "explain": "A hangnyomás „feszültségszerű” mennyiség, a teljesítmény (intenzitás) a négyzetével arányos, ezért 20 a szorzó; intenzitásnál ugyanez $10\\lg(I/I_0)$.\n\n**Jelölések:** $L$ hangnyomásszint [dB SPL], $p$ hangnyomás (effektív érték) [Pa], $p_0$ vonatkoztatási hangnyomás, $20\\,\\mu\\mathrm{Pa}$ [Pa], $I$ hangintenzitás [W/m²], $I_0$ vonatkoztatási intenzitás, $10^{-12}$ [W/m²]\n\n**Példa:** $p=2\\,\\mathrm{Pa}$: $L=20\\lg\\dfrac{2}{20\\cdot10^{-6}}=20\\lg10^5=100\\,\\mathrm{dB}$."
    }
   ]
  },
@@ -208,11 +211,11 @@
       },
       {
        "text": "$10^{-12}\\,\\mathrm{W/m^2}$",
-       "why": "Ez akkor helyes, ha ez az $I_0$ vonatkoztatási intenzitás, az intenzitásszint 0 dB-je."
+       "why": "Ez az $I_0$ vonatkoztatási intenzitás, az intenzitásszint 0 dB-je."
       },
       {
        "text": "$20\\,\\mathrm{Pa}$",
-       "why": "Ez akkor helyes, ha ez a fájdalomküszöb hangnyomása, kb. 120 dB SPL."
+       "why": "Ez a fájdalomküszöb hangnyomása, kb. 120 dB SPL."
       }
      ]
     },
@@ -244,11 +247,11 @@
       },
       {
        "text": "Hányszor hangosabbnak halljuk a 40 phonos hangnál",
-       "why": "Ez akkor helyes, ha ez a sone (hangosság): $S=2^{(L_\\text{phon}-40)/10}$, +10 phon kétszeres hangosság."
+       "why": "Ez a sone (hangosság): $S=2^{(L_\\text{phon}-40)/10}$, +10 phon kétszeres hangosság."
       },
       {
        "text": "Hány dB-lel nagyobb a hangnyomás a 20 µPa-nál",
-       "why": "Ez akkor helyes, ha ez a hangnyomásszint (dB SPL), fizikai mérték, a fül érzékenységét nem veszi figyelembe."
+       "why": "Ez a hangnyomásszint (dB SPL), fizikai mérték, a fül érzékenységét nem veszi figyelembe."
       }
      ]
     },
@@ -280,11 +283,11 @@
       },
       {
        "text": "40 phon",
-       "why": "Ez akkor helyes, ha ez az 1 sone hangosságú hang: a sone-skála ehhez viszonyít."
+       "why": "Ez az 1 sone hangosságú hang: a sone-skála ehhez viszonyít."
       },
       {
        "text": "60 phon",
-       "why": "Ez akkor helyes, ha ennyi az 1 kHz-es, $1000\\,p_0$ hangnyomású hang: $20\\lg1000=60$ dB SPL."
+       "why": "Ennyi az 1 kHz-es, $1000\\,p_0$ hangnyomású hang: $20\\lg1000=60$ dB SPL."
       }
      ]
     },
@@ -294,7 +297,7 @@
  },
  {
   "id": "ik-q-kv10-005",
-  "title": "Mennyit változik szabad térben a hangnyomásszint, ha kétszer messzebb megyünk a pontforrás",
+  "title": "Mennyit változik szabad térben a hangnyomásszint, ha kétszer messzebb megyünk a pontforrástól?",
   "unit": "u08-hang-kep",
   "tipus": "kartya",
   "tema": [
@@ -316,11 +319,11 @@
       },
       {
        "text": "Kb. $20\\,\\mathrm{dB}$-lel csökken",
-       "why": "Ez akkor helyes, ha ennyit csökken tízszeres távolságnál: $20\\lg10=20\\,\\mathrm{dB}$."
+       "why": "Ennyit csökken tízszeres távolságnál: $20\\lg10=20\\,\\mathrm{dB}$."
       },
       {
        "text": "Kb. $3\\,\\mathrm{dB}$-lel csökken",
-       "why": "Ez akkor helyes, ha ennyit csökken, ha a teljesítmény (intenzitás) a felére esik, pl. két egyforma forrásból egyet kikapcsolunk."
+       "why": "Ennyit csökken, ha a teljesítmény (intenzitás) a felére esik, pl. két egyforma forrásból egyet kikapcsolunk."
       }
      ]
     },
@@ -353,11 +356,11 @@
       },
       {
        "text": "Kb. $6\\,\\mathrm{dB}$-lel",
-       "why": "Ez akkor helyes, ha ennyi a kétszeres hangnyomás szintnövekedése ($20\\lg2$), pl. fele akkora távolságban a pontforrástól."
+       "why": "Ennyi a kétszeres hangnyomás szintnövekedése ($20\\lg2$), pl. fele akkora távolságban a pontforrástól."
       },
       {
        "text": "Kb. $10\\,\\mathrm{dB}$-lel",
-       "why": "Ez akkor helyes, ha ennyi a tízszeres intenzitás, pl. tíz egyforma, független forrás együtt."
+       "why": "Ennyi a tízszeres intenzitás, pl. tíz egyforma, független forrás együtt."
       }
      ]
     },
@@ -389,11 +392,11 @@
       },
       {
        "text": "Kb. $90\\,\\mathrm{dB}$",
-       "why": "Ez akkor helyes, ha e fölött tartósan hallgatva már halláskárosító a zaj."
+       "why": "E fölött tartósan hallgatva már halláskárosító a zaj."
       },
       {
        "text": "Kb. $60\\,\\mathrm{dB}$",
-       "why": "Ez akkor helyes, ha ennyi a beszélgetés szintje (60–70 dB)."
+       "why": "Ennyi a beszélgetés szintje (60–70 dB)."
       }
      ]
     },
@@ -424,16 +427,16 @@
        "correct": true
       },
       {
-       "text": "$C_b=B-Y$",
-       "why": "Ez akkor helyes, ha ez a kék színkülönbségi jel."
+       "text": "$Y=0{,}59R+0{,}3G+0{,}11B$",
+       "why": "Felcserélt súlyok: a szem a zöldre a legérzékenyebb, ezért a zöldé a $0{,}59$."
       },
       {
-       "text": "$C_r=R-Y$",
-       "why": "Ez akkor helyes, ha ez a vörös színkülönbségi jel."
+       "text": "$Y=\\dfrac{R+G+B}{3}$",
+       "why": "A szem a három alapszínre nem egyformán érzékeny, ezért a súlyok nem egyenlők."
       }
      ]
     },
-    "explain": "A súlyok a szem érzékenységét követik: a zöld a legvilágosabb, a kék a legsötétebb; összegük 1, így fehérre $Y=1$.\n\n**Jelölések:** $Y$ világosságjel [–], $R$ vörös összetevő, 0…1 [–], $G$ zöld összetevő, 0…1 [–], $B$ kék összetevő, 0…1 [–], $C_b$ kék színkülönbségi jel [–], $C_r$ vörös színkülönbségi jel [–]\n\n**Példa:** sárga ($R=G=1$, $B=0$): $Y=0{,}3\\cdot1+0{,}59\\cdot1+0{,}11\\cdot0=0{,}89$."
+    "explain": "A súlyok a szem érzékenységét követik: a zöld a legvilágosabb, a kék a legsötétebb; összegük 1, így fehérre $Y=1$.\n\n**Jelölések:** $Y$ világosságjel [–], $R$ vörös összetevő, 0…1 [–], $G$ zöld összetevő, 0…1 [–], $B$ kék összetevő, 0…1 [–]\n\n**Példa:** sárga ($R=G=1$, $B=0$): $Y=0{,}3\\cdot1+0{,}59\\cdot1+0{,}11\\cdot0=0{,}89$."
    }
   ]
  },
@@ -460,16 +463,16 @@
        "correct": true
       },
       {
-       "text": "$R=Y+C_r$ és $G=\\dfrac{Y-0{,}3R-0{,}11B}{0{,}59}$",
-       "why": "Ez akkor helyes, ha Így állítja vissza a vevő az RGB-t a vett jelekből."
+       "text": "$C_b=B-G$ és $C_r=R-G$",
+       "why": "A viszonyítás alapja a világosságjel, nem a zöld összetevő."
       },
       {
-       "text": "$M=L+R$ és $S=L-R$",
-       "why": "Ez akkor helyes, ha ez az FM-sztereó összeg- és különbségi jele (11. téma)."
+       "text": "$C_b=B+Y$ és $C_r=R+Y$",
+       "why": "Ezek összegek, fehérre és szürkére nem lennének nullák."
       }
      ]
     },
-    "explain": "A világosságot $Y$ viszi, a színt a két különbségi jel; fehérre és szürkére mindkettő 0.\n\n**Jelölések:** $C_b$ kék színkülönbségi jel [–], $B$ kék összetevő [–], $Y$ világosságjel [–], $C_r$ vörös színkülönbségi jel [–], $R$ vörös összetevő [–]; az FM-sztereó opcióban a jobb csatorna jele, $G$ zöld összetevő [–], $M$ FM-sztereó összegjel (mono), $L+R$ [–], $L$ FM-sztereó bal csatorna jele [–], $S$ FM-sztereó különbségi jel, $L-R$ [–]"
+    "explain": "A világosságot $Y$ viszi, a színt a két különbségi jel; fehérre és szürkére mindkettő 0.\n\n**Jelölések:** $C_b$ kék színkülönbségi jel [–], $B$ kék összetevő [–], $Y$ világosságjel [–], $C_r$ vörös színkülönbségi jel [–], $R$ vörös összetevő [–], $G$ zöld összetevő [–]"
    }
   ]
  },
@@ -497,11 +500,11 @@
       },
       {
        "text": "Váltott soros képnél elég 25 teljes kép/s sávja",
-       "why": "Ez akkor helyes, ha ez a váltott soros (interlace) letapogatás előnye."
+       "why": "Ez a váltott soros (interlace) letapogatás előnye."
       },
       {
        "text": "Az elfedett hangösszetevőt nem kell átvinni",
-       "why": "Ez akkor helyes, ha erre épül a hangtömörítés (MP3, AAC)."
+       "why": "Erre épül a hangtömörítés (MP3, AAC)."
       }
      ]
     },
@@ -532,16 +535,16 @@
        "correct": true
       },
       {
-       "text": "Az $Y$ jel a világosságot, a $C_b$, $C_r$ a színt",
-       "why": "Ez akkor helyes, ha ez a színes TV jelfelosztása: ezek a jelek, nem a szem érzékelői."
+       "text": "A pálcikák a színt, a csapok a világosságot",
+       "why": "Fordítva: a pálcikák színvakok, a színt a csapok érzékelik."
       },
       {
-       "text": "Az $M$ jel a monót, az $S$ jel a sztereó különbséget",
-       "why": "Ez akkor helyes, ha ez az FM-sztereó jelfelosztása (11. téma)."
+       "text": "Mindkettő a színt, csak más hullámhossztartományban",
+       "why": "A pálcikák színvakok. A különböző tartományokat a háromféle csap érzékeli."
       }
      ]
     },
-    "explain": "A pálcikák sötétben is működnek, de színvakok; a csapok világosban adják a színlátást (a nappali érzékenység csúcsa 555 nm, zöld).\n\n**Jelölések:** $Y$ világosságjel [–], $C_b$ kék színkülönbségi jel [–], $C_r$ vörös színkülönbségi jel [–], $M$ FM-sztereó összegjel (mono) [–], $S$ FM-sztereó különbségi jel [–]"
+    "explain": "A pálcikák sötétben is működnek, de színvakok; a csapok világosban adják a színlátást (a nappali érzékenység csúcsa 555 nm, zöld)."
    }
   ]
  },
@@ -569,11 +572,11 @@
       },
       {
        "text": "Egy erős hang után kb. 100 ms-ig a halk hangokat nem halljuk",
-       "why": "Ez akkor helyes, ha ez az időbeli utóelfedés (az előelfedés 5–20 ms)."
+       "why": "Ez az időbeli utóelfedés (az előelfedés 5–20 ms)."
       },
       {
        "text": "Más frekvencián más szint kell az egyforma hangossághoz",
-       "why": "Ez akkor helyes, ha ezt írják le az izofon (azonos hangosságú) görbék, erre épül a phon."
+       "why": "Ezt írják le az izofon (azonos hangosságú) görbék, erre épül a phon."
       }
      ]
     },
@@ -605,11 +608,11 @@
       },
       {
        "text": "A harmadik színkülönbségi jelet nem kell átvinni",
-       "why": "Ez akkor helyes, ha ez a színes TV-ben igaz, mert a $G-Y$ a másik két színkülönbségi jelből kiszámolható."
+       "why": "Ez a színes TV-ben igaz, mert a $G-Y$ a másik két színkülönbségi jelből kiszámolható."
       },
       {
        "text": "A fehér és a szürke képpontra nincs színjel",
-       "why": "Ez akkor helyes, ha ez a színkülönbségi jelek tulajdonsága: ha $R=G=B$, akkor $C_b=C_r=0$."
+       "why": "Ez a színkülönbségi jelek tulajdonsága: ha $R=G=B$, akkor $C_b=C_r=0$."
       }
      ]
     },
@@ -641,16 +644,16 @@
        "correct": true
       },
       {
-       "text": "$c\\approx331{,}5+0{,}6\\,\\vartheta$",
-       "why": "Ez akkor helyes, ha ez a hangsebesség a levegőben a hőmérséklet függvényében [m/s]."
+       "text": "$T_{60}=0{,}161\\,\\dfrac{A}{V}$",
+       "why": "Fordított arány: eszerint a nagyobb terem rövidebben zengene."
       },
       {
-       "text": "$I=\\dfrac{p^2}{\\rho c}$",
-       "why": "Ez akkor helyes, ha ez a hangintenzitás a hangnyomásból."
+       "text": "$T_{60}=0{,}161\\,V A$",
+       "why": "Eszerint a több elnyelő felület hosszabb zengést adna, pedig rövidíti."
       }
      ]
     },
-    "explain": "Ennyi idő alatt csökken a hang 60 dB-lel a forrás elhallgatása után: nagyobb terem hosszabban, több elnyelő felület rövidebben zeng.\n\n**Jelölések:** $T_{60}$ utózengési idő (60 dB-es csökkenésig) [s], $V$ a terem térfogata [m³], $A$ egyenértékű elnyelési felület, $\\sum\\alpha_iS_i$ [m²], $c$ hangsebesség a levegőben [m/s], $\\vartheta$ a levegő hőmérséklete [°C], $I$ hangintenzitás [W/m²], $p$ hangnyomás (effektív érték) [Pa], $\\rho$ a levegő sűrűsége [kg/m³]\n\n**Példa:** $V=500\\,\\mathrm{m^3}$, $A=80\\,\\mathrm{m^2}$: $T_{60}=0{,}161\\cdot\\dfrac{500}{80}\\approx1{,}01\\,\\mathrm{s}$."
+    "explain": "Ennyi idő alatt csökken a hang 60 dB-lel a forrás elhallgatása után: nagyobb terem hosszabban, több elnyelő felület rövidebben zeng.\n\n**Jelölések:** $T_{60}$ utózengési idő (60 dB-es csökkenésig) [s], $V$ a terem térfogata [m³], $A$ egyenértékű elnyelési felület, $\\sum\\alpha_iS_i$ [m²]\n\n**Példa:** $V=500\\,\\mathrm{m^3}$, $A=80\\,\\mathrm{m^2}$: $T_{60}=0{,}161\\cdot\\dfrac{500}{80}\\approx1{,}01\\,\\mathrm{s}$."
    }
   ]
  },
@@ -678,11 +681,11 @@
       },
       {
        "text": "A hangnyomás szintje a $20\\,\\mu\\mathrm{Pa}$-hoz viszonyítva, dB-ben",
-       "why": "Ez akkor helyes, ha ez a hangnyomásszint (dB SPL), $20\\lg(p/p_0)$; nem veszi figyelembe a fül frekvenciafüggését."
+       "why": "Ez a hangnyomásszint (dB SPL), $20\\lg(p/p_0)$; nem veszi figyelembe a fül frekvenciafüggését."
       },
       {
        "text": "A hangosság egysége, amely +10 phononként duplázódik",
-       "why": "Ez akkor helyes, ha ez a sone: $S=2^{(L_\\text{phon}-40)/10}$, a hangosság arányskálája."
+       "why": "Ez a sone: $S=2^{(L_\\text{phon}-40)/10}$, a hangosság arányskálája."
       }
      ]
     },
@@ -714,11 +717,11 @@
       },
       {
        "text": "A szem érzékenységét a hullámhossz szerint mutató görbe",
-       "why": "Ez akkor helyes, ha ez a szem érzékenységi görbéje: nappal $555\\,\\mathrm{nm}$-en (zöld) a csúcsa."
+       "why": "Ez a szem érzékenységi görbéje: nappal $555\\,\\mathrm{nm}$-en (zöld) a csúcsa."
       },
       {
        "text": "A mérőben a fül frekvenciafüggését követő súlyozás",
-       "why": "Ez akkor helyes, ha ez az A-súlyozás: $2\\ldots4\\,\\mathrm{kHz}$ körül a legnagyobb, $100\\,\\mathrm{Hz}$-en kb. $-20\\,\\mathrm{dB}$."
+       "why": "Ez az A-súlyozás: $2\\ldots4\\,\\mathrm{kHz}$ körül a legnagyobb, $100\\,\\mathrm{Hz}$-en kb. $-20\\,\\mathrm{dB}$."
       }
      ]
     },
@@ -749,12 +752,12 @@
        "correct": true
       },
       {
-       "text": "$555\\,\\mathrm{nm}$ körül",
-       "why": "Ez akkor helyes, ha ez a szem nappali érzékenységi csúcsa (zöld fény)."
+       "text": "$100\\ldots300\\,\\mathrm{Hz}$ körül",
+       "why": "Mély hangokra a fül kevésbé érzékeny, halkan ezért kell a loudness kiemelése."
       },
       {
        "text": "$300\\ldots3400\\,\\mathrm{Hz}$ között",
-       "why": "Ez akkor helyes, ha ez a telefonos beszédsáv: ennyi elég az érthetőséghez."
+       "why": "Ez a telefonos beszédsáv: ennyi elég az érthetőséghez."
       }
      ]
     },
@@ -787,11 +790,11 @@
       },
       {
        "text": "Nem kódolja az elfedett részt, mert azt úgysem halljuk",
-       "why": "Ez akkor helyes, ha ezt a hangtömörítő (MP3, AAC) teszi, az elfedésre építve."
+       "why": "Ezt a hangtömörítő (MP3, AAC) teszi, az elfedésre építve."
       },
       {
        "text": "Szünetben nem ad, és a vevő komfortzajt kelt helyette",
-       "why": "Ez akkor helyes, ha ez a hangaktivitás-érzékelés (VAD) GSM-ben és VoIP-ban."
+       "why": "Ez a hangaktivitás-érzékelés (VAD) GSM-ben és VoIP-ban."
       }
      ]
     },
@@ -823,11 +826,11 @@
       },
       {
        "text": "Egy erős hang után kb. $100\\,\\mathrm{ms}$-ig a halk hangok elvesznek",
-       "why": "Ez akkor helyes, ha ez az időbeli utóelfedés (előelfedés: $5\\ldots20\\,\\mathrm{ms}$-mal előtte)."
+       "why": "Ez az időbeli utóelfedés (előelfedés: $5\\ldots20\\,\\mathrm{ms}$-mal előtte)."
       },
       {
        "text": "Halkan a fül a mély hangokra még kevésbé érzékeny",
-       "why": "Ez akkor helyes, ha ez az izofonok halk szinten meredekebb alakja, ezért kell a loudness."
+       "why": "Ez az izofonok halk szinten meredekebb alakja, ezért kell a loudness."
       }
      ]
     },
@@ -859,11 +862,11 @@
       },
       {
        "text": "A halk mély hangok gyengébb hallására: ezt kompenzálja a loudness",
-       "why": "Ez akkor helyes, ha ez az izofonok halk szinten meredekebb alakja, a loudness-kapcsoló ezt kompenzálja."
+       "why": "Ez az izofonok halk szinten meredekebb alakja, a loudness-kapcsoló ezt kompenzálja."
       },
       {
        "text": "A beszéd jósolhatóságára: ezért elég $13\\,\\mathrm{kbit/s}$ a GSM-ben",
-       "why": "Ez akkor helyes, ha a GSM beszédkódolója erre épít: $20\\,\\mathrm{ms}$-onként $260$ bit a $64\\,\\mathrm{kbit/s}$-os PCM helyett."
+       "why": "A GSM beszédkódolója erre épít: $20\\,\\mathrm{ms}$-onként $260$ bit a $64\\,\\mathrm{kbit/s}$-os PCM helyett."
       }
      ]
     },
@@ -895,11 +898,11 @@
       },
       {
        "text": "A színt, háromféle tartományban, világosban",
-       "why": "Ez akkor helyes, ha ezt a csapok teszik: vörös, zöld és kék tartományú csapok vannak."
+       "why": "Ezt a csapok teszik: vörös, zöld és kék tartományú csapok vannak."
       },
       {
        "text": "A nappali fényt, $555\\,\\mathrm{nm}$-es (zöld) csúccsal",
-       "why": "Ez akkor helyes, ha ez a szem nappali érzékenysége; sötétben a csúcs a kék felé tolódik."
+       "why": "Ez a szem nappali érzékenysége; sötétben a csúcs a kék felé tolódik."
       }
      ]
     },
@@ -931,11 +934,11 @@
       },
       {
        "text": "Mert a három színkülönbségi jel súlyozott összege nulla",
-       "why": "Ez akkor helyes, ha ezért elég a TV-ben két színkülönbségi jelet átvinni, a harmadik kiszámolható."
+       "why": "Ezért elég a TV-ben két színkülönbségi jelet átvinni, a harmadik kiszámolható."
       },
       {
        "text": "Mert a pálcikák színt nem látnak, csak világosságot",
-       "why": "Ez akkor helyes, ha ezért látunk sötétben mindent szürkének."
+       "why": "Ezért látunk sötétben mindent szürkének."
       }
      ]
     },
@@ -967,11 +970,11 @@
       },
       {
        "text": "Színek, amelyek a két színkülönbségi jel cseréjénél sem változnak",
-       "why": "Ez akkor helyes, ha ezek azok a színek, amelyekre $R=B$ (szürkék, zöldek, bíborok): a $C_b$–$C_r$ cserénél változatlanok."
+       "why": "Ezek azok a színek, amelyekre $R=B$ (szürkék, zöldek, bíborok): a $C_b$–$C_r$ cserénél változatlanok."
       },
       {
        "text": "Az alapszínek, amelyek keveréke bármely színt utánozza",
-       "why": "Ez akkor helyes, ha ezek az $R$, $G$, $B$ alapszínek, a három csapfajtához igazítva."
+       "why": "Ezek az $R$, $G$, $B$ alapszínek, a három csapfajtához igazítva."
       }
      ]
     },
@@ -1003,11 +1006,11 @@
       },
       {
        "text": "$50\\ldots60$ képváltás/s",
-       "why": "Ez akkor helyes, ha ez a villogásmentesség határa (fúziós frekvencia): ennél gyorsabb képváltás nem villog."
+       "why": "Ez a villogásmentesség határa (fúziós frekvencia): ennél gyorsabb képváltás nem villog."
       },
       {
        "text": "$25$ teljes kép/s",
-       "why": "Ez akkor helyes, ha ennyi teljes kép megy a váltott soros TV-ben ($50$ félkép/s)."
+       "why": "Ennyi teljes kép megy a váltott soros TV-ben ($50$ félkép/s)."
       }
      ]
     },
@@ -1039,11 +1042,11 @@
       },
       {
        "text": "Két színkülönbségi jel elég, a harmadik kiszámolható",
-       "why": "Ez akkor helyes, ha ez abból következik, hogy a színkülönbségi jelek súlyozott összege nulla; a letapogatáshoz nincs köze."
+       "why": "Ez abból következik, hogy a színkülönbségi jelek súlyozott összege nulla; a letapogatáshoz nincs köze."
       },
       {
        "text": "Szünetben nem ad, így sávot és energiát spórol",
-       "why": "Ez akkor helyes, ha ez a hangaktivitás-érzékelés (VAD) GSM-ben és VoIP-ban."
+       "why": "Ez a hangaktivitás-érzékelés (VAD) GSM-ben és VoIP-ban."
       }
      ]
     },
@@ -1074,16 +1077,16 @@
        "correct": true
       },
       {
-       "text": "$C_b=B-Y$",
-       "why": "Ez akkor helyes, ha ez a kék színkülönbségi jel ($C_b$); a TV ezt és az $R-Y$-t viszi át."
+       "text": "$Y=0{,}59R+0{,}3G+0{,}11B$",
+       "why": "Felcserélt súlyok: a szem a zöldre a legérzékenyebb, ezért a zöldé a $0{,}59$."
       },
       {
-       "text": "$v=\\dfrac{R-Y}{1{,}14}$",
-       "why": "Ez akkor helyes, ha ez a $v$ színjel a Yuv-rendszerben (a párja $u=(B-Y)/2{,}03$)."
+       "text": "$Y=\\dfrac{R+G+B}{3}$",
+       "why": "A szem a három alapszínre nem egyformán érzékeny, ezért a súlyok nem egyenlők."
       }
      ]
     },
-    "explain": "Az együtthatók a szem érzékenységét követik: a zöld a legvilágosabb, a kék a legsötétebb, összegük $1$, így fehérre $Y=1$.\n\n**Jelölések:** $R$ vörös színösszetevő, $G$ zöld színösszetevő, $B$ kék színösszetevő, $Y$ világosságjel [–], $C_b$ kék színkülönbségi jel [–], $v$ a Yuv-rendszer vörös színjele [–], $u$ a Yuv-rendszer kék színjele [–]\n\n**Példa:** $R=0{,}5$, $G=0{,}5$, $B=1$: $0{,}3\\cdot0{,}5+0{,}59\\cdot0{,}5+0{,}11\\cdot1=0{,}655$."
+    "explain": "Az együtthatók a szem érzékenységét követik: a zöld a legvilágosabb, a kék a legsötétebb, összegük $1$, így fehérre $Y=1$.\n\n**Jelölések:** $R$ vörös színösszetevő, $G$ zöld színösszetevő, $B$ kék színösszetevő, $Y$ világosságjel [–]\n\n**Példa:** $R=0{,}5$, $G=0{,}5$, $B=1$: $0{,}3\\cdot0{,}5+0{,}59\\cdot0{,}5+0{,}11\\cdot1=0{,}655$."
    }
   ]
  },
@@ -1111,11 +1114,11 @@
       },
       {
        "text": "Mert háromféle csap van, így a szem három ingert mér",
-       "why": "Ez akkor helyes, ha ezért elég három alapszín ($R$, $G$, $B$) a színes képhez."
+       "why": "Ezért elég három alapszín ($R$, $G$, $B$) a színes képhez."
       },
       {
        "text": "Mert a pálcikák sötétben színt nem látnak",
-       "why": "Ez akkor helyes, ha ezért látunk sötétben mindent szürkének."
+       "why": "Ezért látunk sötétben mindent szürkének."
       }
      ]
     },
@@ -1147,11 +1150,11 @@
       },
       {
        "text": "$2\\ldots4\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha itt a legérzékenyebb a fül (az izofonok völgye)."
+       "why": "Itt a legérzékenyebb a fül (az izofonok völgye)."
       },
       {
-       "text": "$890\\ldots915\\,\\mathrm{MHz}$",
-       "why": "Ez akkor helyes, ha ez a GSM 900 felfelé irányú (uplink) sávja, $200\\,\\mathrm{kHz}$-es vivőkre osztva."
+       "text": "$20\\,\\mathrm{Hz}\\ldots20\\,\\mathrm{kHz}$",
+       "why": "Ez a teljes hallható tartomány. A beszéd érthetőségéhez ennél jóval kisebb sáv is elég."
       }
      ]
     },
@@ -1183,11 +1186,11 @@
       },
       {
        "text": "Hallás: a fül $2\\ldots4\\,\\mathrm{kHz}$ körül a legérzékenyebb",
-       "why": "Ez akkor helyes, ha ez az izofonok völgye; a beszéd érthetőségéhez fontos tartomány, nem a mintavétel oka."
+       "why": "Ez az izofonok völgye; a beszéd érthetőségéhez fontos tartomány, nem a mintavétel oka."
       },
       {
        "text": "PCM: $8$ bit/minta, ebből lesz a $64\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a már adott $8\\,\\mathrm{kHz}$-hez a mintánkénti bitszám adja a bitsebességet ($R_b=f_s\\cdot b$)."
+       "why": "Ez a következő lépés: a már adott $8\\,\\mathrm{kHz}$-hez a mintánkénti bitszám adja a bitsebességet ($R_b=f_s\\cdot b$)."
       }
      ]
     },
@@ -1219,11 +1222,11 @@
       },
       {
        "text": "$1\\,\\mathrm{kHz}$-es szinusz, a phon viszonyítási hangja",
-       "why": "Ez akkor helyes, ha ez a phon referenciája: egy hang annyi phon, ahány dB-es az egyforma hangos $1\\,\\mathrm{kHz}$-es szinusz."
+       "why": "Ez a phon referenciája: egy hang annyi phon, ahány dB-es az egyforma hangos $1\\,\\mathrm{kHz}$-es szinusz."
       },
       {
        "text": "$20\\,\\mathrm{Pa}$, a fájdalomküszöb ($120\\,\\mathrm{dB}$)",
-       "why": "Ez akkor helyes, ha ez a fájdalomküszöb hangnyomása: $20\\lg\\dfrac{20\\,\\mathrm{Pa}}{20\\,\\mu\\mathrm{Pa}}=120\\,\\mathrm{dB}$."
+       "why": "Ez a fájdalomküszöb hangnyomása: $20\\lg\\dfrac{20\\,\\mathrm{Pa}}{20\\,\\mu\\mathrm{Pa}}=120\\,\\mathrm{dB}$."
       }
      ]
     },
@@ -1256,15 +1259,15 @@
       },
       {
        "text": "$L_p=20\\lg\\dfrac{p}{p_0}$",
-       "why": "Ez akkor helyes, ha ezzel a hangnyomásból számolsz: a nyomás négyzete arányos az intenzitással, ezért $20\\lg$."
+       "why": "Ezzel a hangnyomásból számolsz: a nyomás négyzete arányos az intenzitással, ezért $20\\lg$."
       },
       {
-       "text": "$S=2^{(L_\\text{phon}-40)/10}$",
-       "why": "Ez akkor helyes, ha ez a hangosság sone-ban a hangosságszintből (phon)."
+       "text": "$L_I=20\\lg\\dfrac{I}{I_0}$",
+       "why": "A $20\\lg$ a hangnyomáshoz való. Az intenzitás teljesítményjellegű, ehhez $10\\lg$ kell."
       }
      ]
     },
-    "explain": "Az intenzitás teljesítményjellegű, ezért $10\\lg$. Az intenzitás $100$-szorosa $+20\\,\\mathrm{dB}$, a hangnyomás $100$-szorosa $+40\\,\\mathrm{dB}$: mindig nézd meg, melyik adott.\n\n**Jelölések:** $I$ hangintenzitás [W/m²], $I_0$ vonatkoztatási intenzitás, $10^{-12}\\,\\mathrm{W/m^2}$, $p$ hangnyomás (effektív érték) [Pa], $p_0$ vonatkoztatási hangnyomás, $20\\,\\mu\\mathrm{Pa}$ [Pa], $L_\\text{phon}$ hangosságszint [phon], $L_I$ intenzitásszint [dB], $L_p$ hangnyomásszint [dB SPL], $S$ hangosság [sone]"
+    "explain": "Az intenzitás teljesítményjellegű, ezért $10\\lg$. Az intenzitás $100$-szorosa $+20\\,\\mathrm{dB}$, a hangnyomás $100$-szorosa $+40\\,\\mathrm{dB}$: mindig nézd meg, melyik adott.\n\n**Jelölések:** $I$ hangintenzitás [W/m²], $I_0$ vonatkoztatási intenzitás, $10^{-12}\\,\\mathrm{W/m^2}$, $p$ hangnyomás (effektív érték) [Pa], $p_0$ vonatkoztatási hangnyomás, $20\\,\\mu\\mathrm{Pa}$ [Pa], $L_I$ intenzitásszint [dB], $L_p$ hangnyomásszint [dB SPL]"
    }
   ]
  },
@@ -1291,16 +1294,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta L=20\\lg\\dfrac{r_2}{r_1}$",
-       "why": "Ez akkor helyes, ha ennyivel csökken a szint, ha pontforrástól $r_1$ helyett $r_2$ távolságra mész (szabad térben)."
+       "text": "$L_\\text{össz}=\\sum_iL_i$",
+       "why": "A dB-értékek nem adhatók össze: $252\\,\\mathrm{dB}$ jönne ki."
       },
       {
-       "text": "$\\dfrac{P_2}{P_1}=10^{\\Delta L/10}$",
-       "why": "Ez akkor helyes, ha ez a teljesítményarány egy $\\Delta L$ szintkülönbséghez."
+       "text": "$L_\\text{össz}=20\\lg\\sum_i10^{L_i/20}$",
+       "why": "Ez a hangnyomásokat adja össze, ami csak azonos fázisú, összefüggő forrásoknál igaz. Független forrásoknál a teljesítmények adódnak össze."
       }
      ]
     },
-    "explain": "Független (inkoherens) forrásoknál a teljesítmények adódnak össze, nem a dB-k. Minden szintet visszaváltasz arányra, összeadod, és újra dB-be váltod: itt $10\\lg\\bigl(10^{8{,}2}+2\\cdot10^{8{,}5}\\bigr)\\approx89\\,\\mathrm{dB}$.\n\n**Jelölések:** $L_i$ az $i$-edik forrás szintje [dB], $r_2$ az új távolság a pontforrástól [m], $r_1$ az eredeti távolság a pontforrástól [m], $\\Delta L$ szintkülönbség [dB], $L_\\text{össz}$ a független források együttes szintje [dB], $P_2$ a nagyobb szinthez tartozó teljesítmény [W], $P_1$ a kisebb szinthez tartozó teljesítmény [W]"
+    "explain": "Független (inkoherens) forrásoknál a teljesítmények adódnak össze, nem a dB-k. Minden szintet visszaváltasz arányra, összeadod, és újra dB-be váltod: itt $10\\lg\\bigl(10^{8{,}2}+2\\cdot10^{8{,}5}\\bigr)\\approx89\\,\\mathrm{dB}$.\n\n**Jelölések:** $L_i$ az $i$-edik forrás szintje [dB], $L_\\text{össz}$ a független források együttes szintje [dB]"
    }
   ]
  },
@@ -1328,16 +1331,16 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{p_2}{p_1}=10^{\\Delta L/20}$",
-       "why": "Ez akkor helyes, ha ez a hangnyomás (feszültség) aránya ugyanehhez a szintkülönbséghez."
+       "text": "$\\dfrac{P_2}{P_1}=\\dfrac{\\Delta L}{10}$",
+       "why": "Ez csak a teljesítményarány tízes alapú logaritmusa. Az arányhoz még hatványozni kell."
       },
       {
-       "text": "$L_\\text{össz}=10\\lg\\sum_i10^{L_i/10}$",
-       "why": "Ez akkor helyes, ha ez több független forrás együttes szintje."
+       "text": "$\\dfrac{P_2}{P_1}=10^{\\Delta L/20}$",
+       "why": "A $20$-as osztó a hangnyomások arányát adja. Teljesítménynél $10$ az osztó."
       }
      ]
     },
-    "explain": "A szint a teljesítmény $10\\lg$-a, ezért visszafelé $10^{\\Delta L/10}$: $\\Delta L=120-93=27\\,\\mathrm{dB}$-hez $10^{2{,}7}\\approx501$-szeres, azaz kb. $501\\,\\mathrm{W}$.\n\n**Jelölések:** $\\Delta L$ a szintkülönbség, itt $120-93=27\\,\\mathrm{dB}$, $L_i$ az $i$-edik forrás szintje [dB], $P_2$ a nagyobb szinthez szükséges teljesítmény [W], $P_1$ a kiinduló teljesítmény [W], $p_2$ a nagyobb szinthez tartozó hangnyomás [Pa], $p_1$ a kiinduló hangnyomás [Pa], $L_\\text{össz}$ a független források együttes szintje [dB]"
+    "explain": "A szint a teljesítmény $10\\lg$-a, ezért visszafelé $10^{\\Delta L/10}$: $\\Delta L=120-93=27\\,\\mathrm{dB}$-hez $10^{2{,}7}\\approx501$-szeres, azaz kb. $501\\,\\mathrm{W}$.\n\n**Jelölések:** $\\Delta L$ a szintkülönbség, itt $120-93=27\\,\\mathrm{dB}$, $P_2$ a nagyobb szinthez szükséges teljesítmény [W], $P_1$ a kiinduló teljesítmény [W]"
    }
   ]
  },
@@ -1364,12 +1367,12 @@
        "correct": true
       },
       {
-       "text": "$B=Y+C_b$",
-       "why": "Ez akkor helyes, ha ez a kék színjel: $C_b=B-Y$, tehát $B=Y+C_b$."
+       "text": "$G=Y-0{,}3R-0{,}11B$",
+       "why": "Ez még $0{,}59\\,G$. A zöld súlyával osztani is kell."
       },
       {
-       "text": "$R=Y+C_r$",
-       "why": "Ez akkor helyes, ha ez a vörös színjel: $C_r=R-Y$, tehát $R=Y+C_r$."
+       "text": "$G=Y-R-B$",
+       "why": "Kimaradtak a súlyok: az $Y$-ban a vörös $0{,}3$, a kék $0{,}11$, a zöld $0{,}59$ súllyal szerepel."
       }
      ]
     },

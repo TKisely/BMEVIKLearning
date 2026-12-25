@@ -23,11 +23,11 @@
       },
       {
        "text": "A társcsatornás távolsággal: $D=R\\sqrt{3N}$",
-       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák távolsága; a zavarhoz kell, a kapacitáshoz nem."
+       "why": "Ez az azonos vivőt használó cellák távolsága; a zavarhoz kell, a kapacitáshoz nem."
       },
       {
        "text": "A cellánkénti csatornaszámmal: $\\lfloor K\\cdot8/N\\rfloor$",
-       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma; ehhez előbb kell a vivőszám."
+       "why": "Ez egy cella átlagos csatornaszáma; ehhez előbb kell a vivőszám."
       }
      ]
     },
@@ -46,11 +46,11 @@
       },
       {
        "text": "$\\lfloor K\\cdot8/N\\rfloor$ beszélgetés egy cellában",
-       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma: a klaszter kapacitását osztod szét az $N$ cella között."
+       "why": "Ez egy cella átlagos csatornaszáma: a klaszter kapacitását osztod szét az $N$ cella között."
       },
       {
        "text": "$K/3$ vivő egy szolgáltatónál",
-       "why": "Ez akkor helyes, ha ez a szolgáltatónkénti vivőszám, ha három szolgáltató egyenlően osztozik."
+       "why": "Ez a szolgáltatónkénti vivőszám, ha három szolgáltató egyenlően osztozik."
       }
      ]
     },
@@ -69,11 +69,11 @@
       },
       {
        "text": "A társcsatornás távolsághoz: $D=R\\sqrt{3N}$",
-       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák távolsága, a társcsatornás zavar becsléséhez kell."
+       "why": "Ez az azonos vivőt használó cellák távolsága, a társcsatornás zavar becsléséhez kell."
       },
       {
        "text": "A zavaró cellák számához: első gyűrűben $6$",
-       "why": "Ez akkor helyes, ha hatszögrácson az első gyűrűben $6$ azonos vivős cella zavar; $120^\\circ$-os szektorálással csak $2$."
+       "why": "Hatszögrácson az első gyűrűben $6$ azonos vivős cella zavar; $120^\\circ$-os szektorálással csak $2$."
       }
      ]
     },
@@ -92,15 +92,15 @@
       },
       {
        "text": "Cellánkénti átlag: $\\lfloor K\\cdot8/N\\rfloor$ csatorna",
-       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma; a város összeséhez még a cellák számával kellene szorozni."
+       "why": "Ez egy cella átlagos csatornaszáma; a város összeséhez még a cellák számával kellene szorozni."
       },
       {
        "text": "Lebonyolított forgalom: $A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez az átlagosan egyszerre folyó hívások száma, ha a forgalom és a blokkolás ismert (14. téma)."
+       "why": "Ez az átlagosan egyszerre folyó hívások száma, ha a forgalom és a blokkolás ismert."
       }
      ]
     },
-    "explain": "Minden klaszter újra felhasználja mind a $K$ vivőt, és minden vivő $8$ időrést visz, így egy klaszter kapacitása $8K$. Ez annyiszor jön, ahány klaszter van ($N_c/N$).\n\n**Behelyettesítés:** $N_c=525$, $N=12$, $K=124$:\n$$C_{\\text{város}}=\\frac{525}{12}\\cdot8\\cdot124=43{,}75\\cdot992=43\\,400$$\nEz felső becslés, mert cellánként néhány időrést a vezérlőcsatornák (BCCH stb.) foglalnak.\n\n**Jelölések:** $C_{\\text{város}}$ a város egyidejű beszélgetéseinek maximális száma [db], $N_c$ a város celláinak száma, itt $525$ [db], $K$ vivők száma, GSM 900-ban $124$ [db], $N$ klaszterméret, itt $12$ [db cella], $A$ felajánlott forgalom [Erl], $P_B$ blokkolási valószínűség [–]"
+    "explain": "Minden klaszter újra felhasználja mind a $K$ vivőt, és minden vivő $8$ időrést visz, így egy klaszter kapacitása $8K$. Ez annyiszor jön, ahány klaszter van ($N_c/N$).\n\n**Jelölések:** $C_{\\text{város}}$ a város egyidejű beszélgetéseinek maximális száma [db], $N_c$ a város celláinak száma, itt $525$ [db], $K$ vivők száma, GSM 900-ban $124$ [db], $N$ klaszterméret, itt $12$ [db cella], $A$ felajánlott forgalom [Erl], $P_B$ blokkolási valószínűség [–]"
    },
    {
     "id": "s4_szam",
@@ -167,15 +167,15 @@
       },
       {
        "text": "A klaszter vivőit a cellák között: $K/N$",
-       "why": "Ez akkor helyes, ha ez egyetlen szolgáltatónál a cellánkénti vivőszám; itt ez a második lépés, a szolgáltató saját vivőivel."
+       "why": "Ez egyetlen szolgáltatónál a cellánkénti vivőszám; itt ez a második lépés, a szolgáltató saját vivőivel."
       },
       {
        "text": "A cellákat klaszterekbe: cellák / $N$",
-       "why": "Ez akkor helyes, ha ez a klaszterek száma: a város összes beszélgetéséhez kell, egy cella kapacitásához nem."
+       "why": "Ez a klaszterek száma: a város összes beszélgetéséhez kell, egy cella kapacitásához nem."
       }
      ]
     },
-    "explain": "Egy szolgáltató csak a saját vivőit oszthatja ki a celláira, ezért előbb azt kell tudni, hány vivő az övé: $124/3\\approx41$ (az egyik kidolgozott példa egész vivőkkel számol: $40+40+40+4$).\n\n**Jelölések:** $K_\\text{szolg}$ egy szolgáltató vivőinek száma [db], $K$ a sáv összes vivője, GSM 900-ban $124$ [db], $N$ klaszterméret [db cella]"
+    "explain": "Egy szolgáltató csak a saját vivőit oszthatja ki a celláira, ezért előbb azt kell tudni, hány vivő az övé: $124/3\\approx41$.\n\n**Jelölések:** $K_\\text{szolg}$ egy szolgáltató vivőinek száma [db], $K$ a sáv összes vivője, GSM 900-ban $124$ [db], $N$ klaszterméret [db cella]"
    },
    {
     "id": "s2",
@@ -190,11 +190,11 @@
       },
       {
        "text": "A cellák számát osztom $N$-nel: klaszterek száma",
-       "why": "Ez akkor helyes, ha ez a városi összkapacitás lépése; egy cella kapacitásához nem kell."
+       "why": "Ez a városi összkapacitás lépése; egy cella kapacitásához nem kell."
       },
       {
        "text": "Erlang-B-vel blokkolást számolok a cella csatornáira",
-       "why": "Ez akkor helyes, ha ez a forgalmi méretezés (14. téma): csak akkor jön, ha a cellához hívásforgalom is adott."
+       "why": "Ez a forgalmi méretezés: csak akkor jön, ha a cellához hívásforgalom is adott."
       }
      ]
     },
@@ -265,11 +265,11 @@
       },
       {
        "text": "Kevesebb zavaró cella, de cellánként három irányított antenna kell",
-       "why": "Ez akkor helyes, ha ez a $120^\\circ$-os szektorálás: $6$ helyett $2$ zavaró társcsatornás cella, így kisebb klaszter is elég."
+       "why": "Ez a $120^\\circ$-os szektorálás: $6$ helyett $2$ zavaró társcsatornás cella, így kisebb klaszter is elég."
       },
       {
        "text": "Kisebb sávigény, de nagyobb késleltetés",
-       "why": "Ez akkor helyes, ha ez a VoIP kompromisszuma (13. téma): több szegmens egy csomagban."
+       "why": "Ez a VoIP kompromisszuma: több szegmens egy csomagban."
       }
      ]
     },
@@ -288,11 +288,11 @@
       },
       {
        "text": "Az egész vivős értéket: $3$ vagy $4$ vivő",
-       "why": "Ez akkor helyes, ha ez a „mit kap egy cella?” kérdésre a válasz, egy korábbi lépésben."
+       "why": "Ez a „mit kap egy cella?” kérdésre felel, továbbszámoláshoz nem ez kell."
       },
       {
        "text": "A klaszter kapacitását: $K\\cdot8$",
-       "why": "Ez akkor helyes, ha ez egy klaszter összes beszélgetése: a városi összkapacitáshoz kell."
+       "why": "Ez egy klaszter összes beszélgetése: a városi összkapacitáshoz kell."
       }
      ]
     },
@@ -316,31 +316,8 @@
    "ik-gsm"
   ],
   "origin": "2014.12.15. elővizsga, 8. feladat (app), kártya K085, K119, 2013.12.16. elővizsga, 8. feladat (app); kártya K119, kártya K086",
-  "statement": "",
+  "statement": "MS-A1 és MS-A2 is az $\\alpha$ hálózat előfizetője. MS-A1 otthon van, MS-A2 a $\\beta$ hálózatban barangol. MS-A1 felhívja MS-A2-t.",
   "steps": [
-   {
-    "id": "s1",
-    "prompt": "MS-A1 és MS-A2 is az $\\alpha$ előfizetője. MS-A1 otthon van, MS-A2 a $\\beta$ hálózatban barangol. MS-A1 felhívja MS-A2-t. Mivel kezdesz?",
-    "hints": [],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "Felírom, ki kinek az előfizetője, és most hol van",
-       "correct": true
-      },
-      {
-       "text": "Megkeresem a hívott honos HLR-jét",
-       "why": "Ez akkor helyes, ha ez a következő lépés; ehhez előbb tudni kell, ki melyik hálózatban honos."
-      },
-      {
-       "text": "A látogatott VLR-től barangolási számot kérek",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés (MSRN); a HLR kéri, miután tudja, melyik VLR alatt van a hívott."
-      }
-     ]
-    },
-    "explain": "A HLR a honos hálózathoz, a BTS, BSC, MSC és VLR a tartózkodási helyhez tartozik. Ha nem írod fel egy kis táblázatba, ki kinek az előfizetője és hol van most, ezeket könnyű összekeverni.\n\n**Jelölések:** $\\alpha$ a két előfizető honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 barangol"
-   },
    {
     "id": "s2",
     "prompt": "Melyik adatbázist kérdezi le elsőként a hívó fél MSC-je a hívás felépítésekor?",
@@ -354,15 +331,15 @@
       },
       {
        "text": "A hívott látogatott VLR-jét, itt a $\\beta$-VLR-t",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a $\\beta$-VLR adja az MSRN-t, de őt a HLR kérdezi, nem a hívó MSC."
+       "why": "Ez a következő lépés: a $\\beta$-VLR adja az MSRN-t, de őt a HLR kérdezi, nem a hívó MSC."
       },
       {
        "text": "A látogatott hálózat EIR-jét, itt a $\\beta$-EIR-t",
-       "why": "Ez akkor helyes, ha ez a készülék (IMEI) ellenőrzése: az EIR-t a mobilt éppen kiszolgáló MSC kérdezi."
+       "why": "Ez a készülék (IMEI) ellenőrzése: az EIR-t a mobilt éppen kiszolgáló MSC kérdezi."
       }
      ]
     },
-    "explain": "Csak a hívott honos HLR-je tudja az MSISDN–IMSI összerendelést és azt, melyik VLR alatt van a mobil. A hívó helye nem számít: mindig a hívott fél honos HLR-jét kérdezik.\n\n**Jelölések:** $\\alpha$ MS-A1 és MS-A2 honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 barangol"
+    "explain": "A HLR a honos hálózathoz, a BTS, BSC, MSC és VLR a tartózkodási helyhez tartozik. Csak a hívott honos HLR-je tudja az MSISDN–IMSI összerendelést és azt, melyik VLR alatt van a mobil. A hívó helye nem számít: mindig a hívott fél honos HLR-jét kérdezik.\n\n**Jelölések:** $\\alpha$ MS-A1 és MS-A2 honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 barangol"
    },
    {
     "id": "s3",
@@ -377,11 +354,11 @@
       },
       {
        "text": "Az $\\alpha$-HLR a hívószámból kikeresi az IMSI-t",
-       "why": "Ez akkor helyes, ha ez az előző lépés: a HLR az MSISDN-ből azonosítja az előfizetőt, és így tudja, melyik VLR alatt van."
+       "why": "Ez az előző lépés: a HLR az MSISDN-ből azonosítja az előfizetőt, és így tudja, melyik VLR alatt van."
       },
       {
        "text": "A $\\beta$-MSC TMSI-vel kikeresi (pagingeli) a mobilt",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a hívás már a $\\beta$-MSC-nél van, ott keresi meg a mobilt."
+       "why": "Ez a következő lépés: a hívás már a $\\beta$-MSC-nél van, ott keresi meg a mobilt."
       }
      ]
     },
@@ -400,11 +377,11 @@
       },
       {
        "text": "$\\beta$-VLR és $\\alpha$-HLR (helyzetfrissítés)",
-       "why": "Ez akkor helyes, ha ezek hívás nélkül, helyterület-váltáskor (LU) értesülnek; ha a mobil hívás közben mozgott, csak a hívás után."
+       "why": "Ezek hívás nélkül, helyterület-váltáskor (LU) értesülnek; ha a mobil hívás közben mozgott, csak a hívás után."
       },
       {
        "text": "$\\alpha$-AuC (hitelesítés)",
-       "why": "Ez akkor helyes, ha a honos AuC adja a hitelesítéshez a RAND–SRES párokat; ezt az eredeti vizsgafeladat egy másik kérdése kérdezi."
+       "why": "A honos AuC a hitelesítéshez adja a RAND–SRES párokat, a mozgásról nem kap hírt."
       }
      ]
     },
@@ -421,11 +398,11 @@
    "ik-gsm"
   ],
   "origin": "kártya K087, K120, kártya K087, kártya K128; 2014.12.15. elővizsga, 8. feladat (app)",
-  "statement": "",
+  "statement": "MS-A1 és MS-A2 is az $\\alpha$ hálózat előfizetője. MS-A2 a $\\beta$ hálózatban barangol, és SMS-t küld MS-A1-nek, akinek a telefonja ki van kapcsolva.",
   "steps": [
    {
     "id": "s1",
-    "prompt": "A $\\beta$-ban barangoló MS-A2 ($\\alpha$-előfizető) SMS-t küld MS-A1-nek ($\\alpha$-előfizető, kikapcsolt telefon). Hova kerül az üzenet tárolásra?",
+    "prompt": "Hova kerül az üzenet tárolásra?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -436,11 +413,11 @@
       },
       {
        "text": "A hívott honos HLR-jéhez, az $\\alpha$-HLR-hez",
-       "why": "Ez akkor helyes, ha hívásnál ide megy az első lekérdezés; SMS-nél az SMSC kérdezi később a címzett helyét."
+       "why": "Hívásnál ide megy az első lekérdezés; SMS-nél az SMSC kérdezi később a címzett helyét."
       },
       {
        "text": "A látogatott VLR-hez, a $\\beta$-VLR-hez",
-       "why": "Ez akkor helyes, ha ez ad MSRN-t, ha a barangolót hívják."
+       "why": "Ez ad MSRN-t, ha a barangolót hívják."
       }
      ]
     },
@@ -459,11 +436,11 @@
       },
       {
        "text": "A címzett látogatott MSC-jét, hogy kézbesítsen",
-       "why": "Ez akkor helyes, ha ez a következő lépés (ForwardSM): miután a HLR megmondta, melyik MSC alatt van a címzett."
+       "why": "Ez a következő lépés (ForwardSM): miután a HLR megmondta, melyik MSC alatt van a címzett."
       },
       {
        "text": "Az EIR-t, hogy a készülék nincs-e tiltva",
-       "why": "Ez akkor helyes, ha ez a készülék (IMEI) ellenőrzése; az EIR-t a mobilt kiszolgáló MSC kérdezi."
+       "why": "Ez a készülék (IMEI) ellenőrzése; az EIR-t a mobilt kiszolgáló MSC kérdezi."
       }
      ]
     },
@@ -471,26 +448,26 @@
    },
    {
     "id": "s3",
-    "prompt": "MS-A1 telefonja ki van kapcsolva. Hol tárolódik az üzenet, és hol jegyzik fel, hogy üzenet vár?",
+    "prompt": "Hol jegyzik fel, hogy MS-A1-re üzenet vár?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Az $\\alpha$-SMSC tárolja, az $\\alpha$-HLR jegyzi fel",
+       "text": "A címzett honos HLR-jében, az $\\alpha$-HLR-ben",
        "correct": true
       },
       {
-       "text": "A $\\beta$-VLR ad MSRN-t, az $\\alpha$-HLR kéri",
-       "why": "Ez akkor helyes, ha ez a barangoló hívott fél elérése hívásnál."
+       "text": "A küldő honos SMSC-jében, az $\\alpha$-SMSC-ben",
+       "why": "Itt maga az üzenet vár. Az SMSC nem tudja, mikor jelentkezik be a címzett, erről a HLR értesíti."
       },
       {
-       "text": "Az $\\alpha$-AuC adja a RAND-ot, a SIM számolja az SRES-t",
-       "why": "Ez akkor helyes, ha ez a hitelesítés: a SIM és az AuC a $K_i$-ből és a RAND-ból számolja az SRES-t (A3)."
+       "text": "A látogatott VLR-ben, a $\\beta$-VLR-ben",
+       "why": "A $\\beta$-VLR a küldő MS-A2 adatait tartja, a címzett bejelentkezéséről nem kap hírt."
       }
      ]
     },
-    "explain": "Amikor MS-A1 bejelentkezik, a HLR értesíti az SMSC-t, és az újra megpróbálja a kézbesítést.\n\n**Jelölések:** $\\alpha$ mindkét előfizető honos hálózata, $\\beta$ a látogatott hálózat, $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+    "explain": "Az üzenetet az $\\alpha$-SMSC tárolja, az $\\alpha$-HLR pedig feljegyzi, hogy üzenet vár. Amikor MS-A1 bejelentkezik, a HLR értesíti az SMSC-t, és az újra megpróbálja a kézbesítést.\n\n**Jelölések:** $\\alpha$ mindkét előfizető honos hálózata, $\\beta$ a látogatott hálózat"
    },
    {
     "id": "s4",
@@ -500,16 +477,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A $\\beta$-EIR-ben: a kiszolgáló MSC kérdezi",
+       "text": "A $\\beta$-EIR-ben, a kiszolgáló MSC kérésére",
        "correct": true
       },
       {
-       "text": "Az $\\alpha$-AuC-ban: ez a SIM hitelesítése",
-       "why": "Ez akkor helyes, ha az előfizetőt (SIM) a honos AuC hitelesíti; ez nem a készülék ellenőrzése."
+       "text": "Az $\\alpha$-EIR-ben, a honos MSC kérésére",
+       "why": "Az EIR nem az előfizetéshez tartozik. A készüléket az a hálózat ellenőrzi, amelyik éppen kiszolgálja."
       },
       {
-       "text": "Az $\\alpha$-HLR-ben: ez az előfizető helye",
-       "why": "Ez akkor helyes, ha a honos HLR tudja, melyik VLR alatt van az előfizető; ezt kérdezik hívásnál és SMS-nél."
+       "text": "Az $\\alpha$-HLR-ben, a kiszolgáló VLR kérésére",
+       "why": "A honos HLR az előfizető adatait és helyét tárolja, készüléklistát nem."
       }
      ]
     },
@@ -541,11 +518,11 @@
       },
       {
        "text": "A hívó MS-A honos HLR-jét: $\\mathrm{HLR}_\\alpha$",
-       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$-t a feladat SMS-es kérdésénél kérdezik le: az SMS címzettje MS-A, az $\\mathrm{SMSC}_\\beta$ tőle tudja meg, hol van."
+       "why": "A $\\mathrm{HLR}_\\alpha$-t a feladat SMS-es kérdésénél kérdezik le: az SMS címzettje MS-A, az $\\mathrm{SMSC}_\\beta$ tőle tudja meg, hol van."
       },
       {
        "text": "A hívó helyén lévő VLR-t: $\\mathrm{VLR}_\\beta$",
-       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\beta$ tárolja a bétában barangoló MS-A adatait; hívásindításkor a hívó ellenőrzéséhez ezt használja az $\\mathrm{MSC}_\\beta$."
+       "why": "A $\\mathrm{VLR}_\\beta$ tárolja a bétában barangoló MS-A adatait; hívásindításkor a hívó ellenőrzéséhez ezt használja az $\\mathrm{MSC}_\\beta$."
       }
      ]
     },
@@ -564,11 +541,11 @@
       },
       {
        "text": "$\\mathrm{GMSC}_\\alpha$: az MSRN-nel irányított hívást veszi át",
-       "why": "Ez akkor helyes, ha a $\\mathrm{GMSC}_\\alpha$ később kap szerepet: az MSRN birtokában a hívás rajta át jut az alfa hálózatba MS-B-hez."
+       "why": "A $\\mathrm{GMSC}_\\alpha$ később kap szerepet: az MSRN birtokában a hívás rajta át jut az alfa hálózatba MS-B-hez."
       },
       {
        "text": "$\\mathrm{VLR}_\\alpha$: MSRN-t oszt MS-B-nek",
-       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\alpha$ a $\\mathrm{HLR}_\\beta$ kérésére ad ideiglenes barangolási számot (MSRN); ez a hívásirányítás következő lépése."
+       "why": "A $\\mathrm{VLR}_\\alpha$ a $\\mathrm{HLR}_\\beta$ kérésére ad ideiglenes barangolási számot (MSRN); ez a hívásirányítás következő lépése."
       }
      ]
     },
@@ -587,11 +564,11 @@
       },
       {
        "text": "Helyzetfrissítés: $\\mathrm{VLR}_\\beta$, VLR-váltáskor $\\mathrm{HLR}_\\alpha$",
-       "why": "Ez akkor helyes, ha ez a location update: hívás nélküli mozgásnál, helyterület- vagy VLR-váltáskor fut."
+       "why": "Ez a location update: hívás nélküli mozgásnál, helyterület- vagy VLR-váltáskor fut."
       },
       {
        "text": "Hitelesítés: MS-A SIM-je és az $\\mathrm{AuC}_\\alpha$",
-       "why": "Ez akkor helyes, ha ez a bejelentkezéskor és hívásfelépítéskor futó hitelesítés: MS-A SIM-jét a honos $\\mathrm{AuC}_\\alpha$ adataival ellenőrzik."
+       "why": "Ez a bejelentkezéskor és hívásfelépítéskor futó hitelesítés: MS-A SIM-jét a honos $\\mathrm{AuC}_\\alpha$ adataival ellenőrzik."
       }
      ]
     },
@@ -609,12 +586,16 @@
        "correct": true
       },
       {
+       "text": "A címzett honos SMSC-je: $\\mathrm{SMSC}_\\alpha$",
+       "why": "A címzett SMSC-je nem kap szerepet. A küldő SIM-jén a saját honos SMSC-jének címe van beállítva."
+      },
+      {
        "text": "A címzett honos HLR-je: $\\mathrm{HLR}_\\alpha$",
-       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$-t az SMSC kérdezi le kézbesítés előtt: tőle tudja meg, melyik MSC alatt van MS-A."
+       "why": "A $\\mathrm{HLR}_\\alpha$-t az SMSC kérdezi le kézbesítés előtt: tőle tudja meg, melyik MSC alatt van MS-A. Üzenetet nem tárol."
       },
       {
        "text": "A címzett kiszolgáló MSC-je: $\\mathrm{MSC}_\\beta$",
-       "why": "Ez akkor helyes, ha az SMS ezen az MSC-n át jut el MS-A-hoz (a kézbesítés útja), de nem ez tárolja és kézbesíti."
+       "why": "Az SMS ezen az MSC-n át jut el MS-A-hoz (a kézbesítés útja), de nem ez tárolja."
       }
      ]
     },
@@ -647,11 +628,11 @@
       },
       {
        "text": "A hívó kiszolgáló központjához: $\\mathrm{MSC}_\\alpha$",
-       "why": "Ez akkor helyes, ha az $\\mathrm{MSC}_\\alpha$ a BTS és a BSC után kapja a hívásindítást; ő kérdezi le a $\\mathrm{HLR}_\\alpha$-t."
+       "why": "Az $\\mathrm{MSC}_\\alpha$ a BTS és a BSC után kapja a hívásindítást; ő kérdezi le a $\\mathrm{HLR}_\\alpha$-t."
       },
       {
        "text": "A hívott cellájának bázisállomásához: $\\mathrm{BTS}_\\beta$",
-       "why": "Ez akkor helyes, ha a $\\mathrm{BTS}_\\beta$ a hívás végén kerül sorra: ezen át csengetik ki MS-A2-t."
+       "why": "A $\\mathrm{BTS}_\\beta$ a hívás végén kerül sorra: ezen át csengetik ki MS-A2-t."
       }
      ]
     },
@@ -670,11 +651,11 @@
       },
       {
        "text": "$\\mathrm{VLR}_\\beta$: MS-A2 ideiglenes adatai",
-       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\beta$-t a $\\mathrm{HLR}_\\alpha$ kérdezi meg: ő ad MSRN-t MS-A2-nek, és a címét a HLR tárolja."
+       "why": "A $\\mathrm{VLR}_\\beta$-t a $\\mathrm{HLR}_\\alpha$ kérdezi meg: ő ad MSRN-t MS-A2-nek, és a címét a HLR tárolja."
       },
       {
-       "text": "$\\mathrm{SMSC}_\\alpha$: az alfa-előfizetők SMS-tárolója",
-       "why": "Ez akkor helyes, ha az $\\mathrm{SMSC}_\\alpha$ az alfa-előfizetők által küldött SMS-eket tárolja és kézbesíti; hívásnál nem kérdezik."
+       "text": "$\\mathrm{HLR}_\\beta$: a látogatott hálózat HLR-je",
+       "why": "MS-A2 nem a $\\beta$ előfizetője, ezért a $\\mathrm{HLR}_\\beta$ nem tud róla. A látogatott hálózatban csak a VLR tárol róla ideiglenes adatot."
       }
      ]
     },
@@ -693,11 +674,11 @@
       },
       {
        "text": "Csak a béta BTS, BSC és MSC, a VLR és a HLR nem",
-       "why": "Ez akkor helyes, ha ez a beszélgetés közbeni mozgás (handover): ott a VLR és a HLR nem kap frissítést."
+       "why": "Ez a beszélgetés közbeni mozgás (handover): ott a VLR és a HLR nem kap frissítést."
       },
       {
        "text": "A $\\mathrm{GMSC}_\\alpha$ és a $\\mathrm{GMSC}_\\beta$",
-       "why": "Ez akkor helyes, ha a GMSC-k a hálózatok közötti hívást irányítják; a mobil mozgásáról nem kapnak hírt."
+       "why": "A GMSC-k a hálózatok közötti hívást irányítják; a mobil mozgásáról nem kapnak hírt."
       }
      ]
     },
@@ -716,11 +697,11 @@
       },
       {
        "text": "A készülékregiszter: $\\mathrm{EIR}_\\alpha$",
-       "why": "Ez akkor helyes, ha az $\\mathrm{EIR}_\\alpha$ MS-A1 készülékét (IMEI) ellenőrzi tiltólistán, nem a SIM-et."
+       "why": "Az $\\mathrm{EIR}_\\alpha$ MS-A1 készülékét (IMEI) ellenőrzi tiltólistán, nem a SIM-et."
       },
       {
        "text": "A honos előfizetői regiszter: $\\mathrm{HLR}_\\alpha$",
-       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$ MS-A1 előfizetői adatait és helyét tárolja; a hitelesítő RAND–SRES párt az AuC adja."
+       "why": "A $\\mathrm{HLR}_\\alpha$ MS-A1 előfizetői adatait és helyét tárolja; a hitelesítő RAND–SRES párt az AuC adja."
       }
      ]
     },
@@ -742,7 +723,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Az ábrán az AuC/HLR, az MSC/VLR és a mobil (SIM) van; meg kell nevezni a hitelesítés üzeneteit és algoritmusait. Mi indítja a hitelesítést?",
+    "prompt": "A GSM-hitelesítésben az AuC/HLR, az MSC/VLR és a mobil (SIM) vesz részt. Mi indítja a hitelesítést?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -753,11 +734,11 @@
       },
       {
        "text": "A SIM kiszámolja a választ (SRES)",
-       "why": "Ez akkor helyes, ha ez a második lépés: a SIM a kapott RAND-ból és a saját $K_i$ kulcsából számol A3-mal."
+       "why": "Ez a második lépés: a SIM a kapott RAND-ból és a saját $K_i$ kulcsából számol A3-mal."
       },
       {
        "text": "Az MSC/VLR összeveti a két SRES-t",
-       "why": "Ez akkor helyes, ha ez a harmadik lépés: a döntés a látogatott MSC/VLR-ben születik."
+       "why": "Ez a harmadik lépés: a döntés a látogatott MSC/VLR-ben születik."
       }
      ]
     },
@@ -776,11 +757,11 @@
       },
       {
        "text": "A8: $K_i$-ből és RAND-ból $K_c$ ($64$ bit)",
-       "why": "Ez akkor helyes, ha ez a kulcsképzés, a következő lépés: a titkosító kulcsot adja, nem a hitelesítő választ."
+       "why": "Ez a kulcsképzés, a következő lépés: a titkosító kulcsot adja, nem a hitelesítő választ."
       },
       {
        "text": "A5: $K_c$-ből kulcsfolyam a burstökhöz",
-       "why": "Ez akkor helyes, ha ez a titkosítás, a feladat utolsó lépése: a hitelesítés után a rádiós szakaszt rejtjelezi."
+       "why": "Ez a titkosítás, a feladat utolsó lépése: a hitelesítés után a rádiós szakaszt rejtjelezi."
       }
      ]
     },
@@ -799,11 +780,11 @@
       },
       {
        "text": "Az AuC-ben",
-       "why": "Ez akkor helyes, ha az AuC-ben van a $K_i$, és itt keletkezik a RAND, a várt SRES és a $K_c$; az összevetés nem itt történik."
+       "why": "Az AuC-ben van a $K_i$, és itt keletkezik a RAND, a várt SRES és a $K_c$; az összevetés nem itt történik."
       },
       {
        "text": "A SIM-kártyán",
-       "why": "Ez akkor helyes, ha a SIM-en számolódik a mobil saját SRES-e és $K_c$-je (A3, A8); döntést nem hoz."
+       "why": "A SIM-en számolódik a mobil saját SRES-e és $K_c$-je (A3, A8); döntést nem hoz."
       }
      ]
     },
@@ -822,11 +803,11 @@
       },
       {
        "text": "$K_i$ és RAND, az A3 algoritmussal",
-       "why": "Ez akkor helyes, ha ez a hitelesítés: a SIM a $K_i$-ből és a RAND-ból A3-mal számolja az SRES-t."
+       "why": "Ez a hitelesítés: a SIM a $K_i$-ből és a RAND-ból A3-mal számolja az SRES-t."
       },
       {
        "text": "Az IMEI, az EIR tiltólistájával",
-       "why": "Ez akkor helyes, ha ez a készülék ellenőrzése: az MSC/VLR az IMEI-t az EIR-ben nézi meg."
+       "why": "Ez a készülék ellenőrzése: az MSC/VLR az IMEI-t az EIR-ben nézi meg."
       }
      ]
     },
@@ -858,11 +839,11 @@
       },
       {
        "text": "$D/R=\\sqrt{3N}$: azonos vivők távolsága",
-       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák relatív távolsága; az FRF szerepének magyarázatához kell."
+       "why": "Ez az azonos vivőt használó cellák relatív távolsága; az FRF szerepének magyarázatához kell."
       },
       {
        "text": "$K/N$: vivők száma cellánként",
-       "why": "Ez akkor helyes, ha ez egy cellára jutó vivők száma (pl. a GSM-cellás Erlang-feladat második lépése)."
+       "why": "Ez egy cellára jutó vivők száma (pl. a GSM-cellás Erlang-feladat második lépése)."
       }
      ]
     },
@@ -881,11 +862,11 @@
       },
       {
        "text": "A vivőket elosztom a $7$ cella között",
-       "why": "Ez akkor helyes, ha ez egy cellára jutó vivők száma ($10$): egy cella kapacitásához kell, nem a klaszteréhez."
+       "why": "Ez egy cellára jutó vivők száma ($10$): egy cella kapacitásához kell, nem a klaszteréhez."
       },
       {
        "text": "Az Erlang-B táblázatból $1\\,\\%$-ra",
-       "why": "Ez akkor helyes, ha ez a GSM-cellás Erlang-feladat lépése, ahol átlagos óránkénti hívásszámot kérdeznek; itt az egyidejű maximum a kérdés."
+       "why": "Ez a GSM-cellás Erlang-feladat lépése, ahol átlagos óránkénti hívásszámot kérdeznek; itt az egyidejű maximum a kérdés."
       }
      ]
     },
@@ -904,11 +885,11 @@
       },
       {
        "text": "Ennyi időrés van egy vivőn",
-       "why": "Ez akkor helyes, ha ez a GSM $8$-as időrésszáma (TDMA): egy vivő ennyi beszédcsatornát visz."
+       "why": "Ez a GSM $8$-as időrésszáma (TDMA): egy vivő ennyi beszédcsatornát visz."
       },
       {
        "text": "Ennyi vivő fér a sávba",
-       "why": "Ez akkor helyes, ha ez a vivőszám (GSM 900-ban $124$): a sáv és a $200\\,\\mathrm{kHz}$-es vivőosztás adja."
+       "why": "Ez a vivőszám (GSM 900-ban $124$): a sáv és a $200\\,\\mathrm{kHz}$-es vivőosztás adja."
       }
      ]
     },
@@ -927,11 +908,11 @@
       },
       {
        "text": "Nagyobb kapacitás, de több bázisállomás",
-       "why": "Ez akkor helyes, ha ez a cellaméret csökkentésének kompromisszuma: kisebb cellákkal ugyanaz a vivőkészlet több előfizetőt szolgál ki, de több bázisállomás kell."
+       "why": "Ez a cellaméret csökkentésének kompromisszuma: kisebb cellákkal ugyanaz a vivőkészlet több előfizetőt szolgál ki, de több bázisállomás kell."
       },
       {
        "text": "Kisebb sávigény, de nagyobb késleltetés",
-       "why": "Ez akkor helyes, ha ez a VoIP csomagolás kompromisszuma: több szegmens csomagonként kevesebb fejrész, de hosszabb várakozás."
+       "why": "Ez a VoIP csomagolás kompromisszuma: több szegmens csomagonként kevesebb fejrész, de hosszabb várakozás."
       }
      ]
     },
@@ -958,16 +939,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A cella területével: $T_c=T/N_c=170/85=2\\,\\mathrm{km^2}$",
+       "text": "Egy cella területével: a város területe osztva a cellák számával",
        "correct": true
       },
       {
-       "text": "A klaszter területével: $T_k=N\\,T_c$",
-       "why": "Ez akkor helyes, ha ez a második lépés: a klaszter $N=12$ szomszédos cellából áll, ehhez előbb a cella területe kell."
+       "text": "Rögtön a klaszterrel: a város területe osztva az FRF-fel",
+       "why": "A klaszter nem a város tizenketted része, hanem $12$ szomszédos cella. Ehhez előbb egy cella területe kell."
       },
       {
-       "text": "Az $1\\,\\mathrm{km^2}$-es cellával, mint a budapesti példában",
-       "why": "Ez akkor helyes, ha az $1\\,\\mathrm{km^2}$ a gyakorlat budapesti példájának adata ($525\\,\\mathrm{km^2}$, $525$ cella). Itt a cellát a megadott adatokból számolod; a 2025.01.09-i hallgatói megoldás ezzel kétszer túl sok hívót kapott."
+       "text": "A szokásos cellamérettel: egy cella $1\\,\\mathrm{km^2}$",
+       "why": "A cellaméretet itt az adatok adják meg: $170/85=2\\,\\mathrm{km^2}$. Az $1\\,\\mathrm{km^2}$-es cellával kétszer túl sok hívó jönne ki."
       }
      ]
     },
@@ -1036,10 +1017,10 @@
        "value": 1000,
        "unit": ""
       },
-      "msg": "$125$ vivővel számoltál. A $25\\,\\mathrm{MHz}/200\\,\\mathrm{kHz}=125$-ből egy védősáv, a tárgy konvenciója $124$ vivő."
+      "msg": "$125$ vivővel számoltál. A $25\\,\\mathrm{MHz}/200\\,\\mathrm{kHz}=125$-ből egy védősáv, így $124$ vivő marad."
      }
     ],
-    "explain": "**Képlet:** $M_k=K\\cdot8$\n\n**Behelyettesítés:** $K\\mapsto124$\n\n**Számolva:** $M_k=124\\cdot8=992$\n\nEgy klaszterben minden GSM 900-as vivő pontosan egyszer szerepel, és vivőnként $8$ időrés = $8$ beszélgetés megy (TDMA). A tárgy konvenciója: $124$ vivő ($125$-ből egy védősáv)."
+    "explain": "**Képlet:** $M_k=K\\cdot8$\n\n**Behelyettesítés:** $K\\mapsto124$\n\n**Számolva:** $M_k=124\\cdot8=992$\n\nEgy klaszterben minden GSM 900-as vivő pontosan egyszer szerepel, és vivőnként $8$ időrés = $8$ beszélgetés megy (TDMA). A $124$ vivő úgy jön ki, hogy a $125$ helyből egy védősáv."
    },
    {
     "id": "s4",
@@ -1180,11 +1161,11 @@
       },
       {
        "text": "A5-titkosítás, IMEI tárolása, EIR-lekérdezés",
-       "why": "Ez akkor helyes, ha ezek a készülék és a hálózat dolgai: az A5-öt a készülék futtatja a $K_c$-vel, az IMEI a készüléké, az EIR-t az MSC kérdezi."
+       "why": "Ezek a készülék és a hálózat dolgai: az A5-öt a készülék futtatja a $K_c$-vel, az IMEI a készüléké, az EIR-t az MSC kérdezi."
       },
       {
        "text": "MSISDN tárolása, TMSI-kiosztás, VLR-frissítés",
-       "why": "Ez akkor helyes, ha ezek hálózati feladatok: az MSISDN-t a HLR rendeli az IMSI-hez, a TMSI-t a kiszolgáló VLR osztja ki (a SIM csak tárolja)."
+       "why": "Ezek hálózati feladatok: az MSISDN-t a HLR rendeli az IMSI-hez, a TMSI-t a kiszolgáló VLR osztja ki (a SIM csak tárolja)."
       }
      ]
     },
@@ -1203,11 +1184,11 @@
       },
       {
        "text": "A készüléket azonosítja, a lopott telefonok kiszűrésére",
-       "why": "Ez akkor helyes, ha ez az IMEI szerepe: a kiszolgáló MSC a saját EIR-jének listáin ellenőrzi."
+       "why": "Ez az IMEI szerepe: a kiszolgáló MSC a saját EIR-jének listáin ellenőrzi."
       },
       {
        "text": "Az előfizető hívószáma: ezt tárcsázza a hívó fél",
-       "why": "Ez akkor helyes, ha ez az MSISDN: nincs a SIM-en, a HLR rendeli az IMSI-hez."
+       "why": "Ez az MSISDN: nincs a SIM-en, a HLR rendeli az IMSI-hez."
       }
      ]
     },
@@ -1226,11 +1207,11 @@
       },
       {
        "text": "A honos HLR; a HLR-ben és az AuC-ben",
-       "why": "Ez akkor helyes, ha ezek az IMSI helyei a honos hálózatban: a HLR az előfizetési adatokat, az AuC a $K_i$-t tartja az IMSI-hez."
+       "why": "Ezek az IMSI helyei a honos hálózatban: a HLR az előfizetési adatokat, az AuC a $K_i$-t tartja az IMSI-hez."
       },
       {
        "text": "A gyártó; a készülékben és az EIR listáin",
-       "why": "Ez akkor helyes, ha Így van az IMEI: a gyártó adja, az EIR fehér, fekete és szürke listáin szerepel."
+       "why": "Így van az IMEI: a gyártó adja, az EIR fehér, fekete és szürke listáin szerepel."
       }
      ]
     },
@@ -1249,11 +1230,11 @@
       },
       {
        "text": "A honos AuC, a $K_i$ alapján",
-       "why": "Ez akkor helyes, ha Így hitelesítik az előfizetőt (a SIM-et): az AuC az IMSI-hez tartozó $K_i$-vel számol; ez mindig a honos hálózatban van."
+       "why": "Így hitelesítik az előfizetőt (a SIM-et): az AuC az IMSI-hez tartozó $K_i$-vel számol; ez mindig a honos hálózatban van."
       },
       {
-       "text": "A honos HLR, az előfizetési adatok között",
-       "why": "Ez akkor helyes, ha a HLR az IMSI-hez rendelt előfizetési adatokat tartja (MSISDN, jogosultságok, melyik VLR alatt van); készüléklistát nem."
+       "text": "A honos MSC, a honos hálózat EIR-jénél",
+       "why": "Az EIR nem az előfizetéshez tartozik. Barangoláskor a látogatott hálózat MSC-je szolgálja ki a készüléket, és ő a saját EIR-jét kérdezi."
       }
      ]
     },
@@ -1261,22 +1242,22 @@
    },
    {
     "id": "s5",
-    "prompt": "A rokon 2026.12.14-i kérdés az IMSI-t is kéri. Melyik azonosítóval kér a VLR hitelesítési adatot a honos AuC-től?",
+    "prompt": "Melyik azonosítóval kér a VLR hitelesítési adatot a honos AuC-től?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Az IMSI-vel: az AuC ehhez keresi ki a $K_i$-t",
+       "text": "Az IMSI-vel",
        "correct": true
       },
       {
-       "text": "A TMSI-vel: ezt csak a kiosztó VLR ismeri",
-       "why": "Ez akkor helyes, ha a TMSI csak az adott VLR területén értelmes; a rádiós szakaszon helyettesíti az IMSI-t, a honos hálózat nem ismeri."
+       "text": "A TMSI-vel",
+       "why": "A TMSI-t csak a kiosztó VLR ismeri, a honos hálózat nem. A rádiós szakaszon helyettesíti az IMSI-t."
       },
       {
-       "text": "Az IMEI-vel: ez a készülék azonosítója",
-       "why": "Ez akkor helyes, ha az IMEI-vel a készüléket ellenőrzik az EIR-ben; az előfizető hitelesítéséhez nincs köze."
+       "text": "Az IMEI-vel",
+       "why": "Az IMEI-vel a készüléket ellenőrzik az EIR-ben, az előfizető hitelesítéséhez nincs köze."
       }
      ]
     },
@@ -1308,11 +1289,11 @@
       },
       {
        "text": "Alfa-HLR és Alfa-AuC",
-       "why": "Ez akkor helyes, ha ezek MS-A honos elemei: előfizetési adatai és $K_i$-je ott van, bárhol barangol, de a hívást nem ezek kapcsolják."
+       "why": "Ezek MS-A honos elemei: előfizetési adatai és $K_i$-je ott van, bárhol barangol, de a hívást nem ezek kapcsolják."
       },
       {
        "text": "Alfa-BSC, Alfa-MSC/VLR",
-       "why": "Ez akkor helyes, ha ezek szolgálnák ki MS-A-t, ha otthon lenne; most az Alfa hálózatban barangoló MS-B-t szolgálják ki."
+       "why": "Ezek szolgálnák ki MS-A-t, ha otthon lenne; most az Alfa hálózatban barangoló MS-B-t szolgálják ki."
       }
      ]
     },
@@ -1326,16 +1307,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Beta-BSC; a hívott MS-B honos Beta-HLR-jét",
+       "text": "Beta-BSC, a Beta-HLR-t",
        "correct": true
       },
       {
        "text": "Alfa-BSC; az Alfa-HLR-t",
-       "why": "Ez akkor helyes, ha az Alfa-BSC akkor értesülne elsőként, ha MS-A otthon lenne; az Alfa-HLR-t akkor kérdeznék, ha a hívott Alfa-előfizető lenne (pl. MS-B hívná MS-A-t)."
+       "why": "Az Alfa-BSC akkor értesülne elsőként, ha MS-A otthon lenne; az Alfa-HLR-t akkor kérdeznék, ha a hívott Alfa-előfizető lenne (pl. MS-B hívná MS-A-t)."
       },
       {
        "text": "Beta-GMSC; a Beta-HLR-t",
-       "why": "Ez akkor helyes, ha a Beta-HLR jó, de a Beta-GMSC csak a Beta-BSC és a Beta-MSC után, a HLR lekérdezésekor kerül sorra."
+       "why": "A Beta-HLR jó, de a Beta-GMSC csak a Beta-BSC és a Beta-MSC után, a HLR lekérdezésekor kerül sorra."
       }
      ]
     },
@@ -1354,11 +1335,11 @@
       },
       {
        "text": "Beta-HLR és Beta-FNR",
-       "why": "Ez akkor helyes, ha a Beta-HLR a Beta-előfizetők honos regisztere, a hívás közbeni cellaváltásról amúgy sem kap hírt; a Beta-FNR a számhordozhatóság adatbázisa."
+       "why": "A Beta-HLR a Beta-előfizetők honos regisztere, a hívás közbeni cellaváltásról amúgy sem kap hírt; a Beta-FNR a számhordozhatóság adatbázisa."
       },
       {
        "text": "Alfa-BSC és Alfa-MSC",
-       "why": "Ez akkor helyes, ha ezek az Alfa hálózatban lévő MS-B-t szolgálják ki; szolgáltatók között nincs handover."
+       "why": "Ezek az Alfa hálózatban lévő MS-B-t szolgálják ki; szolgáltatók között nincs handover."
       }
      ]
     },
@@ -1377,15 +1358,15 @@
       },
       {
        "text": "Beta-VLR és Alfa-VLR",
-       "why": "Ez akkor helyes, ha a Beta-VLR jó, az Alfa-VLR nem: MS-A nem az Alfa területén van (az Alfa-HLR frissülhet, a VLR-je nem). A lapon a hallgató ezt jelölte."
+       "why": "A Beta-VLR jó, az Alfa-VLR nem: MS-A nem az Alfa területén van (az Alfa-HLR frissülhet, a VLR-je nem)."
       },
       {
        "text": "Alfa-FNR és Beta-EIR",
-       "why": "Ez akkor helyes, ha a Beta-EIR jó (IMEI-ellenőrzés a kiszolgáló hálózatban), az Alfa-FNR nem: az a számhordozás miatti hívószám-irányításhoz kell."
+       "why": "A Beta-EIR jó (IMEI-ellenőrzés a kiszolgáló hálózatban), az Alfa-FNR nem: az a számhordozás miatti hívószám-irányításhoz kell."
       }
      ]
     },
-    "explain": "Újraindításkor a készülék bejelentkezik (IMSI attach, helyzetfrissítés) a kiszolgáló hálózatban: a Beta-VLR veszi fel, és ő kér hitelesítési adatot az Alfa-HLR/AuC-től; a Beta-MSC a készülék IMEI-jét a saját hálózata EIR-jénél ellenőrzi. (A Beta-EIR bejelölése a tárgy konvenciója; hivatalos kulcs nincs.)"
+    "explain": "Újraindításkor a készülék bejelentkezik (IMSI attach, helyzetfrissítés) a kiszolgáló hálózatban: a Beta-VLR veszi fel, és ő kér hitelesítési adatot az Alfa-HLR/AuC-től; a Beta-MSC a készülék IMEI-jét a saját hálózata EIR-jénél ellenőrzi."
    },
    {
     "id": "s5",
@@ -1400,11 +1381,11 @@
       },
       {
        "text": "Mindkettő az Alfa-SMSC (a címzett honos SMSC-je)",
-       "why": "Ez akkor helyes, ha az Alfa-SMSC akkor kezelné, ha egy Alfa-előfizető (pl. MS-A) küldene SMS-t; a címzett hálózata ezt nem befolyásolja."
+       "why": "Az Alfa-SMSC akkor kezelné, ha egy Alfa-előfizető (pl. MS-A) küldene SMS-t; a címzett hálózata ezt nem befolyásolja."
       },
       {
        "text": "Beta-SMSC, de az értesítést a Beta-MSC kéri",
-       "why": "Ez akkor helyes, ha a Beta-MSC a címzett MS-A-t kiszolgáló központ: rajta át kézbesítenek, sikertelenségnél csak hibát jelez az SMSC-nek, üzenetet nem tárol."
+       "why": "A Beta-MSC a címzett MS-A-t kiszolgáló központ: rajta át kézbesítenek, sikertelenségnél csak hibát jelez az SMSC-nek, üzenetet nem tárol."
       }
      ]
     },
@@ -1437,11 +1418,11 @@
       },
       {
        "text": "Egy vivő egy időrése, egy beszélgetés helye",
-       "why": "Ez akkor helyes, ha ez a beszédcsatorna: egy vivőnek egy időrése."
+       "why": "Ez a beszédcsatorna: egy vivőnek egy időrése."
       },
       {
        "text": "Szomszédos cellák csoportja, amelyben minden vivő egyszer szerepel",
-       "why": "Ez akkor helyes, ha ez a klaszter ($N$ cella)."
+       "why": "Ez a klaszter ($N$ cella)."
       }
      ]
     },
@@ -1472,12 +1453,16 @@
        "correct": true
       },
       {
-       "text": "4 burstre",
-       "why": "Ez akkor helyes, ha egy 20 ms-os beszédkeret 456 bitje ennyi burstbe kerül, burstönként 114 bit."
+       "text": "4 időrésre",
+       "why": "A 4 azt adja meg, hány burstbe kerül egy 20 ms-os beszédkeret 456 bitje."
       },
       {
-       "text": "3 szektorra",
-       "why": "Ez akkor helyes, ha ennyi 120°-os szektorra osztható egy cella szektorálásnál (irányított antennákkal)."
+       "text": "16 időrésre",
+       "why": "Félsebességű kodekkel 16 beszélgetés fér egy vivőre, de az időrések száma akkor is 8."
+      },
+      {
+       "text": "32 időrésre",
+       "why": "Ennyi időrés az E1-keretben van, nem a GSM TDMA-keretében."
       }
      ]
     },
@@ -1509,11 +1494,11 @@
       },
       {
        "text": "Egy 200 kHz-es frekvenciapár",
-       "why": "Ez akkor helyes, ha ez a vivő (régi nevén FDM-csatorna)."
+       "why": "Ez a vivő (régi nevén FDM-csatorna)."
       },
       {
        "text": "Egy cella egy 120°-os szektora",
-       "why": "Ez akkor helyes, ha ez a szektor, egy irányított antenna lefedett területe."
+       "why": "Ez a szektor, egy irányított antenna lefedett területe."
       }
      ]
     },
@@ -1545,11 +1530,11 @@
       },
       {
        "text": "Egy bázisállomás (BTS) által lefedett terület",
-       "why": "Ez akkor helyes, ha ez a cella."
+       "why": "Ez a cella."
       },
       {
        "text": "Cellák csoportja, amelyen belül a mobil nem küld helyzetfrissítést",
-       "why": "Ez akkor helyes, ha ez a helyterület (LA): csak LA-váltáskor van helyzetfrissítés."
+       "why": "Ez a helyterület (LA): csak LA-váltáskor van helyzetfrissítés."
       }
      ]
     },
@@ -1581,11 +1566,11 @@
       },
       {
        "text": "A vivő időréseit, a cella felhasználói között",
-       "why": "Ez akkor helyes, ha ez a TDMA: egy cellán belül a vivő 8 időrésén osztoznak a felhasználók."
+       "why": "Ez a TDMA: egy cellán belül a vivő 8 időrésén osztoznak a felhasználók."
       },
       {
        "text": "A 124 vivőt, a szolgáltatók között",
-       "why": "Ez akkor helyes, ha ez a szolgáltatók közti felosztás (pl. három szolgáltatónál 124/3 ≈ 41 vivő), még a klaszter előtt."
+       "why": "Ez a szolgáltatók közti felosztás (pl. három szolgáltatónál 124/3 ≈ 41 vivő), még a klaszter előtt."
       }
      ]
     },
@@ -1617,11 +1602,11 @@
       },
       {
        "text": "$8K$, mert vivőnként 8 időrés van",
-       "why": "Ez akkor helyes, ha ennyi beszédcsatorna (egyidejű beszélgetés) van egy klaszterben."
+       "why": "Ennyi beszédcsatorna (egyidejű beszélgetés) van egy klaszterben."
       },
       {
        "text": "$\\sqrt{3N}$, mert ennyiszer messzebb van az azonos vivőjű cella",
-       "why": "Ez akkor helyes, ha ez a $D/R$ arány: a társcsatornás távolság a cellasugárhoz képest."
+       "why": "Ez a $D/R$ arány: a társcsatornás távolság a cellasugárhoz képest."
       }
      ]
     },
@@ -1653,15 +1638,15 @@
       },
       {
        "text": "Több vivő jut egy cellára, de nagyobb a társcsatornás zavar",
-       "why": "Ez akkor helyes, ha ez a kis klaszterméret előnye és hátránya."
+       "why": "Ez a kis klaszterméret előnye és hátránya."
       },
       {
-       "text": "Több bit jut egy szimbólumra, de zajérzékenyebb a döntés",
-       "why": "Ez akkor helyes, ha ez a nagyobb $M$-QAM kompromisszuma (9. téma)."
+       "text": "Több vivő jut egy cellára, és kisebb a társcsatornás zavar is",
+       "why": "Egyszerre a kettő nem megy. Nagyobb $N$-nél a vivők több cellára oszlanak, ezért egy cellára kevesebb jut."
       }
      ]
     },
-    "explain": "Nagy $N$-nél messzebb van az azonos frekvenciás cella ($D=\\sqrt{3N}\\,R$), de a vivők több cellára oszlanak.\n\n**Jelölések:** $N$ klaszterméret [–], $D$ társcsatornás távolság (két azonos vivőjű cella között) [m], $R$ cellasugár [m], $M$ a QAM-konstelláció pontjainak száma [–]"
+    "explain": "Nagy $N$-nél messzebb van az azonos frekvenciás cella ($D=\\sqrt{3N}\\,R$), de a vivők több cellára oszlanak.\n\n**Jelölések:** $N$ klaszterméret [–], $D$ társcsatornás távolság (két azonos vivőjű cella között) [m], $R$ cellasugár [m]"
    }
   ]
  },
@@ -1678,7 +1663,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mekkora a társcsatornás távolság a klaszterméretből és a cellasugárból?",
+    "prompt": "Mekkora a társcsatornás távolság ($D$) az $N$ klaszterméretből és az $R$ cellasugárból?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1688,16 +1673,16 @@
        "correct": true
       },
       {
-       "text": "$n_\\text{cella}=\\dfrac{8K}{N}$",
-       "why": "Ez akkor helyes, ha ennyi beszédcsatorna jut egy cellára."
+       "text": "$D=\\sqrt{N}\\,R$",
+       "why": "Kimaradt a $3$-as szorzó. Már két szomszédos cella középpontja is $\\sqrt3\\,R$ távolságra van, ezt kell $\\sqrt N$-nel szorozni."
       },
       {
-       "text": "$\\Delta l=c\\,T_{GI}$",
-       "why": "Ez akkor helyes, ha ez a DVB-T egyfrekvenciás hálózat (SFN) adói közti megengedett útkülönbség (11. téma)."
+       "text": "$D=3N\\,R$",
+       "why": "Kimaradt a gyökvonás. A klaszter **területe** arányos $N$-nel, a távolság ennek a gyökével nő."
       }
      ]
     },
-    "explain": "Ilyen messze van a legközelebbi, ugyanazt a vivőt használó cella hatszögletes cellarácsban; $N=7$-nél $\\sqrt{21}\\,R\\approx4{,}58R$.\n\n**Jelölések:** $D$ társcsatornás távolság: két azonos vivőjű cella középpontja között [m], $\\Delta l$ SFN-adók közti megengedett útkülönbség [m], $N$ klaszterméret [–], $R$ cellasugár [m], $K$ vivők száma [db], $c$ fénysebesség, $3\\cdot10^8$ [m/s], $T_{GI}$ a DVB-T védőintervalluma [s], $n_\\text{cella}$ egy cellára jutó beszédcsatornák száma [db]"
+    "explain": "Ilyen messze van a legközelebbi, ugyanazt a vivőt használó cella hatszögletes cellarácsban. $N=7$-nél $\\sqrt{21}\\,R\\approx4{,}58R$.\n\n**Jelölések:** $D$ társcsatornás távolság: két azonos vivőjű cella középpontja között [m], $N$ klaszterméret [–], $R$ cellasugár [m]"
    }
   ]
  },
@@ -1726,11 +1711,11 @@
       },
       {
        "text": "A VLR és a honos HLR",
-       "why": "Ez akkor helyes, ha ezek helyzetfrissítéskor (LU) értesülnek, a hívás után."
+       "why": "Ezek helyzetfrissítéskor (LU) értesülnek, a hívás után."
       },
       {
        "text": "Az AuC és a SIM",
-       "why": "Ez akkor helyes, ha ezek hitelesítéskor számolnak: a $K_i$-ből és a RAND-ból SRES-t állítanak elő."
+       "why": "Ezek hitelesítéskor számolnak: a $K_i$-ből és a RAND-ból SRES-t állítanak elő."
       }
      ]
     },
@@ -1761,12 +1746,12 @@
        "correct": true
       },
       {
-       "text": "A küldő fél honos SMSC-jétől",
-       "why": "Ez akkor helyes, ha ide kerül az elküldött SMS, ez tárolja és kézbesíti."
+       "text": "A hívó fél honos HLR-jétől",
+       "why": "A hívó honos HLR-je csak a saját előfizetőinek helyét tudja. Itt a hívottat kell megtalálni."
       },
       {
        "text": "A hívott fél honos AuC-jétől",
-       "why": "Ez akkor helyes, ha ez a hitelesítéshez ad RAND-ot és számol SRES-t, $K_c$-t."
+       "why": "Ez a hitelesítéshez ad RAND-ot és számol SRES-t, $K_c$-t."
       }
      ]
     },
@@ -1798,11 +1783,11 @@
       },
       {
        "text": "A címzett honos HLR-je",
-       "why": "Ez akkor helyes, ha ez adja meg, hol a címzett, és itt jegyzik fel, ha üzenet vár rá."
+       "why": "Ez adja meg, hol a címzett, és itt jegyzik fel, ha üzenet vár rá."
       },
       {
-       "text": "A hívott honos GMSC-je",
-       "why": "Ez akkor helyes, ha ez az átjáróközpont fogadja a hívott hálózatába érkező hívást."
+       "text": "A címzett honos SMSC-je",
+       "why": "A címzett SMSC-je nem kap szerepet. A küldő SIM-jén a saját honos SMSC-jének címe van beállítva."
       }
      ]
     },
@@ -1834,11 +1819,11 @@
       },
       {
        "text": "A körzetében éppen tartózkodó előfizetők adatait",
-       "why": "Ez akkor helyes, ha ez a VLR (látogatói regiszter), az MSC mellett."
+       "why": "Ez a VLR (látogatói regiszter), az MSC mellett."
       },
       {
        "text": "A készülékek IMEI-listáit",
-       "why": "Ez akkor helyes, ha ez az EIR (készülékazonosító regiszter)."
+       "why": "Ez az EIR (készülékazonosító regiszter)."
       }
      ]
     },
@@ -1870,11 +1855,11 @@
       },
       {
        "text": "Kulcsképzés: $K_i$-ből és $\\mathrm{RAND}$-ból $K_c$",
-       "why": "Ez akkor helyes, ha ez az A8 algoritmus: a titkosító kulcsot állítja elő."
+       "why": "Ez az A8 algoritmus: a titkosító kulcsot állítja elő."
       },
       {
        "text": "Titkosítás: $K_c$-ből kulcsfolyam, XOR-olva a bitekkel",
-       "why": "Ez akkor helyes, ha ez az A5 algoritmus, a rádiós szakaszon."
+       "why": "Ez az A5 algoritmus, a rádiós szakaszon."
       }
      ]
     },
@@ -1906,11 +1891,11 @@
       },
       {
        "text": "$22{,}8\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ennyi a hibavédő kódolás után: 456 bit / 20 ms."
+       "why": "Ennyi a hibavédő kódolás után: 456 bit / 20 ms."
       },
       {
        "text": "$104\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ennyi a kódoló előtt: 8 kHz × 13 bit/minta."
+       "why": "Ennyi a kódoló előtt: 8 kHz × 13 bit/minta."
       }
      ]
     },
@@ -1942,11 +1927,11 @@
       },
       {
        "text": "Messzebb kerül az azonos vivőt használó cella",
-       "why": "Ez akkor helyes, ha ez a nagy klaszterméret haszna ($D=\\sqrt{3N}\\,R$ nő)."
+       "why": "Ez a nagy klaszterméret haszna ($D=\\sqrt{3N}\\,R$ nő)."
       },
       {
        "text": "A csomós hibából javítható egyedi hibák lesznek",
-       "why": "Ez akkor helyes, ha ez az interleaving (átszövés) haszna a GSM-ben."
+       "why": "Ez az interleaving (átszövés) haszna a GSM-ben."
       }
      ]
     },
@@ -1978,11 +1963,11 @@
       },
       {
        "text": "Handover: a BSC és az MSC átadja a hívást",
-       "why": "Ez akkor helyes, ha ez hívás közbeni cellaváltáskor történik."
+       "why": "Ez hívás közbeni cellaváltáskor történik."
       },
       {
        "text": "Paging: a hálózat a helyterületen keresi",
-       "why": "Ez akkor helyes, ha ez akkor történik, ha a mobilnak hívás vagy SMS érkezik."
+       "why": "Ez akkor történik, ha a mobilnak hívás vagy SMS érkezik."
       }
      ]
     },
@@ -1992,7 +1977,7 @@
  },
  {
   "id": "ik-q-kv12-017",
-  "title": "Egy $\\beta$-ban barangoló $\\alpha$-előfizető hívás közben mozog. Mikor tud erről a VLR és ",
+  "title": "Egy $\\beta$-ban barangoló $\\alpha$-előfizető hívás közben mozog. Mikor tud erről a VLR és a HLR?",
   "unit": "u10-mobil",
   "tipus": "kartya",
   "tema": [
@@ -2014,11 +1999,11 @@
       },
       {
        "text": "Hívás közben, minden cellaváltáskor (handover)",
-       "why": "Ez akkor helyes, ha handoverkor a BTS, a BSC és az MSC értesül, a VLR és a HLR nem."
+       "why": "Handoverkor a BTS, a BSC és az MSC értesül, a VLR és a HLR nem."
       },
       {
        "text": "Hívásfelépítéskor, az SRI-lekérdezéskor",
-       "why": "Ez akkor helyes, ha ekkor kérdezi le a hívó oldali MSC a hívott honos HLR-jét, hogy hol van a hívott."
+       "why": "Ekkor kérdezi le a hívó oldali MSC a hívott honos HLR-jét, hogy hol van a hívott."
       }
      ]
     },
@@ -2050,11 +2035,11 @@
       },
       {
        "text": "Az előfizető törzsadatait és aktuális MSC/VLR-jét",
-       "why": "Ez akkor helyes, ha ez a HLR (honos regiszter)."
+       "why": "Ez a HLR (honos regiszter)."
       },
       {
        "text": "A készülékek IMEI-listáit",
-       "why": "Ez akkor helyes, ha ez az EIR."
+       "why": "Ez az EIR."
       }
      ]
     },
@@ -2086,11 +2071,11 @@
       },
       {
        "text": "Az EIR-ben, az IMEI-listák mellett",
-       "why": "Ez akkor helyes, ha az EIR a készülékek azonosítóit (IMEI) tartja nyilván."
+       "why": "Az EIR a készülékek azonosítóit (IMEI) tartja nyilván."
       },
       {
        "text": "Az AuC-ban, a titkos kulcs mellett",
-       "why": "Ez akkor helyes, ha az AuC a $K_i$-t tartja, és ebből RAND-dal SRES-t és $K_c$-t számol."
+       "why": "Az AuC a $K_i$-t tartja, és ebből RAND-dal SRES-t és $K_c$-t számol."
       }
      ]
     },
@@ -2122,11 +2107,11 @@
       },
       {
        "text": "A küldő honos SMSC-jében",
-       "why": "Ez akkor helyes, ha itt várakozik maga az üzenet, amíg kézbesíthető."
+       "why": "Itt várakozik maga az üzenet, amíg kézbesíthető."
       },
       {
        "text": "A látogatott MSC/VLR-ben",
-       "why": "Ez akkor helyes, ha ez kézbesíti az SMS-t a készüléknek (TMSI-vel), ha az elérhető."
+       "why": "Ez kézbesíti az SMS-t a készüléknek (TMSI-vel), ha az elérhető."
       }
      ]
     },
@@ -2207,11 +2192,11 @@
       },
       {
        "text": "Az előfizetőt, a SIM-kártyához kötve",
-       "why": "Ez akkor helyes, ha ez az IMSI: a SIM-en tárolt, 15 jegyű előfizető-azonosító."
+       "why": "Ez az IMSI: a SIM-en tárolt, 15 jegyű előfizető-azonosító."
       },
       {
        "text": "Az előfizető tárcsázható hívószámát",
-       "why": "Ez akkor helyes, ha ez az MSISDN (+36…), a HLR rendeli az IMSI-hez."
+       "why": "Ez az MSISDN (+36…), a HLR rendeli az IMSI-hez."
       }
      ]
     },
@@ -2243,11 +2228,11 @@
       },
       {
        "text": "A honos szolgáltató, a SIM kiadásakor",
-       "why": "Ez akkor helyes, ha Így kapja az előfizető az IMSI-t (és a $K_i$ kulcsot)."
+       "why": "Így kapja az előfizető az IMSI-t (és a $K_i$ kulcsot)."
       },
       {
        "text": "A kiszolgáló VLR, bejelentkezéskor",
-       "why": "Ez akkor helyes, ha Így kapja a mobil a TMSI-t (ideiglenes azonosító)."
+       "why": "Így kapja a mobil a TMSI-t (ideiglenes azonosító)."
       }
      ]
     },
@@ -2279,11 +2264,11 @@
       },
       {
        "text": "A HLR, az előfizető törzsadatai között",
-       "why": "Ez akkor helyes, ha a HLR az előfizetést (IMSI, MSISDN, jogosultságok, aktuális VLR) tartja nyilván, nem a készüléket."
+       "why": "A HLR az előfizetést (IMSI, MSISDN, jogosultságok, aktuális VLR) tartja nyilván, nem a készüléket."
       },
       {
        "text": "Az AuC, a titkos kulcsok mellett",
-       "why": "Ez akkor helyes, ha az AuC a $K_i$ kulcsokat tárolja, és hitelesítési hármasokat (RAND, SRES, $K_c$) készít."
+       "why": "Az AuC a $K_i$ kulcsokat tárolja, és hitelesítési hármasokat (RAND, SRES, $K_c$) készít."
       }
      ]
     },
@@ -2315,11 +2300,11 @@
       },
       {
        "text": "Tiltott, nem kapcsolódhat a hálózatra",
-       "why": "Ez akkor helyes, ha ez a fekete lista (pl. lopott készülék)."
+       "why": "Ez a fekete lista (pl. lopott készülék)."
       },
       {
        "text": "Engedélyezett típusú, gond nélkül használható",
-       "why": "Ez akkor helyes, ha ez a fehér lista."
+       "why": "Ez a fehér lista."
       }
      ]
     },
@@ -2351,11 +2336,11 @@
       },
       {
        "text": "Az előfizető honos HLR-je",
-       "why": "Ez akkor helyes, ha a HLR az MSISDN–IMSI összerendelést és az aktuális MSC/VLR-t tárolja."
+       "why": "A HLR az MSISDN–IMSI összerendelést és az aktuális MSC/VLR-t tárolja."
       },
       {
        "text": "Az előfizető honos AuC-je",
-       "why": "Ez akkor helyes, ha az AuC a hitelesítési hármasokat (RAND, SRES, $K_c$) állítja elő."
+       "why": "Az AuC a hitelesítési hármasokat (RAND, SRES, $K_c$) állítja elő."
       }
      ]
     },
@@ -2387,11 +2372,11 @@
       },
       {
        "text": "Amikor a hálózat lekéri tőle a készülékazonosítót",
-       "why": "Ez akkor helyes, ha ekkor az IMEI megy, ezt az MSC az EIR-nél ellenőrzi."
+       "why": "Ekkor az IMEI megy, ezt az MSC az EIR-nél ellenőrzi."
       },
       {
        "text": "Amikor a hálózat a helyterületen keresi (paging)",
-       "why": "Ez akkor helyes, ha a paging a TMSI-vel történik, a helyterület összes cellájában."
+       "why": "A paging a TMSI-vel történik, a helyterület összes cellájában."
       }
      ]
     },
@@ -2423,11 +2408,11 @@
       },
       {
        "text": "A SIM-en, a honos HLR-ben és az AuC-ben",
-       "why": "Ez akkor helyes, ha itt van az IMSI (állandó előfizető-azonosító)."
+       "why": "Itt van az IMSI (állandó előfizető-azonosító)."
       },
       {
        "text": "A készülékben és az EIR listáin",
-       "why": "Ez akkor helyes, ha itt van az IMEI (készülékazonosító)."
+       "why": "Itt van az IMEI (készülékazonosító)."
       }
      ]
     },
@@ -2459,11 +2444,11 @@
       },
       {
        "text": "Országhívószám (+36) + körzet- vagy szolgáltatói előhívó + előfizetői szám",
-       "why": "Ez akkor helyes, ha ez a hívószám (MSISDN) felépítése."
+       "why": "Ez a hívószám (MSISDN) felépítése."
       },
       {
        "text": "A helyterület országkódja, szolgáltatókódja és körzetkódja (LAC)",
-       "why": "Ez akkor helyes, ha ez a helyterület-azonosító (LAI) felépítése."
+       "why": "Ez a helyterület-azonosító (LAI) felépítése."
       }
      ]
     },
@@ -2490,16 +2475,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "IMSI: a SIM belső azonosítója; MSISDN: a tárcsázott hívószám",
+       "text": "IMSI: a SIM belső azonosítója, MSISDN: a tárcsázott hívószám",
        "correct": true
       },
       {
-       "text": "IMEI: a készülék azonosítója; IMSI: az előfizetőé",
-       "why": "Ez akkor helyes, ha ez az IMEI és az IMSI különbsége."
+       "text": "IMSI: a tárcsázott hívószám, MSISDN: a SIM belső azonosítója",
+       "why": "Fordítva: tárcsázni az MSISDN-t kell, az IMSI a SIM-en van, és az előfizető nem is látja."
       },
       {
-       "text": "TMSI: ideiglenes, a rádión; IMSI: állandó, a SIM-en",
-       "why": "Ez akkor helyes, ha ez a TMSI és az IMSI különbsége."
+       "text": "IMSI: a készülék gyári száma, MSISDN: a tárcsázott hívószám",
+       "why": "A készülék gyári száma az IMEI. Az IMSI az előfizetőt azonosítja, és a SIM-en van."
       }
      ]
     },
@@ -2531,11 +2516,11 @@
       },
       {
        "text": "Az IMEI",
-       "why": "Ez akkor helyes, ha ez készülékcserénél változik: a régi SIM új telefonba kerül."
+       "why": "Ez készülékcserénél változik: a régi SIM új telefonba kerül."
       },
       {
        "text": "Csak a TMSI",
-       "why": "Ez akkor helyes, ha ennyi változik helyterület-váltáskor: a VLR új TMSI-t adhat."
+       "why": "Ennyi változik helyterület-váltáskor: a VLR új TMSI-t adhat."
       }
      ]
     },
@@ -2567,11 +2552,11 @@
       },
       {
        "text": "A kiszolgáló VLR-ben, a TMSI mellett",
-       "why": "Ez akkor helyes, ha a VLR a TMSI mellett az AuC-től kapott hármasokat (RAND, SRES, $K_c$) tárolja."
+       "why": "A VLR a TMSI mellett az AuC-től kapott hármasokat (RAND, SRES, $K_c$) tárolja."
       },
       {
        "text": "A készülékben, a gyári azonosító mellett",
-       "why": "Ez akkor helyes, ha a készülékben az IMEI van; a $K_c$-vel a készülék titkosít (A5)."
+       "why": "A készülékben az IMEI van; a $K_c$-vel a készülék titkosít (A5)."
       }
      ]
     },
@@ -2603,11 +2588,11 @@
       },
       {
        "text": "A RAND-ból A8-cal rejtjelező kulcsot számol, és azzal titkosít",
-       "why": "Ez akkor helyes, ha ez a kulcsgenerálás ($K_c$) és utána az A5 titkosítás, a hitelesítés után."
+       "why": "Ez a kulcsgenerálás ($K_c$) és utána az A5 titkosítás, a hitelesítés után."
       },
       {
        "text": "A felhasználótól PIN-kódot kér bekapcsoláskor",
-       "why": "Ez akkor helyes, ha ez a SIM hozzáférés-védelme a felhasználó felé, nem a hálózat felé."
+       "why": "Ez a SIM hozzáférés-védelme a felhasználó felé, nem a hálózat felé."
       }
      ]
     },
@@ -2639,11 +2624,11 @@
       },
       {
        "text": "Az előfizető honos AuC-je",
-       "why": "Ez akkor helyes, ha az AuC sorsolja a RAND-ot, és kiszámolja a várt SRES-t és a $K_c$-t."
+       "why": "Az AuC sorsolja a RAND-ot, és kiszámolja a várt SRES-t és a $K_c$-t."
       },
       {
        "text": "Az előfizető honos HLR-je",
-       "why": "Ez akkor helyes, ha ezen át kéri a VLR a hármasokat; a HLR az MSISDN–IMSI összerendelést tárolja."
+       "why": "Ezen át kéri a VLR a hármasokat; a HLR az MSISDN–IMSI összerendelést tárolja."
       }
      ]
     },
@@ -2675,11 +2660,11 @@
       },
       {
        "text": "Várt válasz: a VLR ezzel ellenőrzi a SIM-et",
-       "why": "Ez akkor helyes, ha ez az SRES, az A3 kimenete."
+       "why": "Ez az SRES, az A3 kimenete."
       },
       {
        "text": "Állandó titkos kulcs: csak a SIM és az AuC ismeri",
-       "why": "Ez akkor helyes, ha ez a $K_i$."
+       "why": "Ez a $K_i$."
       }
      ]
     },
@@ -2711,11 +2696,11 @@
       },
       {
        "text": "Kiosztja a TMSI-t és nyilvántartja a helyterületet",
-       "why": "Ez akkor helyes, ha ez a VLR feladata; a SIM csak eltárolja a kapott TMSI-t és LAI-t."
+       "why": "Ez a VLR feladata; a SIM csak eltárolja a kapott TMSI-t és LAI-t."
       },
       {
        "text": "Az IMEI-t ellenőrzi fehér, fekete, szürke listán",
-       "why": "Ez akkor helyes, ha ez az EIR feladata, a kiszolgáló MSC kérésére."
+       "why": "Ez az EIR feladata, a kiszolgáló MSC kérésére."
       }
      ]
     },
@@ -2747,11 +2732,11 @@
       },
       {
        "text": "A SIM bekapcsoláskori védelmére a felhasználó felé",
-       "why": "Ez akkor helyes, ha ez a PIN-kód (3 hibás próbálkozás után zár)."
+       "why": "Ez a PIN-kód (3 hibás próbálkozás után zár)."
       },
       {
        "text": "A SIM-en tárolt SMS-központ címe, a feladáshoz",
-       "why": "Ez akkor helyes, ha ez az SMSC-cím: ide, a küldő honos SMSC-jébe kerül az elküldött SMS."
+       "why": "Ez az SMSC-cím: ide, a küldő honos SMSC-jébe kerül az elküldött SMS."
       }
      ]
     },
@@ -2783,15 +2768,15 @@
       },
       {
        "text": "Az előfizető állandó hívószáma; a honos HLR tárolja",
-       "why": "Ez akkor helyes, ha ez az MSISDN."
+       "why": "Ez az MSISDN."
       },
       {
        "text": "Ideiglenes azonosító a rádión; a kiszolgáló VLR adja",
-       "why": "Ez akkor helyes, ha ez a TMSI."
+       "why": "Ez a TMSI."
       }
      ]
     },
-    "explain": "Bejövő hívásnál a HLR a kiszolgáló VLR-től kér MSRN-t, és visszaadja a GMSC-nek. A gyak10 szerint ez „belső” roaming szám: a saját hálózatban is kell, nem csak külföldi barangolásnál."
+    "explain": "Bejövő hívásnál a HLR a kiszolgáló VLR-től kér MSRN-t, és visszaadja a GMSC-nek. Ez „belső” barangolási szám: a saját hálózatban is kell, nem csak külföldi barangolásnál."
    }
   ]
  },
@@ -2819,15 +2804,15 @@
       },
       {
        "text": "Ezzel kérdezi le a hívott honos HLR-jét (SRI)",
-       "why": "Ez akkor helyes, ha a HLR-lekérdezés a hívott MSISDN-jével megy."
+       "why": "A HLR-lekérdezés a hívott MSISDN-jével megy."
       },
       {
        "text": "Ezzel szólítja meg a mobilt a helyterületen (paging)",
-       "why": "Ez akkor helyes, ha a pagingot az MSC indítja, a mobil TMSI-jével."
+       "why": "A pagingot az MSC indítja, a mobil TMSI-jével."
       }
      ]
     },
-    "explain": "Az MSC/VLR címe nem utazik közvetlenül a válaszban; az MSRN alapján tudja a GMSC a megfelelő MSC/VLR felé irányítani a hívást (gyak10)."
+    "explain": "Az MSC/VLR címe nem utazik közvetlenül a válaszban; az MSRN alapján tudja a GMSC a megfelelő MSC/VLR felé irányítani a hívást."
    }
   ]
  },
@@ -2855,15 +2840,15 @@
       },
       {
        "text": "Az MSRN-nel",
-       "why": "Ez akkor helyes, ha ezzel irányítja a GMSC a hívást a kiszolgáló MSC-hez."
+       "why": "Ezzel irányítja a GMSC a hívást a kiszolgáló MSC-hez."
       },
       {
        "text": "Az MSISDN-nel",
-       "why": "Ez akkor helyes, ha ezzel kérdezi le a GMSC a hívott honos HLR-jét."
+       "why": "Ezzel kérdezi le a GMSC a hívott honos HLR-jét."
       }
      ]
     },
-    "explain": "A helyterület összes BTS-e a paging-csatornán kiküldi a TMSI-t; a mobil erről ismeri fel magát, és csatornát kér (gyak10, P.10.1, 6. lépés)."
+    "explain": "A helyterület összes BTS-e a paging-csatornán kiküldi a TMSI-t; a mobil erről ismeri fel magát, és csatornát kér."
    }
   ]
  },
@@ -2891,11 +2876,11 @@
       },
       {
        "text": "Egy cella azonosítója (CI) a helyterületen belül",
-       "why": "Ez akkor helyes, ha ez a Cell Identifier; a hálózat hívás nélkül nem cellapontosan követi a mobilt."
+       "why": "Ez a Cell Identifier; a hálózat hívás nélkül nem cellapontosan követi a mobilt."
       },
       {
        "text": "Az előfizető aktuális MSC/VLR-jének címe",
-       "why": "Ez akkor helyes, ha ezt tárolja a honos HLR; VLR-váltáskor frissül."
+       "why": "Ezt tárolja a honos HLR; VLR-váltáskor frissül."
       }
      ]
     },
@@ -2928,15 +2913,15 @@
       },
       {
        "text": "A helyterület összes BTS-e, a paging során",
-       "why": "Ez akkor helyes, ha a BTS-ek kiküldik a TMSI-t, ha hívás vagy SMS érkezik."
+       "why": "A BTS-ek kiküldik a TMSI-t, ha hívás vagy SMS érkezik."
       },
       {
        "text": "A honos HLR, az MSC/VLR szintjén",
-       "why": "Ez akkor helyes, ha a HLR csak azt tárolja, melyik MSC/VLR alatt van az előfizető."
+       "why": "A HLR csak azt tárolja, melyik MSC/VLR alatt van az előfizető."
       }
      ]
     },
-    "explain": "A cellaváltást hívás nélkül csak a készülék érzékeli; LA-váltáskor helyzetfrissítést küld az MSC/VLR-nek. A gyak10 úgy fogalmaz, hogy az LA-váltásról „utólag a HLR is értesül”."
+    "explain": "A cellaváltást hívás nélkül csak a készülék érzékeli; LA-váltáskor helyzetfrissítést küld az MSC/VLR-nek. A HLR csak akkor értesül, ha a mobil új VLR alá kerül."
    }
   ]
  },
@@ -2959,16 +2944,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A honos hálózat AuC-je",
+       "text": "A honos hálózaté, az $\\alpha$-AuC",
        "correct": true
       },
       {
-       "text": "A $\\beta$-EIR, a látogatott hálózaté",
-       "why": "Ez akkor helyes, ha ez ellenőrzi a készüléket (IMEI): az EIR a kiszolgáló hálózaté."
+       "text": "A látogatott hálózaté, a $\\beta$-AuC",
+       "why": "A $\\beta$-AuC nem ismeri az $\\alpha$-előfizető titkos kulcsát ($K_i$), így nem tud neki adatot számolni."
       },
       {
-       "text": "A $\\beta$-VLR, a látogatott hálózaté",
-       "why": "Ez akkor helyes, ha ez kéri a hármasokat, adja a TMSI-t, és összeveti az SRES-t."
+       "text": "A $\\beta$-AuC, az $\\alpha$-tól kapott kulccsal",
+       "why": "A $K_i$ soha nem hagyja el a honos AuC-t. A látogatott hálózat csak a kész RAND, SRES, $K_c$ hármast kapja meg."
       }
      ]
     },
@@ -3000,11 +2985,11 @@
       },
       {
        "text": "128 bites",
-       "why": "Ez akkor helyes, ha ekkora a $K_i$ titkos kulcs és a RAND véletlen szám."
+       "why": "Ekkora a $K_i$ titkos kulcs és a RAND véletlen szám."
       },
       {
        "text": "64 bites",
-       "why": "Ez akkor helyes, ha ekkora a $K_c$ rejtjelező kulcs."
+       "why": "Ekkora a $K_c$ rejtjelező kulcs."
       }
      ]
     },
@@ -3036,11 +3021,11 @@
       },
       {
        "text": "A gyártó; a készülékben és az EIR listáin",
-       "why": "Ez akkor helyes, ha ez az IMEI."
+       "why": "Ez az IMEI."
       },
       {
        "text": "A kiszolgáló VLR; a SIM-en és a VLR-ben",
-       "why": "Ez akkor helyes, ha ez a TMSI."
+       "why": "Ez a TMSI."
       }
      ]
     },
@@ -3061,26 +3046,26 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a GSM beszédkésleltetését az egyik mobiltól a másikig (ms-ban)?",
+    "prompt": "A GSM-ben egy rádiós szakaszon $20\\,\\mathrm{ms}$ a beszédkeret, $1\\,\\mathrm{ms}$ a kódolás, és a bitek $8$ darab $4{,}615\\,\\mathrm{ms}$-os TDMA-keretre oszlanak szét. Melyik kifejezés adja a beszédkésleltetést az egyik mobiltól a másikig?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$t_\\text{össz}=2\\,(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
+       "text": "$2\\,(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
        "correct": true
       },
       {
-       "text": "$t_\\text{rádió}=(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
-       "why": "Ez akkor helyes, ha ez csak az egyik rádiós szakasz (beszédkeret, kódolás, interleaving) késleltetése; a hívott oldal vétele ugyanennyit tesz hozzá."
+       "text": "$(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
+       "why": "Ez csak az egyik rádiós szakasz (beszédkeret, kódolás, interleaving) késleltetése; a hívott oldal vétele ugyanennyit tesz hozzá."
       },
       {
-       "text": "$t_\\text{il}=8\\cdot4{,}615\\,\\mathrm{ms}$",
-       "why": "Ez akkor helyes, ha ez csak az interleaving késleltetése: egy beszédkeret bitjei $8$ TDMA-keretre szétosztva mennek át."
+       "text": "$8\\cdot4{,}615\\,\\mathrm{ms}$",
+       "why": "Ez csak az interleaving késleltetése: egy beszédkeret bitjei $8$ TDMA-keretre szétosztva mennek át."
       }
      ]
     },
-    "explain": "Egy irányban: $20\\,\\mathrm{ms}$ beszédkeret (ennyit kell összegyűjteni), $1\\,\\mathrm{ms}$ kódolás, és $8$ keretnyi interleaving, keretenként $4{,}615\\,\\mathrm{ms}$. Ez az adó mobil rádiós szakasza; a vevő mobilnál ugyanez megismétlődik, ezért $\\times2$: kb. $116\\,\\mathrm{ms}$, a $150\\,\\mathrm{ms}$-os határon belül.\n\n**Jelölések:** $t_\\text{össz}$ a GSM beszédkésleltetése mobiltól mobilig [ms], $t_\\text{rádió}$ egy rádiós szakasz késleltetése (beszédkeret, kódolás, interleaving) [ms], $t_\\text{il}$ az interleaving késleltetése [ms]"
+    "explain": "Egy irányban: $20\\,\\mathrm{ms}$ beszédkeret (ennyit kell összegyűjteni), $1\\,\\mathrm{ms}$ kódolás, és $8$ keretnyi interleaving, keretenként $4{,}615\\,\\mathrm{ms}$. Ez az adó mobil rádiós szakasza; a vevő mobilnál ugyanez megismétlődik, ezért $\\times2$: kb. $116\\,\\mathrm{ms}$, a $150\\,\\mathrm{ms}$-os határon belül."
    }
   ]
  },
@@ -3103,26 +3088,26 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\text{ck}=\\dfrac{456\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
+       "text": "$\\dfrac{456\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{bk}=\\dfrac{260\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
-       "why": "Ez akkor helyes, ha ez a beszédkódoló kimenete, $13\\,\\mathrm{kbit/s}$, még hibavédelem nélkül."
+       "text": "$\\dfrac{260\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
+       "why": "Ez a beszédkódoló kimenete, $13\\,\\mathrm{kbit/s}$, még hibavédelem nélkül."
       },
       {
-       "text": "$R_\\text{be}=8\\,\\mathrm{kHz}\\cdot13\\,\\mathrm{bit}$",
-       "why": "Ez akkor helyes, ha ez a beszédkódoló bemenete: $8\\,\\mathrm{kHz}$-es mintavétel, $13$ bites minták, $104\\,\\mathrm{kbit/s}$."
+       "text": "$8\\,\\mathrm{kHz}\\cdot13\\,\\mathrm{bit}$",
+       "why": "Ez a beszédkódoló bemenete: $8\\,\\mathrm{kHz}$-es mintavétel, $13$ bites minták, $104\\,\\mathrm{kbit/s}$."
       }
      ]
     },
-    "explain": "$260+196=456$ bit jön $20\\,\\mathrm{ms}$-onként, ez $22{,}8\\,\\mathrm{kbit/s}$. A $456$ bit $4$ burstben ($4\\times114$ bit) megy át a rádiós szakaszon.\n\n**Jelölések:** $R_\\text{ck}$ a csatornakódolás utáni bitsebesség [bit/s], $R_\\text{bk}$ a beszédkódoló kimeneti bitsebessége [bit/s], $R_\\text{be}$ a beszédkódoló bemeneti bitsebessége [bit/s]"
+    "explain": "$260+196=456$ bit jön $20\\,\\mathrm{ms}$-onként, ez $22{,}8\\,\\mathrm{kbit/s}$. A $456$ bit $4$ burstben ($4\\times114$ bit) megy át a rádiós szakaszon."
    }
   ]
  },
  {
   "id": "ik-q-kv12-303",
-  "title": "Ékezetes (16 bites) karakterekkel írt hosszú üzenetet több SMS-re bontanak. Hány karakter ",
+  "title": "Ékezetes (16 bites) karakterekkel írt hosszú üzenetet több SMS-re bontanak. Hány karakter fér egy összefűzött részbe?",
   "unit": "u10-mobil",
   "tipus": "kartya",
   "tema": [
@@ -3144,11 +3129,11 @@
       },
       {
        "text": "$70$ karakter",
-       "why": "Ez akkor helyes, ha ennyi ékezetes karakter fér egyetlen, nem összefűzött SMS-be ($140$ byte)."
+       "why": "Ennyi ékezetes karakter fér egyetlen, nem összefűzött SMS-be ($140$ byte)."
       },
       {
        "text": "$160$ karakter",
-       "why": "Ez akkor helyes, ha ennyi karakter fér egy SMS-be $7$ bites (ékezet nélküli) kódolással."
+       "why": "Ennyi karakter fér egy SMS-be $7$ bites (ékezet nélküli) kódolással."
       }
      ]
     },
@@ -3180,11 +3165,11 @@
       },
       {
        "text": "$22{,}8\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez egy beszédcsatorna bitsebessége csatornakódolás után ($456$ bit / $20\\,\\mathrm{ms}$)."
+       "why": "Ez egy beszédcsatorna bitsebessége csatornakódolás után ($456$ bit / $20\\,\\mathrm{ms}$)."
       },
       {
        "text": "$13\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a full-rate beszédkódoló kimenete, hibavédelem nélkül."
+       "why": "Ez a full-rate beszédkódoló kimenete, hibavédelem nélkül."
       }
      ]
     },
@@ -3211,20 +3196,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$T_\\text{GSM}=\\dfrac{4{,}615\\,\\mathrm{ms}}{8}$",
+       "text": "$\\dfrac{4{,}615\\,\\mathrm{ms}}{8}$",
        "correct": true
       },
       {
-       "text": "$T_\\text{E1}=\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
-       "why": "Ez akkor helyes, ha ez az E1-keret egy időrésének hossza ($3{,}9\\,\\mu\\mathrm{s}$): a $125\\,\\mu\\mathrm{s}$-os keretben $32$ időrés van."
+       "text": "$\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
+       "why": "Ez az E1-keret egy időrésének hossza ($3{,}9\\,\\mu\\mathrm{s}$): a $125\\,\\mu\\mathrm{s}$-os keretben $32$ időrés van."
       },
       {
-       "text": "$t_\\text{adás}=\\dfrac{148\\,\\mathrm{bit}}{270{,}833\\,\\mathrm{kbit/s}}$",
-       "why": "Ez akkor helyes, ha ez az az idő ($546\\,\\mu\\mathrm{s}$), ameddig a mobil egy időrésen belül ténylegesen ad; a maradék védőidő."
+       "text": "$\\dfrac{148\\,\\mathrm{bit}}{270{,}833\\,\\mathrm{kbit/s}}$",
+       "why": "Ez az az idő ($546\\,\\mu\\mathrm{s}$), ameddig a mobil egy időrésen belül ténylegesen ad; a maradék védőidő."
       }
      ]
     },
-    "explain": "A GSM TDMA-kerete $4{,}615\\,\\mathrm{ms}$, nyolc egyforma időrésre osztva: $577\\,\\mu\\mathrm{s}$. Egy beszédcsatorna keretenként ennyi ideig használja a vivőt.\n\n**Jelölések:** $T_\\text{GSM}$ egy GSM-időrés hossza [s], $T_\\text{E1}$ egy E1-időrés hossza [s], $t_\\text{adás}$ a tényleges adás ideje egy időrésen belül [s]"
+    "explain": "A GSM TDMA-kerete $4{,}615\\,\\mathrm{ms}$, nyolc egyforma időrésre osztva: $577\\,\\mu\\mathrm{s}$. Egy beszédcsatorna keretenként ennyi ideig használja a vivőt."
    }
   ]
  }

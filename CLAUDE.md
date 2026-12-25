@@ -35,6 +35,7 @@ No accounts, no server: all progress stays in the browser (IndexedDB) with expor
 All commands and setup on a new computer: `README.md`. Not built yet: e2e tests.
 
 ## Where things are (read on demand, do not import)
+- **Rules every exercise must satisfy, with automatic checks: `docs/CONTENT_RULES.md` (read before writing or editing content)**
 - Rules from owner feedback, content patterns, traps: `docs/PROJECT_KNOWLEDGE.md` (read before editing exercises or the player)
 - Product: `docs/PRD.md`
 - Plan and status: `docs/ROADMAP.md`, `docs/HANDOFF.md`, `docs/SESSION_PROMPTS.md`

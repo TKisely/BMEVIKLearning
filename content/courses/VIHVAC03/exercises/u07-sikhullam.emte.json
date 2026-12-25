@@ -14,13 +14,13 @@
     "id": "fugges",
     "prompt": "Hogyan függ $\\delta$ a frekvenciától?",
     "hints": [
-     "$\\delta = 1/\\sqrt{\\pi f\\mu\\sigma}$."
+     "Jó vezetőben $\\gamma \\approx \\sqrt{j\\omega\\mu\\sigma}$, és $\\delta$ a $\\gamma$ valós részének reciproka."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\delta \\propto 1/\\sqrt{f}$",
+       "text": "$\\propto 1/\\sqrt{f}$",
        "correct": true
       },
       {
@@ -64,7 +64,7 @@
       "msg": "A frekvencia növelésével a skin-mélység csökken."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt{n}}$\n\n**Behelyettesítés:** $n\\mapsto4$\n\n**Számolva:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt4}=\\dfrac12$\n\nMivel $\\delta\\sim1/\\sqrt f$, a frekvencia $n$-szeresére növelésekor a skin-mélység a felére csökken."
+    "explain": "**Képlet:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt{n}}$\n\n**Behelyettesítés:** $n\\mapsto4$\n\n**Számolva:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt4}=\\dfrac12$\n\nMivel $\\delta\\sim1/\\sqrt f$, a frekvencia négyszeresére növelésekor a skin-mélység a felére csökken."
    }
   ],
   "jelek": {
@@ -93,15 +93,15 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\sim = \\frac{1}{\\sigma\\delta} = \\sqrt{\\frac{\\omega\\mu}{2\\sigma}}$",
+       "text": "$\\frac{1}{\\sigma\\delta} = \\sqrt{\\frac{\\omega\\mu}{2\\sigma}}$",
        "correct": true
       },
       {
-       "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
+       "text": "$\\frac{l}{\\sigma\\pi r_0^2}$",
        "why": "Ez egy huzal egyenáramú ellenállása."
       },
       {
-       "text": "$\\delta = \\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$",
+       "text": "$\\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$",
        "why": "Ez maga a skin-mélység, hossz dimenziójú."
       }
      ]
@@ -118,7 +118,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$Z_w = (1+j)R_\\sim = \\frac{1+j}{\\sigma\\delta}$",
+       "text": "$Z_w = \\frac{1+j}{\\sigma\\delta}$",
        "correct": true
       },
       {
@@ -145,7 +145,7 @@
    "emt-sikhullam"
   ],
   "origin": "EMTA vizsga beugró gyorsfelkészítő, B5",
-  "statement": "Téglalap keresztmetszetű csőtápvonal, $\\mu_r = 1$ kitöltés, $a$ a szélesebb oldal. A csőtápvonal nem része a 2022/23-as tételsornak, korábbi beugrókban előfordult.",
+  "statement": "Téglalap keresztmetszetű csőtápvonal, $\\mu_r = 1$ kitöltés, $a$ a szélesebb oldal.",
   "steps": [
    {
     "id": "fh",
@@ -161,12 +161,12 @@
        "correct": true
       },
       {
-       "text": "$\\lambda_g = \\frac{\\lambda}{\\sqrt{1 - (f_h/f)^2}}$",
-       "why": "Ez a csőhullámhossz."
+       "text": "$f_h = \\frac{c}{a\\sqrt{\\varepsilon_r}}$",
+       "why": "A határhullámhossz $2a$, nem $a$: a cső szélességében egy fél hullám fér el."
       },
       {
-       "text": "$v_f = \\frac{c}{\\sqrt{\\varepsilon_r\\mu_r}}$",
-       "why": "Ez a síkhullám fázissebessége a kitöltő közegben."
+       "text": "$f_h = \\frac{c\\sqrt{\\varepsilon_r}}{2a}$",
+       "why": "A kitöltő anyag csökkenti a hullám sebességét, ezért a $\\sqrt{\\varepsilon_r}$ a nevezőbe kerül."
       }
      ]
     },
@@ -176,13 +176,13 @@
     "id": "lg",
     "prompt": "Milyen a csőhullámhossz a közegbeli $\\lambda$-hoz képest ($f > f_h$)?",
     "hints": [
-     "A nevező 1-nél kisebb."
+     "$\\lambda_g = \\lambda/\\sqrt{1 - (f_h/f)^2}$"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "nagyobb: $\\lambda_g = \\frac{\\lambda}{\\sqrt{1 - (f_h/f)^2}} > \\lambda$",
+       "text": "nagyobb",
        "correct": true
       },
       {
@@ -195,9 +195,10 @@
       }
      ]
     },
-    "explain": "$\\lambda_g > \\lambda$, $v_p > v$, $v_g < v$, és $v_pv_g = v^2$."
+    "explain": "$\\lambda_g = \\frac{\\lambda}{\\sqrt{1 - (f_h/f)^2}} > \\lambda$, mert a nevező 1-nél kisebb. Emiatt $v_p > v$, $v_g < v$, és $v_pv_g = v^2$."
    }
-  ]
+  ],
+  "summary": "A csőtápvonal nem része a 2022/23-as tételsornak, korábbi beugrókban előfordult."
  },
  {
   "id": "emt-beugro-zw",
@@ -220,15 +221,15 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
+       "text": "$\\sqrt{\\mu/\\varepsilon}$",
        "correct": true
       },
       {
-       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "text": "$\\sqrt{L'/C'}$",
        "why": "Ez a távvezeték hullámimpedanciája, nem a közegé."
       },
       {
-       "text": "$v = 1/\\sqrt{\\mu\\varepsilon}$",
+       "text": "$1/\\sqrt{\\mu\\varepsilon}$",
        "why": "Ez a terjedési sebesség."
       }
      ]
@@ -249,8 +250,8 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
-       "why": "Ez a Poisson-egyenlet."
+       "text": "$\\Delta\\mathbf{E} + k^2\\mathbf{E} = \\mathbf{0}$, $k = \\frac{\\omega}{\\sqrt{\\mu\\varepsilon}}$",
+       "why": "A hullámszám $k = \\omega/v$, és $v = 1/\\sqrt{\\mu\\varepsilon}$, ezért a gyök a számlálóba kerül."
       },
       {
        "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
@@ -272,7 +273,7 @@
    "emt-antenna"
   ],
   "origin": "EMTA vizsga beugró gyorsfelkészítő, 53., 54. és 55. tétel",
-  "statement": "A Hertz-dipólus a 2022/23-as tételsorban áthúzott, korábbi években kérdezték. $R_s = 80\\pi^2(l/\\lambda)^2$.",
+  "statement": "A Hertz-dipólus sugárzási ellenállása $R_s = 80\\pi^2(l/\\lambda)^2$.",
   "steps": [
    {
     "id": "fugges",
@@ -284,7 +285,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_s \\propto f^2$",
+       "text": "$\\propto f^2$",
        "correct": true
       },
       {
@@ -301,7 +302,7 @@
    },
    {
     "id": "ps",
-    "prompt": "Mennyi a kisugárzott teljesítmény?",
+    "prompt": "Mennyi a kisugárzott teljesítmény, ha az antennaáram csúcsértéke $I_0$?",
     "hints": [
      "Mint egy ellenálláson disszipált teljesítmény."
     ],
@@ -309,21 +310,22 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$P_s = \\frac{1}{2}I_0^2R_s$ ($I_0$ csúcsérték)",
+       "text": "$\\frac{1}{2}I_0^2R_s$",
        "correct": true
       },
       {
-       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
-       "why": "Ez a távvezetéken szállított teljesítmény."
+       "text": "$I_0^2R_s$",
+       "why": "Ez effektív értékkel lenne igaz, csúcsértéknél kell az $\\frac{1}{2}$ szorzó."
       },
       {
-       "text": "$P_v = P_aG_aG_v(\\lambda/4\\pi r)^2$",
-       "why": "Ez a vett teljesítmény (Friis)."
+       "text": "$\\frac{I_0^2}{2R_s}$",
+       "why": "Az ellenállással osztani a feszültség négyzetét kell, az áramét szorozni."
       }
      ]
     },
     "explain": "$P_s = \\frac{1}{2}I_0^2R_s$."
    }
-  ]
+  ],
+  "summary": "A Hertz-dipólus a 2022/23-as tételsorban áthúzott, korábbi években kérdezték."
  }
 ]

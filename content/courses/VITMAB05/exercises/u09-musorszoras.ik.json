@@ -9,12 +9,12 @@
   ],
   "ev": "2021",
   "origin": "2021/K31 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K31), pontosítva",
-  "statement": "- a) Milyen összetevői vannak az FM-sztereó adó alapsávi multiplex jelének (az FM-modulátor bemenetére kerülő jelnek) a frekvenciatartományban? Adja meg, melyik frekvenciatartományban milyen összetevő van, és a különbségi jel milyen modulációval kerül a helyére. (Magának le is rajzolhatja, de itt **a rajz szöveges leírását kérjük**.)\n- b) Miért halljuk a monó FM-vevőkészülékkel mindkét (bal és jobb) csatorna jelét?\n- c) Mi a fő oka annak, hogy az „AM-sztereó” nem terjedt el, az FM-sztereó viszont nagyon sikeres lett? Indoklásként becsülje meg, mekkora sávszélességű AM-jel kellene, ha az FM-sztereó mintájára (frekvenciaosztással) vinnénk át a sztereó jelet, és vesse össze a középhullámú AM-műsorszórás 9 kHz-es csatornaosztásával!",
-  "start": "Írd fel a multiplex jel elemeit alulról felfelé: az $M=L+R$ összegjel alapsávban (0,05…15 kHz), a 19 kHz-es pilot, az $S=L-R$ különbségi jel AM-DSB-SC-vel a 38 kHz-es segédvivő körül, és az RDS 57 kHz-en. Az $S$ sávjának szélei $38\\pm15$ kHz.\n\nA b)-nél gondold végig, mit enged át a monó vevő 15 kHz-es aluláteresztője. A c)-nél hasonlítsd össze a két rendszer csatornaszélességét: középhullámú AM 9 kHz, URH FM 300 kHz.",
+  "statement": "- a) Milyen komponensei vannak az FM sztereó alapsávi, frekvenciatartományi jelének? Válaszában adja meg, milyen frekvenciatartományban milyen jelkomponensek vannak. (Magának le is rajzolhatja, de itt **a rajz szöveges leírását kérjük**.)\n- b) Miért halljuk monó vevőkészülékünkkel mindkét (bal és jobb) csatorna jelét?\n- c) Mi lehet a fő oka annak (indoklással), hogy az „AM sztereó” nem terjedt el (nem is erőltették, ellenben az FM sztereó nagyon sikeres lett)?\n\n:::lenyithato Feltevések\n- a) Az alapsávi jel itt az FM-modulátor bemenetére kerülő multiplex jel: $M=L+R$ az összegjel, $S=L-R$ a különbségi jel.\n- c) A középhullámú AM-műsorszórás csatornaosztása 9 kHz. Az AM-sztereó becsült sávját az FM-sztereó mintájára, frekvenciaosztással számoljuk.\n:::",
+  "start": "Írd fel a multiplex jel elemeit alulról felfelé: hol van az összegjel, a pilot, a különbségi jel és az RDS? A különbségi jelnél idézd fel a segédvivőt és a moduláció fajtáját.\n\nA b)-nél gondold végig, mit enged át a monó vevő 15 kHz-es aluláteresztője. A c)-nél hasonlítsd össze a két rendszer csatornaszélességét: középhullámú AM 9 kHz, URH FM 300 kHz.",
   "steps": [
    {
     "id": "a_s_also",
-    "prompt": "a) Hol kezdődik az $S=L-R$ jel sávja (az alsó oldalsáv alja)?",
+    "prompt": "a) Az $S=L-R$ jel a 38 kHz-es segédvivő két oldalán van, a hangsáv 15 kHz-ig tart. Hol kezdődik az $S$ sávja (az alsó oldalsáv alja)?",
     "hints": [
      "Az $S$ AM-DSB-SC-vel a 38 kHz-es segédvivőn ül, mindkét oldalsávja 15 kHz széles.",
      "$f_\\mathrm{S,also}=f_s-f_{\\max}$",
@@ -44,7 +44,7 @@
       "msg": "A 38 kHz a (elnyomott) segédvivő, a sáv közepe. Az alsó oldalsáv 15 kHz-cel lejjebb kezdődik."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{S,also}=f_s-f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $23\\ \\mathrm{kHz}$. A 15 és 23 kHz között 8 kHz-es rés marad, ennek közepén van a pilot."
+    "explain": "**Képlet:** $f_\\mathrm{S,also}=f_s-f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $23\\ \\mathrm{kHz}$. A 15 és 23 kHz között 8 kHz-es rés marad."
    },
    {
     "id": "a_s_felso",
@@ -106,7 +106,7 @@
       }
      ]
     },
-    "explain": "A **pilot** (19 kHz) hangot nem visz. A vevő kétszerezéssel ebből állítja elő a 38 kHz-et, amellyel az elnyomott vivőjű $S$ jelet demodulálja; a pilot jelenléte jelzi a sztereó adást is."
+    "explain": "A **pilot** (19 kHz) hangot nem visz. A vevő kétszerezéssel ebből állítja elő a 38 kHz-et, amellyel az $S$ jelet demodulálja; a pilot jelenléte jelzi a sztereó adást is."
    },
    {
     "id": "a_38",
@@ -143,7 +143,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Mert csak az alapsávi $M=L+R$-et kapja, és abban mindkét csatorna benne van.",
+       "text": "Mert az $M=L+R$ jelet kapja, és abban mindkettő benne van.",
        "correct": true
       },
       {
@@ -172,7 +172,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A 9 kHz-es AM-csatorna túl keskeny: a sztereóhoz több sáv kellene, és a gyenge minőséghez alig ad hozzá.",
+       "text": "A 9 kHz-es AM-csatorna túl keskeny a sztereó jelhez.",
        "correct": true
       },
       {
@@ -189,7 +189,7 @@
       }
      ]
     },
-    "explain": "A középhullámú AM-csatorna 9 kHz széles, a hangsáv így kb. 4,5 kHz. Az FM-sztereó mintájú multiplex legalább 27 kHz-es AM-sávot igényelne (három csatorna), arra nincs hely: ez a fő ok. (A tárgy anyagán túli további szempont: a gyenge AM-hangminőséghez, zajhoz, fadinghez a sztereó alig ad hozzá.) Az FM-ben a 300 kHz-es csatornában bőven elfért a sztereó jel, és kompatibilis maradt a monó vevőkkel."
+    "explain": "A középhullámú AM-csatorna csak 9 kHz széles, egy FM-sztereó mintájú multiplexnek ebben nincs helye: ez a fő ok. A gyenge AM-hangminőséghez, a zajhoz és a fadinghez a sztereó alig adna hozzá. Az FM 300 kHz-es csatornájában bőven elfért a sztereó jel, és kompatibilis maradt a monó vevőkkel."
    },
    {
     "id": "c_am_hang",
@@ -273,7 +273,7 @@
   "ev": "2024",
   "origin": "2024.06.21/5 · 2024.06.21-i vizsga, 5. feladat (2 pont); szó szerint 2025.01.09, 4. feladat (hallgatói másolat, ott az a) 2 pont)",
   "statement": "Bergengóciában a legnépszerűbb sport a gombfoci.\n\n- a) A hivatásos bajnokság utolsó fordulójának összes párhuzamos mérkőzését 1 DVB-T (Digital Video Broadcasting – Terrestrial, földfelszíni digitális televízió) multiplexen akarják közvetíteni. A bergengóc médiaszabályozás szerint egy SD (Standard Definition, normál felbontású) TV-adás bitsebessége $R_{b,\\mathrm{TV}}=2\\ \\mathrm{Mbit/s}$. Bergengóciában is $N=6048$ OFDM-vivőt (Orthogonal Frequency Division Multiplexing, ortogonális frekvenciaosztásos nyalábolás) használnak információtovábbításra, a (hasznos) szimbólumidő $T_u=896\\ \\mathrm{\\mu s}$, a FEC-arány (Forward Error Correction, előre hibajavító kódolás) $5/6$, a GI (Guard Interval, védőintervallum) $1/8$, a moduláció 64QAM (Quadrature Amplitude Modulation, kvadratúra-amplitúdómoduláció), a hibavédő kódolás RS(255, 223) (Reed–Solomon). Hány mérkőzést tudnak párhuzamosan sugározni?\n- b) Az éremátadást az FM (Frequency Modulation, frekvenciamodulációs) sztereó rádió is közvetíti. A himnusz végén a tenor kizárólag a bal oldali mikrofonba ($L$) a magas E-t (659,25 Hz), az alt kizárólag a jobb oldaliba ($R$) a G-t (392 Hz) tartja ki hosszan. Milyen frekvenciakomponenseket tartalmaz ekkor a sztereó multiplex jel?",
-  "start": "- a) Egy OFDM-szimbólum a védőintervallummal együtt $T_u(1+GI)$ ideig tart; ez alatt mind a 6048 vivő visz egy 64QAM-szimbólumot. Ebből az összes vivőre vett $R_s$, majd $\\cdot\\log_264$ a bruttó, mindkét hibavédelemmel szorozva a nettó. Végül osztás 2 Mbit/s-mal, **lefelé** kerekítve.\n- b) A multiplex jel: $M=L+R$ alapsávban, 19 kHz-es pilot, és $S=L-R$ vivő nélküli kétoldalsávos AM-mel a 38 kHz-es (elnyomott) segédvivő körül. Mindkét hang megjelenik $M$-ben és $S$-ben is.",
+  "start": "- a) Egy OFDM-szimbólum a védőintervallummal együtt $T_u(1+GI)$ ideig tart; ez alatt mind a 6048 vivő visz egy 64QAM-szimbólumot. Ebből az összes vivőre vett $R_s$, majd $\\cdot\\log_264$ a bruttó, mindkét hibavédelemmel szorozva a nettó. Végül osztás 2 Mbit/s-mal, **lefelé** kerekítve.\n- b) Idézd fel a multiplex jel felépítését: mi van alapsávban, mi a pilot, és hol van a különbségi jel? Utána nézd meg, melyik részben jelenik meg a két hang.",
   "steps": [
    {
     "id": "Ts",
@@ -442,7 +442,7 @@
       "msg": "A bruttó 36 Mbit/s-mal osztottál. A hibavédelem helyet foglal: a nettó 26,24 Mbit/s."
      }
     ],
-    "explain": "**Képlet:** $N_\\mathrm{m}=\\lfloor R_{b,\\mathrm{n}}/R_{b,\\mathrm{TV}}\\rfloor$. **Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto26{,}24\\ \\mathrm{Mbit/s}$, $R_{b,\\mathrm{TV}}\\mapsto2\\ \\mathrm{Mbit/s}$. **Számolva:** $\\lfloor13{,}12\\rfloor=13$ **mérkőzés**. A 2025.01.09-i hallgatói megoldás (13) helyes."
+    "explain": "**Képlet:** $N_\\mathrm{m}=\\lfloor R_{b,\\mathrm{n}}/R_{b,\\mathrm{TV}}\\rfloor$. **Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto26{,}24\\ \\mathrm{Mbit/s}$, $R_{b,\\mathrm{TV}}\\mapsto2\\ \\mathrm{Mbit/s}$. **Számolva:** $\\lfloor13{,}12\\rfloor=13$ **mérkőzés**."
    },
    {
     "id": "mpx",
@@ -545,7 +545,7 @@
       "msg": "A 19 kHz-es pilot is a multiplex jel része."
      }
     ],
-    "explain": "**Komponensek:** 392 Hz és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$). Összesen **7**; a 38 kHz nincs benne. A 2025.01.09-i hallgatói megoldás (7 komponens) helyes."
+    "explain": "**Komponensek:** 392 Hz és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$). Összesen **7**; a 38 kHz nincs benne."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_s=\\frac{6048}{1008\\ \\mathrm{\\mu s}}=6$ MBd; $36$ Mbit/s bruttó; $36\\cdot\\frac56\\cdot\\frac{223}{255}\\approx26{,}24$ Mbit/s; $\\lfloor26{,}24/2\\rfloor=$ **13 mérkőzés** |\n| b) | 392 és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$); a 38 kHz nincs |\n\n**Csapdák:** a GI a szimbólumot **hosszabbítja** ($T_u(1+GI)$-vel osztunk); 13,12-ből 13 (lefelé); a 38 kHz-es segédvivő nincs a jelben; az RDS (57 kHz) nem a sztereó jel része.",
@@ -646,7 +646,7 @@
       "msg": "Ez az oszcillátor. A tükör innen még egy KF-nyivel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=97{,}6+2\\cdot10{,}7=119\\ \\mathrm{MHz}$\n\nEllenőrzés: $119-108{,}3=10{,}7$ ✓. Ez az a) rész megegyezik a 2013/5 elővizsgafeladattal."
+    "explain": "**Képlet:** $f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=97{,}6+2\\cdot10{,}7=119\\ \\mathrm{MHz}$\n\nEllenőrzés: $119-108{,}3=10{,}7$ ✓."
    },
    {
     "id": "lo_b",
@@ -761,7 +761,7 @@
   ],
   "origin": "TK 9.2 · Tankönyv 9. fejezet, 2. feladat · TMIT P.8.1, 2021. április 19-i gyakorlat, ALL-IN 138. oldal (aiD_9_4)",
   "statement": "Szuperheterodin vevő a 87,5…108 MHz-es CCIR FM sávhoz, a középfrekvencia 10,7 MHz.\n\n- a) Felső keverésnél milyen sávban kell hangolni a helyi oszcillátort?\n- b) Hová kell hangolni a 94,8 MHz-es adóhoz?\n- c) Hol van ekkor a tükörfrekvencia?\n- d) Miért jó a 10,7 MHz-es középfrekvencia?",
-  "start": "Felső keverésnél az oszcillátor KF-nyivel a vett adó fölött jár.\n\n- a) A sáv **két szélére** számold ki az oszcillátort.\n- b), c) Egy adóra ugyanaz, mint az előző feladatban: adó → +KF → oszcillátor → +KF → tükör.\n- d) Nézd meg, hová esik a **legalsó** adó tükre: ha még az is a sáv fölött van, egyetlen rögzített szűrő elég. Hasonlítsd össze $2f_\\mathrm{KF}$-et a sáv szélességével.",
+  "start": "Felső keverésnél az oszcillátor KF-nyivel a vett adó fölött jár.\n\n- a) A sáv **két szélére** számold ki az oszcillátort.\n- b), c) Egy adóra lépkedj a frekvenciatengelyen: adó → +KF → oszcillátor → +KF → tükör.\n- d) Nézd meg, hová esik a **legalsó** adó tükre a sávhoz képest. Hasonlítsd össze $2f_\\mathrm{KF}$-et a sáv szélességével.",
   "steps": [
    {
     "id": "lo_min",
@@ -945,7 +945,7 @@
   "steps": [
    {
     "id": "felso",
-    "prompt": "a) Felső keverés: mekkora az oszcillátor a sáv alján, 24 MHz-nél? (a teteje 36 + 18 = 54 MHz) ($f_\\mathrm{LO}$)",
+    "prompt": "a) Felső keverés: mekkora az oszcillátor a sáv alján, 24 MHz-nél? (a teteje 54 MHz) ($f_\\mathrm{LO}$)",
     "hints": [
      "$f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}=24+18$"
     ],
@@ -1089,7 +1089,7 @@
        "value": 33,
        "unit": "MHz"
       },
-      "msg": "Ez a gyűjtemény hibás válasza ($F+f_0$): $|33-7{,}5|=25{,}5\\ne18$, a 33 MHz-ből nem lesz KF. Keresd azt az $f$-et, amelyre $f+7{,}5=18$."
+      "msg": "Ez az oszcillátor és az adó összege ($25{,}5+7{,}5$). Ebből nem lesz KF: $|33-7{,}5|=25{,}5\\ne18$. Keresd azt az $f$-et, amelyre $f+7{,}5=18$."
      },
      {
       "when": {
@@ -1129,7 +1129,7 @@
    },
    {
     "id": "c_gond",
-    "prompt": "c) Mi a gond az alsó keveréssel a sáv tetején (36 MHz)? Hová kerül ott az oszcillátor ($f_\\mathrm{LO}$)?",
+    "prompt": "c) Alsó keverésnél hová kerül az oszcillátor a sáv tetején, 36 MHz-nél ($f_\\mathrm{LO}$)?",
     "hints": [
      "$f_\\mathrm{LO}=36-18$, és hasonlítsd a KF-hez."
     ],
@@ -1284,7 +1284,7 @@
    },
    {
     "id": "gyak",
-    "prompt": "Melyik terjedt el a gyakorlatban (LNB)?",
+    "prompt": "Melyik oszcillátor terjedt el a gyakorlatban a műholdvevők fejegységében (LNB)?",
     "hints": [
      "Gondolj arra, hogy megfordul-e a sáv."
     ],
@@ -1327,7 +1327,7 @@
   ],
   "origin": "TK 9.5 · Tankönyv 9. fejezet, 5. feladat · ALL-IN 45–46., 139. oldal (ai2016_01_12_2 c), aiD_9_5)",
   "statement": "- a) Ismertesse az FM hangműsorszórás sztereó multiplex jelének szerkezetét, és rajzolja fel a jelet az FM-modulátor előtt!\n- b) Milyen összetevők jelennek meg, ha valaki 440 Hz-et fütyül a bal mikrofonba?\n- c) Milyen összetevők jelennek meg, ha a BAL mikrofon 10 kHz-es jelet vesz?\n- d) És ha a JOBB mikrofon 25 kHz-et?",
-  "start": "Írd fel a multiplex jel elemeit: $M=L+R$ alapsávban (15 kHz-ig), 19 kHz-es pilot, $S=L-R$ elnyomott vivős AM-DSB-vel a 38 kHz körül (23…53 kHz), RDS 57 kHz-en.\n\nEgy csatornán megszólaló $f$ frekvenciájú hang **$M$-ben és $S$-ben is** megjelenik: $f$-en és $38\\pm f$ kHz-en, és mellettük mindig ott a pilot. Előbb viszont nézd meg, átjut-e a hang a 15 kHz-es bemeneti szűrőn.",
+  "start": "Írd fel a multiplex jel elemeit alulról felfelé: összegjel ($M=L+R$), pilot, különbségi jel ($S=L-R$), RDS. Idézd fel, melyik hol van.\n\nHa csak az egyik csatornán szól egy hang, nézd meg, benne van-e $M$-ben és $S$-ben, és melyik frekvenciára kerül. Előbb mindig ellenőrizd, átjut-e a hangcsatorna bemeneti szűrőjén.",
   "steps": [
    {
     "id": "pilot",
@@ -1344,7 +1344,13 @@
       "pilotvivő",
       "pilot vivő"
      ],
-     "display": "pilot"
+     "display": "pilot",
+     "choices": [
+      "pilot",
+      "RDS",
+      "az S jel segédvivője",
+      "az M jel"
+     ]
     },
     "mistakes": [
      {
@@ -1358,11 +1364,11 @@
       "msg": "Az RDS 57 kHz-en van. 19 kHz-en a pilotjel áll."
      }
     ],
-    "explain": "A 19 kHz-en a **pilotjel** van: egy kis amplitúdójú szinusz, amelyből a vevő kétszerezéssel visszaállítja a 38 kHz-es (adáskor elnyomott) segédvivőt."
+    "explain": "A 19 kHz-en a **pilotjel** van: egy kis amplitúdójú szinusz, amelyből a vevő kétszerezéssel visszaállítja a 38 kHz-es segédvivőt."
    },
    {
     "id": "s_sav",
-    "prompt": "a) Meddig tart az $S=L-R$ jel felső oldalsávja, felső határ ($f_{S,\\max}$)?",
+    "prompt": "a) Az $S=L-R$ jel a 38 kHz-es segédvivő két oldalán van, a hangsáv 15 kHz-ig tart. Meddig ér a felső oldalsávja ($f_{S,\\max}$)?",
     "hints": [
      "Az $S$ a 38 kHz-es segédvivőn ül, és 15 kHz-es hangsávú.",
      "$38+15$"
@@ -1420,42 +1426,39 @@
    },
    {
     "id": "b_set",
-    "prompt": "b) 440 Hz a bal mikrofonba: sorold fel a multiplex jel összes vonalát kHz-ben, vesszővel elválasztva (csak a számokat)!",
+    "prompt": "b) 440 Hz a bal mikrofonba: mely vonalak vannak a multiplex jelben? (kHz)",
     "hints": [
      "$L$-ben van a hang, ezért $M=L+R$-ben és $S=L-R$-ben is.",
-     "$M$: 0,44 kHz; $S$: $38\\pm0{,}44$ kHz; és ne felejtsd el a pilotot."
+     "Az $S$-ben a hang a segédvivő két oldalára kerül. És mi van jelen a műsortól függetlenül is?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
        "text": "0,44",
-       "correct": true,
-       "accept": [
-        "0,44",
-        "440"
-       ]
+       "correct": true
+      },
+      {
+       "text": "18,56"
       },
       {
        "text": "19",
-       "correct": true,
-       "accept": [
-        "19"
-       ]
+       "correct": true
+      },
+      {
+       "text": "19,44"
       },
       {
        "text": "37,56",
-       "correct": true,
-       "accept": [
-        "37,56"
-       ]
+       "correct": true
+      },
+      {
+       "text": "38",
+       "why": "A 38 kHz-es segédvivő el van nyomva (DSB/SC)."
       },
       {
        "text": "38,44",
-       "correct": true,
-       "accept": [
-        "38,44"
-       ]
+       "correct": true
       }
      ]
     },
@@ -1466,24 +1469,15 @@
        "options": [
         {
          "text": "0,44",
-         "correct": true,
-         "accept": [
-          "0,44"
-         ]
+         "correct": true
         },
         {
          "text": "37,56",
-         "correct": true,
-         "accept": [
-          "37,56"
-         ]
+         "correct": true
         },
         {
          "text": "38,44",
-         "correct": true,
-         "accept": [
-          "38,44"
-         ]
+         "correct": true
         }
        ]
       },
@@ -1495,38 +1489,23 @@
        "options": [
         {
          "text": "0,44",
-         "correct": true,
-         "accept": [
-          "0,44"
-         ]
+         "correct": true
         },
         {
          "text": "19",
-         "correct": true,
-         "accept": [
-          "19"
-         ]
+         "correct": true
         },
         {
          "text": "38",
-         "correct": true,
-         "accept": [
-          "38"
-         ]
+         "correct": true
         },
         {
          "text": "37,56",
-         "correct": true,
-         "accept": [
-          "37,56"
-         ]
+         "correct": true
         },
         {
          "text": "38,44",
-         "correct": true,
-         "accept": [
-          "38,44"
-         ]
+         "correct": true
         }
        ]
       },
@@ -1565,11 +1544,11 @@
       "msg": "Ez a felső oldalsáv ($38+10$). Az alsó $38-10$."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{AOS}=f_s-f$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f\\mapsto10\\ \\mathrm{kHz}$\n\n**Számolva:** $f_\\mathrm{AOS}=28\\ \\mathrm{kHz}$\n\nA teljes lista: 10, 19, 28, 48 kHz."
+    "explain": "**Képlet:** $f_\\mathrm{AOS}=f_s-f$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f\\mapsto10\\ \\mathrm{kHz}$\n\n**Számolva:** $f_\\mathrm{AOS}=28\\ \\mathrm{kHz}$"
    },
    {
     "id": "c_set",
-    "prompt": "c) Sorold fel a 10 kHz-es bal oldali jel összes vonalát kHz-ben (csak a számokat)!",
+    "prompt": "c) A bal oldali jel 10 kHz-es: mely vonalak vannak a multiplex jelben? (kHz)",
     "hints": [
      "$f$, pilot, $38\\pm f$"
     ],
@@ -1577,32 +1556,30 @@
      "kind": "multi",
      "options": [
       {
-       "text": "10",
-       "correct": true,
-       "accept": [
-        "10"
-       ]
+       "text": "9"
       },
       {
        "text": "19",
-       "correct": true,
-       "accept": [
-        "19"
-       ]
+       "correct": true
       },
       {
        "text": "28",
-       "correct": true,
-       "accept": [
-        "28"
-       ]
+       "correct": true
+      },
+      {
+       "text": "29"
+      },
+      {
+       "text": "38",
+       "why": "A 38 kHz-es segédvivő el van nyomva (DSB/SC)."
       },
       {
        "text": "48",
-       "correct": true,
-       "accept": [
-        "48"
-       ]
+       "correct": true
+      },
+      {
+       "text": "10",
+       "correct": true
       }
      ]
     },
@@ -1613,24 +1590,15 @@
        "options": [
         {
          "text": "10",
-         "correct": true,
-         "accept": [
-          "10"
-         ]
+         "correct": true
         },
         {
          "text": "28",
-         "correct": true,
-         "accept": [
-          "28"
-         ]
+         "correct": true
         },
         {
          "text": "48",
-         "correct": true,
-         "accept": [
-          "48"
-         ]
+         "correct": true
         }
        ]
       },
@@ -1688,7 +1656,7 @@
   ],
   "origin": "TK 9.6 · Tankönyv 9. fejezet, 6. feladat · ALL-IN 141–142. oldal (aiD_9_11, aiD_9_13), beugró",
   "statement": "- a) A műsorvezető a jobb oldali mikrofonba 720 Hz-es hangot fütyül. A sztereó multiplex jel összetevői közül melyek lesznek jelen? A) 18 280 Hz B) 19 720 Hz C) 19 kHz D) 38 720 Hz\n- b) A műsorvezető a jobb oldali mikrofonba 520 Hz-es hangot fütyül. A sztereó FM jel spektrumának összetevői (az FM előtt): A) 38 520 Hz B) 520 Hz C) 38 kHz D) 19 kHz",
-  "start": "A jobb csatorna hangja $M=L+R$-ben $+f$, $S=L-R$-ben $-f$ előjellel szerepel, de a **frekvenciák ugyanazok**, mint bal oldalon: $f$, $38\\pm f$ kHz, és a pilot (19 kHz) mindig jelen van. A 38 kHz-es segédvivő el van nyomva.\n\nSzámold ki a négy vonalat, és vesd össze a felsorolt opciókkal. Vigyázz: több helyes is lehet.",
+  "start": "Nézd meg, milyen előjellel szerepel a jobb csatorna hangja az $M=L+R$ és az $S=L-R$ jelben, és változik-e ettől a vonalak helye. Számold ki a vonalakat, és vesd össze a felsorolt opciókkal. Ne felejtsd el azt sem, mi van jelen a műsortól függetlenül, és mi nincs. Több helyes is lehet.",
   "steps": [
    {
     "id": "szabaly",
@@ -1741,30 +1709,32 @@
       "msg": "Ez $19-0{,}72$: a pilot körül nincsenek oldalsávok, az $S$ a 38 kHz körül van."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{AOS}=f_s-f_h$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_h\\mapsto0{,}72\\ \\mathrm{kHz}$\n\n**Számolva:** $f_\\mathrm{AOS}=37{,}28\\ \\mathrm{kHz}$\n\nA négy vonal: 0,72, 19, 37,28 és 38,72 kHz."
+    "explain": "**Képlet:** $f_\\mathrm{AOS}=f_s-f_h$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_h\\mapsto0{,}72\\ \\mathrm{kHz}$\n\n**Számolva:** $f_\\mathrm{AOS}=37{,}28\\ \\mathrm{kHz}$"
    },
    {
     "id": "a_valasz",
-    "prompt": "a) Mely betűjelű opciók igazak? (pl. A, B)",
+    "prompt": "a) 720 Hz a jobb mikrofonba: mely összetevők vannak jelen?",
     "hints": [
-     "A vonalak: 0,72; 19; 37,28; 38,72 kHz. Melyik szerepel ezek közül a listában?"
+     "A hang $f$-en és $38\\pm f$ kHz-en jelenik meg. Mi van még jelen, a műsortól függetlenül?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
-       "text": "C",
-       "correct": true,
-       "accept": [
-        "C"
-       ]
+       "text": "A) 18 280 Hz",
+       "why": "A 18 280 és 19 720 Hz a pilot $\\pm f$ lenne, ilyen vonal nincs: az $S$ a 38 kHz körül ül."
       },
       {
-       "text": "D",
-       "correct": true,
-       "accept": [
-        "D"
-       ]
+       "text": "B) 19 720 Hz",
+       "why": "A 18 280 és 19 720 Hz a pilot $\\pm f$ lenne, ilyen vonal nincs: az $S$ a 38 kHz körül ül."
+      },
+      {
+       "text": "C) 19 kHz",
+       "correct": true
+      },
+      {
+       "text": "D) 38 720 Hz",
+       "correct": true
       }
      ]
     },
@@ -1774,47 +1744,32 @@
        "kind": "multi",
        "options": [
         {
-         "text": "D",
-         "correct": true,
-         "accept": [
-          "D"
-         ]
+         "text": "D) 38 720 Hz",
+         "correct": true
         }
        ]
       },
-      "msg": "A gyűjtemény is csak D-t ad, de a **pilot (19 kHz) is a multiplex jel része**, tehát C is igaz."
+      "msg": "Kimaradt a **pilot (19 kHz)**: az is a multiplex jel része, tehát C is igaz."
      },
      {
       "when": {
        "kind": "multi",
        "options": [
         {
-         "text": "A",
-         "correct": true,
-         "accept": [
-          "A"
-         ]
+         "text": "A) 18 280 Hz",
+         "correct": true
         },
         {
-         "text": "B",
-         "correct": true,
-         "accept": [
-          "B"
-         ]
+         "text": "B) 19 720 Hz",
+         "correct": true
         },
         {
-         "text": "C",
-         "correct": true,
-         "accept": [
-          "C"
-         ]
+         "text": "C) 19 kHz",
+         "correct": true
         },
         {
-         "text": "D",
-         "correct": true,
-         "accept": [
-          "D"
-         ]
+         "text": "D) 38 720 Hz",
+         "correct": true
         }
        ]
       },
@@ -1825,33 +1780,28 @@
    },
    {
     "id": "b_valasz",
-    "prompt": "b) 520 Hz a jobb mikrofonba: mely betűjelű opciók igazak? (pl. A, B)",
+    "prompt": "b) 520 Hz a jobb mikrofonba: mely összetevők vannak jelen?",
     "hints": [
-     "A vonalak: 0,52; 19; 37,48; 38,52 kHz. A 38 kHz-es vivő jelen van-e?"
+     "A hang $f$-en és $38\\pm f$ kHz-en jelenik meg. A pilot és a 38 kHz-es vivő jelen van-e?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
-       "text": "A",
-       "correct": true,
-       "accept": [
-        "A"
-       ]
+       "text": "A) 38 520 Hz",
+       "correct": true
       },
       {
-       "text": "B",
-       "correct": true,
-       "accept": [
-        "B"
-       ]
+       "text": "B) 520 Hz",
+       "correct": true
       },
       {
-       "text": "D",
-       "correct": true,
-       "accept": [
-        "D"
-       ]
+       "text": "C) 38 kHz",
+       "why": "A 38 kHz-es segédvivő el van nyomva (DSB/SC), C hamis."
+      },
+      {
+       "text": "D) 19 kHz",
+       "correct": true
       }
      ]
     },
@@ -1861,54 +1811,36 @@
        "kind": "multi",
        "options": [
         {
-         "text": "A",
-         "correct": true,
-         "accept": [
-          "A"
-         ]
+         "text": "A) 38 520 Hz",
+         "correct": true
         },
         {
-         "text": "B",
-         "correct": true,
-         "accept": [
-          "B"
-         ]
+         "text": "B) 520 Hz",
+         "correct": true
         }
        ]
       },
-      "msg": "A gyűjtemény is A, B-t ad, de kimaradt a 19 kHz-es pilot (D), az is a multiplex jel része."
+      "msg": "Kimaradt a 19 kHz-es pilot (D), az is a multiplex jel része."
      },
      {
       "when": {
        "kind": "multi",
        "options": [
         {
-         "text": "A",
-         "correct": true,
-         "accept": [
-          "A"
-         ]
+         "text": "A) 38 520 Hz",
+         "correct": true
         },
         {
-         "text": "B",
-         "correct": true,
-         "accept": [
-          "B"
-         ]
+         "text": "B) 520 Hz",
+         "correct": true
         },
         {
-         "text": "C",
-         "correct": true,
-         "accept": [
-          "C"
-         ]
+         "text": "C) 38 kHz",
+         "correct": true
         },
         {
-         "text": "D",
-         "correct": true,
-         "accept": [
-          "D"
-         ]
+         "text": "D) 19 kHz",
+         "correct": true
         }
        ]
       },
@@ -1976,7 +1908,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Mert csak $M=L+R$-et kapja, és abban mindkét csatorna benne van.",
+       "text": "Mert az $M=L+R$ jelet kapja, és abban mindkettő benne van.",
        "correct": true
       },
       {
@@ -2050,7 +1982,7 @@
       "msg": "A teljesítményaránnyal ($q=0{,}25$) számoltál. Amplitúdóban $q=0{,}5$."
      }
     ],
-    "explain": "**Képlet:** $c_L=\\dfrac{1+q}{2}$\n\n**Behelyettesítés:** $q\\mapsto0{,}5$\n\n**Számolva:** $c_L=0{,}75$\n\n$L'=M+qS=\\dfrac{L+R}{2}+q\\dfrac{L-R}{2}=0{,}75L+0{,}25R$, és szimmetrikusan $R'=0{,}25L+0{,}75R$."
+    "explain": "**Képlet:** $c_L=\\dfrac{1+q}{2}$\n\n**Behelyettesítés:** $q\\mapsto0{,}5$\n\n**Számolva:** $c_L=0{,}75$\n\n$L'=M+qS=\\dfrac{L+R}{2}+q\\dfrac{L-R}{2}$, ebből $L$ együtthatója $\\dfrac12+\\dfrac q2$."
    },
    {
     "id": "l_r",
@@ -2074,7 +2006,7 @@
       "msg": "Ez a hibátlan eset. Mivel az $S$ nem oltja ki teljesen az $R$-et, $\\tfrac12-\\tfrac14=0{,}25$ marad."
      }
     ],
-    "explain": "**Képlet:** $c_R=\\dfrac{1-q}{2}$\n\n**Behelyettesítés:** $q\\mapsto0{,}5$\n\n**Számolva:** $c_R=\\tfrac12-\\tfrac14=0{,}25$\n\nA jobb csatorna **áthallik** a bal kimenetre."
+    "explain": "**Képlet:** $c_R=\\dfrac{1-q}{2}$\n\n**Behelyettesítés:** $q\\mapsto0{,}5$\n\n**Számolva:** $c_R=\\tfrac12-\\tfrac14=0{,}25$\n\nTehát $L'=0{,}75L+0{,}25R$, és szimmetrikusan $R'=0{,}25L+0{,}75R$."
    },
    {
     "id": "elvalasztas",
@@ -2124,7 +2056,7 @@
       },
       {
        "text": "A zaj jobban beleszámít, de a csatornák elválnak.",
-       "why": "Ez a Moodle-válasz volt, és 0 pontot kapott. Az $S$ csillapítása **áthallást** okoz."
+       "why": "A zajról itt nincs szó. A bal kimeneten a jobb csatorna negyede is szól, vagyis a csatornák nem válnak el."
       },
       {
        "text": "A bal és a jobb csatorna felcserélődik.",
@@ -2384,7 +2316,7 @@
   ],
   "origin": "TK 9.10 · Tankönyv 9. fejezet, 10. feladat · ALL-IN 137., 140., 145. oldal (aiD_9_3, aiD_9_6, aiD_10_1), 5-ösöm 24. oldal",
   "statement": "- a) Miért használunk a műsorszórásban QAM-et és AM-VSB-t? Mire használják őket?\n- b) Ismertesse néhány mondatban a felsorolt rendszerek legfontosabb tulajdonságait (moduláció, sávszélesség, sebesség, egyéb jellemzők)! Analóg földfelszíni TV, analóg műholdas TV, digitális földfelszíni TV, egyfrekvenciás hálózat.\n- c) Miért csinálhatunk OFDM-mel egyfrekvenciás hálózatot?",
-  "start": "Fogalmi feladat, kérdésenként egy-egy kulcsgondolat kell:\n\n- QAM: két egymásra merőleges vivő ugyanabban a sávban.\n- AM-VSB: a széles, egyenszintet is tartalmazó képjel sávigényét csökkenti.\n- A rendszereknél a modulációt és a csatornaszélességet érdemes megjegyezni.\n- SFN: a többi adó jele visszhangként érkezik; mi védi meg ettől az OFDM-et?",
+  "start": "Fogalmi feladat, kérdésenként egy-egy kulcsgondolat kell:\n\n- QAM: hány vivő van, és milyen viszonyban állnak egymással?\n- AM-VSB: gondold végig, mennyi sávot kérne a kb. 5 MHz-es, egyenszintet is tartalmazó képjel más AM-fajtákkal.\n- A rendszereknél a modulációt és a csatornaszélességet érdemes megjegyezni.\n- SFN: a többi adó jele visszhangként érkezik. Mi védi meg ettől az OFDM-et?",
   "steps": [
    {
     "id": "qam",
@@ -2425,7 +2357,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Közel felezi a sávot, és burkolóval demodulálható; SSB-hez nem lehet szűrni.",
+       "text": "Mert közel felezi a sávot, és burkolóval demodulálható.",
        "correct": true
       },
       {
@@ -2458,7 +2390,13 @@
       "frekvencia moduláció",
       "frekvenciamodulált"
      ],
-     "display": "FM"
+     "display": "FM",
+     "choices": [
+      "FM",
+      "AM-DSB",
+      "AM-VSB",
+      "QAM"
+     ]
     },
     "mistakes": [
      {
@@ -2506,9 +2444,9 @@
    },
    {
     "id": "sfn",
-    "prompt": "b) Mi az egyfrekvenciás hálózat (angol rövidítése)?",
+    "prompt": "b) Mi az egyfrekvenciás hálózat angol rövidítése?",
     "hints": [
-     "Single Frequency Network"
+     "Az „egyetlen” angolul single."
     ],
     "answer": {
      "kind": "term",
@@ -2517,7 +2455,13 @@
       "Single Frequency Network",
       "egyfrekvenciás hálózat"
      ],
-     "display": "SFN"
+     "display": "SFN",
+     "choices": [
+      "SFN",
+      "MFN",
+      "OFDM",
+      "DVB"
+     ]
     },
     "mistakes": [
      {
@@ -2543,7 +2487,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A hosszú szimbólum elé tett védőintervallum elnyeli a visszhangokat.",
+       "text": "Mert a szimbólum előtti védőintervallum elnyeli a visszhangokat.",
        "correct": true
       },
       {
@@ -2575,7 +2519,7 @@
   ],
   "origin": "TK 9.11 · Tankönyv 9. fejezet, 11. feladat · ALL-IN 142. oldal (aiD_9_14), beugró",
   "statement": "Mely állítások igazak az (európai) PDH-ról?\n\n- A) Pleziokron Digitális Hierarchia.\n- B) E1 szinten 32 időrésben továbbít beszédet.\n- C) E1 szinten egy időrés 3,9 µs (±1%).\n- D) E1 szinten egy beszédcsatornához rendelt jelzések sebessége 2 kbit/s.",
-  "start": "Idézd fel az E1 keretet: 2,048 Mbit/s, 125 µs-os keret (8 kHz-es mintavétel), 32 időrés, időrésenként 8 bit. A TS0 keretszinkron, a TS16 jelzés, a többi 30 beszéd.\n\nAz állításokat egyenként ellenőrizd: B-hez számold meg a beszédidőréseket, C-hez oszd el a keretidőt, D-hez nézd meg, hány bit jelzés jut egy csatornára a 16 keretes multikeretben.",
+  "start": "Idézd fel az E1 keretet: 2,048 Mbit/s, 125 µs-os keret (8 kHz-es mintavétel), 32 időrés, időrésenként 8 bit. A TS0 keretszinkron, a TS16 jelzés.\n\nAz állításokat egyenként ellenőrizd: B-hez számold meg a beszédidőréseket, C-hez oszd el a keretidőt, D-hez nézd meg, hány bit jelzés jut egy csatornára a 16 keretes multikeretben.",
   "steps": [
    {
     "id": "beszed",
@@ -2599,11 +2543,11 @@
       "msg": "A 32 az összes időrés. A TS0 (szinkron) és a TS16 (jelzés) nem visz beszédet."
      }
     ],
-    "explain": "**Képlet:** $N_b=N_\\mathrm{TS}-N_j$\n\n**Behelyettesítés:** $N_\\mathrm{TS}\\mapsto32$, $N_j\\mapsto2$\n\n**Számolva:** $N_b=32-2=30$\n\nA TS0 a keretszinkroné, a TS16 a jelzéseké, így 30 beszédidőrés marad, tehát a B állítás **hamis**."
+    "explain": "**Képlet:** $N_b=N_\\mathrm{TS}-N_j$\n\n**Behelyettesítés:** $N_\\mathrm{TS}\\mapsto32$, $N_j\\mapsto2$\n\n**Számolva:** $N_b=32-2=30$\n\nA TS0 a keretszinkroné, a TS16 a jelzéseké, így 30 beszédidőrés marad."
    },
    {
     "id": "idores",
-    "prompt": "C) Mekkora egy időrés hossza ($T_\\mathrm{TS}$)?",
+    "prompt": "C) Az E1 keret 125 µs hosszú. Mekkora egy időrés hossza ($T_\\mathrm{TS}$)?",
     "hints": [
      "A keret 125 µs, 32 időrésre osztva."
     ],
@@ -2631,7 +2575,7 @@
       "msg": "Ez egy bit ideje ($1/2{,}048\\ \\mathrm{Mbit/s}$). Egy időrés 8 bit."
      }
     ],
-    "explain": "**Képlet:** $T_\\mathrm{TS}=\\dfrac{T_\\mathrm{k}}{N_\\mathrm{TS}}$\n\n**Behelyettesítés:** $T_\\mathrm{k}\\mapsto125\\ \\mathrm{\\mu s}$, $N_\\mathrm{TS}\\mapsto32$\n\n**Számolva:** $T_\\mathrm{TS}=125\\ \\mu\\mathrm{s}/32=3{,}906\\ \\mu\\mathrm{s}$, a C állítás tehát **igaz**."
+    "explain": "**Képlet:** $T_\\mathrm{TS}=\\dfrac{T_\\mathrm{k}}{N_\\mathrm{TS}}$\n\n**Behelyettesítés:** $T_\\mathrm{k}\\mapsto125\\ \\mathrm{\\mu s}$, $N_\\mathrm{TS}\\mapsto32$\n\n**Számolva:** $T_\\mathrm{TS}=125\\ \\mu\\mathrm{s}/32=3{,}906\\ \\mu\\mathrm{s}$."
    },
    {
     "id": "multikeret",
@@ -2687,11 +2631,11 @@
       "msg": "4 bitet nem keretenként, hanem 16 keretenként (2 ms-onként) kap egy csatorna."
      }
     ],
-    "explain": "**Képlet:** $v_j=\\dfrac{n_j}{T_\\mathrm{MK}}$\n\n**Behelyettesítés:** $n_j\\mapsto4\\ \\mathrm{bit}$, $T_\\mathrm{MK}\\mapsto2\\ \\mathrm{ms}$\n\n**Számolva:** $v_j=\\dfrac{4\\ \\mathrm{bit}}{16\\cdot125\\ \\mu\\mathrm{s}}=2\\ \\mathrm{kbit/s}$, a D állítás **igaz**."
+    "explain": "**Képlet:** $v_j=\\dfrac{n_j}{T_\\mathrm{MK}}$\n\n**Behelyettesítés:** $n_j\\mapsto4\\ \\mathrm{bit}$, $T_\\mathrm{MK}\\mapsto2\\ \\mathrm{ms}$\n\n**Számolva:** $v_j=\\dfrac{4\\ \\mathrm{bit}}{16\\cdot125\\ \\mu\\mathrm{s}}=2\\ \\mathrm{kbit/s}$."
    },
    {
     "id": "valasz",
-    "prompt": "Mely állítások igazak? (betűk vesszővel, pl. A, B)",
+    "prompt": "Mely állítások igazak?",
     "hints": [
      "A: a PDH a Plesiochronous Digital Hierarchy rövidítése."
     ],
@@ -2699,25 +2643,20 @@
      "kind": "multi",
      "options": [
       {
-       "text": "A",
-       "correct": true,
-       "accept": [
-        "A"
-       ]
+       "text": "A) Pleziokron Digitális Hierarchia.",
+       "correct": true
       },
       {
-       "text": "C",
-       "correct": true,
-       "accept": [
-        "C"
-       ]
+       "text": "B) E1 szinten 32 időrésben továbbít beszédet.",
+       "why": "A B hamis: a 32 időrésből csak 30 visz beszédet."
       },
       {
-       "text": "D",
-       "correct": true,
-       "accept": [
-        "D"
-       ]
+       "text": "C) E1 szinten egy időrés 3,9 µs (±1%).",
+       "correct": true
+      },
+      {
+       "text": "D) E1 szinten egy beszédcsatornához rendelt jelzések sebessége 2 kbit/s.",
+       "correct": true
       }
      ]
     },
@@ -2727,61 +2666,43 @@
        "kind": "multi",
        "options": [
         {
-         "text": "A",
-         "correct": true,
-         "accept": [
-          "A"
-         ]
+         "text": "A) Pleziokron Digitális Hierarchia.",
+         "correct": true
         },
         {
-         "text": "D",
-         "correct": true,
-         "accept": [
-          "D"
-         ]
+         "text": "D) E1 szinten egy beszédcsatornához rendelt jelzések sebessége 2 kbit/s.",
+         "correct": true
         }
        ]
       },
-      "msg": "A gyűjtemény is A, D-t ad, de a C számszerűen igaz: $125/32=3{,}906\\ \\mu\\mathrm{s}$, ez 3,9 µs-on belül van ±1 %-kal."
+      "msg": "Kimaradt a C: $125/32=3{,}906\\ \\mu\\mathrm{s}$, ez 3,9 µs-on belül van ±1 %-kal."
      },
      {
       "when": {
        "kind": "multi",
        "options": [
         {
-         "text": "A",
-         "correct": true,
-         "accept": [
-          "A"
-         ]
+         "text": "A) Pleziokron Digitális Hierarchia.",
+         "correct": true
         },
         {
-         "text": "B",
-         "correct": true,
-         "accept": [
-          "B"
-         ]
+         "text": "B) E1 szinten 32 időrésben továbbít beszédet.",
+         "correct": true
         },
         {
-         "text": "C",
-         "correct": true,
-         "accept": [
-          "C"
-         ]
+         "text": "C) E1 szinten egy időrés 3,9 µs (±1%).",
+         "correct": true
         },
         {
-         "text": "D",
-         "correct": true,
-         "accept": [
-          "D"
-         ]
+         "text": "D) E1 szinten egy beszédcsatornához rendelt jelzések sebessége 2 kbit/s.",
+         "correct": true
         }
        ]
       },
       "msg": "A B hamis: a 32 időrésből csak 30 visz beszédet."
      }
     ],
-    "explain": "**A, C, D igaz, B hamis.** (A gyűjtemény A, D-t ad; a C számszerűen igaz, a kérdező szándéka bizonytalan.)"
+    "explain": "**A, C, D igaz, B hamis:** a 32 időrésből csak 30 visz beszédet."
    }
   ],
   "summary": "| állítás | ellenőrzés | |\n|---|---|---|\n| A | Plesiochronous Digital Hierarchy | igaz |\n| B | 32-ből 30 beszéd | hamis |\n| C | $125/32=3{,}906\\ \\mu\\mathrm{s}$ | igaz |\n| D | $4\\ \\mathrm{bit}/2\\ \\mathrm{ms}=2\\ \\mathrm{kbit/s}$ | igaz |\n\n**Csapda:** a TS0 és a TS16 nem beszéd; a jelzés 16 keretes multikeretben jár.",
@@ -2811,7 +2732,7 @@
   "steps": [
    {
     "id": "b",
-    "prompt": "Mekkora az OFDM-jel sávszélessége, $B\\approx(N+1)/T_0$?",
+    "prompt": "Mekkora az OFDM-jel sávszélessége, $B\\approx(N+1)/T_0$ ($N$ az összes vivő száma)?",
     "hints": [
      "$N=6817$, $T_0=896\\ \\mu\\mathrm{s}$",
      "$6818/896\\ \\mu\\mathrm{s}$"
@@ -2869,7 +2790,7 @@
    },
    {
     "id": "rs_kepl",
-    "prompt": "Írd fel a hasznos szimbólumsebességet a hasznos vivők számával ($N_h$, írd `N_h`), `GI`-vel és `T_0`-lal!",
+    "prompt": "Írd fel a hasznos szimbólumsebességet a hasznos vivők számával ($N_h$), $\\mathrm{GI}$-vel és $T_0$-lal!",
     "hints": [
      "Egy OFDM-szimbólum ideje alatt $N_h$ QAM-szimbólum megy át."
     ],
@@ -3025,7 +2946,7 @@
        "value": 15,
        "unit": ""
       },
-      "msg": "Felfelé kerekítettél: 15 csatornához 22,5 Mbit/s kellene, csak 22,4 van. (A gyakorlat diája „14 vagy 15”-öt ír.)"
+      "msg": "Felfelé kerekítettél: 15 csatornához 22,5 Mbit/s kellene, csak 22,4 van."
      },
      {
       "when": {
@@ -3069,11 +2990,11 @@
   ],
   "origin": "TK 9.13 · Tankönyv 9. fejezet, 13. feladat · TMIT gyakorlatanyag P.8.3, 2021. április 19-i gyakorlat",
   "statement": "Tervezzünk – blokkvázlat szinten – demodulátort a sztereó multiplex jel JOBB és BAL összetevőinek visszaállítására! Gondoljuk át, milyen nehézségek léphetnek fel az eljárás végrehajtása során! Gondoljuk át azt is, mi indokolja, hogy a 38 kHz frekvenciájú vivő helyett pontosan félekkora frekvenciájú (19 kHz-es) pilotjelet alkalmaznak! Vizsgáljuk meg a mintavételezős megoldás lehetőségét is!",
-  "start": "A jelben $J+B$ alapsávban, $J-B$ vivő nélküli AM-DSB-vel a 38 kHz körül utazik (TMIT-jelölés: $J$ jobb, $B$ bal).\n\n- Blokkvázlat: összeg ág (aluláteresztő), különbség ág (szorzás a visszaállított 38 kHz-cel, majd aluláteresztő), vivő-visszaállítás (19 kHz-es sávszűrő, kétszerezés), végül összeadás/kivonás.\n- Nehézség: ha a különbségi ág erősítése vagy a vivő fázisa hibás, áthallás lesz.\n- 19 kHz: hol van üres hely a spektrumban?\n- Mintavételezés: mi a $\\cos 2\\pi Ft$ értéke, ha $1/F$ időközönként mintázunk?",
+  "start": "A jobb csatorna jele $J$, a balé $B$. Az összegjel alapsávban, a különbségi jel elnyomott vivős AM-DSB-vel a 38 kHz körül utazik.\n\n- Blokkvázlat: melyik ág adja az összeget, melyik a különbséget, és honnan lesz vivő a demodulációhoz?\n- Nehézség: mi történik, ha a különbségi ág erősítése vagy a vivő fázisa hibás?\n- 19 kHz: hol van üres hely a spektrumban?\n- Mintavételezés: mi a $\\cos 2\\pi Ft$ értéke, ha $1/F$ időközönként mintázunk?",
   "steps": [
    {
     "id": "kulonbseg",
-    "prompt": "Hogyan állítja elő a demodulátor a $J-B$ különbségi jelet?",
+    "prompt": "Hogyan állítja elő a demodulátor a $J-B$ különbségi jelet ($J$ a jobb, $B$ a bal csatorna jele)?",
     "hints": [
      "A $J-B$ elnyomott vivős AM-DSB a 38 kHz körül."
     ],
@@ -3081,7 +3002,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Szorzás a pilotból kétszerezett 38 kHz-cel, majd 15 kHz-es aluláteresztő",
+       "text": "Szorzás visszaállított 38 kHz-cel, majd aluláteresztő",
        "correct": true
       },
       {
@@ -3098,7 +3019,7 @@
       }
      ]
     },
-    "explain": "A különbségi ág: szorzás a 19 kHz-es pilotból (sávszűrő + kétszerező) visszaállított 38 kHz-cel, majd 15 kHz-es aluláteresztő. Az összeg ág csak aluláteresztő. A kettő összege $2J$, különbsége $2B$."
+    "explain": "A különbségi ág: szorzás a 19 kHz-es pilotból (sávszűrő + kétszerező) visszaállított 38 kHz-cel, majd 15 kHz-es aluláteresztő. Az összeg ág csak aluláteresztő."
    },
    {
     "id": "osszeg",
@@ -3191,7 +3112,7 @@
    },
    {
     "id": "res",
-    "prompt": "Miért 19 kHz-es pilotot visznek a 38 kHz-es vivő helyett? Mekkora üres rés van a pilot mindkét oldalán ($\\Delta f$)?",
+    "prompt": "A pilot 19 kHz-es, az összegjel 15 kHz-ig, a különbségi jel 23 kHz-től tart. Mekkora üres rés van a pilot mindkét oldalán ($\\Delta f$)?",
     "hints": [
      "Az $M$ 15 kHz-ig, az $S$ 23 kHz-től tart.",
      "$19-15$ és $23-19$"
@@ -3264,8 +3185,8 @@
    "ik-fm-sztereo"
   ],
   "origin": "TK 9.14 · Tankönyv 9. fejezet, 14. feladat · TMIT gyakorlatanyag P.8.4, 2021. április 19-i gyakorlat",
-  "statement": "Rajzoljuk fel, hogyan néz ki a Sláger Rádió éterben megjelenő jele (időfüggvény, spektrum), amikor Voga János egy zenei „A” hangot fütyül a baloldali mikrofonba! Mit hall ebből egy „monó” hallgató?\n\n(A rajz helyett a vonalakat és a jel jellemzőit kérdezzük. Az adó vivője 100,8 MHz, a löket legfeljebb 75 kHz.)",
-  "start": "Két szintet kell megkülönböztetni:\n\n1. A **modulátor bemenete** (sztereó multiplex): az A hang 440 Hz, csak a bal csatornában, így $M=S=L$. Ebből $M$ egy vonal, $S$ két oldalvonal a 38 kHz körül (fele amplitúdóval), és ott a pilot.\n2. Az **éterben** ezzel a multiplex jellel frekvenciamodulált vivő van: állandó amplitúdó, változó „sűrűség”.\n\nA mono hallgató csak $M$-et kapja.",
+  "statement": "Rajzoljuk fel, hogyan néz ki a Sláger Rádió éterben megjelenő jele (időfüggvény, spektrum), amikor Voga János egy zenei „A” hangot fütyül a baloldali mikrofonba! Mit hall ebből egy „monó” hallgató?\n\n:::lenyithato Adatok\nAz adó vivője 100,8 MHz, a löket legfeljebb 75 kHz.\n:::",
+  "start": "Két szintet kell megkülönböztetni:\n\n1. A **modulátor bemenete** (sztereó multiplex): az A hang 440 Hz, csak a bal csatornában. Nézd meg, mi jut belőle $M$-be és $S$-be, és mi van még a multiplex jelben.\n2. Az **éterben** ezzel a multiplex jellel frekvenciamodulált vivő van. Mi állandó, és mi változik egy ilyen jelen?\n\nA végén gondold végig, melyik részt kapja a mono hallgató.",
   "steps": [
    {
     "id": "s_also_a",
@@ -3335,42 +3256,39 @@
    },
    {
     "id": "vonalak",
-    "prompt": "Sorold fel a multiplex jel (modulátor bemenete) vonalait kHz-ben (csak a számokat)!",
+    "prompt": "Mely vonalak vannak a multiplex jelben (a modulátor bemenetén)? (kHz)",
     "hints": [
-     "A zenei A hang 440 Hz.",
-     "$0{,}44$; pilot; $38\\pm0{,}44$"
+     "Melyik frekvencián van a hang $M$-ben és $S$-ben?",
+     "Mi van jelen a műsortól függetlenül, és mi van elnyomva?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
        "text": "0,44",
-       "correct": true,
-       "accept": [
-        "0,44",
-        "440"
-       ]
+       "correct": true
+      },
+      {
+       "text": "18,56"
       },
       {
        "text": "19",
-       "correct": true,
-       "accept": [
-        "19"
-       ]
+       "correct": true
+      },
+      {
+       "text": "19,44"
       },
       {
        "text": "37,56",
-       "correct": true,
-       "accept": [
-        "37,56"
-       ]
+       "correct": true
+      },
+      {
+       "text": "38",
+       "why": "A 38 kHz-es segédvivő el van nyomva (DSB/SC)."
       },
       {
        "text": "38,44",
-       "correct": true,
-       "accept": [
-        "38,44"
-       ]
+       "correct": true
       }
      ]
     },
@@ -3381,31 +3299,19 @@
        "options": [
         {
          "text": "0,44",
-         "correct": true,
-         "accept": [
-          "0,44"
-         ]
+         "correct": true
         },
         {
          "text": "38",
-         "correct": true,
-         "accept": [
-          "38"
-         ]
+         "correct": true
         },
         {
          "text": "37,56",
-         "correct": true,
-         "accept": [
-          "37,56"
-         ]
+         "correct": true
         },
         {
          "text": "38,44",
-         "correct": true,
-         "accept": [
-          "38,44"
-         ]
+         "correct": true
         }
        ]
       },
@@ -3522,7 +3428,10 @@
       "msg": "A felezés az $S$-oldalvonalak amplitúdójára vonatkozik, nem a frekvenciára."
      }
     ],
-    "explain": "$M=L=a\\cos(2\\pi\\cdot440\\,t)$: a mono hallgató a **440 Hz-es** füttyöt hallja."
+    "explain": "$M=L=a\\cos(2\\pi\\cdot440\\,t)$: a mono hallgató a **440 Hz-es** füttyöt hallja.",
+    "reviewed": [
+     "E4"
+    ]
    }
   ],
   "summary": "- Multiplex: 0,44 kHz ($a$), 19 kHz (pilot), 37,56 és 38,44 kHz ($a/2$)\n- Éter: FM-jel, állandó amplitúdó; spektrum: sok vonal 100,8 MHz körül, ~300 kHz-en belül\n- Mono: 440 Hz\n\n**Csapda:** az éterbeli jel nem AM; a 38 kHz-es vivő nincs a jelben.",
@@ -3547,7 +3456,7 @@
   "steps": [
    {
     "id": "carson_kepl",
-    "prompt": "Írd fel a Carson-szabályt a löket ($f_D$, írd `f_D`) és a moduláló jel legnagyobb frekvenciája ($f_{\\max}$, írd `f_max`) segítségével!",
+    "prompt": "Írd fel a Carson-szabályt a löket ($f_D$) és a moduláló jel legnagyobb frekvenciája ($f_{\\max}$) segítségével!",
     "hints": [
      "$B\\approx2(\\ldots+\\ldots)$"
     ],
@@ -3617,7 +3526,7 @@
       "msg": "Kimaradt a 2-es szorzó."
      }
     ],
-    "explain": "**Képlet:** $B_v\\approx2(f_D+f_{\\max})$\n\n**Behelyettesítés:** $f_D\\mapsto75\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto53\\ \\mathrm{kHz}$\n\n**Számolva:** $B_v\\approx256\\ \\mathrm{kHz}$ → az előírás 300 kHz-et oszt ki adónként. (A felvételen 60 kHz-cel 270 kHz.)"
+    "explain": "**Képlet:** $B_v\\approx2(f_D+f_{\\max})$\n\n**Behelyettesítés:** $f_D\\mapsto75\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto53\\ \\mathrm{kHz}$\n\n**Számolva:** $B_v\\approx256\\ \\mathrm{kHz}$ → az előírás 300 kHz-et oszt ki adónként."
    },
    {
     "id": "n",
@@ -3666,11 +3575,11 @@
        "correct": true
       },
       {
-       "text": "Mert a Carson-szabály alábecsüli a sávot, valójában 1 MHz kell.",
+       "text": "A Carson-szabály alábecsüli a sávot, valójában 1 MHz kell.",
        "why": "A pontosabb becslés is kb. 312 kHz-et ad, a 300 kHz-es kiosztás reális. Az ok a szomszédcsatornás zavarás."
       },
       {
-       "text": "Mert a tükörfrekvencia miatt minden második csatorna foglalt.",
+       "text": "A tükörfrekvencia miatt minden második csatorna foglalt.",
        "why": "A 10,7 MHz-es KF tükrei a sáv fölé esnek, ez nem korlátozza a csatornákat."
       }
      ]
@@ -3832,7 +3741,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A keverő előtti, az oszcillátorral együtt hangolt RF-szűrő",
+       "text": "A keverő előtti, hangolt RF-szűrő",
        "correct": true
       },
       {
@@ -3865,7 +3774,7 @@
    "ik-fm-sztereo"
   ],
   "origin": "TK 9.17 · Tankönyv 9. fejezet, 17. feladat · TMIT gyakorlatanyag P.8.6 (Infokom jegyzet, 79–80. oldal)",
-  "statement": "Tévénk képernyőjén épp egy üres (FeFe) sakktábla látszódik.\n\n- a) Hogyan néz ki a továbbítandó jel időfüggvénye közvetlenül az AM-VSB moduláció előtt?\n- b) Hogyan változik ez a jel, ha a sötét négyzetek nem feketék, hanem 50%-os szürkék?\n- c) És hogyan változik, ha a világos négyzetek fehér helyett sárga (RGB = [1 1 0]) színűek? Mit lát ebből egy FeFe néző?\n\n(Fekete szint 0,3, fehér 1, szinkron 0; 625 sor, 25 kép/s; $\\gamma\\approx2{,}2$.)",
+  "statement": "Tévénk képernyőjén épp egy üres (FeFe) sakktábla látszódik.\n\n- a) Hogyan néz ki a továbbítandó jel időfüggvénye közvetlenül az AM-VSB moduláció előtt?\n- b) Hogyan változik ez a jel, ha a sötét négyzetek nem feketék, hanem 50%-os szürkék?\n- c) És hogyan változik, ha a világos négyzetek fehér helyett sárga (RGB = [1 1 0]) színűek? Mit lát ebből egy FeFe néző?\n\n:::lenyithato Adatok\nA jel szintjei: fekete 0,3, fehér 1, szinkron 0. Soronként 52 µs a látható kép. 625 sor, 25 kép/s, $\\gamma\\approx2{,}2$. FeFe: fekete-fehér.\n:::",
   "start": "- a) A rajz helyett: számold ki egy sor idejét, ebből 52 µs a látható kép, 12 µs a szünet a sorszinkronnal. Egy sorban a sakktábla 8 négyzete váltakozik 0,3 (fekete) és 1 (fehér) között.\n- b) A 0,65 a csapda: a világosságból előbb **gyököt kell vonni** (gammaelőtorzítás), csak utána skálázni a 0,3…1 tartományba.\n- c) Az előtorzítás az RGB jeleken történik; a 0 és az 1 nem változik, ezért a világosságjel egyszerű súlyozott összeg.",
   "steps": [
    {
@@ -4053,7 +3962,7 @@
    "ik-fm-sztereo"
   ],
   "origin": "TK 9.18 · Tankönyv 9. fejezet, 18. feladat · TMIT gyakorlatanyag P.8.7 (Infokom jegyzet, 81. oldal)",
-  "statement": "Várhatóan mennyit kell várnunk egy kiválasztott teletext oldal megjelenésére, ha minden félkép 10 sorát használjuk a teletext jel továbbítására?\n\n(Felvett adatok a jegyzetből: 50 félkép másodpercenként, oldalanként 24 sor, összesen 500 oldal.)",
+  "statement": "Várhatóan mennyit kell várnunk egy kiválasztott teletext oldal megjelenésére, ha minden félkép 10 sorát használjuk a teletext jel továbbítására?\n\n:::lenyithato Felvett adatok\n50 félkép másodpercenként, oldalanként 24 sor, összesen 500 oldal.\n:::",
   "start": "Egy teletextsor egy TV-sorban megy át. Számold ki, hány teletextsor, és ebből hány **oldal** megy át másodpercenként. Az oldalak körbe járnak: legrosszabb esetben egy teljes kört várunk, véletlen választásnál átlagosan a felét.",
   "steps": [
    {
@@ -4160,13 +4069,13 @@
   ],
   "origin": "TK 9.19 · Tankönyv 9. fejezet, 19. feladat · TMIT gyakorlatanyag P.8.8 (Infokom jegyzet, 81–82. oldal)",
   "statement": "Vezetéknélküli alkalmazásokban nem alapsávi OFDM jelet használnak – hiszen annak igen nagy a relatív sávszélessége –, hanem annak minden összetevőjét ugyanazzal a frekvenciával eltolva hozzák létre az antennán leadott jelet. Gondoljuk át, mi ennek a következménye az alkalmazandó pilotjelekre!",
-  "start": "A pilot ismert, modulálatlan vivő; a vevő a vett frekvenciájából tud következtetni. **Ahány ismeretlen, legalább annyi mérés kell.**\n\n- Alapsávban (pl. ADSL) a $k$-adik vivő frekvenciája $kF_0$: egy ismeretlen.\n- Eltolva $F+kF_0$: két ismeretlen ($F$ és $F_0$).\n\nA végén nézd meg, miért kell a valóságban (DVB-T) ennél jóval több pilot.",
+  "start": "A pilot ismert, modulálatlan vivő; a vevő a vett frekvenciájából tud következtetni. **Ahány ismeretlen, legalább annyi mérés kell.**\n\n- Alapsávban (pl. ADSL) a $k$-adik vivő frekvenciája $kF_0$.\n- Eltolva $F+kF_0$.\n\nA végén nézd meg, miért kell a valóságban (DVB-T) ennél jóval több pilot.",
   "steps": [
    {
     "id": "alap",
     "prompt": "Alapsávban (pl. ADSL) legalább hány pilot kell?",
     "hints": [
-     "$f_1=k_1F_0$: egyetlen ismeretlen."
+     "$f_1=k_1F_0$, ahol $f_1$ mért, $k_1$ ismert. Hány ismeretlen marad?"
     ],
     "answer": {
      "kind": "number",
@@ -4212,7 +4121,7 @@
    },
    {
     "id": "f0",
-    "prompt": "Fejezd ki a vivőrasztert, $F_0$-t a két pilot vett frekvenciájával ($f_1$, $f_2$, írd `f_1`, `f_2`) és sorszámával (`k_1`, `k_2`)!",
+    "prompt": "Fejezd ki a vivőrasztert, $F_0$-t a két pilot vett frekvenciájával ($f_1$, $f_2$) és sorszámával ($k_1$, $k_2$)!",
     "hints": [
      "$f_1=F+k_1F_0$, $f_2=F+k_2F_0$: vond ki egymásból."
     ],
@@ -4269,7 +4178,7 @@
    },
    {
     "id": "np",
-    "prompt": "A DVB-T-ben (6817 vivő, 6048 hasznos) hány vivő nem visz adatot, pilot és TPS ($N_p$)?",
+    "prompt": "A DVB-T-ben (6817 vivő, 6048 hasznos) hány vivő nem visz adatot, csak pilot vagy TPS (szolgálati jelző) ($N_p$)?",
     "hints": [
      "$6817-6048$"
     ],
@@ -4305,11 +4214,11 @@
        "correct": true
       },
       {
-       "text": "Mert minden vivőhöz külön eltolás tartozik.",
+       "text": "Minden vivőhöz külön eltolás tartozik.",
        "why": "Az eltolás ($F$) minden vivőre közös; két pilot elég lenne hozzá. A sok pilot a csatornabecslést szolgálja."
       },
       {
-       "text": "Mert a pilotok viszik a hasznos adat egy részét.",
+       "text": "A pilotok viszik a hasznos adat egy részét.",
        "why": "A pilot ismert, modulálatlan vivő, nem visz adatot."
       }
      ]
@@ -4334,7 +4243,7 @@
   ],
   "origin": "TK 9.20 · Tankönyv 9. fejezet, 20. feladat · TMIT gyakorlatanyag P.8.9 (Infokom jegyzet, 82. oldal)",
   "statement": "Vizsgálja meg, mi a hatása az 1,8 MHz sávszélességű DAB jelre annak a lineáris torzításnak, amely egy 125 µs (többlet)késleltetésű, 12 dB (többlet)csillapítású jelút következtében lép fel! (A DAB vivőinek távolsága 1 kHz.)",
-  "start": "A vett jel az eredeti és egy kisebb, későbbi másolat összege. Két jelenség van:\n\n1. **Időben:** a szimbólum eleje az előző szimbólum késő másolatával keveredik (ezt a szakaszt eldobjuk).\n2. **Frekvenciában:** $H(f)=1+Ae^{-j2\\pi f\\tau}$. Váltsd a 12 dB-t **amplitúdó**arányra, a periódus $1/\\tau$, a határok $1\\pm A$.\n\nVégül vesd össze a periódust a vivőközzel.",
+  "start": "A vett jel az eredeti és egy kisebb, későbbi másolat összege. Két jelenség van:\n\n1. **Időben:** a szimbólum eleje az előző szimbólum késő másolatával keveredik. Mit lehet tenni ezzel a szakasszal?\n2. **Frekvenciában:** $H(f)=1+Ae^{-j2\\pi f\\tau}$. Váltsd a 12 dB-t **amplitúdó**arányra, és nézd meg, mikor adódik össze és mikor gyengíti egymást a két tag.\n\nVégül vesd össze a periódust a vivőközzel.",
   "steps": [
    {
     "id": "elso",
@@ -4387,7 +4296,7 @@
    },
    {
     "id": "fp",
-    "prompt": "Mekkora $|H(f)|$ periódusa a frekvenciában?",
+    "prompt": "A két út eredő átvitele $H(f)=1+Ae^{-j2\\pi f\\tau}$. Mekkora $|H(f)|$ periódusa a frekvenciában?",
     "hints": [
      "Egy teljes fordulat: $f\\tau=1$.",
      "$f_P=1/(125\\ \\mu\\mathrm{s})$"
@@ -4448,7 +4357,7 @@
       "msg": "Ez a maximum ($1+A$). A minimum $1-A$."
      }
     ],
-    "explain": "**Képlet:** $|H|_{\\min}=1-A$\n\n**Behelyettesítés:** $A\\mapsto0{,}2512$\n\n**Számolva:** $|H|_{\\min}=0{,}75$ (≈ $-2{,}5$ dB), a maximum $1+A=1{,}25$ (≈ $+1{,}9$ dB)."
+    "explain": "**Képlet:** $|H|_{\\min}=1-A$\n\n**Behelyettesítés:** $A\\mapsto0{,}2512$\n\n**Számolva:** $|H|_{\\min}=0{,}75$, a maximum $1+A=1{,}25$."
    },
    {
     "id": "hmin_db",
@@ -4606,17 +4515,9 @@
        "unit": "MHz"
       },
       "msg": "Ez már a **tükörfrekvencia** ($f_\\mathrm{be}+2f_\\mathrm{KF}$). Az oszcillátorig csak egy KF-nyi lépés kell."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 94,
-       "unit": "MHz"
-      },
-      "msg": "Ez a 2020-as változat eredménye ($83{,}3+10{,}7$). Itt a vivő $88{,}3\\,\\mathrm{MHz}$."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto88{,}3\\,\\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\,\\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=88{,}3+10{,}7=99\\,\\mathrm{MHz}$\n\nEllenőrzés: $f_\\mathrm{LO}-f_\\mathrm{be}=99-88{,}3=10{,}7\\,\\mathrm{MHz}$, ezt a KF-szűrő átengedi. (A 2020-as változatban $83{,}3\\,\\mathrm{MHz}$-es vivővel $f_\\mathrm{LO}=94\\,\\mathrm{MHz}$.)"
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto88{,}3\\,\\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\,\\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=88{,}3+10{,}7=99\\,\\mathrm{MHz}$\n\nEllenőrzés: $f_\\mathrm{LO}-f_\\mathrm{be}=99-88{,}3=10{,}7\\,\\mathrm{MHz}$, ezt a KF-szűrő átengedi."
    }
   ],
   "summary": "- Felső keverés: $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}=88{,}3+10{,}7=$ **99 MHz**.\n- **Csapda:** alsó keverés ($77{,}6\\,\\mathrm{MHz}$) vagy a tükör ($109{,}7\\,\\mathrm{MHz}$) összekeverése az oszcillátorral."
@@ -4635,15 +4536,15 @@
   "steps": [
    {
     "id": "ft_kepl",
-    "prompt": "Írd fel a tükörfrekvenciát felső keverésnél $f_\\mathrm{be}$ és $f_\\mathrm{KF}$ jelekkel! (pl. `f_v + ...`)",
+    "prompt": "Írd fel a tükörfrekvenciát felső keverésnél $f_\\mathrm{be}$ és $f_\\mathrm{KF}$ jelekkel!",
     "hints": [
      "Az adótól az oszcillátorig egy KF, az oszcillátortól a tükörig még egy KF."
     ],
     "answer": {
      "kind": "formula",
-     "expr": "f_v + 2*f_KF",
+     "expr": "f_be + 2*f_KF",
      "vars": {
-      "f_v": [
+      "f_be": [
        80,
        110
       ],
@@ -4657,9 +4558,9 @@
      {
       "when": {
        "kind": "formula",
-       "expr": "f_v - 2*f_KF",
+       "expr": "f_be - 2*f_KF",
        "vars": {
-        "f_v": [
+        "f_be": [
          80,
          110
         ],
@@ -4674,9 +4575,9 @@
      {
       "when": {
        "kind": "formula",
-       "expr": "f_v + f_KF",
+       "expr": "f_be + f_KF",
        "vars": {
-        "f_v": [
+        "f_be": [
          80,
          110
         ],
@@ -4803,7 +4704,10 @@
       }
      ]
     },
-    "explain": "Vivős jelnél $B=(1+\\alpha)R_s$, ebből $R_s=\\dfrac{B}{1+\\alpha}$. (Alapsávban lenne $B=(1+\\alpha)R_s/2$.)"
+    "explain": "Vivős jelnél $B=(1+\\alpha)R_s$, ebből $R_s=\\dfrac{B}{1+\\alpha}$. (Alapsávban lenne $B=(1+\\alpha)R_s/2$.)",
+    "reviewed": [
+     "E2"
+    ]
    },
    {
     "id": "rs",
@@ -4936,7 +4840,7 @@
    },
    {
     "id": "rs_kod",
-    "prompt": "Kiegészítés: ha RS$(204,188)$ hibavédő kód is van, hány $1{,}5\\,\\mathrm{Mbit/s}$-os műsor fér el ($N$)?",
+    "prompt": "Ha RS$(204,188)$ hibavédő kód is van, hány $1{,}5\\,\\mathrm{Mbit/s}$-os műsor fér el ($N$)?",
     "hints": [
      "A kód a bitek $188/204$ részét hagyja hasznos adatnak: $R_b=48\\cdot188/204$.",
      "Utána osszd $1{,}5$-del, és kerekíts **lefelé**."
@@ -5025,11 +4929,11 @@
       }
      ]
     },
-    "explain": "$$L'=\\frac{L+R+0{,}5L-0{,}5R}{2}=0{,}75L+0{,}25R,\\qquad R'=0{,}25L+0{,}75R$$\nMindkét kimeneten megjelenik a másik csatorna negyede: **áthallás**."
+    "explain": "$$L'=\\frac{L+R+0{,}5L-0{,}5R}{2}=0{,}75L+0{,}25R,\\qquad R'=0{,}25L+0{,}75R$$\nMindkét kimeneten megjelenik a másik csatorna negyede."
    },
    {
     "id": "hatas",
-    "prompt": "Mi a hiba lényege, amit a vizsgán meg kell nevezni?",
+    "prompt": "Mi a hiba lényege?",
     "hints": [
      "Nézd meg az $L'$ képletét: mi kerül bele, aminek nem kellene?"
     ],
@@ -5042,7 +4946,7 @@
       },
       {
        "text": "A zaj miatt rosszabb lesz a hang minősége.",
-       "why": "Ez a válasz a javításon **0 pontot** ért. Zajról itt szó sincs: a csillapított $S$ miatt a másik csatorna jele átjut."
+       "why": "Zajról itt szó sincs: a csillapított $S$ miatt a másik csatorna jele átjut."
       },
       {
        "text": "Mindkét csatorna hangereje a felére csökken.",
@@ -5054,7 +4958,7 @@
       }
      ]
     },
-    "explain": "A lényeg az **áthallás**: az $L'$ kimeneten az $R$ negyede is szól, és fordítva. Javítói tanulság: a „zaj miatt rosszabb minőség” válasz 0 pontot ért."
+    "explain": "A lényeg az **áthallás**: az $L'$ kimeneten az $R$ negyede is szól, és fordítva."
    },
    {
     "id": "szep",
@@ -5137,30 +5041,6 @@
      ]
     },
     "explain": "Az $S$ jel elnyomott vivővel megy (a $38\\,\\mathrm{kHz}$-es segédvivő átvitele csak teljesítményt pazarolna). A demodulációhoz viszont fázishelyes $38\\,\\mathrm{kHz}$ kell: a vevő ezt a pilotból állítja elő. A pilot azt is jelzi, hogy az adás sztereó."
-   },
-   {
-    "id": "ketszerez",
-    "prompt": "Milyen frekvenciájú jelet állít elő a vevő a pilot **kétszerezésével** ($f_s$)?",
-    "hints": [
-     "$2\\cdot19\\,\\mathrm{kHz}$"
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 38,
-     "unit": "kHz",
-     "tol": 0.001
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 19,
-       "unit": "kHz"
-      },
-      "msg": "Ez maga a pilot. A segédvivő ennek a **kétszerese**."
-     }
-    ],
-    "explain": "**Képlet:** $f_s=2f_p$\n\n**Behelyettesítés:** $f_p\\mapsto19\\ \\mathrm{kHz}$\n\n**Számolva:** $f_s=2\\cdot19=38\\ \\mathrm{kHz}$\n\nEz éppen a DSB-SC segédvivője, fázishelyesen."
    },
    {
     "id": "sav_also",
@@ -5292,7 +5172,7 @@
    },
    {
     "id": "b",
-    "prompt": "Kiegészítés: mekkora a jel $B$ sávszélessége ($B=\\dfrac{n+1}{T_0}$, $n$ az összes vivő száma)?",
+    "prompt": "Mekkora a jel $B$ sávszélessége ($B=\\dfrac{n+1}{T_0}$, $n$ az összes vivő száma)?",
     "hints": [
      "A vivőtávolság $1/T_0$, és itt **mind a 6817** vivő számít.",
      "$B=\\dfrac{6818}{896\\cdot10^{-6}\\,\\mathrm s}$"

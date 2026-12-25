@@ -11,11 +11,11 @@
   "ev": "2009",
   "origin": "2009/2 · 2009.12.15. elővizsga, 2. feladat (VikWiki, szó szerint)",
   "statement": "Szinuszos jellel (alapfrekvenciája 1 kHz) vezérlünk egy frekvenciamodulált jelet előállító modulátort. A modulált jel vivőfrekvenciája 100 kHz, teljesítménye (50 ohmos terhelésen) 2 watt, frekvencialökete 5 kHz.\n\n- a) Mekkora a modulált jel fázislökete? (4 pont)\n\nHányszorosára nő (illetve csökken) a modulált jel amplitúdója, teljesítménye, fázislökete és frekvencialökete,\n\n- b) ha a moduláló jel effektív értéke a felére csökken? (2-2-2-2 pont)\n- c) ha a moduláló jel frekvenciája a másfélszeresére nő? (2-2-2-2 pont)",
-  "start": "Írd fel a szinuszosan modulált FM jel két kulcsösszefüggését, ezekből minden alkérdés kijön:\n\n- **frekvencialöket** $\\Delta f=k_fU_m$: csak a moduláló jel **amplitúdójától** függ, a frekvenciájától nem;\n- **fázislöket** $\\Delta\\varphi=\\Delta f/f_m$: a fázis a frekvenciaeltérés integrálja, ezért a moduláló frekvenciával osztódik.\n\nAz FM jel burkolója állandó (amplitúdója és teljesítménye nem függ a modulációtól), ezért a b) és c) részben csak azt kell végiggondolnod, melyik képletben szerepel a megváltozott mennyiség. A 100 kHz-es vivő egyik kérdéshez sem kell.",
+  "start": "Minden alkérdésnél ugyanazt gondold végig: szerepel-e a megváltozott mennyiség a keresett mennyiség képletében?\n\n- **Frekvencialöket:** $\\Delta f=k_fU_m$, ahol $U_m$ a moduláló jel amplitúdója, $k_f$ a modulátor állandója.\n- **Fázislöket:** a fázis a frekvenciaeltérés integrálja. Gondold meg, mit tesz az integrálás a moduláló frekvenciával.\n- **Amplitúdó és teljesítmény:** gondold meg, mit változtat a moduláló jel az FM jelben, és mit nem.\n\nA 100 kHz-es vivő egyik kérdéshez sem kell.",
   "steps": [
    {
     "id": "dphi_kepl",
-    "prompt": "a) Írd fel a fázislöket képletét szinuszos moduláló jelre a frekvencialökettel ($\\Delta f$, írd `Delta_f` vagy `Δf` alakban) és a moduláló frekvenciával (`f_m`)!",
+    "prompt": "a) Írd fel a fázislöket képletét szinuszos moduláló jelre a frekvencialökettel ($\\Delta f$) és a moduláló frekvenciával ($f_m$)!",
     "hints": [
      "A fázislöket a frekvencialöketből és a moduláló frekvenciából jön; gyorsabb modulációnál kisebb."
     ],
@@ -270,11 +270,11 @@
       "msg": "A fázislöket PM-nél maradna állandó. FM-nél $\\Delta\\varphi=\\Delta f/f_m$, és $f_m$ megnőtt."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi_c=\\dfrac{\\Delta f}{1{,}5\\,f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_c=\\dfrac{5\\cdot10^{3}}{1{,}5\\cdot10^{3}}\\ \\mathrm{rad}\\approx3{,}33\\ \\mathrm{rad}$, azaz $\\times\\tfrac23$\n\nGyorsabb modulációnál ugyanakkora frekvenciaeltérésnek rövidebb idő jut a fázis felhalmozására."
+    "explain": "**Képlet:** $\\Delta\\varphi_c=\\dfrac{\\Delta f}{1{,}5\\,f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_c=\\dfrac{5\\cdot10^{3}}{1{,}5\\cdot10^{3}}\\ \\mathrm{rad}\\approx3{,}33\\ \\mathrm{rad}$\n\nGyorsabb modulációnál ugyanakkora frekvenciaeltérésnek rövidebb idő jut a fázis felhalmozására."
    },
    {
     "id": "c_arany",
-    "prompt": "c) Hányszorosára változott a fázislöket? (arány, pl. tört alakban is írhatod)",
+    "prompt": "c) Hányszorosára változott a fázislöket?",
     "hints": [
      "$\\Delta\\varphi_c/\\Delta\\varphi=3{,}33/5$"
     ],
@@ -322,7 +322,7 @@
   "ev": "2013",
   "origin": "2013/6 · 2013.12.16. elővizsga, 6. feladat (VikWiki, szkennelt)",
   "statement": "Egy modulátor az\n$$s_m(t)=3^{[\\mathrm V]}\\cdot\\cos\\bigl(3\\pi\\cdot t^{[\\mathrm{ms}]}+2\\bigr)$$\nbemenő jel hatására az\n$$s_{FM}(t)=5^{[\\mathrm V]}\\cdot\\cos\\bigl(1000\\pi\\cdot t^{[\\mathrm{ms}]}+9+5\\sin(3\\pi t^{[\\mathrm{ms}]}+2)\\bigr)$$\nmodulált jelet állítja elő.\n\n- a) Mekkora a modulált jel vivőfrekvenciája, és mekkora a fázislökete?\n- b) Hogyan lehetne ezt a jelet demodulálni? Rajzolja fel a javasolt demodulátor blokkvázlatát!",
-  "start": "Bontsd részekre a koszinusz argumentumát: $\\underbrace{1000\\pi t}_{\\text{vivő}}+\\underbrace{9}_{\\text{kezdőfázis}}+\\underbrace{5\\sin(3\\pi t+2)}_{\\varphi(t)}$.\n\n- A **vivőfrekvencia** a $t$-vel arányos tag együtthatójából jön, de vigyázz: $t$ **ms-ban** van!\n- A **fázislöket** $\\varphi(t)$ legnagyobb értéke.\n- Hasonlítsd össze a moduláló jelet ($\\cos$) és a fázist ($\\sin$): ebből derül ki, hogy FM vagy PM, és ebből a frekvencialöket és a Carson-sáv.\n- b) A demodulátor blokkjait sorrendben gondold végig: mit kell levágni, mit kell állandóvá tenni, mi alakítja a frekvenciát amplitúdóvá.",
+  "start": "Bontsd részekre a külső koszinusz argumentumát, és mindegyik tagnál döntsd el: az idővel egyenletesen nő, állandó, vagy ingadozik.\n\n- A **vivőfrekvencia** az egyenletesen növő tagból jön, de vigyázz: $t$ **ms-ban** van!\n- A **fázislöket** az ingadozó tag legnagyobb értéke.\n- Hasonlítsd össze a moduláló jelet és az ingadozó tagot: a kapcsolatukból látszik a moduláció fajtája, a frekvencialöketből pedig a Carson-sáv.\n- b) A demodulátor blokkjait sorrendben gondold végig: mit kell levágni, mit kell állandóvá tenni, mi alakítja a frekvenciát amplitúdóvá.",
   "steps": [
    {
     "id": "vivo_tag",
@@ -351,7 +351,7 @@
       }
      ]
     },
-    "explain": "A koszinusz argumentumában $1000\\pi t$ az egyetlen tag, amely az idővel arányosan nő: ennek együtthatója a vivő körfrekvenciája. A $9+5\\sin(\\ldots)$ korlátos, az a vivőhöz képesti fázis.\n\n**Miért körfrekvencia, és miért kell átváltani?** A koszinusz argumentuma fázis (radián), ezért a $t$ együtthatója **körfrekvencia**: $\\cos(\\omega t)=\\cos(2\\pi f t)$, tehát $\\omega_v=1000\\pi$. A kérdések viszont (vivőfrekvencia, moduláló frekvencia, Carson-sáv, spektrum) hertzben értendők, ezért először át kell váltani: $f=\\dfrac{\\omega}{2\\pi}$. A $\\pi$ azért szerepel a képletben, hogy a $2\\pi$-vel osztás után kerek szám maradjon: $\\dfrac{1000\\pi}{2\\pi}=500$.\n\n**Két csapda:**\n- A $t$ **ms-ban** van: $1000\\pi\\ \\mathrm{rad/ms}=10^{6}\\pi\\ \\mathrm{rad/s}$, így $f_v=500\\ \\mathrm{kHz}$, nem 500 Hz.\n- A moduláló jelnél ugyanez a lépés: $\\sin(3\\pi t)$-ből $\\omega_m=3\\pi\\ \\mathrm{rad/ms}$, tehát $f_m=1{,}5\\ \\mathrm{kHz}$ (ez kell a Carson-szabályhoz).\n\n**Megjegyzés, ellenpélda (itt nem váltunk át):** ha a jel így van megadva: $s(t)=5\\cos\\bigl(2\\pi\\cdot500\\cdot10^{3}\\,t+5\\sin(2\\pi\\cdot1500\\,t)\\bigr)$ ($t$ s-ban), akkor a $2\\pi$ már ki van írva, a mellette álló szám maga a frekvencia: $f_v=500\\ \\mathrm{kHz}$, $f_m=1{,}5\\ \\mathrm{kHz}$, osztani nem kell. Ökölszabály: ha a $t$ előtt $2\\pi f$ áll, a frekvenciát közvetlenül olvasod; ha csak egy szám (akár $\\pi$-vel) áll, az $\\omega$, és $2\\pi$-vel osztasz."
+    "explain": "A koszinusz argumentumában $1000\\pi t$ az egyetlen tag, amely az idővel arányosan nő, ezért ennek együtthatója a vivő körfrekvenciája. A $9+5\\sin(\\ldots)$ korlátos, az a vivőhöz képesti fázis.\n\n**Miért körfrekvencia?** A koszinusz argumentuma fázis (radián), és $\\cos(\\omega t)=\\cos(2\\pi ft)$. A $t$ együtthatója tehát $\\omega=2\\pi f$, ezért a hertzben kért frekvenciához $2\\pi$-vel osztani kell.\n\n**Figyelj az egységre is:** a $t$ **ms-ban** van, ezért az együttható rad/ms egységű."
    },
    {
     "id": "fv",
@@ -437,35 +437,32 @@
    },
    {
     "id": "fm_vagy_pm",
-    "prompt": "Frekvencia- vagy fázismoduláció ez? (írd: FM vagy PM)",
+    "prompt": "Miből látszik, hogy ez a jel frekvenciamodulált, és nem fázismodulált?",
     "hints": [
      "Hasonlítsd össze: a moduláló jel $\\cos(3\\pi t+2)$, a fázisban $\\sin(3\\pi t+2)$ áll.",
-     "A $\\sin$ a $\\cos$ integrálja. Melyik modulációnál arányos a fázis a moduláló jel integráljával?"
+     "Mi a kapcsolat a pillanatnyi frekvencia és a fázis között?"
     ],
     "answer": {
-     "kind": "term",
-     "accept": [
-      "FM",
-      "frekvenciamoduláció",
-      "frekvencia moduláció",
-      "frekvenciamodulált"
-     ],
-     "display": "FM"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "PM",
-        "fázismoduláció",
-        "fázis moduláció"
-       ],
-       "display": "PM"
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A fázisban a moduláló jel integrálja áll",
+       "correct": true
       },
-      "msg": "PM-nél a fázisban maga a moduláló jel ($\\cos(3\\pi t+2)$) állna. Itt $\\sin$ áll, ami a moduláló jel **integrálja**: ez FM."
-     }
-    ],
+      {
+       "text": "A fázisban maga a moduláló jel áll",
+       "why": "Ez fázismoduláció lenne, akkor $\\cos(3\\pi t+2)$ állna a fázisban. Itt $\\sin(3\\pi t+2)$ áll."
+      },
+      {
+       "text": "A modulált jel amplitúdója állandó",
+       "why": "Ez minden szögmodulált jelre igaz, a PM-jelre is. A kettőt a fázis és a moduláló jel kapcsolata különbözteti meg."
+      },
+      {
+       "text": "A fázislöket nagyobb 1 radiánnál",
+       "why": "A löket nagysága csak azt mondja meg, hogy széles sávú a jel. PM-jelnek is lehet 5 rad a fázislökete."
+      }
+     ]
+    },
     "explain": "A fázis $\\sin(3\\pi t+2)$, a moduláló jel integráljával arányos, ezért **FM**: a pillanatnyi frekvencia a moduláló jellel arányosan változik."
    },
    {
@@ -577,7 +574,7 @@
    },
    {
     "id": "hatarolo",
-    "prompt": "b) Mi jön a sávszűrő után? Az információ a frekvenciában van, ezért az amplitúdóingadozást (zaj, fading) le kell vágni. Hogy hívják ezt a blokkot?",
+    "prompt": "b) A zaj és a fading ingadozóvá teszi a jel burkolóját, ez hibát okozna a demodulált jelben. Melyik blokk szünteti ezt meg a sávszűrő után?",
     "hints": [
      "A kimenete állandó amplitúdójú; „korlátozza” a jel szintjét."
     ],
@@ -591,7 +588,13 @@
       "amplitúdókorlátozó",
       "korlátozó"
      ],
-     "display": "amplitúdóhatároló"
+     "display": "amplitúdóhatároló",
+     "choices": [
+      "amplitúdóhatároló",
+      "burkolódetektor",
+      "keverő",
+      "középfrekvenciás erősítő"
+     ]
     },
     "mistakes": [
      {
@@ -660,7 +663,7 @@
   "ev": "2014",
   "origin": "2014/1 · 2014.12.15. elővizsga, 1. feladat (VikWiki, fényképezett lap)",
   "statement": "Egy bináris MSK-t használó rendszerben a jelzőfrekvenciák $f_1=22\\,200$ Hz és $f_2=24\\,200$ Hz.\n\n- a) Adja meg a frekvencialöketet!\n- b) Adja meg az adatátviteli sebességet!",
-  "start": "Rajzold fel a frekvenciatengelyt a két jelzőfrekvenciával! Az FSK két frekvenciája **szimmetrikusan** áll a vivő körül:\n\n- a vivő a kettő átlaga, a **löket** a vivőtől mért eltérés, vagyis a két frekvencia távolságának **fele**;\n- b) az „MSK” szó adja a kapcsolatot a löket és a bitsebesség között: egy bitidő alatt a két jel fáziskülönbsége éppen $\\pi$ (modulációs index $h=0{,}5$).\n\nElőbb a löket, aztán a bitsebesség.",
+  "start": "Rajzold fel a frekvenciatengelyt a két jelzőfrekvenciával! Az FSK két frekvenciája **szimmetrikusan** áll a vivő körül:\n\n- a vivő a kettő átlaga, a **löket** a vivőtől mért eltérés, vagyis a két frekvencia távolságának **fele**;\n- b) az „MSK” szó adja a kapcsolatot a löket és a bitsebesség között: gondold meg, mekkora a két jel fáziskülönbsége egy bitidő végén, ha a frekvenciatávolság a lehető legkisebb.\n\nElőbb a löket, aztán a bitsebesség.",
   "steps": [
    {
     "id": "df",
@@ -718,7 +721,7 @@
    },
    {
     "id": "rb_kepl",
-    "prompt": "b) Fejezd ki a bitsebességet ($1/T$) a frekvencialökettel! (jel: `Delta_f` vagy `Δf`)",
+    "prompt": "b) Fejezd ki a bitsebességet ($1/T$) a frekvencialökettel!",
     "hints": [
      "$2\\Delta f\\,T=0{,}5$ → fejezd ki $1/T$-t."
     ],
@@ -814,7 +817,7 @@
   "ev": "2014",
   "origin": "2014/2 · 2014.12.15. elővizsga, 2. feladat (VikWiki, szó szerint)",
   "statement": "Egy AM-DSB modulátor 100 kHz vivőfrekvenciájú jelet állít elő. A moduláló jel 20 kHz-es szinuszos jel, a modulációs mélység 50%. A modulált jel csúcsértéke 3 V!\n\n- a) Rajzolja fel léptékhelyesen a modulált jel valamely legalább 50 µs terjedelmű szakaszát!\n- b) Írja fel a modulált jel időfüggvényét! Milyen egységben kell a felírt képletben az időt behelyettesíteni? Milyen frekvenciájú spektrális összetevői vannak e jelnek? Mekkora ezen összetevők amplitúdója?\n- c) Mekkora a jel átlagteljesítménye?",
-  "start": "Írd fel az AM-DSB jel általános alakját: $s(t)=U_v\\big(1+m\\cos\\omega_m t\\big)\\cos\\omega_v t$. A kulcs az első lépés: a feladat a **modulált jel csúcsértékét** adja meg, nem a vivő amplitúdóját! A csúcs ott van, ahol a burkoló maximális, ez $U_v(1+m)$, tehát $U_v$-t ebből kell visszaszámolni.\n\n- a) A rajzhoz a periódusidők kellenek: hány vivőperiódus fér egy moduláló periódusba.\n- b) A szorzatot szétbontva a spektrum három vonal: vivő és két oldalsáv.\n- c) A teljesítmény a **három vonal** teljesítményének összege, nem csak a vivőé.",
+  "start": "Írd fel az AM-DSB jel általános alakját: $s(t)=U_v\\big(1+m\\cos\\omega_m t\\big)\\cos\\omega_v t$. A kulcs az első lépés: döntsd el, hogy a megadott csúcsérték a burkoló melyik pontjához tartozik, és ebből számold vissza $U_v$-t.\n\n- a) A rajzhoz a periódusidők kellenek: hány vivőperiódus fér egy moduláló periódusba.\n- b) A spektrumhoz bontsd szét a két koszinusz szorzatát.\n- c) A teljesítményhez nézd meg, hány szinuszos összetevőből áll a jel.",
   "steps": [
    {
     "id": "csucs_mi",
@@ -847,7 +850,7 @@
    },
    {
     "id": "uv_kepl",
-    "prompt": "Írd fel a vivő amplitúdóját a csúcsértékkel ($U_{\\max}$, írd `U_max`-ként) és a modulációs mélységgel ($m$)!",
+    "prompt": "Írd fel a vivő amplitúdóját a csúcsértékkel ($U_{\\max}$) és a modulációs mélységgel ($m$)!",
     "hints": [
      "A csúcsérték $U_{\\max}=U_v(1+m)$; ezt kell $U_v$-re rendezni."
     ],
@@ -942,7 +945,7 @@
       "msg": "Ez $m\\cdot3$. A csúcsérték $U_v(1+m)$, ezért $U_v=3/1{,}5$."
      }
     ],
-    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto3\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{3}{1{,}5}=2\\ \\mathrm{V}$\n\nA burkoló tehát $U_v(1-m)=1\\ \\mathrm{V}$ és $U_v(1+m)=3\\ \\mathrm{V}$ között ingadozik."
+    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto3\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{3}{1{,}5}=2\\ \\mathrm{V}$"
    },
    {
     "id": "tv",
@@ -998,7 +1001,7 @@
       "msg": "Fordítva osztottál: $T_m/T_v=50/10$."
      }
     ],
-    "explain": "**Képlet:** $N=\\dfrac{T_m}{T_v}$\n\n**Behelyettesítés:** $T_m\\mapsto50\\ \\mathrm{\\mu s}$, $T_v\\mapsto10\\ \\mathrm{\\mu s}$\n\n**Számolva:** $N=50/10=5$. A léptékhelyes rajz:\n\n- szaggatott burkoló: $t=0$-ban 3 V, $t=25\\ \\mu\\mathrm{s}$-nál 1 V (minimum), $t=50\\ \\mu\\mathrm{s}$-nál újra 3 V, alul a tükörképe,\n- bele 5 vivőhullám, 10 µs-onként, a vivő csúcsai érintik a burkolót, $t=25\\ \\mu\\mathrm{s}$-nál a jel $-1\\ \\mathrm{V}$."
+    "explain": "**Képlet:** $N=\\dfrac{T_m}{T_v}$\n\n**Behelyettesítés:** $T_m\\mapsto50\\ \\mathrm{\\mu s}$, $T_v\\mapsto10\\ \\mathrm{\\mu s}$\n\n**Számolva:** $N=50/10=5$. A léptékhelyes rajz:\n\n- szaggatott burkoló: $t=0$-ban a maximuma, $t=25\\ \\mu\\mathrm{s}$-nál a minimuma, $t=50\\ \\mu\\mathrm{s}$-nál újra a maximuma van, alul a tükörképe,\n- bele 5 vivőhullám, 10 µs-onként, a vivő csúcsai érintik a burkolót."
    },
    {
     "id": "burk_min",
@@ -1031,11 +1034,63 @@
       "msg": "Nulla csak $m=100\\,\\%$-nál lenne. Itt $m=0{,}5$, a minimum $U_v(1-m)$."
      }
     ],
-    "explain": "**Képlet:** $U_{\\min}=U_v(1-m)$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_{\\min}=2\\cdot(1-0{,}5)=1\\ \\mathrm{V}$. A burkoló 1 és 3 V között leng, középértéke a 2 V-os vivőamplitúdó."
+    "explain": "**Képlet:** $U_{\\min}=U_v(1-m)$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_{\\min}=2\\cdot(1-0{,}5)=1\\ \\mathrm{V}$. A burkoló 1 és 3 V között leng, középértéke a 2 V-os vivőamplitúdó. A rajzon $t=25\\ \\mu\\mathrm{s}$-nál a jel az alsó burkolót érinti, ott $-1\\ \\mathrm{V}$ az értéke."
+   },
+   {
+    "id": "t_egyseg",
+    "prompt": "b) Az időfüggvénybe a frekvenciákat kHz-ben írjuk be ($f_m=20$, $f_v=100$). Milyen egységben kell az időt behelyettesíteni?",
+    "hints": [
+     "A frekvenciákat kHz-ben írjuk be. A koszinusz argumentuma mértékegység nélküli kell legyen: $\\mathrm{kHz}\\cdot\\,?=1$."
+    ],
+    "answer": {
+     "kind": "term",
+     "accept": [
+      "ms",
+      "milliszekundum",
+      "milliszekundumban",
+      "millisecundum"
+     ],
+     "display": "ms",
+     "choices": [
+      "s",
+      "ms",
+      "µs",
+      "ns"
+     ]
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "s",
+        "sec",
+        "másodperc",
+        "szekundum",
+        "s-ban"
+       ],
+       "display": "s"
+      },
+      "msg": "Másodpercben csak akkor, ha a frekvenciákat Hz-ben írod ($2\\pi\\cdot20\\cdot10^3t$). Itt kHz-ben vannak, ezért $t$ ms-ban kell: $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
+     },
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "µs",
+        "us",
+        "mikroszekundum"
+       ],
+       "display": "µs"
+      },
+      "msg": "µs-ot MHz-hez kellene párosítani ($1\\ \\mathrm{MHz}\\cdot1\\ \\mu\\mathrm{s}=1$). kHz-hez ms tartozik."
+     }
+    ],
+    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért kHz-ben írt frekvenciákhoz $t$ **ms-ban** kerül a képletbe. Hz-ben írt frekvenciákkal $t$ s-ban."
    },
    {
     "id": "st",
-    "prompt": "b) Írd fel a modulált jel időfüggvényét számokkal, $t$-t **ms-ban** véve! (pl. `(a + b*cos(c*pi*t))*cos(d*pi*t)`)",
+    "prompt": "b) Írd fel a modulált jel időfüggvényét számokkal, $t$-t **ms-ban** véve! Az alakja $(a+b\\cos c\\pi t)\\cos d\\pi t$.",
     "hints": [
      "Általános alak: $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$.",
      "kHz-ben: $f_m=20$, $f_v=100$; $U_v=2$, $m=0{,}5$."
@@ -1079,52 +1134,6 @@
      }
     ],
     "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[2+\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$, $t$ ms-ban."
-   },
-   {
-    "id": "t_egyseg",
-    "prompt": "b) A fenti képletben milyen egységben kell az időt behelyettesíteni? (egység neve)",
-    "hints": [
-     "A frekvenciákat kHz-ben írtuk be. A koszinusz argumentuma mértékegység nélküli kell legyen: $\\mathrm{kHz}\\cdot\\,?=1$."
-    ],
-    "answer": {
-     "kind": "term",
-     "accept": [
-      "ms",
-      "milliszekundum",
-      "milliszekundumban",
-      "millisecundum"
-     ],
-     "display": "ms"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "s",
-        "sec",
-        "másodperc",
-        "szekundum",
-        "s-ban"
-       ],
-       "display": "s"
-      },
-      "msg": "Másodpercben csak akkor, ha a frekvenciákat Hz-ben írod ($2\\pi\\cdot20\\cdot10^3t$). Itt kHz-ben vannak, ezért $t$ ms-ban kell: $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
-     },
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "µs",
-        "us",
-        "mikroszekundum"
-       ],
-       "display": "µs"
-      },
-      "msg": "µs-ot MHz-hez kellene párosítani ($1\\ \\mathrm{MHz}\\cdot1\\ \\mu\\mathrm{s}=1$). kHz-hez ms tartozik."
-     }
-    ],
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért kHz-ben írt frekvenciákhoz $t$ **ms-ban** kerül a képletbe. Hz-ben írt frekvenciákkal $t$ s-ban."
    },
    {
     "id": "f_also",
@@ -1215,7 +1224,7 @@
       },
       {
        "text": "Csak a vivőét: $P=U_v^2/2$",
-       "why": "Ez a hallgatói megoldás hibája: kimaradt a két oldalsáv. A javító szavaival: „minden komponensé számít”."
+       "why": "Kimaradt a két oldalsáv. A teljesítménybe minden összetevő beleszámít, nem csak a vivő."
       },
       {
        "text": "A csúcsértékből: $P=\\hat s^2/2$",
@@ -1248,7 +1257,7 @@
        "value": 2,
        "unit": "W"
       },
-      "msg": "Ez csak a **vivő** teljesítménye (a lapra írt hallgatói megoldás is ezt adta). Hozzá kell adni a két oldalsáv $2\\cdot0{,}5^2/2=0{,}25\\ \\mathrm{W}$-ját."
+      "msg": "Ez csak a **vivő** teljesítménye. Hozzá kell adni a két oldalsáv $2\\cdot0{,}5^2/2=0{,}25\\ \\mathrm{W}$-ját."
      },
      {
       "when": {
@@ -1306,7 +1315,7 @@
   "ev": "2020",
   "origin": "2020/4 · 2020.05.26. elővizsga (Moodle), 4. feladat (ALL-IN gyűjtemény, szó szerint)",
   "statement": "Egy AM-DSB modulátor 100 kHz vivőfrekvenciájú jelet állít elő. A moduláló jel 20 kHz-es szinuszos jel, a modulációs mélység 50%. A modulált jel csúcsértéke 6 V!\n\n- a) Rajzolja fel léptékhelyesen a modulált jel valamely legalább 50 µs terjedelmű szakaszát! (ábráját csatolja vagy illessze a válaszba)\n- b) Írja fel a modulált jel időfüggvényét! Milyen egységben kell a felírt képletben az időt behelyettesíteni? Milyen frekvenciájú spektrális összetevői vannak e jelnek? Mekkora ezen összetevők amplitúdója? (minden részkérdésre válaszoljon…!)\n- c) Mekkora a jel átlagteljesítménye?",
-  "start": "Ugyanaz a feladat, mint 2014-ben, csak a csúcsérték 6 V. Először a **vivő amplitúdóját** számold ki: a 6 V a burkoló maximuma, $U_v(1+m)$, nem $U_v$!\n\n- a) A periódusidőkből: hány vivőhullám esik egy burkolóperiódusra, és mekkora a burkoló a periódus közepén.\n- b) Írd fel $s(t)$-t, bontsd szét a szorzatot: vivő $f_v$-n, oldalsávok $f_v\\pm f_m$-en, $mU_v/2$ amplitúdóval.\n- c) Add össze a **három** vonal teljesítményét (a hallgató itt csak a vivőét vette, és pontot vesztett).",
+  "start": "Először a **vivő amplitúdóját** számold ki: a 6 V a burkoló maximuma, $U_v(1+m)$, nem $U_v$!\n\n- a) A periódusidőkből: hány vivőhullám esik egy burkolóperiódusra, és mekkora a burkoló a periódus közepén.\n- b) Írd fel $s(t)$-t, bontsd szét a szorzatot: vivő $f_v$-n, oldalsávok $f_v\\pm f_m$-en, $mU_v/2$ amplitúdóval.\n- c) Add össze a **három** vonal teljesítményét, ne csak a vivőét.",
   "steps": [
    {
     "id": "uv",
@@ -1424,8 +1433,48 @@
     "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos(360^\\circ\\cdot f_mt)\\big)\\cos(360^\\circ\\cdot f_vt)$ (a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$, $t\\mapsto25\\ \\mathrm{\\mu s}$ (ekkor $\\cos(2\\pi\\cdot20\\ \\mathrm{kHz}\\cdot25\\ \\mu\\mathrm{s})=\\cos\\pi=-1$ és $\\cos(5\\pi)=-1$)\n\n**Számolva:** $s=4\\cdot(1-0{,}5)\\cdot(-1)=-2\\ \\mathrm{V}$\n\nA rajz: szaggatott burkoló 6 V → 2 V (25 µs) → 6 V (50 µs), alul a tükörképe. Bele 5 vivőhullám, a 25 µs-os pont az alsó burkolót érinti."
    },
    {
+    "id": "t_egyseg",
+    "prompt": "b) Az időfüggvénybe a frekvenciákat kHz-ben írjuk be ($f_m=20$, $f_v=100$). Milyen egységben kell az időt behelyettesíteni?",
+    "hints": [
+     "A frekvenciák kHz-ben vannak a képletben; $\\mathrm{kHz}\\cdot\\,?=1$."
+    ],
+    "answer": {
+     "kind": "term",
+     "accept": [
+      "ms",
+      "milliszekundum",
+      "milliszekundumban",
+      "millisecundum"
+     ],
+     "display": "ms",
+     "choices": [
+      "s",
+      "ms",
+      "µs",
+      "ns"
+     ]
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "s",
+        "sec",
+        "másodperc",
+        "szekundum",
+        "s-ban"
+       ],
+       "display": "s"
+      },
+      "msg": "Másodperc akkor kell, ha a frekvenciák Hz-ben vannak ($2\\pi\\cdot100\\cdot10^3t$). kHz-hez ms tartozik: $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
+     }
+    ],
+    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, így a koszinusz argumentuma mértékegység nélküli, ha $t$ ms-ban van."
+   },
+   {
     "id": "st",
-    "prompt": "b) Írd fel a modulált jel időfüggvényét számokkal, $t$-t **ms-ban** véve! (pl. `(a + b*cos(c*pi*t))*cos(d*pi*t)`)",
+    "prompt": "b) Írd fel a modulált jel időfüggvényét számokkal, $t$-t **ms-ban** véve! Az alakja $(a+b\\cos c\\pi t)\\cos d\\pi t$.",
     "hints": [
      "$s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$, a frekvenciák kHz-ben.",
      "$U_v=4$, $mU_v=2$, $2\\pi\\cdot20=40\\pi$, $2\\pi\\cdot100=200\\pi$."
@@ -1471,42 +1520,48 @@
     "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[4+2\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$"
    },
    {
-    "id": "t_egyseg",
-    "prompt": "b) Milyen egységben kell $t$-t a fenti képletbe írni? (egység neve)",
+    "id": "f_felso",
+    "prompt": "b) A spektrumnak három vonala van: a vivő 100 kHz-en és két oldalsáv. Hol van a **felső** oldalsáv?",
     "hints": [
-     "A frekvenciák kHz-ben vannak a képletben; $\\mathrm{kHz}\\cdot\\,?=1$."
+     "$\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$: a moduláció a vivő **két oldalára** tesz egy-egy vonalat.",
+     "$f_v+f_m$"
     ],
     "answer": {
-     "kind": "term",
-     "accept": [
-      "ms",
-      "milliszekundum",
-      "milliszekundumban",
-      "millisecundum"
-     ],
-     "display": "ms"
+     "kind": "number",
+     "value": 120,
+     "unit": "kHz"
     },
     "mistakes": [
      {
       "when": {
-       "kind": "term",
-       "accept": [
-        "s",
-        "sec",
-        "másodperc",
-        "szekundum",
-        "s-ban"
-       ],
-       "display": "s"
+       "kind": "number",
+       "value": 80,
+       "unit": "kHz"
       },
-      "msg": "Másodperc akkor kell, ha a frekvenciák Hz-ben vannak ($2\\pi\\cdot100\\cdot10^3t$). kHz-hez ms tartozik: $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
+      "msg": "Ez az **alsó** oldalsáv ($100-20$). A felső $100+20$."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 20,
+       "unit": "kHz"
+      },
+      "msg": "A 20 kHz a moduláló jel, de az AM-jelben önmagában nem jelenik meg. A vivő köré tolódik, $f_v\\pm f_m$-re."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 140,
+       "unit": "kHz"
+      },
+      "msg": "Egyszer kell hozzáadni $f_m$-et: $100+20$."
      }
     ],
-    "explain": "A hallgató is így válaszolt: „f [kHz] miatt t [ms]”. $10^3\\cdot10^{-3}=1$, így a koszinusz argumentuma mértékegység nélküli."
+    "explain": "**Képlet:** $f_f=f_v+f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_f=120\\ \\mathrm{kHz}$\n\nAz alsó oldalsáv $f_v-f_m=80\\ \\mathrm{kHz}$-en van, így a három vonal 80, 100 és 120 kHz."
    },
    {
     "id": "a_oldal",
-    "prompt": "b) A vonalak 80, 100 és 120 kHz-en vannak. Mekkora a 120 kHz-es (felső oldalsáv) vonal amplitúdója?",
+    "prompt": "b) Mekkora a 120 kHz-es (felső oldalsáv) vonal amplitúdója?",
     "hints": [
      "Oldalsáv: $mU_v/2$.",
      "$0{,}5\\cdot4/2$"
@@ -1565,7 +1620,7 @@
        "value": 8,
        "unit": "W"
       },
-      "msg": "Ez csak a **vivő** teljesítménye; a hallgató is ezt írta, és a javító: „minden komponensé számít!”. Add hozzá a két oldalsáv $2\\cdot1^2/2=1\\ \\mathrm{W}$-ját."
+      "msg": "Ez csak a **vivő** teljesítménye. Minden összetevőé számít, add hozzá a két oldalsáv $2\\cdot1^2/2=1\\ \\mathrm{W}$-ját."
      },
      {
       "when": {
@@ -1607,7 +1662,8 @@
    "R": "terhelő ellenállás",
    "N": "vivőperiódusok száma",
    "f_v": "vivőfrekvencia",
-   "f_m": "moduláló frekvencia"
+   "f_m": "moduláló frekvencia",
+   "f_f": "felső oldalsáv frekvenciája"
   }
  },
  {
@@ -1622,7 +1678,7 @@
   "ev": "2013",
   "origin": "2013/5 · 2013.12.16. elővizsga, 5. feladat (VikWiki, szkennelt)",
   "statement": "A CCIR frekvenciasávú FM rádióadás vételére alkalmas szuperheterodin vevő középfrekvenciája $F_\\mathrm{KF}=10{,}7\\ \\mathrm{MHz}$.\n\n- a) Felső keverést alkalmazva hová kell hangolni a helyi oszcillátort, ha a 97,6 MHz-en adó „Best of Rock FM” műsorát akarjuk hallgatni?\n- b) Mi az előző pontban kérdezett adó tükörfrekvenciája?",
-  "start": "Rajzolj egy frekvenciatengelyt! Jelöld rá a venni kívánt adót (97,6 MHz). A szuperheterodin vevő a bejövő jelet a helyi oszcillátor (LO) jelével keveri, és a keverési termékek közül a rögzített **középfrekvenciát** (KF) szűri ki.\n\n- **Felső keverés** = az LO a vett adó **fölött** van, éppen KF-nyi távolságra.\n- A **tükörfrekvencia** az a másik bemenő frekvencia, amely ugyanezzel az LO-val szintén KF-et ad: az LO **másik oldalán**, szintén KF-nyi távolságra.\n\nTehát két lépés: előbb az LO, aztán az LO-tól még egy KF-nyi lépés felfelé.",
+  "start": "Rajzolj egy frekvenciatengelyt! Jelöld rá a venni kívánt adót (97,6 MHz). A szuperheterodin vevő a bejövő jelet a helyi oszcillátor (LO) jelével keveri, és a keverési termékek közül a rögzített **középfrekvenciát** (KF) szűri ki.\n\n- **Felső keverés:** a neve elárulja, hol van az LO a vett adóhoz képest.\n- **Tükörfrekvencia:** a keverő csak a különbséget látja. Melyik másik bemenő frekvencia van ugyanolyan messze az LO-tól?\n\nTehát két lépés: előbb az LO, aztán a tükör.",
   "steps": [
    {
     "id": "keveres",
@@ -1647,7 +1703,7 @@
       },
       {
        "text": "$f_\\mathrm{LO}=f_\\mathrm{be}+2f_\\mathrm{KF}$",
-       "why": "Ez már a **tükörfrekvencia** képlete (b) rész), nem az LO-é."
+       "why": "Ekkor a különbség $2f_\\mathrm{KF}$ lenne, nem $f_\\mathrm{KF}$. Az LO csak egy KF-nyi távolságra van a vett adótól."
       }
      ]
     },
@@ -1655,7 +1711,7 @@
    },
    {
     "id": "lo",
-    "prompt": "a) Mekkora az LO frekvenciája? (képlet: $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$)",
+    "prompt": "a) Mekkora az LO frekvenciája?",
     "hints": [
      "A feladatból: $f_\\mathrm{be}=97{,}6\\ \\mathrm{MHz}$ (az adó), $f_\\mathrm{KF}=10{,}7\\ \\mathrm{MHz}$.",
      "Behelyettesítés: $f_\\mathrm{LO}=97{,}6\\ \\mathrm{MHz}+10{,}7\\ \\mathrm{MHz}$."
@@ -1688,48 +1744,73 @@
    },
    {
     "id": "tukor_mi",
-    "prompt": "b) Mi a neve annak a másik bemenő frekvenciának, amely ugyanezzel az LO-val szintén a KF-re esik? (szó vagy jel)",
+    "prompt": "b) Mi a tükörfrekvencia?",
     "hints": [
-     "A KF-szűrő ezt már nem tudja megkülönböztetni a hasznos adótól; a jele $f_t$."
+     "Gondolj arra, milyen jelet nem tud már leválasztani a KF-szűrő."
     ],
     "answer": {
-     "kind": "term",
-     "accept": [
-      "tukorfrekvencia",
-      "ft",
-      "f_t",
-      "f_tükör",
-      "ftukor",
-      "tükörfrekvencia",
-      "tükör frekvencia",
-      "tükör",
-      "képfrekvencia",
-      "image frekvencia",
-      "image"
-     ],
-     "display": "tükörfrekvencia"
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az a másik bemenő frekvencia, amely ugyanezzel az LO-val szintén a KF-re kerül",
+       "correct": true
+      },
+      {
+       "text": "Az összegfrekvencia, amely a keverő kimenetén a KF mellett megjelenik",
+       "why": "Az összegfrekvencia a keverés egyik **kimenő** terméke, a KF-szűrő levágja. A tükör bemenő jel, amely a KF-re kerül."
+      },
+      {
+       "text": "Az a rögzített frekvencia, amelyre a keverő minden vett adót áttesz",
+       "why": "Ez a középfrekvencia. A tükör a keverő **bemenetén** érkező másik jel frekvenciája."
+      },
+      {
+       "text": "Az a frekvencia, amelyre a helyi oszcillátort a vételhez hangolni kell",
+       "why": "Ez az LO frekvenciája. A tükör egy vett jel frekvenciája, az LO másik oldalán."
+      }
+     ]
+    },
+    "explain": "Ez a **tükörfrekvencia** ($f_t$). Az LO-ra „tükrözve” a hasznos adó másik oldalán van, ugyanakkora (KF-nyi) távolságra."
+   },
+   {
+    "id": "tukor_kepl",
+    "prompt": "b) Írd fel a tükörfrekvencia képletét felső keverésre $f_\\mathrm{be}$ és $f_\\mathrm{KF}$ jelekkel!",
+    "hints": [
+     "Az adótól az LO-ig egy KF, az LO-tól a tükörig még egy KF."
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "f_be + 2*f_KF",
+     "vars": {
+      "f_be": [
+       80,
+       110
+      ],
+      "f_KF": [
+       5,
+       15
+      ]
+     }
     },
     "mistakes": [
      {
       "when": {
-       "kind": "term",
-       "accept": [
-        "kozepfrekvencia",
-        "fkf",
-        "f_KF",
-        "KF",
-        "középfrekvencia",
-        "közép frekvencia",
-        "IF",
-        "f_IF",
-        "fif"
-       ],
-       "display": "középfrekvencia (KF)"
+       "kind": "formula",
+       "expr": "f_be - 2*f_KF",
+       "vars": {
+        "f_be": [
+         80,
+         110
+        ],
+        "f_KF": [
+         5,
+         15
+        ]
+       }
       },
-      "msg": "A középfrekvencia a keverés **eredménye** (10,7 MHz). Itt egy másik **bemenő** frekvenciát keresünk, ami ugyanoda keveredik."
+      "msg": "Ez az alsó keverésé. Felső keverésnél az LO és a tükör is a vett adó fölött van."
      }
     ],
-    "explain": "Ez a **tükörfrekvencia** ($f_t$). Az LO-ra „tükrözve” a hasznos adó másik oldalán van, ugyanakkora (KF-nyi) távolságra."
+    "explain": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$. Alsó keverésnél: $f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$."
    },
    {
     "id": "tukor",
@@ -1771,47 +1852,6 @@
      }
     ],
     "explain": "**Képlet:** $f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$ (felső keverésnél)\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=97{,}6+2\\cdot10{,}7=119{,}0\\ \\mathrm{MHz}$\n\nEllenőrzés: $f_t-f_\\mathrm{LO}=119{,}0-108{,}3=10{,}7\\ \\mathrm{MHz}$ ✓. A tükör kívül esik az FM-sávon, ezért a bemeneti szűrő elnyomhatja."
-   },
-   {
-    "id": "tukor_kepl",
-    "prompt": "Általánosan: írd fel a tükörfrekvencia képletét felső keverésre $f_\\mathrm{be}$ és $f_\\mathrm{KF}$ jelekkel!",
-    "hints": [
-     "Az adótól az LO-ig egy KF, az LO-tól a tükörig még egy KF."
-    ],
-    "answer": {
-     "kind": "formula",
-     "expr": "f_be + 2*f_KF",
-     "vars": {
-      "f_be": [
-       80,
-       110
-      ],
-      "f_KF": [
-       5,
-       15
-      ]
-     }
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "formula",
-       "expr": "f_be - 2*f_KF",
-       "vars": {
-        "f_be": [
-         80,
-         110
-        ],
-        "f_KF": [
-         5,
-         15
-        ]
-       }
-      },
-      "msg": "Ez az alsó keverésé. Felső keverésnél az LO és a tükör is a vett adó fölött van."
-     }
-    ],
-    "explain": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$. Alsó keverésnél: $f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$."
    }
   ],
   "summary": "| | képlet | érték |\n|---|---|---|\n| LO (felső keverés) | $f_\\mathrm{be}+f_\\mathrm{KF}$ | 108,3 MHz |\n| tükör | $f_\\mathrm{be}+2f_\\mathrm{KF}$ | 119,0 MHz |\n\n**Csapda:** a tükör nem az LO, és nem a KF. Rajzold fel a tengelyt: adó → (+KF) → LO → (+KF) → tükör.",
@@ -1952,8 +1992,37 @@
     "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5{,}5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=2\\ \\mathrm{MHz}$. Az LO most a KF **alatt** van ($2<3{,}5$), ennek a c)-ben lesz jelentősége."
    },
    {
+    "id": "c_van",
+    "prompt": "c) Lesz-e tüköradó ebben az esetben, vagyis 2 MHz-es LO mellett?",
+    "hints": [
+     "Nézd meg a keverő összegtermékét is, ne csak a különbséget."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Igen, van másik bemenő frekvencia, amelyből 3,5 MHz lesz",
+       "correct": true
+      },
+      {
+       "text": "Nem, mert $f_\\mathrm{be}-2f_\\mathrm{KF}$ negatív",
+       "why": "A negatív eredmény nem azt jelenti, hogy nincs tükör. A negatív érték az összegtermékre utal, és annak is van valódi bemenő frekvenciája."
+      },
+      {
+       "text": "Nem, mert tükör csak felső keverésnél létezik",
+       "why": "Tükör mindkét keverésnél van, mert a keverő két különböző bemenő frekvenciából is előállíthatja a KF-et."
+      },
+      {
+       "text": "Nem, mert az LO a középfrekvencia alatt van",
+       "why": "Az LO helyzete csak azt változtatja meg, melyik keverési termékből lesz a tükör. Ha az LO kisebb a KF-nél, az összegtermékből."
+      }
+     ]
+    },
+    "explain": "A 2 MHz-es LO-val nemcsak az 5,5 MHz-es adó kerül a 3,5 MHz-es KF-re (különbség), hanem egy olyan jel is, amelynek a 2 MHz-cel vett **összege** 3,5 MHz. Tehát van tükör."
+   },
+   {
     "id": "c_tukor",
-    "prompt": "c) Van-e tüköradó? Ha igen, add meg a frekvenciáját! (ha nincs, írd: nincs)",
+    "prompt": "c) Mekkora a tüköradó frekvenciája?",
     "hints": [
      "Alsó keverésnél a tükör: $f_t=\\lvert f_\\mathrm{be}-2f_\\mathrm{KF}\\rvert$. Ha a különbség negatív, az abszolút értéke számít.",
      "$f_t=\\lvert5{,}5-2\\cdot3{,}5\\rvert$"
@@ -1964,23 +2033,6 @@
      "unit": "MHz"
     },
     "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "nem",
-        "n",
-        "no",
-        "nincs",
-        "nem alkalmas",
-        "nem lehet",
-        "hamis",
-        "nem létezik"
-       ],
-       "display": "nem"
-      },
-      "msg": "Az $f_\\mathrm{be}-2f_\\mathrm{KF}=5{,}5-7=-1{,}5$ negatív, de ez nem azt jelenti, hogy nincs tükör! Nézd meg az **összegterméket** is: $f+2=3{,}5$."
-     },
      {
       "when": {
        "kind": "number",
@@ -2182,7 +2234,7 @@
        "value": 800,
        "unit": "kHz"
       },
-      "msg": "Ez a képen látható hallgatói válasz, és lehetetlen: nagyobb, mint maga az 50 kHz-es vivő. FM-nél a löket a pillanatnyi frekvencia szélsőértékeiből jön: $(70-30)/2$."
+      "msg": "Ez lehetetlen: nagyobb, mint maga az 50 kHz-es vivő. FM-nél a löket a pillanatnyi frekvencia szélsőértékeiből jön: $(70-30)/2$."
      }
     ],
     "explain": "**Képlet:** $f_D=\\dfrac{f_{\\max}-f_{\\min}}{2}$\n\n**Behelyettesítés:** $f_{\\max}\\mapsto70\\ \\mathrm{kHz}$, $f_{\\min}\\mapsto30\\ \\mathrm{kHz}$\n\n**Számolva:** $f_D=20\\ \\mathrm{kHz}$\n\nA képről pixelpontosan leolvasott völgyhelyekből számolt pillanatnyi frekvenciára illesztett szinusz is ezt adja: $f_v\\approx50{,}1$ kHz, $f_D\\approx20{,}0$ kHz. A frekvenciamaximum kb. 13 µs-ra van a moduláló maximumától, PM-nél 100 µs lenne."
@@ -2207,7 +2259,7 @@
        "value": 2,
        "unit": "rad"
       },
-      "msg": "A hallgató a moduláló jel 2 V-os csúcsát vette fázislöketnek. Ehhez 1 rad/V érzékenységet kellene feltételezni, ami nincs megadva. A fázislöket $f_D/f_m=20/2{,}5$."
+      "msg": "Ez a moduláló jel 2 V-os csúcsa, nem fázislöket. Ehhez 1 rad/V érzékenységet kellene feltételezni, ami nincs megadva. A fázislöket $f_D/f_m=20/2{,}5$."
      },
      {
       "when": {
@@ -2239,7 +2291,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "határoló → diszkriminátor (HPF-lejtő) → burkolódetektor → aluláteresztő szűrő",
+       "text": "határoló → diszkriminátor (felüláteresztő szűrő lejtője) → burkolódetektor → aluláteresztő szűrő",
        "correct": true
       },
       {
@@ -2256,7 +2308,7 @@
       }
      ]
     },
-    "explain": "A diszkriminátor a frekvenciaváltozást amplitúdóváltozássá alakítja (a kimenet burkolója követi a pillanatnyi frekvenciát), ezt veszi le a burkolódetektor. A határoló az amplitúdózajt vágja le. Másik jó megoldás a **PLL** (fázisdetektor, hurokszűrő, VCO): a VCO vezérlőfeszültsége maga a moduláló jel.\n\nA hallgató c) válasza (felüláteresztő szűrés, majd AM-demodulátor) helyes, csak a határoló hiányzik belőle."
+    "explain": "A diszkriminátor a frekvenciaváltozást amplitúdóváltozássá alakítja (a kimenet burkolója követi a pillanatnyi frekvenciát), ezt veszi le a burkolódetektor. A határoló az amplitúdózajt vágja le. Másik jó megoldás a **PLL** (fázisdetektor, hurokszűrő, VCO): a VCO vezérlőfeszültsége maga a moduláló jel."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | **FM**: a legsűrűbb rész a moduláló jel maximumánál van (PM-nél 1 osztással korábban lenne) |\n| b) | $f_{\\max}\\approx70$ kHz, $f_{\\min}\\approx30$ kHz, $f_D\\approx20\\ \\mathrm{kHz}$, $\\Phi_D=f_D/f_m\\approx8\\ \\mathrm{rad}$ |\n| c) | határoló → diszkriminátor → burkolódetektor → szűrő, vagy PLL |\n\n**Csapdák:** a hallgatói b) PM-logikával a 2 V-os csúcsot vette 2 rad-nak, és 800 kHz-es löketet kapott, ami nagyobb a vivőnél. A régi gyűjtemény 2 rad / 5 kHz értéke sem egyezik a képpel: 5 kHz-nél a periódusidő csak ±10 %-ot változna, a képen viszont több mint kétszeres a különbség.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- Az eredeti nem mondta meg, melyik görbe melyik csatorna, és mire vonatkozik a Freq/Pk-Pk kijelzés. Felmerült, hogy a csatornák fel vannak cserélve, de a kép következetes. A felső görbe periódusa 4 osztás = 400 µs (2,5 kHz = Freq(2)), csúcstól csúcsig 2 osztás · 2 V. Az alsó görbe kb. 3 osztás · 5 V ≈ 14,8 V = Pk-Pk(1), és 1 ms alatt 50 periódusa van (50 kHz = Freq(1)). Ezt most a szöveg kimondja.\n- A képen elmosódott „100µs/” időalapot a 2,5 kHz-es moduláló jel 4 osztásos periódusa megerősíti.\n- Kimondatlan feltevés volt, hogy a két csatorna között nincs késleltetés; enélkül FM és PM nem különböztethető meg a képről.\n- A „fázis- és frekvencialöket” a tárgy definíciója szerint pontosítva. A moduláló jel voltban mért csúcsa nem fázislöket.\n- A c)-re több jó válasz van (diszkriminátoros demodulátor vagy PLL); ezt nem szűkítettük.\n- Az eredmény nem változott: FM, $f_D\\approx20$ kHz, $\\Phi_D\\approx8$ rad.",
@@ -2348,11 +2400,40 @@
       "msg": "A modulációs mélységet a **vivő** amplitúdójára kell vetíteni, nem a csúcsra: $U_m=0{,}6\\cdot10$."
      }
     ],
-    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}6$, $U\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $U_m=6\\ \\mathrm{V}$\n\nA burkoló $10-6=4$ V és $10+6=16$ V között leng."
+    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}6$, $U\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $U_m=6\\ \\mathrm{V}$"
+   },
+   {
+    "id": "idoegyseg",
+    "prompt": "b) Az időfüggvénybe a frekvenciákat kHz-ben írjuk be ($f_m=30$, $f_v=240$). Milyen egységben kell az időt behelyettesíteni?",
+    "hints": [
+     "A frekvenciák kHz-ben szerepelnek. Mivel szorozva lesz a kHz dimenzió nélküli?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ms-ban",
+       "correct": true
+      },
+      {
+       "text": "s-ban",
+       "why": "Másodpercben a frekvenciát Hz-ben kellene írni ($2\\pi\\cdot240\\,000\\,t$). A kHz-es számokhoz ms tartozik."
+      },
+      {
+       "text": "µs-ban",
+       "why": "A µs a MHz párja. $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
+      },
+      {
+       "text": "Mindegy, a koszinusz radiánban számol",
+       "why": "Az argumentum radián, de csak akkor jön ki helyesen, ha $f\\cdot t$ dimenzió nélküli. kHz mellett ehhez ms kell."
+      }
+     ]
+    },
+    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért a kHz-ben írt frekvenciák mellett $t$ ms-ban értendő."
    },
    {
     "id": "st",
-    "prompt": "b) Írd fel az időfüggvényt számokkal, $t$-t **ms-ban** véve! (pl. `(a + b*cos(c*pi*t))*cos(d*pi*t)`)",
+    "prompt": "b) Írd fel az időfüggvényt számokkal, $t$-t **ms-ban** véve! Az alakja $(a+b\\cos c\\pi t)\\cos d\\pi t$.",
     "hints": [
      "$s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$",
      "kHz-ben: $f_m=30$, $f_v=240$; $U=10$, $U_m=6$."
@@ -2396,35 +2477,6 @@
      }
     ],
     "explain": "**Képlet:** $s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m\\mapsto6\\ \\mathrm{V}$, $f_m\\mapsto30$, $f_v\\mapsto240$ (kHz)\n\n**Számolva:** $s(t)=[10+6\\cos(60\\pi t)]\\cos(480\\pi t)\\ \\mathrm{V}$"
-   },
-   {
-    "id": "idoegyseg",
-    "prompt": "b) Milyen egységben kell az időt behelyettesíteni az előző képletbe?",
-    "hints": [
-     "A frekvenciák kHz-ben szerepelnek. Mivel szorozva lesz a kHz dimenzió nélküli?"
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "ms-ban",
-       "correct": true
-      },
-      {
-       "text": "s-ban",
-       "why": "Másodpercben a frekvenciát Hz-ben kellene írni ($2\\pi\\cdot240\\,000\\,t$). A kHz-es számokhoz ms tartozik."
-      },
-      {
-       "text": "µs-ban",
-       "why": "A µs a MHz párja. $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
-      },
-      {
-       "text": "Mindegy, a koszinusz radiánban számol",
-       "why": "Az argumentum radián, de csak akkor jön ki helyesen, ha $f\\cdot t$ dimenzió nélküli. kHz mellett ehhez ms kell."
-      }
-     ]
-    },
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért a kHz-ben írt frekvenciák mellett $t$ ms-ban értendő. A hallgató is így válaszolt („kHz ⇒ ms”)."
    },
    {
     "id": "oldal_a",
@@ -2523,7 +2575,7 @@
       "msg": "Fordítva osztottál: $T_m/T_v=f_v/f_m=240/30$."
      }
     ],
-    "explain": "**Képlet:** $N=\\dfrac{2T_m}{T_v}=\\dfrac{2f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$ ($T_v=4{,}17\\ \\mathrm{\\mu s}$, $T_m=33{,}3\\ \\mathrm{\\mu s}$)\n\n**Számolva:** $2\\cdot8=16$ vivőhullám 66,7 µs alatt. Rajz: szaggatott burkoló $\\pm[10+6\\cos(2\\pi f_mt)]$ 4 és 16 V között. $t=0$-ban a csúcs 16 V, $t=16{,}7\\ \\mathrm{\\mu s}$-nál a legkisebb csúcs 4 V."
+    "explain": "**Képlet:** $N=\\dfrac{2T_m}{T_v}=\\dfrac{2f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$ ($T_v=4{,}17\\ \\mathrm{\\mu s}$, $T_m=33{,}3\\ \\mathrm{\\mu s}$)\n\n**Számolva:** $2\\cdot8=16$ vivőhullám 66,7 µs alatt. Rajz: szaggatott burkoló $\\pm[10+6\\cos(2\\pi f_mt)]$. $t=0$-ban a csúcs 16 V, a legkisebb csúcs $t=16{,}7\\ \\mathrm{\\mu s}$-nál van."
    },
    {
     "id": "burkolo_min",
@@ -2627,7 +2679,7 @@
   "ev": "2026",
   "origin": "2026.06.02 EV/1 · 2026.06.02 elővizsga, 1. feladat (4 pont); szó szerint ugyanez volt a 2026.12.14-i elővizsga szuperhet-feladata (2 sorban szerepel). A „A készülék felső keverést használ.” mondat a lapon az a) válaszhelye után nyomtatva áll.",
   "statement": "Egy szuperheterodin vevőkészüléket a 4 MHz és 5 MHz közötti tartományban levő sztereó FM (frekvenciamodulált) adások vételére terveztek. A középfrekvencia (KF) $f_\\mathrm{KF}=1500\\ \\mathrm{kHz}=1{,}5\\ \\mathrm{MHz}$. A vevőkészülék RF-szűrője (rádiófrekvenciás bemeneti szűrő) egy nagyon jó minőségű **aluláteresztő** szűrő.\n\n- a) Egyik ismerőse azt állítja, hogy a készülék alsó keveréssel működik. Mutassa meg, hogy miért **nincs** ismerősének igaza!\n- *A készülék felső keverést használ.*\n- b) Határozza meg, milyen frekvenciá(ko)n kell hangolhatónak lennie a helyi oszcillátornak (LO, Local Oscillator)!\n- c) Mi lehet az RF-szűrő $f_h$ határfrekvenciája?\n- d) Mi a fenti jellemzőkkel rendelkező rádiós sáv tükörfrekvencia-sávja számszerűen?\n\nJelölés: $f_v$ a vett adó frekvenciája ($4\\ldots5\\ \\mathrm{MHz}$), $f_\\mathrm{LO}$ a helyi oszcillátor, $f_t$ a tükörfrekvencia.",
-  "start": "Rajzolj frekvenciatengelyt 0-tól 9 MHz-ig, jelöld be a 4–5 MHz-es vételi sávot. A kulcs a szűrő típusa: az **aluláteresztő** szűrő a határa **alatt** mindent átenged, csak a fölötte lévőt nyomja el.\n\n- a) Számold ki, hová esne a tükörsáv alsó keverésnél ($f_t=f_v-2f_\\mathrm{KF}$), és nézd meg, elnyomja-e a szűrő.\n- b) és d) Felső keverés: az LO egy KF-fel, a tükör két KF-fel a vett adó fölött van; mindkét sávhatárra számolj.\n- c) A szűrő határa a vételi sáv teteje és a legalsó tükör közé kerül.",
+  "start": "Rajzolj frekvenciatengelyt 0-tól 9 MHz-ig, jelöld be a 4–5 MHz-es vételi sávot. A kulcs a szűrő típusa: gondold végig, mely frekvenciákat engedi át egy **aluláteresztő** szűrő, és melyeket nyomja el.\n\n- a) Számold ki, hová esne a tükörsáv alsó keverésnél ($f_t=f_v-2f_\\mathrm{KF}$), és nézd meg, elnyomja-e a szűrő.\n- b) és d) Felső keverés: az LO egy KF-fel, a tükör két KF-fel a vett adó fölött van; mindkét sávhatárra számolj.\n- c) A szűrőnek két feladata van: mit kell átengednie, és mit kell elnyomnia?",
   "steps": [
    {
     "id": "szuro",
@@ -2749,7 +2801,7 @@
        "value": 2.5,
        "unit": "MHz"
       },
-      "msg": "Ez az **alsó** keveréses LO ($4-1{,}5$) – éppen az ismerős hibája (és a 2026.12.14-i elővizsgán is ez került a válaszba). Felső keverésnél hozzáadjuk a KF-et."
+      "msg": "Ez az **alsó** keveréses LO ($4-1{,}5$). Felső keverésnél hozzáadjuk a KF-et."
      },
      {
       "when": {
@@ -2863,7 +2915,7 @@
     "id": "fh",
     "prompt": "c) Mi lehet az aluláteresztő RF-szűrő $f_h$ határfrekvenciája?",
     "hints": [
-     "A szűrőnek át kell engednie a vételi sávot (5 MHz-ig), és el kell nyomnia a legalsó tükröt (7 MHz)."
+     "A szűrőnek át kell engednie a teljes vételi sávot, és el kell nyomnia a teljes tükörsávot. Melyik két sávhatár közé kerülhet a határa?"
     ],
     "answer": {
      "kind": "choice",
@@ -2908,8 +2960,8 @@
   ],
   "ev": "2024",
   "origin": "2024.06.14/1 · 2024.06.14 (2024 tavasz, 2. vizsga), 1. feladat (3 pont)",
-  "statement": "Egy $f_\\mathrm{KF}=1{,}6\\ \\mathrm{MHz}$-es középfrekvencián (KF) működő szuperheterodin vevő RF-szűrője (rádiófrekvenciás bemeneti szűrő) egy jó minőségű **aluláteresztő** szűrő $f_h=7\\ \\mathrm{MHz}$ vágási frekvenciával.\n\n- a) Milyen keveréssel/keverésekkel dolgozhat a vevőkészülék?\n- b) Mi lehetett a venni kívánt sáv $f_a$ alsó határa? És az $f_f$ felső határa?\n- c) Becsülje meg, hogy hány FM (frekvenciamodulált) adás férhet el egymás mellett a fent meghatározott sávban, ha az előírás szerint $\\Delta f=75\\ \\mathrm{kHz}$ a megengedett maximális frekvencialöket.\n\n**Feltevés a c)-hez** (a feladat nem adja meg): monó műsorszórás, a moduláló hangjel legnagyobb frekvenciája $f_m=15\\ \\mathrm{kHz}$; az adások sávjai átfedés és védősáv nélkül követik egymást.",
-  "start": "Ugyanaz a gondolat, mint az aluláteresztő szűrős szuperhet-feladatokban: a szűrő csak a fölötte lévőt nyomja el, tehát a tükörnek a vételi sáv fölé kell esnie.\n\n- a) Ebből jön a keverés iránya.\n- b) A felső határ maga a vágási frekvencia (a hasznos jelet át kell engedni). Az alsó határ az a legkisebb $f_v$, amelynek tükre ($f_v+2f_\\mathrm{KF}$) még éppen a vágásnál van.\n- c) A sáv szélességét osztod egy FM-adás Carson-sávszélességével, és lefelé kerekítesz.",
+  "statement": "Egy $f_\\mathrm{KF}=1{,}6\\ \\mathrm{MHz}$-es középfrekvencián (KF) működő szuperheterodin vevő RF-szűrője (rádiófrekvenciás bemeneti szűrő) egy jó minőségű **aluláteresztő** szűrő $f_h=7\\ \\mathrm{MHz}$ vágási frekvenciával.\n\n- a) Milyen keveréssel/keverésekkel dolgozhat a vevőkészülék?\n- b) Mi lehetett a venni kívánt sáv $f_a$ alsó határa? És az $f_f$ felső határa?\n- c) Becsülje meg, hogy hány FM (frekvenciamodulált) adás férhet el egymás mellett a fent meghatározott sávban, ha az előírás szerint $\\Delta f=75\\ \\mathrm{kHz}$ a megengedett maximális frekvencialöket.\n\n:::lenyithato Feltevés a c) részhez\nMonó műsorszórás, a moduláló hangjel legnagyobb frekvenciája $f_m=15\\ \\mathrm{kHz}$. Az adások sávjai átfedés és védősáv nélkül követik egymást.\n:::",
+  "start": "Kezdd a szűrővel: melyik oldalon lévő tükröt tudja elnyomni egy aluláteresztő szűrő?\n\n- a) Ebből jön a keverés iránya.\n- b) A felső határnál azt nézd, meddig enged át a szűrő. Az alsó határ az a legkisebb $f_v$, amelynek a tükre még éppen a vágásnál van.\n- c) A sáv szélességét osztod egy FM-adás Carson-sávszélességével, és lefelé kerekítesz.",
   "steps": [
    {
     "id": "keveres",
@@ -3144,8 +3196,8 @@
   ],
   "ev": "2025",
   "origin": "2025.06.06/2 · 2025.06.06, 2. feladat (pontszám a lapon nincs)",
-  "statement": "A $f_v=3{,}8\\ \\mathrm{MHz}$-en sugárzott, retró számítógépekkel foglalkozó FM (frekvenciamodulált) sztereó rádióadás vételéhez a szuperheterodin vevőkészülék helyi oszcillátorát (LO, Local Oscillator) $f_\\mathrm{LO}=5{,}4\\ \\mathrm{MHz}$-re kell hangolni.\n\n- a) Milyen keveréssel/keverésekkel dolgozhat a vevőkészülék? (Adja meg a hozzájuk tartozó középfrekvenciát, KF-et is!)\n- b) Mi a venni kívánt adás tükörfrekvenciája/tükörfrekvenciái?\n- c) Adja meg, milyen frekvenciájú komponenseket tartalmaz az adó sztereó multiplex (MPX) jele, amikor a **jobb** oldali mikrofonba ($R$) épp egy telefonkészülék „2” nyomógombjának lenyomásakor keletkező DTMF-hangot (Dual-Tone Multi-Frequency, kéthangú nyomógombos jelzés) játszanak le, a bal mikrofon ($L$) néma. A lejátszott jel 697 Hz és 1336 Hz frekvenciájú szinuszjelek összege.\n\nAz MPX-jel felépítése: $M=L+R$ alapsávban, 19 kHz-es pilotjel, $S=L-R$ a 38 kHz-es segédvivőn elnyomott vivőjű kétoldalsávos (DSB-SC, Double Sideband Suppressed Carrier) modulációval.",
-  "start": "A keverő kimenetén a különbségi **és** az összegfrekvencia is megjelenik, a KF-szűrőt bármelyikre hangolhatták.\n\n- a) Az LO az adó **fölött** van, ezért alsó keverés kizárt. Számold ki mindkét lehetséges KF-et: $f_\\mathrm{LO}-f_v$ és $f_\\mathrm{LO}+f_v$.\n- b) Mindkét KF-hez keresd meg azt a másik bemenő frekvenciát, amely ugyanezzel az LO-val ugyanazt a KF-et adja.\n- c) $L=0$, $R$ = a két hang. Az $M$ alapsávban marad, a pilot mindig ott van, az $S$ minden összetevőből $38\\ \\mathrm{kHz}\\pm f$ lesz.",
+  "statement": "A $f_v=3{,}8\\ \\mathrm{MHz}$-en sugárzott, retró számítógépekkel foglalkozó FM (frekvenciamodulált) sztereó rádióadás vételéhez a szuperheterodin vevőkészülék helyi oszcillátorát (LO, Local Oscillator) $f_\\mathrm{LO}=5{,}4\\ \\mathrm{MHz}$-re kell hangolni.\n\n- a) Milyen keveréssel/keverésekkel dolgozhat a vevőkészülék? (Adja meg a hozzájuk tartozó középfrekvenciát, KF-et is!)\n- b) Mi a venni kívánt adás tükörfrekvenciája/tükörfrekvenciái?\n- c) Adja meg, milyen frekvenciájú komponenseket tartalmaz az adó sztereó multiplex (MPX) jele, amikor a **jobb** oldali mikrofonba ($R$) épp egy telefonkészülék „2” nyomógombjának lenyomásakor keletkező DTMF-hangot (Dual-Tone Multi-Frequency, kéthangú nyomógombos jelzés) játszanak le, a bal mikrofon ($L$) néma. A lejátszott jel 697 Hz és 1336 Hz frekvenciájú szinuszjelek összege.\n\n:::lenyithato Az MPX-jel felépítése\n$M=L+R$ alapsávban, 19 kHz-es pilotjel, $S=L-R$ a 38 kHz-es segédvivőn elnyomott vivőjű kétoldalsávos (DSB-SC, Double Sideband Suppressed Carrier) modulációval.\n:::",
+  "start": "Gondold végig, milyen frekvenciák jelennek meg a keverő kimenetén. A KF-szűrőt ezek közül hangolhatták valamelyikre.\n\n- a) Hasonlítsd össze az LO és az adó frekvenciáját: melyik keverés zárható ki? A megmaradó lehetőségekhez számold ki a KF-et.\n- b) Mindkét KF-hez keresd meg azt a másik bemenő frekvenciát, amely ugyanezzel az LO-val ugyanazt a KF-et adja.\n- c) $L=0$, $R$ = a két hang. Az $M$ alapsávban marad, a pilot mindig ott van, az $S$ minden összetevőből $38\\ \\mathrm{kHz}\\pm f$ lesz.",
   "steps": [
    {
     "id": "keveres",
@@ -3169,8 +3221,8 @@
        "why": "A keverő az összegfrekvenciát ($5{,}4+3{,}8$) is előállítja; ha a KF-szűrő arra van hangolva, az is működik. A kérdés az összes lehetőséget kéri."
       },
       {
-       "text": "Alsó vagy felső keveréssel",
-       "why": "Az alsó keverés kizárt, mert az LO az adó fölött van."
+       "text": "Alsó keveréssel vagy összegfrekvenciás keveréssel",
+       "why": "Az összegfrekvenciás keverés jó, de az alsó kizárt, mert az LO az adó **fölött** van. A megmaradó másik lehetőség a felső keverés."
       }
      ]
     },
@@ -3292,37 +3344,8 @@
     "explain": "**Képlet:** $f_{t,2}=f_\\mathrm{LO}+f_\\mathrm{KF,2}$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_\\mathrm{KF,2}\\mapsto9{,}2\\ \\mathrm{MHz}$. **Számolva:** $f_{t,2}=14{,}6\\ \\mathrm{MHz}$ (ellenőrzés: $14{,}6-5{,}4=9{,}2$)."
    },
    {
-    "id": "mpx",
-    "prompt": "c) Melyik az MPX-jel teljes komponenslistája ($L=0$, $R$ = 697 Hz + 1336 Hz)?",
-    "hints": [
-     "$M=L+R=R$ alapsávban; a pilot mindig ott van; az $S=L-R=-R$ a 38 kHz-es segédvivőt DSB-SC modulációval modulálja, a segédvivő maga nincs a jelben."
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "697; 1336 Hz; 19 kHz; 36 664; 37 303; 38 697; 39 336 Hz",
-       "correct": true
-      },
-      {
-       "text": "697; 1336 Hz; 19 kHz; 36 664; 37 303; 38 000; 38 697; 39 336 Hz",
-       "why": "A 38 kHz-es segédvivő **nincs** a jelben: DSB-SC, elnyomott vivőjű moduláció. A pilot (19 kHz) helyettesíti."
-      },
-      {
-       "text": "19 kHz; 36 664; 37 303; 38 697; 39 336 Hz",
-       "why": "Az $M=L+R$ nem nulla: $L=0$ mellett $M=R$, tehát a 697 és 1336 Hz alapsávban is megjelenik."
-      },
-      {
-       "text": "697; 1336 Hz; 36 664; 37 303; 38 697; 39 336 Hz",
-       "why": "A 19 kHz-es pilotjel minden sztereó adásban jelen van, ebből állítja elő a vevő a 38 kHz-es segédvivőt."
-      }
-     ]
-    },
-    "explain": "**Képlet:** $M:\\ f$, pilot: $19\\ \\mathrm{kHz}$, $S:\\ 38\\ \\mathrm{kHz}\\pm f$\n\n**Behelyettesítés:** $f\\mapsto697\\ \\mathrm{Hz}$ és $1336\\ \\mathrm{Hz}$\n\n**Számolva:** $38\\,000\\pm697=37\\,303;\\ 38\\,697\\ \\mathrm{Hz}$, $38\\,000\\pm1336=36\\,664;\\ 39\\,336\\ \\mathrm{Hz}$. Az $S=-R$ előjele a frekvenciákon nem változtat."
-   },
-   {
     "id": "s_also",
-    "prompt": "c) Mekkora a $S$-sáv legalsó komponensének frekvenciája?",
+    "prompt": "c) Az $R$ jel a 697 és az 1336 Hz-es hang összege, $L=0$. Mekkora a 38 kHz-es segédvivő körüli $S$-sáv legalsó összetevőjének frekvenciája?",
     "hints": [
      "$38\\ \\mathrm{kHz}-f$, a nagyobbik hanggal.",
      "$38\\,000-1336$"
@@ -3352,6 +3375,35 @@
      }
     ],
     "explain": "**Képlet:** $f_{S,\\min}=f_\\mathrm{seg}-f_2$\n\n**Behelyettesítés:** $f_\\mathrm{seg}\\mapsto38\\ \\mathrm{kHz}$, $f_2\\mapsto1336\\ \\mathrm{Hz}$\n\n**Számolva:** $36\\,664\\ \\mathrm{Hz}$. Az $S$-sáv a $23\\ldots53\\ \\mathrm{kHz}$-es tartományon belül marad."
+   },
+   {
+    "id": "mpx",
+    "prompt": "c) Melyik az MPX-jel teljes komponenslistája ($L=0$, $R$ = 697 Hz + 1336 Hz)?",
+    "hints": [
+     "$M=L+R=R$ alapsávban; a pilot mindig ott van; az $S=L-R=-R$ a 38 kHz-es segédvivőt DSB-SC modulációval modulálja, a segédvivő maga nincs a jelben."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "697; 1336 Hz; 19 kHz; 36 664; 37 303; 38 697; 39 336 Hz",
+       "correct": true
+      },
+      {
+       "text": "697; 1336 Hz; 19 kHz; 36 664; 37 303; 38 000; 38 697; 39 336 Hz",
+       "why": "A 38 kHz-es segédvivő **nincs** a jelben: DSB-SC, elnyomott vivőjű moduláció. A pilot (19 kHz) helyettesíti."
+      },
+      {
+       "text": "19 kHz; 36 664; 37 303; 38 697; 39 336 Hz",
+       "why": "Az $M=L+R$ nem nulla: $L=0$ mellett $M=R$, tehát a 697 és 1336 Hz alapsávban is megjelenik."
+      },
+      {
+       "text": "697; 1336 Hz; 36 664; 37 303; 38 697; 39 336 Hz",
+       "why": "A 19 kHz-es pilotjel minden sztereó adásban jelen van, ebből állítja elő a vevő a 38 kHz-es segédvivőt."
+      }
+     ]
+    },
+    "explain": "**Képlet:** $M:\\ f$, pilot: $19\\ \\mathrm{kHz}$, $S:\\ 38\\ \\mathrm{kHz}\\pm f$\n\n**Behelyettesítés:** $f\\mapsto697\\ \\mathrm{Hz}$ és $1336\\ \\mathrm{Hz}$\n\n**Számolva:** $38\\,000\\pm697=37\\,303;\\ 38\\,697\\ \\mathrm{Hz}$, $38\\,000\\pm1336=36\\,664;\\ 39\\,336\\ \\mathrm{Hz}$. Az $S=-R$ előjele a frekvenciákon nem változtat."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | felső keverés (KF = 1,6 MHz) vagy összegfrekvenciás keverés (KF = 9,2 MHz); alsó nem lehet |\n| b) | KF = 1,6 MHz: $f_t=7{,}0$ MHz; KF = 9,2 MHz: $f_t=14{,}6$ MHz |\n| c) | $M$: 697, 1336 Hz; pilot 19 kHz; $S$: 36 664, 37 303, 38 697, 39 336 Hz |\n\n**Csapdák:** a 38 kHz-es segédvivő nincs a jelben (DSB-SC), a pilot mindig ott van; $L=0$ mellett $M=R\\ne0$; összegfrekvenciás KF-nél a tükör nem $f_v+2f_\\mathrm{KF}$.",
@@ -3379,14 +3431,14 @@
   "ev": "2026",
   "origin": "2026 2. vizsga/5 · 2026, 2. vizsga, 5. feladat (3 alpont)",
   "statement": "Egy szuperheterodin vevő blokkvázlata: antenna → RF-szűrő (rádiófrekvenciás szűrő) → RF-erősítő → keverő (← helyi oszcillátor, LO, Local Oscillator; közös hangolás az RF-szűrővel) → KF-erősítő és -szűrő (középfrekvenciás, angolul IF, Intermediate Frequency) → demodulátor → hangfrekvenciás erősítő (Audio Amplifier) → hangszóró. A vett CCIR-sávú (CCIR: a nemzetközi rádiószabványokat kidolgozó testület; 87,5–108 MHz-es ultrarövidhullámú, URH) FM-állomás vivőfrekvenciája $f_v=105{,}3\\ \\mathrm{MHz}$ (MR3-Bartók Rádió).\n\n- a) Mekkora minimális sávszélességgel kell rendelkeznie a hangfrekvenciás erősítőnek?\n- b) Milyen frekvencia környékén működik a KF-erősítő és -szűrő, ha felső keverést alkalmazunk és a középfrekvencia $f_\\mathrm{KF}=10{,}7\\ \\mathrm{MHz}$?\n- c) Körülbelül milyen sávszélességű a KF-erősítő és -szűrő ugyanekkor?\n\n:::lenyithato Adatok (CCIR FM-műsorszórás)\nhangsáv 30 Hz–15 kHz; maximális frekvencialöket $\\Delta f=75\\ \\mathrm{kHz}$; sztereó adásnál a moduláló jel a multiplex (MPX) jel, $f_m=53\\ \\mathrm{kHz}$-ig.\n:::",
-  "start": "Kövesd végig a jelet a blokkvázlaton, és minden fokozatnál kérdezd meg: milyen jel megy itt át?\n\n- a) A hangerősítő a demodulátor után van, a hangszórót hajtja: csak a hangsávot kell átvinnie.\n- b) A KF-fokozat **mindig** a középfrekvencián dolgozik, a keverés iránya csak az LO helyét dönti el.\n- c) A KF-szűrőnek egyetlen adás teljes FM-spektrumát kell átengednie: Carson-szabály.",
+  "start": "Kövesd végig a jelet a blokkvázlaton, és minden fokozatnál kérdezd meg: milyen jel megy itt át?\n\n- a) Milyen jel van már a demodulátor után, és mire van szüksége a hangszórónak?\n- b) Mi a keverő feladata: hová teszi át a vett adót?\n- c) A KF-szűrőnek egyetlen adás teljes FM-spektrumát kell átengednie: Carson-szabály.",
   "steps": [
    {
     "id": "hang",
     "prompt": "a) Mekkora minimális sávszélesség kell a hangfrekvenciás erősítőnek?",
     "hints": [
      "A demodulátor után már csak a hang van, a hangerősítő a hangszórót hajtja.",
-     "Az FM-műsorszórás (CCIR) hangsávja $30\\ \\mathrm{Hz}\\ldots15\\ \\mathrm{kHz}$."
+     "A hangsáv adatát a lenyitható adatoknál találod."
     ],
     "answer": {
      "kind": "choice",
@@ -3413,7 +3465,7 @@
    },
    {
     "id": "kf",
-    "prompt": "b) Milyen frekvencia környékén működik a KF-erősítő és -szűrő, ha felső keverést alkalmazunk és a középfrekvencia $f_\\mathrm{KF}=10{,}7\\ \\mathrm{MHz}$?",
+    "prompt": "b) Milyen frekvencia környékén működik a KF-erősítő és -szűrő?",
     "hints": [
      "Mit állít elő a keverő a KF-szűrő számára, akármelyik adót vesszük?"
     ],
@@ -3421,7 +3473,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$10{,}7\\ \\mathrm{MHz}$ körül, a középfrekvencián",
+       "text": "$10{,}7\\ \\mathrm{MHz}$ körül",
        "correct": true
       },
       {
@@ -3507,7 +3559,7 @@
  },
  {
   "id": "ik-v26-a5",
-  "title": "Szögmodulált jel „+9”-cel: FM, vivő, kezdőfázis, fázislöket",
+  "title": "Szögmodulált jel „+9”-cel: moduláció, vivő, kezdőfázis, fázislöket",
   "unit": "u05-analog",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -3537,16 +3589,16 @@
        "why": "PM-nél maga a bemenet, $\\cos(3\\pi t+2)$ állna a fázisban. Itt $\\sin$ van: ez a bemenet integrálja, tehát FM."
       },
       {
-       "text": "AM, mert az amplitúdó 5 V helyett 3 V-tal változik",
-       "why": "A modulált jel amplitúdója állandó (5 V), a moduláló jel a koszinusz **argumentumában** van: szögmoduláció."
+       "text": "FM, mert a modulált jel amplitúdója állandó (5 V)",
+       "why": "Az állandó amplitúdó csak annyit mutat, hogy szögmodulációról van szó. PM-nél is állandó, ezért nem dönt a kettő között."
       },
       {
-       "text": "PM, mert a $+9$ fázistolás a modulációra utal",
-       "why": "A $+9$ a vivő állandó kezdőfázisa, nem a modulációtól függ. Az FM/PM döntés a $\\sin$ tagból jön."
+       "text": "FM, mert a fázisban a $+9$ állandó tag is ott van",
+       "why": "A $+9$ a vivő állandó kezdőfázisa, nem a modulációtól függ. A döntés a $\\sin$ tagból jön."
       }
      ]
     },
-    "explain": "A fázisban $5\\sin(3\\pi t+2)$ áll, ez a $3\\cos(3\\pi t+2)$ bemenet **integráljával** arányos: **FM**. A pillanatnyi frekvencia eltérése $7{,}5\\cos(3\\pi t+2)\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz/V}\\cdot s_m(t)$. A „miért” nélkül az a) nem ér pontot."
+    "explain": "A fázisban $5\\sin(3\\pi t+2)$ áll, ez a $3\\cos(3\\pi t+2)$ bemenet **integráljával** arányos: **FM**. A pillanatnyi frekvencia eltérése $7{,}5\\cos(3\\pi t+2)\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz/V}\\cdot s_m(t)$."
    },
    {
     "id": "fv",
@@ -3576,7 +3628,7 @@
        "value": 1000,
        "unit": "kHz"
       },
-      "msg": "Elmaradt a $2\\pi$-vel osztás: $f_v=1000\\pi/(2\\pi)$."
+      "msg": "Csak $\\pi$-vel osztottál. $f_v=1000\\pi/(2\\pi)$, a 2-vel is osztani kell."
      },
      {
       "when": {
@@ -3652,7 +3704,7 @@
        "value": 3,
        "unit": "kHz"
       },
-      "msg": "Elmaradt a $\\pi$: $f_m=3\\pi/(2\\pi)=1{,}5$. (A 3 a bemenet amplitúdója is.)"
+      "msg": "Csak $\\pi$-vel osztottál. $f_m=3\\pi/(2\\pi)$, a 2-vel is osztani kell. (A 3 a bemenet amplitúdója is.)"
      },
      {
       "when": {
@@ -3750,7 +3802,7 @@
  },
  {
   "id": "ik-v26-a6",
-  "title": "PM műholdas vétel: 12 GHz, első KF 950 MHz",
+  "title": "Műholdas vétel: 12 GHz, első KF 950 MHz",
   "unit": "u05-analog",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -3760,7 +3812,7 @@
   ],
   "ev": "2024",
   "origin": "2024.06.21/7 · 2024.06.21 (2024 tavasz, 3. vizsga), 7. feladat (5 pont); ugyanez 2 sorban: 2025.01.09, 1. feladat (hallgatói füzetmásolat; ott az a) és e) egy alpont, a számok azonosak)",
-  "statement": "Adott egy modulált jel időfüggvénye: $s_\\mathrm{out}(t)=5\\cdot\\cos(2\\pi F_ct+\\varphi_c+m(t))$, ahol $m(t)$ a moduláló jel, $F_c=12\\ \\mathrm{GHz}$. Tételezzük fel, hogy ez egy műholdról kibocsátott, földi állomáson vett (downlink) jel.\n\n- a) Adja meg a moduláció típusát!\n- b) Adja meg a modulált jel $B$ gyakorlati sávszélességét, ha a frekvencialöket $\\Delta f=9\\ \\mathrm{MHz}$, a moduláló jel sávszélessége $f_m=7\\ \\mathrm{MHz}$!\n- c) Milyen keverést választana, hogy az első középfrekvenciát (KF) elérjük ($f_\\mathrm{KF}=950\\ \\mathrm{MHz}$), ha tudjuk, hogy a lekeverni kívánt sáv **felett** egy lokátorsáv (radar) van, **alatta** viszont üres a frekvenciatartomány?\n- d) A c) pontnak megfelelően adja meg az első KF, a helyi oszcillátor (LO, Local Oscillator) $f_\\mathrm{LO}$ és a tükörfrekvencia $f_t$ értékét! (Az eredeti feladat ábrát is kér: itt a frekvenciák sorrendjét kérdezzük.)\n- e) Miért érdemes az a) pontban megnevezett modulációt választani (előnyök és hátrányok)?",
+  "statement": "Adott egy modulált jel időfüggvénye: $s_\\mathrm{out}(t)=5\\cdot\\cos(2\\pi F_ct+\\varphi_c+m(t))$, ahol $m(t)$ a moduláló jel, $F_c=12\\ \\mathrm{GHz}$. Tételezzük fel, hogy ez egy műholdról kibocsátott, földi állomáson vett (downlink) jel.\n\n- a) Adja meg a moduláció típusát!\n- b) Adja meg a modulált jel $B$ gyakorlati sávszélességét, ha a frekvencialöket $\\Delta f=9\\ \\mathrm{MHz}$, a moduláló jel sávszélessége $f_m=7\\ \\mathrm{MHz}$!\n- c) Milyen keverést választana, hogy az első középfrekvenciát (KF) elérjük ($f_\\mathrm{KF}=950\\ \\mathrm{MHz}$), ha tudjuk, hogy a lekeverni kívánt sáv **felett** egy lokátorsáv (radar) van, **alatta** viszont üres a frekvenciatartomány?\n- d) A c) pontnak megfelelően adja meg az első KF, a helyi oszcillátor (LO, Local Oscillator) $f_\\mathrm{LO}$ és a tükörfrekvencia $f_t$ értékét!\n- e) Miért érdemes az a) pontban megnevezett modulációt választani (előnyök és hátrányok)?",
   "start": "Először a jelalakból döntsd el a modulációt (amplitúdó állandó, a fázisban mi áll?), aztán Carson.\n\n- c) A tükröt a keverő után már semmi nem választja le, ezért olyan helyre kell tenni, ahol **nincs** jel. Hol van üres tartomány?\n- d) Ebből a keverés iránya, majd $f_\\mathrm{LO}$ és $f_t$ egy-egy KF-nyi lépéssel.\n- e) Gondolj a műhold teljesítményerősítőjére és a gyenge downlinkre.",
   "steps": [
    {
@@ -3848,7 +3900,7 @@
       },
       {
        "text": "Felső keverést: a lokátorsávban nincs érdemi adás",
-       "why": "Ez a 2025.01.09-i füzetmegoldás hibája. A radar nagyon **erős** adó, a tükre egyenesen a KF-re kerülne. A tükröt az üres tartományba kell tenni."
+       "why": "A radar nagyon **erős** adó, és felső keverésnél a tükör a lokátorsávba esne, a jele egyenesen a KF-re kerülne. A tükröt az üres tartományba kell tenni."
       },
       {
        "text": "Mindegy, a KF-szűrő a tükröt is elnyomja",
@@ -3882,7 +3934,7 @@
        "value": 12.95,
        "unit": "GHz"
       },
-      "msg": "Ez a felső keveréses LO (a füzetmegoldás hibája). Alsó keverést választottunk: $12-0{,}95$."
+      "msg": "Ez a felső keveréses LO. Alsó keverést választottunk: $12-0{,}95$."
      },
      {
       "when": {
@@ -3915,7 +3967,7 @@
        "value": 13.9,
        "unit": "GHz"
       },
-      "msg": "Ez a felső keveréses tükör (a füzetmegoldás hibája) – éppen a lokátorsávba esne. Alsó keverésnél: $12-1{,}9$."
+      "msg": "Ez a felső keveréses tükör, éppen a lokátorsávba esne. Alsó keverésnél: $12-1{,}9$."
      },
      {
       "when": {
@@ -3930,28 +3982,28 @@
    },
    {
     "id": "abra",
-    "prompt": "d) (Az ábra helyett) Milyen sorrendben következnek a frekvenciatengelyen alulról felfelé?",
+    "prompt": "d) Milyen sorrendben következnek a frekvenciatengelyen alulról felfelé?",
     "hints": [
-     "KF 0,95 GHz, tükör 10,1 GHz, LO 11,05 GHz, jel 12 GHz; a lokátorsáv a jel fölött."
+     "Írd egymás mellé a KF, a kiszámolt LO, a kiszámolt tükör és a jel frekvenciáját GHz-ben."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "KF (0,95) < tükör (10,1) < LO (11,05) < jel (12) < lokátorsáv",
+       "text": "KF < tükör < LO < jel < lokátorsáv",
        "correct": true
       },
       {
-       "text": "KF (0,95) < LO (11,05) < tükör (10,1) < jel (12) < lokátorsáv",
+       "text": "KF < LO < tükör < jel < lokátorsáv",
        "why": "Alsó keverésnél a tükör az LO **alatt** van, a jel tükörképe az LO-ra: $10{,}1<11{,}05<12$."
       },
       {
-       "text": "KF (0,95) < jel (12) < LO (12,95) < lokátorsáv, benne a tükör (13,9)",
+       "text": "KF < jel < LO < lokátorsáv, benne a tükör",
        "why": "Ez a felső keverés képe: a tükör a lokátorsávba esik. Éppen ezt kerüljük alsó keveréssel."
       },
       {
-       "text": "tükör (0,95) < LO (11,05) < jel (12) < lokátorsáv",
-       "why": "A 0,95 GHz a KF, nem a tükör. A tükör a jeltől két KF-nyire, 10,1 GHz-en van."
+       "text": "tükör < KF < LO < jel < lokátorsáv",
+       "why": "A KF csak 0,95 GHz, ennél a tükör jóval feljebb van: a jeltől két KF-nyire, 10,1 GHz-en."
       }
      ]
     },
@@ -3961,7 +4013,7 @@
     "id": "elony",
     "prompt": "e) Melyik a szögmoduláció (PM) fő előnye a műholdas downlinken?",
     "hints": [
-     "A műhold teljesítményerősítője (TWTA, Travelling-Wave Tube Amplifier) telítésben a leghatékonyabb."
+     "Milyen a PM-jel burkolója, és mit jelent ez a műhold teljesítményerősítőjének?"
     ],
     "answer": {
      "kind": "choice",
@@ -4000,7 +4052,7 @@
  },
  {
   "id": "ik-v26-a7",
-  "title": "Modulált jel az oszcilloszkópon (2-FSK)",
+  "title": "Modulált jel az oszcilloszkópon",
   "unit": "u05-analog",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -4010,8 +4062,8 @@
   ],
   "ev": "2025",
   "origin": "2025.06.13/1 · 2025.06.13, 1. feladat (pontszám a fotón nem látszik); a képet a fotóról pixelpontosan mértük le (8 + 36 + 8 = 52 periódus; az átirat „37–38”-as becslése téves)",
-  "statement": "Egy digitális átviteli rendszer egy közbenső analóg pontján oszcilloszkóppal mérik a jelet. Vízszintes felbontás: $T_\\mathrm{div}=1{,}666\\ \\mathrm{ms/osztás}$ ($=1/600\\ \\mathrm{s}$), függőleges felbontás: $0{,}5\\ \\mathrm{V/osztás}$. A képernyő 20 vízszintes osztás.\n\n**A kép leírása** (a fotóról lemérve): a jel szinuszos, csúcsértéke végig $\\pm4$ osztás; a fázis a váltásoknál folytonos (nincs ugrás); a váltások osztásvonalra esnek.\n\n| szakasz | osztás | periódusok száma |\n|---|---|---|\n| 1. (ritka) | 0–4 | 8 |\n| 2. (sűrű) | 4–16 | 36 |\n| 3. (ritka) | 16–20 | 8 |\n\n- a) Milyen modulációról lehet szó? Adja meg a vivő frekvenciáját is!\n- b) Van-e a jelnek frekvencialökete? Ha igen, határozza meg, ha nincs, indokolja meg, miért nincs!\n- c) Van-e a jelnek fázislökete? Ha igen, határozza meg, ha nincs, indokolja meg, miért nincs!\n- d) Mekkora lehetett az $R_s$ szimbólumsebesség?\n- e) Adjon jó becslést a modulált jel $B$ gyakorlati sávszélességére!\n\n**Feltevések** (a kép önmagában nem dönti el): a legrövidebb állandó frekvenciájú szakasz pontosan egy szimbólum; a fázislökethez és a sávszélességhez a moduláló bitjel alapharmonikusával számolunk, $f_m=R_s/2$ (a 0101… sorozat).",
-  "start": "Olvasd le szakaszonként: hány periódus esik hány osztásra, és az osztásokat váltsd át időre ($1{,}666\\ \\mathrm{ms}$/osztás). Frekvencia = periódusszám / idő.\n\n- a) Állandó amplitúdó, két frekvencia, folytonos fázis, digitális rendszer: milyen billentyűzés? A vivő a két frekvencia átlaga.\n- b) A löket a két frekvencia különbségének fele.\n- d) A legrövidebb állandó szakasz egy szimbólum (feltevés), a középső ennek a háromszorosa.\n- c) és e) $f_m=R_s/2$-vel: $\\Phi_D=\\Delta f/f_m$, Carson.",
+  "statement": "Egy digitális átviteli rendszer egy közbenső analóg pontján oszcilloszkóppal mérik a jelet. Vízszintes felbontás: $T_\\mathrm{div}=1{,}666\\ \\mathrm{ms/osztás}$ ($=1/600\\ \\mathrm{s}$), függőleges felbontás: $0{,}5\\ \\mathrm{V/osztás}$. A képernyő 20 vízszintes osztás.\n\n:::lenyithato A kép leírása\nA jel szinuszos, csúcsértéke végig $\\pm4$ osztás. A fázis a váltásoknál folytonos (nincs ugrás), a váltások osztásvonalra esnek.\n\n| szakasz | osztás | periódusok száma |\n|---|---|---|\n| 1. (ritka) | 0–4 | 8 |\n| 2. (sűrű) | 4–16 | 36 |\n| 3. (ritka) | 16–20 | 8 |\n:::\n\n- a) Milyen modulációról lehet szó? Adja meg a vivő frekvenciáját is!\n- b) Van-e a jelnek frekvencialökete? Ha igen, határozza meg, ha nincs, indokolja meg, miért nincs!\n- c) Van-e a jelnek fázislökete? Ha igen, határozza meg, ha nincs, indokolja meg, miért nincs!\n- d) Mekkora lehetett az $R_s$ szimbólumsebesség?\n- e) Adjon jó becslést a modulált jel $B$ gyakorlati sávszélességére!\n\n:::lenyithato Feltevések\nA kép önmagában nem dönti el, ezért: a legrövidebb állandó frekvenciájú szakasz pontosan egy szimbólum. A fázislökethez és a sávszélességhez a moduláló bitjel alapharmonikusával számolunk, $f_m=R_s/2$ (a 0101… sorozat).\n:::",
+  "start": "Olvasd le szakaszonként: hány periódus esik hány osztásra, és az osztásokat váltsd át időre ($1{,}666\\ \\mathrm{ms}$/osztás). Frekvencia = periódusszám / idő.\n\n- a) Állandó amplitúdó, két frekvencia, folytonos fázis, digitális rendszer: milyen billentyűzés? A vivő a két frekvencia átlaga.\n- b) A löket a két frekvencia különbségének fele.\n- d) A szimbólumidőt a legrövidebb állandó szakaszból kapod (feltevés).\n- c) és e) $f_m=R_s/2$-vel: $\\Phi_D=\\Delta f/f_m$, Carson.",
   "steps": [
    {
     "id": "f0",
@@ -4050,7 +4102,7 @@
        "value": 4800,
        "unit": "Hz"
       },
-      "msg": "Egy osztás 1,666 ms, nem 1/4 ennyi. $8/(4\\cdot1{,}666\\ \\mathrm{ms})$."
+      "msg": "Egyetlen osztás idejével osztottál. A 8 periódus 4 osztásra esik: $8/(4\\cdot1{,}666\\ \\mathrm{ms})$."
      }
     ],
     "explain": "**Képlet:** $f_0=\\dfrac{N_0}{t_0}$\n\n**Behelyettesítés:** $N_0\\mapsto8$, $t_0\\mapsto4\\cdot1{,}666\\ \\mathrm{ms}=6{,}664\\ \\mathrm{ms}$\n\n**Számolva:** $f_0\\approx1200\\ \\mathrm{Hz}$."
@@ -4179,55 +4231,67 @@
        "unit": "Hz"
       },
       "msg": "Ez a teljes különbség. A löket a vivőtől mért eltérés: a különbség **fele**."
-     },
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "nem",
-        "n",
-        "no",
-        "nincs",
-        "nem alkalmas",
-        "nem lehet",
-        "hamis",
-        "nem létezik"
-       ],
-       "display": "nem"
-      },
-      "msg": "Van löket: FSK-nál a frekvencia a vivő körül $\\pm\\Delta f$-fel billen."
      }
     ],
     "explain": "**Képlet:** $\\Delta f=\\dfrac{|f_1-f_0|}{2}$. **Behelyettesítés:** $f_1\\mapsto1800\\ \\mathrm{Hz}$, $f_0\\mapsto1200\\ \\mathrm{Hz}$. **Számolva:** **van**, $\\Delta f=300\\ \\mathrm{Hz}$."
    },
    {
     "id": "ts",
-    "prompt": "d) Miért 4 osztás (6,66 ms) a szimbólumidő?",
+    "prompt": "d) A feltevés szerint a legrövidebb állandó szakasz egy szimbólum. Milyen bitsor látszik a képen, ha a ritka szakasz a 0, a sűrű az 1?",
     "hints": [
-     "Nézd meg a három szakasz hosszát: 4, 12, 4 osztás."
+     "Hasonlítsd össze a három szakasz hosszát: 4, 12 és 4 osztás.",
+     "Hány 4 osztásos szimbólum fér a sűrű szakaszba?"
     ],
     "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "A legrövidebb állandó szakasz 4 osztás, a 12-es ennek háromszorosa",
-       "correct": true
-      },
-      {
-       "text": "A leghosszabb állandó szakasz (12 osztás) az egy szimbólum",
-       "why": "Akkor a két szélső szakasz csak harmad szimbólum lenne. A középső 12 osztás inkább három egyforma szimbólum egymás után."
-      },
-      {
-       "text": "Egy periódus egy szimbólum ($T_s=1/f_0$)",
-       "why": "Egy szimbólum alatt sok vivőperiódus van (itt 8, illetve 12). A szimbólum az állandó frekvenciájú szakasz."
-      },
-      {
-       "text": "A teljes képernyő (20 osztás) egy szimbólum",
-       "why": "A képen három frekvenciaváltás nélküli szakasz van, egy szimbólum nem válthat frekvenciát közben."
-      }
+     "kind": "term",
+     "accept": [
+      "01110",
+      "0 1 1 1 0"
+     ],
+     "display": "01110",
+     "choices": [
+      "01110",
+      "010",
+      "0110",
+      "10001"
      ]
     },
-    "explain": "A legrövidebb állandó frekvenciájú szakasz 4 osztás: $T_s=4\\cdot1{,}666=6{,}66\\ \\mathrm{ms}$, a bitsor **0 1 1 1 0**. (A képből szigorúan csak $T_s\\le4$ osztás következik; 300 vagy 600 Bd is lehetne egyforma szomszédos bitekkel, ezért ez feltevés – a legegyszerűbb, a képet teljesen magyarázó érték.)"
+    "mistakes": [
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "010",
+        "0 1 0"
+       ],
+       "display": "010"
+      },
+      "msg": "A sűrű szakasz háromszor olyan hosszú, mint a ritka, ezért nem egyetlen szimbólum."
+     },
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "0110",
+        "0 1 1 0"
+       ],
+       "display": "0110"
+      },
+      "msg": "A sűrű szakasz 12 osztás, egy szimbólum 4 osztás. Ez nem kettő, hanem három szimbólum."
+     },
+     {
+      "when": {
+       "kind": "term",
+       "accept": [
+        "10001",
+        "1 0 0 0 1"
+       ],
+       "display": "10001"
+      },
+      "msg": "Felcserélted a két bitet: a sűrű szakasz az 1, és az van középen."
+     }
+    ],
+    "explain": "A legrövidebb állandó szakasz 4 osztás, ez egy szimbólum: $T_s=4\\cdot1{,}666=6{,}66\\ \\mathrm{ms}$. A sűrű szakasz 12 osztás, vagyis három egyforma szimbólum, így a bitsor **01110**.\n\nA képből szigorúan csak $T_s\\le4$ osztás következik, mert egyforma szomszédos biteknél nincs váltás. Ezért kell a feltevés."
    },
    {
     "id": "rs",
@@ -4272,7 +4336,7 @@
    },
    {
     "id": "phid",
-    "prompt": "c) Van-e fázislöket? Ha igen, mekkora ($f_m=R_s/2$-vel)?",
+    "prompt": "c) Mekkora a fázislöket ($f_m=R_s/2$-vel)?",
     "hints": [
      "Az FSK digitális FM: a fázis a frekvenciaeltérés integrálja, tehát van fázislöket.",
      "$\\Phi_D=\\Delta f/f_m$, $f_m=R_s/2=75\\ \\mathrm{Hz}$",
@@ -4285,23 +4349,6 @@
      "tol": 0.005
     },
     "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "nem",
-        "n",
-        "no",
-        "nincs",
-        "nem alkalmas",
-        "nem lehet",
-        "hamis",
-        "nem létezik"
-       ],
-       "display": "nem"
-      },
-      "msg": "Van: az FSK digitális FM, a fázis a frekvenciaeltérés integrálja. Fázis**ugrás** nincs, de fázis**löket** van."
-     },
      {
       "when": {
        "kind": "number",
@@ -4341,7 +4388,7 @@
        "value": 900,
        "unit": "Hz"
       },
-      "msg": "Ez $f_m=R_s$ konvencióval jönne ki ($2(300+150)$). A feltevés $f_m=R_s/2=75\\ \\mathrm{Hz}$ – vizsgán írd le, mivel számoltál."
+      "msg": "Ez $f_m=R_s$ konvencióval jönne ki ($2(300+150)$). A feltevés $f_m=R_s/2=75\\ \\mathrm{Hz}$."
      },
      {
       "when": {
@@ -4589,8 +4636,8 @@
   ],
   "ev": "2025",
   "origin": "2025.01.09/5 · 2025.01.09, 5. feladat (hallgatói füzetmásolat, a füzet megoldása mindhárom részben hibás); a bevezető mondatból kimaradt távolság (75 km) a b)–c) alapján betoldva, a „mérőberendezés” bizonytalan olvasat",
-  "statement": "Antennával utazva a Kossuth rádió AM-DSB (amplitúdómodulált, kétoldalsávos, vivős) jelét veszi. Azt tapasztalja, hogy az adótoronytól távolodva $r_0=75\\ \\mathrm{km}$-re van az adótoronyból kisugárzott térerősség **utolsó** maximuma.\n\n- a) Az adótoronytól milyen távol van a térerősség ezt megelőző $r_1$ maximuma?\n- b) Hányszorosa az előző feladatrészben kiszámolt távolságban a vett jel teljesítménye a 75 km-en vett teljesítménynek?\n- c) Az autóban lévő mérőberendezés szerint 0,04 mV a vett jel csúcsértéke az adótól 75 km-re. Feltételezve, hogy a modulációs mélység $m=100\\ \\%$, mekkora az oldalsávok amplitúdója?\n\n:::lenyithato Feltevés\na tárgy kétutas (sík föld feletti) modellje, tökéletes földreflexióval ($\\Gamma=-1$): $E_r/E_0=2\\left|\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}\\right|$, ahol $E_0\\sim1/r$ a szabadtéri térerősség; „maximum” = az $E_r/E_0$ tényező maximuma.\n:::",
-  "start": "A kétutas modellben a maximumok **nem egyenközűek**: ahol a szinusz argumentuma $\\pi/2,\\ 3\\pi/2,\\ 5\\pi/2,\\ldots$ Mivel az argumentum $1/r$-rel arányos, a maximumok helye $r_k=r_0/(2k+1)$.\n\n- a) Az utolsó (legtávolabbi) maximum $k=0$, az azt megelőző (közelebbi) $k=1$.\n- b) Mindkét helyen $E_r=2E_0$, a különbséget csak $E_0\\sim1/r$ adja, és $P\\sim E^2$.\n- c) AM: a csúcs $A(1+m)$, egy oldalsáv $mA/2$.",
+  "statement": "Antennával utazva a Kossuth rádió AM-DSB (amplitúdómodulált, kétoldalsávos, vivős) jelét veszi. Azt tapasztalja, hogy az adótoronytól távolodva $r_0=75\\ \\mathrm{km}$-re van az adótoronyból kisugárzott térerősség **utolsó** maximuma.\n\n- a) Az adótoronytól milyen távol van a térerősség ezt megelőző $r_1$ maximuma?\n- b) Hányszorosa az előző feladatrészben kiszámolt távolságban a vett jel teljesítménye a 75 km-en vett teljesítménynek?\n- c) Az autóban lévő mérőberendezés szerint 0,04 mV a vett jel csúcsértéke az adótól 75 km-re. Feltételezve, hogy a modulációs mélység $m=100\\ \\%$, mekkora az oldalsávok amplitúdója?\n\n:::lenyithato Feltevés\na tárgy kétutas (sík föld feletti) modellje, tökéletes földreflexióval ($\\Gamma=-1$): $E_r/E_0=2\\left|\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}\\right|$, ahol $h_T$ és $h_R$ az adó- és a vevőantenna magassága, $\\lambda$ a hullámhossz, $E_0\\sim1/r$ a szabadtéri térerősség; „maximum” = az $E_r/E_0$ tényező maximuma.\n:::",
+  "start": "A kétutas modellben ott van maximum, ahol a szinusz abszolút értéke 1. Az argumentum $1/r$-rel arányos, ebből írd fel a maximumok helyét.\n\n- a) Az utolsó (legtávolabbi) maximumnál az argumentum $\\pi/2$. Mekkora az argumentum a következő, közelebbi maximumnál?\n- b) Mindkét helyen $E_r=2E_0$, a különbséget csak $E_0\\sim1/r$ adja, és $P\\sim E^2$.\n- c) AM: a csúcs $A(1+m)$, egy oldalsáv $mA/2$.",
   "steps": [
    {
     "id": "hely",
@@ -4608,7 +4655,7 @@
       },
       {
        "text": "Egyenközűen, $\\lambda/2$ távolságonként",
-       "why": "Ez a füzetmegoldás hibája (277,78 m-es lépés a 540 kHz-ből). A szinusz argumentuma $1/r$-rel arányos, ezért a maximumok nem egyenközűek."
+       "why": "A szinusz argumentuma $1/r$-rel arányos, ezért a maximumok nem egyenközűek: az adótól távolodva egyre ritkábbak."
       },
       {
        "text": "$r_k=r_0/(k+1)$: 75, 37,5, 25, … km",
@@ -4641,7 +4688,7 @@
        "value": 74.722,
        "unit": "km"
       },
-      "msg": "Ez a füzetmegoldás: $75\\ \\mathrm{km}-\\lambda/2$. A kétutas maximumok nem egyenközűek: $r_1=r_0/3$."
+      "msg": "Ez $75\\ \\mathrm{km}-\\lambda/2$. A kétutas maximumok nem egyenközűek: $r_1=r_0/3$."
      },
      {
       "when": {
@@ -4699,7 +4746,7 @@
        "value": 1.0074,
        "unit": ""
       },
-      "msg": "Ez a füzetmegoldás hibás aránya ($75/74{,}72$ négyzete). A megelőző maximum 25 km-en van, nem 277 m-rel közelebb."
+      "msg": "Ez $75/74{,}72$ négyzete. A megelőző maximum 25 km-en van, nem 277 m-rel közelebb."
      },
      {
       "when": {
@@ -4765,7 +4812,7 @@
        "value": 0.013333,
        "unit": "mV"
       },
-      "msg": "Ez a füzetmegoldás: $A_\\mathrm{max}=A+A_\\mathrm{os}$-ből $0{,}04/3$. Hibás: a csúcsban **mindkét** oldalsáv hozzáadódik, $A_\\mathrm{max}=A+2A_\\mathrm{os}$."
+      "msg": "Ez az $A_\\mathrm{max}=A+A_\\mathrm{os}$-ből $0{,}04/3$. A csúcsban viszont **mindkét** oldalsáv hozzáadódik, $A_\\mathrm{max}=A+2A_\\mathrm{os}$."
      },
      {
       "when": {
@@ -4913,8 +4960,37 @@
     "explain": "**Képlet:** $f_a=f_v-f_m$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$\n\n**Számolva:** alsó $240-30=210\\ \\mathrm{kHz}$, felső $f_v+f_m=270\\ \\mathrm{kHz}$.\n\n| frekvencia | amplitúdó |\n|---|---|\n| 210 kHz | 1,5 V |\n| 240 kHz | 3 V |\n| 270 kHz | 1,5 V |"
    },
    {
+    "id": "idoegyseg",
+    "prompt": "b) Az időfüggvénybe a frekvenciákat kHz-ben írjuk be ($f_m=30$, $f_v=240$). Milyen egységben kell az időt behelyettesíteni?",
+    "hints": [
+     "A frekvenciák kHz-ben szerepelnek. Mivel szorozva lesz a kHz dimenzió nélküli?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ms-ban",
+       "correct": true
+      },
+      {
+       "text": "s-ban",
+       "why": "Másodpercben a frekvenciát Hz-ben kellene írni ($2\\pi\\cdot240\\,000\\,t$). A kHz-es számokhoz ms tartozik."
+      },
+      {
+       "text": "µs-ban",
+       "why": "A µs a MHz párja. $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
+      },
+      {
+       "text": "Mindegy, a koszinusz radiánban számol",
+       "why": "Az argumentum radián, de csak akkor jön ki helyesen, ha $f\\cdot t$ dimenzió nélküli. kHz mellett ehhez ms kell."
+      }
+     ]
+    },
+    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért a kHz-ben írt frekvenciák mellett $t$ ms-ban értendő."
+   },
+   {
     "id": "st",
-    "prompt": "b) Írd fel az időfüggvényt számokkal, $t$-t **ms-ban** véve! (pl. `(a + b*cos(c*pi*t))*cos(d*pi*t)`)",
+    "prompt": "b) Írd fel az időfüggvényt számokkal, $t$-t **ms-ban** véve! Az alakja $(a+b\\cos c\\pi t)\\cos d\\pi t$.",
     "hints": [
      "$s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$",
      "kHz-ben: $f_m=30$, $f_v=240$; $U=U_m=3$."
@@ -4958,35 +5034,6 @@
      }
     ],
     "explain": "**Képlet:** $s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$\n\n**Behelyettesítés:** $U,U_m\\mapsto3\\ \\mathrm{V}$, $f_m\\mapsto30$, $f_v\\mapsto240$ (kHz)\n\n**Számolva:** $s(t)=[3+3\\cos(60\\pi t)]\\cos(480\\pi t)\\ \\mathrm{V}$"
-   },
-   {
-    "id": "idoegyseg",
-    "prompt": "b) Milyen egységben kell az időt behelyettesíteni az előző képletbe?",
-    "hints": [
-     "A frekvenciák kHz-ben szerepelnek. Mivel szorozva lesz a kHz dimenzió nélküli?"
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "ms-ban",
-       "correct": true
-      },
-      {
-       "text": "s-ban",
-       "why": "Másodpercben a frekvenciát Hz-ben kellene írni ($2\\pi\\cdot240\\,000\\,t$). A kHz-es számokhoz ms tartozik."
-      },
-      {
-       "text": "µs-ban",
-       "why": "A µs a MHz párja. $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
-      },
-      {
-       "text": "Mindegy, a koszinusz radiánban számol",
-       "why": "Az argumentum radián, de csak akkor jön ki helyesen, ha $f\\cdot t$ dimenzió nélküli. kHz mellett ehhez ms kell."
-      }
-     ]
-    },
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért a kHz-ben írt frekvenciák mellett $t$ ms-ban értendő."
    },
    {
     "id": "periodusok",
@@ -5134,7 +5181,7 @@
       "msg": "Ez már $U_m/2$, az oldalsáv amplitúdója. Itt a teljes kilengés kell."
      }
     ],
-    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}25$, $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_m=0{,}5\\ \\mathrm{V}$. A burkoló $2\\pm0{,}5$, azaz 1,5…2,5 V között leng."
+    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}25$, $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_m=0{,}5\\ \\mathrm{V}$."
    },
    {
     "id": "oldal_a",
@@ -5158,7 +5205,7 @@
       "msg": "Ez $U_m$. A spektrumban két oldalsáv van, mindkettő $U_m/2$."
      }
     ],
-    "explain": "**Képlet:** $A_\\mathrm{oldal}=U_m/2$\n\n**Behelyettesítés:** $U_m\\mapsto0{,}5\\ \\mathrm{V}$\n\n**Számolva:** $0{,}25\\ \\mathrm{V}$ a 60 és a 100 kHz-es vonalon, a vivő 80 kHz-en 2 V."
+    "explain": "**Képlet:** $A_\\mathrm{oldal}=U_m/2$\n\n**Behelyettesítés:** $U_m\\mapsto0{,}5\\ \\mathrm{V}$\n\n**Számolva:** $0{,}25\\ \\mathrm{V}$ mindkét oldalsávban, a vivő 80 kHz-en 2 V."
    },
    {
     "id": "f_also",
@@ -5331,7 +5378,7 @@
   ],
   "origin": "TK 5.5 · Tankönyv 5. fejezet, 5. feladat · ALL-IN 20., 23–24. oldal, ai2016_01_05_5, ai2016_06_07_1",
   "statement": "Egy AM-DSB jel spektrumán a vivő 100 kHz-en 3 dBV, a két oldalsáv 80 és 120 kHz-en $-9$ dBV (effektív értékek).\n\n- a) Írja fel a jel időfüggvényét!\n- b) Mekkora a modulációs mélység?\n- c) Hogyan aránylik az oldalsávok teljesítménye a jel összteljesítményéhez?\n- d) Milyen demodulátorral állítható vissza a moduláló jel?",
-  "start": "A dBV **effektív** értéket ad 1 V-hoz viszonyítva, feszültségről lévén szó $20\\lg$-gal. Az időfüggvényben viszont amplitúdó (csúcsérték) áll, ezért a visszafordítás után még $\\sqrt2$-vel szorozni kell.\n\n- Előbb a vivő amplitúdója, aztán az oldalsávé; az oldalsáv a burkoló kilengésének **fele**.\n- Az oldalsávok helyéből jön $f_m$, az amplitúdókból $m$.\n- c)-hez a vonalak teljesítményét kell összeadni; d)-hez nézd meg, nullát ér-e a burkoló.",
+  "start": "Előbb tisztázd, mit jelent a dBV: mihez viszonyít, és milyen értéket (effektívet vagy csúcsot). Az időfüggvényben amplitúdó (csúcsérték) áll, ezért figyelj az átváltásra.\n\n- Előbb a vivő amplitúdója, aztán az oldalsávé; az oldalsáv a burkoló kilengésének **fele**.\n- Az oldalsávok helyéből jön $f_m$, az amplitúdókból $m$.\n- c)-hez a vonalak teljesítményét kell összeadni; d)-hez nézd meg, nullát ér-e a burkoló.",
   "steps": [
    {
     "id": "dbv",
@@ -5360,7 +5407,10 @@
       }
      ]
     },
-    "explain": "A dBV feszültségszint 1 V-hoz: $20\\lg(U_\\mathrm{eff}/1\\ \\mathrm{V})$. Visszafelé $U_\\mathrm{eff}=10^{L/20}$ V, és szinusznál $\\hat U=\\sqrt2\\,U_\\mathrm{eff}$."
+    "explain": "A dBV feszültségszint 1 V-hoz: $20\\lg(U_\\mathrm{eff}/1\\ \\mathrm{V})$. Visszafelé $U_\\mathrm{eff}=10^{L/20}$ V, és szinusznál $\\hat U=\\sqrt2\\,U_\\mathrm{eff}$.",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "u",
@@ -5537,7 +5587,7 @@
       "msg": "Csak egy oldalsávot vettél. Mindkettő viszi az információt: $2\\cdot0{,}125=0{,}25\\ \\mathrm{W}$."
      }
     ],
-    "explain": "**Képlet:** $\\eta=\\dfrac{m^2}{C^2+m^2}$\n\n**Behelyettesítés:** $m\\mapsto0{,}5$, $C\\mapsto1{,}414$ (szinusz: $C=\\sqrt2$)\n\n**Számolva:** $\\dfrac{0{,}25}{2+0{,}25}=1/9\\approx11\\,\\%$. A teljesítmény kilenctizede a vivőben „ül”, ami nem visz információt.\n\nEz az oldalsávok és a teljes teljesítmény aránya: $\\dfrac{P_\\mathrm{oldal}}{P}=\\dfrac{2\\cdot A_\\mathrm{oldal}^2/2}{U^2/2+2\\cdot A_\\mathrm{oldal}^2/2}$, $m$-mel és a csúcstényezővel kifejezve."
+    "explain": "**Képlet:** $\\eta=\\dfrac{2A_\\mathrm{oldal}^2}{U^2+2A_\\mathrm{oldal}^2}$\n\n**Behelyettesítés:** $A_\\mathrm{oldal}\\mapsto0{,}5\\ \\mathrm{V}$, $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $\\eta=\\dfrac{0{,}5}{4+0{,}5}=\\dfrac19\\approx0{,}111$, azaz kb. 11 %\n\nVonalanként $A^2/2$ a teljesítmény (1 Ω-on), az $1/2$ a hányadosból kiesik. Ugyanez a modulációs mélységgel és a moduláló jel csúcstényezőjével ($C=\\sqrt2$): $\\eta=\\dfrac{m^2}{C^2+m^2}$. A teljesítmény 8/9 része a vivőben van, ami nem visz információt."
    },
    {
     "id": "demod",
@@ -5590,7 +5640,7 @@
    "ik-am"
   ],
   "origin": "TK 5.6 · Tankönyv 5. fejezet, 6. feladat · ALL-IN 49–51., 86–87. oldal, ai2016_01_12_4 (és 5-ösöm 5–6. oldal)",
-  "statement": "AM-DSB moduláció oszcilloszkópon. A képernyőn (mindkét csatornán 2 V/osztás, 100 µs/osztás) az egyik csatornán egy szinusz, a másikon egy AM-jel látható. Mérések: Pk-Pk(1) = 12,00 V, Pk-Pk(2) = 4,00 V, Freq(2) = 2,500 kHz. A moduláló jel egy periódusa 4 osztás, a modulált jelen egy osztáson belül 5 csúcs van. (A képről: a modulált jel burkolója 6 V és 2 V között mozog.)\n\n- a) Melyik a moduláló és melyik a modulált jel?\n- b) Mekkora a modulációs mélység?\n- c) Mekkora az átlagteljesítmény?\n- d) Mekkora a vivő és a moduláló jel frekvenciája?\n- e) Milyen demodulátor használható?",
+  "statement": "AM-DSB moduláció oszcilloszkópon. A képernyőn (mindkét csatornán 2 V/osztás, 100 µs/osztás) az egyik csatornán egy szinusz, a másikon egy AM-jel látható. Mérések: Pk-Pk(1) = 12,00 V, Pk-Pk(2) = 4,00 V, Freq(2) = 2,500 kHz. A moduláló jel egy periódusa 4 osztás, a modulált jelen egy osztáson belül 5 csúcs van.\n\n:::lenyithato A kép leírása\nA modulált jel burkolója 6 V és 2 V között mozog.\n:::\n\n- a) Melyik a moduláló és melyik a modulált jel?\n- b) Mekkora a modulációs mélység?\n- c) Mekkora az átlagteljesítmény?\n- d) Mekkora a vivő és a moduláló jel frekvenciája?\n- e) Milyen demodulátor használható?",
   "start": "Itt nincs képlet a kezedben, mindent a képernyőről olvasol le. A modulált jel burkolójának **legnagyobb és legkisebb** értékéből jön a középérték ($U$) és a kilengés ($U_m$): $U=(u_{\\max}+u_{\\min})/2$, $U_m=(u_{\\max}-u_{\\min})/2$.\n\n- A Pk-Pk a csúcstól csúcsig érték, a csúcsérték ennek a fele.\n- A teljesítményhez a három spektrumvonal kell.\n- A frekvenciákhoz a periódusidőket az időalapból (100 µs/osztás) számold.",
   "steps": [
    {
@@ -5733,32 +5783,8 @@
     "explain": "**Képlet:** $P=\\dfrac{U^2}{2}+2\\cdot\\dfrac{(U_m/2)^2}{2}$\n\n**Behelyettesítés:** $U\\mapsto4\\ \\mathrm{V}$, $U_m/2\\mapsto1\\ \\mathrm{V}$\n\n**Számolva:** $P=8+0{,}5+0{,}5=9\\ \\mathrm{W}$. Csúcstényező ellenőrzésnek: $6/\\sqrt9=2$."
    },
    {
-    "id": "fm",
-    "prompt": "d) Mekkora a moduláló jel frekvenciája?",
-    "hints": [
-     "Egy periódus 4 osztás, egy osztás 100 µs."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 2.5,
-     "unit": "kHz",
-     "tol": 0.005
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 10,
-       "unit": "kHz"
-      },
-      "msg": "Egy osztást vettél periódusnak. A moduláló periódusa 4 osztás: $400\\ \\mu\\mathrm{s}$."
-     }
-    ],
-    "explain": "**Képlet:** $f_m=1/T_m$\n\n**Behelyettesítés:** $T_m\\mapsto4\\cdot100\\ \\mathrm{\\mu s}=400\\ \\mathrm{\\mu s}$\n\n**Számolva:** $f_m=2{,}5\\ \\mathrm{kHz}$, egyezik a Freq(2) méréssel."
-   },
-   {
     "id": "fv",
-    "prompt": "d) Mekkora a vivőfrekvencia?",
+    "prompt": "d) A moduláló jel frekvenciája a műszer szerint 2,5 kHz (Freq(2)). Mekkora a vivőfrekvencia?",
     "hints": [
      "Egy osztáson (100 µs) belül 5 csúcs: ennyi vivőperiódus.",
      "$T_v=100\\ \\mu\\mathrm{s}/5$"
@@ -5793,7 +5819,8 @@
     "id": "demod",
     "prompt": "e) Milyen demodulátor használható?",
     "hints": [
-     "$m<1$? Ér-e nullát a burkoló?"
+     "$m<1$? Ér-e nullát a burkoló?",
+     "Az $RC$ tagnak ki kell simítania a vivőt (periódusa 20 µs), de követnie kell a moduláló jelet (periódusa 400 µs)."
     ],
     "answer": {
      "kind": "choice",
@@ -5844,7 +5871,7 @@
   ],
   "origin": "TK 5.7 · Tankönyv 5. fejezet, 7. feladat · ALL-IN 63–64. oldal, ai2014_12_22_2",
   "statement": "Az oszcilloszkópon AM-DSB jel látható (1 V/osztás, 20 µs/osztás). A műszer mérései: Avg(1) = 8 mV, RMS(1) = 1,500 V, Pk-Pk(1) = 5,91 V. A moduláló jel egy periódusa 2,5 osztás, ez alatt 5 vivőperiódus látható.\n\n- a) $f_c$, $f_m$ = ?\n- b) Mekkora a modulációs mélység?",
-  "start": "A frekvenciák a képernyőről jönnek (időalap × osztás). A modulációs mélységhez két ismeretlen kell, $U$ és $U_m$, ezért **két egyenlet**: a csúcsérték ($\\approx$ Pk-Pk/2) és a teljesítmény ($\\mathrm{RMS}^2$, 1 Ω-on), mindkettő felírható $U$-val és $U_m$-mel.\n\n- a) Előbb $T_m$, abból $f_m$; a vivő 5-ször gyorsabb.\n- b) $U+U_m\\approx3$, $P=U^2/2+U_m^2/4$; behelyettesítéssel egyismeretlenes egyenlet.",
+  "start": "A frekvenciák a képernyőről jönnek (időalap × osztás). A modulációs mélységhez két ismeretlen kell, $U$ és $U_m$, ezért **két egyenlet**: a csúcsérték ($\\approx$ Pk-Pk/2) és a teljesítmény ($\\mathrm{RMS}^2$, 1 Ω-on), mindkettő felírható $U$-val és $U_m$-mel.\n\n- a) Előbb $T_m$, abból $f_m$; a vivő 5-ször gyorsabb.\n- b) A teljesítményt a három spektrumvonalból írd fel, aztán az egyik ismeretlent fejezd ki a csúcsértékből.",
   "steps": [
    {
     "id": "fm",
@@ -5928,7 +5955,7 @@
    },
    {
     "id": "p_kepl",
-    "prompt": "b) Írd fel az AM-jel teljesítményét $U$-val és $U_m$-mel (1 Ω-on; írd `U`, `U_m`)!",
+    "prompt": "b) Írd fel az AM-jel teljesítményét $U$-val és $U_m$-mel (1 Ω-on)!",
     "hints": [
      "Vivő: $U^2/2$. Két oldalsáv, mindkettő $U_m/2$ amplitúdójú."
     ],
@@ -6065,7 +6092,7 @@
  },
  {
   "id": "ik-tk05-08",
-  "title": "Kéthangos AM, 30 %",
+  "title": "Kéthangos moduláló jel 900 kHz-en",
   "unit": "u05-analog",
   "tipus": "gyakorlo",
   "tema": [
@@ -6074,7 +6101,7 @@
   ],
   "origin": "TK 5.8 · Tankönyv 5. fejezet, 8. feladat · ALL-IN 110. oldal, aiD_5_6 (beugró)",
   "statement": "Adott $x(t)=0{,}1\\cos(2\\pi f_1t)+0{,}5\\cos(2\\pi f_2t)$ és $s(t)=A\\,(U_0+x(t))\\cos(2\\pi Ft)$, ahol $f_1=1$ kHz, $f_2=2$ kHz, $F=900$ kHz, $U_0=2$ V, $A=100$ V.\n\n- a) Milyen fajta a moduláció?\n- b) Mekkora a modulációs mélység?\n- c) Mely frekvenciákon nem nulla a teljesítmény?",
-  "start": "Nézd meg a szerkezetet: (állandó + moduláló jel) × koszinusz. Ez AM vivővel. Több hangnál a modulációs mélység $m=\\max|x(t)|/U_0$, vagyis azt kell megkeresni, mekkorára nő a két hang **összege** a legrosszabb pillanatban.\n\n- b) Mikor 1 mindkét koszinusz egyszerre?\n- c) Minden hang külön oldalsávpárt ad a vivő körül.",
+  "start": "Nézd meg a szerkezetet: mi szorozza a koszinuszt, és van-e benne állandó tag? Több hangnál a modulációs mélység $m=\\max|x(t)|/U_0$, vagyis azt kell megkeresni, mekkorára nő a két hang **összege** a legrosszabb pillanatban.\n\n- b) Mikor 1 mindkét koszinusz egyszerre?\n- c) Minden hang külön oldalsávpárt ad a vivő körül.",
   "steps": [
    {
     "id": "fajta",
@@ -6272,7 +6299,7 @@
   ],
   "origin": "TK 5.9 · Tankönyv 5. fejezet, 9. feladat · ALL-IN 111–112. oldal, aiD_5_17 (hivatalos megoldás)",
   "statement": "Egy illesztett lezárású AM-DSB modulátor kimenete $s(t)=A\\,[2+x(t)]\\cos(2\\pi Ft)$, a bemeneten $x(t)=0{,}1\\sin(2\\pi f_1t)+\\cos(2\\pi f_2t)$, a kimeneten $R$ ellenállás ($f_1=1$ kHz, $f_2=2$ kHz, $F=900$ kHz, $A=100$ V, $R=50\\ \\Omega$).\n\n- a) Mekkora a modulációs mélység?\n- b) Milyen frekvenciák jelennek meg a terhelésen, és mekkora a teljesítményük?\n- c) Mekkora az oldalsávok teljesítményének aránya az összteljesítményhez?\n- d) Mekkora a minimális és\n- e) a maximális pillanatnyi teljesítmény?",
-  "start": "A burkoló $100\\,[2+x(t)]$ V, középértéke 200 V. A mélységhez $\\max|x|$ kell, de vigyázz: itt egy **szinusz** és egy **koszinusz** adódik össze, nem $t=0$-ban van a szélsőérték. Keresd meg, mikor $-1$ mindkettő egyszerre.\n\n- b) Vonalanként $A^2/(2R)$, az oldalsáv amplitúdója a hang amplitúdójának fele (×100).\n- d), e) A hivatalos megoldás a **burkoló** szélső értékéből számol $u^2/R$-rel.",
+  "start": "A burkoló $100\\,[2+x(t)]$ V, középértéke 200 V. A mélységhez $\\max|x|$ kell, de vigyázz: itt egy **szinusz** és egy **koszinusz** adódik össze, nem $t=0$-ban van a szélsőérték. Keresd meg, mikor $-1$ mindkettő egyszerre.\n\n- b) Vonalanként $A^2/(2R)$, az oldalsáv amplitúdója a hang amplitúdójának fele (×100).\n- d), e) A **burkoló** szélső értékéből számolj $u^2/R$-rel.",
   "steps": [
    {
     "id": "xmax",
@@ -6493,7 +6520,7 @@
       "msg": "Pillanatnyi teljesítménynél nincs $/2$: $P=u^2/R$ (a $/2$ az átlagolásból jön)."
      }
     ],
-    "explain": "**Képlet:** $P_{\\min}=\\dfrac{u_{\\min}^2}{R}$, $u_{\\min}=A(2+x_{\\min})$\n\n**Behelyettesítés:** $u_{\\min}\\mapsto100\\cdot0{,}9=90\\ \\mathrm{V}$, $R\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P_{\\min}=8100/50=162\\ \\mathrm{W}$ (a hivatalos megoldás értelmezése: a burkolón mért pillanatnyi teljesítmény)."
+    "explain": "**Képlet:** $P_{\\min}=\\dfrac{u_{\\min}^2}{R}$, $u_{\\min}=A(2+x_{\\min})$\n\n**Behelyettesítés:** $u_{\\min}\\mapsto100\\cdot0{,}9=90\\ \\mathrm{V}$, $R\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P_{\\min}=8100/50=162\\ \\mathrm{W}$ (a burkolón mért pillanatnyi teljesítmény)."
    },
    {
     "id": "pmax",
@@ -6527,7 +6554,7 @@
       "msg": "Pillanatnyi teljesítménynél nincs $/2$: $P=u^2/R$."
      }
     ],
-    "explain": "**Képlet:** $P_{\\max}=\\dfrac{u_{\\max}^2}{R}$, $u_{\\max}=A(2+x_{\\max})$\n\n**Behelyettesítés:** $u_{\\max}\\mapsto300{,}1\\ \\mathrm{V}$, $R\\mapsto50\\ \\mathrm{\\Omega}$ (itt $x_{\\max}=1+0{,}1\\cdot0{,}025-2\\cdot0{,}025^2=1{,}00125$)\n\n**Számolva:** $P_{\\max}=300{,}1^2/50\\approx1801{,}5\\ \\mathrm{W}$ (a hivatalos becslés: $1800<P<1922$ W)."
+    "explain": "**Képlet:** $P_{\\max}=\\dfrac{u_{\\max}^2}{R}$, $u_{\\max}=A(2+x_{\\max})$\n\n**Behelyettesítés:** $u_{\\max}\\mapsto300{,}125\\ \\mathrm{V}$, $R\\mapsto50\\ \\mathrm{\\Omega}$ (itt $x_{\\max}=1+0{,}1\\cdot0{,}025-2\\cdot0{,}025^2=1{,}00125$)\n\n**Számolva:** $P_{\\max}=300{,}125^2/50\\approx1801{,}5\\ \\mathrm{W}$."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $m=1{,}1/2=55\\,\\%$ |\n| b) | 900 kHz: 400 W; 898, 902 kHz: 25 W; 899, 901 kHz: 0,25 W |\n| c) | $50{,}5/450{,}5=11{,}21\\,\\%$ |\n| d) | $90^2/50=162\\ \\mathrm{W}$ |\n| e) | $300{,}1^2/50\\approx1801{,}5\\ \\mathrm{W}$ |\n\n**Csapdák:** sin + cos összegénél a negatív és a pozitív szélsőérték nem egyforma (1,1 és 1,001); az 50 Ω-ot ne felejtsd; átlagteljesítmény $\\hat U^2/(2R)$, pillanatnyi $u^2/R$. A szó szerinti pillanatnyi teljesítmény minimuma 0 lenne (vivő-nullátmenet), a kérdés a burkolóra vonatkozik.",
@@ -6712,7 +6739,7 @@
     "id": "demod",
     "prompt": "c) Melyik blokksorrend ad egy egyszerű FM-demodulátort?",
     "hints": [
-     "Az amplitúdóingadozást előbb le kell vágni; a frekvenciaváltozásból deriválással lesz amplitúdóváltozás."
+     "Melyik művelet ad a frekvenciával arányos amplitúdót? És hol kell lennie a határolónak, hogy ezt az amplitúdóváltozást ne tüntesse el?"
     ],
     "answer": {
      "kind": "choice",
@@ -6761,7 +6788,7 @@
   ],
   "origin": "TK 5.11 · Tankönyv 5. fejezet, 11. feladat · ALL-IN 109–110., 112. oldal, aiD_5_5, aiD_5_18 (hivatalos)",
   "statement": "Egy FM rádióadóról tudjuk: ha a moduláló jel 1 V csúcsértékű, 1 ms periódusidejű szinusz, akkor a modulált jel amplitúdója 9 V, frekvencialökete 9 kHz.\n\n- a) Mekkora a fázislöket?\n- b) Mekkora a sávszélesség?\n- c) Hogyan változik a modulált jel teljesítménye, ha a moduláló jel teljesítménye kétszeresére nő?\n- d) És ha a frekvenciája duplázódik?\n- e) Milyen demodulátor használható?",
-  "start": "Szinuszos FM-nél $f_D=\\Phi_Df_m$, és FM-nél a frekvencialöket a moduláló **amplitúdójával** arányos (a frekvenciájától független). A sávszélességet Carson-szabállyal becsüld.\n\n- c), d) kulcsa: a szögmodulált jel **amplitúdója állandó**, a teljesítménye ezért nem függ a modulációtól. Ami változik, az a löket és a sávszélesség.\n- e) Bármelyik FM-demodulátor jó.",
+  "start": "Szinuszos FM-nél $f_D=\\Phi_Df_m$, és FM-nél a frekvencialöket a moduláló **amplitúdójával** arányos (a frekvenciájától független). A sávszélességet Carson-szabállyal becsüld.\n\n- c), d) Gondold végig, a modulált jel melyik jellemzőjétől függ a teljesítménye, és azt változtatja-e a moduláló jel.\n- e) Bármelyik FM-demodulátor jó.",
   "steps": [
    {
     "id": "phid",
@@ -6842,7 +6869,7 @@
       "msg": "A $2f_m$ a keskenysávú ($\\Phi_D\\ll1$) közelítés. Itt $\\Phi_D=9$, szélessávú FM."
      }
     ],
-    "explain": "**Képlet:** $B_v\\approx2(f_D+f_m)$\n\n**Behelyettesítés:** $f_D\\mapsto9\\ \\mathrm{kHz}$, $f_m\\mapsto1\\ \\mathrm{kHz}$\n\n**Számolva:** $B_v\\approx20\\ \\mathrm{kHz}$. A hivatalos megoldás pontosabb becslése $2(1+\\sqrt{\\Phi_D}+\\Phi_D)f_m=26\\ \\mathrm{kHz}$."
+    "explain": "**Képlet:** $B_v\\approx2(f_D+f_m)$\n\n**Behelyettesítés:** $f_D\\mapsto9\\ \\mathrm{kHz}$, $f_m\\mapsto1\\ \\mathrm{kHz}$\n\n**Számolva:** $B_v\\approx20\\ \\mathrm{kHz}$. Egy pontosabb becslés: $2(1+\\sqrt{\\Phi_D}+\\Phi_D)f_m=26\\ \\mathrm{kHz}$."
    },
    {
     "id": "p",
@@ -6939,8 +6966,37 @@
     "explain": "**Képlet:** $f_D'=\\sqrt2\\,f_D$\n\n**Behelyettesítés:** $f_D\\mapsto9\\ \\mathrm{kHz}$\n\n**Számolva:** $f_D'\\approx12{,}7\\ \\mathrm{kHz}$ (a teljesítmény közben 40,5 W marad)."
    },
    {
+    "id": "d",
+    "prompt": "d) A moduláló jel frekvenciája duplázódik (amplitúdója marad). Melyik igaz?",
+    "hints": [
+     "FM-nél $f_D\\sim$ moduláló amplitúdó; $\\Phi_D=f_D/f_m$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P$ marad, $f_D$ marad, $\\Phi_D$ felére csökken",
+       "correct": true
+      },
+      {
+       "text": "$P$ marad, $f_D$ duplázódik, $\\Phi_D$ marad",
+       "why": "Ez PM-re igaz. FM-nél a frekvencialöket a moduláló amplitúdójától függ, a frekvenciájától nem."
+      },
+      {
+       "text": "$P$ duplázódik, $f_D$ marad, $\\Phi_D$ felére csökken",
+       "why": "A szögmodulált jel teljesítménye a modulációtól független: $\\hat U^2/2$."
+      },
+      {
+       "text": "$P$ marad, $f_D$ felére csökken, $\\Phi_D$ marad",
+       "why": "FM-nél $f_D$ nem függ $f_m$-től; a fázislöket $f_D/f_m$, az csökken."
+      }
+     ]
+    },
+    "explain": "FM-nél $f_D$ csak a moduláló amplitúdótól függ, ezért marad 9 kHz, a teljesítmény pedig 40,5 W marad. A fázislöket $f_D/f_m$, a nevező kétszeres, ezért $\\Phi_D$ a felére csökken. A Carson-sáv $2(9+2)=22\\ \\mathrm{kHz}$-re nő."
+   },
+   {
     "id": "d_szam",
-    "prompt": "d) A moduláló jel frekvenciája duplázódik (2 kHz), az amplitúdója marad, így FM-nél $f_D=9$ kHz marad. Mekkora lesz a fázislöket ($\\Phi_D'$)?",
+    "prompt": "d) Mekkora a fázislöket ($\\Phi_D'$) a kétszeres, $f_m'=2$ kHz-es moduláló frekvenciánál?",
     "hints": [
      "$\\Phi_D'=\\dfrac{f_D}{f_m'}$"
     ],
@@ -6969,35 +7025,6 @@
      }
     ],
     "explain": "**Képlet:** $\\Phi_D'=\\dfrac{f_D}{f_m'}$\n\n**Behelyettesítés:** $f_D\\mapsto9\\ \\mathrm{kHz}$, $f_m'\\mapsto2\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Phi_D'=\\dfrac92=4{,}5\\ \\mathrm{rad}$, a felére csökken."
-   },
-   {
-    "id": "d",
-    "prompt": "d) A moduláló jel frekvenciája duplázódik (amplitúdója marad). Melyik igaz?",
-    "hints": [
-     "FM-nél $f_D\\sim$ moduláló amplitúdó; $\\Phi_D=f_D/f_m$."
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "$P$ marad, $f_D$ marad, $\\Phi_D$ felére csökken",
-       "correct": true
-      },
-      {
-       "text": "$P$ marad, $f_D$ duplázódik, $\\Phi_D$ marad",
-       "why": "Ez PM-re igaz. FM-nél a frekvencialöket a moduláló amplitúdójától függ, a frekvenciájától nem."
-      },
-      {
-       "text": "$P$ duplázódik, $f_D$ marad, $\\Phi_D$ felére csökken",
-       "why": "A szögmodulált jel teljesítménye a modulációtól független: $\\hat U^2/2$."
-      },
-      {
-       "text": "$P$ marad, $f_D$ felére csökken, $\\Phi_D$ marad",
-       "why": "FM-nél $f_D$ nem függ $f_m$-től; a fázislöket $f_D/f_m$, az csökken."
-      }
-     ]
-    },
-    "explain": "FM: $f_D=9\\ \\mathrm{kHz}$ marad, $\\Phi_D=9/2=4{,}5\\ \\mathrm{rad}$, a teljesítmény 40,5 W marad. A Carson-sáv $2(9+2)=22\\ \\mathrm{kHz}$-re nő."
    },
    {
     "id": "demod",
@@ -7052,7 +7079,7 @@
   ],
   "origin": "TK 5.12 · Tankönyv 5. fejezet, 12. feladat · ALL-IN 111. oldal, aiD_5_7 (javítással)",
   "statement": "A gitáros egyetlen húrját használja, amely 220 Hz-es alaphangon szól. A tremolókarral a hang magasságában 5,5 Hz-es szinuszos változást tud előidézni, másodpercenként ötször és félszer legfeljebb $\\pm10\\,\\%$-kal megváltoztatva a hangmagasságot.\n\n- a) Az alaphang milyen modulációjával állítható elő ez a hang?\n- b) Mekkora sávszélesség kell?\n- c) Milyen mintavételezést javasolna a felvételhez, figyelembe véve, hogy a húr sok felharmonikussal szól?",
-  "start": "Fordítsd le a zenei nyelvet modulációsra: a 220 Hz-es alaphang a **vivő**, az 5,5 Hz-es tremoló a **moduláló jel**, a $\\pm10\\,\\%$-os hangmagasság-eltérés a **frekvencialöket**.\n\n- b) Carson-szabály: $B_v\\approx2(f_D+f_m)$. Ne csak a szélső frekvenciák különbségét vedd!\n- c) A mintavételhez nem a 220 Hz körüli sáv számít, hanem a felharmonikusok, egészen a hallható tartomány tetejéig.",
+  "start": "Fordítsd le a zenei nyelvet modulációsra: a 220 Hz-es alaphang a **vivő**, az 5,5 Hz-es tremoló a **moduláló jel**. A hang melyik jellemzőjét változtatja a tremolókar, és legfeljebb mennyivel?\n\n- b) Carson-szabály: $B_v\\approx2(f_D+f_m)$. Ne csak a szélső frekvenciák különbségét vedd!\n- c) A mintavételhez nem a 220 Hz körüli sáv számít, hanem a felharmonikusok, egészen a hallható tartomány tetejéig.",
   "steps": [
    {
     "id": "fajta",
@@ -7136,7 +7163,7 @@
        "value": 44,
        "unit": "Hz"
       },
-      "msg": "Ez a gyűjtemény hibás válasza: $242-198=44$ Hz csak $2f_D$. A moduláló frekvencia is kell: $2(22+5{,}5)$."
+      "msg": "Ez a két szélső frekvencia különbsége: $242-198=44$ Hz csak $2f_D$. A moduláló frekvencia is kell: $2(22+5{,}5)$."
      },
      {
       "when": {
@@ -7416,7 +7443,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Csak B (közelítőleg)",
+       "text": "Csak B",
        "correct": true
       },
       {
@@ -7458,7 +7485,7 @@
   ],
   "origin": "TK 5.14 · Tankönyv 5. fejezet, 14. feladat · ALL-IN 111. oldal, aiD_5_9 (4.4.) (beugró, saját megoldás)",
   "statement": "Mely állítások igazak a $10\\,m(t)\\cos(2000\\pi t+40)$ modulált jelre, ha $m(t)$ 300 Hz és 3,4 kHz között tartalmaz komponenseket, és $|m(t)|\\le0{,}6$ V?\n\n- A) Burkolódetektorral demodulálható.\n- B) A modulált jel sávszélessége 3,1 kHz.\n- C) A vivő frekvenciája 2000 Hz.\n- D) A fázislökete pontosan 40 rad.",
-  "start": "Először azonosítsd a moduláció fajtáját: a koszinuszt **csak** $m(t)$ szorozza, egyenszint nélkül. Ebből következik a demodulátor kérdése.\n\n- A sávszélességhez: kétoldalsávos AM-nél a sáv a moduláló **legnagyobb** frekvenciájának kétszerese.\n- A vivőfrekvenciát az argumentumból ($2\\pi f_v t$) olvasd ki.\n- A $+40$ az argumentumban állandó: nézd meg, változik-e az időben.",
+  "start": "Először azonosítsd a moduláció fajtáját: mi szorozza a koszinuszt, van-e mellette egyenszint, és mi áll az argumentumban? Ebből következik a demodulátor kérdése.\n\n- A sávszélességhez: nézd meg, hány oldalsáv van, és milyen messze nyúlnak a vivőtől.\n- A vivőfrekvenciát az argumentumból ($2\\pi f_v t$) olvasd ki.\n- A $+40$-nél nézd meg, változik-e az időben.",
   "steps": [
    {
     "id": "fajta",
@@ -7491,7 +7518,7 @@
    },
    {
     "id": "a_all",
-    "prompt": "A) Igaz vagy hamis: burkolódetektorral demodulálható? (igaz/hamis)",
+    "prompt": "A) Demodulálható-e ez a jel burkolódetektorral?",
     "hints": [
      "A burkolódetektor $|m(t)|$-t adná vissza. Egyezik ez $m(t)$-vel, ha $m$ előjelet vált?"
     ],
@@ -7529,11 +7556,11 @@
       "msg": "DSB-SC-nél a burkoló $|m(t)|$, ami előjelváltáskor eltér $m(t)$-től. Koherens (szorzós) demodulátor kell."
      }
     ],
-    "explain": "Hamis. A burkolódetektor $|m(t)|$-t adná, ami $m(t)$ negatív szakaszain hibás. Vivő nélküli AM-hez koherens demodulátor kell (vivőszinkronnal)."
+    "explain": "Nem, az A) állítás hamis. A burkolódetektor $|m(t)|$-t adná, ami $m(t)$ negatív szakaszain hibás. Vivő nélküli AM-hez koherens demodulátor kell (vivőszinkronnal)."
    },
    {
     "id": "bv",
-    "prompt": "B) Mekkora valójában a modulált jel sávszélessége?",
+    "prompt": "B) Mekkora a modulált jel sávszélessége?",
     "hints": [
      "DSB: $B=2f_{\\max}$",
      "$f_{\\max}=3{,}4\\ \\mathrm{kHz}$"
@@ -7574,7 +7601,7 @@
    },
    {
     "id": "fv",
-    "prompt": "C) Mekkora valójában a vivő frekvenciája?",
+    "prompt": "C) Mekkora a vivő frekvenciája?",
     "hints": [
      "$2\\pi f_v=2000\\pi$"
     ],
@@ -7631,31 +7658,7 @@
       }
      ]
     },
-    "explain": "A $+40$ (rad) időben állandó kezdőfázis: a moduláló jel nem változtat rajta, ezért nincs fázismoduláció, a D) állítás hamis."
-   },
-   {
-    "id": "osszes",
-    "prompt": "Összesen hány állítás igaz a négy közül?",
-    "hints": [
-     "Az előző lépésekben mind a négyet megvizsgáltad."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 0,
-     "unit": "",
-     "tol": 0.001
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 1,
-       "unit": ""
-      },
-      "msg": "Nézd meg újra: A) $|m|\\ne m$, B) 6,8 kHz, C) 1000 Hz, D) kezdőfázis. Mind hamis."
-     }
-    ],
-    "explain": "Egyik állítás sem igaz: A) koherens demodulátor kell, B) 6,8 kHz, C) 1000 Hz, D) a 40 állandó kezdőfázis."
+    "explain": "A $+40$ (rad) időben állandó kezdőfázis: a moduláló jel nem változtat rajta, ezért nincs fázismoduláció, a D) állítás hamis. Így a négy állítás közül egyik sem igaz."
    }
   ],
   "summary": "| állítás | igaz? | miért |\n|---|---|---|\n| A) burkolódetektor | hamis | DSB-SC, a burkoló $|m(t)|$ |\n| B) 3,1 kHz | hamis | $2\\cdot3{,}4=6{,}8\\ \\mathrm{kHz}$ |\n| C) 2000 Hz | hamis | $f_v=1000\\ \\mathrm{Hz}$ |\n| D) 40 rad löket | hamis | állandó kezdőfázis |\n\n**Csapdák:** a $2000\\pi$ körfrekvencia; DSB sávja $2f_{\\max}$, nem a moduláló sávja; vivő nélküli AM-hez koherens demodulátor kell.",
@@ -7844,7 +7847,7 @@
     "id": "eloallitas",
     "prompt": "b) Hogyan állítható elő az LSB jel?",
     "hints": [
-     "Előbb állíts elő kétoldalsávos, vivő nélküli jelet, aztán szabadulj meg a fölösleges oldalsávtól.",
+     "Induláskor állíts elő kétoldalsávos, vivő nélküli jelet. Melyik része fölösleges az LSB-hez?",
      "Gondolj arra is, milyen közel van egymáshoz a két oldalsáv 5 kHz-nél."
     ],
     "answer": {
@@ -7855,8 +7858,8 @@
        "correct": true
       },
       {
-       "text": "Szorzó (DSB-SC), utána aluláteresztő szűrő az alapsáv kiszűrésére",
-       "why": "Az aluláteresztő a demodulátorba való. Itt a két oldalsáv közül kell az egyiket eltávolítani, ehhez a 5 kHz körüli sávszűrő kell."
+       "text": "Szorzó (DSB-SC), utána meredek sávszűrő az alsó oldalsáv levágására",
+       "why": "Így a **felső** oldalsáv maradna meg, az az USB. LSB-hez a felsőt kell levágni."
       },
       {
        "text": "Teljes AM (vivővel), utána burkolódetektor",
@@ -7912,7 +7915,7 @@
  },
  {
   "id": "ik-tk05-17",
-  "title": "Milyen moduláció? 250 kHz, 18 kHz-es sáv",
+  "title": "Milyen moduláció? Löketek, vivő és sávszélesség",
   "unit": "u05-analog",
   "tipus": "gyakorlo",
   "tema": [
@@ -8179,11 +8182,11 @@
   ],
   "origin": "TK 5.18 · Tankönyv 5. fejezet, 18. feladat · TMIT P.4.3, 2021. márc. 8-i gyakorlat, 5-ösöm 3. oldal (5o_03_2)",
   "statement": "AM-DSB modulátor, 60 kHz-es vivő, 10 kHz-es szinuszos moduláló jel, $m=20\\%$, a modulált jel csúcsértéke 1,8 V.\n\n- a) Rajzolja fel léptékhelyesen a jel legalább 200 µs-os szakaszát!\n- b) Adja meg az időfüggvényt, a spektrális komponenseket és a moduláló jel amplitúdóját!\n- c) Hogyan demodulálná? Adja meg a blokkvázlatot és a demodulátor specifikációját!",
-  "start": "Írd fel az AM-DSB alakot: $s(t)=[U_v+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$, $U_m=mU_v$. A kulcs: az 1,8 V a **jel csúcsértéke**, vagyis a burkoló maximuma, nem a vivő amplitúdója.\n\n- b) Először $U_v$, abból $U_m$, aztán a három spektrumvonal ($f_v$ és $f_v\\pm f_m$).\n- a) A rajzhoz a periódusidők kellenek: hány moduláló és hány vivőperiódus fér 200 µs-ba.\n- c) Döntsd el $m$ alapján, jó-e a burkolódemodulátor, és add meg az RC két korlátját.",
+  "start": "Írd fel az AM-DSB alakot: $s(t)=[U_v+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$, $U_m=mU_v$. A kulcs: döntsd el, a burkoló melyik pontjához tartozik az 1,8 V-os csúcsérték.\n\n- b) Először $U_v$, abból $U_m$, aztán a három spektrumvonal ($f_v$ és $f_v\\pm f_m$).\n- a) A rajzhoz a periódusidők kellenek: hány moduláló és hány vivőperiódus fér 200 µs-ba.\n- c) Döntsd el $m$ alapján, jó-e a burkolódemodulátor, és add meg az RC két korlátját.",
   "steps": [
    {
     "id": "csucs",
-    "prompt": "Mit jelent az 1,8 V-os csúcsérték a modell jeleivel?",
+    "prompt": "Mit jelent az 1,8 V-os csúcsérték? ($U_v$ a vivő amplitúdója, $U_m$ a burkoló kilengése, $m$ a modulációs mélység.)",
     "hints": [
      "A burkoló $U_v-U_m$ és $U_v+U_m$ között ingadozik. Hol éri el a jel a legnagyobb értékét?"
     ],
@@ -8208,7 +8211,10 @@
       }
      ]
     },
-    "explain": "A burkoló maximuma $U_v+U_m=U_v(1+m)$, és ott a vivő is eléri az 1-et, ezért ez a jel csúcsértéke."
+    "explain": "A burkoló maximuma $U_v+U_m=U_v(1+m)$, és ott a vivő is eléri az 1-et, ezért ez a jel csúcsértéke.",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "uv",
@@ -8357,7 +8363,7 @@
       "msg": "Ennyi **moduláló** periódus fér el ($T_m=100\\ \\mathrm{\\mu s}$). A vivőé $T_v=16{,}7\\ \\mathrm{\\mu s}$."
      }
     ],
-    "explain": "**Képlet:** $N=\\dfrac{T}{T_v}=T\\,f_v$\n\n**Behelyettesítés:** $T\\mapsto200\\ \\mathrm{\\mu s}$, $T_v\\mapsto16{,}67\\ \\mathrm{\\mu s}$, $f_v\\mapsto60\\ \\mathrm{kHz}$\n\n**Számolva:** $T_v=1/f_v=16{,}7\\ \\mathrm{\\mu s}$, $N=200/16{,}7=12$\n\nA rajzon 2 moduláló és 12 vivőperiódus van, a burkoló 1,2 V és 1,8 V között ingadozik. (A gyűjtemény kézi rajzán kevesebb vivőperiódus látszik, helyesen 12.)"
+    "explain": "**Képlet:** $N=\\dfrac{T}{T_v}=T\\,f_v$\n\n**Behelyettesítés:** $T\\mapsto200\\ \\mathrm{\\mu s}$, $T_v\\mapsto16{,}67\\ \\mathrm{\\mu s}$, $f_v\\mapsto60\\ \\mathrm{kHz}$\n\n**Számolva:** $T_v=1/f_v=16{,}7\\ \\mathrm{\\mu s}$, $N=200/16{,}7=12$\n\nA rajzon 2 moduláló és 12 vivőperiódus van, a burkoló 1,2 V és 1,8 V között ingadozik."
    },
    {
     "id": "demod",
@@ -8390,7 +8396,7 @@
    },
    {
     "id": "rc",
-    "prompt": "c) $T_v\\ll RC\\ll T_m$. Mekkora a két határ mértani közepe (javasolt RC)?",
+    "prompt": "c) Az $RC$ időállandóra $T_v\\ll RC\\ll T_m$ teljesüljön ($T_v$ a vivő, $T_m$ a moduláló jel periódusideje). Mekkora a két határ mértani közepe, vagyis a javasolt $RC$?",
     "hints": [
      "$T_v=16{,}7\\ \\mathrm{\\mu s}$, $T_m=100\\ \\mathrm{\\mu s}$",
      "$RC\\approx\\sqrt{16{,}7\\cdot100}\\ \\mathrm{\\mu s}$"
@@ -8695,7 +8701,7 @@
   ],
   "origin": "TK 5.20 · Tankönyv 5. fejezet, 20. feladat · 5-ösöm 4…5. oldal (5o_04_1), ALL-IN 70…72. oldal, oktatói elemzés",
   "statement": "Az oszcilloszkóp képernyőjén (Agilent, CH1 5 V/osztás, CH2 2 V/osztás, 100 µs/osztás) felül egy moduláló szinusz, alatta egy állandó amplitúdójú, változó sűrűségű jel látható. Mérések: Freq(1) = 50 kHz, Pk-Pk(1) = 14,8 V, Freq(2) = 2,500 kHz. A képről: a moduláló egyik félperiódusa (200 µs) alatt kb. 8 ritka, a másik alatt kb. 12 sűrű vivőperiódus.\n\n- a) Azt gyanítjuk, hogy ez nem lehet AM-DSB jel. Mik az érvek?\n- b) Nem lehet AM-SSB/SC sem. Mik az érvek?\n- c) Tételezze fel, hogy FM-jelről van szó! Mekkora lehet a frekvencialökete? (Másik változat: határozza meg a fázislöketét!)\n- d) Hogyan demodulálná? Rajzolja fel a blokkvázlatot!\n- e) Becsülje meg a sávszélességet!\n- f) Mekkora a csúcstényező?",
-  "start": "Először a jel **alakjáról** dönts: mi változik (amplitúdó vagy nullátmenet-sűrűség), és mit adna egyetlen szinusszal modulált AM-DSB, illetve SSB.\n\n- c) Számold meg a vivőperiódusokat egy-egy félperiódusban: ebből jön a két szakasz **átlagos** frekvenciája. FM-nél a frekvencia szinuszosan ingadozik, ezért az átlagos eltérés nem a csúcslöket: a $|\\sin|$ félperiódusra vett átlaga kell.\n- Az oktató szerint a generátor valójában 25 kHz-es löketre volt állítva: a d)–e) részhez ezt használd.\n- f) Állandó amplitúdójú szinusz csúcstényezője.",
+  "start": "Először a jel **alakjáról** dönts: mi változik (amplitúdó vagy nullátmenet-sűrűség), és mit adna egyetlen szinusszal modulált AM-DSB, illetve SSB.\n\n- c) Számold meg a vivőperiódusokat egy-egy félperiódusban: ebből jön a két szakasz **átlagos** frekvenciája. FM-nél a frekvencia szinuszosan ingadozik, ezért az átlagos eltérés nem a csúcslöket: a $|\\sin|$ félperiódusra vett átlaga kell.\n- A jelet előállító generátoron 25 kHz-es löket volt beállítva: a fázislökethez és a sávszélességhez ezt használd.\n- f) Állandó amplitúdójú szinusz csúcstényezője.",
   "steps": [
    {
     "id": "nem_am",
@@ -8716,7 +8722,7 @@
       },
       {
        "text": "A moduláló jel szinuszos, AM-hez négyszög kell",
-       "why": "Szinuszos modulálóval az AM-DSB a tankönyvi alapeset."
+       "why": "Szinuszos modulálóval az AM-DSB a legegyszerűbb eset."
       },
       {
        "text": "A burkoló a moduláló jellel együtt változik",
@@ -8839,7 +8845,7 @@
    },
    {
     "id": "phid",
-    "prompt": "c) Az oktató a generátort $f_D=25\\ \\mathrm{kHz}$-re állította. Mekkora ezzel a fázislöket?",
+    "prompt": "c) A jelet előállító generátoron $f_D=25\\ \\mathrm{kHz}$-es löket volt beállítva. Mekkora ezzel a fázislöket?",
     "hints": [
      "$\\Phi_D=f_D/f_m$",
      "$25/2{,}5$"
@@ -8857,7 +8863,7 @@
        "value": 2,
        "unit": "rad"
       },
-      "msg": "Ez a moduláló jel voltban mért amplitúdójából jönne (4/2). A volt nem radián: a modulátor érzékenységét nem ismerjük, ez a gyűjtemény egyik hibás megoldása."
+      "msg": "Ez a moduláló jel voltban mért amplitúdójából jönne (4/2). A volt nem radián: a modulátor érzékenységét nem ismerjük."
      },
      {
       "when": {
@@ -8960,7 +8966,7 @@
        "value": 2,
        "unit": ""
       },
-      "msg": "A 2 az 50 %-os AM-jelé volt (21. feladat). Az FM-jel amplitúdója állandó, ezért a csúcstényező a szinuszé."
+      "msg": "A 2 egy 50 %-os AM-jel csúcstényezője. Az FM-jel amplitúdója állandó, ezért a csúcstényező a szinuszé."
      }
     ],
     "explain": "**Képlet:** $C=\\dfrac{\\hat s}{U_\\mathrm{eff}}$\n\n**Behelyettesítés:** $\\hat s\\mapsto7{,}4\\ \\mathrm{V}$, $U_\\mathrm{eff}\\mapsto5{,}233\\ \\mathrm{V}$ ($=7{,}4/\\sqrt2$)\n\n**Számolva:** $C=\\dfrac{7{,}4}{7{,}4/\\sqrt2}=\\sqrt2\\approx1{,}41$\n\nA szögmoduláció nem változtat az amplitúdón, ezért a csúcstényező a modulálatlan szinuszé."
@@ -8993,7 +8999,7 @@
   ],
   "origin": "TK 5.21 · Tankönyv 5. fejezet, 21. feladat · 5-ösöm 5…6. oldal (5o_05_1), hivatalos válaszok",
   "statement": "Az oszcilloszkóp képernyőjén (Agilent) egy AM-jel és a moduláló szinusz látható: Pk-Pk(1) = 12 V, Pk-Pk(2) = 4 V, Freq(2) = 2,5 kHz. (A képen egy moduláló periódusra 20 vivőperiódus esik.)\n\n- a) Nem lehet szögmodulált jel. Mik az érvek?\n- b) Nem lehet AM-SSB/SC sem. Miért?\n- c) Tételezze fel, hogy AM-DSB! Mekkora a modulációs mélység?\n- d) Lehet-e burkolódemodulátorral demodulálni? Rajzolja be a kimenő jelet!\n- e) Mekkora a spektrális komponensek frekvenciája és nagysága?\n- f) Mekkora a csúcstényező?",
-  "start": "A képernyő mérései csúcstól csúcsig értékek: először alakítsd át őket amplitúdóvá. A moduláló jel amplitúdója adja a burkoló kilengését ($U_m$), az AM-jel csúcsa a burkoló maximumát ($U_v+U_m$).\n\n- a), b) A változó amplitúdó és az állandó nullátmenet-sűrűség a döntő.\n- c) $m=U_m/U_v$; d) ebből dől el a burkolódemodulátor.\n- e) Három vonal: $U_v$ és $U_m/2$.\n- f) Csúcstényező = csúcs / effektív érték; az effektív érték a három vonal teljesítményéből.",
+  "start": "A képernyő mérései csúcstól csúcsig értékek: először alakítsd át őket amplitúdóvá. A moduláló jel amplitúdója adja a burkoló kilengését ($U_m$), az AM-jel csúcsa a burkoló maximumát ($U_v+U_m$).\n\n- a), b) Nézd meg, mi változik a jelben és mi állandó: az amplitúdó vagy a nullátmenetek sűrűsége.\n- c) $m=U_m/U_v$; d) ebből dől el a burkolódemodulátor.\n- e) Három vonal: $U_v$ és $U_m/2$.\n- f) Csúcstényező = csúcs / effektív érték; az effektív érték a három vonal teljesítményéből.",
   "steps": [
    {
     "id": "nem_szog",
@@ -9014,10 +9020,10 @@
       },
       {
        "text": "Az amplitúdó állandó, a sűrűség változik",
-       "why": "Ez éppen a szögmodulált jel képe lenne (20. feladat). Itt fordítva van."
+       "why": "Ez éppen a szögmodulált jel képe lenne. Itt fordítva van."
       },
       {
-       "text": "A vivő 50 kHz, szögmodulációhoz GHz kell",
+       "text": "A vivőfrekvencia túl kicsi, szögmodulációhoz GHz kell",
        "why": "A szögmodulációnak nincs ilyen frekvenciakorlátja."
       }
      ]
@@ -9156,7 +9162,7 @@
    },
    {
     "id": "fv",
-    "prompt": "e) Mekkora a vivőfrekvencia ($f_v=20f_m$)?",
+    "prompt": "e) Mekkora a vivőfrekvencia?",
     "hints": [
      "$20\\cdot2{,}5\\ \\mathrm{kHz}$"
     ],
@@ -9256,7 +9262,7 @@
       "msg": "Ez $\\hat s/U_v$ (6/4). A nevezőben az **effektív** érték kell, $\\sqrt P=3\\ \\mathrm V$."
      }
     ],
-    "explain": "**Képlet:** $C=\\dfrac{\\hat s}{U_\\mathrm{eff}}$\n\n**Behelyettesítés:** $\\hat s\\mapsto6\\ \\mathrm{V}$, $U_\\mathrm{eff}\\mapsto3\\ \\mathrm{V}$\n\n**Számolva:** $C=6/3=2$\n\nA hivatalos megoldás ugyanezt $A=2\\ \\mathrm V$-tal írja: $C=3A/(A\\sqrt{4/2+1/8+1/8})=2$."
+    "explain": "**Képlet:** $C=\\dfrac{\\hat s}{U_\\mathrm{eff}}$\n\n**Behelyettesítés:** $\\hat s\\mapsto6\\ \\mathrm{V}$, $U_\\mathrm{eff}\\mapsto3\\ \\mathrm{V}$\n\n**Számolva:** $C=6/3=2$\n\nUgyanez $A=2\\ \\mathrm V$-tal felírva: $C=3A/(A\\sqrt{4/2+1/8+1/8})=2$."
    }
   ],
   "summary": "| | érték |\n|---|---|\n| $U_m$, $U_v$ | 2 V, 4 V |\n| $m$ | 0,5 → burkolódemodulátor jó |\n| spektrum | 47,5 kHz: 1 V; 50 kHz: 4 V; 52,5 kHz: 1 V |\n| $P$, $U_\\mathrm{eff}$ | 9 W, 3 V |\n| $C$ | 2 |\n\n**Csapda:** a Pk-Pk értékeket felezni kell; a csúcstényezőhöz az effektív érték a **három** vonal teljesítményéből jön.",
@@ -9284,7 +9290,7 @@
   ],
   "origin": "TK 5.22 · Tankönyv 5. fejezet, 22. feladat · 2022. május 24-i vizsga, 4. feladat",
   "statement": "Adott egy szinuszos moduláló jel:\n$$s_{mod}(t)=4^{[\\mathrm V]}\\cos(4\\pi\\cdot t^{[\\mathrm{ms}]}+\\pi/4^{[\\mathrm{rad}]})$$\nmelynek segítségével előállítunk egy fázismodulált jelet. A modulált jel amplitúdója 8 V, fázislökete 6 rad. A modulátor kimenetének időfüggvénye:\n$$s_{PM}(t)=U_V\\cos(500\\pi\\cdot t^{[\\mathrm{ms}]}+\\pi/4^{[\\mathrm{rad}]}+\\varphi(t))$$\n\n- a) Adja meg a $\\varphi(t)$ időfüggvényt!\n- b) Becsülje meg a modulált jel sávszélességét.\n- c) Határozza meg a modulált jel frekvencialöketét.\n- d) Hányszorosára nő a modulált jel frekvencialökete, ha a moduláló jel frekvenciája a másfélszeresére nő?",
-  "start": "PM-nél a fáziseltérés **magával a moduláló jellel** arányos: $\\varphi(t)=k_p\\,s_{mod}(t)$. Az alakja tehát ugyanaz a koszinusz (ugyanazzal a kezdőfázissal), csak a csúcsa 4 V helyett 6 rad.\n\n- A moduláló frekvenciát a $t$ együtthatójából kapod ($t$ ms-ban → kHz).\n- c) A frekvencialöket a fázis deriváltjából; a b) erre épül, ezért előbb a c)-t számold.\n- d) Gondold végig, PM-nél mi marad állandó, ha csak a moduláló frekvencia változik.",
+  "start": "PM-nél a fáziseltérés **magával a moduláló jellel** arányos: $\\varphi(t)=k_p\\,s_{mod}(t)$. Gondold végig, mi marad meg a moduláló jelből, és mekkora lesz a csúcsérték.\n\n- A moduláló frekvenciát a $t$ együtthatójából kapod ($t$ ms-ban → kHz).\n- c) A frekvencialöket a fázis deriváltjából; a b) erre épül, ezért előbb a c)-t számold.\n- d) Gondold végig, PM-nél mi marad állandó, ha csak a moduláló frekvencia változik.",
   "steps": [
    {
     "id": "phi",
@@ -9460,7 +9466,7 @@
       "msg": "Ez az FM-es fázislöket változása lenne ($\\Phi_D=f_D/f_m$). PM-nél $\\Phi_D$ marad, $f_D$ nő."
      }
     ],
-    "explain": "**Képlet:** $q=\\dfrac{f_D'}{f_D}=\\dfrac{f_m'}{f_m}$ (PM-nél $f_D=\\Phi_Df_m$, és $\\Phi_D$ nem változik)\n\n**Behelyettesítés:** $f_D'\\mapsto18\\ \\mathrm{kHz}$, $f_D\\mapsto12\\ \\mathrm{kHz}$, $f_m'\\mapsto3\\ \\mathrm{kHz}$, $f_m\\mapsto2\\ \\mathrm{kHz}$\n\n**Számolva:** $f_m'=3\\ \\mathrm{kHz}$, $f_D'=6\\cdot3=18\\ \\mathrm{kHz}$, $f_D'/f_D=1{,}5$\n\nAz új sáv $2(18+3)=42\\ \\mathrm{kHz}$. FM-nél fordítva: $f_D$ maradna, $\\Phi_D$ $2/3$-ára csökkenne."
+    "explain": "**Képlet:** $q=\\dfrac{f_m'}{f_m}$ (PM-nél $f_D=\\Phi_Df_m$, és $\\Phi_D$ nem változik, ezért $f_D$ ugyanannyiszorosára nő, mint $f_m$)\n\n**Behelyettesítés:** $f_m'\\mapsto3\\ \\mathrm{kHz}$ (a 2 kHz másfélszerese), $f_m\\mapsto2\\ \\mathrm{kHz}$\n\n**Számolva:** $q=3/2=1{,}5$\n\nAz új löket $6\\cdot3=18\\ \\mathrm{kHz}$, az új sáv $2(18+3)=42\\ \\mathrm{kHz}$. FM-nél fordítva: $f_D$ maradna, $\\Phi_D$ a $2/3$-ára csökkenne."
    }
   ],
   "summary": "| | érték |\n|---|---|\n| a) $\\varphi(t)$ | $6\\cos(4\\pi t+\\pi/4)$ rad |\n| $f_v$, $f_m$ | 250 kHz, 2 kHz |\n| c) $f_D$ | 12 kHz |\n| b) $B_v$ | ≈ 28 kHz |\n| d) | 1,5-szeresére |\n\n**Csapda:** PM-nél $\\varphi\\propto s_{mod}$ (koszinusz marad), és $\\Phi_D$ állandó, ha csak a frekvencia változik; FM-nél éppen fordítva.",
@@ -9488,11 +9494,11 @@
   ],
   "origin": "TK 5.23 · Tankönyv 5. fejezet, 23. feladat · TMIT gyakorlatanyag P.4.1, 2021. márc. 8-i gyakorlat",
   "statement": "Szinuszos moduláló jelet feltételezve írjuk és rajzoljuk fel egy 50 és egy 150 százalékosan kimodulált kétoldalsávos AM jel időfüggvényét! Adjuk meg mindkét esetben képletben és rajzban is, milyen jel keletkezik, ha a demodulációt burkoló detektorra bízzuk! Számítsuk ki mindkét esetre az oldalsávokban megjelenő jelösszetevők és a teljes modulált jel teljesítményének arányát! Mi változik, ha a szinuszos moduláló jel helyett szimmetrikus háromszögjelet alkalmazunk? Vegyük számba, ábrázoljuk a modulált jel spektrális összetevőit!",
-  "start": "Írd fel: $s=U(1+m\\cos2\\pi f_mt)\\cos2\\pi Ft$. A burkolódetektor a pillanatnyi amplitúdó **abszolút értékét** adja, ezért a kérdés az, hogy a zárójel negatív lesz-e.\n\n- 50 %: a zárójel mindig pozitív. 150 %: egy szakaszon negatív, ezt a detektor visszahajtja.\n- Hatásfok: hasznos (oldalsáv) / teljes teljesítmény, a moduláló jel csúcstényezőjével kifejezve.\n- Háromszögjel: más a csúcstényező, és több spektrumvonal van.",
+  "start": "Írd fel: $s=U(1+m\\cos2\\pi f_mt)\\cos2\\pi Ft$. A kérdés az, hogy a zárójel negatív lesz-e, és mit ad ilyenkor a burkolódetektor.\n\n- 50 %: a zárójel mindig pozitív. 150 %: egy szakaszon negatív.\n- Hatásfok: hasznos (oldalsáv) / teljes teljesítmény, a moduláló jel csúcstényezőjével kifejezve.\n- Háromszögjel: más a csúcstényező, és több spektrumvonal van.",
   "steps": [
    {
     "id": "detektor",
-    "prompt": "Mi a burkolódetektor kimenete, $e(t)$?",
+    "prompt": "Az AM-jel $s=U(1+m\\cos2\\pi f_mt)\\cos2\\pi Ft$. Melyik képlet adja meg a burkolódetektor $e(t)$ kimenetét 50 és 150 %-os modulációnál is?",
     "hints": [
      "A detektor a pillanatnyi amplitúdó nagyságát követi, előjelet nem lát."
     ],
@@ -9727,11 +9733,11 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$F\\pm kf_m$, $k$ páratlan, amplitúdó $\\propto1/k^2$",
+       "text": "$F$ és $F\\pm kf_m$, $k$ páratlan, amplitúdó $\\propto1/k^2$",
        "correct": true
       },
       {
-       "text": "$F\\pm kf_m$, minden $k$, amplitúdó $\\propto1/k$",
+       "text": "$F$ és $F\\pm kf_m$, minden $k$, amplitúdó $\\propto1/k$",
        "why": "Ez a fűrészjelé. A szimmetrikus háromszögben csak páratlan felharmonikusok vannak, és $1/k^2$ szerint csökkennek."
       },
       {
@@ -9739,7 +9745,7 @@
        "why": "A háromszögjelnek felharmonikusai is vannak, mindegyik egy-egy oldalvonalpárt ad."
       },
       {
-       "text": "$F\\pm kf_m$, $k$ páros, amplitúdó $\\propto1/k^2$",
+       "text": "$F$ és $F\\pm kf_m$, $k$ páros, amplitúdó $\\propto1/k^2$",
        "why": "Szimmetrikus (félhullám-szimmetrikus) jelben a **páros** felharmonikusok hiányoznak."
       }
      ]
@@ -9766,7 +9772,7 @@
   ],
   "origin": "TK 5.24 · Tankönyv 5. fejezet, 24. feladat · TMIT gyakorlatanyag P.4.2, 2021. márc. 8-i gyakorlat",
   "statement": "Egy AM modulátor kimenő jele:\n$$s_{AM}(t)=3\\cos(1800\\pi t)+10\\cos(2000\\pi t)+3\\cos(2200\\pi t).$$\nHatározza meg\n\n- a) az AM moduláció típusát,\n- b) az $s_m(t)$ moduláló jelet,\n- c) az $f_v$ vivőfrekvenciát,\n- d) $s_{AM}(t)$ maximális és minimális értékét,\n- e) a modulációs mélységet,\n- f) a vivőfrekvenciás komponensben és az oldalsávokban lévő teljesítmények arányát!",
-  "start": "Nézd a három vonalat: a középső nagy (vivő), a két szélső egyforma és szimmetrikus (oldalsávok). $t$ másodpercben van.\n\n- c) A frekvenciák a $t$ együtthatóiból ($/2\\pi$).\n- b) A két oldalvonalat a $\\cos a\\cos b$ azonossággal szorzattá vonod össze: ebből a burkoló.\n- d)–e) A burkoló szélső értékeiből; f) vonalanként a négyzet fele.",
+  "start": "Nézd a három vonalat: van-e köztük vivő, hány oldalvonal van, és milyen az előjelük? $t$ másodpercben van.\n\n- c) A frekvenciák a $t$ együtthatóiból ($/2\\pi$).\n- b) A két oldalvonalat a $\\cos a\\cos b$ azonossággal szorzattá vonod össze: ebből a burkoló.\n- d)–e) A burkoló szélső értékeiből; f) vonalanként a négyzet fele.",
   "steps": [
    {
     "id": "tipus",
@@ -9944,7 +9950,7 @@
       "msg": "Ez a burkoló minimuma ($10-6$). A jel minimuma a negatív oldalon van: a burkoló tükörképének alja."
      }
     ],
-    "explain": "**Képlet:** $s_{\\min}=-(U+2U_o)$\n\n**Behelyettesítés:** $U\\mapsto10$, $U_o\\mapsto3$\n\n**Számolva:** $s_{\\min}\\approx-16$\n\nVizsgán a várt válasz $s_{\\min}\\approx-16$ (a burkoló tükörképe).\n\nPontosan: $f_v/f_m=10$ páros egész, ezért a burkoló csúcsán a vivő mindig $+1$, ezért a jel csak $-15{,}71$-ig megy le ($t\\approx0{,}5\\ \\mathrm{ms}$). Mindkettőt elfogadjuk."
+    "explain": "**Képlet:** $s_{\\min}=-(U+2U_o)$\n\n**Behelyettesítés:** $U\\mapsto10$, $U_o\\mapsto3$\n\n**Számolva:** $s_{\\min}\\approx-16$\n\nEz a szokásos közelítés: a burkoló tükörképének az alja.\n\nPontosan: $f_v/f_m=10$ páros egész, ezért a burkoló csúcsán a vivő mindig $+1$, ezért a jel csak $-15{,}71$-ig megy le ($t\\approx0{,}5\\ \\mathrm{ms}$). Mindkettőt elfogadjuk."
    },
    {
     "id": "m",
@@ -10039,7 +10045,7 @@
   ],
   "origin": "TK 5.25 · Tankönyv 5. fejezet, 25. feladat · TMIT gyakorlatanyag P.4.5, 2021. márc. 8-i gyakorlat",
   "statement": "Tanultuk, hogy kislöketű szögmodulált (fázismodulált) jelek előállításának kézenfekvő módszere a\n$$s(t)=U\\cos(2\\pi Ft+\\Phi)-U\\cdot m(t)\\sin(2\\pi Ft+\\Phi)$$\nszabály megvalósítása (AM-DSB/SC és 90 fokkal eltolt vivő). Ez a kifejezés nyilván a modulált jel kvadratúrafelbontása. Vizsgáljuk meg közelebbről, milyen is ez a modulált jel! (Számoljunk $m=0{,}1$ és $m=0{,}5$ rad szánt fáziseltéréssel.)",
-  "start": "A módszer a $\\cos m\\approx1$, $\\sin m\\approx m$ közelítésből jön. Vond össze a koszinuszt és a szinuszt egyetlen koszinusszá: a két együttható ($U$ és $Um$) egymásra merőleges fazor.\n\n- Az eredő amplitúdó a fazorok hosszából (Pitagorasz), a fázis az arcus tangensből.\n- Ebből két hiba: az amplitúdó nem állandó (járulékos AM), és a fázis $m$ helyett $\\arctg m$ (nemlineáris torzítás).\n- Számold ki mindkettőt $m=0{,}1$ és $0{,}5$ rad esetén.",
+  "start": "A módszer a $\\cos m\\approx1$, $\\sin m\\approx m$ közelítésből jön. Vond össze a koszinuszt és a szinuszt egyetlen koszinusszá: a két együttható ($U$ és $Um$) egymásra merőleges fazor.\n\n- Rajzold fel a két merőleges fazort: az eredő hossza az amplitúdó, a szöge a fáziseltérés.\n- Vesd össze mindkettőt az ideális PM-jellel, ahol az amplitúdó $U$, a fáziseltérés $m$.\n- Számold ki mindkettőt $m=0{,}1$ és $0{,}5$ rad esetén.",
   "steps": [
    {
     "id": "a_kepl",
@@ -10242,7 +10248,7 @@
        "value": 10,
        "unit": "%"
       },
-      "msg": "A forrás „kb. 10 százalék”-ot ír, de ez pontatlan: $0{,}5-\\arctg0{,}5=0{,}036\\ \\mathrm{rad}$, azaz 7,3 %."
+      "msg": "Ez csak durva becslés. Pontosan $0{,}5-\\arctg0{,}5=0{,}036\\ \\mathrm{rad}$, azaz a 0,5 rad 7,3 %-a."
      },
      {
       "when": {
@@ -10253,13 +10259,13 @@
       "msg": "Ez az $m^2/3$ sorfejtési közelítés; $m=0{,}5$-nél már pontatlan. Számold közvetlenül $\\arctg0{,}5$-tel."
      }
     ],
-    "explain": "**Képlet:** $\\varepsilon_\\varphi=\\dfrac{m-\\mathrm{arctg}\\,m\\cdot\\pi/180^{\\circ}}{m}\\cdot100$\n\n**Behelyettesítés:** $m\\mapsto0{,}5\\ \\mathrm{rad}$\n\n**Számolva:** $\\mathrm{arctg}\\,0{,}5=26{,}57^\\circ=0{,}4636\\ \\mathrm{rad}$, $(0{,}5-0{,}4636)/0{,}5=7{,}3\\ \\%$\n\nA forrás „kb. 10 %”-a túlbecslés, pontosan 0,036 rad, azaz 7,3 %."
+    "explain": "**Képlet:** $\\varepsilon_\\varphi=\\dfrac{m-\\mathrm{arctg}\\,m\\cdot\\pi/180^{\\circ}}{m}\\cdot100$\n\n**Behelyettesítés:** $m\\mapsto0{,}5\\ \\mathrm{rad}$\n\n**Számolva:** $\\mathrm{arctg}\\,0{,}5=26{,}57^\\circ=0{,}4636\\ \\mathrm{rad}$, $(0{,}5-0{,}4636)/0{,}5=7{,}3\\ \\%$"
    },
    {
     "id": "torzitas",
     "prompt": "Milyen torzítás a $\\psi=\\mathrm{arctg} m$ fázishiba?",
     "hints": [
-     "A hibatag $m$ harmadik hatványával arányos."
+     "Arányos-e a hiba $m$-mel, vagy gyorsabban nő? Vesd össze a 0,1 és a 0,5 rad-os esetet."
     ],
     "answer": {
      "kind": "choice",
@@ -10270,7 +10276,7 @@
       },
       {
        "text": "Lineáris torzítás (frekvenciafüggő csillapítás)",
-       "why": "A hiba nem a frekvenciától, hanem az $m$ értékétől függ nemlineárisan ($m^3/3$). A felvétel táblaképén álló „lin. torzítás” elírás."
+       "why": "A hiba nem a frekvenciától, hanem az $m$ értékétől függ nemlineárisan ($m^3/3$)."
       },
       {
        "text": "Nincs torzítás, csak állandó fáziseltolás",
@@ -10302,7 +10308,7 @@
   ],
   "origin": "TK 5.26 · Tankönyv 5. fejezet, 26. feladat · 2021. márc. 19-i konzultáció és márc. 22-i gyakorlat felvétele",
   "statement": "Egy FM-rendszer alapsávi jelének legnagyobb frekvenciája 8 kHz, a vivő 1,5 GHz, a modulált jel sávszélessége 50 kHz. A modulált jel $s(t)=5\\cos(a\\pi t+\\varphi+b\\sin(c\\pi t))$, ahol $t$ ms-ban értendő. Mekkora $a$, $b$ és $c$?",
-  "start": "A $t$ együtthatója mindig $2\\pi f$; mivel $t$ ms-ban van, $f$-et **kHz-ben** kell beírni.\n\n- $a$ a vivőből, $c$ a moduláló frekvenciából jön közvetlenül.\n- $b$ a fázislöket: a Carson-szabályból kiszámolod a frekvencialöketet, aztán $b=f_D/f_m$.",
+  "start": "A $t$ együtthatója mindig $2\\pi f$; mivel $t$ ms-ban van, $f$-et **kHz-ben** kell beírni.\n\n- $a$ a vivőből, $c$ a moduláló frekvenciából jön közvetlenül.\n- $b$ a fázislöket: a Carson-szabályból kiszámolod a frekvencialöketet, és abból jön $b$.",
   "steps": [
    {
     "id": "a",
@@ -10507,7 +10513,7 @@
   ],
   "origin": "TK 5.27 · Tankönyv 5. fejezet, 27. feladat · TMIT gyakorlatanyag P.4.6 (Infokom jegyzet, 39. oldal)",
   "statement": "A szögmodulált jelek demodulálásának egyik kedvelt módszere, hogy a modulált jelet és $T$-vel késleltetett származékát összeszorozzák, majd a szorzatot aluláteresztő szűrővel szűrik. Mutassuk meg, hogy ekként elő lehet állítani magát a modulációs tartalmat!",
-  "start": "Írd fel a két bemenetet: $U\\cos(2\\pi Ft+m(t))$ és a késleltetett, $\\varphi$-vel fázistolt változat $U\\cos(2\\pi Ft-\\varphi+m(t-T))$.\n\n- A szorzatot bontsd különbségi és összegfrekvenciás tagra; a szűrő az összegtagot (2F körül) levágja.\n- A megmaradt tag $\\cos(\\varphi+\\Delta m)$: válaszd meg $\\varphi$-t úgy, hogy ebből kis $\\Delta m$-re lineáris függvény legyen.\n- Végül $\\Delta m=m(t)-m(t-T)\\approx Tm'(t)$.",
+  "start": "Írd fel a két bemenetet: $U\\cos(2\\pi Ft+m(t))$ és a késleltetett, $\\varphi$-vel fázistolt változat $U\\cos(2\\pi Ft-\\varphi+m(t-T))$.\n\n- A szorzatot bontsd különbségi és összegfrekvenciás tagra; a szűrő az összegtagot (2F körül) levágja.\n- A megmaradt tagban válaszd meg $\\varphi$-t úgy, hogy kis $\\Delta m=m(t)-m(t-T)$-re lineáris függvény legyen.\n- Végül gondold meg, mit közelít $\\Delta m$, ha $T$ kicsi.",
   "jelek": {
    "\\varepsilon": "linearitási hiba",
    "\\Delta m": "fáziskülönbség"
@@ -10515,7 +10521,7 @@
   "steps": [
    {
     "id": "szurt",
-    "prompt": "Melyik tag marad meg az aluláteresztő szűrő után? ($\\Delta m=m(t)-m(t-T)$)",
+    "prompt": "A szorzó két bemenete $U\\cos(2\\pi Ft+m(t))$ és a késleltetett, $\\varphi$-vel eltolt $U\\cos(2\\pi Ft-\\varphi+m(t-T))$. Melyik tag marad meg az aluláteresztő szűrő után? ($\\Delta m=m(t)-m(t-T)$)",
     "hints": [
      "$\\cos A\\cos B=\\tfrac12\\cos(A-B)+\\tfrac12\\cos(A+B)$",
      "Melyik tag van $2F$ körül?"
@@ -10548,7 +10554,7 @@
     "prompt": "Hány fokos fázistolás kell, hogy a kimenet $+\\frac{U^2}2\\sin\\Delta m$ legyen?",
     "hints": [
      "A koszinuszból szinuszt kell csinálni, mert az nulla körül egyenes.",
-     "$\\cos(\\varphi+x)=\\sin x$, ha $\\varphi=3\\pi/2$."
+     "Keresd azt a $\\varphi$-t, amelyre $\\cos(\\varphi+x)=\\sin x$. Próbáld ki a 90° páratlan többszöröseit, és figyelj az előjelre."
     ],
     "answer": {
      "kind": "number",
@@ -10657,17 +10663,17 @@
        "value": 7.27,
        "unit": "%"
       },
-      "msg": "Ez az $\\arctg$ hibája volt (25. feladat). Itt a szinusz: $(0{,}5-\\sin0{,}5)/0{,}5$."
+      "msg": "Ez az $\\arctg$ hibája, $(0{,}5-\\arctg0{,}5)/0{,}5$. Itt a szinusz: $(0{,}5-\\sin0{,}5)/0{,}5$."
      }
     ],
     "explain": "**Képlet:** $\\varepsilon=\\dfrac{\\Delta m-\\sin(\\Delta m\\cdot180^{\\circ}/\\pi)}{\\Delta m}\\cdot100$ (a $\\Delta m$ radiánban van, a $180^\\circ/\\pi$ váltja fokra, kis $\\Delta m$-re közelítőleg Δm²/6)\n\n**Behelyettesítés:** $\\Delta m\\mapsto0{,}5\\ \\mathrm{rad}$\n\n**Számolva:** $(0{,}5-0{,}4794)/0{,}5=4{,}1\\ \\%$\n\nA közelítés tehát csak kis $|Tm'|$ mellett jó."
    },
    {
     "id": "negyszog",
-    "prompt": "Kiegészítés: ha előbb négyszögesítünk (egységnyi $\\pm1$-es négyszögek), $y_\\square=k\\,\\Delta m$. Mekkora $k$?",
+    "prompt": "Ha a szorzás előtt mindkét jelet $\\pm1$-es négyszögjellé alakítjuk, a szűrt kimenet $y_\\square=k\\,\\Delta m$. Mekkora $k$?",
     "hints": [
      "Két négyszög szorzatának átlaga a fáziskülönbség háromszög alakú függvénye: $1-2|\\psi|/\\pi$.",
-     "A 270°-os munkapont körül a meredekség $2/\\pi$."
+     "A 270°-os munkapont $\\psi=-\\pi/2$. Mekkora ott a háromszögfüggvény meredeksége?"
     ],
     "answer": {
      "kind": "number",
@@ -10700,7 +10706,7 @@
   ],
   "origin": "K 039 · elővizsga 2014.12.15., 2.",
   "statement": "Egy AM-DSB adó vivőfrekvenciája $f_v=100\\,\\mathrm{kHz}$, a moduláló jel $f_m=20\\,\\mathrm{kHz}$-es szinusz, a modulációs mélység $m=50\\,\\%$. A modulált jel csúcsértéke $\\hat x=3\\,\\mathrm V$.\n\nKérdés: Mekkora az $U_v$ vivőamplitúdó?",
-  "start": "Írd fel a jelet: $s(t)=(U_v+A\\cos2\\pi f_mt)\\cos2\\pi f_vt$, ahol $A=m\\,U_v$ a moduláló amplitúdó. A kulcs: a megadott 3 V a **modulált jel** csúcsértéke, nem a vivőé. Döntsd el, hol van ez a csúcs a burkolón, írd fel $U_v$-vel és $m$-mel, aztán rendezd $U_v$-re. A végén a moduláló amplitúdót is számold ki.",
+  "start": "Írd fel a jelet: $s(t)=(U_v+A\\cos2\\pi f_mt)\\cos2\\pi f_vt$, ahol $A=m\\,U_v$ a moduláló amplitúdó. A kulcs: a megadott 3 V a **modulált jel** csúcsértéke. Döntsd el, hol van ez a csúcs a burkolón, írd fel $U_v$-vel és $m$-mel, aztán rendezd $U_v$-re. A végén a moduláló amplitúdót is számold ki.",
   "steps": [
    {
     "id": "csucs",
@@ -10733,7 +10739,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Rendezd $\\hat x=U_v(1+m)$-et $U_v$-re! (a csúcsértéket írd x-ként)",
+    "prompt": "Rendezd $\\hat x=U_v(1+m)$-et $U_v$-re!",
     "hints": [
      "Oszd el mindkét oldalt $(1+m)$-mel."
     ],
@@ -10749,6 +10755,9 @@
        0.1,
        1
       ]
+     },
+     "symTex": {
+      "x": "\\hat x"
      }
     },
     "mistakes": [
@@ -10941,37 +10950,8 @@
     "explain": "**Képlet:** $f_f=f_v+f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_f=100+20=120\\ \\mathrm{kHz}$\n\nA spektrumvonalak tehát $80$, $100$ és $120\\ \\mathrm{kHz}$-en vannak. AM-DSB-ben (vivővel) a $100\\ \\mathrm{kHz}$-es vonal is megvan, vivő nélkül az AM-DSB-SC lenne."
    },
    {
-    "id": "vivo",
-    "prompt": "Mekkora a 100 kHz-es (vivő-) vonal amplitúdója?",
-    "hints": [
-     "A felbontás első tagja: $U_v\\cos\\omega_vt$."
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "2 V ($U_v$)",
-       "correct": true
-      },
-      {
-       "text": "3 V (a csúcsérték)",
-       "why": "A 3 V a modulált jel csúcsa ($U_v+A$). A vivővonal amplitúdója $U_v=2\\ \\mathrm V$."
-      },
-      {
-       "text": "1 V ($A$)",
-       "why": "$A$ a moduláló amplitúdó; ez az oldalsávokban jelenik meg (megfelezve), nem a vivőben."
-      },
-      {
-       "text": "1 V ($U_v/2$)",
-       "why": "A felezés az oldalsávokra vonatkozik (a $\\cos\\cdot\\cos$ szorzatból). A vivőtag felezés nélkül marad."
-      }
-     ]
-    },
-    "explain": "A felbontás első tagja $U_v\\cos\\omega_vt$, tehát a vivővonal amplitúdója $U_v=2\\ \\mathrm V$."
-   },
-   {
     "id": "oldal",
-    "prompt": "Mekkora egy oldalsáv-vonal (80 vagy 120 kHz) amplitúdója?",
+    "prompt": "A vivővonal amplitúdója $U_v=2\\ \\mathrm V$. Mekkora egy oldalsávvonal (80 vagy 120 kHz) amplitúdója?",
     "hints": [
      "$\\cos a\\cos b=\\tfrac12[\\cos(a-b)+\\cos(a+b)]$.",
      "$A/2=1/2$ V."
@@ -11025,7 +11005,7 @@
   ],
   "origin": "K 041 · elővizsga 2014.12.15., 2. c)",
   "statement": "Egy AM-DSB jel spektruma három szinuszos összetevőből áll: $100\\,\\mathrm{kHz}$-en $2\\,\\mathrm V$, $80\\,\\mathrm{kHz}$-en és $120\\,\\mathrm{kHz}$-en egyaránt $0{,}5\\,\\mathrm V$ amplitúdóval.\n\nKérdés: Mekkora a jel $P$ átlagteljesítménye $1\\,\\Omega$-on?",
-  "start": "Különböző frekvenciájú szinuszok teljesítménye összeadódik (keresztszorzatuk átlaga nulla). Egy $A$ amplitúdójú szinusz teljesítménye $1\\ \\Omega$-on $A^2/2$. Számold ki külön a vivő és az oldalsávok teljesítményét, és add össze **mindet**.",
+  "start": "Gondold végig, mi adódik össze különböző frekvenciájú szinuszoknál: az amplitúdók vagy a teljesítmények? Számold ki külön a vivő és az oldalsávok teljesítményét az effektív értékükből, és egyik összetevőt se hagyd ki.",
   "steps": [
    {
     "id": "kepl",
@@ -11046,7 +11026,7 @@
       },
       {
        "text": "$P=U_v^2/2$",
-       "why": "Ez csak a vivő teljesítménye. Javítói tanulság: „minden komponensé számít”, aki csak a vivőt számolta, nem kapott pontot."
+       "why": "Ez csak a vivő teljesítménye. A két oldalsávé is beleszámít."
       },
       {
        "text": "$P=\\sum_i A_i^2$",
@@ -11099,7 +11079,7 @@
        "value": 2,
        "unit": "W"
       },
-      "msg": "Ez csak a vivő. Javítói tanulság: „minden komponensé számít”, a két oldalsáv teljesítményét is hozzá kell adni."
+      "msg": "Ez csak a vivő. A két oldalsáv teljesítményét is hozzá kell adni."
      },
      {
       "when": {
@@ -11274,13 +11254,13 @@
   ],
   "origin": "K 043 · elővizsga 2009.12.15., 2. a)",
   "statement": "Egy FM-adó vivőfrekvenciája $f_v=100\\,\\mathrm{kHz}$, a moduláló jel $f_m=1\\,\\mathrm{kHz}$-es szinusz. A modulált jel teljesítménye $P=2\\,\\mathrm W$ ($50\\,\\Omega$-on), a frekvencialöket $f_D=5\\,\\mathrm{kHz}$.\n\nKérdés: Mekkora a $\\Phi_D$ fázislöket?",
-  "start": "A fázis a pillanatnyi frekvencia integrálja. Szinuszos moduláló jelnél ez egy egyszerű hányadost ad a frekvencialöket és a moduláló frekvencia között. A feladat több adatot is megad (vivőfrekvencia, teljesítmény), ezekre itt nincs szükség.",
+  "start": "Gondold végig, hogyan kapod a fázist a pillanatnyi frekvenciából. Szinuszos moduláló jelnél ebből egy egyszerű hányados lesz a frekvencialöket és a moduláló frekvencia között. A feladat több adatot is megad (vivőfrekvencia, teljesítmény), ezekre itt nincs szükség.",
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a fázislöket képletét! (jelek: f_D, f_m)",
+    "prompt": "Írd fel a fázislöket képletét! (jelek: $f_D$, $f_m$)",
     "hints": [
-     "A $\\sin\\omega_mt$ integrálásakor $\\omega_m$-mel osztunk."
+     "Gyorsabb modulációnál kevesebb idő jut a fázis felhalmozására, ezért kisebb a fázislöket."
     ],
     "answer": {
      "kind": "formula",
@@ -11405,11 +11385,11 @@
   ],
   "origin": "K 044 · elővizsga 2009.12.15., 2. b)",
   "statement": "Egy FM-jelet $f_m=1\\,\\mathrm{kHz}$-es szinusz modulál. A frekvencialöket $f_D=5\\,\\mathrm{kHz}$, a fázislöket $\\Phi_D=5\\,\\mathrm{rad}$, a jel teljesítménye $P=2\\,\\mathrm W$. A moduláló jel effektív értékét a felére csökkentjük, a frekvenciáját nem változtatjuk.\n\nKérdés: Hogyan változik a modulált jel amplitúdója és teljesítménye, valamint a $\\Phi_D$ fázislöket és az $f_D$ frekvencialöket?",
-  "start": "Két dolgot gondolj végig. (1) FM-ben a moduláló jel **amplitúdója** a frekvencialöketet szabja meg ($f_D\\sim U_m$), és $\\Phi_D=f_D/f_m$. (2) Az FM-jel burkolója állandó: a moduláló jel csak a frekvenciát (fázist) változtatja, az amplitúdót nem. Ebből minden mennyiség változása kijön.",
+  "start": "Két dolgot gondolj végig. (1) FM-ben a moduláló jel **amplitúdója** a frekvencialöketet szabja meg ($f_D\\sim U_m$), és $\\Phi_D=f_D/f_m$. (2) Mit változtat a moduláló jel az FM-jelben, és mitől függ a teljesítmény? Ebből minden mennyiség változása kijön.",
   "steps": [
    {
     "id": "melyik",
-    "prompt": "Mely mennyiségek csökkennek a felére? (sorold fel vesszővel)",
+    "prompt": "Mely mennyiségek csökkennek a felére?",
     "hints": [
      "FM-ben $f_D\\sim U_m$, és $\\Phi_D=f_D/f_m$, $f_m$ nem változik."
     ],
@@ -11418,39 +11398,19 @@
      "options": [
       {
        "text": "frekvencialöket",
-       "correct": true,
-       "accept": [
-        "frekvencialoket",
-        "Δf",
-        "delta f",
-        "deltaf",
-        "df",
-        "frekvencialöket",
-        "löket",
-        "frekvencia löket",
-        "fD",
-        "f_D"
-       ]
+       "correct": true
       },
       {
        "text": "fázislöket",
-       "correct": true,
-       "accept": [
-        "fazisloket",
-        "Δφ",
-        "delta phi",
-        "deltaphi",
-        "dphi",
-        "fázislöket",
-        "fázis löket",
-        "β",
-        "beta",
-        "modulációs index",
-        "mod index",
-        "Φ_D",
-        "PhiD",
-        "Phi_D"
-       ]
+       "correct": true
+      },
+      {
+       "text": "teljesítmény",
+       "why": "A teljesítmény nem változik: az FM-jel burkolója állandó, a moduláló jel csak a frekvenciát változtatja."
+      },
+      {
+       "text": "amplitúdó",
+       "why": "Az FM-jel burkolója állandó, a moduláló jel csak a frekvenciát változtatja."
       }
      ]
     },
@@ -11461,47 +11421,15 @@
        "options": [
         {
          "text": "frekvencialöket",
-         "correct": true,
-         "accept": [
-          "frekvencialoket",
-          "Δf",
-          "delta f",
-          "deltaf",
-          "df",
-          "frekvencialöket",
-          "löket",
-          "frekvencia löket",
-          "fD",
-          "f_D"
-         ]
+         "correct": true
         },
         {
          "text": "fázislöket",
-         "correct": true,
-         "accept": [
-          "fazisloket",
-          "Δφ",
-          "delta phi",
-          "deltaphi",
-          "dphi",
-          "fázislöket",
-          "fázis löket",
-          "β",
-          "beta",
-          "modulációs index",
-          "mod index",
-          "Φ_D",
-          "PhiD",
-          "Phi_D"
-         ]
+         "correct": true
         },
         {
          "text": "teljesítmény",
-         "correct": true,
-         "accept": [
-          "teljesítmény",
-          "P"
-         ]
+         "correct": true
         }
        ]
       },
@@ -11513,26 +11441,14 @@
        "options": [
         {
          "text": "frekvencialöket",
-         "correct": true,
-         "accept": [
-          "frekvencialoket",
-          "Δf",
-          "delta f",
-          "deltaf",
-          "df",
-          "frekvencialöket",
-          "löket",
-          "frekvencia löket",
-          "fD",
-          "f_D"
-         ]
+         "correct": true
         }
        ]
       },
       "msg": "A fázislöket is csökken: $\\Phi_D=f_D/f_m$, és $f_m$ nem változik."
      }
     ],
-    "explain": "Az $f_D$ frekvencialöket és a $\\Phi_D=f_D/f_m$ fázislöket felére csökken; az amplitúdó és a teljesítmény nem változik."
+    "explain": "Az $f_D$ frekvencialöket és a $\\Phi_D=f_D/f_m$ fázislöket felére csökken; az amplitúdó és a teljesítmény ($2\\ \\mathrm W$) nem változik, mert az FM-jel burkolója állandó."
    },
    {
     "id": "fd",
@@ -11589,38 +11505,6 @@
      }
     ],
     "explain": "**Képlet:** $\\Phi_D'=\\dfrac{f_D'}{f_m}$\n\n**Behelyettesítés:** $f_D'\\mapsto2{,}5\\ \\mathrm{kHz}$, $f_m\\mapsto1\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Phi_D'=2{,}5\\ \\mathrm{rad}$."
-   },
-   {
-    "id": "p",
-    "prompt": "Mekkora lesz a modulált jel teljesítménye?",
-    "hints": [
-     "Változik-e az FM-jel burkolója a modulációval?"
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 2,
-     "unit": "W",
-     "tol": 0.005
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 0.5,
-       "unit": "W"
-      },
-      "msg": "AM-szerűen gondolkodtál. Az FM-jel amplitúdója állandó, ezért a teljesítménye sem függ a moduláló jeltől."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 1,
-       "unit": "W"
-      },
-      "msg": "Az FM-jel burkolója állandó: a moduláló jel csak a frekvenciát változtatja, a teljesítmény marad 2 W."
-     }
-    ],
-    "explain": "Az FM-jel burkolója állandó, ezért az amplitúdója és a teljesítménye változatlan: $P=2\\ \\mathrm W$."
    }
   ],
   "summary": "| mennyiség | új érték |\n|---|---|\n| $f_D$ | 2,5 kHz (felére) |\n| $\\Phi_D$ | 2,5 rad (felére) |\n| amplitúdó | változatlan |\n| $P$ | 2 W (változatlan) |\n\n**Csapda:** az FM-jel teljesítménye nem függ a moduláló jeltől.",
@@ -11642,7 +11526,7 @@
   ],
   "origin": "K 045 · elővizsga 2009.12.15., 2. c)",
   "statement": "Egy FM-jelet $f_m=1\\,\\mathrm{kHz}$-es szinusz modulál, a frekvencialöket $f_D=5\\,\\mathrm{kHz}$, a fázislöket $\\Phi_D=5\\,\\mathrm{rad}$. A moduláló jel frekvenciáját másfélszeresére növeljük, az amplitúdóját nem változtatjuk.\n\nKérdés: Mekkora lesz a $\\Phi_D$ fázislöket?",
-  "start": "Először döntsd el, mi történik a frekvencialökettel: FM-ben az csak a moduláló jel amplitúdójától függ. Utána a $\\Phi_D=f_D/f_m$ képletbe az új moduláló frekvenciát írd. Végül érdemes összevetni a PM-mel, ahol épp fordítva van.",
+  "start": "Először döntsd el, mi történik a frekvencialökettel: a moduláló jel melyik jellemzőjétől függ az FM-ben? Utána a $\\Phi_D=f_D/f_m$ képletbe az új moduláló frekvenciát írd. Végül érdemes összevetni a PM-mel, ahol épp fordítva van.",
   "steps": [
    {
     "id": "fd",
@@ -11755,11 +11639,11 @@
   ],
   "origin": "K 046 · elővizsga 2009.12.15., 2. (kiegészítés)",
   "statement": "Egy FM-adó vivőfrekvenciája $f_v=100\\,\\mathrm{kHz}$, a moduláló jel $f_m=1\\,\\mathrm{kHz}$-es szinusz, a frekvencialöket $f_D=5\\,\\mathrm{kHz}$.\n\nKérdés: Mekkora a modulált jel $B$ sávszélessége a Carson-szabály szerint?",
-  "start": "A Carson-szabály a löketből és a moduláló frekvenciából becsüli a sávszélességet: a vivő körül mindkét irányban (löket + moduláló frekvencia) szélességű sáv kell. Figyeld meg, melyik megadott adat **nem** kell hozzá.",
+  "start": "A Carson-szabály a löketből és a moduláló frekvenciából becsüli a sávszélességet: gondold meg, hány oldalra terjed ki a sáv a vivő körül. Figyeld meg, melyik megadott adat **nem** kell hozzá.",
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a Carson-szabályt! (jelek: f_D, f_m, f_v)",
+    "prompt": "Írd fel a Carson-szabályt! (jelek: $f_D$, $f_m$, $f_v$)",
     "hints": [
      "A vivő két oldalán egyaránt $f_D+f_m$ szélesség."
     ],
@@ -11901,7 +11785,7 @@
   ],
   "origin": "K 047 · Marosi 2016, mg6_6",
   "statement": "Egy FM-jel fázislökete (modulációs indexe) $\\Phi_D=3{,}4\\,\\mathrm{rad}$, a moduláló jel $f_m=20\\,\\mathrm{kHz}$-es szinusz.\n\nKérdés: Mekkora a jel $B$ sávszélessége a Carson-szabály és a pontosabb (Bessel-függvényes) becslés szerint?",
-  "start": "A Carson-szabályhoz frekvencialöket kell, de most a fázislöket adott: először számold vissza $f_D$-t ($\\Phi_D=f_D/f_m$). Utána két képlet: Carson $2(f_D+f_m)$, illetve a pontosabb $2f_m(1+\\Phi_D+\\sqrt{\\Phi_D})$. Hasonlítsd össze a kettőt.",
+  "start": "A Carson-szabályhoz frekvencialöket kell, de most a fázislöket adott: először számold vissza $f_D$-t ($\\Phi_D=f_D/f_m$). Utána két képlet: Carson $2(f_D+f_m)$, illetve a pontosabb $2f_m(1+\\Phi_D+\\sqrt{\\Phi_D})$.",
   "steps": [
    {
     "id": "fd",
@@ -11994,36 +11878,7 @@
       "msg": "Ez a Carson-becslés. A pontosabb képletben a $\\sqrt{\\Phi_D}$ tag is benne van."
      }
     ],
-    "explain": "**Képlet:** $B\\approx2f_m\\left(1+\\Phi_D+\\sqrt{\\Phi_D}\\right)$\n\n**Behelyettesítés:** $f_m\\mapsto20\\ \\mathrm{kHz}$, $\\Phi_D\\mapsto3{,}4$ ↦ $40\\cdot(4{,}4+1{,}84)$\n\n**Számolva:** $B\\approx250\\ \\mathrm{kHz}$"
-   },
-   {
-    "id": "osszevetes",
-    "prompt": "Mit mutat a két eredmény összevetése?",
-    "hints": [
-     "Melyik nagyobb, és melyik a pontosabb?"
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "A Carson-szabály durvább, kisebb sávszélességet ad.",
-       "correct": true
-      },
-      {
-       "text": "A Carson-szabály a pontosabb, a Bessel-becslés túlbecsül.",
-       "why": "Fordítva: a Bessel-függvényes becslés a pontosabb, a Carson-szabály a durvább közelítés, és itt kisebbet ad."
-      },
-      {
-       "text": "A két becslés mindig ugyanazt adja.",
-       "why": "176 és 250 kHz: lényegesen eltérnek, a pontosabb becslés nagyobb."
-      },
-      {
-       "text": "Ez a jel keskenysávú FM, mert $\\Phi_D<10$.",
-       "why": "Keskenysávú az FM, ha $\\Phi_D<0{,}1$; szélessávú, ha $\\Phi_D>10$. A 3,4 a kettő között van."
-      }
-     ]
-    },
-    "explain": "Carson szerint 176 kHz, a pontosabb becsléssel kb. 250 kHz: a Carson-szabály durvább, kisebb értéket ad. Keskenysávú FM: $\\Phi_D<0{,}1$, szélessávú: $\\Phi_D>10$."
+    "explain": "**Képlet:** $B\\approx2f_m\\left(1+\\Phi_D+\\sqrt{\\Phi_D}\\right)$\n\n**Behelyettesítés:** $f_m\\mapsto20\\ \\mathrm{kHz}$, $\\Phi_D\\mapsto3{,}4$\n\n**Számolva:** $B\\approx40\\cdot(4{,}4+1{,}84)\\approx250\\ \\mathrm{kHz}$\n\nA Carson-szabály (176 kHz) durvább, itt kisebb sávot ad. A jel nem keskenysávú, mert ahhoz $\\Phi_D<0{,}1$ kellene, a szélessávúhoz pedig $\\Phi_D>10$."
    }
   ],
   "summary": "| | képlet | $B$ |\n|---|---|---|\n| löket | $f_D=\\Phi_Df_m$ | 68 kHz |\n| Carson | $2(f_D+f_m)$ | **176 kHz** |\n| pontosabb | $2f_m(1+\\Phi_D+\\sqrt{\\Phi_D})$ | **≈ 250 kHz** |\n\n**Csapda:** a Carson-képletbe frekvencialöket kell, nem fázislöket.",

@@ -23,11 +23,11 @@
       },
       {
        "text": "A vett adótól két középfrekvenciányira",
-       "why": "Ez akkor helyes, ha ez a tükörfrekvencia helye, egy későbbi lépés: az oszcillátor túloldalán van."
+       "why": "Ott a tükörfrekvencia van, az oszcillátor túloldalán."
       },
       {
        "text": "Rögzített frekvencián, a vett sáv alatt",
-       "why": "Ez akkor helyes, ha ez a műholdas LNB: egyetlen, állandó oszcillátorral (pl. $9{,}7\\,\\mathrm{GHz}$) alsó keveréssel keveri le az egész sávot."
+       "why": "Ez a műholdas LNB: egyetlen, állandó oszcillátorral (pl. $9{,}7\\,\\mathrm{GHz}$) alsó keveréssel keveri le az egész sávot."
       }
      ]
     },
@@ -41,16 +41,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Csak az $f_\\mathrm{LO}-f_\\mathrm{be}=f_\\mathrm{KF}$ különbségi terméket engedi át",
+       "text": "Csak a különbségi frekvenciát engedi át",
        "correct": true
       },
       {
        "text": "A keverő előtt kiszűri a tükörfrekvenciás adót",
-       "why": "Ez akkor helyes, ha ez a bemeneti (keverő előtti) sáváteresztő szűrő feladata; erről egy későbbi lépés szól."
+       "why": "Ez a bemeneti (keverő előtti) sáváteresztő szűrő feladata."
       },
       {
        "text": "A demodulátor előtt levágja az amplitúdóingadozást",
-       "why": "Ez akkor helyes, ha ez az FM-demodulátor amplitúdóhatárolója (7. téma)."
+       "why": "Ez az FM-demodulátor amplitúdóhatárolója."
       }
      ]
     },
@@ -64,16 +64,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$f_t=f_\\mathrm{LO}+f_\\mathrm{KF}=f_\\mathrm{be}+2f_\\mathrm{KF}$",
+       "text": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$",
        "correct": true
       },
       {
-       "text": "$f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$",
-       "why": "Ez akkor helyes, ha ez a helyi oszcillátor frekvenciája felső keverésnél, a feladat első lépése."
+       "text": "$f_t=f_\\mathrm{be}+f_\\mathrm{KF}$",
+       "why": "Egy KF-nyire a vett adótól az oszcillátor van. A tükör onnan még egy KF-nyire esik."
       },
       {
-       "text": "$k_o=\\dfrac{f_{o,\\max}}{f_{o,\\min}}$",
-       "why": "Ez akkor helyes, ha ez az oszcillátor hangolási aránya; ez dönt a felső és az alsó keverés között (a feladat utolsó lépése)."
+       "text": "$f_t=f_\\mathrm{be}-2f_\\mathrm{KF}$",
+       "why": "Ez az alsó keverés tükre: ott az oszcillátor és a tükör is a vett adó alatt van."
       }
      ]
     },
@@ -92,11 +92,11 @@
       },
       {
        "text": "Az oszcillátort túl széles arányban kell hangolni; felső keverés kell",
-       "why": "Ez akkor helyes, ha ez a hangolási arány problémája széles sávú vevőnél (a következő lépés)."
+       "why": "Ez a széles sávú vevők hangolási gondja, nem a tükörfrekvenciáé."
       },
       {
        "text": "A két sztereó csatorna felcserélődik; a segédvivő fázisát kell tartani",
-       "why": "Ez akkor helyes, ha ez az FM-sztereó dekóder hibája, ha a $38\\,\\mathrm{kHz}$-es segédvivő $180^\\circ$-kal elcsúszik."
+       "why": "Ez az FM-sztereó dekóder hibája, ha a $38\\,\\mathrm{kHz}$-es segédvivő $180^\\circ$-kal elcsúszik."
       }
      ]
     },
@@ -115,11 +115,11 @@
       },
       {
        "text": "A tükör távolsága a vett adótól: $2f_\\mathrm{KF}$",
-       "why": "Ez akkor helyes, ha ez mindkét keverésnél ugyanannyi, ezért nem dönt közöttük; a bemeneti szűrő méretezéséhez kell."
+       "why": "Ez mindkét keverésnél ugyanannyi, ezért nem dönt közöttük; a bemeneti szűrő méretezéséhez kell."
       },
       {
        "text": "A szabványos középfrekvencia: FM-ben $10{,}7\\,\\mathrm{MHz}$",
-       "why": "Ez akkor helyes, ha ez az FM-műsorszóró vevők középfrekvenciája; adott érték, nem a keverés irányán múlik."
+       "why": "Ez az FM-műsorszóró vevők középfrekvenciája; adott érték, nem a keverés irányán múlik."
       }
      ]
     },
@@ -146,16 +146,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$: a vett jel fölött",
+       "text": "A vett jel fölött, egy KF-nyire",
        "correct": true
       },
       {
-       "text": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$: a tükör",
-       "why": "Ez akkor helyes, ha ez a tükörfrekvencia felső keverésnél: az oszcillátor másik oldalán, $f_\\mathrm{KF}$-nyivel feljebb."
+       "text": "A vett jel fölött, két KF-nyire",
+       "why": "Ott a tükörfrekvencia van, az oszcillátor másik oldalán."
       },
       {
-       "text": "$f_\\mathrm{LO,max}/f_\\mathrm{LO,min}$: hangolási arány",
-       "why": "Ez akkor helyes, ha ez a következő lépés: ezzel döntöd el, melyik keverés jobb."
+       "text": "A vett jel alatt, egy KF-nyire",
+       "why": "Ez az alsó keverés."
       }
      ]
     },
@@ -174,11 +174,11 @@
       },
       {
        "text": "Tükörelnyomás: a tükör essen a bemeneti szűrőn kívül",
-       "why": "Ez akkor helyes, ha ez a középfrekvencia megválasztásának szempontja: nagyobb KF-nél a tükör messzebb esik a vett jeltől."
+       "why": "Ez a középfrekvencia megválasztásának szempontja: nagyobb KF-nél a tükör messzebb esik a vett jeltől."
       },
       {
        "text": "Szelektivitás: a KF-szűrő vágja le a szomszéd adót",
-       "why": "Ez akkor helyes, ha ez a KF-szűrő feladata (fix frekvencián szűr); a keverési irány ezen nem változtat."
+       "why": "Ez a KF-szűrő feladata (fix frekvencián szűr); a keverési irány ezen nem változtat."
       }
      ]
     },
@@ -197,11 +197,11 @@
       },
       {
        "text": "$f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$: a vett jel fölött",
-       "why": "Ez akkor helyes, ha ez a felső keverés: ott az oszcillátor a vett jel fölött van."
+       "why": "Ez a felső keverés: ott az oszcillátor a vett jel fölött van."
       },
       {
-       "text": "$f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$: a tükör",
-       "why": "Ez akkor helyes, ha ez a tükörfrekvencia alsó keverésnél, a következő lépés."
+       "text": "$f_\\mathrm{LO}=f_\\mathrm{be}-2f_\\mathrm{KF}$: a vett jel alatt",
+       "why": "Két KF-nyire a tükör van, az oszcillátor csak egy KF-nyire."
       }
      ]
     },
@@ -215,16 +215,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$, abszolút értékkel",
+       "text": "$f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$",
        "correct": true
       },
       {
-       "text": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$, felső keverésnél",
-       "why": "Ez akkor helyes, ha ez a tükörfrekvencia felső keverésnél: ott a tükör a vett jel fölött van."
+       "text": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$",
+       "why": "Ez a felső keverés tükre: ott a tükör a vett jel fölött van."
       },
       {
-       "text": "$f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$, alsó keverésnél",
-       "why": "Ez akkor helyes, ha ez az oszcillátor helye alsó keverésnél; a tükör ettől még KF-nyivel lejjebb van."
+       "text": "$f_t=|f_\\mathrm{be}-f_\\mathrm{KF}|$",
+       "why": "Ez az oszcillátor helye alsó keverésnél. A tükör ettől még egy KF-nyire van."
       }
      ]
     },
@@ -305,22 +305,22 @@
    },
    {
     "id": "s1",
-    "prompt": "Alsó keverésnél hová esne a tükörsáv, és mit kezd vele az aluláteresztő RF-szűrő?",
+    "prompt": "Mit kezd az aluláteresztő RF-szűrő az $1\\ldots2\\,\\mathrm{MHz}$-es tükörsávval, és igaza van-e az ismerősnek?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$1\\ldots2\\,\\mathrm{MHz}$-re, a sáv alá: a szűrő átengedi",
+       "text": "Átengedi, ezért az ismerősnek nincs igaza",
        "correct": true
       },
       {
-       "text": "$7\\ldots8\\,\\mathrm{MHz}$-re, a sáv fölé: a szűrő elnyomja",
-       "why": "Ez akkor helyes, ha ez a felső keverés tükörsávja ($f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$): ezt az aluláteresztő szűrő meg tudja fogni, ezért a készülék felső keverésű."
+       "text": "Elnyomja, ezért az ismerősnek igaza van",
+       "why": "Az aluláteresztő a határa alatt mindent átenged, az $1\\ldots2\\,\\mathrm{MHz}$ pedig a vételi sáv alatt van."
       },
       {
-       "text": "$2{,}5\\ldots3{,}5\\,\\mathrm{MHz}$-re, ide hangol az oszcillátor",
-       "why": "Ez akkor helyes, ha ez az alsó keverés oszcillátortartománya ($f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$); a tükör ettől még egy KF-fel lejjebb van."
+       "text": "Átengedi, de a KF-szűrő kiszűri, így igaza van",
+       "why": "A keverés után a tükör is pontosan a KF-re kerül, a KF-szűrő már nem tudja leválasztani."
       }
      ]
     },
@@ -387,29 +387,6 @@
     "explain": "**Képlet:** $f_{LO,\\max}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{LO,\\max}=5+1{,}5=6{,}5\\ \\mathrm{MHz}$\n\nFelső keverésnél az oszcillátor egy KF-fel a vett adó fölött van. A sáv két végére: $4+1{,}5=5{,}5$ és $5+1{,}5=6{,}5\\,\\mathrm{MHz}$.\n\n**Jelölések:** $f_\\mathrm{be}$ a vett adó frekvenciája ($4\\ldots5\\,\\mathrm{MHz}$), $f_\\mathrm{KF}$ középfrekvencia ($1{,}5\\,\\mathrm{MHz}$), $f_\\mathrm{LO}$ a helyi oszcillátor frekvenciája [MHz], $f_t$ tükörfrekvencia [MHz]"
    },
    {
-    "id": "s3",
-    "prompt": "Hová teheted az aluláteresztő RF-szűrő határfrekvenciáját?",
-    "hints": [],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "$5\\,\\mathrm{MHz}<f_h<7\\,\\mathrm{MHz}$ közé, pl. $6\\,\\mathrm{MHz}$-re",
-       "correct": true
-      },
-      {
-       "text": "$2\\,\\mathrm{MHz}<f_h<4\\,\\mathrm{MHz}$ közé, felüláteresztővel",
-       "why": "Ez akkor helyes, ha ez alsó keverésnél, felüláteresztő RF-szűrővel lenne a határ helye: a $1\\ldots2\\,\\mathrm{MHz}$-es tükörsáv teteje és a $4\\,\\mathrm{MHz}$-es sávalj közé."
-      },
-      {
-       "text": "$B\\approx2(\\Delta f+f_m)\\approx256\\,\\mathrm{kHz}$, egy adás sávja",
-       "why": "Ez akkor helyes, ha ez egy sztereó FM adás Carson-sávja ($\\Delta f=75$, $f_m=53\\,\\mathrm{kHz}$): a KF-szűrő szélessége, nem az RF-szűrő határa."
-      }
-     ]
-    },
-    "explain": "A szűrő engedje át a vételi sávot ($5\\,\\mathrm{MHz}$-ig), és nyomja el a legalsó tükröt ($4+2\\cdot1{,}5=7\\,\\mathrm{MHz}$). A nagyon meredek szűrő a $2\\,\\mathrm{MHz}$-es résbe bárhová kerülhet; egy adás fél sávja ($\\approx128\\,\\mathrm{kHz}$) ehhez képest kicsi.\n\n**Jelölések:** $f_h$ az RF-szűrő határfrekvenciája [MHz], $B$ egy FM adás (Carson-)sávszélessége [kHz], $\\Delta f$ frekvencialöket [kHz], $f_m$ a moduláló jel legnagyobb frekvenciája [kHz]"
-   },
-   {
     "id": "s4",
     "prompt": "Mekkora a rádiós sáv tükörfrekvencia-sávjának alsó széle ($f_{t,\\min}$)?",
     "hints": [],
@@ -467,7 +444,30 @@
       "msg": "Ez az oszcillátor frekvenciája. A tükör ettől még egy KF-fel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_{t,\\max}=f_\\mathrm{be}+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{t,\\max}=5+2\\cdot1{,}5=8\\ \\mathrm{MHz}$\n\nFelső keverésnél a tükör az oszcillátor túloldalán, a vett adótól két KF-nyire fölfelé van: $4+3=7$ és $5+3=8\\,\\mathrm{MHz}$. Ez a szűrő határa fölé esik, a szűrő elnyomja.\n\n**Jelölések:** $f_\\mathrm{be}$ a vett adó frekvenciája ($4\\ldots5\\,\\mathrm{MHz}$), $f_\\mathrm{KF}$ középfrekvencia ($1{,}5\\,\\mathrm{MHz}$), $f_\\mathrm{LO}$ a helyi oszcillátor frekvenciája [MHz], $f_t$ tükörfrekvencia [MHz]"
+    "explain": "**Képlet:** $f_{t,\\max}=f_\\mathrm{be}+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{t,\\max}=5+2\\cdot1{,}5=8\\ \\mathrm{MHz}$\n\nFelső keverésnél a tükör az oszcillátor túloldalán, a vett adótól két KF-nyire fölfelé van: $4+3=7$ és $5+3=8\\,\\mathrm{MHz}$.\n\n**Jelölések:** $f_\\mathrm{be}$ a vett adó frekvenciája ($4\\ldots5\\,\\mathrm{MHz}$), $f_\\mathrm{KF}$ középfrekvencia ($1{,}5\\,\\mathrm{MHz}$), $f_\\mathrm{LO}$ a helyi oszcillátor frekvenciája [MHz], $f_t$ tükörfrekvencia [MHz]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Hová teheted az aluláteresztő RF-szűrő határfrekvenciáját?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$5$ és $7\\,\\mathrm{MHz}$ közé",
+       "correct": true
+      },
+      {
+       "text": "$4$ és $5\\,\\mathrm{MHz}$ közé",
+       "why": "Ez a vételi sáv: a határ fölötti adókat a szűrő levágná."
+      },
+      {
+       "text": "$7$ és $8\\,\\mathrm{MHz}$ közé",
+       "why": "Ez a tükörsáv: a határ alatti tüköradókat a szűrő átengedné."
+      }
+     ]
+    },
+    "explain": "A szűrő engedje át a vételi sávot ($5\\,\\mathrm{MHz}$-ig), és nyomja el a legalsó tükröt ($4+2\\cdot1{,}5=7\\,\\mathrm{MHz}$). A nagyon meredek szűrő a $2\\,\\mathrm{MHz}$-es résbe bárhová kerülhet; egy adás fél sávja ($\\approx128\\,\\mathrm{kHz}$) ehhez képest kicsi.\n\n**Jelölések:** $f_h$ az RF-szűrő határfrekvenciája [MHz], $B$ egy FM adás (Carson-)sávszélessége [kHz], $\\Delta f$ frekvencialöket [kHz], $f_m$ a moduláló jel legnagyobb frekvenciája [kHz]"
    }
   ],
   "jelek": {
@@ -610,11 +610,11 @@
       },
       {
        "text": "Alapsávban a két hang, $19\\,\\mathrm{kHz}$-es pilot, és a $38\\,\\mathrm{kHz}$-es segédvivő",
-       "why": "Ez akkor helyes, ha a vivős AM-DSB-ben lenne ott a segédvivő; az FM-sztereó elnyomja, a vevő a pilotból kétszerezéssel állítja vissza. Az oldalsávok kellenének helyette."
+       "why": "A vivős AM-DSB-ben ott lenne a segédvivő, de az FM-sztereó elnyomja. A vevő a pilotból kétszerezéssel állítja vissza. Helyette az oldalsávok vannak a jelben."
       },
       {
        "text": "Csak a két hang alapsávban: $392$ és $659{,}25\\,\\mathrm{Hz}$",
-       "why": "Ez akkor helyes, ha ez az $L+R$ összegjel, amit a monó vevő hasznosít; a sztereó multiplexben a pilot és az $L-R$ is benne van."
+       "why": "Ez az $L+R$ összegjel, amit a monó vevő hasznosít; a sztereó multiplexben a pilot és az $L-R$ is benne van."
       }
      ]
     },
@@ -660,11 +660,11 @@
       },
       {
        "text": "$38\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha ezen a segédvivőn megy DSB-SC modulációval az $S=L-R$ különbségi jel."
+       "why": "Ezen a segédvivőn megy DSB-SC modulációval az $S=L-R$ különbségi jel."
       },
       {
        "text": "$57\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha itt van az RDS adatcsatorna segédvivője (a pilot harmadik harmonikusa)."
+       "why": "Itt van az RDS adatcsatorna segédvivője (a pilot harmadik harmonikusa)."
       }
      ]
     },
@@ -696,11 +696,11 @@
       },
       {
        "text": "Alapsávban, 0 és 15 kHz között",
-       "why": "Ez akkor helyes, ha Így megy az $M=L+R$ összegjel, ezt hallja a mono vevő is."
+       "why": "Így megy az $M=L+R$ összegjel, ezt hallja a mono vevő is."
       },
       {
        "text": "19 kHz-en, önálló szinuszként",
-       "why": "Ez akkor helyes, ha ez a pilotjel: belőle állítja vissza a vevő a 38 kHz-et."
+       "why": "Ez a pilotjel: belőle állítja vissza a vevő a 38 kHz-et."
       }
      ]
     },
@@ -732,11 +732,11 @@
       },
       {
        "text": "Az $S=L-R$ különbségi jelet",
-       "why": "Ez akkor helyes, ha ez a 38 kHz-es segédvivőn megy, csak a sztereó vevő demodulálja."
+       "why": "Ez a 38 kHz-es segédvivőn megy, csak a sztereó vevő demodulálja."
       },
       {
        "text": "Az $L'=0{,}75L+0{,}25R$ jelet",
-       "why": "Ez akkor helyes, ha ez a sztereó vevő bal kimenete, ha az $S$ jel 6 dB-lel (a felére) csillapodik: $\\frac{M+S/2}{2}=0{,}75L+0{,}25R$."
+       "why": "Ez a sztereó vevő bal kimenete, ha az $S$ jel 6 dB-lel (a felére) csillapodik: $\\frac{M+S/2}{2}=0{,}75L+0{,}25R$."
       }
      ]
     },
@@ -768,11 +768,11 @@
       },
       {
        "text": "Visszaállítja az adóban kiemelt magas hangok szintjét",
-       "why": "Ez akkor helyes, ha ez a de-emphasis szűrő feladata a vevőben (7. téma)."
+       "why": "Ez a de-emphasis szűrő feladata a vevőben."
       },
       {
        "text": "Elnyomja a keverő előtt a tükörfrekvencián szóló adót",
-       "why": "Ez akkor helyes, ha ez a szuperheterodin vevő bemeneti sáváteresztő szűrőjének feladata."
+       "why": "Ez a szuperheterodin vevő bemeneti sáváteresztő szűrőjének feladata."
       }
      ]
     },
@@ -804,11 +804,11 @@
       },
       {
        "text": "$38\\,\\mathrm{kHz}$-en",
-       "why": "Ez akkor helyes, ha itt van az $S$ különbségi jel (elnyomott) segédvivője."
+       "why": "Itt van az $S$ különbségi jel (elnyomott) segédvivője."
       },
       {
        "text": "$19\\,\\mathrm{kHz}$-en",
-       "why": "Ez akkor helyes, ha itt van a sztereó pilotjel."
+       "why": "Itt van a sztereó pilotjel."
       }
      ]
     },
@@ -840,11 +840,11 @@
       },
       {
        "text": "$f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$",
-       "why": "Ez akkor helyes, ha ez az oszcillátorfrekvencia alsó keverésnél: az oszcillátor a vett jel alatt van (pl. a műholdas LNB)."
+       "why": "Ez az oszcillátorfrekvencia alsó keverésnél: az oszcillátor a vett jel alatt van (pl. a műholdas LNB)."
       },
       {
-       "text": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$",
-       "why": "Ez akkor helyes, ha ez a tükörfrekvencia felső keverésnél: az oszcillátor másik oldalán, a vett jeltől $2f_\\mathrm{KF}$-re."
+       "text": "$f_\\mathrm{LO}=f_\\mathrm{be}+2f_\\mathrm{KF}$",
+       "why": "Két KF-nyire a tükörfrekvencia van, az oszcillátor csak egy KF-nyire."
       }
      ]
     },
@@ -875,12 +875,12 @@
        "correct": true
       },
       {
-       "text": "$f_\\mathrm{KF}$-re, az oszcillátortól mérve",
-       "why": "Ez akkor helyes, ha ennyire van az oszcillátor a vett jeltől, és ennyire a tükör is az oszcillátor másik oldalán."
+       "text": "$f_\\mathrm{KF}$-re, mindkét keverésnél",
+       "why": "Ennyire az oszcillátor van a vett jeltől. A tükör az oszcillátor másik oldalán, még egy $f_\\mathrm{KF}$-re esik."
       },
       {
-       "text": "$f_D$-re, az FSK vivőjétől mérve",
-       "why": "Ez akkor helyes, ha ennyire van FSK-nál mindkét jelzőfrekvencia a vivőtől: ez a frekvencialöket (9. téma)."
+       "text": "$2f_\\mathrm{KF}$-re, de csak felső keverésnél",
+       "why": "Alsó keverésnél ugyanekkora a távolság, csak a tükör a vett jel alatt van."
       }
      ]
     },
@@ -912,11 +912,11 @@
       },
       {
        "text": "Egy vivős QAM, emelt koszinuszos szűréssel",
-       "why": "Ez akkor helyes, ha ez a DVB-C kábeltévés csatorna (pl. 256-QAM)."
+       "why": "Ez a DVB-C kábeltévés csatorna (pl. 256-QAM)."
       },
       {
        "text": "GMSK, nyolc időréses TDMA-keretekben",
-       "why": "Ez akkor helyes, ha ez a GSM rádiós interfésze (12. téma)."
+       "why": "Ez a GSM rádiós interfésze."
       }
      ]
     },
@@ -926,7 +926,7 @@
  },
  {
   "id": "ik-q-kv11-009",
-  "title": "Miért nem zavarják egymást egy egyfrekvenciás hálózat (SFN) azonos frekvencián sugárzó DVB",
+  "title": "Miért nem zavarják egymást egy egyfrekvenciás hálózat (SFN) azonos frekvencián sugárzó DVB-T adói?",
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
@@ -948,11 +948,11 @@
       },
       {
        "text": "A tükörfrekvenciás adót a bemeneti szűrő elnyomja",
-       "why": "Ez akkor helyes, ha ez a szuperheterodin vevő előszelekciója, más frekvenciájú adó ellen véd."
+       "why": "Ez a szuperheterodin vevő előszelekciója, más frekvenciájú adó ellen véd."
       },
       {
        "text": "A szomszédos cellák más-más vivőt kapnak",
-       "why": "Ez akkor helyes, ha ez a cellás frekvenciatervezés elve (12. téma); az SFN épp ennek ellenkezője."
+       "why": "Ez a cellás frekvenciatervezés elve, az SFN épp ennek ellenkezője."
       }
      ]
     },
@@ -973,7 +973,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mekkora útkülönbség lehet legfeljebb két SFN-adó között, ha ismert a védőintervallum?",
+    "prompt": "Mekkora útkülönbség lehet legfeljebb két SFN-adó között, ha ismert a $T_{GI}$ védőintervallum?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -983,12 +983,12 @@
        "correct": true
       },
       {
-       "text": "$R_s=\\dfrac{k}{(1+GI)\\,T_0}$",
-       "why": "Ez akkor helyes, ha ez a DVB-T szimbólumsebessége: $k$ adatvivő, egy OFDM-szimbólum $(1+GI)\\,T_0$ hosszú."
+       "text": "$\\Delta l=c\\,T_0$",
+       "why": "A $T_0$ a hasznos szimbólumidő. A visszhangnak a jóval rövidebb védőintervallumon belül kell megérkeznie."
       },
       {
-       "text": "$B=\\dfrac{n+1}{T_0}$",
-       "why": "Ez akkor helyes, ha ez az OFDM-jel (DVB-T) sávszélessége $n$ vivőnél."
+       "text": "$\\Delta l=\\dfrac{c\\,T_{GI}}{2}$",
+       "why": "Felezni oda-vissza útnál kell. Itt két adótól egy irányban jön a jel."
       }
      ]
     },
@@ -1020,11 +1020,11 @@
       },
       {
        "text": "Kiszámolod a bitsebességet: $R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez a feladat második lépése, ehhez már kell az $R_s$."
+       "why": "Ez a feladat második lépése, ehhez már kell az $R_s$."
       },
       {
        "text": "Kiszámolod a műsorok számát: $\\lfloor R_b/R_\\text{műsor}\\rfloor$",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése, ehhez már kell az $R_b$."
+       "why": "Ez a feladat utolsó lépése, ehhez már kell az $R_b$."
       }
      ]
     },
@@ -1056,11 +1056,11 @@
       },
       {
        "text": "Sávszélesség / (1 + lekerekítés), kerekítés nélkül",
-       "why": "Ez akkor helyes, ha Így kapod a szimbólumsebességet, ez a feladat első lépése."
+       "why": "Így kapod a szimbólumsebességet, ez a feladat első lépése."
       },
       {
        "text": "Cellák száma / klaszterméret, felfelé kerekítve",
-       "why": "Ez akkor helyes, ha ez a cellás feladat lépése (12. téma): hány klaszter fedi le a területet."
+       "why": "Ez a cellás hálózatok számítása: hány klaszter fedi le a területet."
       }
      ]
     },
@@ -1092,11 +1092,11 @@
       },
       {
        "text": "A belső hibavédő kód arányát, pl. 3/4",
-       "why": "Ez akkor helyes, ha ez a DVB-T belső hibavédő kódjának (FEC) aránya, a bitsebesség képletében külön tényező."
+       "why": "Ez a DVB-T belső hibavédő kódjának (FEC) aránya, a bitsebesség képletében külön tényező."
       },
       {
        "text": "A védőintervallum arányát, pl. 1/4",
-       "why": "Ez akkor helyes, ha ez a DVB-T $GI$-je: az OFDM-szimbólum $(1+GI)\\,T_0$ hosszú."
+       "why": "Ez a DVB-T $GI$-je: az OFDM-szimbólum $(1+GI)\\,T_0$ hosszú."
       }
      ]
     },
@@ -1128,11 +1128,11 @@
       },
       {
        "text": "A vevő elnyomja a magas hangokat, és velük a zajt",
-       "why": "Ez akkor helyes, ha ez a párja, a de-emphasis a vevőben (Európában 50 µs)."
+       "why": "Ez a párja, a de-emphasis a vevőben (Európában 50 µs)."
       },
       {
        "text": "Az adó elnyomja a vivőt, mert az csak pazarolna",
-       "why": "Ez akkor helyes, ha ez a DSB-SC: így megy az $S$ jel a 38 kHz-es segédvivőn."
+       "why": "Ez a DSB-SC: így megy az $S$ jel a 38 kHz-es segédvivőn."
       }
      ]
     },
@@ -1149,7 +1149,7 @@
    "ik-fm-sztereo"
   ],
   "origin": "kártya K081",
-  "statement": "A műhold a $10{,}7\\ldots11{,}7\\,\\mathrm{GHz}$-es sávban sugároz, a beltéri egység $1\\ldots2\\,\\mathrm{GHz}$-et vár. A kettő között a tányér fókuszában ülő LNB (kis zajú lekeverő egység) áll.",
+  "statement": "Az LNB a műholdvevő tányérjának fókuszában ülő egység.",
   "steps": [
    {
     "id": "s1",
@@ -1164,11 +1164,11 @@
       },
       {
        "text": "A 19 kHz-es pilotból 38 kHz-es segédvivőt állít elő",
-       "why": "Ez akkor helyes, ha ez az FM-sztereó dekóder feladata."
+       "why": "Ez az FM-sztereó dekóder feladata."
       },
       {
        "text": "A keverő előtt elnyomja a tükörfrekvenciás adót",
-       "why": "Ez akkor helyes, ha ez a szuperheterodin vevő bemeneti szűrője."
+       "why": "Ez a szuperheterodin vevő bemeneti szűrője."
       }
      ]
     },
@@ -1200,11 +1200,11 @@
       },
       {
        "text": "A keverő előtt elnyomja a tükörfrekvencián szóló adót",
-       "why": "Ez akkor helyes, ha ez a bemeneti (előszelekciós) szűrő feladata."
+       "why": "Ez a bemeneti (előszelekciós) szűrő feladata."
       },
       {
        "text": "A hangolással együtt mozog, a vett jel fölött vagy alatt",
-       "why": "Ez akkor helyes, ha ez a helyi oszcillátor: felső keverésnél fölötte, alsónál alatta."
+       "why": "Ez a helyi oszcillátor: felső keverésnél fölötte, alsónál alatta."
       }
      ]
     },
@@ -1236,11 +1236,11 @@
       },
       {
        "text": "A keverő kimenetén a különbségi frekvencia, amelyet a KF-szűrő átenged",
-       "why": "Ez akkor helyes, ha ez maga a középfrekvencia."
+       "why": "Ez maga a középfrekvencia."
       },
       {
        "text": "A vett jel fölött egy KF-nyire lévő frekvencia, ahol az oszcillátor fut",
-       "why": "Ez akkor helyes, ha ez az oszcillátorfrekvencia felső keverésnél."
+       "why": "Ez az oszcillátorfrekvencia felső keverésnél."
       }
      ]
     },
@@ -1267,16 +1267,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Úgy, hogy a tükörsáv oda essen, ahol az RF-szűrő elnyom, vagy nincs adó",
+       "text": "A tükörsáv olyan helyre essen, amelyet az RF-szűrő elnyom",
        "correct": true
       },
       {
-       "text": "Az oszcillátor a vett jel alatt van, egy KF-nyire",
-       "why": "Ez akkor helyes, ha ez az alsó keverés definíciója: $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$."
+       "text": "Az oszcillátor minél alacsonyabb frekvencián járjon",
+       "why": "Nem az oszcillátor frekvenciája dönt, hanem az, hogy a tükör elnyomható helyre kerüljön."
       },
       {
-       "text": "A KF-szűrő egyetlen adás Carson-sávját engedi át",
-       "why": "Ez akkor helyes, ha Így méretezed a KF-szűrő sávszélességét: $B_\\mathrm{KF}\\approx2(\\Delta f+f_m)$ (CCIR FM-vevő feladat)."
+       "text": "A KF-szűrő el tudja nyomni a tükörsávot",
+       "why": "A keverés után a tükör is a KF-re esik, a KF-szűrő már nem választja le."
       }
      ]
     },
@@ -1297,7 +1297,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "DVB-T-nél adott az összes vivő száma és a hasznos szimbólumidő. Melyik képlettel kapod a jel sávszélességét?",
+    "prompt": "DVB-T-nél adott az összes vivő száma ($n$) és a hasznos szimbólumidő ($T_0$). Melyik képlettel kapod a jel sávszélességét?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1307,12 +1307,12 @@
        "correct": true
       },
       {
-       "text": "$R_s=\\dfrac{k}{(1+g)\\,T_0}$",
-       "why": "Ez akkor helyes, ha ez az OFDM szimbólumsebessége: az adatvivők száma osztva a védőintervallummal megnövelt szimbólumidővel."
+       "text": "$B=\\dfrac{n+1}{2T_0}$",
+       "why": "A szomszédos vivők távolsága $1/T_0$, nem ennek a fele."
       },
       {
        "text": "$B=R_s\\,(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez egyvivős (pl. DVB-C) jel sávszélessége lekerekítéses szűréssel."
+       "why": "Ez egyvivős (pl. DVB-C) jel sávszélessége lekerekítéses szűréssel."
       }
      ]
     },
@@ -1333,7 +1333,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "DVB-T-nél melyik képlet adja a szimbólumsebességet az adatvivők számából?",
+    "prompt": "DVB-T-nél melyik képlet adja a szimbólumsebességet a $k$ adatvivőből? ($T_0$ a hasznos szimbólumidő, $g$ a védőintervallum aránya)",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1343,12 +1343,12 @@
        "correct": true
       },
       {
-       "text": "$B=\\dfrac{n+1}{T_0}$",
-       "why": "Ez akkor helyes, ha ez az OFDM-jel sávszélessége az összes vivő számából."
+       "text": "$R_s=\\dfrac{k}{T_0}$",
+       "why": "Kimaradt a védőintervallum. Egy OFDM-szimbólum $(1+g)\\,T_0$ ideig tart."
       },
       {
        "text": "$R_s=\\dfrac{B}{1+\\alpha}$",
-       "why": "Ez akkor helyes, ha ez egyvivős DVB-C jel szimbólumsebessége a csatorna sávszélességéből."
+       "why": "Ez egyvivős DVB-C jel szimbólumsebessége a csatorna sávszélességéből."
       }
      ]
     },
@@ -1358,7 +1358,7 @@
  },
  {
   "id": "ik-q-kv11-303",
-  "title": "A DVB-T multiplex nettó bitsebességét kérik, a szimbólumsebesség megvan. Melyik kifejezésb",
+  "title": "A DVB-T multiplex nettó bitsebességét kérik, a szimbólumsebesség megvan. Melyik kifejezésbe helyettesítesz?",
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
@@ -1380,11 +1380,11 @@
       },
       {
        "text": "$R_b=R_s\\log_2M\\cdot\\dfrac{188}{204}$",
-       "why": "Ez akkor helyes, ha ez a DVB-C nettó bitsebessége: ott csak a Reed–Solomon-kód ($188/204$) csökkenti, belső konvolúciós kód nincs."
+       "why": "Ez a DVB-C nettó bitsebessége: ott csak a Reed–Solomon-kód ($188/204$) csökkenti, belső konvolúciós kód nincs."
       },
       {
-       "text": "$R_s=\\dfrac{k}{(1+g)\\,T_0}$",
-       "why": "Ez akkor helyes, ha ez maga az OFDM szimbólumsebessége, a számolás előző lépése."
+       "text": "$R_b=R_s\\,M\\cdot r_\\text{FEC}\\cdot\\dfrac{188}{204}$",
+       "why": "Egy szimbólum $\\log_2M$ bitet visz, nem $M$-et."
       }
      ]
     },
@@ -1416,11 +1416,11 @@
       },
       {
        "text": "$57\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha itt van az RDS segédvivője, a sztereó jel fölött."
+       "why": "Itt van az RDS segédvivője, a sztereó jel fölött."
       },
       {
        "text": "$15\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha eddig terjed a hangfrekvenciás összeg- és különbségi jel (és a mono vevő által hallott rész)."
+       "why": "Eddig terjed a hangfrekvenciás összeg- és különbségi jel (és a mono vevő által hallott rész)."
       }
      ]
     },

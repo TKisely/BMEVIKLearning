@@ -10,7 +10,7 @@
   ],
   "ev": "2018",
   "origin": "2018 tavasz ZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
-  "statement": "A $\\sigma$ fajlagos vezetőképességű talajban igen nagy mélységben egy kicsiny $r_0$ sugarú földelő gömb van. Adjon közelítő formulát a földelési ellenállására! A második lépésben a gömb középpontja csak $h=5r_0$ mélyen van (2018 tavasz pótZH).",
+  "statement": "A $\\sigma$ fajlagos vezetőképességű talajban igen nagy mélységben egy kicsiny $r_0$ sugarú földelő gömb van. Adjon közelítő formulát a földelési ellenállására!",
   "steps": [
    {
     "id": "melyen",
@@ -109,7 +109,7 @@
       },
       {
        "text": "$U=\\dfrac{2I}{4\\pi\\sigma h}$",
-       "why": "Ez a felszín potenciálja közvetlenül a gömb felett (A pont)."
+       "why": "Ez a felszín potenciálja közvetlenül a gömb felett."
       },
       {
        "text": "$U=\\dfrac{I}{4\\pi\\sigma r_0}$",
@@ -175,7 +175,7 @@
       },
       {
        "text": "$U=\\dfrac{2I}{4\\pi\\sigma h}$",
-       "why": "Ez a felszín potenciálja közvetlenül a gömb felett (A pont)."
+       "why": "Ez a felszín potenciálja közvetlenül a gömb felett."
       },
       {
        "text": "$U=\\dfrac{I}{4\\pi\\sigma r_0}$",
@@ -273,8 +273,8 @@
        "why": "Ez a teljesítménysűrűség (W/m³), még a térfogattal szorozni kell."
       },
       {
-       "text": "$P=\\sqrt{\\dfrac{\\sigma P}{V}}$",
-       "why": "Ez a legkisebb lehetséges maximális áramsűrűség egy másik feladatból."
+       "text": "$P=\\dfrac{I^2l}{2\\sigma r_0^2\\pi}$",
+       "why": "Az $\\tfrac12$ szorzó szinuszos áram csúcsértékénél kell, itt egyenáram folyik."
       }
      ]
     },
@@ -384,12 +384,12 @@
        "correct": true
       },
       {
-       "text": "$\\varphi=0$ a felületen",
-       "why": "Ez Dirichlet peremfeltétel, földelt fémfelületre igaz, nem szigetelő határra."
+       "text": "$\\dfrac{\\partial\\varphi}{\\partial n}=-\\dfrac{\\rho_s}{\\varepsilon}$",
+       "why": "Ez elektrosztatikában igaz egy fémfelület szigetelő felőli oldalán, nem az áramot vezető közegben."
       },
       {
-       "text": "$E_t=0$ a felületen",
-       "why": "Ez fémfelületen igaz elektrosztatikában. Itt az áramvonalak éppen a felülettel párhuzamosan haladnak."
+       "text": "$\\dfrac{\\partial\\varphi}{\\partial n}=-\\dfrac{J}{\\sigma}$",
+       "why": "Ez akkor lenne így, ha a teljes áram merőlegesen átfolyna a felületen. A szigetelőbe nem folyik áram, az áramvonalak a felülettel párhuzamosak."
       },
       {
        "text": "$\\sigma_1\\dfrac{\\partial\\varphi_1}{\\partial n}=\\sigma_2\\dfrac{\\partial\\varphi_2}{\\partial n}$, mindkettő nullától különböző",
@@ -483,8 +483,8 @@
        "why": "Ez dimenzióban sem kapacitás, $R$ helyett $G=1/R$ kell."
       },
       {
-       "text": "$R=\\dfrac{\\varepsilon}{\\sigma C}$",
-       "why": "Ez a B csoport kérdésére (az ellenállás a kapacitásból) a válasz."
+       "text": "$C=\\dfrac{\\varepsilon_0}{\\sigma R}$",
+       "why": "Az elektródák között nem vákuum van, hanem $\\varepsilon$ permittivitású anyag."
       }
      ]
     },
@@ -573,7 +573,7 @@
   "steps": [
    {
     "id": "tukor",
-    "prompt": "Milyen tükörforrás kell a fémsíkhoz?",
+    "prompt": "A vezetékből hosszegységenként $i$ áram folyik ki. Milyen tükörforrás kell a fémsíkhoz?",
     "hints": [
      "A fémsík ekvipotenciális, a potenciálja nulla.",
      "Az elektrosztatikus vonaltöltés és földelt sík esetéhez hasonló."
@@ -624,8 +624,8 @@
        "why": "A tükörforrás $2h$ távolságra van, nem $h$-ra."
       },
       {
-       "text": "$G'=\\dfrac{\\pi\\sigma}{\\ln(d/R)}$",
-       "why": "Ez két párhuzamos vezeték (kettősvezeték) között lenne."
+       "text": "$G'=\\dfrac{\\pi\\sigma}{\\ln(2h/R)}$",
+       "why": "Ez két, egymástól $2h$ távolságra lévő vezeték közötti vezetés. A vezeték és a sík között ennek kétszerese van."
       }
      ]
     },
@@ -738,7 +738,7 @@
       },
       {
        "text": "$J=\\dfrac{\\rho_0a}{2\\Delta t}$",
-       "why": "Kimaradt a térfogat és a felület arányából jövő $a/3$ tényező helyett csak a felezés."
+       "why": "A gömb térfogatának és felületének aránya $a/3$, itt az $\\tfrac13$ szorzó kimaradt."
       },
       {
        "text": "$J=\\dfrac{\\rho_0a^2}{6\\Delta t}$",
@@ -1169,7 +1169,7 @@
     "explain": "**Képlet:** $U_{l,\\max}=\\dfrac{l\\cdot I}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $l\\mapsto0{,}7\\ \\mathrm{m}$, $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}03\\ \\mathrm{S/m}$, $h\\mapsto2{,}5\\ \\mathrm{m}$\n\n**Számolva:** $x_{\\max}=h/\\sqrt2\\approx1{,}77$ m, $U_{l,\\max}\\approx\\dfrac{0{,}7\\cdot150}{3\\sqrt3\\,\\pi\\cdot0{,}03\\cdot2{,}5^2}\\approx34{,}3$ V"
    }
   ],
-  "summary": "A deriválttal közelített lépésfeszültség csak becslés. A 2018 ősz A adataival pontosan számolva a maximum $31{,}7$ V, és akkor van, ha a lépés $x\\approx1{,}10$ m-nél kezdődik. A ZH-ban a közelítő megoldás a várt.",
+  "summary": "A deriválttal közelített lépésfeszültség csak becslés. A feladat adataival pontosan számolva a maximum $34{,}0$ V, és akkor van, ha a lépés $x\\approx1{,}45$ m-nél kezdődik. A ZH-ban a közelítő megoldás a várt.",
   "jelek": {
    "\\varphi_A": "felszíni pont potenciálja",
    "\\varphi_g": "gömb potenciálja",
@@ -1731,7 +1731,7 @@
       },
       {
        "text": "$\\varphi(x)=\\dfrac{1}{2\\pi\\sigma\\sqrt{x^2+h^2}}$",
-       "why": "Ez a füzet hibás alakja, lemaradt az $I$ szorzó."
+       "why": "Kimaradt az $I$ szorzó, pedig a potenciál arányos a földelő áramával."
       }
      ]
     },
@@ -1759,10 +1759,10 @@
     ],
     "answer": {
      "kind": "number",
-     "value": 122,
+     "value": 122.5,
      "unit": "V"
     },
-    "explain": "**Képlet:** $U_{\\max}=\\dfrac{I\\cdot L}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $I\\mapsto100\\ \\mathrm{A}$, $L\\mapsto0{,}8\\ \\mathrm{m}$, $\\sigma\\mapsto0{,}01\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $U_{\\max}\\approx0{,}0613\\cdot\\dfrac{100\\cdot0{,}8}{0{,}01\\cdot4}\\approx122$ V\n\nItt $\\dfrac{1}{3\\sqrt3\\,\\pi}\\approx0{,}0613$."
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{I\\cdot L}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $I\\mapsto100\\ \\mathrm{A}$, $L\\mapsto0{,}8\\ \\mathrm{m}$, $\\sigma\\mapsto0{,}01\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $U_{\\max}\\approx0{,}0613\\cdot\\dfrac{100\\cdot0{,}8}{0{,}01\\cdot4}\\approx122{,}5$ V\n\nItt $\\dfrac{1}{3\\sqrt3\\,\\pi}\\approx0{,}0613$."
    },
    {
     "id": "pontos",
@@ -1776,16 +1776,6 @@
      "value": 116,
      "unit": "V"
     },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 115,
-       "unit": "V"
-      },
-      "msg": "A füzet $115$ V-ot ír, újraszámolva $116$ V jön ki."
-     }
-    ],
     "explain": "**Képlet:** $U=\\dfrac{I}{2\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{\\sqrt{h^2+x^2}}-\\dfrac{1}{\\sqrt{h^2+(x+L)^2}}\\right)$\n\n**Behelyettesítés:** $I\\mapsto100\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}01\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$, $x\\mapsto1{,}41\\ \\mathrm{m}$, $L\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $U=1591{,}5\\cdot(0{,}4087-0{,}3355)\\approx116$ V\n\nA felszíni potenciál a forrás és a tükörforrás miatt $\\varphi=\\dfrac{I}{2\\pi\\sigma\\sqrt{h^2+x^2}}$, a lépésfeszültség két ilyen érték különbsége."
    }
   ],

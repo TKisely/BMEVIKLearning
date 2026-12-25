@@ -183,10 +183,11 @@ export type GNum = {
 export type GForm = Pick<GNum, 'rhs' | 'vars' | 'rhsCalc' | 'vals' | 'units' | 'vtiles' | 'prefill' | 'si' | 'wl' | 'wv'>
 /** the step as played in one of its forms (-1 or out of range: the main one) */
 export const inForm = (s: GNum, k: number): GNum => (k >= 0 && s.forms?.[k] ? { ...s, ...s.forms[k], forms: s.forms } : s)
-export type GChoice = { kind: 'choice' | 'multi'; prompt: string; explain: string; opts: { html: string; ok: boolean; why?: string }[] }
-export type GTerm = { kind: 'term'; prompt: string; explain: string; accept: string[]; display: string; choices?: string[] }
+export type GChoice = { kind: 'choice' | 'multi'; prompt: string; explain: string; opts: { text?: string; html: string; ok: boolean; why?: string }[] }
+export type GTerm = { kind: 'term'; prompt: string; explain: string; accept: string[]; display: string; choices?: string[]; bits?: boolean; keys?: string[]; cols?: number }
+export type GFormula = { kind: 'formula'; prompt: string; explain: string; expr: string; vars: Record<string, [number, number]>; symTex?: Record<string, string>; html: string }
 export type GSelf = { kind: 'self'; prompt: string; explain: string; answer: string }
-export type GStep = GNum | GChoice | GTerm | GSelf
+export type GStep = GNum | GChoice | GTerm | GFormula | GSelf
 export type GTask = { id: string; title: string; origin: string; group: string; statement: string; tema?: string[]; steps: (GStep & { sid?: string })[] }
 
 /** split at a character outside braces */
@@ -455,7 +456,8 @@ function formOf(base: GNum, rhs: string, vars: string[], pool: Sub[], others: { 
   return f
 }
 
-export function collectSubs(steps: any[], upto = steps.length): { vars: string[]; subs: Sub[] } {
+/** extra: wrong symbols to offer when the task itself has no other symbols */
+export function collectSubs(steps: any[], upto = steps.length, extra: string[] = []): { vars: string[]; subs: Sub[] } {
   const subs = steps.flatMap((s) => (s.answer?.kind === 'number' ? parseSubs(s.explain ?? '') ?? [] : []))
   // results of the earlier questions, named by the symbol in their prompt, after the given values
   for (const s of steps.slice(0, upto)) {
@@ -466,7 +468,7 @@ export function collectSubs(steps: any[], upto = steps.length): { vars: string[]
     const calc = calcStr(s.answer.value)
     subs.push({ v, num: calc.replace('−', '-').replace(',', '{,}'), unit: s.answer.unit ?? '', calc, value: s.answer.value, ans: true })
   }
-  return { vars: [...new Set(subs.filter((x) => !x.ans).map((s) => s.v))], subs }
+  return { vars: [...new Set([...subs.filter((x) => !x.ans).map((s) => s.v), ...extra])], subs }
 }
 
 export function examGroup(id: string, origin = ''): string {

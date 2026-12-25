@@ -318,12 +318,12 @@
        "why": "Ez az időátlag szinuszos állandósult állapotban, csúcsérték-fazorokkal."
       },
       {
-       "text": "$w = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} + \\frac{1}{2}\\mathbf{H}\\cdot\\mathbf{B}$",
-       "why": "Ez az energiasűrűség, mértékegysége J/m³."
+       "text": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{B}$",
+       "why": "Az energiaáramhoz $\\mathbf{H}$ kell. $\\mathbf{E}\\times\\mathbf{B}$ mértékegysége nem W/m²."
       },
       {
-       "text": "$p_J = \\frac{J^2}{\\sigma}$",
-       "why": "Ez a Joule-veszteség teljesítménysűrűsége."
+       "text": "$\\mathbf{S} = \\mathbf{H}\\times\\mathbf{E}$",
+       "why": "A vektoriális szorzat sorrendje számít: ez az energiaáramlással ellentétes irányba mutat."
       }
      ]
     },
@@ -379,7 +379,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$D_n$: $D_{2n} - D_{1n} = \\sigma_s$",
+       "text": "$D_n$",
        "correct": true
       },
       {
@@ -468,12 +468,12 @@
        "why": "Ez beiktatott tér nélküli vezetőre igaz."
       },
       {
-       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
-       "why": "Ez az eltolásvektor definíciója, nem áramsűrűség."
+       "text": "$\\mathbf{J} = \\sigma(\\mathbf{E} - \\mathbf{E}_b)$",
+       "why": "A beiktatott tér ugyanúgy hajtja a pozitív töltést, mint az elektromos tér, ezért pozitív előjellel adódik hozzá."
       },
       {
-       "text": "$\\mathbf{E} = -\\nabla\\Phi$",
-       "why": "Ez a skalárpotenciál bevezetése örvénymentes térben."
+       "text": "$\\mathbf{J} = \\sigma\\mathbf{E}_b$",
+       "why": "Az elektromos tér is mozgatja a töltéseket, a két hatás összeadódik."
       }
      ]
     },
@@ -648,12 +648,12 @@
        "why": "Ez a mágneses tér energiája."
       },
       {
-       "text": "$P = \\int_V \\frac{J^2}{\\sigma}\\,\\mathrm{d}V$",
-       "why": "Ez a Joule-veszteség teljesítménye, nem energia."
+       "text": "$W_e = \\int_V \\mathbf{E}\\cdot\\mathbf{D}\\,\\mathrm{d}V$",
+       "why": "Hiányzik az $\\frac{1}{2}$ szorzó: lineáris közegben a tér felépítése közben $\\mathbf{E}$ nulláról nő a végértékére."
       },
       {
-       "text": "$W = \\frac{1}{2}LI^2$",
-       "why": "Ez egy tekercs mágneses energiája."
+       "text": "$W_e = \\frac{1}{2}\\int_V \\varepsilon D^2\\,\\mathrm{d}V$",
+       "why": "$\\mathbf{E} = \\mathbf{D}/\\varepsilon$ miatt $D$-vel kifejezve $\\varepsilon$ a nevezőbe kerül: $D^2/\\varepsilon$."
       }
      ]
     },
@@ -703,7 +703,7 @@
     "id": "d",
     "prompt": "Mi az elektromos eltolás vektorának definíciója?",
     "hints": [
-     "A vákuumbeli részhez hozzáadjuk a polarizációt."
+     "$\\mathbf{D}$ és $\\mathbf{P}$ mértékegysége egyaránt C/m²."
     ],
     "answer": {
      "kind": "choice",
@@ -713,16 +713,16 @@
        "correct": true
       },
       {
-       "text": "$\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M})$",
-       "why": "Ez a mágneses megfelelője, a B, H, M kapcsolata."
+       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} - \\mathbf{P}$",
+       "why": "A polarizáció hozzáadódik a vákuumbeli részhez, nem levonódik belőle."
       },
       {
        "text": "$\\mathbf{P} = \\chi_e\\varepsilon_0\\mathbf{E}$",
        "why": "Ez a lineáris, izotrop közeg polarizációja, nem D definíciója."
       },
       {
-       "text": "$\\rho_p = -\\nabla\\cdot\\mathbf{P}$",
-       "why": "Ez a kötött (polarizációs) töltéssűrűség."
+       "text": "$\\mathbf{D} = \\varepsilon_0(\\mathbf{E} + \\mathbf{P})$",
+       "why": "$\\mathbf{P}$ már C/m² mértékegységű, ezért $\\varepsilon_0$ csak $\\mathbf{E}$-t szorozza. A mágneses megfelelőben áll a közös szorzó elöl."
       }
      ]
     },
@@ -774,8 +774,8 @@
        "why": "Ez a mágneses vektorpotenciál bevezetése."
       },
       {
-       "text": "$\\mathbf{H} = -\\nabla\\Phi_m$ árammentes térben",
-       "why": "Ez a mágneses skalárpotenciál."
+       "text": "$\\mathbf{E} = -\\nabla\\Phi$, mert $\\nabla\\cdot\\mathbf{E} = 0$",
+       "why": "A gradiensként való felíráshoz örvénymentesség kell, nem forrásmentesség. Töltések között $\\nabla\\cdot\\mathbf{E} \\ne 0$."
       },
       {
        "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
@@ -947,8 +947,8 @@
        "why": "Ez a mágneses vektorpotenciál egyenlete."
       },
       {
-       "text": "$\\Delta\\mathbf{E} - \\gamma^2\\mathbf{E} = \\mathbf{0}$",
-       "why": "Ez a Helmholtz-egyenlet szinuszos hullámokra."
+       "text": "$\\Delta\\Phi = \\frac{\\rho}{\\varepsilon}$",
+       "why": "Előjelhiba: $\\mathbf{E} = -\\nabla\\Phi$ negatív előjele a jobb oldalra kerül."
       }
      ]
     },
@@ -1010,7 +1010,7 @@
     "id": "neumann",
     "prompt": "Mit ír elő a Neumann-peremfeltétel?",
     "hints": [
-     "$\\partial\\Phi/\\partial n = -E_n$."
+     "A Dirichlet-feltétel magát a potenciált rögzíti. A Neumann-feltétel a peremre merőleges térerősséghez kapcsolódik."
     ],
     "answer": {
      "kind": "choice",
@@ -1154,8 +1154,8 @@
        "correct": true
       },
       {
-       "text": "$E_{1t} = E_{2t}$, $D_{2n} - D_{1n} = \\sigma_s$",
-       "why": "Ez két szigetelő közötti határ általános feltétele."
+       "text": "$E_n = 0$, $D_t = \\sigma_s$",
+       "why": "Fordítva: a felületi töltésből a felületre merőleges tér indul ki, a tangenciális térerősség nulla."
       },
       {
        "text": "$J_{1n} = J_{2n}$, $J_{1t}/\\sigma_1 = J_{2t}/\\sigma_2$",
@@ -1163,7 +1163,10 @@
       }
      ]
     },
-    "explain": "$E_t = 0$ és $D_n = \\sigma_s$, így $E_n = \\sigma_s/\\varepsilon$."
+    "explain": "$E_t = 0$ és $D_n = \\sigma_s$, így $E_n = \\sigma_s/\\varepsilon$.",
+    "reviewed": [
+     "V10"
+    ]
    }
   ]
  },
@@ -1197,7 +1200,7 @@
     "id": "energia",
     "prompt": "Mennyi $N$ elektróda energiája?",
     "hints": [
-     "Töltés szorozva potenciállal, összegezve, fele."
+     "Egy kondenzátor energiája $\\frac{1}{2}QU$. Általánosítsd több elektródára."
     ],
     "answer": {
      "kind": "choice",
@@ -1211,8 +1214,8 @@
        "why": "Ez a tekercsrendszer mágneses energiája."
       },
       {
-       "text": "$W_m = \\frac{1}{2}\\int_V \\mathbf{H}\\cdot\\mathbf{B}\\,\\mathrm{d}V$",
-       "why": "Ez a mágneses tér energiája."
+       "text": "$W_e = \\sum_{k=1}^N Q_k\\Phi_k$",
+       "why": "Hiányzik az $\\frac{1}{2}$ szorzó: a feltöltés közben a potenciál nulláról nő a végértékére."
       }
      ]
     },
@@ -1264,12 +1267,12 @@
        "why": "Ez a konduktancia, az áramlási tér megfelelője."
       },
       {
-       "text": "$L = \\frac{\\Psi}{I}$",
-       "why": "Ez az induktivitás."
+       "text": "$C = \\frac{U}{Q}$",
+       "why": "Fordított arány. A kapacitás azt adja meg, mekkora töltés jut egységnyi feszültségre."
       },
       {
-       "text": "$C = 4\\pi\\varepsilon R$",
-       "why": "Ez egy önmagában álló gömb kapacitása, nem a definíció."
+       "text": "$C = \\frac{\\varepsilon A}{d}$",
+       "why": "Ez a síkkondenzátor kapacitása, nem a definíció."
       }
      ]
     },
@@ -1306,8 +1309,8 @@
        "why": "Ez a koaxiális kábel hosszegységre eső kapacitása."
       },
       {
-       "text": "$C' = \\frac{\\pi\\varepsilon}{\\ln(d/r_0)}$",
-       "why": "Ez a kéteres vezeték hosszegységre eső kapacitása."
+       "text": "$C = \\frac{1}{4\\pi\\varepsilon R}$",
+       "why": "Ez a $\\Phi/Q$ hányados, a kapacitás ennek a reciproka."
       }
      ]
     },
@@ -1345,18 +1348,18 @@
     "id": "c10",
     "prompt": "Melyik az 1. elektróda és a föld közötti részkapacitás?",
     "hints": [
-     "A földhöz mért részkapacitás a mátrix sorösszege."
+     "Képzeld el, hogy minden elektróda azonos $\\Phi$ potenciálon van. Ekkor csak a földhöz mért részkapacitások töltődnek fel. Mennyi ilyenkor $Q_1$?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$C_{10} = \\sum_j c_{1j}$",
+       "text": "$\\sum_j c_{1j}$",
        "correct": true
       },
       {
-       "text": "$C_{12} = -c_{12}$",
-       "why": "Ez az 1. és a 2. elektróda közötti részkapacitás."
+       "text": "$-c_{12}$",
+       "why": "Ez $C_{12}$, az 1. és a 2. elektróda közötti részkapacitás."
       },
       {
        "text": "$c_{11}$",
@@ -1398,7 +1401,7 @@
     "id": "tau",
     "prompt": "Mekkora a töltésrelaxáció időállandója?",
     "hints": [
-     "Permittivitás és vezetőképesség hányadosa."
+     "Időt kell kapni. $\\varepsilon$ mértékegysége As/(Vm), $\\sigma$ mértékegysége A/(Vm)."
     ],
     "answer": {
      "kind": "choice",
@@ -1412,8 +1415,8 @@
        "why": "Ez a behatolási mélység, hossz dimenziójú."
       },
       {
-       "text": "$v = \\frac{1}{\\sqrt{\\varepsilon\\mu}}$",
-       "why": "Ez a hullám terjedési sebessége."
+       "text": "$\\tau = \\frac{\\sigma}{\\varepsilon}$",
+       "why": "Fordított hányados, mértékegysége 1/s, nem s."
       }
      ]
     },
@@ -1482,8 +1485,8 @@
        "why": "Ez a stacionárius áramok mágneses terének két egyenlete."
       },
       {
-       "text": "$\\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t} = 0$",
-       "why": "Ez az általános folytonossági egyenlet, időben változó töltéssel."
+       "text": "$\\operatorname{div}\\mathbf{J} = 0$, $\\operatorname{rot}\\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$",
+       "why": "Ez időben változó mágneses térre igaz. Stacionárius esetben a rotáció nulla."
       }
      ]
     },
@@ -1515,12 +1518,12 @@
        "correct": true
       },
       {
-       "text": "$w = \\frac{1}{2}\\varepsilon E^2$",
-       "why": "Ez az elektromos energiasűrűség, J/m³."
+       "text": "$p_J = \\sigma J^2$",
+       "why": "$\\mathbf{E} = \\mathbf{J}/\\sigma$, ezért $\\mathbf{J}\\cdot\\mathbf{E}$-ben $\\sigma$ a nevezőbe kerül."
       },
       {
-       "text": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$",
-       "why": "Ez a Poynting-vektor, W/m²."
+       "text": "$p_J = \\frac{E^2}{\\sigma}$",
+       "why": "A térerősséggel kifejezve $\\sigma E^2$ a helyes alak, mert $\\mathbf{J} = \\sigma\\mathbf{E}$."
       },
       {
        "text": "$p_b = \\mathbf{J}\\cdot\\mathbf{E}_b$",
@@ -1576,8 +1579,8 @@
        "why": "Ez az elektrosztatika Poisson-egyenlete."
       },
       {
-       "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
-       "why": "Ez a mágneses vektorpotenciál egyenlete."
+       "text": "$\\Delta\\Phi = -\\nabla\\cdot\\mathbf{E}_b$",
+       "why": "Előjelhiba: $\\nabla\\cdot(-\\nabla\\Phi + \\mathbf{E}_b) = 0$, ebből $\\Delta\\Phi$ és $\\nabla\\cdot\\mathbf{E}_b$ azonos előjelű."
       }
      ]
     },
@@ -1643,8 +1646,8 @@
        "correct": true
       },
       {
-       "text": "$C = 4\\pi\\varepsilon R$",
-       "why": "Ez az önmagában álló gömb kapacitása."
+       "text": "$R_g = \\frac{1}{4\\pi\\sigma r_0}$",
+       "why": "Ez a mélyen elásott teljes gömbé. A félgömbnél az áram csak a féltérbe folyik, ezért az ellenállás kétszer ekkora."
       },
       {
        "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
@@ -1699,8 +1702,8 @@
        "why": "Ez a kapacitás térjellemzőkkel."
       },
       {
-       "text": "$L = \\frac{\\Psi}{I}$",
-       "why": "Ez az induktivitás."
+       "text": "$G = \\frac{\\int_1^2 \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}}{\\oint_A \\mathbf{J}\\cdot\\mathrm{d}\\mathbf{A}}$",
+       "why": "Ez feszültség osztva árammal, vagyis az ellenállás."
       }
      ]
     },
@@ -1760,12 +1763,12 @@
        "correct": true
       },
       {
-       "text": "$L'C' = \\varepsilon\\mu$",
-       "why": "Ez a távvezeték hosszegységre eső induktivitása és kapacitása közti kapcsolat."
+       "text": "$G = \\frac{\\varepsilon}{\\sigma}C$",
+       "why": "Fordított hányados. $C$-ben $\\varepsilon$, $G$-ben $\\sigma$ a szorzó."
       },
       {
-       "text": "$Z_0 = \\sqrt{L'/C'}$",
-       "why": "Ez a távvezeték hullámimpedanciája."
+       "text": "$GC = \\frac{\\sigma}{\\varepsilon}$",
+       "why": "A két mennyiség hányadosa állandó, nem a szorzata: $C$ és $G$ ugyanazzal a geometriai tényezővel arányos."
       }
      ]
     },
@@ -1781,7 +1784,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$J_n = 0$ (homogén Neumann), mert a levegő szigetel",
+       "text": "$J_n = 0$ (homogén Neumann)",
        "correct": true
       },
       {
@@ -1794,7 +1797,10 @@
       }
      ]
     },
-    "explain": "$J_n = 0$, ezt azonos előjelű ($+I$) tükörforrás biztosítja a felszín felett."
+    "explain": "$J_n = 0$, mert a levegő szigetel. Ezt azonos előjelű ($+I$) tükörforrás biztosítja a felszín felett.",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "hatar",
@@ -1841,8 +1847,8 @@
        "why": "Ez a mágneses vektorpotenciál, ott áram is lehet."
       },
       {
-       "text": "$\\mathbf{E} = -\\nabla\\Phi$",
-       "why": "Ez az elektrosztatikai skalárpotenciál."
+       "text": "$\\mathbf{H} = -\\nabla\\Phi_m$ minden térrészben, áram mellett is",
+       "why": "Ahol $\\mathbf{J} \\ne \\mathbf{0}$, ott $\\nabla\\times\\mathbf{H} \\ne \\mathbf{0}$, és a tér nem írható fel gradiensként."
       }
      ]
     },
@@ -1899,8 +1905,8 @@
        "correct": true
       },
       {
-       "text": "$\\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t} = 0$",
-       "why": "Ez az általános folytonossági egyenlet, időben változó töltéssel."
+       "text": "$\\operatorname{rot}\\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t}$, $\\operatorname{div}\\mathbf{B} = 0$",
+       "why": "Ez időben változó térre igaz. Stacionárius esetben nincs eltolási áram."
       }
      ]
     },
@@ -1936,12 +1942,12 @@
        "why": "Ez az elektromos tér energiája."
       },
       {
-       "text": "$W_e = \\frac{1}{2}\\sum Q_k\\Phi_k$",
-       "why": "Ez az elektródarendszer energiája."
+       "text": "$W_m = \\int_V \\mathbf{H}\\cdot\\mathbf{B}\\,\\mathrm{d}V$",
+       "why": "Hiányzik az $\\frac{1}{2}$ szorzó: lineáris közegben a tér felépítése közben $\\mathbf{H}$ nulláról nő a végértékére."
       },
       {
-       "text": "$P = \\int_V \\frac{J^2}{\\sigma}\\,\\mathrm{d}V$",
-       "why": "Ez a Joule-veszteség teljesítménye."
+       "text": "$W_m = \\frac{1}{2}\\int_V \\mu B^2\\,\\mathrm{d}V$",
+       "why": "$\\mathbf{H} = \\mathbf{B}/\\mu$ miatt $B$-vel kifejezve $\\mu$ a nevezőbe kerül: $B^2/\\mu$."
       }
      ]
     },
@@ -2073,7 +2079,7 @@
     "id": "bhm",
     "prompt": "Hogyan kapcsolódik $\\mathbf{B}$, $\\mathbf{H}$ és $\\mathbf{M}$?",
     "hints": [
-     "$\\mu_0$ kiemelve áll elöl."
+     "$\\mathbf{H}$ és $\\mathbf{M}$ mértékegysége egyaránt A/m, $\\mathbf{B}$ mértékegysége Vs/m²."
     ],
     "answer": {
      "kind": "choice",
@@ -2083,12 +2089,12 @@
        "correct": true
       },
       {
-       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
-       "why": "Ez az elektromos megfelelője."
+       "text": "$\\mathbf{B} = \\mu_0\\mathbf{H} + \\mathbf{M}$",
+       "why": "$\\mathbf{M}$ mértékegysége A/m, ezért $\\mu_0$ azt is szorozza. Az elektromos megfelelőben $\\mathbf{P}$ szorzó nélkül áll."
       },
       {
-       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$",
-       "why": "Ez a vektorpotenciál bevezetése."
+       "text": "$\\mathbf{H} = \\mu_0(\\mathbf{B} + \\mathbf{M})$",
+       "why": "Fel van cserélve $\\mathbf{B}$ és $\\mathbf{H}$. A helyes összefüggésből $\\mathbf{H} = \\mathbf{B}/\\mu_0 - \\mathbf{M}$."
       }
      ]
     },
@@ -2219,7 +2225,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$L = \\frac{\\Psi}{I} = \\frac{N\\Phi}{I}$",
+       "text": "$L = \\frac{\\Psi}{I}$",
        "correct": true
       },
       {
@@ -2236,7 +2242,7 @@
       }
      ]
     },
-    "explain": "$L = \\Psi/I$, mértékegysége H = Vs/A."
+    "explain": "$L = \\Psi/I = N\\Phi/I$, mértékegysége H = Vs/A."
    },
    {
     "id": "kiterjedt",
@@ -2309,7 +2315,7 @@
     "id": "faraday",
     "prompt": "Melyik a Faraday-féle indukciótörvény?",
     "hints": [
-     "A fluxus változási sebessége, negatív előjellel."
+     "A feszültség mértékegysége V, a fluxusé Vs."
     ],
     "answer": {
      "kind": "choice",
@@ -2327,8 +2333,8 @@
        "why": "Ez csak a mozgási indukció része."
       },
       {
-       "text": "$L = \\frac{\\Psi}{I}$",
-       "why": "Ez az induktivitás definíciója."
+       "text": "$U_{\\text{ind}} = -\\int_A \\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A}$",
+       "why": "Ez maga a fluxus ellentettje. A feszültséghez a fluxus idő szerinti deriváltja kell."
       }
      ]
     },
@@ -2404,8 +2410,8 @@
        "why": "Ez maga az indukált feszültség, nem a kapocsfeszültség."
       },
       {
-       "text": "$W = \\frac{1}{2}LI^2$",
-       "why": "Ez a tekercs energiája."
+       "text": "$u_k = iR - L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$",
+       "why": "Az indukált feszültség már negatív előjelű, és a kapocsfeszültségben kivonjuk, ezért $L\\,\\mathrm{d}i/\\mathrm{d}t$ pozitív előjelű lesz."
       }
      ]
     },
@@ -2426,18 +2432,6 @@
   "origin": "2022/23 ősz szóbeli tételsor, 35. tétel (EMTA ellenőrzött tételkidolgozás)",
   "statement": "**Kérdés:** Ismertesse a távvezeték elosztott paraméterű modelljét, és adja meg a távvezeték-paraméterek értelmezését. Meddig terjed a modell érvényességi köre, azaz milyen feltételek mellett írható le egy hullámvezető viselkedése az ismertetett modellel?",
   "steps": [
-   {
-    "id": "parameterek",
-    "prompt": "Sorold fel a négy elosztott paramétert a jelentésükkel.",
-    "hints": [
-     "Két soros és két párhuzamos elem egy $\\Delta z$ hosszú szakaszon."
-    ],
-    "answer": {
-     "kind": "self",
-     "answer": "- $R'$ [Ω/m]: soros ellenállás, a vezető Joule-vesztesége.\n- $L'$ [H/m]: soros induktivitás, mágneses energiatárolás.\n- $G'$ [S/m]: párhuzamos átvezetés, a szigetelő szivárgási vesztesége.\n- $C'$ [F/m]: párhuzamos kapacitás, elektromos energiatárolás."
-    },
-    "explain": "Hosszegységre eső elemek."
-   },
    {
     "id": "g",
     "prompt": "Melyik paraméter írja le a szigetelő szivárgási veszteségét?",
@@ -2466,6 +2460,18 @@
      ]
     },
     "explain": "$G'$ [S/m], párhuzamos átvezetés."
+   },
+   {
+    "id": "parameterek",
+    "prompt": "Sorold fel a négy elosztott paramétert a jelentésükkel.",
+    "hints": [
+     "Két soros és két párhuzamos elem egy $\\Delta z$ hosszú szakaszon."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- $R'$ [Ω/m]: soros ellenállás, a vezető Joule-vesztesége.\n- $L'$ [H/m]: soros induktivitás, mágneses energiatárolás.\n- $G'$ [S/m]: párhuzamos átvezetés, a szigetelő szivárgási vesztesége.\n- $C'$ [F/m]: párhuzamos kapacitás, elektromos energiatárolás."
+    },
+    "explain": "Hosszegységre eső elemek."
    },
    {
     "id": "ervenyesseg",
@@ -2606,8 +2612,8 @@
        "why": "Ez a Helmholtz-egyenlet megoldása szinuszos állandósult állapotban."
       },
       {
-       "text": "$\\rho(t) = \\rho_0e^{-t/\\tau}$",
-       "why": "Ez a töltésrelaxáció."
+       "text": "$u(z,t) = f_1(t - z/v)\\cdot f_2(t + z/v)$",
+       "why": "A hullámegyenlet lineáris, ezért a két irányba haladó hullám összeadódik, nem szorzódik."
       }
      ]
     },
@@ -2627,8 +2633,8 @@
        "correct": true
       },
       {
-       "text": "$v = \\frac{1}{\\sqrt{L'C'}}$",
-       "why": "Ez a terjedési sebesség."
+       "text": "$Z_0 = \\sqrt{C'/L'}$",
+       "why": "Ez a reciproka, admittancia dimenziójú."
       },
       {
        "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
@@ -2677,7 +2683,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$\\gamma = \\sqrt{Z'Y'} = \\sqrt{(R' + j\\omega L')(G' + j\\omega C')}$",
+       "text": "$\\gamma = \\sqrt{(R' + j\\omega L')(G' + j\\omega C')}$",
        "correct": true
       },
       {
@@ -2757,8 +2763,8 @@
        "why": "Ez a síkhullám reflexiós tényezője közeghatáron."
       },
       {
-       "text": "$\\sigma = \\frac{1 + |r|}{1 - |r|}$",
-       "why": "Ez az állóhullámarány."
+       "text": "$r_L = \\frac{Z_0 - Z_L}{Z_0 + Z_L}$",
+       "why": "Ez az áram reflexiós tényezője, a feszültségé ennek az ellentettje."
       }
      ]
     },
@@ -2893,11 +2899,11 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$|U|_{\\max} = |U^+|(1 + |r_L|)$",
+       "text": "$|U^+|(1 + |r_L|)$",
        "correct": true
       },
       {
-       "text": "$|U|_{\\min} = |U^+|(1 - |r_L|)$",
+       "text": "$|U^+|(1 - |r_L|)$",
        "why": "Ez a minimum, ahol a két tag ellentétes fázisú."
       },
       {
@@ -2926,8 +2932,8 @@
        "why": "Ez a fordított irány: az állóhullámarányból a reflexiós tényező nagysága."
       },
       {
-       "text": "$r_L = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
-       "why": "Ez a reflexiós tényező a lezárás impedanciájából."
+       "text": "$\\sigma = \\frac{1 - |r_L|}{1 + |r_L|}$",
+       "why": "Ez a minimum és a maximum aránya. Az állóhullámarány ennek a reciproka, sosem kisebb 1-nél."
       }
      ]
     },
@@ -2970,7 +2976,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$P = \\frac{1}{2}\\mathrm{Re}\\{UI^*\\} = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
        "correct": true
       },
       {
@@ -2978,12 +2984,12 @@
        "why": "Ez a felbontás haladó részének saját teljesítménye, nem a teljes."
       },
       {
-       "text": "$\\mathbf{S}_{\\text{átl}} = \\frac{1}{2}\\frac{|E_0|^2}{Z_w}\\mathbf{e}_z$",
-       "why": "Ez a síkhullám teljesítménysűrűsége."
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}$",
+       "why": "Ez csak a haladó hullám teljesítménye, a visszavertet le kell vonni. Egyenlőség csak illesztett lezárásnál van."
       }
      ]
     },
-    "explain": "$P = P^+ - P^-$."
+    "explain": "$P = \\frac{1}{2}\\mathrm{Re}\\{UI^*\\} = P^+ - P^- = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$."
    },
    {
     "id": "allo",
@@ -3029,7 +3035,7 @@
     "id": "ideal",
     "prompt": "Mi a láncmátrix $A$ eleme ideális vezetékre?",
     "hints": [
-     "$\\gamma = j\\beta$, és $\\cosh(j\\beta l) = \\cos\\beta l$."
+     "Ideális vezetéken $\\gamma = j\\beta$. Írd be a $\\cosh\\gamma l$ kifejezésbe."
     ],
     "answer": {
      "kind": "choice",
@@ -3198,19 +3204,6 @@
     "explain": "A legegyszerűbb közeg, amelyben hullám terjedhet."
    },
    {
-    "id": "levezetes",
-    "prompt": "Vezesd le a hullámegyenletet.",
-    "hints": [
-     "Vedd a II. Maxwell-egyenlet rotációját.",
-     "Használd a rot rot azonosságot."
-    ],
-    "answer": {
-     "kind": "self",
-     "answer": "$\\nabla\\times\\mathbf{E} = -\\mu\\partial_t\\mathbf{H}$ rotációját véve és $\\nabla\\times\\mathbf{H} = \\varepsilon\\partial_t\\mathbf{E}$-t beírva: $\\nabla\\times\\nabla\\times\\mathbf{E} = -\\mu\\varepsilon\\partial_t^2\\mathbf{E}$. Az azonosság $\\nabla\\times\\nabla\\times\\mathbf{E} = \\nabla(\\nabla\\cdot\\mathbf{E}) - \\Delta\\mathbf{E}$, és $\\nabla\\cdot\\mathbf{E} = 0$, így $\\Delta\\mathbf{E} - \\varepsilon\\mu\\frac{\\partial^2\\mathbf{E}}{\\partial t^2} = \\mathbf{0}$."
-    },
-    "explain": "Rot rot azonosság és forrásmentesség."
-   },
-   {
     "id": "egyenlet",
     "prompt": "Melyik a vektor-hullámegyenlet időtartományban?",
     "hints": [
@@ -3238,6 +3231,19 @@
      ]
     },
     "explain": "Terjedési sebesség vákuumban $c = 1/\\sqrt{\\varepsilon_0\\mu_0} \\approx 3\\cdot 10^8\\,\\mathrm{m/s}$."
+   },
+   {
+    "id": "levezetes",
+    "prompt": "Vezesd le a hullámegyenletet.",
+    "hints": [
+     "Vedd a II. Maxwell-egyenlet rotációját.",
+     "Használd a rot rot azonosságot."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\nabla\\times\\mathbf{E} = -\\mu\\partial_t\\mathbf{H}$ rotációját véve és $\\nabla\\times\\mathbf{H} = \\varepsilon\\partial_t\\mathbf{E}$-t beírva: $\\nabla\\times\\nabla\\times\\mathbf{E} = -\\mu\\varepsilon\\partial_t^2\\mathbf{E}$. Az azonosság $\\nabla\\times\\nabla\\times\\mathbf{E} = \\nabla(\\nabla\\cdot\\mathbf{E}) - \\Delta\\mathbf{E}$, és $\\nabla\\cdot\\mathbf{E} = 0$, így $\\Delta\\mathbf{E} - \\varepsilon\\mu\\frac{\\partial^2\\mathbf{E}}{\\partial t^2} = \\mathbf{0}$."
+    },
+    "explain": "Rot rot azonosság és forrásmentesség."
    }
   ]
  },
@@ -3371,7 +3377,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$E_z = 0$ és $H_z = 0$: mindkét tér merőleges a terjedési irányra",
+       "text": "$E_z = 0$ és $H_z = 0$",
        "correct": true
       },
       {
@@ -3384,13 +3390,13 @@
       }
      ]
     },
-    "explain": "TEM: E és H is transzverzális."
+    "explain": "TEM: E és H is transzverzális, vagyis merőleges a terjedési irányra."
    },
    {
     "id": "analogia",
     "prompt": "A síkhullám és távvezeték analógiában mi felel meg a soros impedanciának ($Z'$)?",
     "hints": [
-     "$\\mathrm{d}E_x/\\mathrm{d}z = -j\\omega\\mu H_y$ ugyanolyan alakú, mint $\\mathrm{d}U/\\mathrm{d}z = -Z'I$."
+     "Vesd össze a $\\mathrm{d}U/\\mathrm{d}z = -Z'I$ egyenletet a II. Maxwell-egyenlet komplex alakjával."
     ],
     "answer": {
      "kind": "choice",
@@ -3466,8 +3472,8 @@
        "correct": true
       },
       {
-       "text": "$Z_0 = \\sqrt{L'/C'}$",
-       "why": "Ez a távvezeték hullámimpedanciája."
+       "text": "$Z_w = \\sqrt{\\varepsilon/\\mu}$",
+       "why": "Ez a reciproka, admittancia dimenziójú."
       },
       {
        "text": "$Z_w = \\frac{1+j}{\\sigma\\delta}$",
@@ -3482,7 +3488,7 @@
     "prompt": "Mekkora a vákuum hullámimpedanciája?",
     "hints": [
      "$Z_0 = \\sqrt{\\mu_0/\\varepsilon_0}$.",
-     "Közelítőleg $120\\pi$."
+     "$\\mu_0 = 4\\pi\\cdot 10^{-7}\\,\\mathrm{H/m}$, $\\varepsilon_0 = 8{,}854\\cdot 10^{-12}\\,\\mathrm{F/m}$"
     ],
     "answer": {
      "kind": "number",
@@ -3531,7 +3537,7 @@
     "id": "sc",
     "prompt": "Melyik a komplex Poynting-vektor (csúcsérték-fazorokkal)?",
     "hints": [
-     "Konjugált kell, és csúcsértéknél fél szorzó."
+     "Olyan szorzat kell, amelyből az időfüggő fázis kiesik, és a valós része az időátlagos teljesítménysűrűség."
     ],
     "answer": {
      "kind": "choice",
@@ -3545,8 +3551,8 @@
        "why": "Ez a pillanatnyi Poynting-vektor, időfüggvényekkel."
       },
       {
-       "text": "$w = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} + \\frac{1}{2}\\mathbf{H}\\cdot\\mathbf{B}$",
-       "why": "Ez az energiasűrűség."
+       "text": "$\\mathbf{S}_c = \\frac{1}{2}\\mathbf{E}\\times\\mathbf{H}$",
+       "why": "Hiányzik a konjugálás, így a valós része nem az időátlagos teljesítménysűrűség lenne."
       }
      ]
     },
@@ -3647,8 +3653,8 @@
        "why": "Ez a transzmissziós (áthatolási) tényező."
       },
       {
-       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
-       "why": "Ez a reflexiós tényező nagysága az állóhullámarányból."
+       "text": "$r = \\frac{Z_{w1} - Z_{w2}}{Z_{w1} + Z_{w2}}$",
+       "why": "Fordított előjel: ez a mágneses térerősség reflexiós tényezője."
       }
      ]
     },
@@ -3707,16 +3713,16 @@
        "correct": true
       },
       {
-       "text": "$\\tau = \\frac{\\varepsilon}{\\sigma}$",
-       "why": "Ez a töltésrelaxáció időállandója."
+       "text": "$\\delta = \\frac{1}{\\pi f\\mu\\sigma}$",
+       "why": "Hiányzik a gyökvonás, a mértékegység sem méter."
       },
       {
        "text": "$Z_w = \\frac{1+j}{\\sigma\\delta}$",
        "why": "Ez a jó vezető hullámimpedanciája."
       },
       {
-       "text": "$\\lambda = \\frac{2\\pi}{\\beta}$",
-       "why": "Ez a hullámhossz általános képlete."
+       "text": "$\\delta = \\sqrt{\\pi f\\mu\\sigma}$",
+       "why": "Ez az $\\alpha$ csillapítási tényező, a behatolási mélység ennek a reciproka."
       }
      ]
     },
@@ -3724,7 +3730,7 @@
    },
    {
     "id": "szazalek",
-    "prompt": "Hány százalékára csökken a térerősség $\\delta$ mélységben?",
+    "prompt": "Hány százalékára csökken a térerősség $z = \\delta$ mélységben, vagyis $n = z/\\delta = 1$ behatolási mélységnyire a felülettől?",
     "hints": [
      "$e^{-\\delta/\\delta} = e^{-1}$."
     ],
@@ -3789,15 +3795,15 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_{\\mathrm{ac}} \\approx \\frac{l}{\\sigma\\cdot 2\\pi r_0\\delta}$",
+       "text": "$\\frac{l}{\\sigma\\cdot 2\\pi r_0\\delta}$",
        "correct": true
       },
       {
-       "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
+       "text": "$\\frac{l}{\\sigma\\pi r_0^2}$",
        "why": "Ez az egyenáramú ellenállás, kis frekvencián ($r_0 \\ll \\delta$) érvényes."
       },
       {
-       "text": "$R_\\sim = \\frac{1}{\\sigma\\delta}$",
+       "text": "$\\frac{1}{\\sigma\\delta}$",
        "why": "Ez a felületi (négyzetes) ellenállás, Ω egységben, hossz nélkül."
       }
      ]
@@ -3909,8 +3915,8 @@
        "correct": true
       },
       {
-       "text": "$Z_0 \\approx 120\\pi\\,\\Omega$",
-       "why": "Ez a vákuum hullámimpedanciája."
+       "text": "$R_s = 80\\pi^2\\frac{l}{\\lambda}$",
+       "why": "A térerősség arányos $l/\\lambda$-val, a teljesítmény a négyzetével, ezért négyzetes a függés."
       },
       {
        "text": "$R_\\sim = \\frac{1}{\\sigma\\delta}$",
@@ -3937,20 +3943,8 @@
   "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse az alapvető antennajellemzőket (iránykarakterisztika, sugárzási ellenállás, irányhatás, antennanyereség, hatásos felület), és adja meg ezek értékét a Hertz-dipólusra!",
   "steps": [
    {
-    "id": "jellemzok",
-    "prompt": "Definiáld a jellemzőket, és add meg a Hertz-dipólus értékeit.",
-    "hints": [
-     "Öt jellemző: irány, ellenállás, irányhatás, nyereség, felület."
-    ],
-    "answer": {
-     "kind": "self",
-     "answer": "- Iránykarakterisztika: $F(\\theta) = |E(\\theta)|/|E_{\\max}|$, Hertz-dipólusra $\\sin\\theta$.\n- Irányhatás: $D = S_{\\max}/S_{\\text{átl, gömb}}$, Hertz-dipólusra 1,5.\n- Nyereség: $G = \\eta D$, $\\eta = P_s/(P_s + P_{\\text{veszt}})$.\n- Sugárzási ellenállás: $R_s = 80\\pi^2(l/\\lambda)^2$.\n- Hatásos felület: $A_h = \\frac{\\lambda^2}{4\\pi}G$, Hertz-dipólusra $\\frac{3\\lambda^2}{8\\pi}$."
-    },
-    "explain": "Veszteségmentes Hertz-dipólusra $G = D = 1{,}5$."
-   },
-   {
     "id": "d",
-    "prompt": "Mekkora a Hertz-dipólus irányhatása?",
+    "prompt": "Mekkora a Hertz-dipólus irányhatása, ha az iránykarakterisztikája $F(\\theta)=\\sin\\theta$, és ebből a sugárzási térszöge $\\Omega_A=\\int F^2\\,\\mathrm d\\Omega=8\\pi/3\\approx8{,}378\\ \\mathrm{sr}$?",
     "hints": [
      "A maximális és a gömbre átlagolt teljesítménysűrűség aránya.",
      "A $\\sin^2\\theta$ átlaga a gömbön $2/3$."
@@ -3961,6 +3955,18 @@
      "unit": ""
     },
     "explain": "**Képlet:** $D=\\dfrac{4\\pi}{\\Omega_A}$\n\n**Behelyettesítés:** $\\Omega_A\\mapsto8{,}378\\ \\mathrm{sr}$\n\n**Számolva:** $D=\\dfrac{4\\pi}{8\\pi/3}=1{,}5$\n\nItt $\\Omega_A=\\int F^2\\,\\mathrm d\\Omega=8\\pi/3$ a sugárzási térszög, vagyis $D=1/(2/3)$."
+   },
+   {
+    "id": "jellemzok",
+    "prompt": "Definiáld a jellemzőket, és add meg a Hertz-dipólus értékeit.",
+    "hints": [
+     "Öt jellemző: irány, ellenállás, irányhatás, nyereség, felület."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Iránykarakterisztika: $F(\\theta) = |E(\\theta)|/|E_{\\max}|$, Hertz-dipólusra $\\sin\\theta$.\n- Irányhatás: $D = S_{\\max}/S_{\\text{átl, gömb}}$, Hertz-dipólusra 1,5.\n- Nyereség: $G = \\eta D$, $\\eta = P_s/(P_s + P_{\\text{veszt}})$.\n- Sugárzási ellenállás: $R_s = 80\\pi^2(l/\\lambda)^2$.\n- Hatásos felület: $A_h = \\frac{\\lambda^2}{4\\pi}G$, Hertz-dipólusra $\\frac{3\\lambda^2}{8\\pi}$."
+    },
+    "explain": "Veszteségmentes Hertz-dipólusra $G = D = 1{,}5$."
    }
   ],
   "jelek": {
@@ -3999,8 +4005,8 @@
        "why": "Ez a hatásos felület és a nyereség kapcsolata."
       },
       {
-       "text": "$P_s = \\frac{1}{2}R_sI_0^2$",
-       "why": "Ez a kisugárzott teljesítmény a sugárzási ellenállással."
+       "text": "$P_v = P_aG_aG_v\\left(\\frac{4\\pi r}{\\lambda}\\right)^2$",
+       "why": "Fordított tört: így a vett teljesítmény a távolsággal nőne."
       }
      ]
     },

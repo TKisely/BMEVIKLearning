@@ -112,6 +112,10 @@ export function numberDiagnosis(v: number, t: number): string | undefined {
   }
 }
 
+/** lettered statements (A, B, C) and plain decimal numbers keep the written order, everything else may be shuffled */
+export const naturalOrder = (texts: string[]) =>
+  texts.every((t) => /^[A-Z]\)/.test(t)) || (texts.length > 4 && texts.every((t) => /^\d+(,\d+)?$/.test(t) && !/^[01]{2,}$/.test(t)))
+
 export const normTerm = (s: string) => fold(s).replace(/[\s_{}\-.,;:()'"]/g, '')
 
 export function termMatches(input: string, accept: string[]) {
@@ -135,6 +139,9 @@ export function normalizeFormula(s: string): string {
     .replace(/φ/g, 'phi').replace(/ω/g, 'omega').replace(/Δ/g, 'Delta').replace(/β/g, 'beta').replace(/α/g, 'alpha').replace(/γ/g, 'gamma')
 }
 
+/** 0..1 from the name, so that two symbols never get the same test values (swapped symbols must be refused) */
+const nameHash = (k: string) => ([...k].reduce((h, c) => (h * 131 + c.charCodeAt(0)) % 99991, 7) * 0.754877666) % 1
+
 /** numeric equivalence check at random points; vars outside the formula are ignored */
 export function formulaEquivalent(input: string, expr: string, vars: Record<string, [number, number]>, trials = 12): boolean | null {
   let a: any, b: any
@@ -147,7 +154,7 @@ export function formulaEquivalent(input: string, expr: string, vars: Record<stri
   let ok = 0
   for (let i = 0; i < trials; i++) {
     const scope: Record<string, number> = {}
-    for (const [k, [lo, hi]] of Object.entries(vars)) scope[k] = lo + (hi - lo) * ((i * 0.6180339887 + 0.123 * (k.length + 1)) % 1)
+    for (const [k, [lo, hi]] of Object.entries(vars)) scope[k] = lo + (hi - lo) * ((i * 0.6180339887 * (1 + nameHash(k)) + nameHash(k)) % 1)
     let va: number, vb: number
     try {
       va = Number(a.evaluate({ ...scope }))
@@ -172,10 +179,28 @@ export function formulaTiles(expr: string, vars: Record<string, [number, number]
   return [...names, ...consts, ...nums, ...fns]
 }
 
-/** pretty TeX for an expression (best effort) */
-export function exprToTex(expr: string): string {
+const GREEK: Record<string, string> = {
+  alpha: '\\alpha', beta: '\\beta', gamma: '\\gamma', delta: '\\delta', Delta: '\\Delta', eps: '\\varepsilon', epsilon: '\\varepsilon',
+  lambda: '\\lambda', mu: '\\mu', mu0: '\\mu_0', eps0: '\\varepsilon_0', sigma: '\\sigma', rho: '\\rho', phi: '\\varphi', omega: '\\omega',
+  pi: '\\pi', tau: '\\tau', theta: '\\vartheta', eta: '\\eta', kappa: '\\kappa', psi: '\\psi', Phi: '\\Phi', Omega: '\\Omega',
+}
+/** f_be -> f_{\mathrm{be}}, lambda -> \lambda, eps0 -> \varepsilon_0 */
+export function varTex(name: string): string {
+  if (GREEK[name]) return GREEK[name]
+  const d = name.match(/^Delta_([a-z])$/)
+  if (d) return `\\Delta ${d[1]}`
+  const m = name.match(/^([A-Za-z]+?)(\d*)(?:_(.+))?$/)
+  if (!m) return name
+  const [, base, digits, sub] = m
+  const b = GREEK[base] ?? (base.length > 1 && !sub && !digits ? `\\mathrm{${base}}` : base)
+  const s = [digits, sub].filter(Boolean).join(',')
+  return s ? `${b}_{${s.length > 1 && /^[a-zA-Z]+$/.test(s) ? `\\mathrm{${s}}` : s}}` : b
+}
+
+/** pretty TeX for an expression (best effort), symbols written as on the tiles */
+export function exprToTex(expr: string, symTex: Record<string, string> = {}): string {
   try {
-    return math.parse(normalizeFormula(expr)).toTex({ parenthesis: 'auto', implicit: 'hide' })
+    return math.parse(normalizeFormula(expr)).toTex({ parenthesis: 'auto', implicit: 'hide', handler: (n: any) => (n.isSymbolNode ? symTex[n.name] ?? varTex(n.name) : undefined) }).replace(/\\log_\{10\}/g, '\\lg ')
   } catch {
     return expr
   }

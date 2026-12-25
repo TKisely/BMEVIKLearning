@@ -25,12 +25,12 @@
        "correct": true
       },
       {
-       "text": "$\\alpha[^\\circ]=\\alpha[\\text{rad}]\\cdot\\dfrac{180^\\circ}{\\pi}$",
-       "why": "Ez a visszaváltás, radiánból fokba."
+       "text": "$\\alpha[\\text{rad}]=\\alpha[^\\circ]\\cdot\\dfrac{180^\\circ}{\\pi}$",
+       "why": "Ez a visszaváltás szorzója, azzal radiánból kapsz fokot."
       },
       {
-       "text": "$\\omega=2\\pi f$",
-       "why": "Ez a körfrekvencia és a frekvencia kapcsolata, nem szögátváltás."
+       "text": "$\\alpha[\\text{rad}]=\\alpha[^\\circ]\\cdot\\dfrac{\\pi}{360^\\circ}$",
+       "why": "A teljes kör $2\\pi$ radián, nem $\\pi$, ezért ez a helyes érték felét adja."
       }
      ]
     },
@@ -81,10 +81,10 @@
   "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Nagy szögek visszavezetése (távvezeték, 7. fejezet)",
   "statement": "Egy távvezetékes feladatban $\\beta l=10\\pi/3$. Add meg $\\cos\\beta l$, $\\sin\\beta l$ és $\\operatorname{tg}\\beta l$ értékét!",
   "jelek": {
-    "\\cos\\beta l": "elektromos hossz koszinusza",
-    "\\sin\\beta l": "elektromos hossz szinusza",
-    "\\operatorname{tg}\\beta l": "elektromos hossz tangense",
-    "\\beta l": "elektromos hossz"
+   "\\cos\\beta l": "elektromos hossz koszinusza",
+   "\\sin\\beta l": "elektromos hossz szinusza",
+   "\\operatorname{tg}\\beta l": "elektromos hossz tangense",
+   "\\beta l": "elektromos hossz"
   },
   "steps": [
    {
@@ -325,16 +325,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "II. negyed, mert $\\cos\\varphi<0$ és $\\sin\\varphi>0$",
+       "text": "II. negyed",
        "correct": true
-      },
-      {
-       "text": "IV. negyed, ezt adja az $\\operatorname{arctg}(b/a)$",
-       "why": "A számológép $\\operatorname{arctg}$ függvénye csak $-90^\\circ$ és $90^\\circ$ közötti szöget ad, $a<0$ esetén hibás."
       },
       {
        "text": "I. negyed",
        "why": "Akkor lenne, ha $a$ és $b$ is pozitív."
+      },
+      {
+       "text": "III. negyed",
+       "why": "Akkor lenne, ha $a$ és $b$ is negatív."
+      },
+      {
+       "text": "IV. negyed",
+       "why": "Ezt a számológép $\\operatorname{arctg}(b/a)$ értéke sugallja, de az csak $-90^\\circ$ és $90^\\circ$ közötti szöget ad, $a<0$ esetén hibás."
       }
      ]
     },
@@ -627,7 +631,7 @@
     "id": "im",
     "prompt": "Mennyi a képzetes rész ($y$)?",
     "hints": [
-     "$-5000/12500$"
+     "A bővített tört számlálójának képzetes részét oszd el a nevezővel."
     ],
     "answer": {
      "kind": "number",
@@ -896,8 +900,8 @@
        "why": "Ez akkor lenne igaz, ha a nevező két tagja valós volna, de $j\\omega\\tau$ képzetes."
       },
       {
-       "text": "$\\arg H=-\\operatorname{arctg}\\omega\\tau$",
-       "why": "Ez a fázis, nem az abszolút érték."
+       "text": "$|H|=\\sqrt{1+\\omega^2\\tau^2}$",
+       "why": "Ez csak a nevező abszolút értéke, a tört abszolút értéke ennek a reciproka."
       }
      ]
     },
@@ -907,7 +911,7 @@
     "id": "abs",
     "prompt": "Mennyi $|H|$, ha $\\omega\\tau=1$?",
     "hints": [
-     "$1/\\sqrt2$"
+     "Írd be $\\omega\\tau=1$ értékét az előző lépés képletébe."
     ],
     "answer": {
      "kind": "number",
@@ -953,20 +957,20 @@
     "prompt": "Mennyi $Z_\\text{be}$ valós része ($R_\\mathrm{be}$)?",
     "hints": [
      "$\\operatorname{tg}\\beta l=1$, így $50\\cdot\\frac{100+j50}{50+j100}$.",
-     "Bővíts a nevező konjugáltjával: a tört $0{,}8-j0{,}6$."
+     "Bővíts a nevező konjugáltjával, $50-j100$-zal, és a valós részt szorozd meg $50$-nel."
     ],
     "answer": {
      "kind": "number",
      "value": 40,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $R_\\mathrm{be}=Z_0\\cdot\\dfrac{a\\cdot c+b\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $a\\mapsto100$, $b\\mapsto50$, $c\\mapsto50$, $d\\mapsto100$\n\n**Számolva:** $R_\\mathrm{be}=50\\cdot\\dfrac{100\\cdot50+50\\cdot100}{50^2+100^2}=50\\cdot0{,}8=40\\ \\mathrm{\\Omega}$\n\n$\\operatorname{tg}\\beta l=1$, így a tört $\\frac{a+jb}{c+jd}=\\frac{100+j50}{50+j100}$. Bővítve: $\\frac{(100+j50)(50-j100)}{12500}=0{,}8-j0{,}6$."
+    "explain": "**Képlet:** $R_\\mathrm{be}=Z_0\\cdot\\dfrac{a\\cdot c+b\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $a\\mapsto100$, $b\\mapsto50$, $c\\mapsto50$, $d\\mapsto100$\n\n**Számolva:** $R_\\mathrm{be}=50\\cdot\\dfrac{100\\cdot50+50\\cdot100}{50^2+100^2}=50\\cdot0{,}8=40\\ \\mathrm{\\Omega}$\n\n$\\operatorname{tg}\\beta l=1$, így a tört $\\frac{a+jb}{c+jd}=\\frac{100+j50}{50+j100}$. Bővítve: $\\frac{(100+j50)(50-j100)}{12500}$, a valós rész $\\frac{10000}{12500}=0{,}8$."
    },
    {
     "id": "im",
     "prompt": "Mennyi a képzetes része ($X_\\mathrm{be}$)?",
     "hints": [
-     "$50\\cdot(-0{,}6)$"
+     "A bővített tört képzetes részét szorozd meg $Z_0$-lal."
     ],
     "answer": {
      "kind": "number",
@@ -1022,20 +1026,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$\\operatorname{ch}(x+jy)=\\operatorname{ch}x\\cos y+j\\operatorname{sh}x\\sin y$",
+       "text": "$\\operatorname{ch}(\\alpha+j\\beta)=\\operatorname{ch}\\alpha\\cos\\beta+j\\operatorname{sh}\\alpha\\sin\\beta$",
        "correct": true
       },
       {
-       "text": "$\\operatorname{sh}(x+jy)=\\operatorname{sh}x\\cos y+j\\operatorname{ch}x\\sin y$",
-       "why": "Ez a hiperbolikus szinuszé."
+       "text": "$\\operatorname{ch}(\\alpha+j\\beta)=\\operatorname{sh}\\alpha\\cos\\beta+j\\operatorname{ch}\\alpha\\sin\\beta$",
+       "why": "A jobb oldal $\\operatorname{sh}(\\alpha+j\\beta)$ felbontása."
       },
       {
-       "text": "$\\operatorname{ch}^2x-\\operatorname{sh}^2x=1$",
-       "why": "Ez a két függvény kapcsolata, komplex argumentum felbontására nem jó."
+       "text": "$\\operatorname{ch}(\\alpha+j\\beta)=\\operatorname{ch}\\alpha\\cos\\beta-j\\operatorname{sh}\\alpha\\sin\\beta$",
+       "why": "Ez $\\operatorname{ch}(\\alpha-j\\beta)$, vagyis a konjugált argumentum értéke."
       }
      ]
     },
-    "explain": "$\\operatorname{ch}(x+jy)=\\operatorname{ch}x\\cos y+j\\operatorname{sh}x\\sin y$"
+    "explain": "$\\operatorname{ch}(\\alpha+j\\beta)=\\operatorname{ch}\\alpha\\cos\\beta+j\\operatorname{sh}\\alpha\\sin\\beta$, itt $\\alpha=0{,}5$ és $\\beta=\\pi/3$."
    },
    {
     "id": "re",
@@ -1087,7 +1091,7 @@
   "steps": [
    {
     "id": "db",
-    "prompt": "a) Mennyi $20\\lg0{,}5$ ($a_\\mathrm{dB}$)?",
+    "prompt": "a) Hány dB a feszültség felére csökkenése ($a_\\mathrm{dB}$)?",
     "hints": [
      "Feszültségaránynál $20\\lg$ kell, mert a teljesítmény a négyzettel arányos."
     ],
@@ -1207,7 +1211,7 @@
   "steps": [
    {
     "id": "grad",
-    "prompt": "A potenciál csak $r$-től függ. Melyik gradienstag marad meg gömbi koordinátákban?",
+    "prompt": "Melyik gradienstag marad meg gömbi koordinátákban ($r$, $\\vartheta$ és az azimut $\\alpha$)?",
     "hints": [
      "$\\mathbf E=-\\operatorname{grad}\\varphi$"
     ],
@@ -1223,12 +1227,12 @@
        "why": "Ez akkor számítana, ha a potenciál függne a $\\vartheta$ szögtől."
       },
       {
-       "text": "$\\dfrac{1}{r\\sin\\vartheta}\\dfrac{\\partial\\varphi}{\\partial\\varphi}\\mathbf e_\\varphi$",
-       "why": "Ez az azimut szerinti tag, itt nulla."
+       "text": "$\\dfrac{1}{r\\sin\\vartheta}\\dfrac{\\partial\\varphi}{\\partial\\alpha}\\mathbf e_\\alpha$",
+       "why": "Ez akkor számítana, ha a potenciál függne az $\\alpha$ azimuttól."
       }
      ]
     },
-    "explain": "$\\operatorname{grad}\\varphi=\\frac{\\mathrm d\\varphi}{\\mathrm dr}\\mathbf e_r=-\\frac{Q}{4\\pi\\varepsilon r^2}\\mathbf e_r$"
+    "explain": "A potenciál csak $r$-től függ, ezért $\\operatorname{grad}\\varphi=\\frac{\\mathrm d\\varphi}{\\mathrm dr}\\mathbf e_r$, a két szög szerinti tag nulla."
    },
    {
     "id": "E",
@@ -1372,7 +1376,7 @@
     "id": "arg",
     "prompt": "Mennyi $j$ szöge fokban?",
     "hints": [
-     "$j=\\mathrm{e}^{j\\pi/2}$"
+     "Rajzold fel $j$-t a komplex számsíkon: a pozitív képzetes tengelyen van."
     ],
     "answer": {
      "kind": "number",

@@ -1,7 +1,7 @@
 [
  {
   "id": "ik-e13-9",
-  "title": "Bináris PAM ISI-vel, elemi jel 1,15 / 0,25",
+  "title": "Bináris PAM, kétlépcsős elemi jel 1,15 / 0,25",
   "unit": "u06-pam",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -11,11 +11,11 @@
   "ev": "2013",
   "origin": "2013/9 · 2013.12.16. elővizsga, 9. feladat (VikWiki, szkennelt)",
   "statement": "Egy $T$ jelzési idejű, bináris ($d_k=\\pm1$) alapsávi PAM rendszer elemi jele: $h(t)=1{,}15\\ \\mathrm{V}$, ha $0<t<T$; $h(t)=0{,}25\\ \\mathrm{V}$, ha $T<t<2T$; máshol 0 (téglalap alakú, két lépcsős jel).\n\n- a) Rajzolja fel az alapsávi PAM jelet, ha az átvinni kívánt bitsorozat …-0-1-1-0-0-1-…, és az 1-et $+1$, a 0-t pedig $-1$ értékű amplitúdó ($d_k$) jeleníti meg!\n- b) Keletkezik-e itt szimbólumközti áthallás, ha a mintavétel fázisa $t_0=3T/4$? (Indokolja válaszát itt is!)\n- c) Rajzolja fel egy négyszintű jel szemábráját, ahol a $d_k$ értékek $-3,-1,+1,+3$ amplitúdójúak, és állapítsa meg, alkalmas-e ez az elemi jel négyszintű rendszer üzemeltetésére!",
-  "start": "Rajzold fel az elemi jelet egymás után többször, $T$-nként eltolva, mindegyiket a saját $d_k$-jával szorozva: a PAM-jel ezek **összege**. Mivel az elemi jel 2T hosszú, minden időrésben **két** elemi jel lóg: a sajátod eleje ($h_0=1{,}15$) és az előző szimbólum farka ($h_1=0{,}25$).\n\n- Először ebből írd fel egy időrés értékét ($y_k$ képlet) — erre épül minden alkérdés.\n- a) Időrésenként behelyettesítesz a saját és az előző bittel (a rajz helyett az értékeket kérdezzük).\n- b) Kétszintű döntés: a küszöb 0. Van-e áthallás, és átviszi-e a mintát a küszöb túloldalára?\n- c) Négy szintnél új küszöbök kellenek (a vett szintek **felezőpontjai**), és az előző szimbólum már $\\pm3$ is lehet: a legrosszabb esetet kell vizsgálni.",
+  "start": "Rajzold fel az elemi jelet egymás után többször, $T$-nként eltolva, mindegyiket a saját $d_k$-jával szorozva: a PAM-jel ezek **összege**.\n\n- Először nézd meg, mely szimbólumok elemi jele ér bele egy időrésbe, és írd fel ebből egy időrés értékét. Erre épül minden alkérdés.\n- a) Időrésenként behelyettesítesz a saját és az előző bittel (a rajz helyett az értékeket kérdezzük).\n- b) Kétszintű döntés: van-e áthallás, és átviszi-e a mintát a küszöb túloldalára?\n- c) Négy szintnél új küszöbök kellenek, és az előző szimbólum már $\\pm3$ is lehet: a legrosszabb esetet kell vizsgálni.",
   "steps": [
    {
     "id": "minta_kepl",
-    "prompt": "Mi a PAM-jel értéke (és egyben mintája) a $k$-adik időrésben?",
+    "prompt": "Mi a PAM-jel értéke, $y_k$ (és egyben mintája) a $k$-adik időrésben? Az elemi jel első lépcsője $h_0$, a második $h_1$.",
     "hints": [
      "A $k$-adik szimbólum elemi jele a $k$-adik időrés elején indul. A $3T/4$-es mintavételnél hol tart a saját elemi jel, és hol az előző szimbólumé?",
      "Saját: $h(3T/4)$ — az első lépcső. Előző (egy $T$-vel korábban indult): $h(3T/4+T)=h(7T/4)$ — a második lépcső. A kettővel korábbi: $h(11T/4)$ — már 0."
@@ -41,7 +41,7 @@
       }
      ]
     },
-    "explain": "A $3T/4$-es pontban a saját elemi jel első lépcsője ($h_0=1{,}15$) és az előző szimbólum farka ($h(7T/4)=h_1=0{,}25$) adódik össze; a kettővel korábbié ($11T/4>2T$) már 0.\n\nEzért $y_k=1{,}15\\,d_k+0{,}25\\,d_{k-1}\\ \\mathrm{V}$. A második tag a **szimbólumközti áthallás** (ISI). Mivel az elemi jel szakaszonként állandó, ez a teljes időrés értéke is."
+    "explain": "A $3T/4$-es pontban a saját elemi jel első lépcsője ($h_0=1{,}15$) és az előző szimbólum farka ($h(7T/4)=h_1=0{,}25$) adódik össze; a kettővel korábbié ($11T/4>2T$) már 0.\n\nEzért $y_k=1{,}15\\,d_k+0{,}25\\,d_{k-1}\\ \\mathrm{V}$. Mivel az elemi jel szakaszonként állandó, ez a teljes időrés értéke is."
    },
    {
     "id": "a_2",
@@ -71,7 +71,7 @@
        "value": 1.15,
        "unit": "V"
       },
-      "msg": "Kihagytad az előző szimbólum farkát ($h_1d_1$). Épp ez az áthallás."
+      "msg": "Kihagytad az előző szimbólum farkát ($h_1d_1$)."
      },
      {
       "when": {
@@ -147,11 +147,11 @@
       "msg": "Előjelhiba: a saját bit 0, azaz $d_4=-1$, a jel negatív."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_4=-1{,}15+0{,}25=-0{,}9\\ \\mathrm{V}$\n\nA teljes táblázat (ez a rajz):\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_k$ | −1 | +1 | +1 | −1 | −1 | +1 |\n| $d_{k-1}$ | ±1 | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | −1,4 / −0,9 | 0,9 | 1,4 | −0,9 | −1,4 | 0,9 |\n\nA rajz lépcsős: minden időrésben vízszintes szakasz ezzel az értékkel."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_4=-1{,}15+0{,}25=-0{,}9\\ \\mathrm{V}$\n\nA teljes táblázat (ez a rajz):\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_k$ | −1 | +1 | +1 | −1 | −1 | +1 |\n| $d_{k-1}$ | ? | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | ? | 0,9 | 1,4 | −0,9 | −1,4 | 0,9 |\n\nA rajz lépcsős: minden időrésben vízszintes szakasz ezzel az értékkel."
    },
    {
     "id": "a_1",
-    "prompt": "a) Miért nem adható meg egyértelműen az **1. időrés** értéke?",
+    "prompt": "a) Mit mondhatunk az **1. időrés** értékéről?",
     "hints": [
      "Az $y_1$ képletében szerepel $d_0$ is. Mit tudunk az 1. bit előtti bitről?"
     ],
@@ -159,11 +159,11 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Mert az 1. bit előtti bit ($d_0$) ismeretlen.",
+       "text": "Nem egyértelmű, mert az előtte lévő bit ($d_0$) ismeretlen.",
        "correct": true
       },
       {
-       "text": "Mert az első időrésben még nincs jel, $y_1=0$.",
+       "text": "Egyértelmű: $y_1=0$, mert az első időrésben még nincs jel.",
        "why": "A saját elemi jel már az 1. időrés elején elindul, $-1{,}15$ biztosan benne van. Csak az előző bit farka bizonytalan."
       },
       {
@@ -266,8 +266,8 @@
        "why": "A döntés nem azon múlik, hogy a minta eléri-e az $1{,}15$-öt, hanem hogy a **küszöb** (0 V) melyik oldalán van. $0{,}9>0$, tehát $+1$-et döntünk, helyesen."
       },
       {
-       "text": "Nem, mert nincs is áthallás.",
-       "why": "Áthallás **van** (0,9 vagy 1,4 V); csak hibás döntést nem okoz. A kettőt ne mosd össze."
+       "text": "Igen: bitváltás után az előző szimbólum farka megfordítja a minta előjelét.",
+       "why": "Bitváltás után a farok csak csökkenti a mintát: $1{,}15-0{,}25=0{,}9>0$. Előjelet akkor váltana, ha $h_1>h_0$ volna."
       }
      ]
     },
@@ -375,7 +375,7 @@
       "msg": "Felcserélted a szerepeket: $h_0$ a **saját** ($d_k=+1$), $h_1$ az **előző** ($d_{k-1}=-3$) szimbólumot szorozza."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-3$\n\n**Számolva:** $y_k=1{,}15-0{,}75=0{,}4\\ \\mathrm{V}>0$, tehát még helyesen $+1$-et döntünk.\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,7 | 3,2 | 3,7 | 4,2 | $y>2{,}3$ |\n| $+1$ | 0,4 | 0,9 | 1,4 | 1,9 | $0<y<2{,}3$ |\n| $-1$ | −1,9 | −1,4 | −0,9 | −0,4 | $-2{,}3<y<0$ |\n| $-3$ | −4,2 | −3,7 | −3,2 | −2,7 | $y<-2{,}3$ |\n\nEgyik minta sem lépi át a küszöbét (0 hibás eset). A legszorosabbak: 0,4 V (a 0-tól 0,4-re) és 1,9 V (a 2,3-tól 0,4-re)."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-3$\n\n**Számolva:** $y_k=1{,}15-0{,}75=0{,}4\\ \\mathrm{V}>0$, tehát még helyesen $+1$-et döntünk.\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,7 | 3,2 | 3,7 | 4,2 | $y>2{,}3$ |\n| $+1$ | 0,4 | 0,9 | 1,4 | 1,9 | $0<y<2{,}3$ |\n| $-1$ | −1,9 | −1,4 | −0,9 | −0,4 | $-2{,}3<y<0$ |\n| $-3$ | −4,2 | −3,7 | −3,2 | −2,7 | $y<-2{,}3$ |\n\nA legszorosabbak: 0,4 V (a 0-tól 0,4-re) és 1,9 V (a 2,3-tól 0,4-re)."
    },
    {
     "id": "c_szem_kepl",
@@ -479,7 +479,7 @@
       "msg": "Ez kétszintű ($M=2$) szemre jönne ki. Négy szintnél $(M-1)h_1=3\\cdot0{,}25$."
      }
     ],
-    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}15-0{,}75)=0{,}8\\ \\mathrm{V}$\n\nA táblázatból is: $2{,}7-1{,}9=0{,}8\\ \\mathrm{V}$. A szemábra négy, 0,8 V magas nyitott szemet mutat, a küszöbvonalak a szemek közepén futnak."
+    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}15-0{,}75)=0{,}8\\ \\mathrm{V}$\n\nA táblázatból is: $2{,}7-1{,}9=0{,}8\\ \\mathrm{V}$. A szemábra három, egyenként 0,8 V magas szemet mutat, a küszöbvonalak a szemek közepén futnak."
    },
    {
     "id": "c_alkalmas",
@@ -542,7 +542,7 @@
  },
  {
   "id": "ik-e20-2",
-  "title": "Bináris PAM ISI-vel, elemi jel 1,25 / 0,45",
+  "title": "Bináris PAM, kétlépcsős elemi jel 1,25 / 0,45",
   "unit": "u06-pam",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -552,7 +552,7 @@
   "ev": "2020",
   "origin": "2020/2 · 2020.05.26. elővizsga (Moodle), 2. feladat (ALL-IN gyűjtemény)",
   "statement": "Egy $T$ jelzési idejű, bináris alapsávi PAM rendszer elemi jele: $h(t)=1{,}25\\ \\mathrm{V}$, ha $0<t<T$; $h(t)=0{,}45\\ \\mathrm{V}$, ha $T<t<2T$; máshol 0 (téglalap alakú, két lépcsős jel).\n\n- a) Rajzolja fel az alapsávi PAM jelet, ha az átvinni kívánt bitsorozat …-0-1-1-0-0-1-…, és az 1-et $+1$, a 0-t pedig $-1$ értékű amplitúdó ($d_k$) jeleníti meg! (csatolja, vagy illessze be rajzát!)\n- b) Keletkezik-e itt szimbólumközti áthallás, ha a mintavétel fázisa $T_0=3T/4$? (Indokolja válaszát itt is!)\n- c) Rajzolja fel egy négyszintű jel szemábráját, ahol a $d_k$ értékek $-3,-1,+1,+3$ amplitúdójúak, és állapítsa meg, alkalmas-e ez az elemi jel négyszintű rendszer üzemeltetésére! Válaszát indokolja! (csatolja, vagy illessze be rajzát!)",
-  "start": "Ugyanaz a felépítés, mint a 2013-as feladatban, csak nagyobb a farok (0,45 az 1,25 mellett) — és ettől **ellentétes** lesz a végeredmény.\n\n- Írd fel a minta képletét: a $3T/4$-es pontban a saját elemi jel első lépcsője és az előző szimbólum farka adódik össze.\n- a) Időrésenként behelyettesítesz (saját bit, előző bit).\n- b) Két szintnél a küszöb 0; nézd meg, a legrosszabb minta is a jó oldalán marad-e.\n- c) Négy szintnél a küszöbök a vett szintek felezőpontjai ($0$ és $\\pm2h_0$). Ezután a 16 esetből keresd meg, melyik lép át egy küszöböt — gyanús minden eset, ahol az előző szimbólum $\\pm3$.",
+  "start": "Az elemi jel $2T$ hosszú, ezért minden időrésben két szimbólum elemi jele találkozik.\n\n- Írd fel a minta képletét: a $3T/4$-es pontban a saját elemi jel első lépcsője és az előző szimbólum farka adódik össze.\n- a) Időrésenként behelyettesítesz (saját bit, előző bit).\n- b) Két szintnél a küszöb 0. Nézd meg, a legrosszabb minta is a jó oldalán marad-e.\n- c) Négy szintnél új küszöbök kellenek. Ezután a 16 esetből keresd meg, melyik lép át egy küszöböt. Gyanús minden eset, ahol az előző szimbólum $\\pm3$.",
   "steps": [
    {
     "id": "minta",
@@ -683,7 +683,7 @@
    },
    {
     "id": "c_kuszob_kepl",
-    "prompt": "c) Írd fel a négyszintű rendszer felső döntési küszöbét ($+1$ és $+3$ között) $h_0$-lal! (írd `h_0`-ként)",
+    "prompt": "c) Írd fel a négyszintű rendszer felső döntési küszöbét ($+1$ és $+3$ között) $h_0$-lal!",
     "hints": [
      "Áthallás nélkül a vett szintek $h_0\\cdot1$ és $h_0\\cdot3$. A küszöb a kettő felezőpontja."
     ],
@@ -747,7 +747,7 @@
        "value": 2,
        "unit": "V"
       },
-      "msg": "A hallgatói megoldás is 2-es küszöbbel számolt — ez hiba. A 2 a $d_k$-értékek ($+1$, $+3$) közepe; a küszöb a **vett** szintek közepe: $(1{,}25+3{,}75)/2$."
+      "msg": "A 2 a $d_k$-értékek ($+1$, $+3$) közepe. A küszöb a **vett** szintek közepe: $(1{,}25+3{,}75)/2$."
      },
      {
       "when": {
@@ -802,30 +802,30 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$d_k=+1$, $d_{k-1}=-3$: $1{,}25-1{,}35=-0{,}1\\ \\mathrm{V}<0$",
+       "text": "$d_k=+1$, $d_{k-1}=-3$",
        "correct": true
       },
       {
-       "text": "$d_k=+1$, $d_{k-1}=-1$: $1{,}25-0{,}45=0{,}8\\ \\mathrm{V}$",
-       "why": "$0{,}8>0$, ez még jó döntés. Csak a $\\pm3$-as előző szimbólum farka ($1{,}35$) nagyobb a $h_0=1{,}25$-nél."
+       "text": "$d_k=+1$, $d_{k-1}=-1$",
+       "why": "$1{,}25-0{,}45=0{,}8>0$, ez még jó döntés. Csak a $\\pm3$-as előző szimbólum farka ($1{,}35$) nagyobb a $h_0=1{,}25$-nél."
       },
       {
-       "text": "$d_k=+3$, $d_{k-1}=-3$: $3{,}75-1{,}35=2{,}4\\ \\mathrm{V}$",
-       "why": "Ez is hibás, de nem a 0-s, hanem a $2{,}5$-ös küszöböt lépi át (lefelé, $+1$-et döntünk)."
+       "text": "$d_k=+3$, $d_{k-1}=-3$",
+       "why": "$3{,}75-1{,}35=2{,}4$. Ez is hibás, de nem a 0-s, hanem a $2{,}5$-ös küszöböt lépi át (lefelé, $+1$-et döntünk)."
       },
       {
-       "text": "$d_k=-1$, $d_{k-1}=-3$: $-1{,}25-1{,}35=-2{,}6\\ \\mathrm{V}$",
-       "why": "Ez is hibás, de a $-2{,}5$-ös küszöböt lépi át ($-3$-at döntünk), nem a 0-t."
+       "text": "$d_k=-1$, $d_{k-1}=-3$",
+       "why": "$-1{,}25-1{,}35=-2{,}6$. Ez is hibás, de a $-2{,}5$-ös küszöböt lépi át ($-3$-at döntünk), nem a 0-t."
       }
      ]
     },
-    "explain": "Mind a 16 eset ($y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$ V):\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | **2,4** | 3,3 | 4,2 | 5,1 | $y>2{,}5$ |\n| $+1$ | **−0,1** | 0,8 | 1,7 | **2,6** | $0<y<2{,}5$ |\n| $-1$ | **−2,6** | −1,7 | −0,8 | **0,1** | $-2{,}5<y<0$ |\n| $-3$ | −5,1 | −4,2 | −3,3 | **−2,4** | $y<-2{,}5$ |\n\nA félkövér minták hibás döntést adnak: mindegyiknél az előző szimbólum $\\pm3$ volt."
+    "explain": "$1{,}25-1{,}35=-0{,}1<0$, ezért a vevő negatív szimbólumot dönt. Mind a 16 eset ($y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$ V):\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,4 | 3,3 | 4,2 | 5,1 | $y>2{,}5$ |\n| $+1$ | −0,1 | 0,8 | 1,7 | 2,6 | $0<y<2{,}5$ |\n| $-1$ | −2,6 | −1,7 | −0,8 | 0,1 | $-2{,}5<y<0$ |\n| $-3$ | −5,1 | −4,2 | −3,3 | −2,4 | $y<-2{,}5$ |"
    },
    {
     "id": "c_db",
     "prompt": "c) A 16 esetből hány ad hibás döntést?",
     "hints": [
-     "Számold meg a táblázat félkövér elemeit: soronként azok, ahol $d_{k-1}=\\pm3$ a minta ellen dolgozik."
+     "Soronként hasonlítsd össze a négy mintát a „helyes sáv” határaival. Hol dolgozik a farok a minta ellen?"
     ],
     "answer": {
      "kind": "number",
@@ -863,7 +863,7 @@
    },
    {
     "id": "c_szem",
-    "prompt": "c) A legrosszabb eset: mekkora a „szemnyílás”, $2\\big(h_0-(M-1)h_1\\big)$?",
+    "prompt": "c) A legrosszabb eset: mekkora a „szemnyílás”, $2\\big(h_0-(M-1)h_1\\big)$, ha $M$ a szintek száma?",
     "hints": [
      "$M=4$, $(M-1)h_1=3\\cdot0{,}45$.",
      "$2\\,(1{,}25-1{,}35)$"
@@ -942,7 +942,7 @@
       "msg": "Két szintnél még jó volt, de négynél az előző $\\pm3$-as szimbólum farka $1{,}35\\ \\mathrm{V}>h_0=1{,}25\\ \\mathrm{V}$: 6 hibás eset, zárt szem."
      }
     ],
-    "explain": "**Nem alkalmas:** $h_0=1{,}25<(M-1)h_1=1{,}35$, a szem zárt, 16-ból 6 eset hibás döntést ad. (A 2013-as, 1,15/0,25-ös elemi jelnél épp fordítva: $1{,}15>0{,}75$, alkalmas.)"
+    "explain": "**Nem alkalmas:** $h_0=1{,}25<(M-1)h_1=1{,}35$, a szem zárt, 16-ból 6 eset hibás döntést ad. (Egy 1,15/0,25-ös elemi jelnél épp fordítva: $1{,}15>0{,}75$, alkalmas.)"
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| minta | $y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$ V |\n| a) időrések 1–6 | (−1,7 v. −0,8); 0,8; 1,7; −0,8; −1,7; 0,8 V |\n| b) | **van ISI** (0,8 vagy 1,7 V), hibás döntés nincs ($0{,}8>0$) |\n| c) küszöbök | $0$, $\\pm2h_0=\\pm2{,}5$ V |\n| c) | 6 hibás eset a 16-ból; $1{,}25<3\\cdot0{,}45$: zárt szem — **nem alkalmas** |\n\n**Csapdák:** a küszöb $2h_0=2{,}5$ V, nem 2 V (a 2,6 csak 0,1 V-tal van fölötte); a b)-re „van ISI, csak nem okoz hibát”. Mindig a teljes táblázattal vagy a $h_0>(M-1)h_1$ feltétellel dönts.",
@@ -969,8 +969,8 @@
   ],
   "ev": "2024",
   "origin": "2024.06.21/1 · 2024.06.21-i vizsga, 1. feladat (3 pont); szinte szó szerint 2025.01.09, 6. feladat és 2020.06.16 Moodle-vizsga, Q7; a 2026.12.14-i elővizsgán 130 kBd-dal (lásd v26_b1b)",
-  "statement": "PAM (Pulse Amplitude Modulation, impulzus-amplitúdómoduláció) rendszerünkben a jelzési sebesség $R_s=120\\ \\mathrm{kBd}$ (kbaud), és a vételi ponton nincs jelentős ISI (Intersymbol Interference, szimbólumközi áthallás).\n\n- a) Legalább mekkora lehet a vevőben alkalmazott aluláteresztő szűrő sávszélessége (sávhatára), $B$? Miért?\n- b) Ezen a rendszeren $R_b=500\\ \\mathrm{kbit/s}$ (kbps) sebességgel kell adatokat továbbítani. Hogyan lehet e feladatot megoldani?\n- c) Rajzolja fel egy olyan elemi jel frekvenciatartománybeli képét, amely megfelel a feladatra! Feliratozza az ábrát, hogy látszódjon, tényleg megfelel!\n\n**Rajz helyett (az appban):** a c) részben válaszd ki a megfelelő elemi jelet, és add meg a spektrum jellemző frekvenciáit $\\alpha=0{,}5$ lekerekítési tényezővel (lapos rész vége, félérték, sáv vége).",
-  "start": "Alapsávi (PAM) jelről van szó, vivő nincs: a spektrum $0$-tól indul, a szűrő sávhatára a felső frekvencia.\n\n- a) Az ISI-mentesség feltétele a Nyquist-kritérium: a legkeskenyebb ilyen szűrő az ideális aluláteresztő ($\\alpha=0$). Ebből $B_{\\min}$.\n- b) A jelzési sebesség (és vele a szűrő) adott, tehát csak a szimbólumonkénti bitszámot növelheted. A bitszám egész: **felfelé** kerekíts, és nézd meg, mekkora bitsebesség jön ki.\n- c) Emelt koszinuszos elemi jel: a félérték pontosan $R_s/2$-nél van, a sáv vége $(1+\\alpha)R_s/2$-nél.",
+  "statement": "PAM (Pulse Amplitude Modulation, impulzus-amplitúdómoduláció) rendszerünkben a jelzési sebesség $R_s=120\\ \\mathrm{kBd}$ (kbaud), és a vételi ponton nincs jelentős ISI (Intersymbol Interference, szimbólumközi áthallás).\n\n- a) Legalább mekkora lehet a vevőben alkalmazott aluláteresztő szűrő sávszélessége (sávhatára), $B$? Miért?\n- b) Ezen a rendszeren $R_b=500\\ \\mathrm{kbit/s}$ (kbps) sebességgel kell adatokat továbbítani. Hogyan lehet e feladatot megoldani?\n- c) Rajzolja fel egy olyan elemi jel frekvenciatartománybeli képét, amely megfelel a feladatra! Feliratozza az ábrát, hogy látszódjon, tényleg megfelel!",
+  "start": "Alapsávi (PAM) jelről van szó, vivő nincs: a spektrum $0$-tól indul, a szűrő sávhatára a felső frekvencia.\n\n- a) Az ISI-mentesség feltétele a Nyquist-kritérium. Keresd meg a legkeskenyebb szűrőt, amely még teljesíti.\n- b) A jelzési sebesség (és vele a szűrő) adott. Gondold végig, mi növelheti mégis a bitsebességet, és nézd meg, mekkora bitsebesség jön ki.\n- c) Az elemi jel spektrumánál a félérték helye dönt. Utána a lekerekítési tényezőből jön a lapos rész és a sáv vége.",
   "steps": [
    {
     "id": "bmin",
@@ -1012,7 +1012,7 @@
       "msg": "A mintavételi tételt fordítottad meg ($2R_s$). Nyquist szerint $R_s$ szimbólum/s ISI nélkül már $R_s/2$ sávon átvihető."
      }
     ],
-    "explain": "**Képlet:** $B_{\\min}=\\dfrac{1}{2T}=\\dfrac{R_s}{2}$\n\n**Behelyettesítés:** $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $B_{\\min}=60\\ \\mathrm{kHz}$. A gyakorlatban $(1+\\alpha)\\cdot60\\ \\mathrm{kHz}$, pl. $\\alpha=0{,}5$-tel 90 kHz."
+    "explain": "**Képlet:** $B_{\\min}=\\dfrac{1}{2T}=\\dfrac{R_s}{2}$\n\n**Behelyettesítés:** $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $B_{\\min}=60\\ \\mathrm{kHz}$. A gyakorlati, lekerekített szűrő ennél szélesebb."
    },
    {
     "id": "miert",
@@ -1024,20 +1024,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Nyquist: ISI-mentes, ha az átvitel $1/T$-vel eltolt példányainak összege állandó; ez legkeskenyebben az ideális ($\\alpha=0$) aluláteresztővel teljesül",
+       "text": "Nyquist: keskenyebb szűrőnél az átvitel $1/T$-vel eltolt példányainak összege nem lehet állandó, ezért ISI keletkezik",
        "correct": true
       },
       {
-       "text": "Mintavételi tétel: a szűrő sávhatára legalább a jelzési sebesség kétszerese kell legyen, különben átlapolódás lép fel",
-       "why": "A mintavételi tétel analóg jel mintavételezéséről szól ($f_s\\ge2f_{\\max}$). Itt fordított a helyzet: $R_s$ szimbólum/s-hoz elég $R_s/2$ sáv (Nyquist-kritérium)."
+       "text": "Zaj: keskenyebb szűrő több zajt engedne át a vevőbe, ezért megnőne a hibás döntések aránya",
+       "why": "Fordítva: a keskenyebb szűrő **kevesebb** zajt enged át. A sávot lefelé nem a zaj, hanem az ISI korlátozza."
       },
       {
-       "text": "A sávhatár a jelzési sebességgel egyezik meg, mert minden szimbólumhoz egy teljes szinuszperiódus tartozik a csatornán",
-       "why": "Ez a vivős jel ($R_s(1+\\alpha)$, $\\alpha=0$) kétoldalas sávja lenne. Alapsávban az ideális aluláteresztő határa $R_s/2$."
+       "text": "Moduláció: a szűrőnek a vivő körüli két oldalsáv közül legalább az egyiket teljesen át kell engednie",
+       "why": "A PAM alapsávi jel, nincs vivője és nincsenek oldalsávjai. A korlát az ISI-mentességből jön."
       },
       {
-       "text": "Mert a szűrő félértékének a jelzési sebességnél kell lennie, a sáv vége pedig ennek a fele",
-       "why": "Fordítva: a félérték van $R_s/2$-nél, a sáv vége $(1+\\alpha)R_s/2$-nél, ami legalább $R_s/2$."
+       "text": "Shannon: keskenyebb sávban a csatorna kapacitása kisebb lenne, mint a megadott jelzési sebesség",
+       "why": "A Shannon-képlet a **bitsebességre** ad korlátot, és a jel-zaj viszonytól is függ, az pedig itt nem adott. Az $R_s/2$ az ISI-mentességből jön."
       }
      ]
     },
@@ -1063,7 +1063,7 @@
       },
       {
        "text": "FDM-mel vagy TDM-mel (frekvencia- vagy időosztással) több csatornára bontjuk az adatfolyamot",
-       "why": "A 2025.01.09-i hallgatói megoldás is ezt írta, de ez nem válasz: a csatornák ugyanazon a 120 kBd-os rendszeren osztoznának, az összes bitsebesség nem nő."
+       "why": "A csatornák ugyanazon a 120 kBd-os rendszeren osztoznának, ezért az összes bitsebesség nem nőne."
       },
       {
        "text": "Hibavédő kódot teszünk az adatfolyamra, így ugyanannyi szimbólum több hasznos bitet visz",
@@ -1126,7 +1126,7 @@
        "value": 16,
        "unit": ""
       },
-      "msg": "A 16 szint 4 bit/szimbólum: $4\\cdot120=480<500\\ \\mathrm{kbit/s}$. A 2025.01.09-i hallgatói megoldás is ezt rontotta el; 32 szint kell."
+      "msg": "A 16 szint 4 bit/szimbólum: $4\\cdot120=480<500\\ \\mathrm{kbit/s}$. Ez kevés, több szint kell."
      },
      {
       "when": {
@@ -1137,7 +1137,7 @@
       "msg": "Az 5 a bit/szimbólum. A szintek száma $M=2^5$."
      }
     ],
-    "explain": "**Képlet:** $M=2^{\\log_2M}$. **Behelyettesítés:** $\\log_2M\\mapsto5$. **Számolva:** $M=32$: **32 szintű PAM**. A 32 szint nem „redundancia”, hanem a bitsebesség miatt kell."
+    "explain": "**Képlet:** $M=2^{\\log_2M}$. **Behelyettesítés:** $\\log_2M\\mapsto5$. **Számolva:** $M=32$: **32 szintű PAM**. Ennyi szint kell a kért bitsebességhez."
    },
    {
     "id": "Rb",
@@ -1174,7 +1174,7 @@
    },
    {
     "id": "elemi",
-    "prompt": "c) Melyik elemi jel spektruma felel meg ($R_s=120\\ \\mathrm{kBd}$, $\\alpha=0{,}5$)?",
+    "prompt": "c) Melyik elemi jel spektruma felel meg az ISI-mentességhez, ha $R_s=120\\ \\mathrm{kBd}$ és az emelt koszinusz lekerekítési tényezője $\\alpha=0{,}5$?",
     "hints": [
      "A Nyquist-feltétel: $H(f)+H(f-R_s)$ állandó. Ehhez a görbének a félértékpontjára szimmetrikusnak kell lennie, és ez a pont $R_s/2$-nél van."
     ],
@@ -1182,24 +1182,24 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Emelt koszinusz: lapos 30 kHz-ig, félérték 60 kHz-nél, 90 kHz fölött nulla",
+       "text": "Emelt koszinusz, a félértéke $R_s/2$-nél van",
        "correct": true
       },
       {
-       "text": "Koszinuszos harang: csúcs 0 Hz-nél, félérték 30 kHz-nél, 60 kHz-nél nulla",
-       "why": "A 2025.01.09-i hallgatói rajz ilyen volt. A félérték 30 kHz-nél van, nem $R_s/2=60$ kHz-nél: 30 kHz-nél $H(f)+H(f-120)=0{,}5A$, nem állandó, tehát van ISI."
+       "text": "Koszinuszos harang, a félértéke $R_s/4$-nél van, $R_s/2$-nél már nulla",
+       "why": "$R_s/4=30$ kHz-nél $H(f)+H(f-120\\ \\mathrm{kHz})=0{,}5A$, $0$-nál viszont $A$ ($A$ a spektrum csúcsa). Az összeg nem állandó, tehát van ISI."
       },
       {
-       "text": "Emelt koszinusz: lapos 60 kHz-ig, félérték 120 kHz-nél, 180 kHz fölött nulla",
-       "why": "Ez a vivős jel méretezése ($(1+\\alpha)R_s$). Alapsávban a félérték $R_s/2=60$ kHz-nél van, a sáv vége $(1+\\alpha)R_s/2=90$ kHz."
+       "text": "Emelt koszinusz, a félértéke $3R_s/4$-nél van",
+       "why": "Az $1/T$-vel eltolt példányok túlságosan átfednek: $R_s/2$-nél az összegük közel $2A$, $0$-nál alig több $A$-nál ($A$ a spektrum csúcsa). Az összeg nem állandó, tehát van ISI."
       },
       {
-       "text": "Ideális aluláteresztő: lapos 120 kHz-ig, fölötte nulla",
-       "why": "Az ideális aluláteresztő határa $R_s/2=60$ kHz lenne (és $\\alpha=0$, nem 0,5). 120 kHz-es négyszög nem teljesíti a Nyquist-feltételt."
+       "text": "Ideális aluláteresztő, a sávhatára $R_s/4$-nél van",
+       "why": "Ez keskenyebb a legkisebb szükséges $R_s/2$ sávnál: az eltolt példányok közt rés marad, ISI keletkezik."
       }
      ]
     },
-    "explain": "Az emelt koszinuszos spektrum a félértékpontjára ($R_s/2=60$ kHz, $A/2$) szimmetrikus, ezért $H(f)+H(f-120\\ \\mathrm{kHz})=A$ állandó $0$ és $120$ kHz között: nincs ISI. A rajzon ezt kell feliratozni: lapos rész, félérték $R_s/2$-nél, sáv vége $(1+\\alpha)R_s/2$-nél."
+    "explain": "Az emelt koszinuszos spektrum a félértékpontjára ($R_s/2=60$ kHz, $A/2$) szimmetrikus, ezért $H(f)+H(f-120\\ \\mathrm{kHz})=A$ állandó $0$ és $120$ kHz között: nincs ISI. A rajzon ezt kell feliratozni: a félértéket $R_s/2$-nél, a lapos rész végét és a sáv végét."
    },
    {
     "id": "lapos",
@@ -1233,7 +1233,7 @@
       "msg": "A 90 kHz a sáv vége, $(1+\\alpha)R_s/2$. A lapos rész $(1-\\alpha)R_s/2$-ig tart."
      }
     ],
-    "explain": "**Képlet:** $f_1=(1-\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $f_1=30\\ \\mathrm{kHz}$. 30 és 90 kHz között koszinuszos átmenet."
+    "explain": "**Képlet:** $f_1=(1-\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $f_1=30\\ \\mathrm{kHz}$. Innen indul a koszinuszos átmenet."
    },
    {
     "id": "savveg",
@@ -1291,7 +1291,7 @@
   "ev": "2026",
   "origin": "2026.12.14/elő · 2026.12.14-i elővizsga (a 2024.06.21-i vizsga 1. feladata 130 kBd-dal; b_digit.tex, a PAM-feladat eredménydoboza)",
   "statement": "PAM (Pulse Amplitude Modulation, impulzus-amplitúdómoduláció) rendszerünkben a jelzési sebesség $R_s=130\\ \\mathrm{kBd}$ (kbaud), és a vételi ponton nincs jelentős ISI (Intersymbol Interference, szimbólumközi áthallás).\n\n- a) Legalább mekkora lehet a vevőben alkalmazott aluláteresztő szűrő sávszélessége (sávhatára), $B$?\n- b) Ezen a rendszeren $R_b=500\\ \\mathrm{kbit/s}$ sebességgel kell adatokat továbbítani. Hány szintű PAM kell, és mekkora bitsebesség adódik?\n- c) Mekkora a szűrő sávhatára $\\alpha=0{,}5$ lekerekítésű emelt koszinuszos elemi jellel?",
-  "start": "Ugyanaz a feladat, mint a 120 kBd-os, csak más számokkal, és **más kerekítési eredménnyel**: ne a régi számot írd vissza.\n\n- a) $B_{\\min}=R_s/2$ (Nyquist, $\\alpha=0$).\n- b) $\\log_2M\\ge R_b/R_s$, felfelé egészre, majd $M=2^{\\log_2M}$.\n- c) Alapsávi jel: $B=(1+\\alpha)R_s/2$.",
+  "start": "Alapsávi jelről van szó, a jelzési sebesség adott. A bitszámnál figyelj a kerekítés irányára.\n\n- a) $B_{\\min}=R_s/2$ (Nyquist, $\\alpha=0$).\n- b) $\\log_2M\\ge R_b/R_s$, felfelé egészre, majd $M=2^{\\log_2M}$.\n- c) Alapsávi jel: $B=(1+\\alpha)R_s/2$.",
   "steps": [
    {
     "id": "bmin",
@@ -1321,7 +1321,7 @@
        "value": 60,
        "unit": "kHz"
       },
-      "msg": "Ez a 120 kBd-os változat eredménye. Itt $R_s=130\\ \\mathrm{kBd}$."
+      "msg": "Ez $120\\ \\mathrm{kBd}$ jelzési sebességhez tartozna. Itt $R_s=130\\ \\mathrm{kBd}$."
      }
     ],
     "explain": "**Képlet:** $B_{\\min}=R_s/2$. **Behelyettesítés:** $R_s\\mapsto130\\cdot10^3\\ \\mathrm{Bd}$. **Számolva:** $B_{\\min}=65\\ \\mathrm{kHz}$."
@@ -1346,7 +1346,7 @@
        "value": 5,
        "unit": ""
       },
-      "msg": "Ez a 120 kBd-os változat eredménye. $500/130=3{,}85$, felfelé kerekítve 4 elég."
+      "msg": "5 bit több a szükségesnél: $500/130=3{,}85$, felfelé kerekítve 4 elég."
      },
      {
       "when": {
@@ -1378,7 +1378,7 @@
        "value": 32,
        "unit": ""
       },
-      "msg": "A 32 szint a 120 kBd-os változathoz kellett. 130 kBd-dal már 4 bit elég: $4\\cdot130=520\\ge500$."
+      "msg": "A 32 szint 5 bitet jelent, de már 4 bit is elég: $4\\cdot130=520\\ge500$."
      }
     ],
     "explain": "**Képlet:** $M=2^{\\log_2M}$\n\n**Behelyettesítés:** $\\log_2M\\mapsto4$\n\n**Számolva:** $M=2^4=16$: **16 szintű PAM**."
@@ -1471,7 +1471,7 @@
   ],
   "ev": "2025",
   "origin": "2025.05.20/4 · 2025.05.20-i PZH, 4. feladat (3 pont); ugyanez az elemi jel az ALL-IN gyűjteményben (aiD_6_2), ott négyszintű kérdéssel",
-  "statement": "Egy $T$ jelzési idejű, bináris alapsávi PAM (Pulse Amplitude Modulation, impulzus-amplitúdómoduláció) rendszer elemi jele: $h(t)=1{,}05$ a $(0,T)$ szakaszon, $0{,}15$ a $(T,2T)$ szakaszon, máshol $0$.\n\n- a) Rajzolja fel az alapsávi PAM jelet, ha az átvinni kívánt bitsorozat … – 0 – 1 – 0 – 0 – 1 – 1 – …, és az 1-et $+1$, a 0-t pedig $-1$ értékű amplitúdó ($d_k$) jeleníti meg!\n- b) Keletkezik-e ebben a rendszerben ISI (Intersymbol Interference, szimbólumközi áthallás)?\n- c) Állapítsa meg, alkalmas-e ez az elemi jel nyolcszintű rendszer üzemeltetésére!\n\n**Rajz helyett (az appban):** az a) részben a PAM-jel értékeit kell megadnod az egyes jelzési időkben.",
+  "statement": "Egy $T$ jelzési idejű, bináris alapsávi PAM (Pulse Amplitude Modulation, impulzus-amplitúdómoduláció) rendszer elemi jele: $h(t)=1{,}05$ a $(0,T)$ szakaszon, $0{,}15$ a $(T,2T)$ szakaszon, máshol $0$.\n\n- a) Rajzolja fel az alapsávi PAM jelet, ha az átvinni kívánt bitsorozat … – 0 – 1 – 0 – 0 – 1 – 1 – …, és az 1-et $+1$, a 0-t pedig $-1$ értékű amplitúdó ($d_k$) jeleníti meg!\n- b) Keletkezik-e ebben a rendszerben ISI (Intersymbol Interference, szimbólumközi áthallás)?\n- c) Állapítsa meg, alkalmas-e ez az elemi jel nyolcszintű rendszer üzemeltetésére!",
   "start": "Az elemi jel **két** jelzési ideig tart, ezért minden jelzési időben két szimbólum adódik össze: a saját $1{,}05$-szörösen, az előző $0{,}15$-szörösen:\n$$s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$$\n\n- a) A bitsor $0,1,0,0,1,1\\to d_k=-1,+1,-1,-1,+1,+1$; résenként behelyettesítesz.\n- b) ISI van, ha a minta az előző szimbólumtól is függ.\n- c) Többszintű jelnél a döntés akkor biztos, ha a **legrosszabb** áthallás **kisebb**, mint a szintköz fele.",
   "steps": [
    {
@@ -1555,7 +1555,7 @@
       "msg": "A 0 bit $-1$ amplitúdó: az érték negatív, $-1{,}2$."
      }
     ],
-    "explain": "**Képlet:** $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$\n\n**Behelyettesítés:** $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=-1{,}2$. A teljes sor: $-1{,}05$ (előző bit nélkül, ha volt, akkor $-0{,}9$ vagy $-1{,}2$), majd $0{,}9$, $-0{,}9$, $-1{,}2$, $0{,}9$, $1{,}2$, az utolsó után még egy jelzési ideig $+0{,}15$ (farok)."
+    "explain": "**Képlet:** $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$\n\n**Behelyettesítés:** $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=-1{,}2$. A teljes sor: az 1. érték $-0{,}9$ vagy $-1{,}2$ (az előtte lévő bit ismeretlen), majd $0{,}9$, $-0{,}9$, $-1{,}2$, $0{,}9$, $1{,}2$."
    },
    {
     "id": "isi",
@@ -1724,7 +1724,7 @@
     "explain": "**Nem alkalmas.** A legrosszabb áthallás $7\\cdot0{,}15=1{,}05$ pontosan a fél szintköz ($h_0=1{,}05$), a szemnyílás $0$: a szomszédos szimbólumok vett értékei összeérnek (a $d_k=1$-é $[0;2{,}1]$, a $d_k=3$-é $[2{,}1;4{,}2]$), zaj nélkül sem dönthető biztosan. Négy szintre még alkalmas ($0{,}45<1{,}05$)."
    }
   ],
-  "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$: $-1{,}05$; $0{,}9$; $-0{,}9$; $-1{,}2$; $0{,}9$; $1{,}2$; farok $+0{,}15$ |\n| b) | **van ISI** (a $0{,}15$-ös farok), binárisan nem okoz hibát (minták $\\pm0{,}9$, $\\pm1{,}2$) |\n| c) | **nem alkalmas**: $7\\cdot0{,}15=1{,}05=$ fél szintköz, a szem pontosan bezárul (4 szintre még jó: $0{,}45<1{,}05$) |\n\n**Csapdák:** határeset = **nem** alkalmas (a feltétel szigorú egyenlőtlenség); a mérce a **fél** szintköz ($1{,}05$), nem a teljes ($2{,}1$) és nem 1; az ISI nem azonos a döntési hibával.",
+  "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$: $-0{,}9$ vagy $-1{,}2$; $0{,}9$; $-0{,}9$; $-1{,}2$; $0{,}9$; $1{,}2$ |\n| b) | **van ISI** (a $0{,}15$-ös farok), binárisan nem okoz hibát (minták $\\pm0{,}9$, $\\pm1{,}2$) |\n| c) | **nem alkalmas**: $7\\cdot0{,}15=1{,}05=$ fél szintköz, a szem pontosan bezárul (4 szintre még jó: $0{,}45<1{,}05$) |\n\n**Csapdák:** határeset = **nem** alkalmas (a feltétel szigorú egyenlőtlenség); a mérce a **fél** szintköz ($1{,}05$), nem a teljes ($2{,}1$) és nem 1; az ISI nem azonos a döntési hibával.",
   "jelek": {
    "s_k": "vett minta",
    "d_k": "aktuális szimbólum",
@@ -1739,7 +1739,7 @@
  },
  {
   "id": "ik-v26-b9",
-  "title": "PAM: cos²-spektrumú elemi jel, T = 0,5 ms (4 sorban)",
+  "title": "PAM: cos²-spektrumú elemi jel, T = 0,5 ms",
   "unit": "u06-pam",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -1748,43 +1748,9 @@
   ],
   "ev": "2024",
   "origin": "2024.05.03/8 · 4 sorban: 2024.05.03 PZH 8. f. és 2024.05.30 PPZH 8. f. (a, b, c); 2018.04.09 ZH 5. f. (a, b = ISI, c = a fenti c); 2026.05.26 PZH 5. f. (a, b = a fenti c, c = a fenti d; ott $h_0$ áll $h_0T$ helyett)",
-  "statement": "A $T=0{,}5\\ \\mathrm{ms}$ jelzési idejű, bináris ($d_k=\\pm1$) alapsávi PAM rendszer elemi jelének spektruma:\n$$H(f)=\\begin{cases}h_0T\\cos^2\\left(\\dfrac\\pi2fT\\right) & \\text{ha } |f|<\\dfrac1T\\\\ 0 & \\text{egyébként}\\end{cases}$$\n\n- a) Rajzolja fel léptékhelyesen ezt a függvényt! Ennek alapján nyilatkozzék: elkerülhető-e ebben a rendszerben az ISI (szimbólumközi áthallás)? Válaszát indokolja!\n- b) Mekkora lesz a bitsebesség 16-szintű jel esetén?\n- c) Az adó jelét egy $2\\ \\mathrm{kHz}$ határfrekvenciájú, ideális aluláteresztő szűrővel szűrjük. A vevő oldalon az ideális mintavételi időponthoz képest stabilan $0{,}25\\ \\mathrm{ms}$-os a mintavételezés elcsúszása. Van-e a rendszerben a vételi döntést befolyásoló ISI 16-szintű jel esetén?\n- d) Ez a koszinusz négyzetes függvény mennyire közelít meg egy ún. emelt koszinuszos karakterisztikát?\n\n**Rajz helyett (az appban):** az a) részben a spektrum jellemző pontjait adod meg.",
-  "start": "Kulcs: $\\cos^2x=\\dfrac{1+\\cos2x}{2}$, ezért\n$$H(f)=\\frac{h_0T}{2}\\bigl(1+\\cos(\\pi fT)\\bigr),\\quad |f|<\\frac1T$$\nez **pontosan** az $\\alpha=1$-es emelt koszinusz. $T=0{,}5\\ \\mathrm{ms}$: $R_s=1/T=2\\ \\mathrm{kBd}$, a sáv $1/T=2\\ \\mathrm{kHz}$-ig tart.\n\n- a) Félérték $1/(2T)$-nél, a görbe erre pontszimmetrikus → Nyquist teljesül.\n- b) $R_b=\\log_2M/T$.\n- c) Először: vág-e a szűrő? Aztán: a $0{,}25\\ \\mathrm{ms}$ hány $T$? Az elemi jel időfüggvényének értékei a csúszott időpontokban adják a mintát.\n- d) Az átírásból válaszolsz.",
+  "statement": "A $T=0{,}5\\ \\mathrm{ms}$ jelzési idejű, bináris ($d_k=\\pm1$) alapsávi PAM rendszer elemi jelének spektruma:\n$$H(f)=\\begin{cases}h_0T\\cos^2\\left(\\dfrac\\pi2fT\\right) & \\text{ha } |f|<\\dfrac1T\\\\ 0 & \\text{egyébként}\\end{cases}$$\n\n- a) Rajzolja fel léptékhelyesen ezt a függvényt! Ennek alapján nyilatkozzék: elkerülhető-e ebben a rendszerben az ISI (szimbólumközi áthallás)? Válaszát indokolja!\n- b) Mekkora lesz a bitsebesség 16-szintű jel esetén?\n- c) Az adó jelét egy $2\\ \\mathrm{kHz}$ határfrekvenciájú, ideális aluláteresztő szűrővel szűrjük. A vevő oldalon az ideális mintavételi időponthoz képest stabilan $0{,}25\\ \\mathrm{ms}$-os a mintavételezés elcsúszása. Van-e a rendszerben a vételi döntést befolyásoló ISI 16-szintű jel esetén?\n- d) Ez a koszinusz négyzetes függvény mennyire közelít meg egy ún. emelt koszinuszos karakterisztikát?",
+  "start": "Olvasd ki a képletből, hol a legnagyobb a spektrum, hol esik a felére, és hol lesz nulla.\n\n- a) A rajzon nézd meg, mire szimmetrikus a görbe lecsengő szakasza, és vesd össze a Nyquist-feltétellel.\n- b) A jelzési idő adott, ebből és a szintszámból jön a bitsebesség.\n- c) Először: vág-e a szűrő? Aztán: a csúszás hány jelzési idő? Az elemi jel értékei a csúszott időpontokban adják a mintát.\n- d) Írd át a spektrumot a $\\cos^2x=\\dfrac{1+\\cos2x}{2}$ azonossággal, és így hasonlítsd össze.",
   "steps": [
-   {
-    "id": "alfa",
-    "prompt": "a) A $\\cos^2$ átírása után: mekkora lekerekítési tényezőjű ($\\alpha$) emelt koszinusz ez?",
-    "hints": [
-     "Félszögképlet: $\\cos^2x=\\frac12(1+\\cos2x)$.",
-     "Emelt koszinusz: lapos $|f|<(1-\\alpha)/(2T)$-ig, a sáv vége $(1+\\alpha)/(2T)$.",
-     "Itt nincs lapos rész, és a sáv vége $1/T$: $(1+\\alpha)/(2T)=1/T$."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 1,
-     "unit": "",
-     "tol": 0.005
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 0.5,
-       "unit": ""
-      },
-      "msg": "Nincs lapos rész ($\\cos^2$ csak $f=0$-ban 1), és a sáv vége $1/T=(1+\\alpha)/(2T)$, ebből $\\alpha=1$."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 0,
-       "unit": ""
-      },
-      "msg": "Az $\\alpha=0$ az ideális aluláteresztő (négyszög spektrum, $1/(2T)$-ig). Ez a görbe $1/T$-ig tart: $\\alpha=1$."
-     }
-    ],
-    "explain": "**Képlet:** $h_0T\\cos^2\\left(\\frac\\pi2fT\\right)=\\dfrac{h_0T}{2}\\bigl(1+\\cos(\\pi fT)\\bigr)$\n\n**Behelyettesítés:** az emelt koszinusz $\\alpha=1$-gyel: $\\frac T2(1+\\cos\\pi fT)$, ha $|f|<\\frac1T$\n\n**Számolva:** a kettő azonos ($h_0$ szorzóig): $\\alpha=1$"
-   },
    {
     "id": "felertek",
     "prompt": "a) Hol van a spektrum félértéke ($H=h_0T/2$)?",
@@ -1824,7 +1790,7 @@
     "prompt": "a) Hol ér véget a spektrum (a sávszélesség, $B$)?",
     "hints": [
      "A képlet szerint $|f|<1/T$.",
-     "$B=\\dfrac1T=\\dfrac{(1+\\alpha)}{2T}$, $\\alpha=1$"
+     "$B=\\dfrac1T$"
     ],
     "answer": {
      "kind": "number",
@@ -1847,10 +1813,10 @@
        "value": 4,
        "unit": "kHz"
       },
-      "msg": "Ez a vivős (modulált) jel kétoldalas sávja lenne. Alapsávban $B=(1+\\alpha)/(2T)=1/T$."
+      "msg": "Ez a vivős (modulált) jel kétoldalas sávja lenne. Alapsávban csak a pozitív oldal számít, a sáv $1/T$-ig tart."
      }
     ],
-    "explain": "**Képlet:** $B=\\dfrac{1+\\alpha}{2T}$\n\n**Behelyettesítés:** $\\alpha\\mapsto1$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=\\dfrac{1}{T}=2\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $B=\\dfrac{1}{T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=2\\ \\mathrm{kHz}$"
    },
    {
     "id": "nyquist",
@@ -1871,7 +1837,7 @@
       },
       {
        "text": "Nem: a sáv $1/T$ széles, ez kétszerese a Nyquist-sávnak, ezért a szomszéd szimbólum áthallik",
-       "why": "A szélesebb sáv nem okoz ISI-t, csak pazarol: $\\alpha=1$-nél is $h(kT)=0$, $k\\neq0$."
+       "why": "A szélesebb sáv nem okoz ISI-t, csak pazarol: itt is $h(kT)=0$, ha $k\\neq0$."
       },
       {
        "text": "Csak akkor, ha a vevőben még egy $1/(2T)$ határfrekvenciájú ideális szűrőt alkalmazunk",
@@ -1978,10 +1944,11 @@
    },
    {
     "id": "hT2",
-    "prompt": "c) Mekkora az elemi jel értéke $T/2$-nél, $h(T/2)/h_0$?",
+    "prompt": "c) Mekkora az elemi jel értéke $T/2$-nél, $h(T/2)/h_0$? Az elemi jel a spektrumból: $h(t)=\\int_{-B}^{B}H(f)\\cos(2\\pi ft)\\,\\mathrm df$, ahol $B$ a spektrum vége.",
     "hints": [
-     "$\\alpha=1$-es emelt koszinusz időfüggvénye: $h(t)=h_0\\dfrac{\\sin(2\\pi t/T)}{2\\pi t/T\\,(1-4t^2/T^2)}$.",
-     "$t=T/2$-nél $0/0$: határértékkel. Ismert tulajdonság: $\\alpha=1$-nél $h(\\pm T/2)=h_0/2$."
+     "Írd át a spektrumot: $\\cos^2\\left(\\frac\\pi2fT\\right)=\\frac12(1+\\cos\\pi fT)$. A másik tényező $t=T/2$-nél $\\cos(\\pi fT)$.",
+     "A $\\pm1/T$ sávon $\\cos\\pi fT$ integrálja nulla, $\\cos^2\\pi fT$ átlaga pedig $\\frac12$.",
+     "$\\dfrac{h(T/2)}{h_0}=\\dfrac T2\\cdot\\dfrac12\\cdot2B$"
     ],
     "answer": {
      "kind": "number",
@@ -2007,7 +1974,7 @@
       "msg": "Az elemi jel a $kT$ ($k\\neq0$) pontokban és $\\pm1{,}5T$, $\\pm2{,}5T$, … pontokban nulla, de $\\pm T/2$-nél nem: ott $h_0/2$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{h(T/2)}{h_0}=\\dfrac{\\pi}{4}\\cdot\\dfrac{\\sin(90^\\circ/\\alpha)}{\\pi/(2\\alpha)}$\n\n**Behelyettesítés:** $\\alpha\\mapsto1$\n\n**Számolva:** $h(\\pm T/2)=0{,}5\\,h_0$, a többi $(k+\\frac12)T$ pontban $0$. A minta: $y_k=\\frac{h_0}{2}(d_k+d_{k+1})$, a saját és a **következő** szimbólum egyforma súllyal.\n\nAz elemi jel $h(t)=h_0\\dfrac{\\sin(2\\pi t/T)}{2\\pi t/T\\,(1-4t^2/T^2)}$, ennek a $t=T/(2\\alpha)=T/2$ pontban $0/0$ alakú. A határérték (L'Hospital-szabállyal) a fenti képlet: $\\frac\\pi4$-szer a $\\sin x/x$ függvény értéke."
+    "explain": "**Képlet:** $\\dfrac{h(T/2)}{h_0}=\\dfrac{T\\cdot B}{2}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$, $B\\mapsto2\\ \\mathrm{kHz}$\n\n**Számolva:** $\\dfrac{h(T/2)}{h_0}=0{,}5$\n\nA képlet az integrálból jön: $\\frac T2\\int_{-B}^{B}(1+\\cos\\pi fT)\\cos\\pi fT\\,\\mathrm df$, ahol az első tag nullát ad, a $\\cos^2$ átlaga pedig $\\frac12$. Ugyanígy $h(-T/2)=0{,}5\\,h_0$, a többi $(k+\\frac12)T$ pontban $0$. A minta: $y_k=\\frac{h_0}{2}(d_k+d_{k+1})$, a saját és a **következő** szimbólum egyforma súllyal."
    },
    {
     "id": "isimax",
@@ -2073,7 +2040,7 @@
    },
    {
     "id": "kozelit",
-    "prompt": "d) (2026) Mennyire közelíti meg a $\\cos^2$-es függvény az emelt koszinuszos karakterisztikát?",
+    "prompt": "d) Mennyire közelíti meg a $\\cos^2$-es függvény az emelt koszinuszos karakterisztikát?",
     "hints": [
      "Írd át: $\\cos^2x=\\frac12(1+\\cos2x)$, és vesd össze az emelt koszinusz $\\alpha=1$-es alakjával."
     ],
@@ -2129,8 +2096,8 @@
   ],
   "ev": "2025",
   "origin": "2025.06.13/2 · 2025.06.13-i vizsga, 2. feladat (fotó, üres lap); a 2026.12.14-i elővizsgán ez a típus. Előre irányú párja: 2024.06.14, 2. feladat (8-QAM)",
-  "statement": "Egy 32QAM-et (Quadrature Amplitude Modulation, kvadratúra-amplitúdómoduláció, $M=32$) használó digitális adatátviteli rendszerben 40%-os ($\\alpha=0{,}4$) emelt koszinuszos lekerekítettségű elemi jelet használnak az ISI (Intersymbol Interference, szimbólumközi áthallás) elkerülése érdekében. A rendelkezésre álló csatorna sávszélessége $B=140\\ \\mathrm{kHz}$. Hibajelzésre egy C(206, 188) paraméterű RS (Reed–Solomon) kódot használnak (206 átvitt bájtból 188 hasznos).\n\n- a) Mekkora a rendszerben az elérhető maximális szimbólumsebesség, $R_s$?\n- b) Mekkora a rendszerben a felhasználók számára elérhető maximális nettó bitsebesség, $R_{b,\\mathrm{n}}$?\n- c) Rajzolja fel a rendszer konstellációs diagramját, és jelölje be rajta a döntési küszöböket! Törekedjék jó hibatűrésű, de energiatakarékos megoldásra!\n\n**Rajz helyett (az appban):** a c) részben válaszd ki a konstellációt és a döntési küszöböket, és számold ki az átlagteljesítményt.",
-  "start": "Visszafelé haladsz: a sávból a szimbólumsebesség, abból a bitsebesség.\n\n- a) A QAM **vivős** jel: emelt koszinusszal $B=(1+\\alpha)R_s$ (kétoldalas sáv), ebből $R_s$.\n- b) $\\log_232=5$ bit/szimbólum adja a bruttót; a kód 206 bájtból 188-at hagy hasznosnak: a nettó a **kisebb**.\n- c) A 32 nem négyzetszám: a $6\\times6$-os rácsból a 4 legnagyobb energiájú sarkot hagyd el (kereszt alak).",
+  "statement": "Egy 32QAM-et (Quadrature Amplitude Modulation, kvadratúra-amplitúdómoduláció, $M=32$) használó digitális adatátviteli rendszerben 40%-os ($\\alpha=0{,}4$) emelt koszinuszos lekerekítettségű elemi jelet használnak az ISI (Intersymbol Interference, szimbólumközi áthallás) elkerülése érdekében. A rendelkezésre álló csatorna sávszélessége $B=140\\ \\mathrm{kHz}$. Hibajelzésre egy C(206, 188) paraméterű RS (Reed–Solomon) kódot használnak (206 átvitt bájtból 188 hasznos).\n\n- a) Mekkora a rendszerben az elérhető maximális szimbólumsebesség, $R_s$?\n- b) Mekkora a rendszerben a felhasználók számára elérhető maximális nettó bitsebesség, $R_{b,\\mathrm{n}}$?\n- c) Rajzolja fel a rendszer konstellációs diagramját, és jelölje be rajta a döntési küszöböket! Törekedjék jó hibatűrésű, de energiatakarékos megoldásra!",
+  "start": "Visszafelé haladsz: a sávból a szimbólumsebesség, abból a bitsebesség.\n\n- a) A QAM **vivős** jel, a megadott sáv a vivő két oldalát együtt jelenti. Ennek képletéből rendezd ki $R_s$-t.\n- b) A szimbólumonkénti bitszám adja a bruttót. A kód 206 bájtból 188-at hagy hasznosnak: a nettó a **kisebb**.\n- c) A 32 nem négyzetszám. Keress olyan rácsot, amelyből kevés, nagy energiájú pontot kell elhagyni.",
   "steps": [
    {
     "id": "keplet",
@@ -2386,8 +2353,8 @@
   ],
   "ev": "2024",
   "origin": "2024.06.14/2 · 2024.06.14-i vizsga, 2. feladat (3 pont; fotózott lap, üres)",
-  "statement": "Egy 8-QAM-et (Quadrature Amplitude Modulation, kvadratúra-amplitúdómoduláció, $M=8$) használó digitális adatátviteli rendszerben 25%-os ($\\alpha=0{,}25$) emelt koszinuszos lekerekítettségű elemi jelet használnak az ISI (Intersymbol Interference, szimbólumközi áthallás) elkerülése érdekében. Hibajelzésre egy C(216, 180) paraméterű kódot használnak (180 hasznos bitre 216 átvitt). A felhasználók számára elérhető nettó bitsebesség $R_{b,\\mathrm{n}}=40\\ \\mathrm{Mbit/s}$ (Mbps).\n\n- a) Határozza meg a rendszer szimbólumsebességét, $R_s$!\n- b) Mekkora a jel sávszélessége, $B$?\n- c) Rajzolja fel a rendszer konstellációs diagramját! Jelölje be a döntési küszöböket is!\n\n**Rajz helyett (az appban):** a c) részben válaszd ki a konstellációt és a küszöböket, és számold ki az átlagteljesítményt.",
-  "start": "Most előre haladsz: nettóból bruttó, abból szimbólumsebesség, abból sáv.\n\n- a) A kód a csatornán **több** bitet küld, mint a nettó: $\\cdot n/k$. Utána $\\log_28=3$ bit/szimbólum.\n- b) A QAM vivős jel: $B=(1+\\alpha)R_s$.\n- c) 8 pont: $4\\times2$-es téglalap, a küszöbök a pontok között félúton.",
+  "statement": "Egy 8-QAM-et (Quadrature Amplitude Modulation, kvadratúra-amplitúdómoduláció, $M=8$) használó digitális adatátviteli rendszerben 25%-os ($\\alpha=0{,}25$) emelt koszinuszos lekerekítettségű elemi jelet használnak az ISI (Intersymbol Interference, szimbólumközi áthallás) elkerülése érdekében. Hibajelzésre egy C(216, 180) paraméterű kódot használnak (180 hasznos bitre 216 átvitt). A felhasználók számára elérhető nettó bitsebesség $R_{b,\\mathrm{n}}=40\\ \\mathrm{Mbit/s}$ (Mbps).\n\n- a) Határozza meg a rendszer szimbólumsebességét, $R_s$!\n- b) Mekkora a jel sávszélessége, $B$?\n- c) Rajzolja fel a rendszer konstellációs diagramját! Jelölje be a döntési küszöböket is!",
+  "start": "Most előre haladsz: nettóból bruttó, abból szimbólumsebesség, abból sáv.\n\n- a) Gondold végig, a kód miatt a csatornán több vagy kevesebb bit megy-e, mint a nettó. Utána a szimbólumonkénti bitszámmal osztasz.\n- b) A QAM vivős jel, a sáv a vivő két oldalán van.\n- c) Helyezz el 8 pontot rácson. A küszöbök a szomszédos pontok között félúton vannak.",
   "steps": [
    {
     "id": "irany",
@@ -2548,8 +2515,8 @@
        "why": "Ez 8 szintű ASK/PAM, nem QAM: a $Q$ irányt nem használja, ugyanakkora $d_{\\min}$-hez átlagosan 21 egység teljesítmény kell (a téglalapnál 6)."
       },
       {
-       "text": "$2\\times2$-es rács, minden pontban két amplitúdó",
-       "why": "A $2\\times2$-es rács 4 pont (QPSK); a pontok nem „duplázhatók” ugyanazon a helyen."
+       "text": "8 pont egyenletesen elosztva egy körön",
+       "why": "Ez a 8-PSK: minden pont amplitúdója azonos, csak a fázis hordozza az információt. A döntési határai ferdék, nem tengelyirányúak."
       }
      ]
     },
@@ -2615,7 +2582,7 @@
       "msg": "A $Q$-komponenst kihagytad: minden pontban $Q^2=1$ is hozzájön."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{S}{M}$\n\n**Behelyettesítés:** $S\\mapsto48$, $M\\mapsto8$\n\n**Számolva:** $P=48/8=6A^2$\n\nItt $S=\\sum(I_i^2+Q_i^2)=4\\cdot2+4\\cdot10=48$. (Ugyanakkora $d_{\\min}$-nel van $5{,}25A^2$-es elrendezés is, de bonyolultabb döntési tartományokkal.)"
+    "explain": "**Képlet:** $P=\\dfrac{I_1^2+I_2^2}{2}+Q^2$\n\n**Behelyettesítés:** $I_1\\mapsto1$, $I_2\\mapsto3$, $Q\\mapsto1$\n\n**Számolva:** $P=\\dfrac{1+9}{2}+1=6$, azaz $6A^2$\n\nA pontok fele $I=\\pm1$-nél, a fele $I=\\pm3$-nál van, és mindegyiknél $Q=\\pm1$. Pontonként összegezve ugyanez: $\\dfrac{4\\cdot2+4\\cdot10}{8}=6$. (Ugyanakkora $d_{\\min}$-nel van $5{,}25A^2$-es elrendezés is, de bonyolultabb döntési tartományokkal.)"
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_{b,\\mathrm{br}}=40\\cdot\\frac{216}{180}=48$ Mbit/s, $R_s=48/3=16$ MBd |\n| b) | $B=16\\cdot1{,}25=20$ MHz |\n| c) | $4\\times2$-es 8-QAM ($I=\\pm1,\\pm3$; $Q=\\pm1$), küszöbök $I=0,\\pm2$, $Q=0$; $P=6A^2$ |\n\n**Csapda:** a kód nélküli számolás (13,33 MBd, 16,67 MHz) hibás: nettóból bruttóhoz $n/k$-val **szorzunk**. Vivős jelnél $B=(1+\\alpha)R_s$.",
@@ -2627,7 +2594,10 @@
    "k": "hasznos bitek száma",
    "n": "átvitt bitek száma",
    "P": "átlagteljesítmény",
-   "S": "négyzetösszeg"
+   "S": "négyzetösszeg",
+   "I_1": "belső pontok I értéke",
+   "I_2": "külső pontok I értéke",
+   "Q": "pontok Q értéke"
   }
  },
  {
@@ -2906,7 +2876,7 @@
    },
    {
     "id": "mitlehet",
-    "prompt": "b) Mit mondhatunk az elemi jel paramétereiről?",
+    "prompt": "b) Milyen lekerekítési tényezőt választhatunk a gyakorlatban?",
     "hints": [
      "Az $\\alpha=0$ ideális aluláteresztő. Megvalósítható?"
     ],
@@ -2914,24 +2884,24 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$0<\\alpha\\le0{,}875$ (pl. $0{,}35$); a félérték a vivőtől $\\pm R_s/2=\\pm8$ MHz-re van",
+       "text": "Bármilyet, amelyre $0<\\alpha\\le0{,}875$",
        "correct": true
       },
       {
-       "text": "Bármilyen $0\\le\\alpha\\le1$ megfelel, a félérték $\\pm15$ MHz-nél van",
-       "why": "$\\alpha=1$-gyel a sáv 32 MHz, nem fér bele a 30-ba. A $\\pm15$ MHz a sáv széle a határesetben, a félérték mindig $\\pm R_s/2=\\pm8$ MHz."
+       "text": "Bármilyet, amelyre $0<\\alpha\\le1$",
+       "why": "$\\alpha=1$-gyel a sáv $2\\cdot16=32$ MHz, nem fér bele a 30 MHz-be."
       },
       {
-       "text": "Csak $\\alpha=0$, mert így a legkeskenyebb a jel",
-       "why": "Az $\\alpha=0$ (ideális aluláteresztő) nem valósítható meg; és nem is kell, 30 MHz bőven elég."
+       "text": "Csak $\\alpha=0$ jó, mert így a legkeskenyebb a jel",
+       "why": "Az $\\alpha=0$ (ideális aluláteresztő) nem valósítható meg, és nem is kell: 30 MHz-be lekerekített spektrum is belefér."
       },
       {
-       "text": "$\\alpha\\le1{,}5$ (pl. $1{,}2$); a félérték $\\pm6$ MHz-nél van",
-       "why": "Ez FEC nélkül ($R_s=12$ MBd) jönne ki, és $\\alpha\\le1$ amúgy is kötelező: ez jelzi a hibát."
+       "text": "Csak $\\alpha=0{,}875$ jó, mert a teljes sávot ki kell tölteni",
+       "why": "A 30 MHz felső korlát, nem kell kitölteni. Kisebb $\\alpha$-val a jel keskenyebb, és ugyanúgy ISI-mentes."
       }
      ]
     },
-    "explain": "A Nyquist-félérték a vivő körül $\\pm R_s/2=\\pm8$ MHz-nél rögzített, csak a lekerekítés választható: a sáv széle $\\pm(1+\\alpha)\\cdot8\\ \\mathrm{MHz}\\le\\pm15\\ \\mathrm{MHz}$. Az $\\alpha=0$ nem valósítható meg, így $0<\\alpha\\le0{,}875$."
+    "explain": "Az $\\alpha_{\\max}$ felső korlát, kisebb lekerekítéssel a jel keskenyebb, és szintén belefér. Az $\\alpha=0$ nem valósítható meg, így $0<\\alpha\\le0{,}875$, például $\\alpha=0{,}35$."
    },
    {
     "id": "felertek",
@@ -3023,7 +2993,7 @@
       "msg": "Az előző bit **1** volt ($d_1=+1$), így a farka $+0{,}15$, ez csökkenti az abszolút értéket: $-1{,}05+0{,}15$."
      }
     ],
-    "explain": "**Képlet:** $s_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $h_1\\mapsto0{,}15$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $s_2=-1{,}05+0{,}15=-0{,}9$\n\nA teljes sor: $1{,}05;\\ -0{,}9;\\ 0{,}9;\\ 1{,}2;\\ 1{,}2;\\ -0{,}9;\\ -0{,}15$."
+    "explain": "**Képlet:** $s_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $h_1\\mapsto0{,}15$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $s_2=-1{,}05+0{,}15=-0{,}9$"
    },
    {
     "id": "a_7",
@@ -3056,7 +3026,7 @@
       "msg": "Az utolsó bit 0, tehát $d_6=-1$: a farok is negatív."
      }
     ],
-    "explain": "**Képlet:** $s_7=h_1\\,d_6$\n\n**Behelyettesítés:** $h_1\\mapsto0{,}15$, $d_6\\mapsto-1$\n\n**Számolva:** $s_7=0{,}15\\cdot(-1)=-0{,}15$\n\nA rajz tehát hét időrésen át tart, az utolsó egy kis negatív lépcső."
+    "explain": "**Képlet:** $s_7=h_1\\,d_6$\n\n**Behelyettesítés:** $h_1\\mapsto0{,}15$, $d_6\\mapsto-1$\n\n**Számolva:** $s_7=0{,}15\\cdot(-1)=-0{,}15$\n\nA teljes sor: $1{,}05;\\ -0{,}9;\\ 0{,}9;\\ 1{,}2;\\ 1{,}2;\\ -0{,}9;\\ -0{,}15$. A rajz tehát hét időrésen át tart, az utolsó egy kis negatív lépcső."
    },
    {
     "id": "b_isi",
@@ -3550,7 +3520,7 @@
   ],
   "origin": "TK 6.4 · Tankönyv 6. fejezet, 4. feladat · ALL-IN 119–120. o. (aiD_6_4)",
   "statement": "Bináris PAM, az elemi jel $h(t)=h_0\\cos^2\\!\\left(\\frac\\pi2\\cdot\\frac{t-T}{T}\\right)$, ha $t\\in(0,2T)$, egyébként 0.\n\n- a) Rajzolja fel!\n- b) Elkerülhető-e az ISI, és hogyan választaná a mintavételi időpontokat?\n- c) Milyen értékeket vehetnek fel a minták a $t_k=(1{,}1+k)T$ időpontokban ($\\Delta t_0=0{,}1T$ időzítési hiba)?\n- d) Érdemes-e négy- vagy nyolcszintű átvitellel próbálkozni?\n- e) Hogyan befolyásolja ezt a $\\Delta t_0=0{,}1T$ időzítési hiba?",
-  "start": "Rajzold fel az elemi jelet: $0$-ban és $2T$-ben nulla, $T$-ben $h_0$. Utána rajzolj mellé egy $T$-vel későbbi és egy $T$-vel korábbi példányt is: a mintavételnél ezek értéke az áthallás.\n\n- b) Keresd meg azt a pillanatot, ahol a saját jel csúcson van, a szomszédok pedig nullán.\n- c) A $0{,}1T$ késésnél nézd meg, hol tart a saját jel és hol a szomszédok; csak egyikük nem nulla.\n- d), e) A legrosszabb eset: a szomszéd a legnagyobb értékével ($M-1$) dolgozik a minta ellen.",
+  "start": "Rajzold fel az elemi jelet: $0$-ban és $2T$-ben nulla, $T$-ben $h_0$. Utána rajzolj mellé egy $T$-vel későbbi és egy $T$-vel korábbi példányt is: a mintavételnél ezek értéke az áthallás.\n\n- b) Nézd végig az időrést: melyik pillanatban mekkora a saját jel, és mekkorák a szomszédok?\n- c) A $0{,}1T$ késésnél nézd meg, hol tart a saját jel és hol a két szomszéd.\n- d), e) A legrosszabb eset: a szomszéd a legnagyobb értékével ($M-1$) dolgozik a minta ellen.",
   "steps": [
    {
     "id": "a_fel",
@@ -3821,11 +3791,11 @@
   ],
   "origin": "TK 6.5 · Tankönyv 6. fejezet, 5. feladat · ALL-IN 120. o. (aiD_6_5, hivatalos)",
   "statement": "Egy 1200 Baud-os PAM rendszer teljes átviteli függvénye emelt koszinusz (a táblára rajzolva): 0 Hz-en $A$ az értéke, $f_2$-nél éri el az abszcisszát, és $f_1$ az $f_2$ felénél van, ahol a függvény $A/2$. Biztosítson ISI-mentességet $f_1$, $f_2$ és $A$ ügyes megválasztásával!",
-  "start": "A Nyquist-feltétel szerint az emelt koszinusz lecsengésének az $1/(2T)$ pontra kell pontszimmetrikusnak lennie, és ott kell felvennie a maximum felét. A feladat ábráján ez a pont az $f_1$.\n\n- Először a jelzési időből ($1200\\ \\mathrm{Bd}$) számold ki $1/(2T)$-t.\n- Utána $f_2=2f_1$, és ebből a lekerekítés is kijön.\n- Végül gondold meg, befolyásolja-e $A$ az áthallást.",
+  "start": "A Nyquist-feltétel szerint a spektrum $1/T$-vel eltolt példányainak összege állandó. Keresd meg, hol kell ehhez az emelt koszinusznak a felére esnie.\n\n- Először a jelzési időből ($1200\\ \\mathrm{Bd}$) számold ki $f_1$-et.\n- Utána $f_2=2f_1$, és ebből a lekerekítés is kijön.\n- Végül gondold meg, befolyásolja-e $A$ az áthallást.",
   "steps": [
    {
     "id": "feltetel",
-    "prompt": "Melyik frekvenciára kell esnie a félértékpontnak ($f_1$) az ISI-mentességhez?",
+    "prompt": "Melyik frekvenciára essen a félértékpont ($f_1$), hogy a rendszer ISI-mentes legyen, és a lehető legkeskenyebb sávot foglalja? ($T$ a jelzési idő.)",
     "hints": [
      "A $1/T$-vel eltolt másolatnak pont ott kell kiegészítenie a lecsengést, ahol az a felére esett."
     ],
@@ -3838,15 +3808,15 @@
       },
       {
        "text": "$f_1=1/T$",
-       "why": "Az $1/T$ a másolatok eltolása. A félértékpontnak ennek a felénél kell lennie, hogy a két lecsengés kiegészítse egymást."
+       "why": "Ez is ISI-mentes, de kétszer akkora sávot foglal a szükségesnél. Az $1/T$ az eltolás, a félértékpont elég ennek a felénél."
       },
       {
        "text": "$f_1=1/(4T)$",
-       "why": "Ekkor az eltolt másolat lecsengése nem fedné a sajátét, az összeg nem lenne állandó."
+       "why": "Ekkor a spektrum már $1/(2T)$-nél véget ér: ott az eltolt másolatok összege nulla, tehát nem állandó, és ISI lép fel."
       },
       {
-       "text": "Bárhová, csak $f_2$ legyen $1/T$",
-       "why": "A feltétel a félértékpontra vonatkozik: annak kell $1/(2T)$-nél lennie, a lecsengésnek pedig erre szimmetrikusnak."
+       "text": "$f_1=2/T$",
+       "why": "Ez a mintavételi tétel megfordítása. Négyszer akkora sávot foglal, mint amennyi az ISI-mentességhez elég."
       }
      ]
     },
@@ -4169,7 +4139,7 @@
  },
  {
   "id": "ik-tk06-08",
-  "title": "$\\cos^2$ spektrumú elemi jel (hivatalos válasszal)",
+  "title": "$\\cos^2$ spektrumú elemi jel: feltétel és sávszélesség",
   "unit": "u06-pam",
   "tipus": "gyakorlo",
   "tema": [
@@ -4177,7 +4147,7 @@
   ],
   "origin": "TK 6.8 · Tankönyv 6. fejezet, 8. feladat · 5-ösöm 11. o. (5o_11_1); ugyanez a feladat másik kidolgozásban: TK 6.3",
   "statement": "Az elemi jel spektruma $H(f)=h_0T\\cos^2\\!\\left(\\tfrac\\pi2fT\\right)$, ha $|f|<1/T$, egyébként 0.\n\n- a) Rajzolja fel!\n- b) Elkerülhető-e az ISI?\n- c) Milyen a vevőszűrő, ha szélessávú additív zajra optimalizálunk?\n- d) Okoz-e számottevő ISI-t egy 1200 Hz-es aluláteresztő szűrő, ha $T=833\\ \\mu\\mathrm{s}$?",
-  "start": "Ugyanaz a feladat, mint a TK 6.3, itt a hivatalos válasz megfogalmazására és a sávszélesség képletére figyelünk.\n\n- a) $\\cos^2x=\\tfrac12(1+\\cos2x)$: emelt koszinusz. Keresd meg a félértékpontot.\n- b) A hivatalos válasz egy mondat: mit kapsz, ha eltolgatod és összegzed a spektrumot?\n- c) Illesztett szűrő: a teljes átvitel gyöke.\n- d) Az alapsávi sávszélesség képlete $\\alpha$-val, és összevetés az 1200 Hz-cel.",
+  "start": "Itt az ISI-mentesség indoklására és a sávszélesség képletére figyelj.\n\n- a) $\\cos^2x=\\tfrac12(1+\\cos2x)$: emelt koszinusz. Keresd meg a félértékpontot.\n- b) Mit kapsz, ha eltolgatod és összegzed a spektrumot?\n- c) Illesztett szűrő: a teljes átvitel gyöke.\n- d) Az alapsávi sávszélesség képlete $\\alpha$-val, és összevetés az 1200 Hz-cel.",
   "steps": [
    {
     "id": "felertek_kepl",
@@ -4215,7 +4185,7 @@
    },
    {
     "id": "b_hivatalos",
-    "prompt": "b) Elkerülhető-e az ISI? Melyik a hivatalos indoklás?",
+    "prompt": "b) Elkerülhető-e az ISI, és miért?",
     "hints": [
      "Nyquist-feltétel frekvenciatartományban: a $1/T$-nként eltolt másolatok összege."
     ],
@@ -4223,7 +4193,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Igen, eltolgatva és összegezve frekvenciafüggetlen konstanst kapunk",
+       "text": "Igen, mert a spektrum $1/T$-nként eltolt másolatainak összege állandó",
        "correct": true
       },
       {
@@ -4273,7 +4243,7 @@
    },
    {
     "id": "d_kepl",
-    "prompt": "d) Írd fel az alapsávi jel sávszélességét a lekerekítéssel (`alpha`) és a jelzési idővel ($T$)!",
+    "prompt": "d) Írd fel az alapsávi jel sávszélességét a lekerekítéssel ($\\alpha$) és a jelzési idővel ($T$)!",
     "hints": [
      "Az emelt koszinusz a $1/(2T)$ pont körül $\\pm\\alpha/(2T)$ szélességben cseng le."
     ],
@@ -4397,7 +4367,7 @@
  },
  {
   "id": "ik-tk06-09",
-  "title": "Emelt koszinusz 0,8 és 1,2 MHz között",
+  "title": "Lekerekített spektrum 0,8 és 1,2 MHz között",
   "unit": "u06-pam",
   "tipus": "gyakorlo",
   "tema": [
@@ -4410,7 +4380,7 @@
   "steps": [
    {
     "id": "a_T",
-    "prompt": "a) Mekkora legyen a jelzési idő, $T$?",
+    "prompt": "a) Mekkora a legrövidebb jelzési idő, $T$, amellyel a rendszer ISI-mentes?",
     "hints": [
      "A félértékpont (1 MHz) $=1/(2T)$.",
      "$T=1/(2\\cdot10^6\\ \\mathrm{Hz})$"
@@ -4453,7 +4423,7 @@
     "id": "b_nev",
     "prompt": "b) Mi a spektrum technikai neve?",
     "hints": [
-     "Lapos rész, majd a félértékpontra szimmetrikus, koszinuszos lecsengés."
+     "Lapos rész, majd a félértékpontra szimmetrikus lecsengés. Milyen szögfüggvény alakját követi az átmenet?"
     ],
     "answer": {
      "kind": "term",
@@ -4464,13 +4434,19 @@
       "raised cosine",
       "RC"
      ],
-     "display": "emelt koszinusz"
+     "display": "emelt koszinusz",
+     "choices": [
+      "emelt koszinusz",
+      "Gauss",
+      "négyszög",
+      "háromszög"
+     ]
     },
     "explain": "**Emelt koszinuszos** (raised cosine) spektrum: lapos rész, majd az $1/(2T)$ pontra pontszimmetrikus koszinuszos lecsengés."
    },
    {
     "id": "c_v",
-    "prompt": "c) Mekkora bitsebességgel mehet a négyszintű rendszer ISI-mentesen?",
+    "prompt": "c) Legfeljebb mekkora bitsebességgel mehet a négyszintű rendszer ISI-mentesen?",
     "hints": [
      "A szimbólumsebesség $1/T=2\\ \\mathrm{MBd}$.",
      "Négy szint: $\\log_24=2$ bit/szimbólum."
@@ -4544,7 +4520,7 @@
    },
    {
     "id": "d_alfa",
-    "prompt": "d) Mekkora a lekerekítés? (szám vagy %)",
+    "prompt": "d) Mekkora a lekerekítési tényező, $\\alpha$?",
     "hints": [
      "$\\alpha=\\dfrac{1{,}2-0{,}8}{1{,}2+0{,}8}$"
     ],
@@ -4593,7 +4569,7 @@
    "ik-isi"
   ],
   "origin": "TK 6.10 · Tankönyv 6. fejezet, 10. feladat · 2021.03.22. gyakorlat (7.3. példa), TMIT P.5.3",
-  "statement": "Hogyan választaná meg a PAM rendszer adó- és vevőszűrőjét az előző feladatban megadott elemi jelalak elérése érdekében, ha a csatorna torzításmentes ($H_C(f)=1$), de fehér zajjal terhelt?\n\n*Az előző feladat elemi jelének spektruma háromszög:* $1-|f|T$, ha $|f|<1/T$.",
+  "statement": "Hogyan választaná meg a PAM rendszer adó- és vevőszűrőjét az előző feladatban megadott elemi jelalak elérése érdekében, ha a csatorna torzításmentes ($H_C(f)=1$), de fehér zajjal terhelt?\n\n:::lenyithato Az előző feladat elemi jele\nA spektruma háromszög: $1-|f|T$, ha $|f|<1/T$.\n:::",
   "start": "Két feltételt kell egyszerre teljesíteni:\n\n- a lánc ($H_AH_CH_V$) együtt adja ki a kívánt háromszög spektrumot (ez biztosítja az ISI-mentességet),\n- a vevőszűrő illeszkedjen az adóhoz (ez a fehér zaj ellen optimális).\n\nÍrd fel a két egyenletet, helyettesítsd be $H_C=1$-et, és oldd meg valós, pozitív átvitelre. Végül ellenőrizd, hogy a háromszög tényleg Nyquist-tulajdonságú.",
   "steps": [
    {
@@ -4627,7 +4603,7 @@
    },
    {
     "id": "HA",
-    "prompt": "Írd fel az adószűrő átvitelét ($0\\le f<1/T$ tartományban, $k=1$, valós pozitív választással)! Jelek: `f`, `T`.",
+    "prompt": "Írd fel az adószűrő átvitelét ($0\\le f<1/T$ tartományban, $k=1$, valós pozitív választással)! Jelek: $f$, $T$.",
     "hints": [
      "$H_AH_V=H_A\\cdot H_A^*=|H_A|^2=1-fT$.",
      "Gyököt kell vonni."
@@ -4791,7 +4767,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a legrosszabb tartalékot ($\\Delta_L$) az `m_0`, `m_1` (a szomszédos minták abszolút értéke) és `L` jelekkel!",
+    "prompt": "Írd fel a legrosszabb tartalékot ($\\Delta_L$) az $m_0$, $m_1$ (a szomszédos minták abszolút értéke) és $L$ jelekkel!",
     "hints": [
      "Két szomszéd van, mindkettő legfeljebb $(L-1)$ értékű, súlyuk $|m_{\\pm1}|=m_1$.",
      "A névleges minta $m_0$; ebből vonod le az áthallást."
@@ -4873,7 +4849,7 @@
    },
    {
     "id": "d2_db",
-    "prompt": "Hány dB a jel-zaj viszony romlása két szintnél?",
+    "prompt": "Hány dB-lel változik a jel-zaj viszony két szintnél (előjellel)?",
     "hints": [
      "A tartalék amplitúdóarány: $20\\lg$.",
      "$20\\lg0{,}79$"
@@ -4927,11 +4903,11 @@
       "msg": "Ez a kétszintű eset. Négy szintnél a szomszéd értéke 3 is lehet."
      }
     ],
-    "explain": "**Képlet:** $\\Delta_L=m_0-(L-1)\\cdot2m_1$\n\n**Behelyettesítés:** $m_0\\mapsto0{,}99$, $m_1\\mapsto0{,}1$, $L\\mapsto4$\n\n**Számolva:** $\\Delta_4=0{,}99-0{,}6=0{,}39$\n\nEz $20\\lg0{,}39\\approx-8{,}2\\ \\mathrm{dB}$ romlás."
+    "explain": "**Képlet:** $\\Delta_L=m_0-(L-1)\\cdot2m_1$\n\n**Behelyettesítés:** $m_0\\mapsto0{,}99$, $m_1\\mapsto0{,}1$, $L\\mapsto4$\n\n**Számolva:** $\\Delta_4=0{,}99-0{,}6=0{,}39$"
    },
    {
     "id": "d4_db",
-    "prompt": "Hány dB a romlás négy szintnél?",
+    "prompt": "Hány dB-lel változik a jel-zaj viszony négy szintnél (előjellel)?",
     "hints": [
      "$20\\lg0{,}39$"
     ],
@@ -4951,7 +4927,7 @@
       "msg": "$10\\lg$-et használtál. Amplitúdóarányra $20\\lg$ kell."
      }
     ],
-    "explain": "**Képlet:** $\\rho=20\\lg(\\Delta_L)$\n\n**Behelyettesítés:** $\\Delta_L\\mapsto0{,}39$\n\n**Számolva:** $\\rho\\approx-8{,}2\\ \\mathrm{dB}$\n\nUgyanaz az áthallás itt négyszer akkora kárt okoz, mint két szintnél."
+    "explain": "**Képlet:** $\\rho=20\\lg(\\Delta_L)$\n\n**Behelyettesítés:** $\\Delta_L\\mapsto0{,}39$\n\n**Számolva:** $\\rho\\approx-8{,}2\\ \\mathrm{dB}$\n\nUgyanaz az áthallás itt dB-ben négyszer akkora romlást okoz, mint két szintnél."
    },
    {
     "id": "d8",
@@ -5218,11 +5194,11 @@
   ],
   "origin": "TK 6.13 · Tankönyv 6. fejezet, 13. feladat · 2021.03.22. gyakorlat (7.2. példa)",
   "statement": "Gondoljuk át, milyen jelzési sebességek esetén nincs szimbólumközti áthallás, ha az elemi jel spektruma\n$$H(f)=\\begin{cases}\\frac1B(1-|f/B|),&\\text{ha }|f|\\le B\\\\0,&\\text{egyébként}\\end{cases}$$\nGondoljuk át azt is, mi a következménye annak, ha a jelzési sebesség kicsi az elemi jel sávszélességéhez képest!",
-  "start": "Nincs áthallás, ha az elemi jel a mintavételi pillanatokban ($t=kT$, $k\\neq0$) nulla. Ehhez kell az időfüggvény.\n\n- A háromszög spektrum két négyszög konvolúciója, ezért az időfüggvény négyzetes $\\sin x/x$.\n- $h(0)$ a spektrum területe.\n- Keresd meg a nullhelyeket: $T$ minden többszörösének nullhelyre kell esnie.\n- Végül gondold végig, mit „fizetünk” a lassabb jelzésért.",
+  "start": "Nincs áthallás, ha az elemi jel a mintavételi pillanatokban ($t=kT$, $k\\neq0$) nulla. Ehhez kell az időfüggvény.\n\n- A háromszög spektrum két egyforma négyszög konvolúciója. Mi felel meg ennek az időtartományban?\n- $h(0)$ a spektrum területe.\n- Keresd meg a nullhelyeket: $T$ minden többszörösének nullhelyre kell esnie.\n- Végül gondold végig, mit „fizetünk” a lassabb jelzésért.",
   "steps": [
    {
     "id": "h0",
-    "prompt": "Mekkora $h(0)$?",
+    "prompt": "Mekkora az elemi jel értéke a $t=0$ pillanatban, $h(0)$?",
     "hints": [
      "$h(0)=\\int H(f)\\,\\mathrm df$, a spektrum területe.",
      "Háromszög: alap $2B$, magasság $1/B$."
@@ -5317,7 +5293,7 @@
    },
    {
     "id": "Rs",
-    "prompt": "Milyen jelzési sebességeknél nincs áthallás? (képlet `B`-vel és az `n` pozitív egésszel)",
+    "prompt": "Milyen jelzési sebességeknél nincs áthallás? (képlet $B$-vel és az $n$ pozitív egésszel)",
     "hints": [
      "$T$ minden többszörösének nullhelyre kell esnie: $T=n/B$."
     ],
@@ -5439,7 +5415,7 @@
    "ik-isi"
   ],
   "origin": "TK 6.14 · Tankönyv 6. fejezet, 14. feladat · 2021.03.22. gyakorlat (7.4. példa)",
-  "statement": "Egy szimbólumközti áthallástól mentes bináris szinkron PAM jel mintái a vevőszűrő utáni ponton $\\pm1{,}2\\ \\mathrm{V}$ értékűek. A vonali jelet szélessávú additív Gauss zaj zavarja, amely miatt a vevő döntő áramkörének bemenetén a jelmintákhoz nulla várható értékű, 0,3 V szórású, normális eloszlású zaj adódik.\n\nHatározzuk meg az átvitel hibavalószínűségét! Hogyan alakul a hibavalószínűség négy-, illetve nyolcszintű rendszer esetében, ha feltételezzük, hogy az egyes szintek előfordulási valószínűsége azonos? Hogyan változik a jelteljesítmény a szintek számának függvényében?",
+  "statement": "Egy szimbólumközti áthallástól mentes bináris szinkron PAM jel mintái a vevőszűrő utáni ponton $\\pm1{,}2\\ \\mathrm{V}$ értékűek. A vonali jelet szélessávú additív Gauss zaj zavarja, amely miatt a vevő döntő áramkörének bemenetén a jelmintákhoz nulla várható értékű, 0,3 V szórású, normális eloszlású zaj adódik.\n\nHatározzuk meg az átvitel hibavalószínűségét! Hogyan alakul a hibavalószínűség négy-, illetve nyolcszintű rendszer esetében, ha feltételezzük, hogy az egyes szintek előfordulási valószínűsége azonos? Hogyan változik a jelteljesítmény a szintek számának függvényében?\n\n:::lenyithato Részlet a normális eloszlás táblázatából\n$\\Phi$ a standard normális eloszlásfüggvény.\n\n| $x$ | $\\Phi(x)$ |\n|---|---|\n| $-3$ | $1{,}35\\cdot10^{-3}$ |\n| $-3{,}5$ | $2{,}33\\cdot10^{-4}$ |\n| $-4$ | $3{,}17\\cdot10^{-5}$ |\n| $-4{,}5$ | $3{,}40\\cdot10^{-6}$ |\n:::",
   "start": "Hiba akkor van, ha a zaj nagyobb, mint a minta távolsága a legközelebbi küszöbtől. Két szintnél ez a távolság $h_0=1{,}2\\ \\mathrm{V}$, a zaj szórása $\\sigma=0{,}3\\ \\mathrm{V}$.\n\n- Előbb a normált távolság $h_0/\\sigma$, aztán $P_e=\\Phi(-h_0/\\sigma)$ (táblázatból).\n- Több szintnél a szinttávolságot megtartjuk: a belső szintek **két** irányban, a szélsők egy irányban hibázhatnak. Számold meg, átlagosan hány „hibairány” jut egy szintre.\n- A jelteljesítmény a szintek négyzetének átlaga: $\\pm1,\\pm3,\\ldots$",
   "steps": [
    {
@@ -5468,7 +5444,7 @@
    },
    {
     "id": "pe2",
-    "prompt": "Mekkora a kétszintű rendszer hibavalószínűsége? ($\\Phi(-4)$ táblázatból)",
+    "prompt": "Mekkora a kétszintű rendszer hibavalószínűsége? A $\\Phi$ értéke a feladatnál lévő táblázatban van.",
     "hints": [
      "A $+1{,}2$-es minta akkor hibás, ha a zaj $-1{,}2\\ \\mathrm{V}$ alá esik: $P=\\Phi(-4)$.",
      "A két szint szimmetrikus, mindkettőnél ugyanennyi."
@@ -5501,7 +5477,7 @@
    },
    {
     "id": "pe_kepl",
-    "prompt": "Írd fel a hibavalószínűséget $L$ szintre! A kétszintű értéket ($\\Phi(-h_0/\\sigma)$) jelöld `P_2`-vel.",
+    "prompt": "Írd fel a hibavalószínűséget $L$ szintre a kétszintű $P_2=\\Phi(-h_0/\\sigma)$ értékkel!",
     "hints": [
      "$L$ szint között $L-1$ küszöb van, mindegyik két szomszédos szintet veszélyeztet.",
      "Átlagosan $2(L-1)/L$ hibairány jut egy szintre."
@@ -5616,7 +5592,7 @@
    },
    {
     "id": "P_kepl",
-    "prompt": "Írd fel a jelteljesítményt ($1\\ \\Omega$-on) `h_0` és `L` jelekkel, egyenlő valószínűségű szintekre!",
+    "prompt": "Írd fel a jelteljesítményt ($1\\ \\Omega$-on) $h_0$ és $L$ jelekkel, egyenlő valószínűségű szintekre!",
     "hints": [
      "A szintek $h_0d$, $d=\\pm1,\\pm3,\\ldots,\\pm(L-1)$.",
      "Az egyenlő valószínűségű páratlan szintek négyzetátlaga $(L^2-1)/3$."
@@ -5710,7 +5686,7 @@
   ],
   "origin": "TK 6.15 · Tankönyv 6. fejezet, 15. feladat · TMIT gyakorlatanyag P.5.6 (Infokom jegyzet, 46. o.)",
   "statement": "Egy szinkron PAM rendszerben a szimbólumközti áthallást az eltorzult elemi jel $m_0=1{,}00$, $m_{-1}=0{,}1$, $m_{+1}=-0{,}15$, $m_{\\pm2}=0$, … mintái jellemzik. Milyen értékeket vehet fel a $k$-adik időrésből vett zajmentes jelminta, ha az adás kétszintű, illetve négyszintű?\n\nÁllapítsa meg, mely értékeknek van döntő szerepe a hibavalószínűség meghatározásában!",
-  "start": "A minta a saját adat és a két szomszéd súlyozott összege. Az indexekre figyelj: $m_{+1}$ az elemi jel **egy jelzési idővel később**, tehát az **előző** szimbólumtól jön a $k$-adik mintába.\n\n- Kétszintű: 4 szomszédkombináció, $d_k=\\pm1$.\n- Négyszintű: a szomszédok $\\pm1,\\pm3$; nézd meg a legnagyobb eltolást és azt, hány különböző érték jön ki.\n- Döntő az a minta, amelyik a legközelebb kerül egy küszöbhöz (kétszintűnél 0, négyszintűnél 0 és $\\pm2$).",
+  "start": "A minta a saját adat és a két szomszéd súlyozott összege. Az indexekre figyelj: $m_{+1}$ az elemi jel értéke **egy jelzési idővel a csúcsa után**. Gondold végig, melyik szomszéd szimbólumtól kerül ez a $k$-adik mintába.\n\n- Kétszintű: 4 szomszédkombináció, $d_k=\\pm1$.\n- Négyszintű: a szomszédok $\\pm1,\\pm3$; nézd meg a legnagyobb eltolást és azt, hány különböző érték jön ki.\n- Döntő az a minta, amelyik a legközelebb kerül egy küszöbhöz (kétszintűnél 0, négyszintűnél 0 és $\\pm2$).",
   "steps": [
    {
     "id": "kepl",
@@ -5764,7 +5740,7 @@
       "msg": "A $-0{,}15d_{k-1}$ tagot $d_{k-1}=+1$-gyel vetted. A maximumhoz $d_{k-1}=-1$ kell, mert a súly negatív."
      }
     ],
-    "explain": "**Képlet:** $s_k=m_0\\,d_k+m_1\\,d_{k-1}+m_{-1}\\,d_{k+1}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$, $d_{k+1}\\mapsto1$\n\n**Számolva:** $s_k=1+0{,}15+0{,}1=1{,}25$\n\nA négy érték: $1{,}25;\\ 1{,}05;\\ 0{,}95;\\ 0{,}75$ (és a tükörképük)."
+    "explain": "**Képlet:** $s_k=m_0\\,d_k+m_1\\,d_{k-1}+m_{-1}\\,d_{k+1}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$, $d_{k+1}\\mapsto1$\n\n**Számolva:** $s_k=1+0{,}15+0{,}1=1{,}25$"
    },
    {
     "id": "ket_min",
@@ -5797,7 +5773,7 @@
       "msg": "Csak a $0{,}15$-ös szomszédot vontad le. A legrosszabb esetben mindkettő ellened dolgozik: $1-0{,}1-0{,}15$."
      }
     ],
-    "explain": "**Képlet:** $s_k=m_0\\,d_k+m_1\\,d_{k-1}+m_{-1}\\,d_{k+1}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$, $d_{k+1}\\mapsto-1$\n\n**Számolva:** $s_k=1-0{,}15-0{,}1=0{,}75$\n\nEz van a legközelebb a 0 küszöbhöz: $e_2=0{,}75$ (áthallás nélkül 1 lenne)."
+    "explain": "**Képlet:** $s_k=m_0\\,d_k+m_1\\,d_{k-1}+m_{-1}\\,d_{k+1}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$, $d_{k+1}\\mapsto-1$\n\n**Számolva:** $s_k=1-0{,}15-0{,}1=0{,}75$\n\nEz van a legközelebb a 0 küszöbhöz: $e_2=0{,}75$ (áthallás nélkül 1 lenne).\n\nA négy lehetséges érték: $1{,}25;\\ 1{,}05;\\ 0{,}95;\\ 0{,}75$ (és a tükörképük)."
    },
    {
     "id": "negy_eltolas",
@@ -5830,7 +5806,7 @@
       "msg": "Csak az előző szimbólumot vetted ($3\\cdot0{,}15$). A következő is hozzájárul $3\\cdot0{,}1$-gyel."
      }
     ],
-    "explain": "**Képlet:** $\\Delta_{\\max}=(M-1)\\big(|m_1|+|m_{-1}|\\big)$\n\n**Behelyettesítés:** $M\\mapsto4$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$\n\n**Számolva:** $\\Delta_{\\max}=3\\cdot0{,}15+3\\cdot0{,}1=0{,}75$\n\nA $d_k=1$ minták $0{,}25\\ldots1{,}75$, a $d_k=3$ minták $2{,}25\\ldots3{,}75$ közé esnek."
+    "explain": "**Képlet:** $\\Delta_{\\max}=(M-1)\\big(|m_1|+|m_{-1}|\\big)$\n\n**Behelyettesítés:** $M\\mapsto4$, $m_1\\mapsto-0{,}15$, $m_{-1}\\mapsto0{,}1$\n\n**Számolva:** $\\Delta_{\\max}=3\\cdot0{,}15+3\\cdot0{,}1=0{,}75$"
    },
    {
     "id": "negy_db",
@@ -5888,7 +5864,7 @@
       "msg": "Ez az áthallás nélküli távolság. Az áthallás $0{,}75$-tel csökkenti."
      }
     ],
-    "explain": "**Képlet:** $e_4=m_0-\\Delta_{\\max}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $\\Delta_{\\max}\\mapsto0{,}75$\n\n**Számolva:** $e_4=1-0{,}75=0{,}25$\n\nDöntő minták: $\\pm0{,}25$, $\\pm1{,}75$, $\\pm2{,}25$ (mindegyik $0{,}25$-re van egy küszöbtől)."
+    "explain": "**Képlet:** $e_4=m_0-\\Delta_{\\max}$\n\n**Behelyettesítés:** $m_0\\mapsto1$, $\\Delta_{\\max}\\mapsto0{,}75$\n\n**Számolva:** $e_4=1-0{,}75=0{,}25$\n\nDöntő minták: $\\pm0{,}25$, $\\pm1{,}75$, $\\pm2{,}25$ (mindegyik $0{,}25$-re van egy küszöbtől).\n\nA $d_k=1$ minták $0{,}25\\ldots1{,}75$, a $d_k=3$ minták $2{,}25\\ldots3{,}75$ közé esnek."
    }
   ],
   "summary": "- $s_k=d_k+0{,}1d_{k+1}-0{,}15d_{k-1}$.\n- Kétszintű: $\\pm1{,}25$, $\\pm1{,}05$, $\\pm0{,}95$, $\\pm0{,}75$; döntő $e_2=0{,}75$.\n- Négyszintű: $\\pm(0{,}25\\ldots1{,}75)$, $\\pm(2{,}25\\ldots3{,}75)$, 14 különböző eltolás; döntő $e_4=0{,}25$ ($\\pm0{,}25$, $\\pm1{,}75$, $\\pm2{,}25$).\n\n**Csapda:** az $m_{+1}$ az **előző** szimbólumot szorozza, és négy szintnél a szomszéd $\\pm3$ is lehet.",
@@ -5916,7 +5892,7 @@
   ],
   "origin": "K 048 · vizsga 2010.01.06., 3. a)",
   "statement": "Egy négyszintű szinkron PAM-rendszerben az elemi jel spektruma a mintavevő bemenetén háromszög alakú:\n$$A(f)=\\frac{1-|f/B|}{B},\\ \\ |f|<B,\\qquad B=100\\,\\mathrm{kHz}$$\n\n**Kérdés:** Mekkora $R_s=1/T$ jelzési sebességgel adhatunk szimbólumközi áthallás (ISI) nélkül?",
-  "start": "Rajzold fel a háromszöget a frekvenciatengelyen: $f=0$-nál a csúcs, $B$-nél nulla. A Nyquist-feltétel nem a spektrum végét nézi, hanem azt a pontot, amelyre a lecsengő (ferde) szakasz **szimmetrikus**.\n\n- Először keresd meg ezt a szimmetriapontot (ahol a spektrum a csúcs felére esett).\n- Ez a pont az $\\dfrac1{2T}$ frekvencia, ebből rendezd ki $R_s=1/T$-t.\n\n$T$ a jelzési idő, $R_s$ egysége a baud (szimbólum/s); a bitsebesség ($R_b$) majd a következő kártyán jön.",
+  "start": "Rajzold fel a háromszöget a frekvenciatengelyen: $f=0$-nál a csúcs, $B$-nél nulla. A Nyquist-feltétel nem a spektrum végét nézi, hanem azt a pontot, amelyre a lecsengő (ferde) szakasz **szimmetrikus**.\n\n- Először keresd meg ezt a szimmetriapontot (ahol a spektrum a csúcs felére esett).\n- Gondold végig, a Nyquist-feltétel szerint hogyan függ ez a pont $T$-től, és ebből rendezd ki $R_s=1/T$-t.\n\n$T$ a jelzési idő, $R_s$ egysége a baud (szimbólum/s); a bitsebesség ($R_b$) majd a következő kártyán jön.",
   "steps": [
    {
     "id": "nyquist",
@@ -5982,7 +5958,7 @@
    },
    {
     "id": "rs",
-    "prompt": "Mekkora az ISI-mentes $R_s=1/T$ jelzési sebesség?",
+    "prompt": "Mekkora a legnagyobb ISI-mentes $R_s=1/T$ jelzési sebesség?",
     "hints": [
      "$\\dfrac1{2T}=\\dfrac B2$",
      "Szorozd meg mindkét oldalt 2-vel: $\\dfrac1T=B$."
@@ -6000,7 +5976,7 @@
        "value": 50,
        "unit": "kBd"
       },
-      "msg": "Az 50 kHz az $\\dfrac1{2T}$, nem az $\\dfrac1T$. A jelzési sebesség ennek a kétszerese."
+      "msg": "Ez még nem a legnagyobb. Az 50 kHz az $\\dfrac1{2T}$, nem az $\\dfrac1T$. A jelzési sebesség ennek a kétszerese."
      },
      {
       "when": {
@@ -6011,7 +5987,7 @@
       "msg": "A spektrum végét ($B$) vetted $\\dfrac1{2T}$-nek. A szimmetriapont $B/2$, tehát $1/T=B$."
      }
     ],
-    "explain": "**Képlet:** $R_s=2f_{\\mathrm{sz}}$\n\n**Behelyettesítés:** $f_{\\mathrm{sz}}\\mapsto50\\ \\mathrm{kHz}$\n\n**Számolva:** $R_s=1/T=100\\ \\mathrm{kBd}$\n\nAz $\\dfrac1{2T}=f_{\\mathrm{sz}}$ feltételből. Kisebb vagy nagyobb sebességnél a szimmetria elromlik, és ISI lép fel."
+    "explain": "**Képlet:** $R_s=2f_{\\mathrm{sz}}$\n\n**Behelyettesítés:** $f_{\\mathrm{sz}}\\mapsto50\\ \\mathrm{kHz}$\n\n**Számolva:** $R_s=1/T=100\\ \\mathrm{kBd}$\n\nAz $\\dfrac1{2T}=f_{\\mathrm{sz}}$ feltételből. Nagyobb sebességnél mindig van ISI, kisebbnél csak akkor nincs, ha $R_s=B/n$ ($n$ egész)."
    }
   ],
   "summary": "| mennyiség | érték |\n|---|---|\n| szimmetriapont $\\frac1{2T}$ | 50 kHz |\n| $R_s=1/T$ | **100 kBd** |\n\n**Csapda:** a szimmetriapont nem a spektrum vége, hanem a felére esés helye; $R_s$ ennek a **kétszerese**.",
@@ -6032,7 +6008,7 @@
   ],
   "origin": "K 049 · vizsga 2010.01.06., 3. b)",
   "statement": "Egy négyszintű ($M=4$) PAM-rendszerről tudjuk, hogy ISI nélkül működik.\n\nElőző részből: a jelzési sebesség $R_s=1/T=100\\,\\mathrm{kBd}$.\n\n**Kérdés:** Mekkora az $R_b$ bitsebesség (adatátviteli sebesség)?",
-  "start": "Különítsd el a kétféle sebességet: $R_s$ a szimbólumok (szintek) száma másodpercenként, $R_b$ a biteké (a tankönyvben $v$).\n\n- Előbb gondold végig, hány bitet visz egy szimbólum, ha $M$ szint közül választhatunk.\n- Aztán szorozd meg ezzel a jelzési sebességet.",
+  "start": "Különítsd el a kétféle sebességet: $R_s$ a szimbólumok (szintek) száma másodpercenként, $R_b$ a biteké.\n\n- Előbb gondold végig, hány bitet visz egy szimbólum, ha $M$ szint közül választhatunk.\n- Aztán szorozd meg ezzel a jelzési sebességet.",
   "steps": [
    {
     "id": "bit_szimb",
@@ -6060,7 +6036,7 @@
    },
    {
     "id": "rb_kepl",
-    "prompt": "Írd fel a bitsebességet $R_s$-sel és $M$-mel! (írd: `R_s`, `M`, a kettes alapú logaritmus `log2(...)`)",
+    "prompt": "Írd fel a bitsebességet $R_s$-sel és $M$-mel! (jelek: $R_s$, $M$)",
     "hints": [
      "Másodpercenként $R_s$ szimbólum, mindegyik $\\log_2M$ bit."
     ],
@@ -6367,7 +6343,7 @@
       }
      ]
     },
-    "explain": "**Feltétel:** $h_0>(M-1)\\,h_1$. **Itt:** $1{,}15>3\\cdot0{,}25=0{,}75$ ✓. A legrosszabb sor szélei $h_0\\pm(M-1)h_1$, és ezek nem léphetik át a $0$-t, illetve a $2h_0$-nál lévő küszöböt."
+    "explain": "**Feltétel:** $h_0>(M-1)\\,h_1$. A legrosszabb sor szélei $h_0\\pm(M-1)h_1$, és ezek nem léphetik át a $0$-t, illetve a $2h_0$-nál lévő küszöböt."
    },
    {
     "id": "alkalmas",
@@ -6409,7 +6385,7 @@
       "msg": "Nézd meg újra a táblázatot: a $+1$ mintái $0{,}40\\ldots1{,}90$, a $+3$-éi $2{,}70\\ldots4{,}20$. Egyik sem lépi át a küszöböt."
      }
     ],
-    "explain": "Igen, alkalmas: a szem nyitva marad. A negatív szimbólumok a pozitívak tükörképei, ott is ugyanígy teljesül."
+    "explain": "Igen, alkalmas: a szem nyitva marad, mert $1{,}15>3\\cdot0{,}25=0{,}75$. A negatív szimbólumok a pozitívak tükörképei, ott is ugyanígy teljesül."
    }
   ],
   "summary": "- $+1$ mintái: $0{,}40\\ldots1{,}90$ (küszöbök: $0$ és $2{,}3$ között) ✓\n- $+3$ mintái: $2{,}70\\ldots4{,}20$ ($2{,}3$ fölött) ✓\n- **Alkalmas**, mert $h_0=1{,}15>(M-1)h_1=0{,}75$.\n\n**Csapda:** négyszintűnél az előző szimbólum $\\pm3$ is lehet, nem elég $\\pm1$-gyel számolni.",
@@ -6423,7 +6399,7 @@
  },
  {
   "id": "ik-ka-052",
-  "title": "Négyszintű PAM, h₀ = 1,25, h₁ = 0,45: bezárul a szem",
+  "title": "Négyszintű PAM, h₀ = 1,25, h₁ = 0,45: nyitva a szem?",
   "unit": "u06-pam",
   "tipus": "kartya",
   "tema": [
@@ -6593,11 +6569,11 @@
   ],
   "origin": "K 053 · tárgyi képletgyűjtemény (Infokommunikáció-képletek-FINAL)",
   "statement": "Egy bináris PAM-rendszerben a minta távolsága a döntési küszöbtől $h_0$. A vevőben Gauss-eloszlású zaj van, a szórása $\\sigma$, és $h_0/\\sigma=4$. Táblázatból: $\\Phi(-4)\\approx3{,}17\\cdot10^{-5}$, ahol $\\Phi$ a standard normális eloszlásfüggvény.\n\n**Kérdés:** Mekkora a $p$ bithiba-valószínűség, és mekkora lenne négyszintű PAM-nál ugyanekkora $h_0$ mellett?",
-  "start": "Hiba akkor van, ha a zaj a mintát a küszöb rossz oldalára viszi: $h_0$-nál nagyobb és ellentétes előjelű. Ennek valószínűsége a normális eloszlás farka.\n\n- Kétszintű jelnél minden szimbólum csak **egy** irányba tévedhet.\n- Többszintűnél a belső szintek **két** irányba is, a szélsők csak egybe: ezt átlagold a szintekre.\n\nFigyelj, melyik $\\Phi$-t használod: itt $\\Phi$ az eloszlásfüggvény, tehát a farok $\\Phi(-4)$.",
+  "start": "Hiba akkor van, ha a zaj a mintát a küszöb rossz oldalára viszi: $h_0$-nál nagyobb és ellentétes előjelű. Ennek valószínűsége a normális eloszlás farka.\n\n- Kétszintű jelnél minden szimbólum csak **egy** irányba tévedhet.\n- Többszintűnél a belső szintek **két** irányba is, a szélsők csak egybe: ezt átlagold a szintekre.\n\nFigyelj, melyik $\\Phi$-t használod: itt $\\Phi$ az eloszlásfüggvény, nem a komplementere.",
   "steps": [
    {
     "id": "p2",
-    "prompt": "Mekkora a bithiba-valószínűség kétszintű jelnél? (pl. `3,17e-5`)",
+    "prompt": "Mekkora a bithiba-valószínűség kétszintű jelnél?",
     "hints": [
      "$p=\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
      "$h_0/\\sigma=4$, tehát $p=\\Phi(-4)$."
@@ -6615,7 +6591,7 @@
        "value": 0.9999683,
        "unit": ""
       },
-      "msg": "Ez $\\Phi(+4)$, a helyes döntés valószínűsége. A hiba a farok: $\\Phi(-4)$. (A TMIT-gyakorlat $\\Phi$-je a komplementer függvény, ott ugyanez $\\Phi(4)$; írd le, melyiket használod.)"
+      "msg": "Ez $\\Phi(+4)$, a helyes döntés valószínűsége. A hiba a farok: $\\Phi(-4)$."
      },
      {
       "when": {
@@ -6630,7 +6606,7 @@
    },
    {
     "id": "pl_kepl",
-    "prompt": "Írd fel az $L$ szintű hibavalószínűséget a kétszintű $p_2=\\Phi(-h_0/\\sigma)$ értékkel! (írd: `L`, `p_2`)",
+    "prompt": "Írd fel az $L$ szintű hibavalószínűséget a kétszintű $p_2=\\Phi(-h_0/\\sigma)$ értékkel! (jelek: $L$, $p_2$)",
     "hints": [
      "$L$ szintből 2 szélső (egy irányba téved), $L-2$ belső (két irányba).",
      "Átlagosan $\\dfrac{2\\cdot1+(L-2)\\cdot2}{L}$ irány."
@@ -6861,7 +6837,7 @@
   "steps": [
    {
     "id": "rs",
-    "prompt": "Mekkora az ISI-mentes $R_s=1/T$ jelzési sebesség?",
+    "prompt": "Mekkora a legnagyobb ISI-mentes $R_s=1/T$ jelzési sebesség?",
     "hints": [
      "A felére esés pontja $\\dfrac1{2T}=1\\ \\mathrm{MHz}$.",
      "$\\dfrac1T=2\\cdot1\\ \\mathrm{MHz}$"

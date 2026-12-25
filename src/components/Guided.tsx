@@ -6,6 +6,8 @@ import katex from 'katex'
 import '../lib/katexmacros'
 import { K, buzz, shuffled, useRound, Banner, fmtSI, type Res, type Verdict } from './labkit'
 import { calcEval, calcStr, CPF, unitOf, numberOk, checkFormula, checkSubst, fillTex, valRhs, inForm, OP_TILES, type GTask, type GStep, type GNum } from '../lib/guided'
+import { naturalOrder, formulaEquivalent, exprToTex } from '../lib/answer'
+import { FormulaInput, TermInput } from './inputs'
 import { url } from './data'
 import { wordTex } from '../lib/symnames'
 import { Star, useStars } from './Star'
@@ -228,7 +230,7 @@ function CalcStage({ s, verdict, answer }: { s: GNum; verdict: Verdict; answer: 
 }
 
 function ChoiceStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'choice' | 'multi' }>; verdict: Verdict; answer: Ans }) {
-  const opts = useMemo(() => shuffled(s.opts), [s])
+  const opts = useMemo(() => (naturalOrder(s.opts.map((o) => o.text ?? '')) ? s.opts : shuffled(s.opts)), [s])
   const [on, setOn] = useState<number[]>([])
   useEffect(() => setOn([]), [s])
   const multi = s.kind === 'multi'
@@ -242,7 +244,8 @@ function ChoiceStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'choice
   const submit = () => {
     if (verdict || !multi || !on.length) return
     const ok = opts.every((o, k) => o.ok === on.includes(k))
-    answer(ok, ok ? '' : 'Helyesen: ' + right)
+    const why = opts.find((o, k) => !o.ok && on.includes(k) && o.why)?.why
+    answer(ok, ok ? '' : (why ? why + ' ' : '') + 'Helyesen: ' + right)
   }
   useEffect(() => {
     const h = (e: KeyboardEvent) => { const d = parseInt(e.key); if (d >= 1 && d <= opts.length) pick(d - 1); if (e.key === 'Enter' && multi) submit() }
@@ -273,10 +276,34 @@ function TermStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'term' }>
     </div>
   )
   return (
-    <div className="row">
+    s.bits ? <>
+      <TermInput bits keys={s.keys} cols={s.cols} value={v} onChange={setV} onSubmit={() => check(v)} onPick={check} disabled={!!verdict} />
+      {!verdict && <div className="row center"><button className="btn primary" disabled={!v} onClick={() => check(v)}>OK</button></div>}
+    </> : <div className="row">
       <input className="g-term" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') check(v) }} placeholder="Írd be" autoComplete="off" />
       <button className="btn primary" onClick={() => check(v)}>OK</button>
     </div>
+  )
+}
+
+/** a formula question: put together from tiles, any equivalent form is accepted */
+function FormulaBuild({ s, verdict, answer }: { s: Extract<GStep, { kind: 'formula' }>; verdict: Verdict; answer: Ans }) {
+  const [v, setV] = useState('')
+  const [bad, setBad] = useState('')
+  useEffect(() => { setV(''); setBad('') }, [s])
+  const right = s.html || katex.renderToString(exprToTex(s.expr, s.symTex), { throwOnError: false })
+  const check = () => {
+    if (verdict || !v.trim()) return
+    const ok = formulaEquivalent(v, s.expr, s.vars)
+    if (ok === null) return setBad('Ez még nem teljes képlet. Nézd meg a zárójeleket és a műveleti jeleket.')
+    answer(ok, ok ? '' : 'Helyesen: ' + right)
+  }
+  return (
+    <>
+      <FormulaInput symTex={s.symTex} expr={s.expr} vars={s.vars} value={v} onChange={(x) => { setV(x); setBad('') }} onSubmit={check} disabled={!!verdict} />
+      {bad && <p className="g-sub">{bad}</p>}
+      {!verdict && <div className="row center"><button className="btn primary" disabled={!v} onClick={check}>OK</button></div>}
+    </>
   )
 }
 
@@ -385,6 +412,7 @@ function Run({ t, onDone, only }: { t: GTask; onDone: (r: Res[]) => void; only?:
           : st.part === 'calc' ? <CalcStage s={g!} verdict={r.verdict} answer={r.answer} />
           : step.kind === 'choice' || step.kind === 'multi' ? <ChoiceStage s={step} verdict={r.verdict} answer={r.answer} />
           : step.kind === 'term' ? <TermStage s={step} verdict={r.verdict} answer={r.answer} />
+          : step.kind === 'formula' ? <FormulaBuild s={step} verdict={r.verdict} answer={r.answer} />
           : step.kind === 'self' ? <SelfStage s={step} verdict={r.verdict} answer={r.answer} /> : null}
       </div>
       <Banner v={r.verdict} onNext={r.next} />

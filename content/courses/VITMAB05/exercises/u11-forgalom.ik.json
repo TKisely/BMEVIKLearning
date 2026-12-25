@@ -1,7 +1,7 @@
 [
  {
   "id": "ik-e09-4",
-  "title": "Ügyfélszolgálat, Erlang-B (21 munkatárs, 0,1 %)",
+  "title": "Ügyfélszolgálat (21 munkatárs, 0,1 %)",
   "unit": "u11-forgalom",
   "tipus": "vizsgafeladat",
   "tema": [
@@ -9,8 +9,8 @@
   ],
   "ev": "2009",
   "origin": "2009/4 · 2009.12.15. elővizsga, 4. feladat (VikWiki, szó szerint)",
-  "statement": "Öntől egy nagy közüzemi szolgáltató cég kér tanácsot. A cégnek 1 millió ügyfele van, akik ügyes-bajos dolgaikkal többek között a telefonos ügyfélszolgálathoz fordulhatnak. Az ügyfélszolgálaton jelenleg egyszerre 21 munkatárs dolgozik, így a beérkező, nem várakoztatott hívásokat a legforgalmasabb időszakban 0,1%-os blokkolási valószínűséggel tudják kielégíteni.\n\n- a) Mekkora a hívásintenzitás a legforgalmasabb időszakban, ha a hívások átlagos tartási ideje ebben az időszakban 2,5 perc? (5 pont)\n- b) Ha a teljes napra ekkora hívásintenzitást feltételezünk, akkor mennyi annak az időnek a várható értéke, ami egy ügyfél esetén két ügyfélszolgálati hívás között eltelik? (3 pont)\n- c) Mekkora egy ügyfélszolgálatos munkatárs átlagos foglaltsága a legforgalmasabb időszakban? (3 pont)\n- d) A szolgáltató cég fejlesztéseket hajt végre, mert ISO:9001-es minősítést szeretne szerezni. Első lépcsőben szeretnék a blokkolási valószínűséget 0,05%-ra csökkenteni. Hány újabb ügyfélszolgálatos munkatársra lesz szükség? (3 pont)\n- e) Második lépésben – a d) pontban elért blokkolási valószínűség megtartásával – újabb szolgáltatásokat vezetnek be, ami miatt a hívásintenzitás várhatóan 20%-kal növekszik. Mekkora lesz így a munkatársak létszáma? (3 pont)\n- f) Harmadszorra – az előző két pontban elért eredmények megtartása mellett – a cégvezetés úgy határoz, hogy a telefonálókkal rövid, 12 másodperces (automatikus) tájékoztatókat-reklámspotokat hallgattatnak meg, mielőtt az ügyfélszolgálatos munkatárshoz kapcsolnák őket. Hogyan változik a munkatársak létszáma? (3 pont)\n\nA laphoz Erlang-B diagram tartozik (forgalom 0–18 Erl a kiszolgálók száma, 1–25 függvényében; görbék 5%, 2%, 1%, 0,1%, 0,05%, 0,01% blokkolásra). A diagram helyett a lépéseknél megkapod a szükséges táblázatsorokat.",
-  "start": "Ez **veszteséges rendszer**: a munkatársak a kiszolgálók ($N$), a hívást nem várakoztatják, így az **Erlang-B** képlet köti össze a kiszolgálók számát ($N$), a forgalmat ($A$) és a blokkolást ($B$).\n\n- a) Előbb a táblázatból (diagramról) kikeresed, mekkora $A$ adja 21 kiszolgálóval a 0,1%-ot, aztán $A=\\lambda h$-ból kijön $\\lambda$.\n- b) A csúcsidei $\\lambda$-t egész napra (1440 percre) szorzod, és szétosztod az 1 millió ügyfél között.\n- c) A foglaltság a **lebonyolított** forgalom egy munkatársra jutó része.\n- d)–e) Méretezés: a legkisebb $N$, amelyre $B\\le0{,}05\\%$. Figyeld, hogy a kérdés az **újabb** vagy a **teljes** létszám.\n- f) Gondold végig, kit foglal a 12 s-os tájékoztató.",
+  "statement": "Öntől egy nagy közüzemi szolgáltató cég kér tanácsot. A cégnek 1 millió ügyfele van, akik ügyes-bajos dolgaikkal többek között a telefonos ügyfélszolgálathoz fordulhatnak. Az ügyfélszolgálaton jelenleg egyszerre 21 munkatárs dolgozik, így a beérkező, nem várakoztatott hívásokat a legforgalmasabb időszakban 0,1%-os blokkolási valószínűséggel tudják kielégíteni.\n\n- a) Mekkora a hívásintenzitás a legforgalmasabb időszakban, ha a hívások átlagos tartási ideje ebben az időszakban 2,5 perc? (5 pont)\n- b) Ha a teljes napra ekkora hívásintenzitást feltételezünk, akkor mennyi annak az időnek a várható értéke, ami egy ügyfél esetén két ügyfélszolgálati hívás között eltelik? (3 pont)\n- c) Mekkora egy ügyfélszolgálatos munkatárs átlagos foglaltsága a legforgalmasabb időszakban? (3 pont)\n- d) A szolgáltató cég fejlesztéseket hajt végre, mert ISO:9001-es minősítést szeretne szerezni. Első lépcsőben szeretnék a blokkolási valószínűséget 0,05%-ra csökkenteni. Hány újabb ügyfélszolgálatos munkatársra lesz szükség? (3 pont)\n- e) Második lépésben – a d) pontban elért blokkolási valószínűség megtartásával – újabb szolgáltatásokat vezetnek be, ami miatt a hívásintenzitás várhatóan 20%-kal növekszik. Mekkora lesz így a munkatársak létszáma? (3 pont)\n- f) Harmadszorra – az előző két pontban elért eredmények megtartása mellett – a cégvezetés úgy határoz, hogy a telefonálókkal rövid, 12 másodperces (automatikus) tájékoztatókat-reklámspotokat hallgattatnak meg, mielőtt az ügyfélszolgálatos munkatárshoz kapcsolnák őket. Hogyan változik a munkatársak létszáma? (3 pont)\n\n:::lenyithato A laphoz tartozó diagram\nMéretezési diagram: a forgalom (0 és 18 Erl között) a kiszolgálók számának (1 és 25 között) függvényében, külön görbe az 5%, 2%, 1%, 0,1%, 0,05% és 0,01% blokkolásra. A diagram helyett a lépéseknél megkapod a szükséges táblázatsorokat.\n:::",
+  "start": "A munkatársak a kiszolgálók. Először döntsd el, mi történik azzal a hívással, amelyik csupa foglalt munkatársba ütközik: ebből jön a modell, amely összeköti a kiszolgálók számát ($N$), a forgalmat ($A$) és a blokkolást ($B$).\n\n- a) Előbb a táblázatból (diagramról) kikeresed, mekkora $A$ adja 21 kiszolgálóval a 0,1%-ot, aztán $A=\\lambda h$-ból kijön $\\lambda$.\n- b) A csúcsidei $\\lambda$-t egész napra (1440 percre) szorzod, és szétosztod az 1 millió ügyfél között.\n- c) A foglaltság a **lebonyolított** forgalom egy munkatársra jutó része.\n- d)–e) Méretezés: a legkisebb $N$, amelyre $B\\le0{,}05\\%$. Figyeld, hogy a kérdés az **újabb** vagy a **teljes** létszám.\n- f) Gondold végig, kit foglal a 12 s-os tájékoztató.",
   "steps": [
    {
     "id": "modell",
@@ -94,7 +94,7 @@
        "value": 4.043,
        "unit": "hívás/óra"
       },
-      "msg": "A 4,04 hívás/**perc**-ben van (mert $h$ percben volt). Vagy írd mögé, hogy 1/perc, vagy szorozd 60-nal az órához."
+      "msg": "A 4,04 hívás/**perc**-ben van (mert $h$ percben volt). A kérdés hívás/órában kéri, ezért szorozd 60-nal."
      },
      {
       "when": {
@@ -180,7 +180,7 @@
       },
       {
        "text": "$\\rho=\\dfrac{A}{N}$",
-       "why": "Itt számszerűen majdnem ugyanaz, mert $B$ kicsi, de elvben a blokkolt hívás nem foglal munkatársat. Nagy blokkolásnál (pl. 2013/4) a különbség lényeges: a **lebonyolított** forgalmat, $A(1-B)$-t kell osztani."
+       "why": "Itt számszerűen majdnem ugyanaz, mert $B$ kicsi, de elvben a blokkolt hívás nem foglal munkatársat. Nagy blokkolásnál a különbség lényeges: a **lebonyolított** forgalmat, $A(1-B)$-t kell osztani."
       },
       {
        "text": "$\\rho=\\dfrac{N}{A}$",
@@ -232,7 +232,7 @@
     "prompt": "d) Hány **újabb** munkatárs kell, hogy a blokkolás legfeljebb 0,05% legyen? A forgalom változatlan ($A=10{,}11$ Erl):\n\n- $B(10{,}11;21)=0{,}100\\%$\n- $B(10{,}11;22)=0{,}046\\%$\n- $B(10{,}11;23)=0{,}020\\%$\n\nA megengedett blokkolás $B_{\\max}=0{,}05\\,\\%=5\\cdot10^{-4}$.",
     "hints": [
      "Keresd a **legkisebb** $N$-t, amelyre $B(10{,}11;N)\\le0{,}05\\%$.",
-     "A 21 nem elég (0,100%), a 22 már igen (0,046%). Most vond ki a meglévő létszámot."
+     "Ha megvan a szükséges teljes létszám, vond ki belőle a meglévő 21 főt."
     ],
     "answer": {
      "kind": "number",
@@ -290,7 +290,7 @@
     "prompt": "e) Mekkora lesz a munkatársak (teljes) létszáma 0,05%-os blokkolás mellett, $A'=12{,}13$ Erl forgalomnál?\n\n- $B(12{,}13;23)=0{,}177\\%$\n- $B(12{,}13;24)=0{,}090\\%$\n- $B(12{,}13;25)=0{,}043\\%$\n- $B(12{,}13;26)=0{,}020\\%$\n\nA megengedett blokkolás $B_{\\max}=0{,}05\\,\\%=5\\cdot10^{-4}$.",
     "hints": [
      "Ismét a legkisebb $N$ kell, amelyre $B\\le0{,}05\\%$.",
-     "A 24-nél még 0,090% (túl sok), a 25-nél 0,043%."
+     "Haladj felülről lefelé a listában, és állj meg az első olyan sornál, ahol a blokkolás már nem nagyobb 0,05%-nál."
     ],
     "answer": {
      "kind": "number",
@@ -382,7 +382,7 @@
   "ev": "2013",
   "origin": "2013/4 · 2013.12.16. elővizsga, 4. feladat (VikWiki, szkennelt); ugyanez 2012.01.03. A csoport 6. feladat",
   "statement": "Egy üzletbe egymás után érkező vásárlók érkezése közötti átlagos idő 10 perc. Az üzletben 4 vásárló fér el, a többi – hisz' napjainkban mindenki rohan – nem vár a sorára, nem várakozik. Mekkora a kiszolgálási idő, ha tudjuk, hogy átlagosan 0,6 felhasználó tartózkodik az üzletben, és annak a valószínűsége, hogy a vásárló nem mehet be az üzletbe 0,2%?",
-  "start": "Fordítsd le a boltot forgalmi nyelvre: a 4 férőhely 4 **kiszolgáló**, a bent lévő vásárló egy foglalt kiszolgáló, aki nem fér be, az **blokkolt** (elvész, nem vár). Ez Erlang-B típusú veszteséges rendszer.\n\nSorrend:\n- A 10 perc az érkezések **közötti** idő, ebből jön az intenzitás $\\lambda$.\n- A bent lévő átlagos vásárlószám a **lebonyolított** forgalom, $A(1-B)$; ebből a felajánlott $A$.\n- Végül $A=\\lambda h$-ból a keresett $h$.",
+  "start": "Fordítsd le a boltot forgalmi nyelvre: a 4 férőhely 4 **kiszolgáló**, a bent lévő vásárló egy foglalt kiszolgáló, aki nem fér be, az **blokkolt** (elvész, nem vár). Ez Erlang-B típusú veszteséges rendszer.\n\nSorrend:\n- A 10 perc az érkezések **közötti** idő, ebből jön az intenzitás $\\lambda$.\n- Gondold végig, melyik forgalomnak felel meg a bent lévők átlagos száma, és ebből hogyan jön a felajánlott $A$.\n- Végül $A=\\lambda h$-ból a keresett $h$.",
   "steps": [
    {
     "id": "lambda",
@@ -560,7 +560,7 @@
       "msg": "Ez $\\lambda/A$, fordítva osztottál. $h=A/\\lambda=0{,}6012/0{,}1$."
      }
     ],
-    "explain": "**Képlet:** $h=\\dfrac{A}{\\lambda}$\n\n**Behelyettesítés:** $A\\mapsto0{,}6012\\ \\mathrm{Erl}$, $\\lambda\\mapsto0{,}1\\ \\mathrm{1/perc}$\n\n**Számolva:** $h=\\dfrac{0{,}6012}{0{,}1}=6{,}01\\ \\mathrm{perc}\\approx361\\ \\mathrm{s}$\n\nEgy vásárló átlagosan 6 percet tölt az üzletben. (A hibás „$10\\cdot0{,}6=6$” véletlenül ugyanezt a számot adja, de rossz gondolatmenettel. A vizsgán a levezetést pontozzák.)"
+    "explain": "**Képlet:** $h=\\dfrac{A}{\\lambda}$\n\n**Behelyettesítés:** $A\\mapsto0{,}6012\\ \\mathrm{Erl}$, $\\lambda\\mapsto0{,}1\\ \\mathrm{1/perc}$\n\n**Számolva:** $h=\\dfrac{0{,}6012}{0{,}1}=6{,}01\\ \\mathrm{perc}\\approx361\\ \\mathrm{s}$\n\nEgy vásárló átlagosan 6 percet tölt az üzletben. (A hibás „$10\\cdot0{,}6=6$” véletlenül ugyanezt a számot adja, de rossz gondolatmenettel.)"
    }
   ],
   "summary": "| mennyiség | érték |\n|---|---|\n| $\\lambda=1/T_a$ | 0,1 1/perc |\n| $A=\\bar n/(1-B)$ | 0,601 Erl |\n| $h=A/\\lambda$ | **≈ 6 perc** (6,01 perc ≈ 361 s) |\n\n**Csapda:** „$A=h\\lambda=10\\cdot0{,}6=6$”. A 10 perc nem $\\lambda$, hanem $1/\\lambda$, a 0,6 nem idő, hanem forgalom. A szám véletlenül egyezik, a levezetés rossz.",
@@ -582,7 +582,7 @@
   ],
   "ev": "2021",
   "origin": "2021/K15 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K15), pontosítva",
-  "statement": "Egy vállalatnál felkértek minket a távközlési infrastruktúra megtervezésére. A forgalmas órában a külső ügyfelektől átlagosan percenként 7 hívás érkezik a munkatársakhoz (véletlenszerű, Poisson-folyamatú beérkezés), a hívások átlagos tartási ideje 3 perc. A rendszer veszteséges: ha minden kiszolgáló (vonal) foglalt, az újonnan érkező hívás elvész (Erlang-B modell).\n\n- a) Mekkora a felajánlott forgalom erlangban?\n- b) Legalább hány kiszolgálót kell telepíteni, hogy a torlódás (blokkolás) valószínűsége ne haladja meg az 1 %-ot?\n\nAz Erlang-B táblázat részlete (1 %-os torlódás): $N$ kiszolgáló legfeljebb $A_{\\max}(N)$ felajánlott forgalmat bonyolít le 1 %-os torlódással.\n\n| $N$ | 28 | 29 | 30 | 31 | 32 |\n|---|---|---|---|---|---|\n| $A_{\\max}(N)$ [Erl] | 18,64 | 19,49 | 20,34 | 21,19 | 22,05 |\n\nAz eredeti feladathoz mellékelt Erlang-B diagram (tengelyskálája olvashatatlan, csak tájékoztató):\n\n![Erlang-B diagram a feladatból (forgalom a kiszolgálók számának függvényében, 2 %, 1 %, 0,1 %, 0,05 %, 0,01 % torlódásra)](/img/ik/v2021/K15.png)",
+  "statement": "Egy vállalatnál felkértek minket a távközlési infrastruktúra megtervezésére. A forgalmas órában a külső ügyfelektől átlagosan percenként 7 hívás érkezik a munkatársakhoz (véletlenszerű, Poisson-folyamatú beérkezés), a hívások átlagos tartási ideje 3 perc. A rendszer veszteséges: ha minden kiszolgáló (vonal) foglalt, az újonnan érkező hívás elvész (Erlang-B modell).\n\n- a) Mekkora a felajánlott forgalom erlangban?\n- b) Legalább hány kiszolgálót kell telepíteni, hogy a torlódás (blokkolás) valószínűsége ne haladja meg az 1 %-ot?\n\n![Erlang-B diagram a feladatból (forgalom a kiszolgálók számának függvényében, 2 %, 1 %, 0,1 %, 0,05 %, 0,01 % torlódásra)](/img/ik/v2021/K15.png)\n\n:::lenyithato Erlang-B táblázat (1 %-os torlódás)\nAz ábra tengelyskálája nem olvasható, ezért a leolvasáshoz itt a táblázat. $N$ kiszolgáló legfeljebb $A_{\\max}(N)$ felajánlott forgalmat bonyolít le 1 %-os torlódással.\n\n| $N$ | 28 | 29 | 30 | 31 | 32 |\n|---|---|---|---|---|---|\n| $A_{\\max}(N)$ [Erl] | 18,64 | 19,49 | 20,34 | 21,19 | 22,05 |\n:::",
   "start": "- a) A felajánlott forgalom a hívásintenzitás és az átlagos tartási idő szorzata. Figyelj, hogy azonos időegységben legyenek (itt mindkettő perc).\n- b) A torlódott hívás elvész, ezért **Erlang-B** modell. Keresd a táblázatban azt a **legkisebb** $N$-et, amelyre $A_{\\max}(N)\\ge A$, azaz $B(N,A)\\le1\\,\\%$. Ellenőrzésként a rekurzió: $B(0)=1$, $B(N)=\\dfrac{A\\,B(N-1)}{N+A\\,B(N-1)}$.",
   "steps": [
    {
@@ -619,37 +619,8 @@
     "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto7$ hívás/perc, $h\\mapsto3$ perc\n\n**Számolva:** $A=7\\cdot3=21\\ \\mathrm{Erl}$\n\nÁtlagosan 21 hívás van egyszerre folyamatban."
    },
    {
-    "id": "modell",
-    "prompt": "b) Melyik modellel méretezünk?",
-    "hints": [
-     "Mi történik azzal a hívással, amely minden vonalat foglaltnak talál?"
-    ],
-    "answer": {
-     "kind": "choice",
-     "options": [
-      {
-       "text": "Erlang-B (veszteséges rendszer, a torlódott hívás elvész)",
-       "correct": true
-      },
-      {
-       "text": "Erlang-C (várakozásos rendszer, a hívás sorba áll)",
-       "why": "Itt a kérdés a torlódás (elvesző hívás) valószínűsége, nincs várakozási sor; az Erlang-C a várakozás valószínűségét adja."
-      },
-      {
-       "text": "Engset-modell (véges számú hívó forrás)",
-       "why": "A külső ügyfelek száma nagy, a hívások Poisson-folyamatként érkeznek; véges forrásszám nincs megadva."
-      },
-      {
-       "text": "Egyszerű arány: $N=A/0{,}99$",
-       "why": "A torlódás nem lineáris a forgalommal; a valószínűséget az Erlang-B képlet adja."
-      }
-     ]
-    },
-    "explain": "Veszteséges rendszer: ha mind az $N$ vonal foglalt, az új hívás elvész. A torlódás valószínűsége $B(N,A)$, az Erlang-B képlet (vagy annak rekurziója)."
-   },
-   {
     "id": "B31",
-    "prompt": "b) A rekurzióval $B(30;\\,21\\ \\mathrm{Erl})=1{,}359\\,\\%$. Mennyi $B(31;\\,21\\ \\mathrm{Erl})$? Itt $B_{N-1}=B_{30}=1{,}359\\,\\%=0{,}01359$.",
+    "prompt": "b) Jelölje $B_N$ a torlódás valószínűségét $N$ vonallal, $A=21\\ \\mathrm{Erl}$ forgalomnál. Az Erlang-B rekurzióval $B_{30}=1{,}359\\,\\%=0{,}01359$. Mennyi $B_{31}$?",
     "hints": [
      "$B(N)=\\dfrac{A\\,B(N-1)}{N+A\\,B(N-1)}$",
      "$A\\,B(30)=21\\cdot0{,}01359=0{,}2855$"
@@ -678,14 +649,14 @@
       "msg": "A nevezőből kimaradt az $A\\,B(30)$ tag: $\\dfrac{0{,}2855}{31+0{,}2855}$, nem $\\dfrac{0{,}2855}{31}$."
      }
     ],
-    "explain": "**Képlet:** $B_N=\\dfrac{A\\,B_{N-1}}{N+A\\,B_{N-1}}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $B_{N-1}\\mapsto0{,}01359$, $N\\mapsto31$\n\n**Számolva:** $B_{31}=\\dfrac{0{,}2855}{31{,}2855}=0{,}00912=0{,}91\\,\\%$\n\n| $N$ | $B(N;\\,21\\ \\mathrm{Erl})$ | $\\le1\\,\\%$? |\n|---|---|---|\n| 29 | 1,97 % | nem |\n| 30 | 1,36 % | nem |\n| 31 | 0,91 % | igen |\n| 32 | 0,60 % | igen |"
+    "explain": "**Képlet:** $B_N=\\dfrac{A\\,B_{N-1}}{N+A\\,B_{N-1}}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $B_{N-1}\\mapsto0{,}01359$, $N\\mapsto31$\n\n**Számolva:** $B_{31}=\\dfrac{0{,}2855}{31{,}2855}=0{,}00912=0{,}91\\,\\%$"
    },
    {
     "id": "N",
     "prompt": "b) Hány kiszolgáló kell, hogy a torlódás legfeljebb 1 % legyen?",
     "hints": [
      "A legkisebb $N$ kell, amelyre $A_{\\max}(N)\\ge21$ Erl (azaz $B(N)\\le1\\,\\%$).",
-     "$A_{\\max}(30)=20{,}34$ Erl, $A_{\\max}(31)=21{,}19$ Erl; rekurzióval $B(30)=1{,}36\\,\\%$, $B(31)=0{,}91\\,\\%$"
+     "Keresd meg a táblázat második sorában az első olyan értéket, amely már nem kisebb 21 Erl-nél."
     ],
     "answer": {
      "kind": "number",
@@ -719,7 +690,7 @@
       "msg": "32 vonallal is teljesül a feltétel, de nem ez a legkisebb: már $B(31)=0{,}91\\,\\%\\le1\\,\\%$."
      }
     ],
-    "explain": "**Képlet:** $N=\\min\\{N:\\ A_{\\max}(N)\\ge A\\}$\n\n**Behelyettesítés:** $A\\mapsto21$ Erl, $A_{\\max}(30)\\mapsto20{,}34$ Erl, $A_{\\max}(31)\\mapsto21{,}19$ Erl\n\n**Számolva:** $20{,}34<21\\le21{,}19$ → $N=31$\n\nRekurzióval ugyanez: $B(30)=1{,}36\\,\\%>1\\,\\%$, $B(31)=0{,}91\\,\\%\\le1\\,\\%$. A hallgató válasza (31) helyes, de hogy a diagramról valóban le tudta-e olvasni, nem ellenőrizhető."
+    "explain": "**Képlet:** $N=\\min\\{N:\\ A_{\\max}(N)\\ge A\\}$\n\n**Behelyettesítés:** $A\\mapsto21$ Erl, $A_{\\max}(30)\\mapsto20{,}34$ Erl, $A_{\\max}(31)\\mapsto21{,}19$ Erl\n\n**Számolva:** $20{,}34<21\\le21{,}19$ → $N=31$\n\nRekurzióval ugyanez: $B(30)=1{,}36\\,\\%>1\\,\\%$, $B(31)=0{,}91\\,\\%\\le1\\,\\%$.\n\n| $N$ | $B(N;\\,21\\ \\mathrm{Erl})$ | $\\le1\\,\\%$? |\n|---|---|---|\n| 29 | 1,97 % | nem |\n| 30 | 1,36 % | nem |\n| 31 | 0,91 % | igen |\n| 32 | 0,60 % | igen |"
    }
   ],
   "summary": "| | eredmény |\n|---|---|\n| a) felajánlott forgalom | $A=7\\cdot3=21$ Erl |\n| b) kiszolgálók | $N=31$ ($B(31)=0{,}91\\,\\%$, $B(30)=1{,}36\\,\\%$) |\n\n**Csapdák:** a forgalom szorzat ($\\lambda h$), azonos időegységgel; a feltételt teljesítő **legkisebb** $N$ kell, és 30 vonal még kevés. A képen látható hallgatói megoldás (21 Erl, 31 kiszolgáló) helyes.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A b)-hez az egyetlen adat a diagram volt, de a forgalomtengely számai olvashatatlanok. A görbék alapján a tengely kb. 0–30 Erl, 1 Erl-es rácsokkal; a döntéshez viszont 0,2 Erl pontosság kellene ($A_{\\max}(30)=20{,}34$, $A_{\\max}(31)=21{,}19$ Erl, a forgalom 21 Erl). Pontosítva: a feladat megadja az 1 %-os táblázatsort (Erlang-B rekurzióval számolva), a diagram tájékoztatásul marad.\n- A modell nem volt kimondva. Pontosítva: veszteséges rendszer, Poisson-beérkezés, Erlang-B.\n- „percenként hét hívást kapnak”: pontosítva átlagosan, a forgalmas órában; „kiszolgáló egység”: pontosítva „legalább hány kiszolgáló”, mert a legkisebb megfelelő szám a kérdés.\n- A végeredmény nem változott (21 Erl, 31 kiszolgáló).",
@@ -741,8 +712,8 @@
   ],
   "ev": "2025",
   "origin": "2025.06.06/5 · 2025.06.06, 5. feladat (4 alpont; nyomtatott lap Erlang-B görbesereggel) · bevezetője = a 2021-es K15",
-  "statement": "Egy vállalatnál felkértek minket a távközlési infrastruktúra megtervezésére. A munkatársak a forgalmas órában külső ügyfelektől percenként hét hívást kapnak ($\\lambda=7\\ \\mathrm{1/perc}$), és megfigyeltük, hogy a hívások tartási ideje (átlagos beszélgetési idő) három perc ($h=3\\ \\mathrm{perc}$).\n\n- a) Mekkora a felajánlott forgalom ($A$)?\n- b) Száz hívásból várhatóan mennyi olyannal találkozunk, amelyik hat percnél hosszabb?\n- c) Hány kiszolgáló egységet ($N$) kell telepíteni, ha a torlódás valószínűsége ($P_B$) nem haladhatja meg a 0,1 % szintet? Megoldását jelölje az Erlang B diagramon!\n- d) Mennyi lesz így a kiszolgálók átlagos kihasználtsága ($\\rho$)?\n\nA lapon log–log Erlang-B görbesereg van; a diagram helyett a c) lépésnél megkapod a szükséges értékeket. Feltevés: a tartási idő exponenciális eloszlású.",
-  "start": "Négy egymásra épülő lépés:\n\n- a) A forgalom definíciója: $A=\\lambda h$ (ügyelj az időegységekre).\n- b) Exponenciális tartási időnél annak valószínűsége, hogy egy hívás $x$-nél tovább tart: $e^{-x/h}$. Ezt szorozd 100-zal.\n- c) Veszteséges rendszer (a torlódott hívás elvész): **Erlang-B**. Azt a **legkisebb** $N$-t keresed, amelyre $P_B(A;N)\\le0{,}1\\%$.\n- d) A kihasználtság a ténylegesen lebonyolított forgalom egy kiszolgálóra jutó része.",
+  "statement": "Egy vállalatnál felkértek minket a távközlési infrastruktúra megtervezésére. A munkatársak a forgalmas órában külső ügyfelektől percenként hét hívást kapnak ($\\lambda=7\\ \\mathrm{1/perc}$), és megfigyeltük, hogy a hívások tartási ideje (átlagos beszélgetési idő) három perc ($h=3\\ \\mathrm{perc}$).\n\n- a) Mekkora a felajánlott forgalom ($A$)?\n- b) Száz hívásból várhatóan mennyi olyannal találkozunk, amelyik hat percnél hosszabb?\n- c) Hány kiszolgáló egységet ($N$) kell telepíteni, ha a torlódás valószínűsége ($P_B$) nem haladhatja meg a 0,1 % szintet? Megoldását jelölje az Erlang B diagramon!\n- d) Mennyi lesz így a kiszolgálók átlagos kihasználtsága ($\\rho$)?\n\n:::lenyithato Diagram és feltevés\nA lapon Erlang-B görbesereg van, mindkét tengelyén logaritmikus skálával. A diagram helyett a c) lépésnél megkapod a szükséges értékeket. Feltevés: a tartási idő exponenciális eloszlású.\n:::",
+  "start": "Négy egymásra épülő lépés:\n\n- a) A forgalom definíciója: $A=\\lambda h$ (ügyelj az időegységekre).\n- b) A tartási idő exponenciális eloszlású. Előbb annak a valószínűsége kell, hogy egy hívás $x$-nél tovább tart, ezt szorozd 100-zal.\n- c) Veszteséges rendszer (a torlódott hívás elvész): **Erlang-B**. Azt a **legkisebb** $N$-t keresed, amelyre $P_B(A;N)\\le0{,}1\\%$.\n- d) A kihasználtság a ténylegesen lebonyolított forgalom egy kiszolgálóra jutó része.",
   "steps": [
    {
     "id": "a_A",
@@ -965,12 +936,12 @@
   ],
   "ev": "2025",
   "origin": "2025.06.13/5 · 2025.06.13, 5. feladat, 3 pont (a lap fényképe, 3. oldal; log–log Erlang-B görbesereggel)",
-  "statement": "Felkérték Önt egy vállalat távközlési infrastruktúrájának az újratervezésére. A telefonálási szokásokról végzett méréseket az alábbi táblázat foglalja össze:\n\n| időszak | hívások száma | hívások átlagos hossza |\n|---|---|---|\n| 9:00 – 11:00 | 400 db | 3 perc |\n| 11:00 – 13:00 | 600 db | 4 perc |\n| 13:00 – 15:00 | 720 db | 4 perc |\n| 15:00 – 17:00 | 440 db | 2 perc |\n\n- (a) Mekkora felajánlott forgalommal ($A$) kell számolnia a rendszer újratervezése során?\n- (b) Hány full-duplex vonalat ($N$) kell kiépíteni, ha a torlódás valószínűsége ($P_B$) nem haladhatja meg a 0,5 %-os szintet? Megoldását (és a leolvasásához tartozó segédvonalakat) jelölje az Erlang B diagramon!\n- (c) Mekkora lesz a rendszer átlagos kihasználtsága ($\\rho$)?\n\nA diagram helyett a (b) lépésnél megkapod a szükséges értékeket.",
-  "start": "- (a) Minden kétórás időszakra számold ki a forgalmat: a hívásokkal töltött idő osztva az időszak hosszával ($T_i=120$ perc). A rendszert a **legforgalmasabb** időszakra méretezzük, nem az átlagra.\n- (b) Erlang-B: a legkisebb $N$, amelyre $P_B(A;N)\\le0{,}5\\%$. Full-duplex vonal: egy vonal = egy hívás mindkét iránya.\n- (c) $\\rho=A(1-P_B)/N$.",
+  "statement": "Felkérték Önt egy vállalat távközlési infrastruktúrájának az újratervezésére. A telefonálási szokásokról végzett méréseket az alábbi táblázat foglalja össze:\n\n| időszak | hívások száma | hívások átlagos hossza |\n|---|---|---|\n| 9:00 – 11:00 | 400 db | 3 perc |\n| 11:00 – 13:00 | 600 db | 4 perc |\n| 13:00 – 15:00 | 720 db | 4 perc |\n| 15:00 – 17:00 | 440 db | 2 perc |\n\n- (a) Mekkora felajánlott forgalommal ($A$) kell számolnia a rendszer újratervezése során?\n- (b) Hány full-duplex vonalat ($N$) kell kiépíteni, ha a torlódás valószínűsége ($P_B$) nem haladhatja meg a 0,5 %-os szintet? Megoldását (és a leolvasásához tartozó segédvonalakat) jelölje az Erlang B diagramon!\n- (c) Mekkora lesz a rendszer átlagos kihasználtsága ($\\rho$)?\n\n:::lenyithato A diagram helyett\nA (b) lépésnél megkapod a leolvasáshoz szükséges értékeket.\n:::",
+  "start": "- (a) Minden kétórás időszakra számold ki a forgalmat. Az időszak hossza $T_i=120$ perc. A rendszert a **legforgalmasabb** időszakra méretezzük, nem az átlagra.\n- (b) Erlang-B: a legkisebb $N$, amelyre $P_B(A;N)\\le0{,}5\\%$. Full-duplex vonal: egy vonal = egy hívás mindkét iránya.\n- (c) $\\rho=A(1-P_B)/N$.",
   "steps": [
    {
     "id": "a_kepl",
-    "prompt": "(a) Hogyan számolod egy időszak forgalmát ($A_i$)?",
+    "prompt": "(a) Hogyan számolod egy időszak forgalmát ($A_i$)? Az időszak hossza $T_i$, a hívások száma $n_i$, az átlagos hosszuk $h_i$.",
     "hints": [
      "Forgalom = hívásintenzitás × tartási idő, ahol az intenzitás = hívásszám / időszak hossza."
     ],
@@ -1036,7 +1007,7 @@
       "msg": "Kimaradt a tartási idő ($400/120$ a hívásintenzitás, 1/perc). Szorozd a 3 perccel."
      }
     ],
-    "explain": "**Képlet:** $A_1=\\dfrac{n_1 h_1}{T_1}$\n\n**Behelyettesítés:** $n_1\\mapsto400$, $h_1\\mapsto3\\ \\mathrm{perc}$, $T_1\\mapsto120\\ \\mathrm{perc}$\n\n**Számolva:** $A_1=\\dfrac{1200}{120}=10\\ \\mathrm{Erl}$\n\nUgyanígy: $A_2=20$, $A_3=24$, $A_4=7{,}33$ Erl."
+    "explain": "**Képlet:** $A_1=\\dfrac{n_1 h_1}{T_1}$\n\n**Behelyettesítés:** $n_1\\mapsto400$, $h_1\\mapsto3\\ \\mathrm{perc}$, $T_1\\mapsto120\\ \\mathrm{perc}$\n\n**Számolva:** $A_1=\\dfrac{1200}{120}=10\\ \\mathrm{Erl}$\n\nA másik három időszak ugyanígy számolható."
    },
    {
     "id": "a_A",
@@ -1202,8 +1173,8 @@
    "ik-erlang"
   ],
   "origin": "TK 11.1 · Tankönyv 11. fejezet, 1. feladat · ALL-IN 19., 39–40. oldal (ai2016_01_05_3)",
-  "statement": "Egy telefonos kapcsolóközpont DTMF-vevőjének méretezése. A vevők felelősek a tárcsázott számok vételéért, a tárcsázás teljes idejére egy-egy DTMF-áramkört kell lefoglalni. A tárcsázás időtartama átlagosan 10 másodperc. Annak valószínűsége, hogy az összes áramkör foglaltsága miatt nem sikerül egy tárcsázás, nem lehet nagyobb 0,2%-nál. A berendezésnek legkevesebb 60 000 hívást kell végződtetnie egy órában. A tárcsázás időtartamát és a tárcsázások között eltelt időt exponenciális eloszlással modellezzük.\n\n- a) Mekkora a felajánlott forgalom?\n- b) A mellékelt táblázattal határozza meg, hány DTMF-vevő kell! (A táblázat 0,2%-os oszlopában: 166 Erl → 197, 167 Erl → 198 kiszolgáló.)\n- c) Mennyi a rendszer kihasználtsága?",
-  "start": "Fordítsd le forgalmi nyelvre: a DTMF-vevők a **kiszolgálók**, egy tárcsázás egy „hívás”, a tartási idő a tárcsázás ideje. A sikertelen tárcsázás nem vár: ez veszteséges rendszer, **Erlang-B**.\n\n- a) $A=\\lambda h$, de előbb hozd $\\lambda$-t és $h$-t **azonos időegységre** (óra és másodperc keveredik!).\n- b) A táblázatban a forgalmat **felfelé** kerekítve keresd ki a kiszolgálószámot.\n- c) A kihasználtság a **lebonyolított** forgalom egy vevőre jutó része.",
+  "statement": "Egy telefonos kapcsolóközpont DTMF-vevőjének méretezése. A vevők felelősek a tárcsázott számok vételéért, a tárcsázás teljes idejére egy-egy DTMF-áramkört kell lefoglalni. A tárcsázás időtartama átlagosan 10 másodperc. Annak valószínűsége, hogy az összes áramkör foglaltsága miatt nem sikerül egy tárcsázás, nem lehet nagyobb 0,2%-nál. A berendezésnek legkevesebb 60 000 hívást kell végződtetnie egy órában. A tárcsázás időtartamát és a tárcsázások között eltelt időt exponenciális eloszlással modellezzük.\n\n- a) Mekkora a felajánlott forgalom?\n- b) A mellékelt táblázattal határozza meg, hány DTMF-vevő kell!\n- c) Mennyi a rendszer kihasználtsága?\n\n:::lenyithato A táblázat szükséges sorai\nErlang-B táblázat, 0,2%-os oszlop: 166 Erl forgalomhoz 197, 167 Erl forgalomhoz 198 kiszolgáló tartozik.\n:::",
+  "start": "Fordítsd le forgalmi nyelvre: a DTMF-vevők a **kiszolgálók**, egy tárcsázás egy „hívás”, a tartási idő a tárcsázás ideje. A sikertelen tárcsázás nem vár: ez veszteséges rendszer, **Erlang-B**.\n\n- a) $A=\\lambda h$, de előbb hozd $\\lambda$-t és $h$-t **azonos időegységre** (óra és másodperc keveredik!).\n- b) A táblázatban csak egész Erl-értékek vannak. Gondold végig, melyik sor marad biztonságos.\n- c) A kihasználtság a **lebonyolított** forgalom egy vevőre jutó része.",
   "steps": [
    {
     "id": "lambda",
@@ -1281,12 +1252,12 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A 167 Erl-es sorral (felfelé kerekítve)",
+       "text": "A 167 Erl-es sorral (a nagyobb érték)",
        "correct": true
       },
       {
        "text": "A 166 Erl-es sorral (a közelebbi érték)",
-       "why": "Kisebb forgalomra méretezve a kiszolgáló kevés lehet: 197 vevővel a valódi 166,67 Erl-nél a blokkolás 0,212%, a határ fölött. A gyűjtemény egyik kézírásos változata így hibázott."
+       "why": "Kisebb forgalomra méretezve a kiszolgáló kevés lehet: 197 vevővel a valódi 166,67 Erl-nél a blokkolás 0,212%, a határ fölött."
       },
       {
        "text": "A kettő átlagával (197,5 vevő)",
@@ -1334,7 +1305,7 @@
    },
    {
     "id": "a_kepl",
-    "prompt": "c) Írd fel egy vevő kihasználtságát a felajánlott forgalommal ($A$), a blokkolással (`P_b`) és a vevők számával ($N$)!",
+    "prompt": "c) Írd fel egy vevő kihasználtságát a felajánlott forgalommal ($A$), a blokkolással ($P_b$) és a vevők számával ($N$)!",
     "hints": [
      "A lebonyolított forgalom $A(1-P_b)$: a blokkolt igény senkit nem foglal le."
     ],
@@ -1594,7 +1565,7 @@
    },
    {
     "id": "haszon",
-    "prompt": "c) Mekkora az átlagos napi haszon? (USD/nap, csak a számot írd)",
+    "prompt": "c) Mekkora az átlagos napi haszon? (USD/nap)",
     "hints": [
      "Bevétel: a kint lévő kocsik átlagos száma × napi díj. Költség: **mindkét** kocsira jár.",
      "$1{,}68\\cdot100-2\\cdot60$"
@@ -1661,7 +1632,7 @@
   ],
   "origin": "TK 11.3 · Tankönyv 11. fejezet, 3. feladat · ALL-IN 46–48., 85–86. oldal (ai2016_01_12_3)",
   "statement": "Forgalmi méretezés: percenként átlagosan 5 hívás érkezik, egy kiszolgálás átlagosan 3 perc (exponenciális eloszlás).\n\n- a) Mekkora a felajánlott forgalom?\n- b) 100 hívásból várhatóan hány tart 6 percnél tovább?\n- c) Hány kiszolgáló kell, ha a blokkolás legfeljebb 0,1% lehet?\n- d) Mekkora ekkor egy kiszolgáló kihasználtsága?\n- e) VoIP-kérdés: egy 10 Mbit/s-os vonalon átlagos kodekkel (a bitsebességet becsülni kell) kiszolgálható-e a fenti forgalom?",
-  "start": "Az a)–d) klasszikus Erlang-B méretezés, a b) az exponenciális tartási idő farka.\n\n- a) $A=\\lambda h$, mindkettő percben adott.\n- b) Exponenciális eloszlásnál $P(X>t)=e^{-t/h}$; ezt szorozd 100-zal.\n- c) A legkisebb $N$, ahol $P_b\\le0{,}1\\%$ (rekurzió vagy táblázat).\n- e) A vonalat a **legrosszabb esetre**, az egyidejűleg lehetséges összes hívásra kell méretezni; egy hívás sávigényét a kodek és a fejrészek adják.",
+  "start": "Az a)–d) klasszikus Erlang-B méretezés, a b) az exponenciális tartási idő farka.\n\n- a) $A=\\lambda h$, mindkettő percben adott.\n- b) Exponenciális eloszlásnál $P(X>t)=e^{-t/h}$; ezt szorozd 100-zal.\n- c) A legkisebb $N$, ahol $P_b\\le0{,}1\\%$ (rekurzió vagy táblázat).\n- e) Gondold végig, hány egyidejű hívást kell elvinnie a vonalnak. Egy hívás sávigényét a kodek és a fejrészek adják.",
   "steps": [
    {
     "id": "A",
@@ -1772,7 +1743,7 @@
        "value": 29,
        "unit": ""
       },
-      "msg": "29 is megfelel, de már 28-cal is teljesül a feltétel ($0{,}086\\%$). A grafikonos kidolgozás olvasott le 29-et; a legkisebb elég szám 28."
+      "msg": "29 is megfelel, de már 28-cal is teljesül a feltétel ($0{,}086\\%$). A legkisebb elég szám kell."
      }
     ],
     "explain": "$P_b(15;27)=0{,}160\\%>0{,}1\\%$, $P_b(15;28)=0{,}086\\%\\le0{,}1\\%$, tehát $N=28$."
@@ -1969,7 +1940,7 @@
    },
    {
     "id": "vcs",
-    "prompt": "a) Mekkora a csomagsebesség? (csomag/s, csak a számot írd)",
+    "prompt": "a) Mekkora a csomagsebesség? (csomag/s)",
     "hints": [
      "Egy csomag két 10 ms-os szegmenst visz, vagyis 20 ms beszédet.",
      "$v_\\text{cs}=\\dfrac{v_\\text{forrás}}{8\\,n\\,l_p}=\\dfrac{64\\,000}{8\\cdot2\\cdot80}$"
@@ -2068,7 +2039,7 @@
        "value": 0.05,
        "unit": "kbit/s"
       },
-      "msg": "Az 50 a **csomag**sebesség (csomag/s), nem bit/s. Egy javított dolgozatban ez a mértékegység-tévesztés 0 pontot ért."
+      "msg": "Az 50 a **csomag**sebesség (csomag/s), nem bit/s. A bitsebességhez a csomag bitjeivel is szorozni kell."
      }
     ],
     "explain": "**Képlet:** $B=8\\,l_{cs}\\,v_{cs}$\n\n**Behelyettesítés:** $l_{cs}\\mapsto207\\ \\mathrm{byte}$, $v_{cs}\\mapsto50\\ \\mathrm{1/s}$\n\n**Számolva:** $B=1656\\cdot50=82\\,800\\ \\mathrm{bit/s}=82{,}8\\ \\mathrm{kbit/s}$\n\nA fejrészek kb. 29%-kal növelik a 64 kbit/s-ot."
@@ -2176,7 +2147,7 @@
       },
       {
        "text": "A DF és az MLR értéke túl nagy",
-       "why": "A DF (Delay Factor) és MLR (Media Loss Rate) az IPTV-minőség **mérőszámai**, nem az okok. A gyűjtemény is ezt írta, tévesen."
+       "why": "A DF (Delay Factor) és MLR (Media Loss Rate) az IPTV-minőség **mérőszámai**, nem az okok."
       },
       {
        "text": "Túl nagy fejrész és kevés IP-cím",
@@ -2221,7 +2192,7 @@
    },
    {
     "id": "igmp",
-    "prompt": "c) Milyen típusú (egy forrás → csoport) forgalom csoporttagságát kezeli az IGMP? (egy szó)",
+    "prompt": "c) Milyen típusú (egy forrás → csoport) forgalom csoporttagságát kezeli az IGMP?",
     "hints": [
      "IPTV: egy csatornát sok néző kér egyszerre, a router csak oda küldi, ahol van feliratkozó."
     ],
@@ -2233,7 +2204,12 @@
       "többesküldés",
       "csoportos adás"
      ],
-     "display": "multicast"
+     "display": "multicast",
+     "choices": [
+      "unicast",
+      "multicast",
+      "broadcast"
+     ]
     },
     "mistakes": [
      {
@@ -2358,7 +2334,7 @@
    },
    {
     "id": "vcs",
-    "prompt": "a) Mekkora a csomagsebesség? (csomag/s, csak a számot írd)",
+    "prompt": "a) Mekkora a csomagsebesség? (csomag/s)",
     "hints": [
      "$v_\\text{cs}=\\dfrac{v_\\text{forrás}}{8\\,n\\,l_p}$",
      "$16\\,000/160$"
@@ -2698,7 +2674,7 @@
   ],
   "origin": "TK 11.9 · Tankönyv 11. fejezet, 9. feladat · 5-ösöm 30. oldal (5o_30_1)",
   "statement": "Egy nagy közüzemi szolgáltatónak 990 ezer ügyfele van. Az ügyfélszolgálaton egyszerre 21 munkatárs dolgozik, a nem várakoztatott hívásokat a legforgalmasabb időszakban 0,1%-os blokkolással tudják kiszolgálni. A forgalom az Erlang-B táblázatból olvasható le.\n\n- a) Mekkora a hívásintenzitás a legforgalmasabb időszakban, ha az átlagos tartási idő 200 s?\n- b) Hányszor fordul egy ügyfél évente az ügyfélszolgálathoz, ha ezt az intenzitást a teljes időre feltételezzük?\n- c) Mekkora a munkatársak átlagos foglaltsága?\n- d) Hármat elbocsátanak, a maradék 18-ból 17 fogadja a hívásokat, a 18. pedig kizárólag azokat hívja vissza, akiket a többiek a blokkolás miatt nem tudtak kiszolgálni. Mekkora lesz az ő foglaltsága?",
-  "start": "A munkatársak a kiszolgálók, a hívó nem vár: **Erlang-B**. (Hasonló a 2009/4 elővizsga, de más számokkal és más d) résszel.)\n\n- a) Előbb a táblázatból azt az $A$-t keresed, amelynél 21 kiszolgálóval a blokkolás 0,1%; majd $\\lambda=A/h$.\n- b) Ezt az intenzitást egy egész évre szorzod, és elosztod az ügyfelek számával.\n- c) Foglaltság: lebonyolított forgalom / munkatársak.\n- d) Ugyanaz a forgalom, de csak 17 kiszolgáló: nő a blokkolás. A blokkolt hívások forgalma jut a visszahívóra.",
+  "start": "A munkatársak a kiszolgálók, a hívó nem vár: **Erlang-B**.\n\n- a) Előbb a táblázatból azt az $A$-t keresed, amelynél 21 kiszolgálóval a blokkolás 0,1%; majd $\\lambda=A/h$.\n- b) Ezt az intenzitást egy egész évre szorzod, és elosztod az ügyfelek számával.\n- c) Foglaltság: lebonyolított forgalom / munkatársak.\n- d) Ugyanaz a forgalom, de csak 17 kiszolgáló: nő a blokkolás. A blokkolt hívások forgalma jut a visszahívóra.",
   "steps": [
    {
     "id": "A",
@@ -2760,14 +2736,14 @@
        "value": 3.03,
        "unit": "hívás/s"
       },
-      "msg": "Ez hívás/**perc** (a 200 s-ot percre váltottad). Vagy írd mögé, hogy /perc, vagy számolj másodpercben."
+      "msg": "Ez hívás/**perc** (a 200 s-ot percre váltottad). A kérdés hívás/másodpercben kéri, ezért hagyd a tartási időt másodpercben."
      }
     ],
     "explain": "**Képlet:** $\\lambda=A/h$\n\n**Behelyettesítés:** $A\\mapsto10{,}1\\ \\mathrm{Erl}$, $h\\mapsto200\\ \\mathrm{s}$\n\n**Számolva:** $\\lambda=0{,}0505\\ \\tfrac1{\\mathrm s}\\approx182\\ \\text{hívás/óra}$"
    },
    {
     "id": "evi",
-    "prompt": "b) Hányszor hív egy ügyfél évente? (hívás/ügyfél/év, csak a számot írd)",
+    "prompt": "b) Hányszor hív egy ügyfél évente? (hívás/ügyfél/év)",
     "hints": [
      "Egy év másodpercben: $3600\\cdot24\\cdot365$.",
      "$\\dfrac{0{,}0505\\cdot3600\\cdot24\\cdot365}{990\\,000}$"
@@ -2925,7 +2901,7 @@
   "steps": [
    {
     "id": "vcs_kepl",
-    "prompt": "a) Írd fel a csomagsebességet a kodek bitsebességével (`v_f`), a szegmenshosszal byte-ban (`l_sz`) és a csomagonkénti szegmensszámmal ($n$)!",
+    "prompt": "a) Írd fel a csomagsebességet a kodek bitsebességével ($v_f$), a szegmenshosszal byte-ban ($l_\\mathrm{sz}$) és a csomagonkénti szegmensszámmal ($n$)!",
     "hints": [
      "Egy csomag hasznos része $n\\,l_{sz}$ byte, azaz $8\\,n\\,l_{sz}$ bit."
     ],
@@ -2995,7 +2971,7 @@
    },
    {
     "id": "vcs",
-    "prompt": "a) Mennyi a csomagsebesség? (csomag/s, csak a számot írd)",
+    "prompt": "a) Mennyi a csomagsebesség? (csomag/s)",
     "hints": [
      "$v_{cs}=\\dfrac{5300}{1\\cdot20\\cdot8}$"
     ],
@@ -3112,7 +3088,7 @@
    "ik-voip"
   ],
   "origin": "TK 11.12 · Tankönyv 11. fejezet, 12. feladat · 2021. május 10-i gyakorlat, 2. feladat",
-  "statement": "Cégünk egyik telephelyére hagyományos telefon-alközpont helyett VoIP megvalósítást választunk. Ismerjük a következő kritériumokat:\n\n- Kodek: G.729\n- Egy beszédminta mérete: ls = 10 byte\n- Egy beszédminta szegmens hossza: ts = 10 ms\n- A kódolási és csomagolási késleltetés csomagonként az adó és a vevő oldalon is egyaránt: dp = 5 ms\n\nTudjuk emellett, hogy a csomagfejrészek a következő többlet-információval terhelik a beszédinformációt hordozó csomagokat:\n\n- Layer2 alagutazás (tunneling) overhead (CRC-t is tartalmazza): 6 byte\n- IP header: 20 byte\n- UDP header: 8 byte\n- RTP header: 12 byte\n- (Frame flag: 1 byte)\n\nA vevő oldalon a sorbanállási késleltetés nem haladja meg a 10ms-t.\n\n- a) Mekkora a forrássebesség?\n- b) Mennyi a beszéd csomagsebessége?\n- c) Mennyi a hívásonkénti sávszélesség?\n- d) Hogyan módosul ez, ha a hívásfelépítési/karbantartási vezérlőüzenetek miatt még további 5% forgalmi terheléssel számolunk?\n\nA kidolgozás feltevései: a teljes egyirányú késleltetés legfeljebb 150 ms; terjedési idő $\\gamma=100$ ms (legrosszabb eset: 20 000 km üvegszál, 200 000 km/s); egy csomag kiküldési ideje $T=0{,}4$ ms.",
+  "statement": "Cégünk egyik telephelyére hagyományos telefon-alközpont helyett VoIP megvalósítást választunk. Ismerjük a következő kritériumokat:\n\n- Kodek: G.729\n- Egy beszédminta mérete: ls = 10 byte\n- Egy beszédminta szegmens hossza: ts = 10 ms\n- A kódolási és csomagolási késleltetés csomagonként az adó és a vevő oldalon is egyaránt: dp = 5 ms\n\nTudjuk emellett, hogy a csomagfejrészek a következő többlet-információval terhelik a beszédinformációt hordozó csomagokat:\n\n- Layer2 alagutazás (tunneling) overhead (CRC-t is tartalmazza): 6 byte\n- IP header: 20 byte\n- UDP header: 8 byte\n- RTP header: 12 byte\n- (Frame flag: 1 byte)\n\nA vevő oldalon a sorbanállási késleltetés nem haladja meg a 10ms-t.\n\n- a) Mekkora a forrássebesség?\n- b) Mennyi a beszéd csomagsebessége?\n- c) Mennyi a hívásonkénti sávszélesség?\n- d) Hogyan módosul ez, ha a hívásfelépítési/karbantartási vezérlőüzenetek miatt még további 5% forgalmi terheléssel számolunk?\n\n:::lenyithato Feltevések a késleltetéshez\nA teljes egyirányú késleltetés legfeljebb 150 ms. A terjedési idő $\\gamma=100$ ms (legrosszabb eset: 20 000 km üvegszál, 200 000 km/s). Egy csomag kiküldési ideje $T=0{,}4$ ms.\n:::",
   "start": "A csomagonkénti szegmensszám ($n$) nincs megadva: ezt a **150 ms-os késleltetési korlát** szabja meg.\n\n- a) Forrássebesség: egy szegmens bitjei / ideje.\n- b) Írd fel a teljes egyirányú késleltetést $n$ függvényében: összevárás ($n\\,t_s$), csomagolás, kiküldés, terjedés, sorban állás, kicsomagolás. A legnagyobb $n$, ami belefér; ebből a csomagsebesség.\n- c) Fejrész: add össze a felsorolt fejeket, majd $B=8(n\\,l_s+l_f)\\,v_{cs}$.\n- d) +5%.",
   "steps": [
    {
@@ -3234,7 +3210,7 @@
        "value": 5,
        "unit": ""
       },
-      "msg": "Ez $\\gamma=70$ ms-mal jönne ki (a dián ez is szerepel). A kidolgozás 100 ms-mal számol: ekkor $n\\le2{,}96$."
+      "msg": "Ez $\\gamma=70$ ms terjedési idővel jönne ki. Itt $\\gamma=100$ ms, ezzel $n\\le2{,}96$."
      }
     ],
     "explain": "**Képlet:** $n=\\left\\lfloor\\dfrac{\\delta_\\mathrm{max}-\\delta_0}{t_s}\\right\\rfloor$\n\n**Behelyettesítés:** $\\delta_\\mathrm{max}\\mapsto150\\ \\mathrm{ms}$, $\\delta_0\\mapsto120{,}4\\ \\mathrm{ms}$, $t_s\\mapsto10\\ \\mathrm{ms}$\n\n**Számolva:** $10n+120{,}4\\le150$, $n\\le2{,}96\\Rightarrow n=2$, ekkor $\\delta=140{,}4\\ \\mathrm{ms}$\n\nEgy harmadik szegmens már túllógna a 150 ms-on."
@@ -3282,7 +3258,7 @@
        "value": 46,
        "unit": "byte"
       },
-      "msg": "Kimaradt a zárójeles frame flag (1 byte). A kidolgozás ezt is beszámolja: 47 byte."
+      "msg": "Kimaradt a zárójeles frame flag (1 byte). Ez is minden csomaggal átmegy a vonalon, ezért beleszámít."
      },
      {
       "when": {
@@ -3396,7 +3372,7 @@
   ],
   "origin": "TK 11.13 · Tankönyv 11. fejezet, 13. feladat · 2021. május 10-i gyakorlat, 3. feladat",
   "statement": "Perc alapú tarifacsomagban minden megkezdett perc 30 forint. A beszélgetések átlagos tartási ideje 2 perc, a híváshosszak eloszlása exponenciálisnak tekinthető. A hívások hány százaléka után fizetnek 30, 60, 90, illetve annál több forintot?",
-  "start": "Rajzold fel a sűrűségfüggvényt ($\\tfrac1h e^{-x/h}$), és jelöld be az 1, 2, 3 perces határokat: a négy terület a négy díjsáv.\n\n- „Minden **megkezdett** perc”: a 60 Ft-os hívás 1 és 2 perc közötti.\n- Exponenciálisnál $P(X>x)=e^{-x/h}$; egy sáv valószínűsége két ilyen érték különbsége.\n- A négy szám összege 100%: ezzel ellenőrizz.",
+  "start": "Rajzold fel a sűrűségfüggvényt ($\\tfrac1h e^{-x/h}$), és jelöld be az 1, 2, 3 perces határokat: a négy terület a négy díjsáv.\n\n- „Minden **megkezdett** perc”: gondold végig, meddig tarthat egy 60 Ft-os hívás.\n- Exponenciálisnál $P(X>x)=e^{-x/h}$; egy sáv valószínűsége két ilyen érték különbsége.\n- A négy szám összege 100%: ezzel ellenőrizz.",
   "steps": [
    {
     "id": "sav60",
@@ -3599,7 +3575,7 @@
    },
    {
     "id": "N",
-    "prompt": "b) Hány interfész kell, ha $P_b\\le2\\%$? Erlang-B rekurzió, $A=40$:\n\n- $E_{48}=0{,}0299$\n- $E_{49}=0{,}0238$\n- $E_{50}=0{,}0187$\n- $E_{51}=0{,}0143$",
+    "prompt": "b) Hány interfész kell, ha $P_b\\le2\\%$? Erlang-B rekurzió, $A=40$:\n\n- $E_{48}=0{,}0299$\n- $E_{49}=0{,}0238$\n- $E_{50}=0{,}0187$\n- $E_{51}=0{,}0144$",
     "hints": [
      "Az első $N$, ahol $E_N\\le0{,}02$."
     ],
@@ -3624,7 +3600,7 @@
        "value": 51,
        "unit": ""
       },
-      "msg": "51 is megfelel (a diagramról ezt szokás leolvasni), de már 50-nel $E_{50}=1{,}87\\%\\le2\\%$."
+      "msg": "51 is megfelel, de már 50-nel $E_{50}=1{,}87\\%\\le2\\%$."
      },
      {
       "when": {
@@ -3681,7 +3657,7 @@
        "value": 40,
        "unit": ""
       },
-      "msg": "A dia is ezt írja, de nem lehet 40: a blokkolt hívások senkit nem foglalnak le. $40\\cdot0{,}9813=39{,}25$."
+      "msg": "Ez a felajánlott forgalom. A blokkolt hívások senkit nem foglalnak le. $40\\cdot0{,}9813=39{,}25$."
      },
      {
       "when": {
@@ -3805,7 +3781,7 @@
       "msg": "Hibás tartási idővel ($1{,}637$ perc) számoltál; $h=2{,}936$ perc."
      }
     ],
-    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}96\\ \\mathrm{1/perc}$, $h\\mapsto2{,}936\\ \\mathrm{perc}$\n\n**Számolva:** $A=14{,}56\\ \\mathrm{Erl}$ (a dia 2,94 perccel 14,58-at kap)"
+    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}96\\ \\mathrm{1/perc}$, $h\\mapsto2{,}936\\ \\mathrm{perc}$\n\n**Számolva:** $A=14{,}56\\ \\mathrm{Erl}$"
    },
    {
     "id": "N",
@@ -3963,7 +3939,7 @@
    },
    {
     "id": "E1",
-    "prompt": "A rekurzió első lépése: mekkora $E_1$?",
+    "prompt": "Jelölje $E_n$ a blokkolás valószínűségét $n$ ügyintézővel. Az Erlang-B rekurzió $E_0=1$ értékről indul. Mekkora $E_1$?",
     "hints": [
      "$E_1=\\dfrac{A\\cdot E_0}{1+A\\cdot E_0}$, $E_0=1$.",
      "$10/11$"
@@ -4005,7 +3981,7 @@
        "value": 0.546,
        "unit": ""
       },
-      "msg": "A dia is 0,546-ot ír, de ez elírás: $6{,}47/11{,}47=0{,}564$."
+      "msg": "Ellenőrizd az osztást: a számláló $10\\cdot0{,}647=6{,}47$, a nevező $5+6{,}47=11{,}47$."
      }
     ],
     "explain": "**Képlet:** $E_n=\\dfrac{A\\,E_{n-1}}{n+A\\,E_{n-1}}$\n\n**Behelyettesítés:** $A\\mapsto10$, $E_{n-1}\\mapsto0{,}647$, $n\\mapsto5$\n\n**Számolva:** $E_5=6{,}47/11{,}47=0{,}564>0{,}5$: még kevés."
@@ -4091,7 +4067,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a kodek bitsebességét! (jelek: `L_sz` bitben, `t_sz`)",
+    "prompt": "Írd fel a kodek bitsebességét! (jelek: $L_\\mathrm{sz}$, $t_\\mathrm{sz}$)",
     "hints": [
      "Egy szegmens ennyi bit, ennyi idő alatt keletkezik."
     ],
@@ -4305,7 +4281,7 @@
    },
    {
     "id": "kepl",
-    "prompt": "Általánosan ($n=1$): írd fel $B_c$-t `L_sz`, `L_fej` (byte-ban) és `t_sz` jelekkel!",
+    "prompt": "Általánosan ($n=1$): írd fel $B_c$-t $L_\\mathrm{sz}$, $L_\\mathrm{fej}$ (byte-ban) és $t_\\mathrm{sz}$ jelekkel!",
     "hints": [
      "$n=1$-nél $r_{cs}=1/t_{sz}$."
     ],
@@ -4589,21 +4565,13 @@
      {
       "when": {
        "kind": "number",
-       "value": 50,
-       "unit": "bit/s"
-      },
-      "msg": "Javítói tanulság: a hallgató „50 bit/s”-ot írt, és elvesztette a pontot. Csomag/s és bit/s nem ugyanaz."
-     },
-     {
-      "when": {
-       "kind": "number",
        "value": 100,
        "unit": "csomag/s"
       },
       "msg": "Ez $n=1$-gyel lenne így. Egy csomag 2 szegmenst, $20\\,\\mathrm{ms}$ beszédet visz."
      }
     ],
-    "explain": "**Képlet:** $r_{cs}=\\dfrac1{n\\,t_{sz}}$\n\n**Behelyettesítés:** $n\\mapsto2$, $t_{sz}\\mapsto10\\,\\mathrm{ms}$\n\n**Számolva:** $r_{cs}=\\dfrac1{20\\cdot10^{-3}\\,\\mathrm s}=50$ csomag/s\n\nJavítói tanulság: „50 bit/s” pontvesztés, az egység csomag/s."
+    "explain": "**Képlet:** $r_{cs}=\\dfrac1{n\\,t_{sz}}$\n\n**Behelyettesítés:** $n\\mapsto2$, $t_{sz}\\mapsto10\\,\\mathrm{ms}$\n\n**Számolva:** $r_{cs}=\\dfrac1{20\\cdot10^{-3}\\,\\mathrm s}=50$ csomag/s\n\nAz egység csomag/s, nem bit/s: itt csomagokat számolunk, nem biteket."
    }
   ],
   "summary": "- Egy csomag $n\\,t_{sz}=20\\,\\mathrm{ms}$ beszédet visz → $r_{cs}=1/20\\,\\mathrm{ms}=$ **50 csomag/s**.\n- **Csapda:** az egység csomag/s, nem bit/s.",
@@ -4711,7 +4679,7 @@
    },
    {
     "id": "n4",
-    "prompt": "Kiegészítés: mekkora lenne $B_c$, ha $n=4$ szegmens kerülne egy csomagba?",
+    "prompt": "Mekkora lenne $B_c$, ha $n=4$ szegmens kerülne egy csomagba?",
     "hints": [
      "$r_{cs}=\\dfrac1{4\\cdot10\\,\\mathrm{ms}}=25$ csomag/s",
      "$B_c=(4\\cdot80+47)\\cdot8\\cdot25$"
@@ -4764,7 +4732,7 @@
   ],
   "origin": "K 097 · vizsga 2012.01.17., A csoport 4. b)",
   "statement": "Egy hálózaton rögzített UDP-csomagok mind $L_{cs}=294\\,\\mathrm{byte}$ hosszúak. Beszéd alatt $t_{sz}=30\\,\\mathrm{ms}$-onként jönnek, a nagyobb kimaradások beszédszünetek. A fejrész (a 2. réteg, az IP, az UDP és az RTP együtt) $L_\\text{fej}=54\\,\\mathrm{byte}$.\n\n**Kérdés:** Mekkora a beszédkodek $R_\\text{kodek}$ bitsebessége, és melyik kodek lehet?",
-  "start": "Itt visszafelé kell gondolkodni: a csomagból vond le a fejrészt, ami marad, az a hasznos teher (beszéd). Ez $30\\,\\mathrm{ms}$ beszéd, ebből jön a kodek bitsebessége. Végül a nevezetes kodekek sebességeivel (G.711: 64, G.729: 8 kbit/s) azonosítsd.",
+  "start": "Itt visszafelé kell gondolkodni: a csomagból vond le a fejrészt, ami marad, az a hasznos teher (beszéd). Ez $30\\,\\mathrm{ms}$ beszéd, ebből jön a kodek bitsebessége. Végül vesd össze az ismert kodekek bitsebességével.",
   "steps": [
    {
     "id": "teher",
@@ -4834,7 +4802,7 @@
    },
    {
     "id": "kodek",
-    "prompt": "Melyik kodek lehet ez? (név)",
+    "prompt": "Melyik kodek lehet ez?",
     "hints": [
      "$64\\,\\mathrm{kbit/s}=8000\\,\\tfrac1{\\mathrm s}\\cdot8\\,\\text{bit}$: a klasszikus telefonos PCM."
     ],
@@ -4846,7 +4814,13 @@
       "G 711",
       "PCM"
      ],
-     "display": "G.711"
+     "display": "G.711",
+     "choices": [
+      "G.711",
+      "G.729",
+      "GSM FR",
+      "G.723.1"
+     ]
     },
     "mistakes": [
      {
@@ -4883,7 +4857,7 @@
   ],
   "origin": "K 098 · Koma 2021, kg12\\_2",
   "statement": "Egy VoIP-hívás G.729 kodeket használ, amely $t_{sz}=10\\,\\mathrm{ms}$ alatt $L_{sz}=10\\,\\mathrm{byte}$ beszédet ad. A kódolási és a dekódolási késleltetés egyaránt $5\\,\\mathrm{ms}$. A vonal $2\\,\\mathrm{Mbit/s}$-os, egy csomag továbbítása kb. $0{,}4\\,\\mathrm{ms}$. A hívás $20\\,000\\,\\mathrm{km}$-re megy, a terjedési késleltetés $100\\,\\mathrm{ms}$, a sorban állás $10\\,\\mathrm{ms}$. A teljes késleltetés $150\\,\\mathrm{ms}$ alatt maradjon.\n\n**Kérdés:** Legfeljebb hány szegmenst ($n$) tehetünk egy csomagba?",
-  "start": "A késleltetés hat része az út sorrendjében: $t_\\text{csomagolás}=n\\,t_{sz}$ (várunk $n$ szegmensre), $t_\\text{kódolás}$, $t_\\text{továbbítás}$, $t_\\text{terjedés}$, $t_\\text{sor}$, $t_\\text{dekódolás}$. Csak a csomagolás függ $n$-től. Add össze a fix részeket, a maradék időkeretbe férjen bele $n\\,t_{sz}$. Az $n$ egész, és a feltétel szigorú ($<150\\,\\mathrm{ms}$).",
+  "start": "A késleltetés hat része az út sorrendjében: $t_\\text{csomagolás}$, $t_\\text{kódolás}$, $t_\\text{továbbítás}$, $t_\\text{terjedés}$, $t_\\text{sor}$, $t_\\text{dekódolás}$. Keresd meg, melyik függ $n$-től. A többit add össze, és nézd meg, mennyi marad a $150\\,\\mathrm{ms}$-ból. Az $n$ egész, és a feltétel szigorú ($<150\\,\\mathrm{ms}$).",
   "steps": [
    {
     "id": "n_fugg",
@@ -4895,7 +4869,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A csomagolási: $t_\\text{csomagolás}=n\\,t_{sz}$",
+       "text": "A csomagolási: $t_\\text{csomagolás}$",
        "correct": true
       },
       {
@@ -4918,7 +4892,7 @@
     "id": "fix",
     "prompt": "Mennyi a fix (az $n$-től független) késleltetések összege?",
     "hints": [
-     "$t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$ (Kománál $p_d+T+\\tau+t_r+p_d$)",
+     "$t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$",
      "$5+0{,}4+100+10+5$"
     ],
     "answer": {
@@ -4934,7 +4908,7 @@
        "value": 115.4,
        "unit": "ms"
       },
-      "msg": "Kimaradt egy $5\\,\\mathrm{ms}$-os tag: a kódolás **és** a dekódolás is $5\\,\\mathrm{ms}$ (Kománál mindkettő $p_d$)."
+      "msg": "Kimaradt egy $5\\,\\mathrm{ms}$-os tag: a kódolás **és** a dekódolás is $5\\,\\mathrm{ms}$."
      },
      {
       "when": {
@@ -4950,10 +4924,10 @@
        "value": 120,
        "unit": "ms"
       },
-      "msg": "Kimaradt a továbbítási idő ($0{,}4\\,\\mathrm{ms}$, Kománál $T$). Kicsi, de a határesetben számít."
+      "msg": "Kimaradt a továbbítási idő ($0{,}4\\,\\mathrm{ms}$). Kicsi, de a határesetben számít."
      }
     ],
-    "explain": "**Képlet:** $\\delta_0=p_d+T+\\tau+t_r+p_d$\n\n**Behelyettesítés:** $p_d\\mapsto5\\,\\mathrm{ms}$, $T\\mapsto0{,}4\\,\\mathrm{ms}$, $\\tau\\mapsto100\\,\\mathrm{ms}$, $t_r\\mapsto10\\,\\mathrm{ms}$\n\n**Számolva:** $\\delta_0=5+0{,}4+100+10+5=120{,}4\\,\\mathrm{ms}$, tehát a teljes késleltetés $\\delta=n\\,t_{sz}+\\delta_0=120{,}4+10n\\ \\mathrm{ms}$\n\nAz $n$-től független rész: kódolás ($p_d$), továbbítás ($T$), terjedés ($\\tau$, a tankönyvben $\\gamma$), sorban állás ($t_r$) és dekódolás ($p_d$)."
+    "explain": "**Képlet:** $\\delta_0=p_d+T+\\tau+t_r+p_d$\n\n**Behelyettesítés:** $p_d\\mapsto5\\,\\mathrm{ms}$, $T\\mapsto0{,}4\\,\\mathrm{ms}$, $\\tau\\mapsto100\\,\\mathrm{ms}$, $t_r\\mapsto10\\,\\mathrm{ms}$\n\n**Számolva:** $\\delta_0=5+0{,}4+100+10+5=120{,}4\\,\\mathrm{ms}$, tehát a teljes késleltetés $\\delta=n\\,t_{sz}+\\delta_0=120{,}4+10n\\ \\mathrm{ms}$\n\nAz $n$-től független rész: kódolás ($p_d$), továbbítás ($T$), terjedés ($\\tau$), sorban állás ($t_r$) és dekódolás ($p_d$)."
    },
    {
     "id": "n",
@@ -5048,7 +5022,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a felajánlott forgalom képletét $\\lambda$ (írd `lambda`-ként) és $h$ jelekkel!",
+    "prompt": "Írd fel a felajánlott forgalom képletét $\\lambda$ és $h$ jelekkel!",
     "hints": [
      "Az időegységnyi érkezés szorozva azzal, hogy egy érkezés mennyi ideig foglal."
     ],
@@ -5163,13 +5137,13 @@
   ],
   "origin": "K 100 · vizsga 2016.06.07., 7. a)",
   "statement": "Egy autókölcsönzőnek $N=2$ autója van. Akinek nem jut autó, elmegy, nem vár.\nElőző részből: a felajánlott forgalom $A=6\\,\\mathrm{Erl}$.\n\n**Kérdés:** Mekkora a $P_B$ valószínűsége annak, hogy egy érkező ügyfél nem kap autót?",
-  "start": "Veszteséges rendszer (aki nem kap, elmegy, nem vár), véges számú kiszolgáló, Poisson-érkezés: ez az Erlang-B modell. Számold ki a képlet számlálóját ($A^N/N!$), aztán a nevezőt ($k=0\\ldots N$ összeg), és oszd el. Ellenőrzésnek jó a rekurzív alak is.",
+  "start": "Az autók a kiszolgálók. Először döntsd el, melyik modell illik ahhoz, hogy aki nem kap autót, elmegy. Aztán számold ki a képlet számlálóját ($A^N/N!$), aztán a nevezőt ($k=0\\ldots N$ összeg), és oszd el. Ellenőrzésnek jó a rekurzív alak is.",
   "steps": [
    {
     "id": "modell",
     "prompt": "Melyik modell (képlet) adja a blokkolási valószínűséget?",
     "hints": [
-     "Aki nem kap autót, elmegy: veszteséges rendszer. Melyik Erlang-képlet ez?"
+     "Várakozik-e, akinek nem jut autó, vagy elveszik az igénye?"
     ],
     "answer": {
      "kind": "choice",
@@ -5299,7 +5273,7 @@
   "steps": [
    {
     "id": "Y",
-    "prompt": "Mekkora a ténylegesen kiszolgált (lebonyolított) forgalom, $Y=A(1-P_B)$? (= átlagosan hány autó van kint)",
+    "prompt": "Mekkora a ténylegesen kiszolgált (lebonyolított) forgalom ($Y$), vagyis átlagosan hány autó van kint?",
     "hints": [
      "A blokkolt ügyfelek nem visznek autót, ezért $A$-t $(1-P_B)$-vel kell szorozni.",
      "$6\\cdot(1-0{,}72)$."
@@ -5331,7 +5305,7 @@
    },
    {
     "id": "a",
-    "prompt": "Mekkora egy autó átlagos kihasználtsága, $a=\\dfrac AN(1-P_B)$?",
+    "prompt": "Mekkora egy autó átlagos kihasználtsága ($a$)?",
     "hints": [
      "A kiszolgált forgalmat osztd el az autók számával.",
      "$1{,}68/2$."
@@ -5565,7 +5539,7 @@
    },
    {
     "id": "db",
-    "prompt": "100 hívásból átlagosan hány tart 6 percnél tovább? (kerekítve)",
+    "prompt": "100 hívásból átlagosan hány tart 6 percnél tovább?",
     "hints": [
      "$100\\cdot P$."
     ],
@@ -5615,11 +5589,11 @@
   ],
   "origin": "K 104 · vizsga 2016.01.12., 3. c)",
   "statement": "Egy központba percenként átlagosan $\\lambda=5$ hívás érkezik, az átlagos tartási idő $h=3$ perc. A blokkolás valószínűsége legfeljebb $P_B=0{,}1\\,\\%$ lehet.\nElőző részből: a felajánlott forgalom $A=\\lambda h=15\\,\\mathrm{Erl}$.\nErlang-B táblázat, $A=15\\,\\mathrm{Erl}$: $N=26$: $0{,}288\\,\\%$, $\\ N=27$: $0{,}160\\,\\%$, $\\ N=28$: $0{,}086\\,\\%$.\n\n**Kérdés:** Legalább hány kiszolgáló ($N$) kell?",
-  "start": "A táblázatban a blokkolás $N$ növelésével csökken. A **legkisebb** olyan $N$ kell, amelynél a blokkolás már nem nagyobb a megengedettnél. Vesd össze soronként a táblázat értékeit a $0{,}1\\,\\%$-kal. Utána érdemes kiszámolni a kihasználtságot is.",
+  "start": "A táblázatban a blokkolás $N$ növelésével csökken. Döntsd el, milyen feltételt kell teljesítenie a jó $N$-nek, és ezzel menj végig a táblázat értékein. Utána érdemes kiszámolni a kihasználtságot is.",
   "steps": [
    {
     "id": "feltetel",
-    "prompt": "Melyik feltétel szerint választod $N$-et?",
+    "prompt": "Melyik feltétel szerint választod $N$-et? A $B(N,A)$ a blokkolás valószínűsége $N$ kiszolgálóval és $A$ forgalommal.",
     "hints": [
      "A $P_B$ felső korlát: legfeljebb ennyi lehet."
     ],
@@ -5644,13 +5618,13 @@
       }
      ]
     },
-    "explain": "Méretezés: a legkisebb $N$, amelyre $B(N,A)\\le P_B$. Táblázat nélkül rekurzióval is megy: $B(0)=1$, $B(k)=\\dfrac{A\\,B(k-1)}{k+A\\,B(k-1)}$ (sok lépés, a vizsgán táblázatot adnak)."
+    "explain": "Méretezés: a legkisebb $N$, amelyre $B(N,A)\\le P_B$. Táblázat nélkül rekurzióval is megy: $B(0)=1$, $B(k)=\\dfrac{A\\,B(k-1)}{k+A\\,B(k-1)}$."
    },
    {
     "id": "N",
     "prompt": "Legalább hány kiszolgáló kell?",
     "hints": [
-     "$P_B=0{,}1\\,\\%$. Nézd meg: $N=27$-nél $0{,}160\\,\\%$, $N=28$-nál $0{,}086\\,\\%$."
+     "Haladj növekvő $N$ szerint, és állj meg az első olyan értéknél, ahol a blokkolás már nem nagyobb $0{,}1\\,\\%$-nál."
     ],
     "answer": {
      "kind": "number",
@@ -5680,7 +5654,7 @@
    },
    {
     "id": "a",
-    "prompt": "Mekkora ekkor egy kiszolgáló kihasználtsága, $a=\\dfrac AN(1-P_B)$? (a megengedett $P_B$-vel számolva, ahogy a kártya)",
+    "prompt": "Mekkora ekkor egy kiszolgáló átlagos kihasználtsága ($a$)? Számolj a megengedett $P_B=0{,}1\\,\\%=0{,}001$ blokkolással.",
     "hints": [
      "$\\dfrac{15}{28}\\cdot(1-0{,}001)$."
     ],
@@ -5720,12 +5694,12 @@
    "ik-erlang"
   ],
   "origin": "K 105 · elővizsga 2014.12.15., 9.",
-  "statement": "Egy GSM 900-as hálózat klasztere $N=12$ cellás, az átlagos hívásidő $h=2$ perc. A blokkolás valószínűsége legfeljebb $P_B=1\\,\\%$ lehet.\nErlang-B táblázat: $N=82$ csatornánál $P_B=1\\,\\%$-hoz $A=67{,}2\\,\\mathrm{Erl}$ tartozik.\n\n**Kérdés:** Óránként hány hívást tud kiszolgálni egy cella?",
+  "statement": "Egy GSM 900-as hálózat klasztere $N=12$ cellás, az átlagos hívásidő $h=2$ perc. A blokkolás valószínűsége legfeljebb $P_B=1\\,\\%$ lehet.\nErlang-B táblázat, $P_B=1\\,\\%$: $81$ csatornához $66{,}3\\,\\mathrm{Erl}$, $82$ csatornához $67{,}2\\,\\mathrm{Erl}$, $83$ csatornához $68{,}2\\,\\mathrm{Erl}$ tartozik.\n\n**Kérdés:** Óránként hány hívást tud kiszolgálni egy cella?",
   "start": "Három lépés: (1) hány forgalmi csatorna jut egy cellára (GSM 900: 124 vivő, 8 időrés, a klaszter celláira szétosztva), (2) ehhez a táblázatból a megengedett forgalom, (3) a forgalomból $A=\\lambda h$ alapján a hívásintenzitás, végül átváltás órára. Figyelj: itt $N$ a klaszterméret, a csatornaszám külön mennyiség.",
   "steps": [
    {
     "id": "csat",
-    "prompt": "Hány forgalmi csatorna jut egy cellára? (egészre kerekítve)",
+    "prompt": "Hány forgalmi csatorna jut egy cellára?",
     "hints": [
      "GSM 900: 124 vivő (frekvenciapár), vivőnként 8 időrés, a klaszter 12 cellája osztozik.",
      "$\\dfrac{124\\cdot8}{12}=82{,}7$; töredék csatorna nincs."
@@ -5766,7 +5740,7 @@
    },
    {
     "id": "lam_perc",
-    "prompt": "A táblázat szerint $A=67{,}2$ Erl. Hány hívás érkezhet percenként?",
+    "prompt": "A táblázat szerint $82$ csatornához $A=67{,}2$ Erl tartozik. Hány hívás érkezhet percenként?",
     "hints": [
      "$A=\\lambda h\\Rightarrow\\lambda=A/h$.",
      "$67{,}2/2$ perc."
@@ -5826,7 +5800,7 @@
       "msg": "Órára váltásnál szorozni kell 60-nal, nem osztani."
      }
     ],
-    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto67{,}2\\ \\mathrm{Erl}$, $h\\mapsto2\\ \\mathrm{perc}=0{,}03333\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=33{,}6\\ \\mathrm{hívás/perc}\\cdot60\\approx2016$ hívás/óra (a kártyán $\\approx2017$)"
+    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto67{,}2\\ \\mathrm{Erl}$, $h\\mapsto2\\ \\mathrm{perc}=0{,}03333\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=33{,}6\\ \\mathrm{hívás/perc}\\cdot60\\approx2016$ hívás/óra"
    }
   ],
   "summary": "| | érték |\n|---|---|\n| csatorna/cella | $124\\cdot8/12=82{,}7\\to82$ |\n| $A$ (táblázat) | $67{,}2$ Erl |\n| $\\lambda$ | $33{,}6$ hívás/perc $\\approx2016$ hívás/óra |\n\n**Csapda:** $A$ nem 82: a blokkolás miatt a csatornák nem lehetnek folyamatosan foglaltak.",
@@ -6300,8 +6274,8 @@
    "ik-erlang"
   ],
   "origin": "K 110 · vizsga 2016.01.05., 3.",
-  "statement": "Egy telefonközpontban minden tárcsázáshoz egy DTMF-vevő kell, a tárcsázás átlagosan $h=10\\,\\mathrm s$-ig tart. Óránként $60\\,000$ hívás érkezik, a blokkolás legfeljebb $P_B=0{,}2\\,\\%$ lehet.\nErlang-B táblázat, $A=167\\,\\mathrm{Erl}$: $N=197$: $0{,}225\\,\\%$, $\\ N=198$: $0{,}189\\,\\%$.\n\n**Kérdés:** Legalább hány DTMF-vevő ($N$) kell?",
-  "start": "A DTMF-vevők a kiszolgálók, a tárcsázás a tartási idő. Előbb a forgalom (óra és másodperc: válts azonos időegységre!), aztán a táblázat: a forgalmat **felfelé** kerekítve keresd ki, és a legkisebb $N$ kell, amelynél a blokkolás $\\le0{,}2\\,\\%$.",
+  "statement": "Egy telefonközpontban minden tárcsázáshoz egy DTMF-vevő kell, a tárcsázás átlagosan $h=10\\,\\mathrm s$-ig tart. Óránként $60\\,000$ hívás érkezik, a blokkolás legfeljebb $P_B=0{,}2\\,\\%$ lehet.\nErlang-B táblázat:\n\n| | $N=197$ | $N=198$ |\n|---|---|---|\n| $A=166\\,\\mathrm{Erl}$ | $0{,}187\\,\\%$ | $0{,}157\\,\\%$ |\n| $A=167\\,\\mathrm{Erl}$ | $0{,}225\\,\\%$ | $0{,}189\\,\\%$ |\n\n**Kérdés:** Legalább hány DTMF-vevő ($N$) kell?",
+  "start": "A DTMF-vevők a kiszolgálók, a tárcsázás a tartási idő. Előbb a forgalom (óra és másodperc: válts azonos időegységre!), aztán a táblázat: döntsd el, melyik forgalom sorát nézd, és abban a legkisebb $N$ kell, amelynél a blokkolás $\\le0{,}2\\,\\%$.",
   "steps": [
    {
     "id": "A",
@@ -6364,7 +6338,7 @@
     "id": "N",
     "prompt": "Legalább hány DTMF-vevő kell?",
     "hints": [
-     "$P_B=0{,}2\\,\\%$: $N=197$-nél $0{,}225\\,\\%$, $N=198$-nál $0{,}189\\,\\%$."
+     "Keresd ki a megfelelő forgalom sorát, és abban az első olyan vevőszámot, amelynél a blokkolás már nem nagyobb $0{,}2\\,\\%$-nál."
     ],
     "answer": {
      "kind": "number",
@@ -6402,7 +6376,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Egy alsó (697–941 Hz) és egy felső (1209–1633 Hz) szinusz összege",
+       "text": "Egy alsó és egy felső frekvenciájú szinusz összege",
        "correct": true
       },
       {
@@ -6435,7 +6409,7 @@
   ],
   "origin": "K 119 · Tankönyv 9. és 10. fejezet, Marosi 2016 mgM",
   "statement": "Egy GSM-előfizetőt felhívnak. A hálózat előre nem tudja, melyik cellában van a hívott készülék.\n\n**Kérdés:** Milyen lépésekben találja meg a hálózat a hívott mobilt?",
-  "start": "A hívó csak a **hívószámot** (MSISDN) ismeri, a hálózatnak viszont egy cellát kell megtalálnia. Haladj a durvától a finom felé:\n\n- melyik adatbázis tudja, melyik **MSC/VLR** alatt van a hívott (hálózati szint);\n- a VLR mit tud ennél pontosabban (**helyterület**, LA);\n- a helyterületen belül hogyan derül ki a pontos **cella** (keresés).\n\nVégül gondold meg, milyen azonosítóval szólítják a mobilt a rádiós szakaszon.",
+  "start": "A hívó csak a **hívószámot** (MSISDN) ismeri, a hálózatnak viszont egy cellát kell megtalálnia. Haladj a durvától a finom felé:\n\n- melyik adatbázis tudja, melyik **MSC/VLR** alatt van a hívott (hálózati szint);\n- melyik adatbázis tudja ennél pontosabban, melyik **helyterületen** (LA) van;\n- a helyterületen belül hogyan derül ki a pontos **cella** (keresés).\n\nVégül gondold meg, milyen azonosítóval szólítják a mobilt a rádiós szakaszon.",
   "steps": [
    {
     "id": "hlr",
@@ -6452,7 +6426,13 @@
       "Home Location Register",
       "honos helyregiszter"
      ],
-     "display": "HLR"
+     "display": "HLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -6499,7 +6479,13 @@
       "Visitor Location Register",
       "látogatói helyregiszter"
      ],
-     "display": "VLR"
+     "display": "VLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -6532,7 +6518,13 @@
       "személyhívás",
       "hívókeresés"
      ],
-     "display": "paging"
+     "display": "paging",
+     "choices": [
+      "handover",
+      "helyfrissítés",
+      "paging",
+      "barangolás"
+     ]
     },
     "mistakes": [
      {
@@ -6589,7 +6581,7 @@
       }
      ]
     },
-    "explain": "A **TMSI** ideiglenes, 32 bites azonosító, a VLR osztja ki és időnként cseréli. A rádiós szakaszon az IMSI helyett ez megy, így a lehallgató nem tudja követni az előfizetőt."
+    "explain": "A **TMSI** ideiglenes, 32 bites azonosító, a VLR osztja ki és időnként cseréli. A rádiós szakaszon az IMSI helyett ez megy, így aki lehallgatja a rádiós szakaszt, nem tudja követni az előfizetőt."
    },
    {
     "id": "sorrend",
@@ -6637,7 +6629,7 @@
   "steps": [
    {
     "id": "submit_ut",
-    "prompt": "SUBMIT: a küldő mobil üzenete mely hálózati elemeken át jut az SMSC-ig? (Sorold fel a mobil és az SMSC közötti elemeket, vesszővel.)",
+    "prompt": "SUBMIT: a küldő mobil üzenete mely hálózati elemeken át jut az SMSC-ig? (három elem)",
     "hints": [
      "Ugyanazon az úton indul, mint egy hívás: rádiós szakasz, bázisállomás-alrendszer, kapcsolóközpont.",
      "Három elem: bázisállomás, vezérlője, kapcsolóközpont."
@@ -6647,34 +6639,27 @@
      "options": [
       {
        "text": "BTS",
-       "correct": true,
-       "accept": [
-        "bts",
-        "BTS",
-        "Base Transceiver Station",
-        "bázisállomás",
-        "adó-vevő állomás"
-       ]
+       "correct": true
       },
       {
        "text": "BSC",
-       "correct": true,
-       "accept": [
-        "bsc",
-        "BSC",
-        "Base Station Controller",
-        "bázisállomás-vezérlő"
-       ]
+       "correct": true
       },
       {
        "text": "MSC",
-       "correct": true,
-       "accept": [
-        "msc",
-        "MSC",
-        "Mobile Switching Centre",
-        "mobilkapcsoló központ"
-       ]
+       "correct": true
+      },
+      {
+       "text": "HLR",
+       "why": "A HLR-t a beküldésnél nem érinti az üzenet; azt az SMSC kérdezi le később, a **kézbesítés** előtt."
+      },
+      {
+       "text": "EIR",
+       "why": "Az EIR csak a készülékek (IMEI) listáit tartja, az üzenet nem megy át rajta."
+      },
+      {
+       "text": "AuC",
+       "why": "Az AuC a hitelesítéshez kell, az üzenet nem megy át rajta."
       }
      ],
      "optional": [
@@ -6689,44 +6674,19 @@
        "options": [
         {
          "text": "BTS",
-         "correct": true,
-         "accept": [
-          "bts",
-          "BTS",
-          "Base Transceiver Station",
-          "bázisállomás",
-          "adó-vevő állomás"
-         ]
+         "correct": true
         },
         {
          "text": "BSC",
-         "correct": true,
-         "accept": [
-          "bsc",
-          "BSC",
-          "Base Station Controller",
-          "bázisállomás-vezérlő"
-         ]
+         "correct": true
         },
         {
          "text": "MSC",
-         "correct": true,
-         "accept": [
-          "msc",
-          "MSC",
-          "Mobile Switching Centre",
-          "mobilkapcsoló központ"
-         ]
+         "correct": true
         },
         {
          "text": "HLR",
-         "correct": true,
-         "accept": [
-          "hlr",
-          "HLR",
-          "Home Location Register",
-          "honos helyregiszter"
-         ]
+         "correct": true
         }
        ]
       },
@@ -6779,7 +6739,13 @@
       "Home Location Register",
       "honos helyregiszter"
      ],
-     "display": "HLR"
+     "display": "HLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "FNR"
+     ]
     },
     "mistakes": [
      {
@@ -6821,7 +6787,13 @@
       "Flexible Number Register",
       "számhordozhatósági adatbázis"
      ],
-     "display": "FNR"
+     "display": "FNR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "FNR"
+     ]
     },
     "mistakes": [
      {
@@ -6896,7 +6868,7 @@
   ],
   "origin": "K 121 · Marosi 2016 mgM_2",
   "statement": "A GSM-hálózat háromféle eljárással követi a mobilok helyét: helyfrissítéssel (location update, LU), hívásátadással (handover, HO) és kereséssel (paging).\n\n**Kérdés:** Mikor használja a hálózat az egyes eljárásokat, és mi történik közben?",
-  "start": "A három eljárást két kérdés választja szét:\n\n- **van-e folyamatban hívás?** Ha igen, cellaváltáskor a hívást át kell adni (HO).\n- **ki kezdeményez?** Hívás nélkül a mobil jelenti be az új helyét (LU), bejövő hívásnál vagy SMS-nél a hálózat keresi a mobilt (paging).\n\nÜgyelj arra, mely adatbázisok frissülnek LU-nál.",
+  "start": "A három eljárást két kérdés választja szét:\n\n- **van-e folyamatban hívás**, amikor a mobil cellát vált?\n- **ki kezdeményez**, a mobil vagy a hálózat?\n\nÜgyelj arra, mely adatbázisok frissülnek LU-nál.",
   "steps": [
    {
     "id": "lu_mikor",
@@ -6941,7 +6913,13 @@
       "Visitor Location Register",
       "látogatói helyregiszter"
      ],
-     "display": "VLR"
+     "display": "VLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -6975,7 +6953,13 @@
       "átadás",
       "handoff"
      ],
-     "display": "handover"
+     "display": "handover",
+     "choices": [
+      "handover",
+      "helyfrissítés",
+      "paging",
+      "barangolás"
+     ]
     },
     "mistakes": [
      {
@@ -7017,7 +7001,13 @@
       "keresés",
       "személyhívás"
      ],
-     "display": "paging"
+     "display": "paging",
+     "choices": [
+      "handover",
+      "helyfrissítés",
+      "paging",
+      "barangolás"
+     ]
     },
     "mistakes": [
      {
@@ -7048,7 +7038,7 @@
   ],
   "origin": "K 122 · összefoglaló 01 §11 (VoIP)",
   "statement": "Egy VoIP-hívást SIP protokollal építenek fel.\n\n**Kérdés:** Milyen SIP-üzenetek mennek a hívó és a hívott között, mire a beszéd megindul?",
-  "start": "Kövesd egy hagyományos telefonhívás menetét, és mindegyik eseményhez keresd meg a SIP-üzenetet:\n\n- a hívó **meghívja** a hívottat (és közli, milyen kodekkel, hova kéri a hangot);\n- a hívott jelzi, hogy megkapta, hogy **cseng**, majd hogy **felvette**;\n- a hívó **nyugtáz**, és indul a beszéd.\n\nA végén gondold meg, miért UDP-n megy a hang.",
+  "start": "Kövesd egy hagyományos telefonhívás menetét, és mindegyik eseményhez keresd meg a SIP-üzenetet:\n\n- a hívó **meghívja** a hívottat;\n- a hívott jelzi, hogy megkapta, hogy **cseng**, majd hogy **felvette**;\n- a hívó **nyugtáz**, és indul a beszéd.\n\nA végén gondold meg, miért UDP-n megy a hang.",
   "steps": [
    {
     "id": "invite",
@@ -7062,7 +7052,13 @@
       "INVITE",
       "invite üzenet"
      ],
-     "display": "INVITE"
+     "display": "INVITE",
+     "choices": [
+      "INVITE",
+      "ACK",
+      "BYE",
+      "REGISTER"
+     ]
     },
     "mistakes": [
      {
@@ -7076,7 +7072,7 @@
       "msg": "A REGISTER-rel a készülék a regisztrátornál jelenti be az elérhetőségét, nem hívást kezdeményez. A hívás az **INVITE**-tal indul."
      }
     ],
-    "explain": "Az **INVITE** indítja a hívást. Benne utazik az SDP-leírás: milyen kodekeket ismer a hívó, és melyik IP-címre, portra kéri a hangot."
+    "explain": "Az **INVITE** indítja a hívást. Benne utazik egy SDP-leírás is."
    },
    {
     "id": "sdp",
@@ -7105,11 +7101,11 @@
       }
      ]
     },
-    "explain": "Az **SDP** a médiafolyamot írja le: kodek, IP-cím, port. A hívott a válaszában (200 OK) a saját SDP-jét küldi, így egyeztetik a paramétereket."
+    "explain": "Az **SDP** a médiafolyamot írja le: kodek, IP-cím, port. A hívott a 200 OK üzenetben a saját SDP-jét küldi, így egyeztetik a paramétereket."
    },
    {
     "id": "ringing",
-    "prompt": "Melyik válasz jelzi, hogy a hívott készülék **cseng**? (kód és név)",
+    "prompt": "Melyik válasz jelzi, hogy a hívott készülék **cseng**?",
     "hints": [
      "1xx: tájékoztató válasz. A 100-as azt jelzi, hogy a kérés megérkezett; a csengés a következő."
     ],
@@ -7120,7 +7116,13 @@
       "180",
       "Ringing"
      ],
-     "display": "180 Ringing"
+     "display": "180 Ringing",
+     "choices": [
+      "100 Trying",
+      "180 Ringing",
+      "200 OK",
+      "486 Busy Here"
+     ]
     },
     "mistakes": [
      {
@@ -7161,7 +7163,13 @@
      "accept": [
       "ACK"
      ],
-     "display": "ACK"
+     "display": "ACK",
+     "choices": [
+      "INVITE",
+      "ACK",
+      "BYE",
+      "REGISTER"
+     ]
     },
     "mistakes": [
      {
@@ -7223,7 +7231,7 @@
   "steps": [
    {
     "id": "egy_szakasz",
-    "prompt": "Mekkora a késleltetés **egy** rádiós szakaszon ($t_\\text{keret}+t_\\text{kód}+8\\,T_\\text{TDMA}$)?",
+    "prompt": "Mekkora a késleltetés **egy** rádiós szakaszon?",
     "hints": [
      "Három tag: a beszédkeret kivárása, a kódolás, és az átlapolás miatti 8 TDMA-keret.",
      "$20+1+8\\cdot4{,}615$ ms"
@@ -7410,7 +7418,13 @@
       "Home Location Register",
       "honos helyregiszter"
      ],
-     "display": "HLR"
+     "display": "HLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -7443,7 +7457,13 @@
       "Visitor Location Register",
       "látogatói helyregiszter"
      ],
-     "display": "VLR"
+     "display": "VLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -7477,7 +7497,13 @@
       "Authentication Centre",
       "hitelesítő központ"
      ],
-     "display": "AuC"
+     "display": "AuC",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -7525,7 +7551,13 @@
       "készülékazonosító regiszter",
       "tiltólista"
      ],
-     "display": "EIR"
+     "display": "EIR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -7604,7 +7636,13 @@
       "bázisállomás",
       "adó-vevő állomás"
      ],
-     "display": "BTS"
+     "display": "BTS",
+     "choices": [
+      "BTS",
+      "BSC",
+      "MSC",
+      "GMSC"
+     ]
     },
     "mistakes": [
      {
@@ -7627,7 +7665,7 @@
     "id": "bsc",
     "prompt": "Bázisállomás-vezérlő: több BTS-t irányít, kiosztja a rádiós csatornákat, és intézi a hívásátadás egy részét. Melyik elem?",
     "hints": [
-     "Base Station Controller."
+     "A rövidítés utolsó betűje a „controller” (vezérlő) szóból jön."
     ],
     "answer": {
      "kind": "term",
@@ -7637,7 +7675,13 @@
       "Base Station Controller",
       "bázisállomás-vezérlő"
      ],
-     "display": "BSC"
+     "display": "BSC",
+     "choices": [
+      "BTS",
+      "BSC",
+      "MSC",
+      "GMSC"
+     ]
     },
     "mistakes": [
      {
@@ -7660,7 +7704,7 @@
     "id": "msc",
     "prompt": "Mobil kapcsolóközpont: hívásirányítás és kapcsolás, mellette a VLR. Melyik elem?",
     "hints": [
-     "Mobile Switching Centre."
+     "A rövidítés középső betűje a „switching” (kapcsolás) szóból jön."
     ],
     "answer": {
      "kind": "term",
@@ -7670,7 +7714,13 @@
       "Mobile Switching Centre",
       "mobilkapcsoló központ"
      ],
-     "display": "MSC"
+     "display": "MSC",
+     "choices": [
+      "BTS",
+      "BSC",
+      "MSC",
+      "GMSC"
+     ]
     },
     "mistakes": [
      {
@@ -7705,7 +7755,13 @@
       "kapu MSC",
       "átjáró MSC"
      ],
-     "display": "GMSC"
+     "display": "GMSC",
+     "choices": [
+      "BTS",
+      "BSC",
+      "MSC",
+      "GMSC"
+     ]
     },
     "mistakes": [
      {
@@ -7772,7 +7828,7 @@
     "id": "imsi",
     "prompt": "Az előfizető nemzetközi azonosítója, a SIM-en van; a hálózaton belül ez azonosítja az előfizetést. Melyik?",
     "hints": [
-     "International Mobile Subscriber Identity."
+     "Állandó azonosító, és nem a tárcsázott szám. Az S a „subscriber” (előfizető) szóból jön."
     ],
     "answer": {
      "kind": "term",
@@ -7780,7 +7836,13 @@
       "IMSI",
       "International Mobile Subscriber Identity"
      ],
-     "display": "IMSI"
+     "display": "IMSI",
+     "choices": [
+      "IMSI",
+      "IMEI",
+      "MSISDN",
+      "TMSI"
+     ]
     },
     "mistakes": [
      {
@@ -7810,7 +7872,7 @@
     "id": "imei",
     "prompt": "A készülék gyári azonosítója, az EIR ezt ellenőrzi. Melyik?",
     "hints": [
-     "International Mobile Equipment Identity."
+     "A rövidítésben az E az „equipment” (készülék) szóból jön."
     ],
     "answer": {
      "kind": "term",
@@ -7818,7 +7880,13 @@
       "IMEI",
       "International Mobile Equipment Identity"
      ],
-     "display": "IMEI"
+     "display": "IMEI",
+     "choices": [
+      "IMSI",
+      "IMEI",
+      "MSISDN",
+      "TMSI"
+     ]
     },
     "mistakes": [
      {
@@ -7847,7 +7915,13 @@
       "hívószám",
       "telefonszám"
      ],
-     "display": "MSISDN"
+     "display": "MSISDN",
+     "choices": [
+      "IMSI",
+      "IMEI",
+      "MSISDN",
+      "TMSI"
+     ]
     },
     "mistakes": [
      {
@@ -7875,7 +7949,13 @@
       "TMSI",
       "Temporary Mobile Subscriber Identity"
      ],
-     "display": "TMSI"
+     "display": "TMSI",
+     "choices": [
+      "IMSI",
+      "IMEI",
+      "MSISDN",
+      "TMSI"
+     ]
     },
     "mistakes": [
      {
@@ -7889,7 +7969,7 @@
       "msg": "Az IMSI-t éppen **nem** küldik a rádiós szakaszon, mert állandó, és követhetővé tenné az előfizetőt. Helyette a **TMSI** megy."
      }
     ],
-    "explain": "A **TMSI** ideiglenes, 32 bites azonosító. A rádiós szakaszon ezt küldik az IMSI helyett, hogy a lehallgató ne tudja követni az előfizetőt."
+    "explain": "A **TMSI** ideiglenes, 32 bites azonosító. A rádiós szakaszon ezt küldik az IMSI helyett, hogy lehallgatással ne lehessen követni az előfizetőt."
    },
    {
     "id": "tmsi_ki",
@@ -7905,7 +7985,13 @@
       "Visitor Location Register",
       "látogatói helyregiszter"
      ],
-     "display": "VLR"
+     "display": "VLR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "AuC"
+     ]
     },
     "mistakes": [
      {
@@ -7997,7 +8083,13 @@
       "háttérzaj",
       "CN"
      ],
-     "display": "komfortzaj"
+     "display": "komfortzaj",
+     "choices": [
+      "komfortzaj",
+      "csengetési hang",
+      "csend",
+      "visszhang"
+     ]
     },
     "mistakes": [
      {
@@ -8010,7 +8102,7 @@
        ],
        "display": "csend"
       },
-      "msg": "Teljes csendnél a hallgató azt hinné, megszakadt a vonal. Ezért a vevő **komfortzajt** állít elő."
+      "msg": "Teljes csendnél a másik fél azt hinné, megszakadt a vonal. Ezért a vevő **komfortzajt** állít elő."
      }
     ],
     "explain": "A vevő **komfortzajt** (comfort noise) állít elő, hogy a beszédszünetben se legyen teljes csend, és a vonal ne tűnjön megszakadtnak."
@@ -8019,7 +8111,7 @@
     "id": "fdm",
     "prompt": "FDM: a GSM-sáv vivőkre van osztva. Mekkora sávszélességű egy vivő?",
     "hints": [
-     "A kártyák jelölésében a vivő egy frekvenciapár; egy irányban ennyi a sávja."
+     "GSM 900-ban irányonként $25\\ \\mathrm{MHz}$ a sáv, és $124$ vivő fér el benne."
     ],
     "answer": {
      "kind": "number",
@@ -8037,7 +8129,7 @@
       "msg": "Ez a 200 kHz nyolcada: időrésenként „jutó” sáv. A vivő maga **200 kHz**; a nyolc beszélgetés időben osztozik rajta, nem frekvenciában."
      }
     ],
-    "explain": "FDM: a GSM-sáv **200 kHz**-es vivőkre van osztva (a kártyák jelölésében vivő = 200 kHz-es frekvenciapár)."
+    "explain": "FDM: a GSM-sáv **200 kHz**-es vivőkre van osztva."
    },
    {
     "id": "tdm",
@@ -8084,7 +8176,13 @@
       "Flexible Number Register",
       "számhordozhatósági adatbázis"
      ],
-     "display": "FNR"
+     "display": "FNR",
+     "choices": [
+      "HLR",
+      "VLR",
+      "EIR",
+      "FNR"
+     ]
     },
     "mistakes": [
      {
@@ -8116,11 +8214,11 @@
   ],
   "origin": "K 128 · 5-ösöm 27. oldal (Tankönyv o9.2)",
   "statement": "MS-A az $\\alpha$ hálózat előfizetője és a $\\beta$ hálózatban van. MS-B a $\\beta$ előfizetője és az $\\alpha$ hálózatban van. MS-A felhívja MS-B-t, a beszélgetés végén MS-B bont, később MS-A SMS-t küld MS-B-nek.\n\n**Kérdés:** Melyik EIR ellenőrzi MS-A készülékét, ki értesül elsőként a bontásról, és melyik SMSC kézbesíti az SMS-t?",
-  "start": "Írd fel egy kis táblázatba: MS-A honos hálózata $\\alpha$, de a $\\beta$-ban van; MS-B honos hálózata $\\beta$, de az $\\alpha$-ban van. Utána alkalmazd az ökölszabályt:\n\n- **HLR a hívotté**, **SMSC a küldőé**, **EIR a kiszolgáló hálózaté**;\n- egy eseményről elsőként a kezdeményező mobil **saját BTS**-e értesül.\n\nA választ hálózattal együtt add meg, pl. „EIR β” vagy „EIR_alfa”.",
+  "start": "Írd fel egy kis táblázatba: MS-A honos hálózata $\\alpha$, de a $\\beta$-ban van; MS-B honos hálózata $\\beta$, de az $\\alpha$-ban van. Utána alkalmazd az ökölszabályt:\n\n- **HLR a hívotté**, **SMSC a küldőé**, **EIR a kiszolgáló hálózaté**;\n- egy eseményről elsőként a kezdeményező mobil **saját BTS**-e értesül.",
   "steps": [
    {
     "id": "eir",
-    "prompt": "Melyik EIR ellenőrzi MS-A készülékét? (elem + hálózat)",
+    "prompt": "Melyik EIR ellenőrzi MS-A készülékét?",
     "hints": [
      "A készüléket az a hálózat ellenőrzi, ahol éppen van.",
      "MS-A a $\\beta$ hálózatban van."
@@ -8130,7 +8228,11 @@
      "accept": [
       "EIR_beta"
      ],
-     "display": "EIR beta"
+     "display": "EIR beta",
+     "choices": [
+      "EIR alfa",
+      "EIR beta"
+     ]
     },
     "mistakes": [
      {
@@ -8148,7 +8250,7 @@
    },
    {
     "id": "hlr",
-    "prompt": "A hívás felépítésekor melyik HLR-t kérdezik le MS-B helyéért? (elem + hálózat)",
+    "prompt": "A hívás felépítésekor melyik HLR-t kérdezik le MS-B helyéért?",
     "hints": [
      "HLR a hívotté: a hívott **honos** HLR-je.",
      "MS-B a $\\beta$ előfizetője."
@@ -8158,7 +8260,11 @@
      "accept": [
       "HLR_beta"
      ],
-     "display": "HLR beta"
+     "display": "HLR beta",
+     "choices": [
+      "HLR alfa",
+      "HLR beta"
+     ]
     },
     "mistakes": [
      {
@@ -8176,7 +8282,7 @@
    },
    {
     "id": "bontas",
-    "prompt": "MS-B bont. Melyik elem értesül erről elsőként? (elem + hálózat)",
+    "prompt": "MS-B bont. Melyik elem értesül erről elsőként?",
     "hints": [
      "A bontást kezdeményező mobil közvetlenül csak a saját BTS-ével beszél.",
      "MS-B az $\\alpha$ hálózatban van."
@@ -8186,7 +8292,13 @@
      "accept": [
       "BTS_alfa"
      ],
-     "display": "BTS alfa"
+     "display": "BTS alfa",
+     "choices": [
+      "BTS alfa",
+      "BSC alfa",
+      "MSC alfa",
+      "BTS beta"
+     ]
     },
     "mistakes": [
      {
@@ -8214,7 +8326,7 @@
    },
    {
     "id": "smsc",
-    "prompt": "MS-A SMS-t küld MS-B-nek. Melyik SMSC fogadja és kézbesíti? (elem + hálózat)",
+    "prompt": "MS-A SMS-t küld MS-B-nek. Melyik SMSC fogadja és kézbesíti?",
     "hints": [
      "SMSC a küldőé: a küldő **honos** SMSC-je, akárhol van.",
      "MS-A az $\\alpha$ előfizetője."
@@ -8224,7 +8336,11 @@
      "accept": [
       "SMSC_alfa"
      ],
-     "display": "SMSC alfa"
+     "display": "SMSC alfa",
+     "choices": [
+      "SMSC alfa",
+      "SMSC beta"
+     ]
     },
     "mistakes": [
      {
@@ -8254,11 +8370,11 @@
   ],
   "origin": "K 129 · ALL-IN, Tankönyv 11.6. (IP-média)",
   "statement": "Hang- és képátvitelt akarunk megoldani best effort IP-hálózaton. A beszédet RTP-ben, UDP felett viszik, az IPTV pedig csoportos (multicast) címzést használ.\n\n**Kérdés:** Mi nehezíti a valós idejű médiát IP-n, miért nem jó erre a TCP, és mire való az IGMP?",
-  "start": "A „best effort” azt jelenti: a hálózat igyekszik, de semmit nem garantál. Gondold végig, mi romolhat el egy csomagfolyammal útközben (időzítés, vesztés, sorrend, sávszélesség).\n\nUtána: miért nem segít ezen a TCP újraküldése, mit tesz helyette az RTP, és hogyan jelzi a vevő a routernek, hogy egy multicast csatornát kér.",
+  "start": "A „best effort” azt jelenti: a hálózat igyekszik, de semmit nem garantál. Gondold végig, mi romolhat el egy csomagfolyammal útközben (időzítés, vesztés, sorrend, sávszélesség).\n\nUtána: mi történik TCP-nél egy elveszett csomaggal, mit tesz helyette az RTP, és hogyan jelzi a vevő a routernek, hogy egy multicast csatornát kér.",
   "steps": [
    {
     "id": "gondok",
-    "prompt": "Sorold fel, mi nehezíti a valós idejű médiát best effort IP-hálózaton (négy dolog, vesszővel)!",
+    "prompt": "Mi nehezíti a valós idejű médiát best effort IP-hálózaton? (négy dolog)",
     "hints": [
      "Időzítés, vesztés, sorrend, sávszélesség.",
      "A változó késleltetés angol neve jitter."
@@ -8267,46 +8383,28 @@
      "kind": "multi",
      "options": [
       {
-       "text": "jitter",
-       "correct": true,
-       "accept": [
-        "jitter",
-        "változó késleltetés",
-        "késleltetés-ingadozás",
-        "késleltetésingadozás",
-        "késleltetés"
-       ]
+       "text": "változó késleltetés (jitter)",
+       "correct": true
       },
       {
        "text": "csomagvesztés",
-       "correct": true,
-       "accept": [
-        "csomagvesztés",
-        "vesztés",
-        "packet loss",
-        "csomagvesztes"
-       ]
+       "correct": true
       },
       {
        "text": "sorrendcsere",
-       "correct": true,
-       "accept": [
-        "sorrendcsere",
-        "sorrend csere",
-        "sorrendcsere csomagoknál",
-        "átrendeződés",
-        "reordering"
-       ]
+       "correct": true
       },
       {
        "text": "nincs garantált sávszélesség",
-       "correct": true,
-       "accept": [
-        "nincs garantált sávszélesség",
-        "nincs garantált sáv",
-        "garantálatlan sávszélesség",
-        "sávszélesség"
-       ]
+       "correct": true
+      },
+      {
+       "text": "az IP újraküldései",
+       "why": "Az IP nem küld újra semmit, az a TCP dolga."
+      },
+      {
+       "text": "várakozás a kiosztott időrésre",
+       "why": "Kiosztott időrés a vonalkapcsolt hálózatban van, IP-ben nincs."
       }
      ]
     },
@@ -8343,7 +8441,7 @@
    },
    {
     "id": "rtp",
-    "prompt": "Mit ad az RTP a csomagokhoz, hogy a vevő helyreállíthassa az ütemet és a sorrendet? (két dolog, vesszővel)",
+    "prompt": "Mit ad az RTP a csomagokhoz, hogy a vevő helyreállíthassa az ütemet és a sorrendet? (két dolog)",
     "hints": [
      "Egy az időzítéshez, egy a sorrendhez és a vesztés észleléséhez."
     ],
@@ -8352,23 +8450,19 @@
      "options": [
       {
        "text": "időbélyeg",
-       "correct": true,
-       "accept": [
-        "időbélyeg",
-        "timestamp",
-        "időbélyegző",
-        "időpecsét"
-       ]
+       "correct": true
       },
       {
        "text": "sorszám",
-       "correct": true,
-       "accept": [
-        "sorszám",
-        "sequence number",
-        "sorszámozás",
-        "sorszámot"
-       ]
+       "correct": true
+      },
+      {
+       "text": "sávfoglalás",
+       "why": "Az RTP nem foglal erőforrást, csak a csomagokat jelöli meg."
+      },
+      {
+       "text": "újraküldés",
+       "why": "Az RTP nem küld újra: valós időben a késve érkező csomag már nem használható."
       }
      ],
      "optional": [
@@ -8382,7 +8476,7 @@
     "id": "igmp",
     "prompt": "Melyik protokollal jelzi a vevő a routernek, hogy melyik multicast csoport (pl. IPTV-csatorna) forgalmát kéri?",
     "hints": [
-     "Internet Group Management Protocol."
+     "A rövidítésben a G a „group” (csoport) szóból jön."
     ],
     "answer": {
      "kind": "term",
@@ -8390,7 +8484,13 @@
       "IGMP",
       "Internet Group Management Protocol"
      ],
-     "display": "IGMP"
+     "display": "IGMP",
+     "choices": [
+      "IGMP",
+      "RTP",
+      "SIP",
+      "RSVP"
+     ]
     },
     "mistakes": [
      {
@@ -8465,7 +8565,7 @@
     "id": "fq",
     "prompt": "Hogyan működik a fair queuing?",
     "hints": [
-     "Folyamonként külön sor, és az ütemező …"
+     "Mit tegyen az ütemező, hogy egy nagy forgalmú folyam ne szoríthassa ki a többit?"
     ],
     "answer": {
      "kind": "choice",
@@ -8504,7 +8604,13 @@
       "weighted fair queuing",
       "súlyozott fair queueing"
      ],
-     "display": "WFQ"
+     "display": "WFQ",
+     "choices": [
+      "WFQ",
+      "fair queuing",
+      "szigorú prioritás",
+      "FIFO"
+     ]
     },
     "mistakes": [
      {
@@ -8546,7 +8652,7 @@
   ],
   "origin": "K 131 · ALL-IN, Tankönyv 9.11. (PDH, E1)",
   "statement": "Az európai digitális telefonhálózat első szintje az E1: $2{,}048\\ \\mathrm{Mbit/s}$, $125\\ \\mu\\mathrm{s}$-os keret, $32$ időrés, időrésenként $8$ bit.\n\n**Kérdés:** Hány beszédcsatornát visz az E1, mire való a TS0 és a TS16 időrés, és mekkora egy időrés hossza?",
-  "start": "A keret ritmusát a $8\\ \\mathrm{kHz}$-es mintavétel adja: $125\\ \\mu\\mathrm{s}$-onként minden csatornából egy 8 bites minta érkezik, ez egy keret. Ellenőrzés: $R_b=32\\cdot8\\cdot8000=2{,}048\\ \\mathrm{Mbit/s}$.\n\nA 32 időrésből kettő nem beszédet visz: nézd meg, melyik mire kell. Az időrés hossza a keretidő egyenlő részre osztva. A végén a TS16 jelzéskapacitását oszd szét a csatornák között.",
+  "start": "A keret ritmusát a $8\\ \\mathrm{kHz}$-es mintavétel adja: $125\\ \\mu\\mathrm{s}$-onként minden csatornából egy 8 bites minta érkezik, ez egy keret. Ellenőrzés: $R_b=32\\cdot8\\cdot8000=2{,}048\\ \\mathrm{Mbit/s}$.\n\nA 32 időrésből kettő nem beszédet visz: nézd meg, melyik mire kell. Az időrés hossza a keretidő egyenlő részre osztva. A végén egy csatorna jelzési sebességét számolod ki.",
   "steps": [
    {
     "id": "csatorna",
@@ -8568,7 +8674,7 @@
        "value": 32,
        "unit": ""
       },
-      "msg": "A 32 az összes időrés. A TS0 (szinkron) és a TS16 (jelzés) nem visz beszédet: $32-2=30$."
+      "msg": "A 32 az összes időrés. Kettő közülük szolgálati célú, nem visz beszédet: $32-2=30$."
      },
      {
       "when": {
@@ -8576,7 +8682,7 @@
        "value": 31,
        "unit": ""
       },
-      "msg": "Csak a TS0-t vonod le. A TS16 is foglalt (jelzés): $32-2=30$."
+      "msg": "Csak egy időrést vontál le. Kettő is szolgálati célú: $32-2=30$."
      }
     ],
     "explain": "**Képlet:** $N_b=N_i-2$\n\n**Behelyettesítés:** $N_i\\mapsto32$\n\n**Számolva:** $N_b=30$ csatorna. A TS0 és a TS16 szolgálati célú, a többi 30 időrés egy-egy 64 kbit/s-os beszédcsatorna ($8\\ \\mathrm{bit}\\cdot8000\\ \\mathrm{Hz}$)."
@@ -8597,7 +8703,12 @@
       "frame sync",
       "keretszinkronizáció"
      ],
-     "display": "keretszinkron"
+     "display": "keretszinkron",
+     "choices": [
+      "keretszinkron",
+      "jelzés",
+      "beszéd"
+     ]
     },
     "mistakes": [
      {
@@ -8631,7 +8742,12 @@
       "signaling",
       "jelzések"
      ],
-     "display": "jelzés"
+     "display": "jelzés",
+     "choices": [
+      "keretszinkron",
+      "jelzés",
+      "beszéd"
+     ]
     },
     "mistakes": [
      {

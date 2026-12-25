@@ -77,28 +77,28 @@
    },
    {
     "id": "ortog",
-    "prompt": "b) Mi adódik össze a két tagból az effektív érték számításakor?",
+    "prompt": "b) Miért a két tag teljesítménye adódik össze, és nem az effektív értékük?",
     "hints": [
-     "A két frekvencia ($f_0/2$ és $3f_0/2$) különböző. Mennyi a szorzatuk átlaga egy közös periódusra?"
+     "Emeld négyzetre az összeget. Mi történik a vegyes taggal az átlagoláskor?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A teljesítmények (négyzetes közepek), mert a frekvenciák eltérnek",
+       "text": "Mert a két frekvencia különbözik, így a keresztszorzat átlaga nulla",
        "correct": true
       },
       {
-       "text": "Az effektív értékek, $0{,}707+0{,}707$",
-       "why": "Ez csak azonos frekvenciájú, azonos fázisú jelekre igaz. Különböző frekvenciáknál $\\overline{s^2}$-ben a keresztszorzat átlaga 0, a négyzetes közepek adódnak össze."
+       "text": "Mert mindkét tag kezdőfázisa nulla, így a keresztszorzat pozitív",
+       "why": "A kezdőfázis csak a csúcsértéket befolyásolja. Különböző frekvenciáknál a keresztszorzat átlaga bármilyen fázisnál nulla."
       },
       {
-       "text": "A csúcsértékek, $1+1$, és ezt osztjuk $\\sqrt2$-vel",
-       "why": "A $/\\sqrt2$ csak egyetlen szinuszra érvényes. Két különböző frekvenciájú tag összege nem szinusz."
+       "text": "Mert mindkét tag amplitúdója 1, és az egység négyzete is 1",
+       "why": "Az amplitúdó nem számít: különböző frekvenciáknál tetszőleges $A_1$ és $A_2$ mellett is a teljesítmények adódnak össze."
       },
       {
-       "text": "Semmi: az effektív érték a nagyobb tagé",
-       "why": "Mindkét tag hozzájárul a teljesítményhez; a nagyobbik kiválasztása a csúcsértékes becslések hibája lenne."
+       "text": "Mert a két tag soha nem éri el egyszerre a legnagyobb értékét",
+       "why": "De eléri: $t=0$-ban mindkét koszinusz 1. A négyzet átlagáról a keresztszorzat átlaga dönt, nem a csúcsok helye."
       }
      ]
     },
@@ -232,7 +232,7 @@
        "value": 4.9497,
        "unit": ""
       },
-      "msg": "Ez a $\\sin=\\cos$ (45°-os) pontbeli érték, $7/\\sqrt2$, ezt rontja el a gyűjtemény is. A maximum nem ott van, hanem ahol $\\omega t+\\varphi=90^\\circ$."
+      "msg": "Ez a $\\sin=\\cos$ (45°-os) pontbeli érték, $7/\\sqrt2$. A maximum nem ott van, hanem ahol $\\omega t+\\varphi=90^\\circ$."
      },
      {
       "when": {
@@ -313,7 +313,7 @@
    },
    {
     "id": "c",
-    "prompt": "Mekkora a csúcstényező, $C$? (írhatod `√2` alakban is)",
+    "prompt": "Mekkora a csúcstényező, $C$?",
     "hints": [
      "$x_\\mathrm{eff}=\\sqrt P$, $C=\\hat x/x_\\mathrm{eff}$.",
      "$C=5/\\sqrt{12{,}5}$"
@@ -670,7 +670,7 @@
       },
       {
        "text": "Az A, a B és a C",
-       "why": "A gyűjtemény lapján ez a három van bekarikázva, de mindhárom hamis (5, $\\sqrt2$, $-3$ a helyes érték). Ha a karika a „hamis” jelölése, akkor jó."
+       "why": "Mindhárom hamis: a csúcsérték 5, a csúcstényező $\\sqrt2$, a $t=42/f_0$ időpontban az érték $-3$."
       },
       {
        "text": "Csak a D",
@@ -943,39 +943,32 @@
    },
    {
     "id": "nev",
-    "prompt": "Mi a neve a csúcsérték és az effektív érték hányadosának, $\\hat x/x_\\mathrm{eff}$-nek?",
+    "prompt": "Hogyan számítod egy jel csúcstényezőjét, $C$-t?",
     "hints": [
-     "Angolul crest factor."
+     "Azt mutatja meg, hányszor nagyobb a csúcs annál az értéknél, amely a teljesítményt meghatározza."
     ],
     "answer": {
-     "kind": "term",
-     "accept": [
-      "csucstenyezo",
-      "c",
-      "csúcstényező",
-      "crest factor",
-      "cf",
-      "csúcs tényező"
-     ],
-     "display": "csúcstényező"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "modulacios_melyseg",
-        "m",
-        "modulációs mélység",
-        "mélység",
-        "modulációs fok"
-       ],
-       "display": "modulációs mélység"
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\dfrac{\\hat x}{x_\\mathrm{eff}}$",
+       "correct": true
       },
-      "msg": "A modulációs mélység AM-nél a burkoló ingadozásának mértéke. A $\\hat x/x_\\mathrm{eff}$ a **csúcstényező**."
-     }
-    ],
-    "explain": "Ez a **csúcstényező** ($C$, crest factor). Azt mondja meg, hányszor nagyobb a csúcs az effektív értéknél, vagyis mennyire kell túlméretezni az erősítőt."
+      {
+       "text": "$C=\\dfrac{x_\\mathrm{eff}}{\\hat x}$",
+       "why": "Fordított hányados, ez sosem lenne 1-nél nagyobb."
+      },
+      {
+       "text": "$C=\\dfrac{\\hat x}{P}$",
+       "why": "A nevezőbe az effektív érték kell, vagyis $\\sqrt P$, nem maga a teljesítmény."
+      },
+      {
+       "text": "$C=\\dfrac{x_\\mathrm{eff}}{\\overline{|x|}}$",
+       "why": "Ez a formatényező: az effektív érték és az abszolút középérték hányadosa."
+      }
+     ]
+    },
+    "explain": "A **csúcstényező** (crest factor) a csúcsérték és az effektív érték hányadosa: $C=\\hat x/x_\\mathrm{eff}$, ahol $x_\\mathrm{eff}=\\sqrt P$. Azt mondja meg, mennyire kell túlméretezni az erősítőt az átlagteljesítményhez képest."
    },
    {
     "id": "c_szin",
@@ -1165,7 +1158,7 @@
       "msg": "Ez $2A/(A/\\sqrt2)$: az effektív értéket egyetlen szinuszéval számoltad. Két tag teljesítménye összeadódik, $x_\\mathrm{eff}=A$."
      }
     ],
-    "explain": "**Képlet:** $C=\\dfrac{\\hat x}{x_\\mathrm{eff}}$\n\n**Behelyettesítés:** $\\hat x\\mapsto2$, $x_\\mathrm{eff}\\mapsto1$ (az $A$ amplitúdó egységében: $\\hat x=2A$, $x_\\mathrm{eff}=A$)\n\n**Számolva:** $C=2$\n\nEz az „általában” érvényes válasz, a forrás szavával."
+    "explain": "**Képlet:** $C=\\dfrac{\\hat x}{x_\\mathrm{eff}}$\n\n**Behelyettesítés:** $\\hat x\\mapsto2$, $x_\\mathrm{eff}\\mapsto1$ (az $A$ amplitúdó egységében: $\\hat x=2A$, $x_\\mathrm{eff}=A$)\n\n**Számolva:** $C=2$\n\nEz az általános eset, mert két tetszőleges frekvencia aránya jellemzően irracionális."
    },
    {
     "id": "siny",
@@ -1235,7 +1228,7 @@
    },
    {
     "id": "c_azonos",
-    "prompt": "És ha $f_1=f_2$ (és a két jel nem oltja ki egymást)?",
+    "prompt": "Mekkora a csúcstényező, $C$, ha $f_1=f_2$ (és a két jel nem oltja ki egymást)?",
     "hints": [
      "Azonos frekvencián a két szinusz fazorosan adódik össze: egyetlen szinusz lesz."
     ],
@@ -1276,7 +1269,7 @@
    "ik-teljesitmeny"
   ],
   "origin": "TK 1.7 · Tankönyv 1. fejezet, 7. feladat · 2017-es feladatlap 3. példa, TMIT gyakorlatanyag 0. gyakorlat, 3. példa",
-  "statement": "Határozzuk meg az alábbi két jelnek a csúcstényezőjét!\n\n$$x_1=A\\cos(2\\pi\\cdot5f_0t)+A\\cos(2\\pi\\cdot6f_0t)+A\\cos(2\\pi\\cdot7f_0t)$$\n\n$$x_2=A\\cos(2\\pi\\cdot5f_0t)+A\\sin(2\\pi\\cdot6f_0t)+A\\cos(2\\pi\\cdot7f_0t)$$\n\n(A TMIT gyakorlatanyag változatában 5, 6, 7 helyett 1, 2, 3 áll.)",
+  "statement": "Határozzuk meg az alábbi két jelnek a csúcstényezőjét!\n\n$$x_1=A\\cos(2\\pi\\cdot5f_0t)+A\\cos(2\\pi\\cdot6f_0t)+A\\cos(2\\pi\\cdot7f_0t)$$\n\n$$x_2=A\\cos(2\\pi\\cdot5f_0t)+A\\sin(2\\pi\\cdot6f_0t)+A\\cos(2\\pi\\cdot7f_0t)$$\n\n:::lenyithato Másik változat\nA feladat úgy is előfordul, hogy az 5, 6, 7 szorzók helyett 1, 2, 3 áll.\n:::",
   "start": "A teljesítmény a fázisoktól nem függ, a csúcsérték igen. Ezért:\n\n- Először a **közös** effektív érték (három különböző frekvencia, a teljesítmények összeadódnak).\n- $x_1$: nézd meg a $t=0$ pillanatot.\n- $x_2$: a két szélső tagot alakítsd szorzattá ($\\cos(n-1)y+\\cos(n+1)y$), így a középső frekvencián egy koszinusz és egy szinusz marad. Ezeket $\\sqrt{a^2+b^2}$-tel összevonva felső korlátot kapsz a csúcsra.",
   "steps": [
    {
@@ -1441,7 +1434,7 @@
    },
    {
     "id": "pontos",
-    "prompt": "Miért csak felső korlát a $\\sqrt{10/3}$, és melyik változatban jobb a becslés?",
+    "prompt": "Miért csak felső korlát a $\\sqrt{10/3}$, és az $n$ középső szorzó növelésével hogyan változik a becslés pontossága?",
     "hints": [
      "A korláthoz $\\cos y=\\pm1$ és a belső szinusz csúcsa kellene egyszerre. Mennyire gyorsan változik a burkoló a belső rezgéshez képest?"
     ],
@@ -1453,7 +1446,7 @@
        "correct": true
       },
       {
-       "text": "Kerekítési hiba miatt; a két változat egyforma",
+       "text": "Kerekítési hiba miatt; $n$-től független",
        "why": "Nem kerekítés: a burkoló maximuma és a belső rezgés csúcsa nem esik pontosan egy pillanatra. A pontos érték 1,821 (5, 6, 7) és 1,792 (1, 2, 3)."
       },
       {
@@ -1461,8 +1454,8 @@
        "why": "Fordítva: minél nagyobb $n$, annál lassabb a burkoló a belső rezgéshez képest, így annál közelebb kerül a csúcs a korláthoz (1,821 vs 1,792)."
       },
       {
-       "text": "Ez a pontos érték, a táblakép szerint",
-       "why": "A videó táblaképén $C\\approx\\sqrt{10/3}$ áll, de ez felső korlát és közelítés. Pontosan 1,821 (5, 6, 7), illetve 1,792 (1, 2, 3)."
+       "text": "Ez a pontos érték; $n$-től független",
+       "why": "Nem pontos érték: a burkoló maximuma és a belső rezgés csúcsa nem esik egy pillanatra. Pontosan 1,821 (5, 6, 7), illetve 1,792 (1, 2, 3)."
       }
      ]
     },
@@ -1492,7 +1485,7 @@
    "ik-teljesitmeny"
   ],
   "origin": "TK 1.8 · Tankönyv 1. fejezet, 8. feladat · 2017-es feladatlap 4. példa, TMIT gyakorlatanyag 0. gyakorlat megjegyzése",
-  "statement": "Néhány szó a Multi Tone Test Signal (MTTS) jelről: zajszerű, de periodikus mérőjel erősítők, szűrők átviteli tulajdonságainak mérésére.\n\n(A gyakorlatanyag szerint 38 azonos amplitúdójú szinusz összege, $f_i=i\\cdot100$ Hz, a fázisokat szabványos táblázat adja.)",
+  "statement": "Néhány szó a Multi Tone Test Signal (MTTS) jelről: zajszerű, de periodikus mérőjel erősítők, szűrők átviteli tulajdonságainak mérésére.\n\n:::lenyithato A mérőjel adatai\n38 azonos amplitúdójú szinusz összege, $f_i=i\\cdot100$ Hz, ahol $i=1\\ldots38$. A fázisokat szabványos táblázat adja.\n:::",
   "start": "Egyszerre sok frekvencián mérünk: minden kimenő spektrumvonal és a bemenő vonal hányadosa az átvitel egy pontja.\n\n- Sáv és periódus: minden frekvencia a 100 Hz többszöröse. Mi a legmagasabb, és milyen periódussal ismétlődik a jel?\n- Az effektív érték a fázisoktól független ($N$ teljesítmény összege).\n- A csúcs viszont a fázisoktól függ: nézd meg a legrosszabb esetet (csupa koszinusz, $t=0$), aztán azt, mit nyerünk jól választott fázisokkal.",
   "steps": [
    {
@@ -1628,7 +1621,7 @@
        "value": 6.164414002968976,
        "unit": ""
       },
-      "msg": "Ez a kézírásos megoldás hibája: $C=N/\\sqrt N=\\sqrt N$. Amplitúdóval számolva az effektív érték $A\\sqrt{N/2}$, ezért $C=\\sqrt{2N}$."
+      "msg": "Az effektív értéket $A\\sqrt N$-nek vetted, így $C=N/\\sqrt N=\\sqrt N$. Amplitúdóval számolva az effektív érték $A\\sqrt{N/2}$, ezért $C=\\sqrt{2N}$."
      },
      {
       "when": {
@@ -1669,30 +1662,28 @@
    },
    {
     "id": "fazis_fugg",
-    "prompt": "Mely jellemzők **nem** változnak, ha a 38 összetevő fázisát megváltoztatjuk? (vesszővel sorold fel)",
+    "prompt": "Mely jellemzők **nem** változnak, ha a 38 összetevő fázisát megváltoztatjuk?",
     "hints": [
-     "A teljesítmény az amplitúdókból jön; a spektrumvonalak magassága is az amplitúdó."
+     "Válaszd szét, mihez elég ismerni az összetevők amplitúdóját, és mihez kell az is, hogy mikor érik el a csúcsukat."
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
        "text": "teljesítmény",
-       "correct": true,
-       "accept": [
-        "teljesítmény",
-        "átlagteljesítmény",
-        "P"
-       ]
+       "correct": true
       },
       {
        "text": "amplitúdóspektrum",
-       "correct": true,
-       "accept": [
-        "amplitúdóspektrum",
-        "spektrum",
-        "amplitúdók"
-       ]
+       "correct": true
+      },
+      {
+       "text": "csúcstényező",
+       "why": "A csúcstényező éppen hogy fázisfüggő: azonos fázisoknál 8,72, szabványos fázisokkal kb. 3. A fázisok csak a csúcsot befolyásolják."
+      },
+      {
+       "text": "csúcsérték",
+       "why": "A fázisok éppen a csúcsot változtatják: azonos fázisoknál a csúcsok összeadódnak."
       }
      ],
      "optional": [
@@ -1707,17 +1698,11 @@
        "options": [
         {
          "text": "teljesítmény",
-         "correct": true,
-         "accept": [
-          "teljesítmény"
-         ]
+         "correct": true
         },
         {
          "text": "csúcstényező",
-         "correct": true,
-         "accept": [
-          "csúcstényező"
-         ]
+         "correct": true
         }
        ]
       },
@@ -1756,7 +1741,7 @@
     "id": "nev",
     "prompt": "Mi a neve a szűrő $h(t)$ válaszának egy Dirac-impulzusra (ami $H(f)$ inverz Fourier-transzformáltja)?",
     "hints": [
-     "Két neve is van: az egyik a „súly” szóval, a másik az „impulzus” szóval kezdődik."
+     "Az időtartománybeli leírást keresd, nem a frekvenciatartománybelit."
     ],
     "answer": {
      "kind": "term",
@@ -1767,7 +1752,13 @@
       "impulzus válasz",
       "súly függvény"
      ],
-     "display": "súlyfüggvény"
+     "display": "súlyfüggvény",
+     "choices": [
+      "súlyfüggvény",
+      "átviteli függvény",
+      "ugrásválasz",
+      "autokorrelációs függvény"
+     ]
     },
     "mistakes": [
      {
@@ -2047,7 +2038,7 @@
    "ik-teljesitmeny"
   ],
   "origin": "TK 1.10 · Tankönyv 1. fejezet, 10. feladat · TMIT gyakorlatanyag 0. gyakorlat, 4. példa",
-  "statement": "Határozzuk meg az ún. Gauss-impulzus Fourier-transzformáltját!\n\nA forrás definíciója: $x(t)=x_0\\exp\\left(-t^2/2T^2\\right)$.",
+  "statement": "Határozzuk meg az ún. Gauss-impulzus Fourier-transzformáltját!\n\nAz impulzus: $x(t)=x_0\\exp\\left(-t^2/2T^2\\right)$.",
   "start": "Írd fel a Fourier-integrált: $X(f)=\\int x(t)\\,e^{-j2\\pi ft}dt$. A két exponenst vond össze egy közös törtbe.\n\n- A kitevő számlálóját **egészítsd ki teljes négyzetté**; az új változó $u=t+j2\\pi fT^2$.\n- A $t$-től független szorzót emeld ki; a maradék a normális eloszlás integrálja, ennek értéke ismert ($\\sqrt{2\\pi}\\,T$).\n- Végül vezesd be a $B=1/(2\\pi T)$ jelölést: a spektrum ugyanolyan alakú lesz, mint az impulzus.",
   "steps": [
    {
@@ -2127,7 +2118,7 @@
    },
    {
     "id": "x0",
-    "prompt": "Mekkora a spektrum értéke $f=0$-ban, $X(0)$? ($x_0$ és $T$ jelekkel; írhatod `x_0`-ként)",
+    "prompt": "Mekkora a spektrum értéke $f=0$-ban, $X(0)$? (jelek: $x_0$, $T$)",
     "hints": [
      "$X(f)=x_0\\sqrt{2\\pi}\\,T\\,e^{-(2\\pi T)^2f^2/2}$",
      "$f=0$-ban az exponenciális 1."
@@ -2214,41 +2205,6 @@
     "explain": "$B=\\dfrac{1}{2\\pi T}$, és ezzel $X(f)=\\dfrac{x_0}{\\sqrt{2\\pi}\\,B}\\,e^{-f^2/2B^2}$. A spektrum is Gauss-alakú."
    },
    {
-    "id": "alak",
-    "prompt": "Milyen alakú tehát a Gauss-impulzus spektruma?",
-    "hints": [
-     "Ugyanolyan $e^{-(\\cdot)^2/2(\\cdot)^2}$ alakú, mint maga az impulzus."
-    ],
-    "answer": {
-     "kind": "term",
-     "accept": [
-      "Gauss",
-      "Gauss-görbe",
-      "Gauss-alakú",
-      "harang",
-      "haranggörbe",
-      "Gauss-impulzus",
-      "normális eloszlás"
-     ],
-     "display": "Gauss"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "sinc",
-        "sin x/x",
-        "sinx/x"
-       ],
-       "display": "sinc"
-      },
-      "msg": "A $\\sin x/x$ a négyszögimpulzus spektruma. A Gauss-impulzusé szintén **Gauss-görbe** (harang)."
-     }
-    ],
-    "explain": "A spektrum is **Gauss-görbe** (harang): a Gauss-függvény Fourier-transzformáltja Gauss-függvény."
-   },
-   {
     "id": "arany",
     "prompt": "A szélességi paraméternél ($t=T$, illetve $f=B$) hányad része a görbe a csúcsának?",
     "hints": [
@@ -2322,7 +2278,7 @@
    "ik-teljesitmeny"
   ],
   "origin": "TK 1.11 · Tankönyv 1. fejezet, 11. feladat · TMIT gyakorlatanyag 0. gyakorlat, 5. példa",
-  "statement": "Gauss-impulzust Gauss-aluláteresztővel szűrünk. Vizsgáljuk meg a szűrés eredményét!",
+  "statement": "Gauss-impulzust Gauss-aluláteresztővel szűrünk. Vizsgáljuk meg a szűrés eredményét!\n\n:::lenyithato Jelölések\n- A bemenő impulzus $x(t)=x_0e^{-t^2/2T^2}$, spektrumának sávparamétere $B=1/(2\\pi T)$.\n- A szűrő átvitele $H(f)=e^{-f^2/2B_H^2}$, súlyfüggvényének szélessége $T_H=1/(2\\pi B_H)$.\n- A kimenő impulzus sávparamétere $B_e$, szélessége $T_e$.\n:::",
   "start": "Szűrésnél a frekvenciatartományban a spektrumok **szorzódnak**. Az impulzus spektruma az előző feladatból: $X=\\frac{x_0}{\\sqrt{2\\pi}B}e^{-f^2/2B^2}$; a szűrő $H(f)=e^{-f^2/2B_H^2}$.\n\n- Két Gauss-görbe szorzata is Gauss-görbe: a kitevők összeadódnak. Ebből jön az eredő sávparaméter, $B_e$.\n- Visszatranszformálva ugyanazt a transzformáltpárt használod: a kimenet is Gauss-impulzus, szélesebb és alacsonyabb.",
   "steps": [
    {
@@ -2356,7 +2312,7 @@
    },
    {
     "id": "Be",
-    "prompt": "Írd fel az eredő sávparamétert, $B_e$-t $B$-vel és $B_H$-val! (írhatod `B_H`-ként)",
+    "prompt": "Írd fel az eredő sávparamétert, $B_e$-t $B$-vel és $B_H$-val!",
     "hints": [
      "A zárójelet $1/B_e^2$-tel jelöljük: $1/B_e^2=1/B^2+1/B_H^2$."
     ],
@@ -2414,7 +2370,7 @@
    },
    {
     "id": "Be_szam",
-    "prompt": "Számpélda (gyakorló kiegészítés, a tankönyvi feladatban nincs szám): $B=3\\ \\mathrm{kHz}$, $B_H=4\\ \\mathrm{kHz}$. Mekkora $B_e$?",
+    "prompt": "Legyen $B=3\\ \\mathrm{kHz}$ és $B_H=4\\ \\mathrm{kHz}$. Mekkora $B_e$?",
     "hints": [
      "$1/B_e^2=1/9+1/16$ (kHz-ben)",
      "$1/B_e^2=25/144$"
@@ -2456,7 +2412,7 @@
    },
    {
     "id": "Te",
-    "prompt": "Az időtartományban hogyan adódik a kimenő impulzus szélessége, $T_e$, a $T$ és $T_H$ szélességekből? (írhatod `T_H`-ként)",
+    "prompt": "Az időtartományban hogyan adódik a kimenő impulzus szélessége, $T_e$, a $T$ és $T_H$ szélességekből?",
     "hints": [
      "$T=1/(2\\pi B)$, $T_e=1/(2\\pi B_e)$; helyettesítsd be $1/B_e^2$ összegét."
     ],
@@ -2597,7 +2553,7 @@
   "steps": [
    {
     "id": "szinusz_eff",
-    "prompt": "Írd fel a szinuszjel effektív értékét a csúcsértékkel! (A $\\hat U$ helyett írj `U`-t.)",
+    "prompt": "Írd fel a szinuszjel effektív értékét a csúcsértékkel!",
     "hints": [
      "A $\\sin^2$ időátlaga $1/2$, ezért $U_\\mathrm{eff}^2=\\hat U^2/2$.",
      "Vonj gyököt: $U_\\mathrm{eff}=\\sqrt{\\hat U^2/2}$."
@@ -2610,6 +2566,9 @@
        0.5,
        10
       ]
+     },
+     "symTex": {
+      "U": "\\hat U"
      }
     },
     "mistakes": [
@@ -2802,11 +2761,11 @@
       "msg": "Ez $(\\overline{x}/\\hat U)^2=(1/2)^2$: az átlag négyzete, nem a négyzet átlaga. Előbb emeld négyzetre, aztán átlagolj."
      }
     ],
-    "explain": "**Képlet:** $U_\\mathrm{eff}^2=\\dfrac1T\\displaystyle\\int_0^T x^2(t)\\,\\mathrm dt$\n\n**Behelyettesítés:** $x(t)\\mapsto\\hat U\\,t/T$: $\\ \\dfrac1T\\displaystyle\\int_0^T\\hat U^2\\frac{t^2}{T^2}\\,\\mathrm dt=\\frac{\\hat U^2}{T^3}\\cdot\\frac{T^3}{3}$\n\n**Számolva:** $U_\\mathrm{eff}^2=\\hat U^2/3$, tehát $U_\\mathrm{eff}=\\hat U/\\sqrt3\\approx0{,}577\\,\\hat U$."
+    "explain": "**Képlet:** $U_\\mathrm{eff}^2=\\dfrac1T\\displaystyle\\int_0^T x^2(t)\\,\\mathrm dt$\n\n**Behelyettesítés:** $x(t)\\mapsto\\hat U\\,t/T$: $\\ \\dfrac1T\\displaystyle\\int_0^T\\hat U^2\\frac{t^2}{T^2}\\,\\mathrm dt=\\frac{\\hat U^2}{T^3}\\cdot\\frac{T^3}{3}$\n\n**Számolva:** $U_\\mathrm{eff}^2=\\hat U^2/3$, a keresett arány $1/3\\approx0{,}333$."
    },
    {
     "id": "ueff",
-    "prompt": "Írd fel $U_\\mathrm{eff}$-et képlettel! (A $\\hat U$ helyett írj `U`-t.)",
+    "prompt": "Írd fel $U_\\mathrm{eff}$-et képlettel!",
     "hints": [
      "Vonj gyököt az előző eredményből."
     ],
@@ -2818,6 +2777,9 @@
        0.5,
        10
       ]
+     },
+     "symTex": {
+      "U": "\\hat U"
      }
     },
     "mistakes": [
@@ -2987,7 +2949,7 @@
     "prompt": "Mekkora a jel átlagteljesítménye $1\\ \\Omega$-on?",
     "hints": [
      "Egy szinusz teljesítménye $1\\ \\Omega$-on $P=A^2/2$.",
-     "$P=5^2/2\\ \\mathrm W$, vagy tagonként $\\frac92+\\frac{16}2$."
+     "$P=5^2/2\\ \\mathrm W$."
     ],
     "answer": {
      "kind": "number",
@@ -3021,7 +2983,7 @@
       "msg": "Ez $(3+4)^2$: az amplitúdókat összeadtad, és az $1/2$ is kimaradt."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{A^2}{2}$ ($1\\ \\Omega$-on)\n\n**Behelyettesítés:** $A\\mapsto5\\ \\mathrm{V}$\n\n**Számolva:** $P=25/2=12{,}5\\ \\mathrm W$.\n\nEllenőrzés tagonként: a $\\sin$ és a $\\cos$ között 90° van, ezért a teljesítmények összeadódnak: $\\frac92+\\frac{16}2=4{,}5+8=12{,}5\\ \\mathrm W$."
+    "explain": "**Képlet:** $P=\\dfrac{A^2}{2}$ ($1\\ \\Omega$-on)\n\n**Behelyettesítés:** $A\\mapsto5\\ \\mathrm{V}$\n\n**Számolva:** $P=25/2=12{,}5\\ \\mathrm W$."
    },
    {
     "id": "miert",

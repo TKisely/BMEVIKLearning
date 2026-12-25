@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as yaml from 'js-yaml'
 import { Course, Exercise, Label, LessonMeta, Formula, TaskList, TIPUS, TIPUS_NAME } from '../src/schema/content'
+import { checkExercise } from '../src/lib/contentRules'
 import { render, plain } from '../src/lib/md'
 import { buildLut, fold, words, type SearchRecord } from '../src/lib/search'
 import { guideNumber, collectSubs, examGroup, normTex, type GTask, type GStep, type GNum } from '../src/lib/guided'
@@ -82,8 +83,10 @@ for (const code of ls(join(CONTENT, 'courses'))) {
         continue
       }
       if (!unitIds.has(p.data.unit)) { (CHECK ? err : warn)(`${f}: ${p.data.id}: ismeretlen unit ${p.data.unit}`); continue }
-      // notes on how the task was edited belong after the solution (summary): they tend to give results away
-      if (/\*\*(Eltérés|Pontosítás|Megjegyzés a forráshoz)/.test(p.data.statement ?? '')) (CHECK ? err : warn)(`${f}: ${p.data.id}: szerkesztési megjegyzés a feladatkiírásban, tedd az összefoglalóba (summary)`)
+      // the measurable part of docs/CONTENT_RULES.md
+      const found = checkExercise(p.data)
+      for (const x of found.errors) (CHECK ? err : warn)(`${f}: ${p.data.id}${x.step ? '/' + x.step : ''}: [${x.rule}] ${x.msg}`)
+      for (const x of found.warnings) warn(`${f}: ${p.data.id}${x.step ? '/' + x.step : ''}: [${x.rule}] ${x.msg}`)
       exercises.push({ ...p.data, code })
     }
   }
@@ -149,28 +152,34 @@ const GEN = join(ROOT, 'src/generated')
 const PUB = join(ROOT, 'public/data')
 for (const d of [GEN, PUB]) { if (existsSync(d)) rmSync(d, { recursive: true }); mkdirSync(d, { recursive: true }) }
 
-// term quick-pick choices: real terms of the same unit
-const isBits = (s: string) => /^[01]{2,}$/.test(s)
-const termPool = new Map<string, string[]>()
-for (const e of exercises)
-  for (const s of e.steps)
-    if (s.answer.kind === 'term') {
-      const d = s.answer.display ?? s.answer.accept[0]
-      if (!isBits(d) && !/^(igen|nem)$/i.test(d) && !/^\d/.test(d)) {
-        const k = e.code + '/' + e.unit
-        const arr = termPool.get(k) ?? termPool.set(k, []).get(k)!
-        if (!arr.includes(d)) arr.push(d)
-      }
-    }
+// term quick-pick choices are written in the content (or yes / no), only their order is mixed here
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)
-function termChoices(d: string, key: string, seed: string): string[] | undefined {
-  if (/^(igen|nem)$/i.test(d)) return ['igen', 'nem']
-  if (isBits(d) || /^\d/.test(d)) return undefined
-  const pool = (termPool.get(key) ?? []).filter((x) => fold(x) !== fold(d))
-  if (pool.length < 2) return undefined
-  const h = hash(seed)
-  const picks = [...pool].sort((a, b) => hash(a + h) - hash(b + h)).slice(0, 3)
-  return [...picks, d].sort((a, b) => hash(a + seed) - hash(b + seed))
+const termChoices = (d: string, a: any, seed: string): string[] | undefined =>
+  /^(igen|nem)$/i.test(d) ? ['igen', 'nem'] : a.choices && [...a.choices].sort((x: string, y: string) => hash(x + seed) - hash(y + seed))
+
+// digits only (code words, matrices, level sequences): own keypad, no phone keyboard
+const digitsOf = (d: string) => { const x = d.replace(/[\s;]/g, ''); return /^[01]{2,}$/.test(x) ? ['0', '1'] : /^[0-4]{5,}$/.test(x) ? [...'01234'].slice(0, Number([...x].sort().pop()) + 1) : undefined }
+// wrong symbols among the formula tiles: other symbols of the same unit
+const formulaVars = new Map<string, Record<string, [number, number]>>()
+for (const e of exercises) for (const s of e.steps) if (s.answer.kind === 'formula')
+  for (const k of [e.code + '/' + e.unit, e.code]) formulaVars.set(k, { ...s.answer.vars, ...formulaVars.get(k) })
+const withDistractors = (a: any, key: string, seed: string): Record<string, [number, number]> => {
+  const by = (x: string, y: string) => hash(x + seed) - hash(y + seed)
+  const other = (k: string) => Object.keys(formulaVars.get(k) ?? {}).filter((v) => !(v in a.vars)).sort(by)
+  const course = key.split('/')[0]
+  const extra = [...new Set([...other(key), ...other(course)])].slice(0, Object.keys(a.vars).length > 3 ? 1 : 2)
+  const all: Record<string, [number, number]> = { ...formulaVars.get(course), ...formulaVars.get(key), ...a.vars }
+  return Object.fromEntries([...Object.keys(a.vars), ...extra].sort(by).map((v) => [v, all[v]]))
+}
+
+// wrong symbols for the number steps: the exercise's own symbols first, then the unit's formula cards
+const unitSymbols = new Map<string, string[]>()
+for (const f of formulas) for (const [t] of f.symbols ?? []) if (/^[^=,\s]{1,18}$/.test(t)) for (const k of [f.code + '/' + f.unit, f.code]) unitSymbols.set(k, [...new Set([...(unitSymbols.get(k) ?? []), normTex(t)])])
+const spareSymbols = (e: any): string[] => {
+  const by = (x: string, y: string) => hash(x + e.id) - hash(y + e.id)
+  const own = Object.keys(e.jelek ?? {}).map(normTex)
+  const used = new Set(own.map((x) => symKey(x)))
+  return [...own, ...(unitSymbols.get(e.code + '/' + e.unit) ?? unitSymbols.get(e.code) ?? []).filter((x) => !used.has(symKey(x))).sort(by).slice(0, 3)]
 }
 
 const renderAnswer = (a: any, key: string, seed: string) => {
@@ -180,8 +189,10 @@ const renderAnswer = (a: any, key: string, seed: string) => {
       return { ...a, options: a.options.map((o: any) => ({ ...o, html: render(o.text, true), why: o.why ? render(o.why, true) : undefined })) }
     case 'term': {
       const d = a.display ?? a.accept[0]
-      return { ...a, display: d, choices: a.choices ?? termChoices(d, key, seed), bits: isBits(d) || undefined }
+      return { ...a, display: d, choices: termChoices(d, a, seed), bits: !!digitsOf(d) || undefined, keys: digitsOf(d) }
     }
+    case 'formula':
+      return { ...a, vars: withDistractors(a, key, seed) }
     case 'self':
       return { ...a, html: render(a.answer) }
     default:
@@ -214,13 +225,19 @@ const withWords = (e: any, s: any, g: GNum): GNum => {
 
 const unitTitle = new Map(courses.flatMap((c) => c.units.map((u) => [c.code + '/' + u.id, u.title] as const)))
 const exIndex: Record<string, [string, string]> = {}
+// options with symbols: their meaning ("Jelölések") belongs to the question, not to the explanation after answering
+const symbolsFirst = (s: any): { prompt: string; explain: string } => {
+  const m = (s.explain ?? '').match(/\n\n\*\*Jelölések:\*\* ([^\n]*)/)
+  if (!m || s.answer.kind !== 'choice' || !s.answer.options.some((o: any) => o.text.includes('$'))) return s
+  return { prompt: `${s.prompt}\n\n:::lenyithato Jelölések\n${m[1]}\n:::`, explain: s.explain.replace(m[0], '') }
+}
 const byUnit = new Map<string, any[]>()
 for (const e of exercises) {
   const key = e.code + '/' + e.unit
   // formula -> substitution tiles before a number answer (Player), same generator as the guided mode
   const guideOf = (s: any) => {
     if (s.answer.kind !== 'number') return undefined
-    const g = withWords(e, s, guideNumber(s, s.explain ?? '', collectSubs(e.steps, e.steps.indexOf(s)), render))
+    const g = withWords(e, s, guideNumber(s, s.explain ?? '', collectSubs(e.steps, e.steps.indexOf(s), spareSymbols(e)), render))
     if (!g.rhs) return undefined
     const { lhs, rel, rhs, vars, ftiles, rhsCalc, vals, units, vtiles, prefill, si, wl, wv, forms, orhs, oslot, ops } = g
     return { lhs, rel, rhs, vars, ftiles, rhsCalc, vals, units, vtiles, prefill, si, wl, wv, forms, orhs, oslot, ops }
@@ -230,11 +247,11 @@ for (const e of exercises) {
     statement: render(e.statement), start: render(e.start), summary: render(e.summary),
     steps: e.steps.map((s, i) => ({
       id: s.id || `s${i + 1}`,
-      prompt: render(s.prompt),
+      prompt: render(symbolsFirst(s).prompt),
       hints: s.hints.map((h) => render(h)),
       answer: renderAnswer(s.answer, key, e.id + s.id),
       mistakes: s.mistakes?.map((m) => ({ when: m.when, msg: render(m.msg, true) })),
-      explain: render(s.explain),
+      explain: render(symbolsFirst(s).explain),
       guide: guideOf(s),
     })),
   }
@@ -260,11 +277,11 @@ for (const e of exercises) {
     const a = s.answer
     const explain = render(s.explain)
     const prompt = render(s.prompt)
-    if (a.kind === 'number') return withWords(e, s, guideNumber(s, s.explain ?? '', collectSubs(e.steps, i), render))
-    if (a.kind === 'choice' || a.kind === 'multi') return { kind: a.kind, prompt, explain, opts: a.options.map((o: any) => ({ html: render(o.text, true), ok: !!o.correct, why: o.why ? render(o.why, true) : undefined })) }
-    if (a.kind === 'term') { const r: any = renderAnswer(a, e.code + '/' + e.unit, e.id + s.id); return { kind: 'term', prompt, explain, accept: a.accept, display: r.display, choices: r.choices } }
+    if (a.kind === 'number') return withWords(e, s, guideNumber(s, s.explain ?? '', collectSubs(e.steps, i, spareSymbols(e)), render))
+    if (a.kind === 'choice' || a.kind === 'multi') return { kind: a.kind, prompt, explain, opts: a.options.map((o: any) => ({ text: o.text, html: render(o.text, true), ok: !!o.correct, why: o.why ? render(o.why, true) : undefined })) }
+    if (a.kind === 'term') { const r: any = renderAnswer(a, e.code + '/' + e.unit, e.id + s.id); return { kind: 'term', prompt, explain, accept: a.accept, display: r.display, choices: r.choices, bits: r.bits, keys: r.keys, cols: a.cols } }
     if (a.kind === 'self') return { kind: 'self', prompt, explain, answer: render(a.answer) }
-    return { kind: 'self', prompt, explain, answer: render(a.tex ? `$$${a.tex}$$` : a.expr ?? '') }
+    return { kind: 'formula', prompt, explain, expr: a.expr, vars: withDistractors(a, e.code + '/' + e.unit, e.id + s.id), symTex: a.symTex, html: a.tex ? render(`$${a.tex}$`, true) : '' }
   })
   const list = guided.get(e.code) ?? guided.set(e.code, []).get(e.code)!
   list.push({ id: e.id, title: e.title, origin: e.origin ?? '', group: examGroup(e.id, e.origin), statement: render(e.statement), tema: e.tema, steps: steps.map((x, k) => ({ ...x, sid: e.steps[k].id })) })

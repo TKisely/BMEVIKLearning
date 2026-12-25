@@ -10,8 +10,8 @@
   ],
   "ev": "2021",
   "origin": "2021/K34 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K34), pontosítva",
-  "statement": "Újdonsült szülők gyakran próbálnak teljes csendet teremteni az újszülött körül, pedig a magzat az anyaméhben is hall. Különböző kutatások szerint az anyaméhben átlagosan kb. $L=85$ dB hangnyomásszint van jelen (a leghangosabb az anya periodikus szívverése).\n\n- a) Mekkora az ennek megfelelő átlagos hangintenzitás? Számoljon a tárgyban használt $L=10\\lg(I/I_0)$ összefüggéssel, $I_0=10^{-12}\\ \\mathrm{W/m^2}$ vonatkoztatási intenzitással (vagyis úgy, mintha a hang levegőben terjedne).\n- b) A szülő komfortzajként a TOOL zenekar „The Pot” című számát játssza le egy hangsugárzón. A hangsugárzót tekintse szabad térben (visszaverődések nélkül) elhelyezett, minden irányba egyformán sugárzó pontforrásnak. A gyermek a hangsugárzótól 10 m-re van, és az „élmény” akkor megszokott neki, ha a helyén a zene átlagos hangnyomásszintje ugyanannyi, mint az anyaméhben (85 dB). Mekkora átlagos hangnyomásszintet mér a mérőmikrofon a hangsugárzótól 1 m-re?\n- c) Ugyanezen a hangsugárzón fehérzajt játszik le. A hangsugárzó frekvenciamenete a hallható tartományban egyenletes, a zaj szintje közepes (jól hallható, de nem bántó). Egy ép hallású felnőtt hallgató a zaj spektrumának mely frekvenciatartományát hallja a leghangosabbnak, és miért? A hallójárat hossza kb. 2,5 cm, a hangsebesség 343 m/s.",
-  "start": "- a) A decibeles definíció megfordítása: $L=10\\lg(I/I_0)$, $I_0=10^{-12}\\ \\mathrm{W/m^2}$.\n- b) Pontforrás szabad térben: az intenzitás $1/r^2$-tel, a hangnyomás $1/r$-rel csökken, ezért a szint $20\\lg(r_2/r_1)$ dB-lel változik. A gyermeknél (10 m) kell 85 dB; a mikrofon közelebb van, ott több lesz.\n- c) A fehérzaj fizikai szintje minden frekvencián azonos, a fül érzékenysége nem: gondolj az azonos hangosságú görbékre (Fletcher és Munson).",
+  "statement": "Újdonsült szülők gyakran próbálnak teljes csendet és nyugalmat teremteni az újszülött körül, azonban érdemes nem elfelejteni, hogy a magzat az anyaméhben is hall. Különböző kutatások szerint az anyaméhben átlagosan kb. 85 dB hangnyomásszint van jelen (leghangosabb az anya periodikus szívverése).\n\n- a) Mekkora a hangintenzitás átlagos értéke az anyaméhben?\n- b) Gondoskodó szülőként ideális körülményeket kíván teremteni újszülött gyermekének, ezért komfortzaj gyanánt a TOOL zenekar „The Pot” c. számát játssza le egy hangsugárzón, hogy egyben a gyermek ízlésbeli nevelésére is sort kerítsen. Mérőmikrofonunkkal hány dB hangnyomásszintet mérünk a hangsugárzótól 1 méter távolságban, amikor a tőle 10 m távolságban lévő gyermek számára megszokott az „élmény” (olyasmi, mint ami az anyaméhben volt)?\n- c) Ugyanezen hangsugárzón fehérzajt szeretne lejátszani. (Legvalószínűbben körülbelül) Mely frekvenciájú hangokat hallja a leghangosabbnak a lejátszott zaj spektrumából? (Miért?)\n\n:::lenyithato Feltevések\n- a) Úgy számolunk, mintha a hang levegőben terjedne. A vonatkoztatási intenzitás $I_0=10^{-12}\\ \\mathrm{W/m^2}$, a hangnyomásszint jele $L$.\n- b) A hangsugárzó szabad térben álló, minden irányba egyformán sugárzó pontforrás. A gyermek helyén a zene átlagos hangnyomásszintje 85 dB.\n- c) A hallgató ép hallású felnőtt, a hangsugárzó frekvenciamenete egyenletes, a zaj szintje közepes.\n:::",
+  "start": "- a) A decibeles definíció megfordítása: $L=10\\lg(I/I_0)$, $I_0=10^{-12}\\ \\mathrm{W/m^2}$.\n- b) Pontforrás szabad térben: a teljesítmény egyre nagyobb gömbfelületen oszlik el. Ebből gondold végig, hogyan változik a szint a távolsággal. A gyermeknél (10 m) kell 85 dB; a mikrofon közelebb van, ott több lesz.\n- c) A fehérzaj fizikai szintje minden frekvencián azonos, a fül érzékenysége nem: gondolj az azonos hangosságú görbékre (Fletcher és Munson).",
   "steps": [
    {
     "id": "I",
@@ -200,7 +200,7 @@
   ],
   "ev": "2021",
   "origin": "2021/K10 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K10), pontosítva",
-  "statement": "Rezsifelügyelőnk legújabb ötlete: a kórházakban világításra fordított energia tekintélyes hányada megtakarítható lenne, ha a (lényegében) fehér fényt szolgáltató fényforrások helyett mindenütt zöld fényű lámpákat használnánk.\n\n- a) Az $Y=0{,}3R+0{,}59G+0{,}11B$ világossági összefüggés alapján ($R$, $G$, $B$ a vörös, zöld és kék összetevő mennyisége, 0 és 1 között) magyarázza meg, miféle fiziológiai alapja van az ötletnek!\n- b) Számítsa ki, hány százalékkal kevesebb villamos teljesítményt venne fel a világítás a zöld lámpákkal, ha a fehér fény az $R=G=B=1$ keverék; a zöld lámpa csak zöld összetevőt sugároz ($R=B=0$), és **ugyanakkora világosságot** ($Y$) kell adnia, mint a fehérnek; és az alapszínek előállításának hatásfoka egyforma (egységnyi $R$, $G$ vagy $B$ ugyanannyi villamos teljesítménybe kerül)!\n- c) Milyen bizonytalansági tényezői vannak ennek a számításnak?",
+  "statement": "Rezsifelügyelőnk legújabb ötlete: a kórházakban világításra fordított energia tekintélyes hányada megtakarítható lenne, ha a (lényegében) fehér fényt szolgáltató fényforrások helyett mindenütt zöld fényű lámpákat használnánk.\n\n- a) Segítsen az ötletgazdának, és az $Y=0{,}3R+0{,}59G+0{,}11B$ összefüggés alapján magyarázza meg az értetlenkedőknek, miféle fiziológiai alapja van az ötletnek.\n- b) Számítsa ki, hány százalék lenne a megtakarítás!\n- c) Miféle bizonytalansági tényezői vannak az efféle számításnak?\n\n:::lenyithato Feltevések\n- $Y$ a világosság, $R$, $G$ és $B$ a vörös, zöld és kék összetevő mennyisége 0 és 1 között.\n- A fehér fény az $R=G=B=1$ keverék. A zöld lámpa csak zöld összetevőt sugároz ($R=B=0$).\n- A zöld lámpának ugyanakkora világosságot ($Y$) kell adnia, mint a fehérnek.\n- Egységnyi $R$, $G$ vagy $B$ előállítása ugyanannyi villamos teljesítménybe kerül.\n:::",
   "start": "Az $Y$ képlet súlyai azt mutatják, mennyi **világosságérzetet** ad egységnyi vörös, zöld és kék. Az a)-hoz azt gondold végig, melyik súly a legnagyobb, és miért.\n\nA b)-hez a feladat három feltételét használd: a zöld lámpa **ugyanakkora világosságot** ($Y=1$) adjon, mint a fehér ($R=G=B=1$), és egységnyi $R$, $G$, $B$ ugyanannyi villamos teljesítménybe kerüljön. Számold ki a fehér teljesítményét, utána azt, mennyi zöld kell ugyanahhoz az $Y$-hoz, végül a kettő arányából a megtakarítást.\n\nA c)-nél azt nézd meg, melyik feltétel mennyire igaz a valóságban.",
   "steps": [
    {
@@ -214,7 +214,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A szem (nappali látás) a zöldre a legérzékenyebb: egységnyi zöld adja a legtöbb világosságot (súlya 0,59).",
+       "text": "A szem a zöldre a legérzékenyebb, ezért ez adja a legtöbb világosságot.",
        "correct": true
       },
       {
@@ -235,11 +235,10 @@
    },
    {
     "id": "b_pf",
-    "prompt": "b) Hány egység a fehér lámpa teljesítménye ($R=G=B=1$, csatornánként egységnyi teljesítmény)? És mennyi a világossága?",
+    "prompt": "b) Hány egység a fehér lámpa teljesítménye ($R=G=B=1$, csatornánként egységnyi teljesítmény)?",
     "hints": [
      "A fehér a három alapszín egyforma keveréke.",
-     "$P_f=R+G+B$",
-     "$P_f=1+1+1$; közben $Y=0{,}3+0{,}59+0{,}11$."
+     "$P_f=R+G+B$"
     ],
     "answer": {
      "kind": "number",
@@ -350,7 +349,7 @@
       },
       {
        "text": "Csak a súlyok kerekítése: több tizedesjeggyel a 43,5 % már pontos érték lenne.",
-       "why": "A kerekítés elhanyagolható. A nagy bizonytalanság a **feltételekből** jön: a hatásfokok nem egyformák, és a súlyok a TV foszforaira vonatkoznak (a tárgy anyagán túli példa: HDTV-súlyokkal 53,4 % jönne ki)."
+       "why": "A kerekítés elhanyagolható. A nagy bizonytalanság a **feltételekből** jön: a hatásfokok nem egyformák, és a súlyok a TV foszforaira vonatkoznak. HDTV-súlyokkal például 53,4 % jönne ki."
       },
       {
        "text": "A hálózati feszültség ingadozása, a lámpák öregedése és a környezet hőmérséklete.",
@@ -362,7 +361,7 @@
       }
      ]
     },
-    "explain": "Bizonytalanságok: (1) egységnyi $R$, $G$, $B$ nem ugyanannyi teljesítménybe kerül; (2) a 0,3/0,59/0,11 a TV-alapszínekre és a referenciafehérre van normálva (a tárgy anyagán túli példa: HDTV-ben $0{,}2126/0{,}7152/0{,}0722$, ezzel 53,4 % jönne ki); (3) az $Y$ és a $V(\\lambda)$ 555 nm-es maximuma nappali látásra érvényes, szürkületben az érzékenység kb. 507 nm-re tolódik (a tárgy anyagán túl), az adaptáció is számít; (4) a világítás csak a fogyasztás része."
+    "explain": "Bizonytalanságok: (1) egységnyi $R$, $G$, $B$ nem ugyanannyi teljesítménybe kerül; (2) a 0,3/0,59/0,11 a TV-alapszínekre és a referenciafehérre van normálva (HDTV-ben például $0{,}2126/0{,}7152/0{,}0722$, ezzel 53,4 % jönne ki); (3) az $Y$ és a $V(\\lambda)$ 555 nm-es maximuma nappali látásra érvényes, szürkületben az érzékenység kb. 507 nm-re tolódik, az adaptáció is számít, (4) a világítás csak a fogyasztás része."
    },
    {
     "id": "c_korhaz",
@@ -374,7 +373,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Egyszínű fényben eltűnnek a színek, pedig a bőr és a vér színe diagnosztikai jel.",
+       "text": "Egyszínű fényben eltűnnek a színek, a bőr és a vér színe is.",
        "correct": true
       },
       {
@@ -412,8 +411,8 @@
   ],
   "ev": "2024",
   "origin": "2024.06.21/2 · 2024.06.21 (2024 tavasz, 3. vizsga), 2. feladat (3 pont); a táblázat értékei a nyomtatott lap ábrájáról pixelenként leolvasva (300 dpi, kb. ±1 dB)",
-  "statement": "Válaszolja meg az alábbi hallással kapcsolatos kérdéseket!\n\n- a) Az izofon-görbék ábráján jelölje be a 300 Hz-es, 20 phon-os és a 6 kHz-es, 60 dB-es szinuszos hangot! Húzzon be segédvonalakat, és mindkét esetben legyen egyértelműen leolvasható a dB, phon és frekvencia értéke!\n- b) Milyen érzetet kelt a 100 Hz frekvenciájú és 28 dB hangnyomásszintű szinuszos hang az azt hallgató emberekben?\n- c) Milyen elfedési jelenségeket ismer? Adjon valós életbeli példát arra, hol és hogyan használják fel ezeket a jelenségeket!\n\n**Az ábra (szövegesen):** 13 feliratozatlan izofon-görbe (0–120 phon, tízesével); függőleges tengely: hangnyomásszint $L_p$ [dB], 0–120; vízszintes: frekvencia [Hz], logaritmikus, 20–10 000. A görbék értékei a vizsgalap ábrájáról leolvasva (kb. ±1 dB pontossággal):\n\n| görbe | 100 Hz | 300 Hz | 1 kHz | 6 kHz |\n|---|---|---|---|---|\n| 0 phon (legalsó) | 35 dB | 14 dB | 0 dB | −1 dB |\n| 20 phon | 49 dB | 29,4 dB | 20 dB | 21 dB |\n| 40 phon | 60 dB | 46 dB | 40 dB | 41 dB |\n| 50 phon | – | – | 50 dB | 50,2 dB |\n| 60 phon | 72 dB | 64 dB | 60 dB | 61,1 dB |\n\nJelölés: $L_p$ = hangnyomásszint [dB] (0 dB = 20 µPa); $L_N$ = hangosságszint [phon] = annak az 1 kHz-es szinuszos hangnak a dB-értéke, amely ugyanolyan hangosnak hallatszik.",
-  "start": "Először azonosítsd a görbéket: 1 kHz-en a phon-érték megegyezik a dB-értékkel, a legalsó görbe a 0 phonos hallásküszöb.\n\nAz a) első pontjánál a 20 phonos görbét kövesd 1 kHz-től 300 Hz-ig, és olvasd le a dB-t. A másodiknál a 6 kHz és 60 dB metszéspontja két görbe közé esik: interpolálj.\n\nA b)-nél vesd össze a 28 dB-t a hallásküszöbbel 100 Hz-en. A c) elmélet: egyidejű és időbeli elfedés, és a veszteséges hangtömörítés.",
+  "statement": "Válaszolja meg az alábbi hallással kapcsolatos kérdéseket!\n\n- a) Az izofon-görbék ábráján jelölje be a 300 Hz-es, 20 phon-os és a 6 kHz-es, 60 dB-es szinuszos hangot! Húzzon be segédvonalakat, és mindkét esetben legyen egyértelműen leolvasható a dB, phon és frekvencia értéke!\n- b) Milyen érzetet kelt a 100 Hz frekvenciájú és 28 dB hangnyomásszintű szinuszos hang az azt hallgató emberekben?\n- c) Milyen elfedési jelenségeket ismer? Adjon valós életbeli példát arra, hol és hogyan használják fel ezeket a jelenségeket!\n\n:::lenyithato Az ábra szövegesen\n13 feliratozatlan izofon-görbe (0–120 phon, tízesével); függőleges tengely: hangnyomásszint $L_p$ [dB], 0–120; vízszintes: frekvencia [Hz], logaritmikus, 20–10 000. A görbék leolvasott értékei (kb. ±1 dB pontossággal):\n\n| görbe | 100 Hz | 300 Hz | 1 kHz | 6 kHz |\n|---|---|---|---|---|\n| 0 phon | 35 dB | 14 dB | 0 dB | −1 dB |\n| 20 phon | 49 dB | 29,4 dB | 20 dB | 21 dB |\n| 40 phon | 60 dB | 46 dB | 40 dB | 41 dB |\n| 50 phon | – | – | 50 dB | 50,2 dB |\n| 60 phon | 72 dB | 64 dB | 60 dB | 61,1 dB |\n\nJelölés: $L_p$ = hangnyomásszint [dB] (0 dB = 20 µPa); $L_N$ = hangosságszint [phon].\n:::",
+  "start": "Először azonosítsd a görbéket: idézd fel a phon definícióját.\n\nAz a) első pontjánál kövesd a 20 phonos görbét 300 Hz-ig, és olvasd le a dB-t. A másodiknál a 6 kHz és 60 dB metszéspontja két görbe közé esik: interpolálj.\n\nA b)-nél vesd össze a 28 dB-t a hallásküszöbbel 100 Hz-en. A c) elmélet: gondold végig, mikor nem hallunk meg egy halk hangot egy hangos miatt, és kinek jó ez.",
   "steps": [
    {
     "id": "phon_def",
@@ -505,7 +504,7 @@
        "value": 55,
        "unit": "phon"
       },
-      "msg": "Ez az ISO 226:2003 szabványos görbéiből jönne ki; a vizsgalap görbéin kb. 59–60 phon. A kiosztott ábrára hivatkozz."
+      "msg": "Ez az ISO 226:2003 szabványos görbéiből jönne ki, a megadott görbéken kb. 59 phon."
      }
     ],
     "explain": "**Képlet:** lineáris interpoláció a két szomszédos görbe között: $L_N\\approx50+10\\cdot\\dfrac{L_p-L_{50}}{L_{60}-L_{50}}$\n\n**Behelyettesítés:** $L_p\\mapsto60\\ \\mathrm{dB}$, $L_{50}\\mapsto50{,}2\\ \\mathrm{dB}$, $L_{60}\\mapsto61{,}1\\ \\mathrm{dB}$\n\n**Számolva:** $L_N\\approx50+10\\cdot\\dfrac{9{,}8}{10{,}9}\\approx59\\ \\mathrm{phon}$\n\nGyakorlatilag a 60 phonos görbén van, kicsit alatta. A leolvasás bizonytalansága miatt 57 és 61 phon között bármi elfogadható."
@@ -540,7 +539,7 @@
       "msg": "Ez a 20 phonos görbe 100 Hz-en. A hallásküszöb a legalsó, 0 phonos görbe: kb. 35 dB."
      }
     ],
-    "explain": "A lap ábráján a 0 phonos görbe 100 Hz-en kb. **35 dB**-nél halad (±1 dB)."
+    "explain": "Az ábrán a 0 phonos görbe 100 Hz-en kb. **35 dB**-nél halad (±1 dB)."
    },
    {
     "id": "erzet",
@@ -561,7 +560,7 @@
       },
       {
        "text": "Alig hallható, kb. 3 phon hangosságú hang",
-       "why": "Ez az ISO 226:2003 görbéin igaz (ott a 100 Hz-es küszöb 26,5 dB). A vizsgalap ábráján a küszöb kb. 35 dB, így a hang nem hallható. A kiosztott ábrára hivatkozz."
+       "why": "Ez az ISO 226:2003 görbéin lenne igaz (ott a 100 Hz-es küszöb 26,5 dB). A megadott ábrán a küszöb kb. 35 dB, így a hang nem hallható."
       },
       {
        "text": "Kellemetlenül hangos, mély búgás",
@@ -573,9 +572,9 @@
    },
    {
     "id": "elfedes",
-    "prompt": "c) Melyik felsorolás tartalmazza a tanult elfedési jelenségeket?",
+    "prompt": "c) Melyik felsorolás tartalmazza az elfedési jelenségeket?",
     "hints": [
-     "Egy egyidejű és két időbeli (a hangos hang előtt és után)."
+     "Gondold végig, hogy a két hangnak egyszerre kell-e szólnia ahhoz, hogy az egyik elfedje a másikat."
     ],
     "answer": {
      "kind": "choice",
@@ -586,7 +585,7 @@
       },
       {
        "text": "frekvenciatartománybeli, térbeli (irány szerinti), fázis szerinti",
-       "why": "Irány és fázis szerinti elfedést nem tanultunk. Az időbeli elfedésnek két fajtája van: a hangos hang **utáni** (utóelfedés) és **előtti** (előelfedés)."
+       "why": "Az elfedést nem az irány és nem a fázis szerint osztályozzuk. Az időbeli elfedésnek két fajtája van: a hangos hang **utáni** (utóelfedés) és **előtti** (előelfedés)."
       },
       {
        "text": "csak egyidejű elfedés: időben nincs elfedés",
@@ -594,7 +593,7 @@
       }
      ]
     },
-    "explain": "**Frekvenciatartománybeli (egyidejű):** erős hang mellett a közeli frekvenciákon (főleg felfelé) megemelkedik a küszöb. **Utóelfedés:** a hangos hang megszűnése után még kb. 100–200 ms-ig magas a küszöb. **Előelfedés:** a hangos hang előtt közvetlenül (kb. 20 ms) érkező halk hang is elvész. (A Dudás-jegyzetben az idők µs-ban állnak; a pszichoakusztikai irodalomban ms.)"
+    "explain": "**Frekvenciatartománybeli (egyidejű):** erős hang mellett a közeli frekvenciákon (főleg felfelé) megemelkedik a küszöb. **Utóelfedés:** a hangos hang megszűnése után még kb. 100–200 ms-ig magas a küszöb. **Előelfedés:** a hangos hang előtt közvetlenül (kb. 20 ms) érkező halk hang is elvész."
    },
    {
     "id": "hasznalat",
@@ -640,8 +639,8 @@
   ],
   "ev": "2024",
   "origin": "2024.06.14/6 · 2024.06.14 (2024 tavasz, 2. vizsga), 6. feladat (3 pont); képlet: a tárgy képletgyűjteménye és a Dudás-jegyzet",
-  "statement": "Válaszolja meg az alábbi „színes” kérdéseket!\n\n- a) Színes monitor egy pixelének megjelenítéséhez a színkülönbségi jelek $R-Y=0{,}055$, illetve $B-Y=-0{,}445$, a világosságjel pedig 74,5%-os ($Y=0{,}745$). Milyen színűnek érzékeljük ezt a képpontot?\n- b) Egy képpontra a $C_R$ és $C_B$ színkülönbségi jelek értéke 0. Milyen színű lehetett ez a képpont? ($C_R=R-Y$, $C_B=B-Y$)\n- c) Mely színeket hívjuk metamer színeknek?\n\nAdott: $Y=0{,}3R+0{,}59G+0{,}11B$, ahol $R$, $G$, $B$ a vörös, zöld és kék összetevő intenzitása 0 (sötét) és 1 (teljes fényerő) között.",
-  "start": "A színkülönbségi jelekből és $Y$-ból közvetlenül megkapod $R$-t és $B$-t (csak hozzá kell adni $Y$-t, előjelhelyesen). A zöldet nem küldik: az $Y$ képletéből fejezd ki.\n\nHa megvan $(R;G;B)$, nézd meg, melyik összetevő erős: a piros és a zöld keveréke sárga, és ha mindhárom jelen van, a szín fakóbb.\n\nA b)-nél gondold végig, mi következik abból, ha mindkét színkülönbségi jel nulla.",
+  "statement": "Válaszolja meg az alábbi „színes” kérdéseket!\n\n- a) Színes monitor egy pixelének megjelenítéséhez a színkülönbségi jelek $R-Y=0{,}055$, illetve $B-Y=-0{,}445$, a világosságjel pedig 74,5%-os ($Y=0{,}745$). Milyen színűnek érzékeljük ezt a képpontot?\n- b) Egy képpontra a $C_R$ és $C_B$ színkülönbségi jelek értéke 0. Milyen színű lehetett ez a képpont? ($C_R=R-Y$, $C_B=B-Y$)\n- c) Mely színeket hívjuk metamer színeknek?\n\n:::lenyithato Képlet\n$Y=0{,}3R+0{,}59G+0{,}11B$, ahol $R$, $G$, $B$ a vörös, zöld és kék összetevő intenzitása 0 (sötét) és 1 (teljes fényerő) között.\n:::",
+  "start": "A színkülönbségi jelekből és $Y$-ból közvetlenül megkapod $R$-t és $B$-t (csak hozzá kell adni $Y$-t, előjelhelyesen). A zöldet nem küldik: az $Y$ képletéből fejezd ki.\n\nHa megvan $(R;G;B)$, nézd meg, melyik összetevő erős és melyik gyenge, és idézd fel az additív színkeverést.\n\nA b)-nél gondold végig, mi következik abból, ha mindkét színkülönbségi jel nulla.",
   "steps": [
    {
     "id": "R",
@@ -766,7 +765,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "világos, kissé fakó (telítetlen) sárga",
+       "text": "fakó sárga",
        "correct": true
       },
       {
@@ -796,15 +795,15 @@
      "kind": "choice",
      "options": [
       {
-       "text": "színtelen szürke (az $Y$-tól függően a feketétől a fehérig)",
+       "text": "szürke, a világossága bármekkora lehet",
        "correct": true
       },
       {
-       "text": "mindig fehér",
+       "text": "fehér, a világossága mindig 1",
        "why": "Az $R=G=B$ feltétel csak azt mondja, hogy színtelen; a világosságot $Y$ adja: $Y=0$ fekete, $Y=1$ fehér, közte szürke."
       },
       {
-       "text": "mindig fekete",
+       "text": "fekete, a világossága mindig 0",
        "why": "A nulla színkülönbségi jel nem nulla fényerőt jelent: $R=G=B=Y$, ami bármilyen szürke lehet."
       },
       {
@@ -865,8 +864,8 @@
   ],
   "ev": "2025",
   "origin": "2025.06.06/7 · 2025.06.06, 7. feladat (3 alpont); a 2026-os 2. vizsga 8. feladata az a)–b) részt szó szerint megismétli (a sárga labda nélkül)",
-  "statement": "A televíziónkon egy sportközvetítést szeretnénk nézni a kedvenc csapatunkkal. A csapatunk tiszta piros szerelésben szokott pályára lépni, az ellenfélről tudjuk, hogy tiszta kékben. Amikor bekapcsoljuk a készüléket, egy hangos csettenő hangot hallunk. Aztán halljuk a riporter hangját, látjuk a képet, de a kép nem színes, hanem fekete-fehér: a játékosokon nem piros és kék mezeket látunk, hanem világosabb és sötétebb szürkéket.\n\n- a) A világosabb vagy a sötétebb mezben játszók a „mieink”? Válaszát indokolja meg!\n- b) A játékvezető a riporter szerint zöld felsőben van, de mi szürkében látjuk. Az ő szürkéje lesz a legvilágosabb, a legsötétebb vagy a kettő közötti? Indokolja!\n- c) Hol helyezkedik el a szürke árnyalatok sorában a sárga labda? Indokolja!\n\nAdott: $Y=0{,}3R+0{,}59G+0{,}11B$ (világosságjel, 0 = fekete, 1 = fehér); tiszta szín: a megfelelő alapszín(ek) 1, a többi 0.",
-  "start": "A fekete-fehér kép csak a világosságjelet ($Y$) mutatja, a színkülönbségi jeleket nem. Egy szín szürkéje annál világosabb, minél nagyobb az $Y$-ja.\n\nTiszta színre az $Y$ egyszerűen az alapszín együtthatója (sárgánál kettőé összeadva). Számold ki mind a négy színre, és állítsd sorba őket.",
+  "statement": "A televíziónkon egy sportközvetítést szeretnénk nézni a kedvenc csapatunkkal. A csapatunk tiszta piros szerelésben szokott pályára lépni, az ellenfélről tudjuk, hogy tiszta kékben. Amikor bekapcsoljuk a készüléket, egy hangos csettenő hangot hallunk. Aztán halljuk a riporter hangját, látjuk a képet, de a kép nem színes, hanem fekete-fehér: a játékosokon nem piros és kék mezeket látunk, hanem világosabb és sötétebb szürkéket.\n\n- a) A világosabb vagy a sötétebb mezben játszók a „mieink”? Válaszát indokolja meg!\n- b) A játékvezető a riporter szerint zöld felsőben van, de mi szürkében látjuk. Az ő szürkéje lesz a legvilágosabb, a legsötétebb vagy a kettő közötti? Indokolja!\n- c) Hol helyezkedik el a szürke árnyalatok sorában a sárga labda? Indokolja!\n\n:::lenyithato Képlet\n$Y=0{,}3R+0{,}59G+0{,}11B$ (világosságjel, 0 = fekete, 1 = fehér); tiszta szín: a megfelelő alapszín(ek) 1, a többi 0.\n:::",
+  "start": "Döntsd el, melyik jelet mutatja a fekete-fehér kép. Egy szín szürkéje annál világosabb, minél nagyobb az $Y$-ja.\n\nTiszta színre az $Y$ egyszerűen az alapszín együtthatója (sárgánál kettőé összeadva). Számold ki mind a négy színre, és állítsd sorba őket.",
   "steps": [
    {
     "id": "mit_mutat",
@@ -915,23 +914,23 @@
       "msg": "A teljes fényerejű piros nem fehér: $Y=0{,}3\\cdot1=0{,}3$."
      }
     ],
-    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto0$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{piros}=0{,}3$\n\nUgyanígy $Y_\\text{kék}=0{,}11$ ⇒ a piros kb. 2,7-szer világosabb."
+    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto0$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{piros}=0{,}3$"
    },
    {
     "id": "a",
     "prompt": "a) A világosabb vagy a sötétebb mezben játszók a mieink (piros)?",
     "hints": [
-     "$Y_\\text{kék}=0{,}11$"
+     "Hasonlítsd össze a piros és a kék súlyát az $Y$ képletében."
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A világosabbak: $Y_\\text{piros}=0{,}3>Y_\\text{kék}=0{,}11$",
+       "text": "A világosabbak, mert a piros világosságjele a nagyobb",
        "correct": true
       },
       {
-       "text": "A sötétebbek: a piros erős szín, ezért sötétebb szürke",
+       "text": "A sötétebbek, mert a kék világosságjele a nagyobb",
        "why": "A szürke világosságát csak $Y$ adja: $0{,}3>0{,}11$, a piros a világosabb."
       },
       {
@@ -946,17 +945,17 @@
     "id": "b",
     "prompt": "b) Hol van a zöld játékvezető szürkéje?",
     "hints": [
-     "$Y_\\text{zöld}=0{,}59$"
+     "Mekkora a zöld súlya az $Y$ képletében a másik kettőhöz képest?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A legvilágosabb: $Y_\\text{zöld}=0{,}59>0{,}3>0{,}11$",
+       "text": "A legvilágosabb",
        "correct": true
       },
       {
-       "text": "A kettő között: a zöld a piros és a kék közé esik",
+       "text": "A kettő között van",
        "why": "A szín „helye” a szivárványban nem számít, csak $Y$: $0{,}59$ nagyobb a piros 0,3-énél is."
       },
       {
@@ -1048,13 +1047,13 @@
   ],
   "origin": "TK 8.1 · Tankönyv 8. fejezet, 1. feladat · 2020.05.26. elővizsga / 2022.05.24. vizsga 3. feladat",
   "statement": "Egy hangsugárzóra 1 W teljesítményű 1 kHz frekvenciájú jelet vezetve tőle egy méter távolságban a hangnyomásszint 93 dB.\n\n- a) Mekkora teljesítményre lenne szükség ahhoz 1 kHz frekvenciájú jel esetén, hogy elérje az emberi fájdalomküszöböt a hangsugárzó által keltett hangnyomásszint? (Ehhez tegyük fel, hogy a hangsugárzó képes maradéktalanul lesugározni a jelet.)\n- b) Ha a mérőmikrofon pozíciójában helyezkednénk el, hány phon hangosságúnak érzékelnénk a hangot az a) esetben?\n- c) Mivel magyarázható, hogy a jel frekvenciáját 100 Hz-re csökkentve (azonos teljesítmény mellett) a hangszórótól 1 méter távolságban 109 dB hangnyomásszint mérhető?",
-  "start": "Azonos frekvencián és azonos helyen a hangnyomásszint a betáplált teljesítménnyel **teljesítményarányként** nő, tehát $10\\lg$ szerint. Először döntsd el, mekkora a fájdalomküszöb (itt 120 dB), és hány dB-lel kell feljebb menni a 93 dB-ről. Ezt a dB-különbséget alakítsd teljesítményaránnyá.\n\n- b) A phon definíciójára épül: 1 kHz-en mit tudunk a phon és a dB kapcsolatáról?\n- c) Gondold végig, hogy a dB fizikai mennyiség, és a hangszóró átvitele nem frekvenciafüggetlen.",
+  "start": "Azonos frekvencián és azonos helyen a hangnyomásszint a betáplált teljesítménytől függ. Először döntsd el, mekkora a fájdalomküszöb (itt 120 dB), és hány dB-lel kell feljebb menni a 93 dB-ről. Ezt a dB-különbséget alakítsd teljesítményaránnyá, és gondold végig, 10 vagy 20 a szorzó.\n\n- b) A phon definíciójára épül: 1 kHz-en mit tudunk a phon és a dB kapcsolatáról?\n- c) A dB fizikai mennyiség. Mi van a betáplált teljesítmény és a mért hangnyomás között?",
   "steps": [
    {
     "id": "delta",
     "prompt": "a) Hány dB-lel kell nőnie a hangnyomásszintnek, hogy a 93 dB-ről elérjük a 120 dB-es fájdalomküszöböt?",
     "hints": [
-     "A fájdalomküszöb kb. 120 dB (egyes források 123 dB-t írnak; itt 120 dB-lel számolj).",
+     "A 120 dB a cél, a 93 dB a kiindulás.",
      "Egyszerű különbség: $120-93$."
     ],
     "answer": {
@@ -1140,7 +1139,7 @@
        "value": 1000,
        "unit": "W"
       },
-      "msg": "Ez 123 dB-es fájdalomküszöbbel jönne ki ($10^3$). A feladatban 120 dB-lel számolunk (a vizsgán a 123 dB-es feltevést is elfogadták, ha le volt írva)."
+      "msg": "Ez 123 dB-es fájdalomküszöbbel jönne ki ($10^3$). A feladatban 120 dB-lel számolunk."
      }
     ],
     "explain": "**Képlet:** $P=P_1\\cdot10^{\\Delta L/10}$\n\n**Behelyettesítés:** $P_1\\mapsto1\\ \\mathrm{W}$, $\\Delta L\\mapsto27\\ \\mathrm{dB}$\n\n**Számolva:** $P=10^{2{,}7}\\ \\mathrm{W}\\approx501\\ \\mathrm{W}\\approx500\\ \\mathrm{W}$\n\nKb. 500 W kellene: a +27 dB ötszázszoros teljesítményt jelent."
@@ -1173,13 +1172,13 @@
     "id": "c",
     "prompt": "c) Miért mérhető 100 Hz-en azonos teljesítménnyel 109 dB (16 dB-lel több)?",
     "hints": [
-     "A dB fizikai mennyiség, nem érzet. Mi változik a frekvenciával a láncban (hangszóró, mikrofon)?"
+     "A dB-t mikrofon méri, nem a fül. Mi van a betáplált teljesítmény és a mért hangnyomás között?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A hangszóró (és a mikrofon) átvitele frekvenciafüggő",
+       "text": "A hangszóró átvitele frekvenciafüggő",
        "correct": true
       },
       {
@@ -1191,7 +1190,7 @@
        "why": "1 m-en a levegő elnyelése elhanyagolható; a 16 dB-es különbség a hangszóró (és a mikrofon) frekvenciafüggő átviteléből jön."
       },
       {
-       "text": "Mert 100 Hz-en a phon és a dB megegyezik",
+       "text": "100 Hz-en a phon és a dB megegyezik",
        "why": "Phon = dB csak 1 kHz-en igaz. Ez ráadásul nem a mért dB-értéket magyarázza."
       }
      ]
@@ -1217,7 +1216,7 @@
    "ik-hang"
   ],
   "origin": "TK 8.2 · Tankönyv 8. fejezet, 2. feladat · TMIT P.7.1, 2014.01.14. vizsga 4. feladat",
-  "statement": "A szinuszjelet előállító függvénygenerátor jelét hangszóróra vezetjük. Az így előállított, éppen hallható 10 kHz-es hang hangnyomásszintje 10 dB (a gyűjtemény másik változatában 15 dB). A generátor frekvenciáját 1 kHz-re csökkentve a mért hangnyomásszint 30 dB, tovább csökkentve 100 Hz-re 0 dB (a generátor amplitúdója közben nem változott).\n\n- a) Mekkora a 10 kHz-es hang hangossága?\n- b) És az 1 kHz-esé?\n- c) És a 100 Hz-esé?\n- d) Miért eltérők a hangnyomásszintek azonos generátoramplitúdó mellett?",
+  "statement": "A szinuszjelet előállító függvénygenerátor jelét hangszóróra vezetjük. Az így előállított, éppen hallható 10 kHz-es hang hangnyomásszintje 10 dB. A generátor frekvenciáját 1 kHz-re csökkentve a mért hangnyomásszint 30 dB, tovább csökkentve 100 Hz-re 0 dB (a generátor amplitúdója közben nem változott).\n\n- a) Mekkora a 10 kHz-es hang hangossága?\n- b) És az 1 kHz-esé?\n- c) És a 100 Hz-esé?\n- d) Miért eltérők a hangnyomásszintek azonos generátoramplitúdó mellett?",
   "start": "Mindhárom hangosság a phon **definíciójából** jön, számolni alig kell.\n\n- a) Mit jelent, hogy egy hang „éppen hallható”? Hány phon a hallásküszöb?\n- b) 1 kHz-en mi a kapcsolat a phon és a dB között?\n- c) Hasonlítsd a 0 dB-t a 100 Hz-es hallásküszöbhöz (kb. 25 dB).\n- d) A dB fizikai mennyiség: mi változik a frekvenciával a generátor és a fül között?",
   "steps": [
    {
@@ -1239,14 +1238,6 @@
        "unit": "phon"
       },
       "msg": "A 10 dB fizikai szint, nem hangosság. Phon = dB csak 1 kHz-en; az **éppen hallható** hang minden frekvencián 0 phon."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 15,
-       "unit": "phon"
-      },
-      "msg": "A 15 dB (a másik változat) is fizikai szint. Az éppen hallható hang definíció szerint 0 phon."
      }
     ],
     "explain": "Az éppen hallható hang hangossága definíció szerint **0 phon**, bármekkora is a dB-ben mért szintje az adott frekvencián."
@@ -1277,45 +1268,28 @@
    },
    {
     "id": "c",
-    "prompt": "c) Hallható-e a 100 Hz-es, 0 dB-es hang? (igen / nem)",
+    "prompt": "c) Mekkora a 100 Hz-es, 0 dB-es hang hangossága?",
     "hints": [
-     "100 Hz-en a hallásküszöb kb. 25 dB.",
-     "Hasonlítsd össze: $0\\ \\mathrm{dB}$ és $25\\ \\mathrm{dB}$."
+     "Hol van a hallásküszöb 100 Hz-en az 1 kHz-es küszöbhöz képest?",
+     "100 Hz-en a hallásküszöb kb. 25 dB."
     ],
     "answer": {
-     "kind": "term",
-     "accept": [
-      "nem",
-      "n",
-      "no",
-      "nincs",
-      "nem alkalmas",
-      "nem lehet",
-      "hamis",
-      "nem létezik"
-     ],
-     "display": "nem"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "igen",
-        "i",
-        "yes",
-        "y",
-        "van",
-        "alkalmas",
-        "lehet",
-        "igaz",
-        "létezik"
-       ],
-       "display": "igen"
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nincs hangossága, mert nem hallható",
+       "correct": true
       },
-      "msg": "A 0 dB az 1 kHz-es küszöb szintje. 100 Hz-en a fül érzéketlenebb, ott a küszöb kb. 25 dB, a 0 dB jóval alatta van."
-     }
-    ],
+      {
+       "text": "0 phon, mert a szintje 0 dB",
+       "why": "A phon és a dB csak 1 kHz-en egyezik. 100 Hz-en a küszöb kb. 25 dB, a 0 dB jóval alatta van."
+      },
+      {
+       "text": "Kb. 25 phon, mert ennyi a küszöb 100 Hz-en",
+       "why": "A 25 a 100 Hz-es hallásküszöb dB-ben. A küszöbön lévő hang 0 phon, ez a hang pedig még a küszöb alatt van."
+      }
+     ]
+    },
     "explain": "$0\\ \\mathrm{dB}<25\\ \\mathrm{dB}$, tehát a hang a küszöb alatt van, **nem hallható**. A hangossága „negatív phon” volna, ezt emberre nem értelmezzük. (A 0 dB a 20 µPa-os referencia-hangnyomás, nem a légköri nyomás.)"
    },
    {
@@ -1328,7 +1302,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A hangszóró (és a mikrofon, a terem) átvitele frekvenciafüggő",
+       "text": "A hangszóró átvitele frekvenciafüggő",
        "correct": true
       },
       {
@@ -1340,7 +1314,7 @@
        "why": "A feladat szerint a generátor amplitúdója nem változott. Az eltérés a hangszórótól és a mérési környezettől jön."
       },
       {
-       "text": "Mert a magas hangnak nagyobb az energiája",
+       "text": "A magas hangnak nagyobb az energiája",
        "why": "Azonos amplitúdójú villamos jel azonos teljesítményt jelent; a hangszóró alakítja más-más hatásfokkal hanggá."
       }
      ]
@@ -1348,7 +1322,7 @@
     "explain": "Ugyanaz a generátorfeszültség a hangszóró frekvenciafüggő átvitele miatt más-más hangnyomást ad. Okozhatja még a mérőmikrofon átvitele, a terjedési csillapítás és a falakról visszavert hang; ezért mérnek süketszobában."
    }
   ],
-  "summary": "| frekvencia | szint | hangosság |\n|---|---|---|\n| 10 kHz | 10 (15) dB, éppen hallható | 0 phon |\n| 1 kHz | 30 dB | 30 phon |\n| 100 Hz | 0 dB (küszöb ≈ 25 dB) | nem hallható |\n\nd) a hangszóró (mikrofon, terem) frekvenciafüggése. **Csapda:** a dB nem phon; phon = dB csak 1 kHz-en."
+  "summary": "| frekvencia | szint | hangosság |\n|---|---|---|\n| 10 kHz | 10 dB, éppen hallható | 0 phon |\n| 1 kHz | 30 dB | 30 phon |\n| 100 Hz | 0 dB (küszöb ≈ 25 dB) | nem hallható |\n\nd) a hangszóró (mikrofon, terem) frekvenciafüggése. **Csapda:** a dB nem phon; phon = dB csak 1 kHz-en."
  },
  {
   "id": "ik-tk08-03",
@@ -1360,7 +1334,7 @@
   ],
   "origin": "TK 8.3 · Tankönyv 8. fejezet, 3. feladat · ALL-IN 136. oldal (hivatalos)",
   "statement": "Phonban mekkora annak az 1 kHz-es szinuszos hangnak a hangossága, amelynek hangnyomása a hallásküszöbhöz tartozó\n\n- a) 1000-szerese,\n- b) 100-szorosa?\n\nHány dB a hangnyomásszintje? Mennyire érezzük hangosnak?",
-  "start": "Nyomásarány van megadva, ezért a hangnyomásszinthez $20\\lg$ kell (a teljesítmény a nyomás négyzetével arányos). A hang 1 kHz-es, így a dB-ben kapott értéket közvetlenül phonra fordíthatod. A végén helyezd el a két értéket egy ismert hangskálán (csendes lakás, iroda…).",
+  "start": "Nyomásarány van megadva. Gondold végig, hogy ehhez $10\\lg$ vagy $20\\lg$ tartozik. A hang 1 kHz-es, így a dB-ben kapott értéket közvetlenül phonra fordíthatod. A végén helyezd el a két értéket egy ismert hangskálán (csendes lakás, iroda…).",
   "steps": [
    {
     "id": "kepl",
@@ -1487,7 +1461,7 @@
     "id": "erzet",
     "prompt": "Mennyire érezzük hangosnak a 60, illetve a 40 phonos hangot?",
     "hints": [
-     "Tájékozódási pontok: suttogás kb. 20–30, csendes lakás kb. 40, beszélgetés, iroda kb. 60, forgalmas utca kb. 80 phon."
+     "Tájékozódási pontok: suttogás kb. 20–30, forgalmas utca kb. 80, fájdalomküszöb kb. 120 phon."
     ],
     "answer": {
      "kind": "choice",
@@ -1533,7 +1507,7 @@
   "steps": [
    {
     "id": "arany",
-    "prompt": "Mekkora a $p_1/p_0$ nyomásarány 120 dB-hez?",
+    "prompt": "Mekkora a keresett $p_1$ hangnyomás és a $p_0$ hallásküszöb aránya, $p_1/p_0$, ha a szint 120 dB?",
     "hints": [
      "Nyomásról van szó: $L=20\\lg(p_1/p_0)$.",
      "$p_1/p_0=10^{120/20}$"
@@ -1566,7 +1540,7 @@
    },
    {
     "id": "p1",
-    "prompt": "Mekkora a hangnyomás, $p_1$? (pascalban, csak a számot írd)",
+    "prompt": "Mekkora a $p_1$ hangnyomás?",
     "hints": [
      "$p_1=10^6\\cdot p_0$",
      "$p_0=20\\ \\mu\\mathrm{Pa}=20\\cdot10^{-6}\\ \\mathrm{Pa}$"
@@ -1595,7 +1569,10 @@
       "msg": "Ez maga a hallásküszöb (20 µPa). Még meg kell szorozni a $10^6$-os aránnyal."
      }
     ],
-    "explain": "**Képlet:** $p_1=p_0\\cdot10^{L/20}$\n\n**Behelyettesítés:** $p_0\\mapsto20\\cdot10^{-6}\\ \\mathrm{Pa}$, $L\\mapsto120\\ \\mathrm{dB}$\n\n**Számolva:** $p_1=20\\cdot10^{-6}\\cdot10^6=20\\ \\mathrm{Pa}$"
+    "explain": "**Képlet:** $p_1=p_0\\cdot10^{L/20}$\n\n**Behelyettesítés:** $p_0\\mapsto20\\cdot10^{-6}\\ \\mathrm{Pa}$, $L\\mapsto120\\ \\mathrm{dB}$\n\n**Számolva:** $p_1=20\\cdot10^{-6}\\cdot10^6=20\\ \\mathrm{Pa}$",
+    "reviewed": [
+     "E2"
+    ]
    },
    {
     "id": "legkor",
@@ -1724,7 +1701,7 @@
       "msg": "Ez $20\\lg1000$. Az intenzitás teljesítmény jellegű, ezért $10\\lg$."
      }
     ],
-    "explain": "**Képlet:** $L=10\\lg(I/I_0)$\n\n**Behelyettesítés:** $I\\mapsto10^{-9}\\ \\mathrm{W/m^2}$, $I_0\\mapsto10^{-12}\\ \\mathrm{W/m^2}$\n\n**Számolva:** $L=10\\lg1000=30\\ \\mathrm{dB}$ → a D igaz, a C hamis."
+    "explain": "**Képlet:** $L=10\\lg(I/I_0)$\n\n**Behelyettesítés:** $I\\mapsto10^{-9}\\ \\mathrm{W/m^2}$, $I_0\\mapsto10^{-12}\\ \\mathrm{W/m^2}$\n\n**Számolva:** $L=10\\lg1000=30\\ \\mathrm{dB}$"
    },
    {
     "id": "phon",
@@ -1736,7 +1713,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Néhány phon, jóval kevesebb 30 phonnál",
+       "text": "Csak néhány phon",
        "correct": true
       },
       {
@@ -1753,7 +1730,7 @@
       }
      ]
     },
-    "explain": "100 Hz-en a küszöb kb. 25 dB, így a 30 dB alig van felette: a hang hangossága **néhány phon** ($L_N\\ll30\\ \\mathrm{phon}$). Tehát A és B is hamis."
+    "explain": "100 Hz-en a küszöb kb. 25 dB, így a 30 dB alig van felette: a hang hangossága **néhány phon** ($L_N\\ll30\\ \\mathrm{phon}$)."
    },
    {
     "id": "valasz",
@@ -1802,7 +1779,7 @@
   ],
   "origin": "TK 8.6 · Tankönyv 8. fejezet, 6. feladat · ALL-IN 133. oldal",
   "statement": "- a) Mit érzékel hangosabbnak egy átlagember: a 400 Hz-es 20 phonos vagy az 1 kHz-es 20 phonos hangot?\n- b) És a 400 Hz-es 20 dB-es vagy az 1 kHz-es 20 dB-es hangot?",
-  "start": "A két alkérdés a phon és a dB különbségére kérdez rá. A phon **érzetet** mér: azonos phon azonos hangosság, frekvenciától függetlenül. A dB **fizikai** mennyiség: azonos dB más frekvencián más hangosság. A b)-hez gondold meg, hol van 400 Hz-en a hallásküszöb (kb. 10 dB).",
+  "start": "A két alkérdés a phon és a dB különbségére kérdez rá. Idézd fel, melyik méri az érzetet, és melyik a fizikai szintet. A b)-hez gondold meg, hol van a hallásküszöb 400 Hz-en.",
   "steps": [
    {
     "id": "a",
@@ -1885,7 +1862,7 @@
       },
       {
        "text": "A 400 Hz-es nem hallható",
-       "why": "400 Hz-en a küszöb kb. 10 dB, a 20 dB fölötte van, tehát hallható (a gyűjtemény indoklása itt téves)."
+       "why": "400 Hz-en a küszöb kb. 10 dB, a 20 dB fölötte van, tehát hallható."
       }
      ]
     },
@@ -1905,7 +1882,7 @@
   ],
   "origin": "TK 8.7 · Tankönyv 8. fejezet, 7. feladat · 2016.01.12. vizsga 6. feladat",
   "statement": "- a) Előadáson elromlik a mikrofon. 2 m-re az előadótól a hangnyomásszint 30 dB. Körülbelül mekkora a hangnyomásszint a terem végében (20 m-re)?\n- b) Milyen tényezők befolyásolják, hogy a hátul ülők hallják-e az előadót?",
-  "start": "Az előadót tekintsd pontforrásnak szabad térben: a teljesítménye gömbfelületen oszlik el, így az intenzitás $1/r^2$-tel csökken. Számold ki, hány dB-lel csökken a szint, ha a távolság tízszeresére nő, és vond le a 2 m-es szintből. A b)-ben gondolj a zárt teremre, a háttérzajra és a hallásküszöbre.",
+  "start": "Az előadót tekintsd pontforrásnak szabad térben: a teljesítménye gömbfelületen oszlik el. Ebből jön, hogyan csökken az intenzitás a távolsággal. Számold ki, hány dB-lel csökken a szint, ha a távolság tízszeresére nő, és vond le a 2 m-es szintből. A b)-ben gondold végig, mi történik a halk hanggal egy valódi, zárt teremben.",
   "steps": [
    {
     "id": "tv",
@@ -1967,7 +1944,10 @@
       "msg": "A százszoros intenzitásarányt még dB-re kell váltani: $10\\lg100=20\\ \\mathrm{dB}$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta L=20\\lg(r_2/r_1)$\n\n**Behelyettesítés:** $r_1\\mapsto2\\ \\mathrm{m}$, $r_2\\mapsto20\\ \\mathrm{m}$\n\n**Számolva:** $\\Delta L=20\\lg10=20\\ \\mathrm{dB}$\n\nTízszeres távolságon 20 dB-lel kisebb a szint."
+    "explain": "**Képlet:** $\\Delta L=20\\lg(r_2/r_1)$\n\n**Behelyettesítés:** $r_1\\mapsto2\\ \\mathrm{m}$, $r_2\\mapsto20\\ \\mathrm{m}$\n\n**Számolva:** $\\Delta L=20\\lg10=20\\ \\mathrm{dB}$\n\nTízszeres távolságon 20 dB-lel kisebb a szint.",
+    "reviewed": [
+     "E2"
+    ]
    },
    {
     "id": "L2",
@@ -1999,13 +1979,13 @@
       "msg": "dB-t nem osztunk a távolságaránnyal: a csökkenést dB-ben **levonjuk**, $30-20$."
      }
     ],
-    "explain": "**Képlet:** $L_2=L_1-20\\lg(r_2/r_1)$\n\n**Behelyettesítés:** $L_1\\mapsto30\\ \\mathrm{dB}$, $\\Delta L\\mapsto20\\ \\mathrm{dB}$\n\n**Számolva:** $L_2=10\\ \\mathrm{dB}$\n\nEz nagyon halk: a beszéd sok összetevője a küszöb alatt lesz."
+    "explain": "**Képlet:** $L_2=L_1-\\Delta L$\n\n**Behelyettesítés:** $L_1\\mapsto30\\ \\mathrm{dB}$, $\\Delta L\\mapsto20\\ \\mathrm{dB}$\n\n**Számolva:** $L_2=10\\ \\mathrm{dB}$\n\nEz nagyon halk: a beszéd sok összetevője a küszöb alatt lesz."
    },
    {
     "id": "b",
     "prompt": "b) Melyik tényező NEM befolyásolja érdemben, hogy hátul hallják-e az előadót?",
     "hints": [
-     "Gondolj a zárt teremre (visszaverődések), a többi hangra a teremben és a fül frekvenciafüggésére."
+     "Nézd meg egyenként: 20 m-en melyiknek van számottevő hatása?"
     ],
     "answer": {
      "kind": "choice",
@@ -2082,7 +2062,7 @@
       "msg": "A zöld színjel 1, de a világosság a súlyozott összeg: $0{,}59\\cdot1$."
      }
     ],
-    "explain": "**Képlet:** $Y_G=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto0$, $G\\mapsto1$, $B\\mapsto0$\n\n**Számolva:** $Y_G=0{,}59$\n\nUgyanígy $Y_R=0{,}3$, $Y_B=0{,}11$. A fekete-fehér képen a zöld sáv a legvilágosabb szürke."
+    "explain": "**Képlet:** $Y_G=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto0$, $G\\mapsto1$, $B\\mapsto0$\n\n**Számolva:** $Y_G=0{,}59$"
    },
    {
     "id": "sotet",
@@ -2203,7 +2183,7 @@
     "id": "legv",
     "prompt": "b) Melyik hármas kelti a legnagyobb világosságérzetet?",
     "hints": [
-     "Számold ki mind a négyre: A) 0,041 B) ? C) 0,070 D) 0,201.",
+     "A D) világossága 0,201. Számold ki ugyanígy a másik hármat is, és vesd össze őket.",
      "B) $0{,}09+0{,}059+0{,}033$"
     ],
     "answer": {
@@ -2494,7 +2474,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "50 félkép/s villog, de csak 25 kép/s sáv kell",
+       "text": "Kevesebb villogás változatlan sávszélességgel",
        "correct": true
       },
       {
@@ -2503,7 +2483,7 @@
       },
       {
        "text": "Fele annyi idő alatt rakható fel a kép",
-       "why": "Ez a gyűjtemény hiányos válasza: nem mondja ki a lényeget, hogy a sávszélesség változatlan, a villogás a fúziós frekvencia fölé kerül."
+       "why": "Egy félkép valóban feleannyi idő alatt kész, de a teljes kép ideje nem változik. A lényeg, hogy a villogás a fúziós frekvencia fölé kerül, a sávszélesség pedig nem nő."
       },
       {
        "text": "Nincs szükség szinkronjelre",
@@ -2615,7 +2595,7 @@
       "msg": "Kivontad $Y$-t: $C_r-Y$. Mivel $C_r=R-Y$, ezért $R=C_r+Y$."
      }
     ],
-    "explain": "**Képlet:** $R=C_r+Y$\n\n**Behelyettesítés:** $C_r\\mapsto0{,}280$, $Y\\mapsto0{,}220$\n\n**Számolva:** $R=0{,}280+0{,}220=0{,}50$. Ugyanígy $B=C_b+Y=-0{,}120+0{,}220=0{,}10$."
+    "explain": "**Képlet:** $R=C_r+Y$\n\n**Behelyettesítés:** $C_r\\mapsto0{,}280$, $Y\\mapsto0{,}220$\n\n**Számolva:** $R=0{,}280+0{,}220=0{,}50$."
    },
    {
     "id": "a_b",
@@ -2817,7 +2797,7 @@
   ],
   "origin": "TK 8.12 · Tankönyv 8. fejezet, 12. feladat · 5-ösöm 22. oldal (gépelt megoldás, javítva)",
   "statement": "Egy TV a DVD-lejátszóval három vezetékpárral ($Y$, $C_b$, $C_r$) van összekötve, $C_b=B-Y$ és $C_r=R-Y$.\n\n- a) Milyen színű lesz a menyasszony hófehér ruhája, ha a $C_b$ és a $C_r$ kábelt felcseréljük?\n- b) Mely színélmények érzéketlenek a cserére?\n- c) Hogyan változik a világosságérzet, ha eredetileg minden pixelre $C_b=+0{,}7$ és $C_r=-0{,}3$ volt?\n- d) Milyen színérzetet kelt a képernyő, ha minden pixele $C_b=+0{,}7$, $C_r=-0{,}3$ és $Y=0{,}3$?\n- e) Hogyan változik az eredetileg paprikavörös képernyő színérzete?",
-  "start": "A csere csak a két színkülönbségi jelet érinti, az $Y$ jó marad. Először nézd meg, mekkora $C_b$ és $C_r$ fehérnél (és általában mikor egyenlők), ez megválaszolja az a)–b)-t. A d)-ben visszaszámolsz: $B=C_b+Y$, $R=C_r+Y$, majd $G$ az $Y$ képletéből. Az e)-ben a tiszta vörös jeleit cseréld fel, és vedd észre, hogy a d) helyzetéhez jutsz.",
+  "start": "Gondold végig, melyik jeleket érinti a csere, és melyiket nem. Először nézd meg, mekkora $C_b$ és $C_r$ fehérnél (és általában mikor egyenlők), ez megválaszolja az a)–b)-t. A d)-ben visszaszámolsz: $B=C_b+Y$, $R=C_r+Y$, majd $G$ az $Y$ képletéből. Az e)-ben a tiszta vörös jeleit cseréld fel.",
   "steps": [
    {
     "id": "a",
@@ -2838,7 +2818,7 @@
       },
       {
        "text": "kék lesz",
-       "why": "Ez a paprikavörössel történik (e). Fehérnél $C_b=C_r=0$, a csere hatástalan."
+       "why": "Kékhez a $C_b$ jelnek nagynak kellene lennie. Fehérnél $C_b=C_r=0$, a csere hatástalan."
       },
       {
        "text": "szürke lesz",
@@ -2925,7 +2905,7 @@
        "value": 0.6,
        "unit": ""
       },
-      "msg": "Ez a gyűjtemény hibája: elhagyta a $C_r$ előjelét. $C_r=-0{,}3$, ezért $R=-0{,}3+0{,}3=0$."
+      "msg": "Elhagytad a $C_r$ előjelét. $C_r=-0{,}3$, ezért $R=-0{,}3+0{,}3=0$."
      }
     ],
     "explain": "**Képlet:** $R=C_r+Y$\n\n**Behelyettesítés:** $C_r\\mapsto-0{,}3$, $Y\\mapsto0{,}3$\n\n**Számolva:** $R=-0{,}3+0{,}3=0$. Hasonlóan $B=C_b+Y=0{,}7+0{,}3=1$."
@@ -2958,7 +2938,7 @@
        "value": 0.017,
        "unit": ""
       },
-      "msg": "$R=0{,}6$-tal számoltál (a gyűjtemény hibája). $R=C_r+Y=0$, így $G=0{,}19/0{,}59$."
+      "msg": "$R=0{,}6$-tal számoltál, pedig a $C_r$ negatív. $R=C_r+Y=0$, így $G=0{,}19/0{,}59$."
      }
     ],
     "explain": "**Képlet:** $G=(Y-0{,}3R-0{,}11B)/0{,}59$\n\n**Behelyettesítés:** $Y\\mapsto0{,}3$, $R\\mapsto0$, $B\\mapsto1$\n\n**Számolva:** $G=0{,}19/0{,}59\\approx0{,}32$"
@@ -2978,7 +2958,7 @@
       },
       {
        "text": "lilás (bíbor)",
-       "why": "Ez a gyűjtemény hibás válasza ($R=0{,}6$-tal). Helyesen $R=0$, tehát nincs benne vörös: kék."
+       "why": "Ehhez vörös is kellene. $R=C_r+Y=-0{,}3+0{,}3=0$, tehát nincs benne vörös."
       },
       {
        "text": "zöld",
@@ -3014,7 +2994,7 @@
       "msg": "Ez a $C_b=B-Y=0-0{,}3$. A $C_r=R-Y=1-0{,}3$."
      }
     ],
-    "explain": "**Képlet:** $C_r=R-Y$\n\n**Behelyettesítés:** $R\\mapsto1$, $Y\\mapsto0{,}3$\n\n**Számolva:** $C_r=1-0{,}3=0{,}7$\n\nA vörösre $Y=0{,}3$ és $C_b=0-0{,}3=-0{,}3$. Csere után $C_b=0{,}7$, $C_r=-0{,}3$: pontosan a d) rész jelei."
+    "explain": "**Képlet:** $C_r=R-Y$\n\n**Behelyettesítés:** $R\\mapsto1$, $Y\\mapsto0{,}3$\n\n**Számolva:** $C_r=1-0{,}3=0{,}7$\n\nA vörösre $Y=0{,}3$ és $C_b=0-0{,}3=-0{,}3$. Csere után $C_b=0{,}7$, $C_r=-0{,}3$."
    },
    {
     "id": "e_szin",
@@ -3064,7 +3044,7 @@
   ],
   "origin": "TK 8.13 · Tankönyv 8. fejezet, 13. feladat · TMIT gyakorlat P.7.2 és videó",
   "statement": "- a) Miért változik meg a hallásélmény, ha egy potencióméterrel lehalkítjuk a rádiót?\n- b) Mennyivel kell csökkenteni a hangnyomásszintet 1 kHz-en, 200, 100 és 30 Hz-en, hogy 80 phonról mindenütt 40 phonra jussunk?\n- c) Hogyan működik a fiziológiai hangerőszabályozás, és mi vele a gond?",
-  "start": "Az egyenlő hangosságú (Fletcher–Munson) görbék **nem párhuzamosak**: mély hangoknál összefutnak, ott kevesebb dB jelent ugyanannyi phont. A potencióméter viszont minden frekvencián ugyanannyi dB-lel csillapít. A b)-ben 1 kHz-en számolhatsz (phon = dB), a többi frekvencián a grafikonról kell leolvasni. Utána számold ki, mennyi kiemelés kell a mélyeken.",
+  "start": "Az egyenlő hangosságú (Fletcher–Munson) görbék alakja a lényeg: hogyan futnak egymáshoz képest mély hangoknál és 1 kHz-en? A potencióméter viszont minden frekvencián ugyanannyi dB-lel csillapít. A b)-ben 1 kHz-en számolhatsz (phon = dB), a többi frekvencián a görbékről kell leolvasni. Utána számold ki, mennyi kiemelés kell a mélyeken.",
   "steps": [
    {
     "id": "a",
@@ -3122,9 +3102,9 @@
    },
    {
     "id": "d100",
-    "prompt": "b) 100 Hz-en a szükséges csillapítás (a videó leolvasása szerint) mekkora a 40 dB-hez képest?",
+    "prompt": "b) Mekkora csillapítás kell 100 Hz-en 80 phonról 40 phonra, az 1 kHz-es 40 dB-hez képest?",
     "hints": [
-     "Mély hangoknál a görbék összefutnak: ott kevesebb dB jelent ugyanannyi phont."
+     "Mélyen sűrűbben vagy ritkábban követik egymást az izofon görbék, mint 1 kHz-en?"
     ],
     "answer": {
      "kind": "choice",
@@ -3201,7 +3181,7 @@
     "id": "c",
     "prompt": "c) Mi a fiziológiai hangerőszabályozó fő gondja?",
     "hints": [
-     "A szabályzó a szabályzó **állásából** következtet a hangosságra. Tudja-e, mekkora a szint a hallgatónál?"
+     "A szabályzó csak a saját **állását** ismeri. Mi kellene még a helyes kiemeléshez?"
     ],
     "answer": {
      "kind": "choice",
@@ -3224,7 +3204,10 @@
       }
      ]
     },
-    "explain": "A szabályzó állásától függően kiemeli a mélyeket (és enyhébben a magasakat), kb. 80 phon felett nem kompenzál. Gond: a szűrő fázishibát okoz, és kalibráció nélkül nem tudja, mekkora a szint a hallgató helyén (nem ismeri a hangsugárzó érzékenységét és a távolságot)."
+    "explain": "A szabályzó állásától függően kiemeli a mélyeket (és enyhébben a magasakat), kb. 80 phon felett nem kompenzál. Gond: a szűrő fázishibát okoz, és kalibráció nélkül nem tudja, mekkora a szint a hallgató helyén (nem ismeri a hangsugárzó érzékenységét és a távolságot).",
+    "reviewed": [
+     "E4"
+    ]
    }
   ],
   "summary": "| $f$ | 1 kHz | 200 Hz | 100 Hz | 30 Hz |\n|---|---|---|---|---|\n| $D$ (80→40 phon) | 40 dB | 28 dB | 20 dB | 10 dB |\n\n30 Hz-en 30 dB (1000-szeres teljesítmény) kiemelés kell. A fiziológiai szabályzó szintfüggő mélykiemelés, de kalibrálni kellene.\n\n**Csapda:** a görbék nem párhuzamosak; teljesítményarányra $10^{E/10}$.",
@@ -3247,8 +3230,8 @@
    "ik-kep"
   ],
   "origin": "TK 8.14 · Tankönyv 8. fejezet, 14. feladat · TMIT gyakorlat P.7.3 és videó",
-  "statement": "- a) Miért nem jellemzi a jel-zaj viszony a hangjel minőségromlását, ha például egy 100 és 300 Hz közötti, illetve egy 1000 Hz körüli (a videóban 5 és 8 kHz közötti) zaj egyaránt 30 dB jel-zaj viszonyt ad?\n- b) Mi a pszofometrikus zajteljesítmény és a pszofometrikus szűrő?\n- c) Milyen szabványos súlyozásokat ismerünk?",
-  "start": "A fül érzékenysége frekvenciafüggő, a zajteljesítmény viszont nem „tudja”, hol van a spektrumban. A pszofometrikus értékelés ezért minden zajösszetevőt a **zavaró hatása szerint** súlyoz, és csak utána összegez. A számpéldában az A súlyozás 100 Hz-en −19,1 dB: a súlyozott zaj ennyivel kisebb, a súlyozott jel-zaj viszony ennyivel nagyobb.",
+  "statement": "- a) Miért nem jellemzi a jel-zaj viszony a hangjel minőségromlását, ha például egy 100 és 300 Hz közötti, illetve egy 1000 Hz körüli zaj egyaránt 30 dB jel-zaj viszonyt ad?\n- b) Mi a pszofometrikus zajteljesítmény és a pszofometrikus szűrő?\n- c) Milyen szabványos súlyozásokat ismerünk?",
+  "start": "A fül érzékenysége frekvenciafüggő. Gondold végig, látszik-e ez a zajteljesítményen. A pszofometrikus értékelés minden zajösszetevőt a **zavaró hatása szerint** súlyoz, és csak utána összegez. A számpéldában az A súlyozás 100 Hz-en −19,1 dB: döntsd el, a jelre, a zajra vagy mindkettőre hat.",
   "steps": [
    {
     "id": "a",
@@ -3264,15 +3247,15 @@
        "correct": true
       },
       {
-       "text": "Mert dB-ben adják meg, nem lineárisan",
+       "text": "dB-ben adják meg, nem lineárisan",
        "why": "A dB csak skála; a baj az, hogy a teljesítmény nem veszi figyelembe a fül frekvenciafüggését."
       },
       {
-       "text": "Mert a mély zaj mindig jobban zavar",
+       "text": "A mély zaj mindig jobban zavar",
        "why": "Fordítva: a 100 Hz körüli zajt alig halljuk, az 1 kHz körülit jól."
       },
       {
-       "text": "Mert a zaj teljesítménye nem mérhető",
+       "text": "A zaj teljesítménye nem mérhető",
        "why": "Mérhető; csak a zavaró hatást nem jellemzi jól."
       }
      ]
@@ -3361,7 +3344,7 @@
     "id": "c",
     "prompt": "c) Melyik párosítás hibás?",
     "hints": [
-     "A: 40 phon; C: 100 phon, laposabb; D: repülőgépzaj; Z: nincs súlyozás; ITU-R 468: véletlen zaj."
+     "Mire utalhat a Z betű (zero)? Vesd össze a párosításával."
     ],
     "answer": {
      "kind": "choice",
@@ -3404,11 +3387,11 @@
   ],
   "origin": "TK 8.15 · Tankönyv 8. fejezet, 15. feladat · TMIT gyakorlat P.7.5 és videó",
   "statement": "Milyen arányban kell a CIE zöld és kék alapszínét összeadni, hogy azonos világosságérzetet keltő, különböző színezetű enciánokat állítsunk elő? Az azonos világosságérzetet keltő efféle keverékek közül melyiknek az előállítása igényli a legkisebb teljesítményt? Mi a domináns hullámhossza annak a színnek, amelynél ez a keverék minimális színtartalmú?",
-  "start": "A világosság lineáris: $Y=0{,}59G+0{,}11B$. Legyen a keverék világossága 1, és ennek $\\alpha$ részét adja a kék, $1-\\alpha$ részét a zöld; ebből $B$ és $G$ kifejezhető. A teljesítmény a két mennyiség összege (egyforma hatásfokú források). A színtartalomhoz a színdiagramon szerkeszts: a keverék a $GB$ szakaszon mozog, és a fehérponttól mért relatív távolság ott a legkisebb, ahol a patkó érintője párhuzamos $GB$-vel.",
+  "start": "A világosság lineáris: $Y=0{,}59G+0{,}11B$. Legyen a keverék világossága 1, és ennek $\\alpha$ részét adja a kék, $1-\\alpha$ részét a zöld; ebből $B$ és $G$ kifejezhető. A teljesítmény a két mennyiség összege (egyforma hatásfokú források). A színtartalomhoz a CIE színdiagramon (a „patkón”) szerkeszts: a keverék a $GB$ szakaszon mozog, és a fehérponttól mért relatív távolság ott a legkisebb, ahol a patkó érintője párhuzamos $GB$-vel.",
   "steps": [
    {
     "id": "b_kepl",
-    "prompt": "Egységnyi világosságnál a kék adja a világosság $\\alpha$ részét. Mennyi kék kell? Írd fel $B$-t (az $\\alpha$-t `alpha`-ként írd)!",
+    "prompt": "Egységnyi világosságnál a kék adja a világosság $\\alpha$ részét. Mennyi kék kell? Írd fel $B$-t!",
     "hints": [
      "A kék világossághoz adott része $0{,}11B$.",
      "$0{,}11B=\\alpha$"
@@ -3476,7 +3459,7 @@
     "id": "minp",
     "prompt": "Melyik $\\alpha$ mellett a legkisebb a teljesítmény ($B+G=1{,}69+7{,}40\\,\\alpha$)?",
     "hints": [
-     "Az összeg $\\alpha$-ban növekvő."
+     "Nő vagy csökken az összeg, ha $\\alpha$ nő?"
     ],
     "answer": {
      "kind": "choice",
@@ -3502,46 +3485,21 @@
     "explain": "$B+G=9{,}09\\alpha+1{,}69(1-\\alpha)=1{,}69+7{,}40\\alpha$, ez $\\alpha=0$-nál minimális: **tiszta zöld**, mert arra a legérzékenyebb a szem."
    },
    {
-    "id": "lambda",
-    "prompt": "Mekkora a minimális színtartalmú keverék domináns hullámhossza (a szerkesztés szerint)?",
-    "hints": [
-     "A $GB$-vel párhuzamos érintő a patkót a zöld tartományban érinti.",
-     "Az érintési pont kb. 500 és 520 nm között van."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 510,
-     "unit": "nm",
-     "tol": 0.03
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 555,
-       "unit": "nm"
-      },
-      "msg": "Az 555 nm a láthatósági függvény maximuma, nem ez a kérdés. Itt grafikus szerkesztés kell: a $GB$-vel párhuzamos érintő érintési pontja."
-     }
-    ],
-    "explain": "A $P$ pont a $GB$ szakaszon jár. Az $EP/ES$ arány ott a legkisebb, ahol a színpatkó érintője párhuzamos $GB$-vel; az érintési pont $\\lambda_d\\approx510\\ \\mathrm{nm}$."
-   },
-   {
     "id": "dom",
     "prompt": "Mit jelent a domináns hullámhossz?",
     "hints": [
-     "Szerkesztés a színdiagramon a fehérpontból ($E$) kiindulva."
+     "Mi a szerepe a fehérpontnak a színdiagramon?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Az $E$-ből $P$-n át húzott egyenes és a patkó metszéspontja",
+       "text": "Ahol a fehérpont és a szín egyenese a patkót metszi",
        "correct": true
       },
       {
        "text": "A keverék legnagyobb energiájú hullámhossza",
-       "why": "Ez a videó téves állítása. A domináns hullámhossz geometriai szerkesztés eredménye a színdiagramon."
+       "why": "Nem a spektrum csúcsa számít. A domináns hullámhossz geometriai szerkesztés eredménye a színdiagramon."
       },
       {
        "text": "A láthatósági függvény maximumának helye",
@@ -3553,7 +3511,36 @@
       }
      ]
     },
-    "explain": "A domináns hullámhossz: az $E$ fehérpontból a $P$ színponton át húzott egyenes a színpatkót ennél a spektrálszínnél metszi. A színtartalom $p=EP/ES$ (FCC alapszínekkel kb. 46 %, CIE RGB-vel kb. 31 %; a forrás 25 %-a téves)."
+    "explain": "A domináns hullámhossz: az $E$ fehérpontból a $P$ színponton át húzott egyenes a színpatkót ennél a spektrálszínnél metszi. A színtartalom $p=EP/ES$ (FCC alapszínekkel kb. 46 %, CIE RGB-vel kb. 31 %)."
+   },
+   {
+    "id": "lambda",
+    "prompt": "Mekkora a minimális színtartalmú keverék domináns hullámhossza?",
+    "hints": [
+     "A zöld ($G$) és kék ($B$) alapszínt összekötő szakasszal párhuzamos érintő a patkót a zöld tartományban érinti."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kb. 510 nm",
+       "correct": true
+      },
+      {
+       "text": "kb. 555 nm",
+       "why": "Ez a láthatósági függvény maximuma. Itt a $GB$ szakasszal párhuzamos érintő érintési pontja kell."
+      },
+      {
+       "text": "kb. 470 nm",
+       "why": "Ez a kék tartomány, a kék alapszín környéke. A párhuzamos érintő a zöld oldalon érinti a patkót."
+      },
+      {
+       "text": "kb. 610 nm",
+       "why": "Ez a vörös tartomány, a $GB$ szakasz túlsó oldalán. Zöld és kék keverékének nem lehet ez a domináns hullámhossza."
+      }
+     ]
+    },
+    "explain": "A $P$ pont a $GB$ szakaszon jár. Az $EP/ES$ arány ott a legkisebb, ahol a színpatkó érintője párhuzamos $GB$-vel; az érintési pont $\\lambda_d\\approx510\\ \\mathrm{nm}$."
    }
   ],
   "summary": "- $B=\\alpha/0{,}11=9{,}09\\alpha$, $G=(1-\\alpha)/0{,}59=1{,}69(1-\\alpha)$.\n- A legkisebb teljesítmény: $\\alpha=0$, tiszta zöld.\n- Minimális színtartalom: $\\lambda_d\\approx510\\ \\mathrm{nm}$.\n\n**Csapda:** a domináns hullámhossz nem a „legnagyobb energiájú” hullámhossz, hanem szerkesztés eredménye.",
@@ -3577,7 +3564,7 @@
   "steps": [
    {
     "id": "p94",
-    "prompt": "a) Mekkora a 94 dB-es hangnyomásszinthez tartozó hangnyomás? (pascalban, csak a számot írd)",
+    "prompt": "a) Mekkora a 94 dB-es hangnyomásszinthez tartozó hangnyomás?",
     "hints": [
      "$p=p_0\\cdot10^{L/20}$, $p_0=20\\ \\mu\\mathrm{Pa}$.",
      "$p=20\\cdot10^{-6}\\cdot10^{94/20}$"
@@ -3710,7 +3697,7 @@
       },
       {
        "text": "Így jobban halljuk a zenét",
-       "why": "Épp a zenében veszítünk mélyeket halk szinten (13. feladat); az előny máshol van."
+       "why": "Épp a zenében veszítünk mélyeket halk szinten, az előny máshol van."
       }
      ]
     },
@@ -3735,7 +3722,7 @@
       },
       {
        "text": "Másodpercenként legfeljebb 5 hangot hallunk",
-       "why": "Egymás utáni zenei hangból kb. 10–20 különíthető el másodpercenként (f) kérdés)."
+       "why": "Egymás utáni zenei hangból kb. 10–20 különíthető el másodpercenként."
       },
       {
        "text": "A tartós hang egyre hangosabb lesz",
@@ -3792,8 +3779,8 @@
    "ik-kep"
   ],
   "origin": "TK 8.17 · Tankönyv 8. fejezet, 17. feladat · TMIT gyakorlat P.7.4 (Infokom jegyzet 53–54. o.)",
-  "statement": "A CIE színdiagram segítségével határozzuk meg az FCC szabvány szerinti alapszínek (a televíziózásban használt alapszínek) domináns hullámhosszát és színtartalmát! A számolás során szemléltessük a színkoordináták származtatását! Fehérnek érzékeljük-e a három alapszín azonos súlyokkal képzett eredőjét?",
-  "start": "Az FCC $R,G,B$ súlyokból a CIE $X,Y,Z$ összetevőket egy mátrix adja:\n$$\\begin{pmatrix}X\\\\Y\\\\Z\\end{pmatrix}=\\begin{pmatrix}0{,}61&0{,}17&0{,}2\\\\0{,}3&0{,}59&0{,}11\\\\0&0{,}07&1{,}12\\end{pmatrix}\\begin{pmatrix}R\\\\G\\\\B\\end{pmatrix}$$\nEgy alapszínnél egy súly 1, a többi 0: a mátrix egy **oszlopát** kapod. A színkoordinátát úgy kapod, hogy az összetevőket az összegükkel osztod (vetítés az $X+Y+Z=1$ síkra). A domináns hullámhosszt és a színtartalmat a diagramról olvasod le az $E$ fehérponton át húzott egyenessel. A végén add össze a három oszlopot.",
+  "statement": "A CIE színdiagram segítségével határozzuk meg az FCC szabvány szerinti alapszínek (a televíziózásban használt alapszínek) domináns hullámhosszát és színtartalmát! A számolás során szemléltessük a színkoordináták származtatását! Fehérnek érzékeljük-e a három alapszín azonos súlyokkal képzett eredőjét?\n\n:::lenyithato Átszámítás az FCC és a CIE összetevők között\n$$\\begin{pmatrix}X\\\\Y\\\\Z\\end{pmatrix}=\\begin{pmatrix}0{,}61&0{,}17&0{,}2\\\\0{,}3&0{,}59&0{,}11\\\\0&0{,}07&1{,}12\\end{pmatrix}\\begin{pmatrix}R\\\\G\\\\B\\end{pmatrix}$$\n:::",
+  "start": "Az FCC $R,G,B$ súlyokból a CIE $X,Y,Z$ összetevőket a megadott mátrix adja. Egy alapszínnél egy súly 1, a többi 0: végezd el a szorzást. A színkoordináta az összetevők vetítése az $X+Y+Z=1$ síkra. A domináns hullámhosszt a színdiagramon az $E$ fehérponton át húzott egyenes adja. A végén add össze a három alapszínt.",
   "steps": [
    {
     "id": "oszlop",
@@ -3932,9 +3919,9 @@
    },
    {
     "id": "zold_l",
-    "prompt": "A diagramról leolvasva mekkora a **zöld** FCC alapszín domináns hullámhossza?",
+    "prompt": "Mekkora a **zöld** FCC alapszín domináns hullámhossza a CIE színdiagramon?",
     "hints": [
-     "A három leolvasott érték 470, 535 és 610 nm. Melyik tartozik a zöldhöz?"
+     "A három alapszín értéke 470, 535 és 610 nm. Melyik tartozik a zöldhöz?"
     ],
     "answer": {
      "kind": "choice",
@@ -3945,7 +3932,7 @@
       },
       {
        "text": "kb. 470 nm",
-       "why": "Ez a kéké. A jegyzet a hullámhosszakat kék, zöld, vörös sorrendben sorolja fel: ne párosítsd R, G, B sorrendben!"
+       "why": "Ez a kék alapszíné. A zöld tartomány ennél nagyobb hullámhosszon van."
       },
       {
        "text": "kb. 610 nm",
@@ -4040,11 +4027,11 @@
   ],
   "origin": "TK 8.18 · Tankönyv 8. fejezet, 18. feladat · TMIT gyakorlat P.7.6 (Infokom jegyzet 55. o.)",
   "statement": "Ismertessük és hasonlítsuk össze a háztartási képfeldolgozó eszközök jellegzetes interfészeit! Miből áll a kompozit videojel, és miért fér meg benne egymás mellett a világosság és a színesség?",
-  "start": "Az interfészeket aszerint rendezd, hány külön vezetéken mennek a jelek: minél kevesebb vezetéken osztoznak, annál jobban zavarják egymást. A kompozit jelnél (CVBS) a kulcs a videojel **fésűs spektruma**: a soronként majdnem ismétlődő jelnek a sorfrekvencia többszörösei körül vannak keskeny fogai, közöttük üres hely. Számold ki, hány fog fér az 5 MHz-es sávba.",
+  "start": "Az interfészeket aszerint rendezd, hány külön vezetéken mennek a jelek: minél kevesebb vezetéken osztoznak, annál jobban zavarják egymást. A kompozit jelnél (CVBS) a kulcs az, hogy a videojel soronként majdnem ismétlődik: gondold végig, milyen a spektruma. Az utolsó kérdésnél a sorfrekvencia többszöröseit számold meg az 5 MHz-es sávban.",
   "steps": [
    {
     "id": "komp",
-    "prompt": "Sorold fel a komponens (három RCA-s) analóg interfész három jelét!",
+    "prompt": "Mi a komponens (három RCA-s) analóg interfész három jele?",
     "hints": [
      "Egy világosságjel és két analóg színkülönbségi jel. Az analógokat $P$-vel jelöljük."
     ],
@@ -4053,34 +4040,27 @@
      "options": [
       {
        "text": "Y",
-       "correct": true,
-       "accept": [
-        "Y"
-       ]
+       "correct": true
       },
       {
        "text": "Pb",
-       "correct": true,
-       "accept": [
-        "Pb",
-        "P_b",
-        "Cb",
-        "C_b"
-       ]
+       "correct": true
       },
       {
        "text": "Pr",
-       "correct": true,
-       "accept": [
-        "Pr",
-        "P_r",
-        "Cr",
-        "C_r"
-       ]
+       "correct": true
+      },
+      {
+       "text": "C",
+       "why": "A $C$ (színességjel) az S-Video egyik jele."
+      },
+      {
+       "text": "CVBS",
+       "why": "A CVBS a kompozit jel, egyetlen vezetéken."
       }
      ]
     },
-    "explain": "Komponens: $Y$, $P_b$, $P_r$, három RCA-dugón, ez a legjobb analóg kapcsolat. (Digitálisan, HDMI-n $Y$, $C_b$, $C_r$.)"
+    "explain": "Komponens: $Y$, $P_b$, $P_r$, három RCA-dugón. (Digitálisan, HDMI-n $Y$, $C_b$, $C_r$.)"
    },
    {
     "id": "sorrend",
@@ -4150,7 +4130,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A színesség fogai a világosság fogai közé esnek",
+       "text": "A színesség a világosság spektrumának hézagaiba esik",
        "correct": true
       },
       {
@@ -4225,7 +4205,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel $L_2$-t! (írd: `L_1`, `r_1`, `r_2`, a tízes alapú logaritmus `lg(...)` vagy `log10(...)`)",
+    "prompt": "Írd fel $L_2$-t! (jelek: $L_1$, $r_1$, $r_2$)",
     "hints": [
      "Az intenzitás $1/r^2$-tel csökken: $10\\lg\\dfrac{I_1}{I_2}=10\\lg\\left(\\dfrac{r_2}{r_1}\\right)^2$."
     ],
@@ -4381,7 +4361,7 @@
     "id": "kuszob",
     "prompt": "Hány dB a fájdalomküszöb?",
     "hints": [
-     "A hallásküszöb 0 dB, a fájdalomküszöb kb. 120 dB (egyes források 120–130 dB-t adnak)."
+     "A hallásküszöb 0 dB. A fájdalomküszöb intenzitása ennek kb. $10^{12}$-szerese."
     ],
     "answer": {
      "kind": "number",
@@ -4404,11 +4384,11 @@
       "msg": "A 0 dB a **hallásküszöb**. A fájdalomküszöb kb. 120 dB."
      }
     ],
-    "explain": "Fájdalomküszöb: $L_2\\approx120\\ \\mathrm{dB}$ (fejből). A javító a $123$ dB-es feltevést is elfogadta, mert a hallgató leírta."
+    "explain": "Fájdalomküszöb: $L_2\\approx120\\ \\mathrm{dB}$. A küszöböt 123 vagy 130 dB-nek is szokták megadni, ezért mindig írd le, melyik értékkel számolsz."
    },
    {
     "id": "kepl",
-    "prompt": "Írd fel $P_2$-t! (írd: `P_1`, `L_1`, `L_2`)",
+    "prompt": "Írd fel $P_2$-t! (jelek: $P_1$, $L_1$, $L_2$)",
     "hints": [
      "$L_2-L_1=10\\lg\\dfrac{P_2}{P_1}$; rendezd $P_2$-re."
     ],
@@ -4489,7 +4469,7 @@
       "msg": "A dB-különbség nem a teljesítmény. $27$ dB $10^{2{,}7}\\approx501$-szeres teljesítményarány."
      }
     ],
-    "explain": "**Képlet:** $P_2=P_1\\cdot10^{(L_2-L_1)/10}$\n\n**Behelyettesítés:** $P_1\\mapsto1\\ \\mathrm{W}$, $L_2\\mapsto120\\ \\mathrm{dB}$, $L_1\\mapsto93\\ \\mathrm{dB}$\n\n**Számolva:** $P_2=10^{2{,}7}\\approx501\\ \\mathrm W$\n\n$123$ dB-lel $P_2=10^{3}=1000\\ \\mathrm W$ jönne. Ezt is elfogadjuk, ha a feltevés le van írva."
+    "explain": "**Képlet:** $P_2=P_1\\cdot10^{(L_2-L_1)/10}$\n\n**Behelyettesítés:** $P_1\\mapsto1\\ \\mathrm{W}$, $L_2\\mapsto120\\ \\mathrm{dB}$, $L_1\\mapsto93\\ \\mathrm{dB}$\n\n**Számolva:** $P_2=10^{2{,}7}\\approx501\\ \\mathrm W$\n\n$123$ dB-lel $P_2=10^{3}=1000\\ \\mathrm W$ jönne ki."
    }
   ],
   "summary": "- Fájdalomküszöb: 120 dB (H)\n- $P_2=P_1\\cdot10^{(120-93)/10}\\approx$ **501 W** (123 dB-lel 1000 W)\n\n**Csapda:** teljesítménynél $10\\lg$ (kitevőben $/10$); írd le, melyik fájdalomküszöbbel számolsz.",
@@ -4628,7 +4608,7 @@
   ],
   "origin": "K 069 · vizsga 2011.12.12., B csoport 7. b)",
   "statement": "A színes TV színkülönbségi jelei $C_b=B-Y$ és $C_r=R-Y$. Egy képpont értékei: $Y=0{,}182$, $C_b=0{,}118$, $C_r=0{,}118$.\n\n**Kérdés:** Mekkora a képpont $R$, $G$ és $B$ összetevője, és milyen színű?",
-  "start": "Ugyanaz a módszer, mint az előző kártyán: $R=Y+C_r$, $B=Y+C_b$, a $G$ pedig az $Y=0{,}3R+0{,}59G+0{,}11B$ átrendezéséből.\n\n- Most $C_b=C_r$, tehát $R$ és $B$ egyforma lesz.\n- A színt az dönti el, melyik összetevők erősek: idézd fel az additív színkeverést.",
+  "start": "A színkülönbségi jelek definíciójából $R=Y+C_r$, $B=Y+C_b$, a $G$ pedig az $Y=0{,}3R+0{,}59G+0{,}11B$ átrendezéséből.\n\n- Most $C_b=C_r$, tehát $R$ és $B$ egyforma lesz.\n- A színt az dönti el, melyik összetevők erősek: idézd fel az additív színkeverést.",
   "steps": [
    {
     "id": "rb",
@@ -4734,7 +4714,7 @@
   ],
   "origin": "K 070 · vizsga 2014.01.14., 4. = 5-ösöm",
   "statement": "Egy hangszóró $10\\,\\mathrm{kHz}$-es szinuszt ad. A hangerőt addig növeljük, amíg a hang éppen hallható lesz, ekkor a mért hangnyomásszint $10\\,\\mathrm{dB}$. Ezután $1\\,\\mathrm{kHz}$-re váltunk, és a mért szint $30\\,\\mathrm{dB}$.\n\n**Kérdés:** Hány phon a két hang hangossága?",
-  "start": "A phon nem mért, hanem **szubjektív** mérték: az 1 kHz-es hanghoz viszonyít. Először idézd fel a definíciót.\n\n- Az „éppen hallható” hang a hallásküszöbön van: ennek hangossága frekvenciától függetlenül ugyanannyi phon.\n- 1 kHz-en a phon és a dB számértéke egyezik.",
+  "start": "A phon nem mért, hanem **szubjektív** mérték. Először idézd fel a definícióját: mihez viszonyít?\n\n- Az „éppen hallható” hang a hallásküszöbön van. Hány phon a hallásküszöb?\n- Az 1 kHz-es hangnál nézd meg, mit mond a definíció a dB-értékről.",
   "steps": [
    {
     "id": "def",
@@ -4831,7 +4811,7 @@
   "steps": [
    {
     "id": "kepl",
-    "prompt": "Írd fel a hangnyomásszintet! (írd: `p`, `p_0`, a tízes alapú logaritmus `lg(...)` vagy `log10(...)`)",
+    "prompt": "Írd fel a hangnyomásszintet! (jelek: $p$, $p_0$)",
     "hints": [
      "A hangnyomás amplitúdójellegű mennyiség; az intenzitás a négyzetével arányos."
     ],
@@ -4872,7 +4852,7 @@
    },
    {
     "id": "l",
-    "prompt": "Mekkora az $L$ hangnyomásszint?",
+    "prompt": "Mekkora az $L$ hangnyomásszint ($p=1000\\,p_0=0{,}02\\ \\mathrm{Pa}$)?",
     "hints": [
      "$L=20\\lg1000=20\\cdot3$"
     ],
@@ -4937,7 +4917,7 @@
   ],
   "origin": "K 072 · összefoglaló 01 §12 (akusztika)",
   "statement": "Egy teremben három, egymástól független zajforrás szól. Külön-külön mérve a hangnyomásszintjük $L_1=82\\,\\mathrm{dB}$, $L_2=85\\,\\mathrm{dB}$ és $L_3=85\\,\\mathrm{dB}$.\n\n**Kérdés:** Mekkora az $L$ eredő hangnyomásszint, ha mindhárom egyszerre szól?",
-  "start": "A dB logaritmikus, ezért a szinteket nem lehet közvetlenül összeadni. Vissza kell térni a lineáris mennyiséghez, ott összeadni, majd újra dB-be váltani.\n\n- Döntsd el, mi adódik össze független forrásoknál.\n- Ökölszabály: két egyforma forrás $+3$ dB; ehhez jön a halkabb harmadik járuléka.",
+  "start": "A dB logaritmikus, ezért a szinteket nem lehet közvetlenül összeadni. Vissza kell térni a lineáris mennyiséghez, ott összeadni, majd újra dB-be váltani.\n\n- Döntsd el, mi adódik össze független forrásoknál.\n- Előbb a két egyforma forrást vond össze, utána add hozzá a halkabbat.",
   "steps": [
    {
     "id": "mi",
@@ -4957,8 +4937,8 @@
        "why": "A dB logaritmikus mérték: $82+85+85=252$ dB értelmetlen. A dB-eket soha nem adjuk össze közvetlenül."
       },
       {
-       "text": "A hangnyomások pillanatértékei",
-       "why": "Ez koherens (azonos fázisú) forrásoknál lenne így, ott két egyforma forrás $+6$ dB-t adna. Független forrásoknál a teljesítmények adódnak."
+       "text": "A hangnyomások effektív értékei",
+       "why": "Ez azonos fázisú (koherens) forrásoknál lenne igaz, ott két egyforma forrás $+6$ dB-t adna. Független forrásoknál a teljesítmények adódnak össze."
       },
       {
        "text": "Csak a leghangosabb számít",
@@ -5069,7 +5049,7 @@
   ],
   "origin": "K 111 · hallás-látás tétel, Tankönyv 8. fejezet",
   "statement": "A fül érzékenysége függ a hang frekvenciájától.\n\n**Kérdés:** Mi a phon, és miért van rá szükség a decibel mellett?",
-  "start": "A dB SPL csak a fizikai hangnyomást méri, a fül viszont nem minden frekvencián egyformán érzékeny. A phon egy **hangossági** szint, amely egy referenciahanghoz mér. Gondold végig: mi a referencia, és mit kötnek össze az egyforma hangosságú görbék.",
+  "start": "A phon egy **hangossági** szint, amely egy referenciahanghoz mér. Gondold végig: mi a referencia, mit kötnek össze az egyforma hangosságú görbék, és mit nem mutat meg a dB.",
   "steps": [
    {
     "id": "def",
@@ -5102,7 +5082,7 @@
    },
    {
     "id": "izofon",
-    "prompt": "Hogy hívják az egyforma hangosságú pontokat összekötő görbéket? (egy szó)",
+    "prompt": "Hogy hívják az egyforma hangosságú pontokat összekötő görbéket?",
     "hints": [
      "Görögül „egyenlő hang”; Fletcher–Munson-görbéknek is nevezik."
     ],
@@ -5116,7 +5096,13 @@
       "Fletcher-Munson görbe",
       "egyenlő hangosságú görbe"
      ],
-     "display": "izofon"
+     "display": "izofon",
+     "choices": [
+      "izofon",
+      "izoterma",
+      "izobár",
+      "hallásküszöb"
+     ]
     },
     "explain": "Az **izofonok** (Fletcher–Munson-görbék) az egyforma hangosságú pontokat kötik össze. A hallásküszöb a 0 phonos izofon."
    },
@@ -5288,38 +5274,30 @@
   ],
   "origin": "K 113 · hallás-látás tétel, Koma ea08",
   "statement": "A hangtömörítők (például az MP3) a hallás egyik tulajdonságát, az elfedést használják ki.\n\n**Kérdés:** Mi az elfedés, milyen fajtái vannak, és hogyan épít rá a tömörítés?",
-  "start": "Az elfedésnél egy erős hang miatt egy halkabbat nem hallunk. Két dimenzióban történhet: a frekvenciatengelyen (a szomszédos frekvenciákon) és az időtengelyen (az erős hang előtt és után). Ebből következik, mit hagyhat el a kódoló.",
+  "start": "Az elfedésnél egy erős hang miatt egy halkabbat nem hallunk. Gondold végig, milyen értelemben lehet a halk hang „közel” az erőshöz, és mit kezdhet ezzel a kódoló.",
   "steps": [
    {
     "id": "fajtak",
-    "prompt": "Sorold fel az elfedés két fajtáját!",
+    "prompt": "Mi az elfedés két fajtája?",
     "hints": [
-     "Az egyik a frekvenciatengelyen, a másik az időtengelyen hat."
+     "Egy halk hang két értelemben lehet közel az erős hanghoz. Melyik ez a kettő?"
     ],
     "answer": {
      "kind": "multi",
      "options": [
       {
        "text": "frekvenciabeli",
-       "correct": true,
-       "accept": [
-        "frekvenciabeli",
-        "frekvencia",
-        "frekvenciaelfedés",
-        "frekvenciabeli elfedés",
-        "szimultán",
-        "egyidejű"
-       ]
+       "correct": true
       },
       {
        "text": "időbeli",
-       "correct": true,
-       "accept": [
-        "időbeli",
-        "idő",
-        "időbeli elfedés",
-        "temporális"
-       ]
+       "correct": true
+      },
+      {
+       "text": "térbeli"
+      },
+      {
+       "text": "fázisbeli"
       }
      ]
     },
@@ -5329,24 +5307,29 @@
     "id": "uto",
     "prompt": "Egy erős hang után kb. meddig nem halljuk a halk hangokat (utóelfedés)?",
     "hints": [
-     "Nagyságrendileg tized másodperc; az előelfedés ennél jóval rövidebb (5–20 ms)."
+     "Az utóelfedés jóval hosszabb, mint az előelfedés."
     ],
     "answer": {
-     "kind": "number",
-     "value": 100,
-     "unit": "ms",
-     "tol": 0.001
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 20,
-       "unit": "ms"
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kb. 100 ms",
+       "correct": true
       },
-      "msg": "Az 5–20 ms az **elő**elfedés (az erős hang előtt). Az utóelfedés hosszabb, kb. 100 ms."
-     }
-    ],
+      {
+       "text": "kb. 5–20 ms",
+       "why": "Ez az **elő**elfedés, az erős hang előtt. Az utóelfedés hosszabb."
+      },
+      {
+       "text": "kb. 1 ms",
+       "why": "Ennél jóval tovább tart: a fül az erős hang után csak lassan nyeri vissza az érzékenységét."
+      },
+      {
+       "text": "kb. 2 s",
+       "why": "Ennyi idő alatt a fül érzékenysége már régen helyreáll."
+      }
+     ]
+    },
     "explain": "Utóelfedés: kb. $100\\ \\mathrm{ms}$ az erős hang után; előelfedés: $5\\ldots20\\ \\mathrm{ms}$ előtte."
    },
    {
@@ -5395,7 +5378,7 @@
   "steps": [
    {
     "id": "szin",
-    "prompt": "Melyik sejtfajta érzékeli a színt? (egy szó)",
+    "prompt": "Melyik sejtfajta érzékeli a színt?",
     "hints": [
      "Sötétben minden szürke: a sötétben dolgozó sejt színt nem lát."
     ],
@@ -5408,7 +5391,11 @@
       "csapsejtek",
       "cone"
      ],
-     "display": "csap"
+     "display": "csap",
+     "choices": [
+      "csap",
+      "pálcika"
+     ]
     },
     "mistakes": [
      {
@@ -5487,7 +5474,7 @@
   ],
   "origin": "K 115 · Tankönyv 8.10. feladat",
   "statement": "Két fényforrás spektruma különbözik, a szem mégis egyformának látja a színüket.\n\n**Kérdés:** Hogyan nevezzük az ilyen színeket, mi az oka, és hogyan használja ki ezt a képátvitel?",
-  "start": "A szem nem a teljes spektrumot méri, csak annyi számot, ahányféle csap van. Ha két különböző spektrum ugyanazokat a számokat adja, a szem nem tudja megkülönböztetni őket. Ebből következik, hogyan lehet a képernyőn „utánozni” egy valódi színt.",
+  "start": "Gondold végig, hány számot mér a szem a teljes spektrumból, és mi következik ebből két különböző spektrumra. Ebből jön, hogyan lehet a képernyőn „utánozni” egy valódi színt.",
   "steps": [
    {
     "id": "nev",
@@ -5503,7 +5490,13 @@
       "metamerek",
       "metameria"
      ],
-     "display": "metamer"
+     "display": "metamer",
+     "choices": [
+      "metamer",
+      "komplementer",
+      "telített",
+      "akromatikus"
+     ]
     },
     "explain": "**Metamer színek:** különböző spektrumú fények, amelyeket a szem mégis azonos színűnek lát."
    },
@@ -5580,7 +5573,7 @@
     "id": "mozgas",
     "prompt": "Kb. hány kép/s-tól keletkezik mozgásérzet?",
     "hints": [
-     "A határ valahol 16 és 20 kép/s között van."
+     "A mozifilm 24 kép/s-os, a határ ennél valamivel lejjebb van."
     ],
     "answer": {
      "kind": "number",
@@ -5671,7 +5664,7 @@
   ],
   "origin": "K 117 · Marosi 2016 mg9_7",
   "statement": "A TV a világosságjelet ($Y=0{,}3R+0{,}59G+0{,}11B$) és két színkülönbségi jelet visz át, a harmadikat nem.\n\n**Kérdés:** Miért elég két színkülönbségi jel, és miért éppen az $R-Y$ és a $B-Y$?",
-  "start": "Írd fel a három színkülönbségi jel súlyozott összegét az $Y$ együtthatóival: kiderül, hogy mindig nulla, tehát a harmadik a másik kettőből számolható. Ezután fejezd ki $G-Y$-t, és nézd meg, mekkora együtthatók jönnek ki.",
+  "start": "Írd fel a három színkülönbségi jel súlyozott összegét az $Y$ együtthatóival, és nézd meg, mi következik belőle a harmadik jelre. Ezután fejezd ki $G-Y$-t, és nézd meg, mekkora együtthatók jönnek ki.",
   "steps": [
    {
     "id": "osszeg",
@@ -5699,50 +5692,10 @@
     "explain": "$$0{,}3(R-Y)+0{,}59(G-Y)+0{,}11(B-Y)=Y-Y=0$$\nEzért a harmadik színkülönbségi jel a másik kettőből kiszámolható."
    },
    {
-    "id": "elhagyott",
-    "prompt": "Melyik színkülönbségi jelet hagyják el?",
-    "hints": [
-     "Annak kiszámolásakor osztunk a legnagyobb együtthatóval."
-    ],
-    "answer": {
-     "kind": "term",
-     "accept": [
-      "G-Y",
-      "GY",
-      "G - Y",
-      "zöld"
-     ],
-     "display": "G-Y"
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "R-Y"
-       ],
-       "display": "R-Y"
-      },
-      "msg": "Az $R-Y$-t átviszik. Ha ezt kellene visszaszámolni, $0{,}3$-del osztanánk, nagy együtthatók, nagy zaj."
-     },
-     {
-      "when": {
-       "kind": "term",
-       "accept": [
-        "B-Y"
-       ],
-       "display": "B-Y"
-      },
-      "msg": "A $B-Y$-t átviszik. Visszaszámolásához $0{,}11$-gyel kellene osztani: nagyon nagy együtthatók, nagy zaj."
-     }
-    ],
-    "explain": "A **$G-Y$**-t hagyják el: $G-Y=-\\frac{0{,}3}{0{,}59}(R-Y)-\\frac{0{,}11}{0{,}59}(B-Y)$."
-   },
-   {
     "id": "egyutthato",
-    "prompt": "Mekkora az $(R-Y)$ együtthatója a $G-Y$ kifejezésében? (előjellel)",
+    "prompt": "Mekkora az $(R-Y)$ együtthatója, ha a $G-Y$ jelet a másik kettőből fejezzük ki? (előjellel)",
     "hints": [
-     "$G-Y=-\\frac{0{,}3}{0{,}59}(R-Y)-\\frac{0{,}11}{0{,}59}(B-Y)$."
+     "Rendezd a nulla összeget: $0{,}59(G-Y)=-0{,}3(R-Y)-0{,}11(B-Y)$."
     ],
     "answer": {
      "kind": "number",
@@ -5767,7 +5720,32 @@
       "msg": "Fordítva osztottál: $-0{,}3/0{,}59$, nem $-0{,}59/0{,}3$."
      }
     ],
-    "explain": "**Képlet:** $k=-\\dfrac{a_R}{a_G}$\n\n**Behelyettesítés:** $a_R\\mapsto0{,}3$, $a_G\\mapsto0{,}59$\n\n**Számolva:** $k=-\\dfrac{0{,}3}{0{,}59}\\approx-0{,}51$\n\nItt $a_R$ és $a_G$ a vörös és a zöld súlya a világosságjelben.\n\nAz együtthatók abszolút értéke 1 alatti, ezért a visszaállított $G-Y$ zaja kicsi. Ha $R-Y$-t vagy $B-Y$-t hagynák el, $0{,}3$-del vagy $0{,}11$-gyel kellene osztani."
+    "explain": "**Képlet:** $k=-\\dfrac{a_R}{a_G}$\n\n**Behelyettesítés:** $a_R\\mapsto0{,}3$, $a_G\\mapsto0{,}59$\n\n**Számolva:** $k=-\\dfrac{0{,}3}{0{,}59}\\approx-0{,}51$\n\nItt $a_R$ és $a_G$ a vörös és a zöld súlya a világosságjelben."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért éppen a $G-Y$ jelet hagyják el?",
+    "hints": [
+     "Melyik súllyal kell osztani az elhagyott jel kiszámolásakor?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kis együtthatókkal számolható vissza, ezért kicsi a zaja",
+       "correct": true
+      },
+      {
+       "text": "A zöld járul hozzá a legkevésbé a világossághoz",
+       "why": "Éppen fordítva: a zöld súlya a legnagyobb (0,59)."
+      },
+      {
+       "text": "A $G-Y$ jel minden képpontnál nulla",
+       "why": "A három jel **súlyozott összege** nulla, nem a $G-Y$ maga. Az csak szürke képpontnál biztosan nulla."
+      }
+     ]
+    },
+    "explain": "$G-Y=-\\dfrac{0{,}3}{0{,}59}(R-Y)-\\dfrac{0{,}11}{0{,}59}(B-Y)$: az együtthatók abszolút értéke 1 alatti, ezért a visszaállított $G-Y$ zaja kicsi. Ha az $R-Y$ vagy a $B-Y$ jelet hagynák el, $0{,}3$-del vagy $0{,}11$-gyel kellene osztani, ez felnagyítaná a zajt."
    }
   ],
   "summary": "- A súlyozott összeg mindig 0, ezért két színkülönbségi jel elég.\n- A $G-Y$-t hagyják el: kis együtthatók ($-0{,}51$ és $-0{,}19$), kis zaj.\n- Szürke képnél $R=G=B$, mindkét színkülönbségi jel nulla.",
@@ -5788,13 +5766,13 @@
   ],
   "origin": "K 118 · Tankönyv 2. fejezet, összefoglaló 01 §9 és §11",
   "statement": "A digitális telefonhálózat a beszédet $8\\,\\mathrm{kHz}$-cel mintavételezi, és csatornánként $64\\,\\mathrm{kbit/s}$-os jelet visz.\n\n**Kérdés:** Honnan jön a $8\\,\\mathrm{kHz}$-es mintavételi frekvencia és a $64\\,\\mathrm{kbit/s}$?",
-  "start": "Indulj a telefonos beszédsávból: mekkora sávkorlát kell az érthetőséghez? Ebből Nyquist szerint a mintavételi frekvencia, abból pedig a mintánkénti bitszámmal a bitsebesség. A végén vesd össze a GSM beszédkódolójával.",
+  "start": "Indulj a telefonos beszédsávból: mekkora sávkorlát kell az érthetőséghez? Ebből Nyquist szerint jön a mintavételi frekvencia. A bitsebességből megkapod, hány bites egy minta. A végén vesd össze a GSM beszédkódolójával.",
   "steps": [
    {
     "id": "sav",
     "prompt": "Mekkora a telefonos beszédsáv?",
     "hints": [
-     "Az érthetőséghez elég sáv, kb. 0,3 és 3,4 kHz között."
+     "A telefon nem hifi: csak a beszéd érthetőségéhez szükséges részt viszi át."
     ],
     "answer": {
      "kind": "choice",
@@ -5821,69 +5799,65 @@
    },
    {
     "id": "fs",
-    "prompt": "Mekkora a mintavételi frekvencia $B=4$ kHz-es sávkorláthoz?",
+    "prompt": "Miért éppen 8 kHz a mintavételi frekvencia?",
     "hints": [
-     "Nyquist: $f_s\\ge2B$.",
-     "$2\\cdot4\\ \\mathrm{kHz}$."
+     "Mit mond ki a mintavételi tétel?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A sávkorlát 4 kHz, és legalább ennek kétszerese kell",
+       "correct": true
+      },
+      {
+       "text": "A beszédsáv felső határa 8 kHz",
+       "why": "A beszédsáv 3,4 kHz-ig tart. A 8 kHz a mintavételi frekvencia."
+      },
+      {
+       "text": "A 3,4 kHz-es felső határ kétszerese éppen 8 kHz",
+       "why": "A $2\\cdot3{,}4=6{,}8$ kHz az elvi minimum. A szűrőnek tartalék kell, ezért számolnak 4 kHz-cel."
+      },
+      {
+       "text": "A mintánkénti 8 bithez 8 kHz tartozik",
+       "why": "A bitszám és a mintavételi frekvencia független egymástól, a két 8-as csak véletlen egyezés."
+      }
+     ]
+    },
+    "explain": "A mintavételi tétel szerint $f_s\\ge2B$. A sávkorlát $B=4\\ \\mathrm{kHz}$ (a 3,4 kHz fölött tartalék a szűrőnek), ezért $f_s=2\\cdot4=8\\ \\mathrm{kHz}$."
+   },
+   {
+    "id": "Rb",
+    "prompt": "Hány bites egy minta ($b$), ha a bitsebesség 64 kbit/s?",
+    "hints": [
+     "A bitsebesség a másodpercenkénti minták száma szorozva a mintánkénti bitszámmal.",
+     "$b=\\dfrac{R_b}{f_s}$"
     ],
     "answer": {
      "kind": "number",
      "value": 8,
-     "unit": "kHz",
+     "unit": "bit",
      "tol": 0.001
     },
     "mistakes": [
      {
       "when": {
        "kind": "number",
-       "value": 4,
-       "unit": "kHz"
+       "value": 512,
+       "unit": "bit"
       },
-      "msg": "Ez maga a sávkorlát. Nyquist szerint legalább kétszerese kell."
+      "msg": "Szoroztál. Az $R_b=f_s\\cdot b$ összefüggésből a $b$-hez osztani kell."
      },
      {
       "when": {
        "kind": "number",
-       "value": 6.8,
-       "unit": "kHz"
+       "value": 16,
+       "unit": "bit"
       },
-      "msg": "Ez $2\\cdot3{,}4$ kHz, az elméleti minimum. A gyakorlatban a $B=4$ kHz-es sávkorláttal számolnak (szűrőtartalék)."
+      "msg": "A 4 kHz-es sávkorláttal osztottál. A minták a 8 kHz-es mintavételi frekvenciával jönnek."
      }
     ],
-    "explain": "**Képlet:** $f_s=2B$\n\n**Behelyettesítés:** $B\\mapsto4\\ \\mathrm{kHz}$\n\n**Számolva:** $f_s=2\\cdot4=8\\ \\mathrm{kHz}$ (a mintavételi tétel alsó határa)"
-   },
-   {
-    "id": "Rb",
-    "prompt": "Mekkora a bitsebesség $b=8$ bit/minta mellett?",
-    "hints": [
-     "$R_b=f_s\\cdot b$.",
-     "$8000\\ \\tfrac{\\text{minta}}{\\mathrm s}\\cdot8\\ \\text{bit}$."
-    ],
-    "answer": {
-     "kind": "number",
-     "value": 64,
-     "unit": "kbit/s",
-     "tol": 0.001
-    },
-    "mistakes": [
-     {
-      "when": {
-       "kind": "number",
-       "value": 8,
-       "unit": "kbit/s"
-      },
-      "msg": "Elmaradt a szorzás a mintánkénti 8 bittel."
-     },
-     {
-      "when": {
-       "kind": "number",
-       "value": 32,
-       "unit": "kbit/s"
-      },
-      "msg": "$4$ kHz-cel szoroztál; a mintavételi frekvencia 8 kHz."
-     }
-    ],
-    "explain": "**Képlet:** $R_b=f_s\\cdot b$\n\n**Behelyettesítés:** $f_s\\mapsto8\\ \\mathrm{kHz}$, $b\\mapsto8$\n\n**Számolva:** $R_b=8000\\cdot8=64\\ \\mathrm{kbit/s}$ (G.711, PCM, logaritmikus kvantálással)"
+    "explain": "**Képlet:** $b=\\dfrac{R_b}{f_s}$\n\n**Behelyettesítés:** $R_b\\mapsto64\\ \\mathrm{kbit/s}$, $f_s\\mapsto8\\ \\mathrm{kHz}$\n\n**Számolva:** $b=\\dfrac{64}{8}=8\\ \\mathrm{bit}$\n\nEz a G.711 szerinti PCM, logaritmikus kvantálással."
    },
    {
     "id": "gsm",

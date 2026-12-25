@@ -23,16 +23,16 @@
        "correct": true
       },
       {
-       "text": "$P=U_\\mathrm{eff}^2$",
-       "why": "Ez akkor helyes, ha ez a jel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-os ellenálláson: az effektív érték négyzete (1. téma)."
+       "text": "$C=U_\\mathrm{eff}/\\hat U$",
+       "why": "Fordított hányados, ez sosem lenne 1-nél nagyobb."
       },
       {
-       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
-       "why": "Ez akkor helyes, ha ez a nulla egyenszintű szinuszjel effektív értéke a csúcsértékből (1. téma)."
+       "text": "$C=\\hat U^2/U_\\mathrm{eff}^2$",
+       "why": "Ez a csúcs- és az átlagteljesítmény aránya, a csúcstényező négyzete."
       }
      ]
     },
-    "explain": "A csúcstényező a csúcsérték ($\\hat U$) és az effektív érték ($U_\\mathrm{eff}$) hányadosa. Azt mutatja meg, hányszor nagyobb a jel legnagyobb kitérése az effektív értéknél, vagyis annál a „négyzetes átlag” értéknél, amely a teljesítményt meghatározza. Dimenzió nélküli szám, legkisebb értéke $1$ (négyszögjel).\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $P$ a jel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on [W]"
+    "explain": "A csúcstényező a csúcsérték ($\\hat U$) és az effektív érték ($U_\\mathrm{eff}$) hányadosa. Azt mutatja meg, hányszor nagyobb a jel legnagyobb kitérése az effektív értéknél, vagyis annál a „négyzetes átlag” értéknél, amely a teljesítményt meghatározza. Dimenzió nélküli szám, legkisebb értéke $1$ (négyszögjel).\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V]"
    }
   ]
  },
@@ -60,11 +60,11 @@
       },
       {
        "text": "$C=\\sqrt3\\approx1{,}73$",
-       "why": "Ez akkor helyes, ha ez a háromszögjel és a fűrészjel csúcstényezője: effektív értékük a csúcsérték √3-ad része (1. téma)."
+       "why": "Ez a háromszögjel és a fűrészjel csúcstényezője: effektív értékük a csúcsérték √3-ad része."
       },
       {
        "text": "$C=1$",
-       "why": "Ez akkor helyes, ha ez a nulla egyenszintű négyszögjel csúcstényezője: effektív értéke megegyezik a csúcsértékkel (1. téma)."
+       "why": "Ez a nulla egyenszintű négyszögjel csúcstényezője: effektív értéke megegyezik a csúcsértékkel."
       }
      ]
     },
@@ -96,11 +96,11 @@
       },
       {
        "text": "a nulla egyenszintű szinuszjelé",
-       "why": "Ez akkor helyes, ha a szinuszjel csúcstényezője √2 ≈ 1,41, mert effektív értéke a csúcsérték √2-ed része (1. téma)."
+       "why": "A szinuszjel csúcstényezője √2 ≈ 1,41, mert effektív értéke a csúcsérték √2-ed része."
       },
       {
        "text": "a nulla egyenszintű háromszögjelé",
-       "why": "Ez akkor helyes, ha a háromszögjel csúcstényezője √3 ≈ 1,73, mert effektív értéke a csúcsérték √3-ad része (1. téma)."
+       "why": "A háromszögjel csúcstényezője √3 ≈ 1,73, mert effektív értéke a csúcsérték √3-ad része."
       }
      ]
     },
@@ -133,11 +133,11 @@
       },
       {
        "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
-       "why": "Ez akkor helyes, ha ez a nulla egyenszintű szinuszjel effektív értéke: a szinusz négyzetének átlaga a csúcsérték négyzetének fele (1. téma)."
+       "why": "Ez a nulla egyenszintű szinuszjel effektív értéke: a szinusz négyzetének átlaga a csúcsérték négyzetének fele."
       },
       {
        "text": "$U_\\mathrm{eff}=\\hat U$",
-       "why": "Ez akkor helyes, ha ez a nulla egyenszintű négyszögjel effektív értéke: a négyzete végig a csúcsérték négyzete (1. téma)."
+       "why": "Ez a nulla egyenszintű négyszögjel effektív értéke: a négyzete végig a csúcsérték négyzete."
       }
      ]
     },
@@ -169,11 +169,11 @@
       },
       {
        "text": "a szinuszjelnek",
-       "why": "Ez akkor helyes, ha a nulla egyenszintű szinuszjel csúcstényezője √2, a háromszögé √3 (1. téma)."
+       "why": "A nulla egyenszintű szinuszjel csúcstényezője √2, a háromszögé √3."
       },
       {
        "text": "a négyszögjelnek",
-       "why": "Ez akkor helyes, ha a nulla egyenszintű négyszögjel csúcstényezője 1, mert effektív értéke a csúcsérték (1. téma)."
+       "why": "A nulla egyenszintű négyszögjel csúcstényezője 1, mert effektív értéke a csúcsérték."
       }
      ]
     },
@@ -204,16 +204,16 @@
        "correct": true
       },
       {
-       "text": "$R(\\tau)=E\\big[x(t)\\,x(t+\\tau)\\big]$",
-       "why": "Ez akkor helyes, ha ez az autokorreláció-függvény definíciója: a jel és a $\\tau$-val eltolt önmaga szorzatának várható értéke (1. téma)."
+       "text": "$U_\\mathrm{eff}^2=\\left(\\dfrac1T\\displaystyle\\int_0^T x(t)\\,\\mathrm{d}t\\right)^2$",
+       "why": "Ez az átlag négyzete, nem a négyzet átlaga. Nulla egyenszintű jelnél nullát adna."
       },
       {
-       "text": "$\\hat x=\\sqrt{a^2+b^2}$",
-       "why": "Ez akkor helyes, ha ez az azonos frekvenciájú $a\\sin\\omega t+b\\cos\\omega t$ jel csúcsértéke (1. téma)."
+       "text": "$U_\\mathrm{eff}=\\dfrac1T\\displaystyle\\int_0^T|x(t)|\\,\\mathrm{d}t$",
+       "why": "Ez az abszolút középérték. Az effektív értékhez a négyzetet kell átlagolni, majd gyököt vonni."
       }
      ]
     },
-    "explain": "Az effektív érték a jel négyzetének egy periódusra vett időátlagából vont gyök („négyzetes középérték”): a jelet négyzetre emeled, integrálod egy $T$ periódusra, osztasz $T$-vel. Ugyanakkora teljesítményt ad, mint az ekkora egyenfeszültség; $1\\,\\mathrm{\\Omega}$-on $P=U_\\mathrm{eff}^2$.\n\n**Jelölések:** $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $T$ periódusidő [s], $x(t)$ a jel pillanatértéke a $t$ időpontban [V], $t$ idő [s], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W], $R(\\tau)$ autokorreláció-függvény [V²], $\\tau$ időeltolás [s], $E$ várható érték (operátor) [–], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s]"
+    "explain": "Az effektív érték a jel négyzetének egy periódusra vett időátlagából vont gyök („négyzetes középérték”): a jelet négyzetre emeled, integrálod egy $T$ periódusra, osztasz $T$-vel. Ugyanakkora teljesítményt ad, mint az ekkora egyenfeszültség; $1\\,\\mathrm{\\Omega}$-on $P=U_\\mathrm{eff}^2$.\n\n**Jelölések:** $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $T$ periódusidő [s], $x(t)$ a jel pillanatértéke a $t$ időpontban [V], $t$ idő [s], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W]"
    }
   ]
  },
@@ -242,11 +242,11 @@
       },
       {
        "text": "$P=\\hat U^2/3$",
-       "why": "Ez akkor helyes, ha ez csak a háromszögjel (és a fűrészjel) teljesítménye $1\\,\\mathrm{\\Omega}$-on, mert náluk $U_\\mathrm{eff}=\\hat U/\\sqrt3$ (1. téma)."
+       "why": "Ez csak a háromszögjel (és a fűrészjel) teljesítménye $1\\,\\mathrm{\\Omega}$-on, mert náluk $U_\\mathrm{eff}=\\hat U/\\sqrt3$."
       },
       {
        "text": "$P=\\dfrac{a^2}{2}+\\dfrac{b^2}{2}$",
-       "why": "Ez akkor helyes, ha ez az $a\\sin\\omega t+b\\cos\\omega t$ jel teljesítménye $1\\,\\mathrm{\\Omega}$-on: a két ortogonális összetevő teljesítménye összeadódik (1. téma)."
+       "why": "Ez az $a\\sin\\omega t+b\\cos\\omega t$ jel teljesítménye $1\\,\\mathrm{\\Omega}$-on: a két ortogonális összetevő teljesítménye összeadódik."
       }
      ]
     },
@@ -277,16 +277,16 @@
        "correct": true
       },
       {
-       "text": "$P=\\dfrac{a^2}{2}+\\dfrac{b^2}{2}$",
-       "why": "Ez akkor helyes, ha ez ugyanennek a jelnek az átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on, nem a csúcsértéke (1. téma)."
+       "text": "$\\hat x=a+b$",
+       "why": "A két tag $90^\\circ$-kal el van tolva, ezért nem egyszerre érik el a csúcsukat."
       },
       {
-       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
-       "why": "Ez akkor helyes, ha ez egy szinuszjel effektív értéke a csúcsértékből; az összevont szinusznál a csúcsérték után ez a következő lépés (1. téma)."
+       "text": "$\\hat x=\\sqrt{\\dfrac{a^2+b^2}{2}}$",
+       "why": "Ez a jel effektív értéke, a csúcsérték ennek $\\sqrt2$-szerese."
       }
      ]
     },
-    "explain": "Azonos frekvenciájú szinusz és koszinusz egyetlen $A\\sin(\\omega t+\\varphi)$ szinusszá vonható össze. Mivel $90^\\circ$-kal el vannak tolva, a két amplitúdó „derékszögben” adódik össze (Pitagorasz): $A=\\sqrt{a^2+b^2}$. Nem $a+b$, mert a két tag nem egyszerre éri el a csúcsát.\n\n**Jelölések:** $\\hat x$ a jel csúcsértéke [V], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s], $t$ idő [s], $A$ az összevont szinusz amplitúdója (= $\\hat x$) [V], $\\varphi$ az összevont szinusz kezdőfázisa [rad], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W], $U_\\mathrm{eff}$ effektív érték [V], $\\hat U$ egy szinuszjel csúcsértéke [V]"
+    "explain": "Azonos frekvenciájú szinusz és koszinusz egyetlen $A\\sin(\\omega t+\\varphi)$ szinusszá vonható össze. Mivel $90^\\circ$-kal el vannak tolva, a két amplitúdó „derékszögben” adódik össze (Pitagorasz): $A=\\sqrt{a^2+b^2}$. Nem $a+b$, mert a két tag nem egyszerre éri el a csúcsát.\n\n**Jelölések:** $\\hat x$ a jel csúcsértéke [V], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s], $t$ idő [s], $A$ az összevont szinusz amplitúdója (= $\\hat x$) [V], $\\varphi$ az összevont szinusz kezdőfázisa [rad]"
    }
   ]
  },
@@ -314,11 +314,11 @@
       },
       {
        "text": "$\\tfrac12$",
-       "why": "Ez akkor helyes, ha ennyi a $\\sin^2\\omega t$ (és a $\\cos^2\\omega t$) periódusátlaga; ebből jön a szinusz teljesítménye, $P=\\hat U^2/2$ (1. téma)."
+       "why": "Ennyi a $\\sin^2\\omega t$ (és a $\\cos^2\\omega t$) periódusátlaga; ebből jön a szinusz teljesítménye, $P=\\hat U^2/2$."
       },
       {
        "text": "$\\tfrac1{\\sqrt2}$",
-       "why": "Ez akkor helyes, ha ennyi az egységnyi amplitúdójú szinusz effektív értéke: $\\sqrt{1/2}$ (1. téma)."
+       "why": "Ennyi az egységnyi amplitúdójú szinusz effektív értéke: $\\sqrt{1/2}$."
       }
      ]
     },
@@ -351,11 +351,11 @@
       },
       {
        "text": "$a=20\\lg\\dfrac{U_2}{U_1}\\ \\mathrm{dB}$",
-       "why": "Ez akkor helyes, ha ez két feszültség (amplitúdó) arányának decibeles alakja: mivel $P\\sim U^2$, itt $20\\lg$ kell (1. téma)."
+       "why": "Ez két feszültség (amplitúdó) arányának decibeles alakja: mivel $P\\sim U^2$, itt $20\\lg$ kell."
       },
       {
        "text": "$P_\\text{dBm}=10\\lg\\dfrac{P}{1\\,\\mathrm{mW}}\\ \\mathrm{dBm}$",
-       "why": "Ez akkor helyes, ha ez a dBm-ben megadott abszolút teljesítményszint: a teljesítmény az $1\\,\\mathrm{mW}$-hoz viszonyítva (5. téma, teljesítménymérleg)."
+       "why": "Ez a dBm-ben megadott abszolút teljesítményszint: a teljesítmény az $1\\,\\mathrm{mW}$-hoz viszonyítva."
       }
      ]
     },
@@ -387,11 +387,11 @@
       },
       {
        "text": "egyetlen realizáció időátlagaiból megkapjuk a folyamat jellemzőit",
-       "why": "Ez akkor helyes, ha ez az ergodikusság: az időátlag megegyezik a sokaságátlaggal (1. téma, jelleírás)."
+       "why": "Ez az ergodikusság: az időátlag megegyezik a sokaságátlaggal."
       },
       {
        "text": "teljesítménysűrűség-spektruma minden frekvencián állandó",
-       "why": "Ez akkor helyes, ha ez a fehér zaj definíciója: minden frekvencián ugyanakkora a teljesítménysűrűség (1. téma, jelleírás)."
+       "why": "Ez a fehér zaj definíciója: minden frekvencián ugyanakkora a teljesítménysűrűség."
       }
      ]
     },
@@ -423,11 +423,11 @@
       },
       {
        "text": "várható értéke állandó, autokorrelációja csak $\\tau$-tól függ",
-       "why": "Ez akkor helyes, ha ez a gyenge stacionaritás: az első két momentum nem függ az időtől (1. téma, jelleírás)."
+       "why": "Ez a gyenge stacionaritás: az első két momentum nem függ az időtől."
       },
       {
        "text": "teljesítménysűrűség-spektruma minden frekvencián állandó",
-       "why": "Ez akkor helyes, ha ez a fehér zaj definíciója (1. téma, jelleírás)."
+       "why": "Ez a fehér zaj definíciója."
       }
      ]
     },
@@ -459,11 +459,11 @@
       },
       {
        "text": "a jel effektív értékét",
-       "why": "Ez akkor helyes, ha az effektív érték ennek a gyöke: $U_\\mathrm{eff}=\\sqrt{R(0)}$ (1. téma)."
+       "why": "Az effektív érték ennek a gyöke: $U_\\mathrm{eff}=\\sqrt{R(0)}$."
       },
       {
        "text": "a jel egyenszintjét",
-       "why": "Ez akkor helyes, ha az egyenszint a jel várható értéke (időátlaga); a gyenge stacionaritás ennek állandóságát kéri (1. téma)."
+       "why": "Az egyenszint a jel várható értéke (időátlaga); a gyenge stacionaritás ennek állandóságát kéri."
       }
      ]
     },
@@ -496,11 +496,11 @@
       },
       {
        "text": "elosztod a csúcsértéket az effektív értékkel",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése, $C=\\hat U/U_\\mathrm{eff}$; ehhez előbb kell az effektív érték (1. téma)."
+       "why": "Ez a feladat utolsó lépése, $C=\\hat U/U_\\mathrm{eff}$; ehhez előbb kell az effektív érték."
       },
       {
        "text": "összevonod a szinuszt és a koszinuszt egy szinusszá",
-       "why": "Ez akkor helyes, ha ez az $a\\sin\\omega t+b\\cos\\omega t$ alakú jel feladatának első lépése: így kapod a jel csúcsértékét (1. téma)."
+       "why": "Ez az $a\\sin\\omega t+b\\cos\\omega t$ alakú jel feladatának első lépése: így kapod a jel csúcsértékét."
       }
      ]
     },
@@ -533,11 +533,11 @@
       },
       {
        "text": "$3\\,\\mathrm{dB}$",
-       "why": "Ez akkor helyes, ha ennyi a kétszeres teljesítmény: $10\\lg2\\approx3\\,\\mathrm{dB}$."
+       "why": "Ennyi a kétszeres teljesítmény: $10\\lg2\\approx3\\,\\mathrm{dB}$."
       },
       {
        "text": "$20\\,\\mathrm{dB}$",
-       "why": "Ez akkor helyes, ha ennyi a tízszeres feszültség (vagy a százszoros teljesítmény): $20\\lg10=20\\,\\mathrm{dB}$."
+       "why": "Ennyi a tízszeres feszültség (vagy a százszoros teljesítmény): $20\\lg10=20\\,\\mathrm{dB}$."
       }
      ]
     },
@@ -569,16 +569,16 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{U_1}{U_2}=10^{x/20}$",
-       "why": "Ez akkor helyes, ha Így kapod a feszültség-, amplitúdó- vagy térerősségarányt egy decibeles értékből, mert ott $20\\lg$ volt a definíció."
+       "text": "$\\dfrac{P_1}{P_2}=10^{x/20}$",
+       "why": "Így a feszültség- vagy amplitúdóarányt kapod, mert ott $20\\lg$ a definíció."
       },
       {
-       "text": "$\\mathrm{SNR}=\\dfrac32\\cdot2^{2n}$",
-       "why": "Ez akkor helyes, ha ez a teljes kivezérlésű szinusz kvantálási jel-zaj viszonya lineárisan, $n$ bitnél; decibelben $6{,}02n+1{,}76$ (a $\\frac32=3/C^2$ szinusznál, $C=\\sqrt2$)."
+       "text": "$\\dfrac{P_1}{P_2}=10\\lg x$",
+       "why": "Ez a fordított irány: a lineáris arányból így lesz decibel."
       }
      ]
     },
-    "explain": "Teljesítményarányra a decibel $10\\lg$, ezért visszafelé $10^{x/10}$: pl. $26\\,\\mathrm{dB}\\to10^{2{,}6}\\approx400$-szoros. A dB-t mindig lineárisra váltod, mielőtt teljesítményeket összeadsz.\n\n**Jelölések:** $P_1/P_2$ két teljesítmény aránya [–], $U_1/U_2$ két feszültség aránya [–], $\\mathrm{SNR}$ jel-zaj viszony, lineárisan [–], $x$ a decibelben adott érték [dB], $n$ bitszám mintánként [bit], $C$ a jel csúcstényezője [–]"
+    "explain": "Teljesítményarányra a decibel $10\\lg$, ezért visszafelé $10^{x/10}$: pl. $26\\,\\mathrm{dB}\\to10^{2{,}6}\\approx400$-szoros. A dB-t mindig lineárisra váltod, mielőtt teljesítményeket összeadsz.\n\n**Jelölések:** $P_1/P_2$ két teljesítmény aránya [–], $x$ a decibelben adott érték [dB]"
    }
   ]
  },
@@ -607,11 +607,11 @@
       },
       {
        "text": "$P=\\dfrac{(A_1+A_2)^2}{2}$",
-       "why": "Ez akkor helyes, ha ez két azonos frekvenciájú és azonos fázisú szinusz összegének teljesítménye: ekkor egyetlen $A_1+A_2$ amplitúdójú szinusz keletkezik."
+       "why": "Ez két azonos frekvenciájú és azonos fázisú szinusz összegének teljesítménye: ekkor egyetlen $A_1+A_2$ amplitúdójú szinusz keletkezik."
       },
       {
-       "text": "$\\hat x=\\sqrt{A_1^2+A_2^2}$",
-       "why": "Ez akkor helyes, ha ez két azonos frekvenciájú, $90^\\circ$-kal eltolt összetevő (szinusz és koszinusz) összegének csúcsértéke."
+       "text": "$P=A_1^2+A_2^2$",
+       "why": "Egy $A$ amplitúdójú szinusz teljesítménye $A^2/2$, a felezés mindkét tagnál kimaradt."
       }
      ]
     },
@@ -643,16 +643,16 @@
        "correct": true
       },
       {
-       "text": "$\\mathrm{PAPR}=\\dfrac{P_{\\max}}{P}$",
-       "why": "Ez akkor helyes, ha ez a csúcs- és az átlagteljesítmény aránya (PAPR), pl. egy QAM-konstellációnál; a csúcstényező ennek a gyöke."
+       "text": "$C=\\dfrac{\\hat x}{P}$",
+       "why": "A nevezőbe az effektív érték kell, ami $1\\,\\mathrm{\\Omega}$-on $\\sqrt P$."
       },
       {
-       "text": "$P=\\dfrac{\\hat x^2}{2}$",
-       "why": "Ez akkor helyes, ha ez a szinuszjel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on a csúcsértékből; csak tiszta szinusznál igaz."
+       "text": "$C=\\dfrac{\\hat x^2}{P}$",
+       "why": "Ez a csúcstényező négyzete."
       }
      ]
     },
-    "explain": "A csúcstényező a csúcsérték és az effektív érték hányadosa, és $1\\,\\mathrm{\\Omega}$-on $U_\\mathrm{eff}=\\sqrt P$. Ezért a teljesítményből gyököt vonsz, és ezzel osztod a csúcsértéket. Szinusznál $\\sqrt2$ jön ki, két különböző frekvenciájú szinusz összegénél nagyobb érték.\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat x$ a jel csúcsértéke [V], $P$ átlagteljesítmény 1 Ω-on [W], $U_\\mathrm{eff}$ effektív érték [V], $P_{\\max}$ csúcsteljesítmény [W]"
+    "explain": "A csúcstényező a csúcsérték és az effektív érték hányadosa, és $1\\,\\mathrm{\\Omega}$-on $U_\\mathrm{eff}=\\sqrt P$. Ezért a teljesítményből gyököt vonsz, és ezzel osztod a csúcsértéket. Szinusznál $\\sqrt2$ jön ki, két különböző frekvenciájú szinusz összegénél nagyobb érték.\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat x$ a jel csúcsértéke [V], $P$ átlagteljesítmény 1 Ω-on [W], $U_\\mathrm{eff}$ effektív érték [V]"
    }
   ]
  }

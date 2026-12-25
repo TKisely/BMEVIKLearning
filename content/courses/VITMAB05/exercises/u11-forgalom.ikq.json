@@ -12,7 +12,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mivel kezdesz, ha azt keresed, hány vonal kell?",
+    "prompt": "Mivel kezdesz, ha azt keresed, hány vonal kell?\n\nJelölések: $\\lambda$ hívásintenzitás, $h$ átlagos tartási idő, $N$ vonalak száma, $P_B$ blokkolási valószínűség.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -23,11 +23,11 @@
       },
       {
        "text": "A kihasználtsággal: $a=\\dfrac AN(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése: egy vonal átlagos kihasználtsága, ehhez már kell a vonalszám."
+       "why": "Ez a feladat utolsó lépése: egy vonal átlagos kihasználtsága, ehhez már kell a vonalszám."
       },
       {
        "text": "A lebonyolított forgalommal: $Y=A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a ténylegesen kiszolgált forgalom (az egyszerre foglalt vonalak átlagos száma); a vonalszám és a blokkolás ismeretében számolod."
+       "why": "Ez a ténylegesen kiszolgált forgalom (az egyszerre foglalt vonalak átlagos száma); a vonalszám és a blokkolás ismeretében számolod."
       }
      ]
     },
@@ -45,12 +45,12 @@
        "correct": true
       },
       {
-       "text": "A vonalszámot felfelé kerekítem, hogy a korlát teljesüljön",
-       "why": "Ez akkor helyes, ha ez a táblázat leolvasásának szabálya, a feladat egy későbbi lépése: a korlátot teljesítő legkisebb vonalszám kell."
+       "text": "Mindkét adatot órára kell váltani, percben nem számolható",
+       "why": "Bármelyik közös időegység jó: percben $5\\cdot3$, órában $300\\cdot0{,}05$, mindkettő $15\\,\\mathrm{Erl}$."
       },
       {
-       "text": "Várakozásos rendszerben a vonalszám nagyobb a forgalomnál",
-       "why": "Ez akkor helyes, ha ez az Erlang-C (várakozásos) rendszer stabilitási feltétele, $N>A$: különben a sor a végtelenségig nő."
+       "text": "Az időegység mindegy, mert a forgalom dimenzió nélküli",
+       "why": "Éppen azért lesz dimenzió nélküli, mert az időegységek kiejtik egymást. Ehhez azonosnak kell lenniük, különben például $60$-szoros hiba jön ki."
       }
      ]
     },
@@ -58,7 +58,7 @@
    },
    {
     "id": "s3",
-    "prompt": "Megvan a felajánlott forgalom. Mi a következő lépés az Erlang-B táblázattal?",
+    "prompt": "Megvan a felajánlott forgalom. Mi a következő lépés az Erlang-B táblázattal? A $B(N,A)$ a blokkolás $N$ vonallal és $A$ forgalommal, $P_B$ a megengedett blokkolás.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -69,15 +69,15 @@
       },
       {
        "text": "Az $N$ sorában kikeresem a $P_B$-hez tartozó $A$-t",
-       "why": "Ez akkor helyes, ha ez a fordított feladat menete: ha a kiszolgálók száma adott (pl. 21 munkatárs), és a megengedett forgalmat keresed."
+       "why": "Ez a fordított feladat menete: ha a kiszolgálók száma adott (pl. 21 munkatárs), és a megengedett forgalmat keresed."
       },
       {
        "text": "Kiszámolom a kiszolgált forgalmat: $Y=A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom; csak a vonalszám és a tényleges blokkolás ismeretében számolható."
+       "why": "Ez a lebonyolított forgalom; csak a vonalszám és a tényleges blokkolás ismeretében számolható."
       }
      ]
     },
-    "explain": "A forgalom és a blokkolási korlát ismert, a vonalszám a kérdés. Táblázat nélkül a rekurzió adja ugyanezt: $B(0)=1$-ből addig lépsz, amíg $B(k)\\le P_B$.\n\n**Így néz ki egy Erlang-B táblázat (részlet).** Soronként a vonalszám ($N$), oszloponként a blokkolási korlát ($P_B$), a cellában a legnagyobb forgalom ($A$, Erl), amit az $N$ vonal még a korláton belül elvisz:\n\n| $N$ | $0{,}1\\,\\%$ | $1\\,\\%$ | $2\\,\\%$ |\n|---|---|---|---|\n| 27 | 14,44 | 17,80 | 19,26 |\n| **28** | **15,18** | 18,64 | 20,15 |\n| 29 | 15,93 | 19,49 | 21,04 |\n\n**Leolvasás ebben a feladatban:** $A=5\\cdot3=15\\,\\mathrm{Erl}$, $P_B=0{,}1\\,\\%$. Menj le a $0{,}1\\,\\%$-os oszlopban az első olyan sorig, ahol a cella **legalább** $15$: a $27$-es sor ($14{,}44<15$) még kevés, a $28$-as ($15{,}18\\ge15$) már elég, tehát $N=28$.\n\n**Jelölések:** $N$ kiszolgálók (vonalak) száma [db], $B(N,A)$ Erlang-B blokkolási valószínűség $N$ vonalnál és $A$ forgalomnál [–], $B(k)$ Erlang-B blokkolás $k$ vonallal (rekurzió) [–], $A$ felajánlott forgalom [Erl], $P_B$ megengedett blokkolási valószínűség (korlát) [–], $Y$ lebonyolított (kiszolgált) forgalom, $A(1-P_B)$ [Erl]"
+    "explain": "A forgalom és a blokkolási korlát ismert, a vonalszám a kérdés. Táblázat nélkül a rekurzió adja ugyanezt: $B(0)=1$-ből addig lépsz, amíg $B(k)\\le P_B$.\n\n**Így néz ki egy Erlang-B táblázat (részlet).** Soronként a vonalszám ($N$), oszloponként a blokkolási korlát ($P_B$), a cellában a legnagyobb forgalom ($A$, Erl), amit az $N$ vonal még a korláton belül elvisz:\n\n| $N$ | $0{,}1\\,\\%$ | $1\\,\\%$ | $2\\,\\%$ |\n|---|---|---|---|\n| 27 | 14,44 | 17,80 | 19,26 |\n| 28 | 15,18 | 18,64 | 20,15 |\n| 29 | 15,93 | 19,49 | 21,04 |\n\n**Leolvasás ebben a feladatban:** $A=5\\cdot3=15\\,\\mathrm{Erl}$, $P_B=0{,}1\\,\\%$. Menj le a $0{,}1\\,\\%$-os oszlopban az első olyan sorig, ahol a cella **legalább** $15$. Az a sor adja a vonalszámot.\n\n**Jelölések:** $N$ kiszolgálók (vonalak) száma [db], $B(N,A)$ Erlang-B blokkolási valószínűség $N$ vonalnál és $A$ forgalomnál [–], $B(k)$ Erlang-B blokkolás $k$ vonallal (rekurzió) [–], $A$ felajánlott forgalom [Erl], $P_B$ megengedett blokkolási valószínűség (korlát) [–], $Y$ lebonyolított (kiszolgált) forgalom, $A(1-P_B)$ [Erl]"
    },
    {
     "id": "s4",
@@ -91,12 +91,12 @@
        "correct": true
       },
       {
-       "text": "Várakozásos rendszernél a vonalszám nagyobb a forgalomnál",
-       "why": "Ez akkor helyes, ha ez az Erlang-C stabilitási feltétele ($N>A$); itt a hívó nem vár, Erlang-B a modell."
+       "text": "Lefelé lépek: $27$ vonal, mert $0{,}16\\,\\%$ még közel van a korláthoz",
+       "why": "A korlát legfeljebb $0{,}1\\,\\%$. A $0{,}16\\,\\%$ ennél nagyobb, ezért $27$ vonal kevés."
       },
       {
-       "text": "Lefelé kerekítek, hogy a késleltetés a korlát alatt maradjon",
-       "why": "Ez akkor helyes, ha ez a VoIP-késleltetéses feladat szabálya: ott a több szegmens növeli a késleltetést, ezért a szegmensszámot kerekítjük lefelé."
+       "text": "Még egyet lépek: $29$ vonal, mert tartalék is kell",
+       "why": "A $28$ vonal már teljesíti a korlátot ($0{,}086\\,\\%$). A legkisebb elég vonalszámot keressük."
       }
      ]
     },
@@ -110,16 +110,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$a=\\dfrac AN\\,(1-P_B)$",
+       "text": "$\\dfrac AN\\,(1-P_B)$",
        "correct": true
       },
       {
-       "text": "$Y=A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez az összes lebonyolított forgalom: átlagosan ennyi vonal foglalt egyszerre, még nincs a vonalak között szétosztva."
+       "text": "$A(1-P_B)$",
+       "why": "Ez az összes lebonyolított forgalom: átlagosan ennyi vonal foglalt egyszerre, még nincs a vonalak között szétosztva."
       },
       {
-       "text": "$P_B=\\dfrac{A}{1+A}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B blokkolás egyetlen kiszolgálóra (pl. 50 mobil egy közös rádiós csatornán)."
+       "text": "$\\dfrac{A}{1+A}$",
+       "why": "Ez az Erlang-B blokkolás egyetlen kiszolgálóra (pl. 50 mobil egy közös rádiós csatornán)."
       }
      ]
     },
@@ -151,11 +151,11 @@
       },
       {
        "text": "Erlang-C: a foglaltságba ütköző hívás sorba áll és vár",
-       "why": "Ez akkor helyes, ha ez a várakozásos rendszer modellje (pl. operátoros sor); ott a kiszolgálók számának nagyobbnak kell lennie a forgalomnál."
+       "why": "Ez a várakozásos rendszer modellje (pl. operátoros sor); ott a kiszolgálók számának nagyobbnak kell lennie a forgalomnál."
       },
       {
-       "text": "Erlang-B egy kiszolgálóval: $P_B=A/(1+A)$",
-       "why": "Ez akkor helyes, ha ez a veszteséges rendszer egyetlen kiszolgálóval (pl. közös rádiós csatorna); itt 21 kiszolgáló van."
+       "text": "Erlang-B, egyetlen kiszolgálóval: a munkatársak egy csoportot alkotnak",
+       "why": "Egyszerre $21$ hívást tudnak fogadni, ezért minden munkatárs külön kiszolgáló. Egy kiszolgálóval csak akkor számolnál, ha egyszerre egyetlen hívás férne el, például egy közös rádiós csatornán."
       }
      ]
     },
@@ -174,11 +174,11 @@
       },
       {
        "text": "A legkisebb vonalszámot, amelynél a blokkolás a korlát alatt van",
-       "why": "Ez akkor helyes, ha ez a méretezés iránya: akkor kell, ha a forgalom adott és a kiszolgálók száma a kérdés (ennek a feladatnak egy későbbi kérdésében is)."
+       "why": "Ez a méretezés iránya: akkor kell, ha a forgalom adott és a kiszolgálók száma a kérdés (ennek a feladatnak egy későbbi kérdésében is)."
       },
       {
        "text": "A $21$-es sorban az ismert forgalomhoz tartozó blokkolást",
-       "why": "Ez akkor helyes, ha Így kapod a blokkolást, ha a kiszolgálók száma és a forgalom is adott (pl. forgalomnövekedés után ellenőrzéshez)."
+       "why": "Így a blokkolást kapnád meg, ha a kiszolgálók száma és a forgalom is adott lenne. Itt a blokkolás ismert, és a forgalom hiányzik."
       }
      ]
     },
@@ -186,22 +186,22 @@
    },
    {
     "id": "s3",
-    "prompt": "Megvan a megengedett forgalom, és ismert az átlagos beszélgetési idő. Hogyan kapod a hívásintenzitást?",
+    "prompt": "Megvan a megengedett forgalom, és ismert az átlagos beszélgetési idő. Hogyan kapod a hívásintenzitást?\n\nJelölések: $A$ megengedett forgalom, $h$ átlagos beszélgetési idő, $\\lambda$ hívásintenzitás.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Átrendezem: $\\lambda=A/h$",
+       "text": "$\\lambda=\\dfrac{A}{h}$",
        "correct": true
       },
       {
-       "text": "Paramétert számolok: $\\mu=1/h$",
-       "why": "Ez akkor helyes, ha ez az exponenciális tartási idő paramétere (a lezárási intenzitás); a díjszámítós feladatokban kell."
+       "text": "$\\lambda=A\\cdot h$",
+       "why": "A forgalom $A=\\lambda h$. Ebből $\\lambda$-hoz osztani kell a tartási idővel, nem szorozni."
       },
       {
-       "text": "Kihasználtságot számolok: $a=\\dfrac AN(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez egy munkatárs átlagos foglaltsága, a feladat következő lépése."
+       "text": "$\\lambda=\\dfrac{h}{A}$",
+       "why": "Fordítva osztottál. Az $A=\\lambda h$ összefüggésből $\\lambda=A/h$."
       }
      ]
     },
@@ -209,22 +209,22 @@
    },
    {
     "id": "s4",
-    "prompt": "Melyik képlettel kapod egy munkatárs átlagos foglaltságát?",
+    "prompt": "Melyik képlettel kapod egy munkatárs átlagos foglaltságát?\n\nJelölések: $A$ felajánlott forgalom, $P_B$ blokkolási valószínűség, $N$ munkatársak száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Lebonyolított forgalom egy főre: $\\dfrac{A(1-P_B)}{N}$",
+       "text": "$\\dfrac{A(1-P_B)}{N}$",
        "correct": true
       },
       {
-       "text": "Összes lebonyolított forgalom: $A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez az egyszerre beszélő munkatársak átlagos száma az egész ügyfélszolgálaton, még nem egy főre."
+       "text": "$A(1-P_B)$",
+       "why": "Ez az egyszerre beszélő munkatársak átlagos száma az egész ügyfélszolgálaton. Egy főre még osztani kell $N$-nel."
       },
       {
-       "text": "Blokkolás, zárt alak: $\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B képlet: a táblázat helyett ebből számolható a blokkolás."
+       "text": "$\\dfrac{N}{A(1-P_B)}$",
+       "why": "Fordítva osztottál. A foglaltság legfeljebb $1$ lehet, ez pedig itt $2$-nél is nagyobb lenne."
       }
      ]
     },
@@ -242,12 +242,12 @@
        "correct": true
       },
       {
-       "text": "A $20\\,\\%$-kal nagyobb hívásintenzitáshoz több munkatárs kell",
-       "why": "Ez akkor helyes, ha ez ugyanennek a vizsgafeladatnak egy másik kérdése: ott a hívásintenzitás nő, ezért a munkatársak forgalma is."
+       "text": "A munkatársak tartási ideje is nő, ezért több munkatárs kell",
+       "why": "A tájékoztatót automata játssza le, mielőtt a hívás munkatárshoz jut. A munkatársnál töltött idő nem változik."
       },
       {
-       "text": "A szigorúbb, $0{,}05\\,\\%$-os blokkoláshoz egy új munkatárs kell",
-       "why": "Ez akkor helyes, ha ez ugyanennek a vizsgafeladatnak egy másik kérdése: a kisebb blokkolási korláthoz eggyel több kiszolgáló kell."
+       "text": "A hívásintenzitás is nő, ezért több vonal és munkatárs kell",
+       "why": "A tájékoztatótól nem érkezik több hívás, a $\\lambda$ változatlan. Csak a vonalak foglaltsági ideje nő."
       }
      ]
     },
@@ -268,7 +268,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Egy kölcsönzőnek $2$ autója van, naponta átlagosan $4$ ügyfél jön, egy bérlés átlagosan $1{,}5$ napig tart, akinek nem jut autó, elmegy. Mivel kezdesz?",
+    "prompt": "Egy kölcsönzőnek $2$ autója van, naponta átlagosan $4$ ügyfél jön, egy bérlés átlagosan $1{,}5$ napig tart, akinek nem jut autó, elmegy. Mivel kezdesz?\n\nJelölések: $\\lambda$ érkezési intenzitás, $h$ átlagos bérlési idő, $N$ autók száma, $P_B$ az elutasítás valószínűsége.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -279,11 +279,11 @@
       },
       {
        "text": "Az elutasítás valószínűsége: $P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
-       "why": "Ez akkor helyes, ha ez a következő lépés: az elutasítás valószínűségéhez már kell a forgalom."
+       "why": "Ez a következő lépés: az elutasítás valószínűségéhez már kell a forgalom."
       },
       {
        "text": "A kint lévő autók átlagos száma: $Y=A(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez egy későbbi lépés, a lebonyolított forgalom; ehhez a forgalom és a blokkolás is kell."
+       "why": "Ez egy későbbi lépés, a lebonyolított forgalom; ehhez a forgalom és a blokkolás is kell."
       }
      ]
     },
@@ -297,16 +297,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Az Erlang-B zárt alakjával: $\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
+       "text": "$\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
        "correct": true
       },
       {
-       "text": "Az egy kiszolgálós alakkal: $\\dfrac{A}{1+A}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B képlet $N=1$-re; itt két kiszolgáló (autó) van."
+       "text": "$\\dfrac{A}{1+A}$",
+       "why": "Ez az Erlang-B képlet egyetlen kiszolgálóra ($N=1$). Itt két autó van."
       },
       {
-       "text": "Az exponenciális tartási idővel: $e^{-t/h}$",
-       "why": "Ez akkor helyes, ha ez annak valószínűsége, hogy egy bérlés (hívás) $t$-nél tovább tart."
+       "text": "$1-\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
+       "why": "Ez a kiszolgált ügyfelek aránya. Az elutasítás valószínűsége maga a tört."
       }
      ]
     },
@@ -325,11 +325,11 @@
       },
       {
        "text": "A felajánlott forgalom: $A=\\lambda h$",
-       "why": "Ez akkor helyes, ha ez az összes igény, az elutasított ügyfelekkel együtt; ennyi autó lenne kint, ha senkit sem utasítanánk el."
+       "why": "Ez az összes igény, az elutasított ügyfelekkel együtt; ennyi autó lenne kint, ha senkit sem utasítanánk el."
       },
       {
        "text": "Egy autó kihasználtsága: $a=\\dfrac AN(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez az egy autóra jutó rész: a kint lévő autók átlagos számának $N$-ed része."
+       "why": "Ez az egy autóra jutó rész: a kint lévő autók átlagos számának $N$-ed része."
       }
      ]
     },
@@ -347,12 +347,12 @@
        "correct": true
       },
       {
-       "text": "Az érkezés és a bérlési idő azonos időegységben legyen",
-       "why": "Ez akkor helyes, ha erre a feladat elején, a forgalom kiszámításakor kell figyelni."
+       "text": "Bevétel és költség is csak a kint lévő autók után jár",
+       "why": "A fenntartás az álló autó után is fizetendő, ezért a költség mind a $2$ autóra jár."
       },
       {
-       "text": "Akinek nem jut autó, nem vár: veszteséges rendszer",
-       "why": "Ez akkor helyes, ha ez a modellválasztás (Erlang-B): ebből tudod, hogy a blokkolás a kérdés, nem a várakozás."
+       "text": "Bevétel és költség is mind a $2$ autó után jár",
+       "why": "Az álló autó nem hoz bérleti díjat. Átlagosan csak $1{,}68$ autó van kint."
       }
      ]
     },
@@ -373,7 +373,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "A sávigény kiszámításához mivel kezdesz?",
+    "prompt": "A sávigény kiszámításához mivel kezdesz?\n\nJelölések: $n$ szegmensek száma csomagonként, $L_{sz}$ szegmensméret, $L_\\text{fej}$ fejrész mérete, $t_{sz}$ szegmensidő, $r_{cs}$ csomagsebesség.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -384,11 +384,11 @@
       },
       {
        "text": "A sávigénnyel: $B_c=L_{cs}\\cdot r_{cs}$",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése: ehhez már kell a csomagméret és a csomagsebesség."
+       "why": "Ez a feladat utolsó lépése: ehhez már kell a csomagméret és a csomagsebesség."
       },
       {
        "text": "A kodek sebességével: $R_\\text{kodek}=L_{sz}\\cdot8/t_{sz}$",
-       "why": "Ez akkor helyes, ha ez a kodek saját bitsebessége, fejrész nélkül; a sávigényhez nem kell."
+       "why": "Ez a kodek saját bitsebessége, fejrész nélkül; a sávigényhez nem kell."
       }
      ]
     },
@@ -402,16 +402,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$r_{cs}=\\dfrac{1}{n\\,t_{sz}}$",
+       "text": "$\\dfrac{1}{n\\,t_{sz}}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{kodek}=\\dfrac{L_{sz}\\cdot 8}{t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége: szegmensméret bitben osztva a szegmensidővel."
+       "text": "$\\dfrac{L_{sz}\\cdot 8}{t_{sz}}$",
+       "why": "Ez a kodek bitsebessége: szegmensméret bitben osztva a szegmensidővel."
       },
       {
-       "text": "$B_c=L_{cs}\\cdot r_{cs}$",
-       "why": "Ez akkor helyes, ha ez a sávigény, a feladat következő lépése."
+       "text": "$L_{cs}\\cdot r_{cs}$",
+       "why": "Ez a sávigény, a feladat következő lépése."
       }
      ]
     },
@@ -425,16 +425,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$B_c=L_{cs}\\cdot r_{cs}$",
+       "text": "$L_{cs}\\cdot r_{cs}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{kodek}=L_{sz}\\cdot8/t_{sz}$",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége fejrész nélkül; kisebb a sávigénynél."
+       "text": "$L_{sz}\\cdot8/t_{sz}$",
+       "why": "Ez a kodek bitsebessége fejrész nélkül; kisebb a sávigénynél."
       },
       {
-       "text": "$L_{cs}=(n\\,L_{sz}+L_\\text{fej})\\cdot8$",
-       "why": "Ez akkor helyes, ha ez a csomagméret, a feladat első lépése."
+       "text": "$(n\\,L_{sz}+L_\\text{fej})\\cdot8$",
+       "why": "Ez a csomagméret, a feladat első lépése."
       }
      ]
     },
@@ -452,12 +452,12 @@
        "correct": true
       },
       {
-       "text": "A fejrész byte-ban adott: bitre $8$-cal szorozva váltom",
-       "why": "Ez akkor helyes, ha erre a csomagméret számolásánál (a feladat első lépése) kell figyelni."
+       "text": "$B_c$ már a két irányt együtt adja: csak a hívásszámmal szorzok",
+       "why": "A $B_c$ egyetlen irány sávigénye. Kétirányú híváshoz még $2$-vel is szorozni kell."
       },
       {
-       "text": "A kodek bitsebessége nem tartalmazza a fejrészt",
-       "why": "Ez akkor helyes, ha ezért nagyobb a sávigény a kodek bitsebességénél."
+       "text": "Az irányok és a hívások ugyanazt a sávot használják: marad $B_c$",
+       "why": "Minden irány és minden hívás külön csomagokat küld, ezért a sávigényük összeadódik."
       }
      ]
     },
@@ -475,12 +475,12 @@
        "correct": true
       },
       {
-       "text": "A szünetekben nem megy csomag, kb. $30$–$50\\,\\%$-kal kisebb sáv",
-       "why": "Ez akkor helyes, ha ez a VAD (hangaktivitás-érzékelés) hatása: a beszédszünetekben nem küld csomagot."
+       "text": "Nagyobb sávigény, de kisebb késleltetés",
+       "why": "Fordítva: kevesebb fejrész megy, ezért a sávigény csökken, a szegmensekre viszont tovább kell várni."
       },
       {
-       "text": "Kevesebb vivő jut egy cellára, de kisebb a zavar",
-       "why": "Ez akkor helyes, ha ez a nagyobb klaszterméret hatása a cellás tervezésben (12. téma)."
+       "text": "Kisebb sávigény és kisebb késleltetés is",
+       "why": "A sávigény valóban csökken, de a csomag csak az összes szegmens elkészülte után indulhat, ezért a késleltetés nő."
       }
      ]
     },
@@ -511,16 +511,16 @@
        "correct": true
       },
       {
-       "text": "Kiszámolom a csomagsebességet: $1/(n\\,t_{sz})$",
-       "why": "Ez akkor helyes, ha ez a sávigény-számítás lépése; itt a szegmensszám még ismeretlen, ezért csak a végén jön."
+       "text": "Kiszámolom a csomagsebességet",
+       "why": "Ez a sávigény-számítás lépése; itt a szegmensszám még ismeretlen, ezért csak a végén jön."
       },
       {
-       "text": "Kiszámolom a csomagméretet: $(n\\,L_{sz}+L_\\text{fej})\\cdot8$",
-       "why": "Ez akkor helyes, ha ez a sávigény-számítás első lépése; itt a szegmensszám kiszámolása után kell."
+       "text": "Kiszámolom egy csomag méretét",
+       "why": "Ez a sávigény-számítás első lépése; itt a szegmensszám kiszámolása után kell."
       }
      ]
     },
-    "explain": "Az ismeretlen szegmensszám a késleltetésben szerepel, ezért a késleltetés-költségvetéssel kezdesz: $t_\\text{össz}=n\\,t_{sz}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$. Koma jelölésével ugyanez $\\delta=n\\,t_{sz}+p_d+T+\\tau+t_r+p_d$.\n\n**Jelölések:** $t_\\text{össz}$ a teljes egyirányú késleltetés [s], $n$ egy csomagba tett beszédszegmensek száma [db], $t_{sz}$ egy beszédszegmens hossza (szegmensidő) [s], $t_\\text{kódolás}$ kódolási késleltetés [s], $t_\\text{továbbítás}$ a csomag kiküldése a vonalra (továbbítási idő) [s], $t_\\text{terjedés}$ terjedési késleltetés [s], $t_\\text{sor}$ sorban állás a routerekben [s], $t_\\text{dekódolás}$ dekódolási késleltetés [s], $\\delta$ a teljes egyirányú késleltetés Koma jelölésével [s], $p_d$ kódolási (és dekódolási) késleltetés Koma jelölésével [s], $T$ továbbítási idő Koma jelölésével [s], $\\tau$ terjedési késleltetés Koma jelölésével [s], $t_r$ sorban állás Koma jelölésével [s], $L_{sz}$ egy beszédszegmens mérete [byte], $L_\\text{fej}$ a csomag fejrésze (2. réteg, IP, UDP, RTP) [byte]"
+    "explain": "Az ismeretlen szegmensszám a késleltetésben szerepel, ezért a késleltetés összetevőivel kezdesz: $t_\\text{össz}=t_\\text{csomagolás}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$. Az összegnek $150\\,\\mathrm{ms}$ alatt kell maradnia.\n\n**Jelölések:** $t_\\text{össz}$ a teljes egyirányú késleltetés [s], $t_\\text{csomagolás}$ egy csomagnyi beszéd összegyűjtése [s], $t_\\text{kódolás}$ kódolási késleltetés [s], $t_\\text{továbbítás}$ a csomag kiküldése a vonalra [s], $t_\\text{terjedés}$ terjedési késleltetés [s], $t_\\text{sor}$ sorban állás a routerekben [s], $t_\\text{dekódolás}$ dekódolási késleltetés [s]"
    },
    {
     "id": "s2",
@@ -530,16 +530,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A csomagolási késleltetés: $n\\,t_{sz}$",
+       "text": "A csomagolási késleltetés",
        "correct": true
       },
       {
-       "text": "A terjedési késleltetés: $t_\\text{terjedés}$",
-       "why": "Ez akkor helyes, ha ez a távolságtól függ (itt $20\\,000\\,\\mathrm{km}$, $2\\cdot10^8\\,\\mathrm{m/s}$-mal $100\\,\\mathrm{ms}$), a csomag tartalmától független."
+       "text": "A terjedési késleltetés",
+       "why": "Ez a távolságtól függ (itt $20\\,000\\,\\mathrm{km}$, $2\\cdot10^8\\,\\mathrm{m/s}$-mal $100\\,\\mathrm{ms}$), a csomag tartalmától független."
       },
       {
-       "text": "A sorban állási késleltetés: $t_\\text{sor}$",
-       "why": "Ez akkor helyes, ha ez a hálózat terhelésétől függ; a feladatban adott szám (itt $10\\,\\mathrm{ms}$)."
+       "text": "A sorban állási késleltetés",
+       "why": "Ez a hálózat terhelésétől függ; a feladatban adott szám (itt $10\\,\\mathrm{ms}$)."
       }
      ]
     },
@@ -557,12 +557,12 @@
        "correct": true
       },
       {
-       "text": "A kapott értékkel kiszámolom: $r_{cs}=1/(n\\,t_{sz})$",
-       "why": "Ez akkor helyes, ha ez a rendezés és kerekítés utáni lépés: az egész $n$-nel jön a csomagsebesség és a sávigény."
+       "text": "$n$-re rendezem, és felfelé kerekítek egészre",
+       "why": "$n<2{,}96$ miatt $n=3$ már nem fér bele: $120{,}4+30=150{,}4\\,\\mathrm{ms}$, ez túllépi a korlátot."
       },
       {
-       "text": "A vonalszámot felfelé kerekítem a korláthoz",
-       "why": "Ez akkor helyes, ha ez az Erlang-méretezés szabálya (14. téma): ott a több vonal csökkenti a blokkolást."
+       "text": "$n$-re rendezem, és a kapott törtszámmal számolok tovább",
+       "why": "Egy csomagba csak egész számú szegmens kerülhet, ezért előbb kerekíteni kell."
       }
      ]
     },
@@ -570,22 +570,22 @@
    },
    {
     "id": "s4",
-    "prompt": "Megvan a legnagyobb megengedett szegmensszám. Mit jelent ez?",
+    "prompt": "Megvan a legnagyobb megengedett szegmensszám. Miért éppen ezt érdemes választani?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A legkisebb sávigény, amely a késleltetési korlátot még tartja",
+       "text": "Így a legkisebb a sávigény, és a késleltetés is belefér",
        "correct": true
       },
       {
-       "text": "A legnagyobb jitter, amelyet a de-jitter puffer még kiegyenlít",
-       "why": "Ez akkor helyes, ha ez a puffer mérete: legalább a jitter csúcstól csúcsig értéke, $D_{\\max}-D_{\\min}$."
+       "text": "Így a legkisebb a késleltetés, és a sávigény is belefér",
+       "why": "Több szegmenssel a késleltetés nő, hiszen mindegyiket ki kell várni. A nyereség a sávigényben van."
       },
       {
-       "text": "A legnagyobb forgalom, amelyet a vonalak a korláton belül visznek",
-       "why": "Ez akkor helyes, ha ez a fordított Erlang-feladat eredménye: adott vonalszámhoz a megengedett forgalom."
+       "text": "Így a legkisebb a kodek bitsebessége, és romlik a hang",
+       "why": "A kodek bitsebessége nem függ attól, hány szegmens kerül egy csomagba."
       }
      ]
     },
@@ -606,7 +606,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Az átlagos kiszolgálási idő kiszámításához mivel kezdesz?",
+    "prompt": "Az átlagos kiszolgálási idő kiszámításához mivel kezdesz?\n\nJelölések: $A$ felajánlott forgalom, $h$ átlagos kiszolgálási idő, $P_B$ az elutasítás valószínűsége, $N$ helyek száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -617,11 +617,11 @@
       },
       {
        "text": "A kiszolgálási idővel: $h=A/\\lambda$",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése: ehhez már a forgalom ($A$) és az érkezési intenzitás is kell."
+       "why": "Ez a feladat utolsó lépése: ehhez már a forgalom ($A$) és az érkezési intenzitás is kell."
       },
       {
        "text": "Erlang-B-vel: $P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B képlet: a végén ellenőrzésre jó, a kapott $A$-val és $N=4$ hellyel."
+       "why": "Ez az Erlang-B képlet: a végén ellenőrzésre jó, a kapott $A$-val és $N=4$ hellyel."
       }
      ]
     },
@@ -640,11 +640,11 @@
       },
       {
        "text": "Egy hely kihasználtságát: $a=\\dfrac YN$",
-       "why": "Ez akkor helyes, ha ez egy kiszolgáló (hely) átlagos foglaltsága: a lebonyolított forgalom szétosztva az $N$ hely között (itt $a=0{,}6/4=0{,}15$)."
+       "why": "Ez egy kiszolgáló (hely) átlagos foglaltsága: a lebonyolított forgalom szétosztva az $N$ hely között (itt $a=0{,}6/4=0{,}15$)."
       },
       {
        "text": "Az elveszett forgalmat: $A-Y=A\\,P_B$",
-       "why": "Ez akkor helyes, ha ez a blokkolt forgalom: a felajánlottból ennyi Erl nem jut be (itt kb. $0{,}6\\cdot0{,}002=0{,}0012$ Erl)."
+       "why": "Ez a blokkolt forgalom: a felajánlottból ennyi Erl nem jut be (itt kb. $0{,}6\\cdot0{,}002=0{,}0012$ Erl)."
       }
      ]
     },
@@ -663,11 +663,11 @@
       },
       {
        "text": "$A=\\lambda h$, ha az intenzitás és a tartási idő ismert",
-       "why": "Ez akkor helyes, ha ez a forgalom definíciója, a legtöbb Erlang-feladat első lépése; itt $h$ a kérdés, ezért $A$-t a bent lévők számából kapod."
+       "why": "Ez a forgalom definíciója, a legtöbb Erlang-feladat első lépése; itt $h$ a kérdés, ezért $A$-t a bent lévők számából kapod."
       },
       {
        "text": "$A-Y=A\\,P_B$: az elveszett rész",
-       "why": "Ez akkor helyes, ha ez az elveszett forgalom: a felajánlott és a lebonyolított forgalom különbsége."
+       "why": "Ez az elveszett forgalom: a felajánlott és a lebonyolított forgalom különbsége."
       }
      ]
     },
@@ -681,16 +681,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$h=A/\\lambda$",
+       "text": "$\\dfrac{A}{\\lambda}$",
        "correct": true
       },
       {
-       "text": "$\\lambda=1/T_a$",
-       "why": "Ez akkor helyes, ha ez az érkezési intenzitás az érkezések közötti átlagos időből: a feladat első lépése."
+       "text": "$A\\cdot\\lambda$",
+       "why": "A forgalom $A=\\lambda h$. Ebből $h$-hoz osztani kell $\\lambda$-val, nem szorozni."
       },
       {
-       "text": "$P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B képlet: itt csak ellenőrzésre jó ($A\\approx0{,}6$, $N=4$ kb. $0{,}3\\,\\%$-ot ad a megadott $0{,}2\\,\\%$ helyett)."
+       "text": "$\\dfrac{\\lambda}{A}$",
+       "why": "Fordítva osztottál. Az $A=\\lambda h$ összefüggésből $h=A/\\lambda$."
       }
      ]
     },
@@ -721,12 +721,12 @@
        "correct": true
       },
       {
-       "text": "A cella beszédcsatornáival: $K/N\\cdot8$",
-       "why": "Ez akkor helyes, ha ez a második lépés: a cellánkénti vivők száma szorozva $8$ időréssel; ehhez előbb a vivőszám kell."
+       "text": "A cella beszédcsatornáinak számával",
+       "why": "Ez a második lépés: a cellánkénti vivők száma szorozva $8$ időréssel; ehhez előbb a vivőszám kell."
       },
       {
        "text": "Az Erlang-B táblázattal, $1\\,\\%$-ra",
-       "why": "Ez akkor helyes, ha ez a harmadik lépés: a cella csatornaszámához keresi a megengedett forgalmat."
+       "why": "Ez a harmadik lépés: a cella csatornaszámához keresi a megengedett forgalmat."
       }
      ]
     },
@@ -745,11 +745,11 @@
       },
       {
        "text": "A vivők számát szorzom $8$ időréssel, osztás nélkül",
-       "why": "Ez akkor helyes, ha ez egy egész klaszter egyidejű beszédcsatornáinak száma: a klaszterben minden vivő egyszer szerepel."
+       "why": "Ez egy egész klaszter egyidejű beszédcsatornáinak száma: a klaszterben minden vivő egyszer szerepel."
       },
       {
        "text": "Az Erlang-B táblázatban kikeresem a forgalmat $1\\,\\%$-ra",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a cella csatornaszámához a megengedett forgalmat adja."
+       "why": "Ez a következő lépés: a cella csatornaszámához a megengedett forgalmat adja."
       }
      ]
     },
@@ -768,11 +768,11 @@
       },
       {
        "text": "Táblázatból: a legkisebb csatornaszám, amellyel a blokkolás $\\le1\\,\\%$",
-       "why": "Ez akkor helyes, ha ez a méretezés iránya (adott forgalomhoz keresed a csatornaszámot, pl. a DTMF-vevőknél); itt a csatornaszám adott."
+       "why": "Ez a méretezés iránya (adott forgalomhoz keresed a csatornaszámot, pl. a DTMF-vevőknél); itt a csatornaszám adott."
       },
       {
        "text": "A forgalmat elosztom az átlagos hívásidővel",
-       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése ($\\lambda=A/h$): előbb a cella megengedett forgalma kell."
+       "why": "Ez a feladat utolsó lépése ($\\lambda=A/h$): előbb a cella megengedett forgalma kell."
       }
      ]
     },
@@ -780,22 +780,22 @@
    },
    {
     "id": "s4",
-    "prompt": "Megvan a cella megengedett forgalma (Erl). Hogyan lesz belőle óránkénti hívásszám?",
+    "prompt": "Megvan a cella megengedett forgalma (Erl). Hogyan lesz belőle óránkénti hívásszám?\n\nJelölések: $A$ a cella megengedett forgalma, $h$ átlagos hívásidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\lambda=A/h$, $h$-t órában véve ($2$ perc $=\\frac{1\\,\\text{óra}}{30}$)",
+       "text": "$\\dfrac{A}{h}$, a $h$-t órában véve",
        "correct": true
       },
       {
-       "text": "$a=\\dfrac AN(1-P_B)$: egy csatorna kihasználtsága",
-       "why": "Ez akkor helyes, ha ez egy csatorna átlagos foglaltsága (az ügyfélszolgálatos vizsgafeladat kérdezi), nem a hívásszám."
+       "text": "$A\\cdot h$, a $h$-t órában véve",
+       "why": "A forgalom $A=\\lambda h$. Ebből a hívásintenzitáshoz osztani kell a hívásidővel."
       },
       {
-       "text": "$A\\,P_B$: a blokkolás miatt elveszett forgalom",
-       "why": "Ez akkor helyes, ha ez a blokkolt forgalom: a felajánlottból ennyi Erl nem jut át."
+       "text": "$\\dfrac{A}{h}$, a $h$-t percben hagyva",
+       "why": "Így percenkénti hívásszámot kapsz. Az óránkéntihez még $60$-nal szorozni kell, vagy a $h$-t órában kell venni."
       }
      ]
     },
@@ -828,11 +828,11 @@
       },
       {
        "text": "A vonal, és a teljes beszélgetés hossza",
-       "why": "Ez akkor helyes, ha ez a szokásos vonalméretezés: a vonalat a hívás a beszélgetés végéig foglalja."
+       "why": "Ez a szokásos vonalméretezés: a vonalat a hívás a beszélgetés végéig foglalja."
       },
       {
        "text": "A munkatárs, és egy hívás kezelési ideje",
-       "why": "Ez akkor helyes, ha ez az ügyfélszolgálat méretezése: ott a munkatárs a kiszolgáló."
+       "why": "Ez az ügyfélszolgálat méretezése: ott a munkatárs a kiszolgáló."
       }
      ]
     },
@@ -850,12 +850,12 @@
        "correct": true
       },
       {
-       "text": "A blokkolást törtre váltom: $0{,}2\\,\\%=0{,}002$",
-       "why": "Ez akkor helyes, ha ez a táblázat vagy az Erlang-B képlet használatához kell, nem a forgalom kiszámításához."
+       "text": "Rögtön összeszorzom őket: $60\\,000\\cdot10$",
+       "why": "Az egyik adat órára, a másik másodpercre vonatkozik. Így $3600$-szor nagyobb forgalom jönne ki."
       },
       {
-       "text": "A byte-ot bitre váltom: $\\cdot8$",
-       "why": "Ez akkor helyes, ha ez a VoIP-sávigény lépése: a csomagméret byte-ban adott, a sávigény bit/s-ban kell."
+       "text": "A hívásszámot percre váltom: $60\\,000/60$ hívás/perc",
+       "why": "A tárcsázás ideje másodpercben van, ezért a hívásszámot is másodpercre kell váltani, vagy a $10\\,\\mathrm{s}$-ot percre."
       }
      ]
     },
@@ -863,22 +863,22 @@
    },
    {
     "id": "s3",
-    "prompt": "A táblázatnak csak egész Erl-értékekhez van sora, a számolt forgalom kb. $166{,}7$ Erl. Mit kerekítesz, és merre?",
+    "prompt": "A táblázatnak csak egész Erl-értékekhez van sora, a számolt forgalom kb. $166{,}7$ Erl. Melyik sort nézed?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A forgalmat felfelé: a $167$ Erl-es sort nézem",
+       "text": "A $167$ Erl-es sort, mert a forgalmat felfelé kerekítem",
        "correct": true
       },
       {
-       "text": "A vevők számát felfelé: a korlátot teljesítő legkisebbet",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a sorban a $0{,}2\\,\\%$-ot nem lépő legkisebb vevőszámot választod."
+       "text": "A $166$ Erl-es sort, mert a forgalmat lefelé kerekítem",
+       "why": "Kisebb forgalommal számolva kevesebb vevő jönne ki, mint ami a valódi forgalomhoz kell."
       },
       {
-       "text": "A műsorok számát lefelé: csak egész fér el",
-       "why": "Ez akkor helyes, ha ez a DVB-C feladat utolsó lépése: tört műsor nem fér a csatornába."
+       "text": "Bármelyiket, mert $1$ Erl eltérés nem változtat a vevőszámon",
+       "why": "A $166$-os sorból $197$, a $167$-esből $198$ vevő jön ki, tehát számít, melyiket nézed."
       }
      ]
     },
@@ -896,12 +896,12 @@
        "correct": true
       },
       {
-       "text": "A legnagyobb forgalom, amellyel a blokkolás $\\le1\\,\\%$",
-       "why": "Ez akkor helyes, ha ez a fordított irány (a GSM-cellás feladatban): adott csatornaszámhoz a megengedett forgalom."
+       "text": "Az a vevőszám, amelynél a blokkolás a legközelebb van $0{,}2\\,\\%$-hoz",
+       "why": "Nem a közelség számít. A $0{,}2\\,\\%$ felső korlát, ezt nem szabad túllépni."
       },
       {
-       "text": "A vevők kihasználtsága: lebonyolított forgalom per vevő",
-       "why": "Ez akkor helyes, ha ez a méretezés utáni jellemző (itt $166{,}7\\cdot(1-0{,}0019)/198\\approx0{,}84$, azaz $84\\,\\%$); a vevőszámot nem ez dönti el."
+       "text": "A legnagyobb vevőszám, amellyel a blokkolás még $>0{,}2\\,\\%$",
+       "why": "Ez az utolsó olyan vevőszám, amely még kevés. A korlátot már teljesítő első érték kell."
       }
      ]
     },
@@ -923,22 +923,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik képlettel kapod a kodek bitsebességét?",
+    "prompt": "Melyik képlettel kapod a kodek bitsebességét?\n\nJelölések: $L_{sz}$ szegmensméret byte-ban, $L_\\text{fej}$ fejrész byte-ban, $t_{sz}$ szegmensidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\text{kodek}=L_{sz}/t_{sz}$, byte-ot bitre váltva",
+       "text": "$\\dfrac{8\\,L_{sz}}{t_{sz}}$",
        "correct": true
       },
       {
-       "text": "$B_c=L_{cs}\\,r_{cs}$, a fejrésszel együtt",
-       "why": "Ez akkor helyes, ha ez egy hívásirány teljes sávigénye, a feladat egy későbbi lépése."
+       "text": "$\\dfrac{8\\,(L_{sz}+L_\\text{fej})}{t_{sz}}$",
+       "why": "Ez a fejrészt is tartalmazza, ezért egy hívásirány teljes sávigénye. A kodek csak a beszéd bitjeit adja."
       },
       {
-       "text": "$r_{cs}=1/(n\\,t_{sz})$, csomag per másodperc",
-       "why": "Ez akkor helyes, ha ez a csomagsebesség: a sávigényhez kell."
+       "text": "$\\dfrac{L_{sz}}{8\\,t_{sz}}$",
+       "why": "Byte-ról bitre váltáshoz $8$-cal szorozni kell, nem osztani."
       }
      ]
     },
@@ -952,16 +952,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Teher + fejrész: $(L_{sz}+L_\\text{fej})\\cdot8$ bit",
+       "text": "$(L_{sz}+L_\\text{fej})\\cdot8$ bit",
        "correct": true
       },
       {
-       "text": "Csomagolási késleltetés: $n\\,t_{sz}$",
-       "why": "Ez akkor helyes, ha ez egy csomagnyi beszéd összegyűjtésének ideje."
+       "text": "$L_{sz}\\cdot8$ bit",
+       "why": "Ez csak a beszéd. A fejrész is minden csomaggal átmegy a hálózaton."
       },
       {
-       "text": "Sávigény: $B_c=L_{cs}\\,r_{cs}$",
-       "why": "Ez akkor helyes, ha ez a következő lépés: a csomagméretből és a csomagsebességből."
+       "text": "$(L_{sz}+L_\\text{fej})/8$ bit",
+       "why": "A méretek byte-ban vannak, ezért bitre $8$-cal szorozni kell."
       }
      ]
     },
@@ -969,7 +969,7 @@
    },
    {
     "id": "s3",
-    "prompt": "Megvan a csomagméret. Melyik két képlet adja egy hívásirány sávigényét?",
+    "prompt": "Megvan a csomagméret. Melyik két képlet adja egy hívásirány sávigényét?\n\nJelölések: $r_{cs}$ csomagsebesség, $n$ szegmensek száma csomagonként, $t_{sz}$ szegmensidő, $L_{cs}$ csomagméret, $B_c$ egy hívásirány sávigénye.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -979,12 +979,12 @@
        "correct": true
       },
       {
-       "text": "$R_\\text{kodek}=L_{sz}/t_{sz}$, byte-ot bitre váltva",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége, a feladat első lépése: fejrész nélkül, csak a beszéd."
+       "text": "$r_{cs}=1/(n\\,t_{sz})$, és $B_c=L_{cs}/r_{cs}$",
+       "why": "A bit/csomag és a csomag/s szorzata ad bit/s-ot, ezért szorozni kell, nem osztani."
       },
       {
-       "text": "$A=\\lambda h$, és $a=\\dfrac AN(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a forgalom és egy kiszolgáló kihasználtsága (Erlang-méretezés)."
+       "text": "$r_{cs}=n\\,t_{sz}$, és $B_c=L_{cs}\\,r_{cs}$",
+       "why": "Az $n\\,t_{sz}$ egy csomag beszédideje. A csomagsebesség ennek a reciproka."
       }
      ]
     },
@@ -1002,12 +1002,12 @@
        "correct": true
       },
       {
-       "text": "Kisebb késleltetés, de nagyobb sávigény",
-       "why": "Ez akkor helyes, ha ez a fordított irány: kevesebb szegmens csomagonként (pl. az egyszegmenses csomag a kétszegmenseshez képest)."
+       "text": "Nagyobb sávigény, de feleakkora csomagolási késleltetés",
+       "why": "Fordítva: ritkábban megy fejrész, ezért a sávigény csökken, a második szegmensre viszont várni kell."
       },
       {
-       "text": "Kisebb azonos csatornás zavar, de kevesebb vivő",
-       "why": "Ez akkor helyes, ha ez a nagy klaszterméret (FRF) kompromisszuma a cellás rendszerben."
+       "text": "Kisebb sávigény, változatlan csomagolási késleltetés",
+       "why": "A csomag csak a második szegmens elkészülte után indulhat, ezért a csomagolási késleltetés $5$-ről $10\\,\\mathrm{ms}$-ra nő."
       }
      ]
     },
@@ -1039,11 +1039,11 @@
       },
       {
        "text": "Ennyi beszédet visz egy csomag ($n$ szegmens)",
-       "why": "Ez akkor helyes, ha ez $n\\,t_{sz}$: egy csomag beszédideje, egyben a csomagolási késleltetés ($t_\\text{csomagolás}=n\\,t_{sz}$)."
+       "why": "Ez $n\\,t_{sz}$: egy csomag beszédideje, egyben a csomagolási késleltetés ($t_\\text{csomagolás}=n\\,t_{sz}$)."
       },
       {
        "text": "Ennyi ideig halad a jel a vonalon a hívottig",
-       "why": "Ez akkor helyes, ha ez a terjedési késleltetés, $t_\\text{terjedés}$ (Kománál $\\tau$), a teljes késleltetés egyik tagja."
+       "why": "Ez a terjedési késleltetés, $t_\\text{terjedés}$ (Kománál $\\tau$), a teljes késleltetés egyik tagja."
       }
      ]
     },
@@ -1064,22 +1064,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a kodek bitsebességét?",
+    "prompt": "Melyik kifejezés adja a kodek bitsebességét?\n\nJelölések: $L_{sz}$ szegmensméret, $t_{sz}$ szegmensidő, $n$ szegmensek száma csomagonként, $L_{cs}$ csomagméret, $r_{cs}$ csomagsebesség.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\text{kodek}=\\dfrac{L_{sz}}{t_{sz}}$",
+       "text": "$\\dfrac{L_{sz}}{t_{sz}}$",
        "correct": true
       },
       {
-       "text": "$r_{cs}=\\dfrac{1}{n\\,t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a csomagsebesség, $r_{cs}$: egy csomag $n\\,t_{sz}$ beszédet visz, ennek reciproka a csomag/s."
+       "text": "$\\dfrac{1}{n\\,t_{sz}}$",
+       "why": "Ez a csomagsebesség, $r_{cs}$: egy csomag $n\\,t_{sz}$ beszédet visz, ennek reciproka a csomag/s."
       },
       {
-       "text": "$B_c=L_{cs}\\cdot r_{cs}$",
-       "why": "Ez akkor helyes, ha ez egy hívásirány sávigénye, $B_c$: a fejrészt is tartalmazza, ezért nagyobb a kodek bitsebességénél."
+       "text": "$L_{cs}\\cdot r_{cs}$",
+       "why": "Ez egy hívásirány sávigénye, $B_c$: a fejrészt is tartalmazza, ezért nagyobb a kodek bitsebességénél."
       }
      ]
     },
@@ -1089,7 +1089,7 @@
  },
  {
   "id": "ik-q-kv13-003",
-  "title": "Melyik kifejezés adja a csomagsebességet (csomag/s), ha egy csomagba $n$ szegmens kerül?",
+  "title": "Melyik kifejezés adja a csomagsebességet (csomag/s), ha egy csomagba $n$ szegmens kerül?\n\nJelölések: $t_{sz}$ szegmensidő, $L_{sz}$ szegmensméret, $L_\\text{fej}$ fejrész mérete.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -1100,22 +1100,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a csomagsebességet (csomag/s), ha egy csomagba $n$ szegmens kerül?",
+    "prompt": "Melyik kifejezés adja a csomagsebességet (csomag/s), ha egy csomagba $n$ szegmens kerül?\n\nJelölések: $t_{sz}$ szegmensidő, $L_{sz}$ szegmensméret, $L_\\text{fej}$ fejrész mérete.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$r_{cs}=\\dfrac{1}{n\\,t_{sz}}$",
+       "text": "$\\dfrac{1}{n\\,t_{sz}}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{kodek}=\\dfrac{L_{sz}}{t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége, $R_\\text{kodek}$: egy szegmens bitjei osztva a szegmensidővel."
+       "text": "$\\dfrac{L_{sz}}{t_{sz}}$",
+       "why": "Ez a kodek bitsebessége, $R_\\text{kodek}$: egy szegmens bitjei osztva a szegmensidővel."
       },
       {
-       "text": "$L_{cs}=(n\\,L_{sz}+L_\\text{fej})\\cdot 8$",
-       "why": "Ez akkor helyes, ha ez egy csomag mérete bitben, $L_{cs}$: $n$ szegmens hasznos teher plusz a fejrész, byte-ból bitre."
+       "text": "$(n\\,L_{sz}+L_\\text{fej})\\cdot 8$",
+       "why": "Ez egy csomag mérete bitben, $L_{cs}$: $n$ szegmens hasznos teher plusz a fejrész, byte-ból bitre."
       }
      ]
     },
@@ -1136,22 +1136,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Hogyan kapod meg egy VoIP-csomag méretét bitben?",
+    "prompt": "Hogyan kapod meg egy VoIP-csomag méretét bitben?\n\nJelölések: $n$ szegmensek száma csomagonként, $L_{sz}$ szegmensméret byte-ban, $L_\\text{fej}$ fejrész byte-ban.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$L_{cs}=(n\\,L_{sz}+L_\\text{fej})\\cdot 8$",
+       "text": "$(n\\,L_{sz}+L_\\text{fej})\\cdot 8$",
        "correct": true
       },
       {
-       "text": "$B_c=L_{cs}\\cdot r_{cs}$",
-       "why": "Ez akkor helyes, ha ez egy hívásirány sávigénye, $B_c$ [bit/s]: a csomagméret szorozva a csomagsebességgel."
+       "text": "$n\\,(L_{sz}+L_\\text{fej})\\cdot 8$",
+       "why": "Csomagonként csak egy fejrész megy, akárhány szegmens van benne. Ez a fejrészt is $n$-szer számolja."
       },
       {
-       "text": "$R_\\text{kodek}=\\dfrac{(L_{cs}-L_\\text{fej})\\cdot 8}{t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége rögzített csomagokból: a hasznos teher bitjei osztva a szegmensidővel."
+       "text": "$n\\,L_{sz}\\cdot 8$",
+       "why": "Ez csak a hasznos teher. A fejrész is a csomag része."
       }
      ]
     },
@@ -1172,22 +1172,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja egy hívásirány sávigényét?",
+    "prompt": "Melyik kifejezés adja egy hívásirány sávigényét?\n\nJelölések: $L_{cs}$ csomagméret, $r_{cs}$ csomagsebesség, $L_{sz}$ szegmensméret, $t_{sz}$ szegmensidő, $f_s$ mintavételi frekvencia, $b$ bitek száma mintánként.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$B_c=L_{cs}\\cdot r_{cs}$",
+       "text": "$L_{cs}\\cdot r_{cs}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{kodek}=\\dfrac{L_{sz}}{t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebessége, $R_\\text{kodek}$: csak a beszéd, fejrész nélkül."
+       "text": "$\\dfrac{L_{sz}}{t_{sz}}$",
+       "why": "Ez a kodek bitsebessége, $R_\\text{kodek}$: csak a beszéd, fejrész nélkül."
       },
       {
-       "text": "$R_\\text{PCM}=f_s\\cdot b$",
-       "why": "Ez akkor helyes, ha ez a PCM (G.711) bitsebessége: mintavételi frekvencia szorozva a mintánkénti bitszámmal, $8000\\cdot8=64\\,\\mathrm{kbit/s}$."
+       "text": "$f_s\\cdot b$",
+       "why": "Ez a PCM (G.711) bitsebessége: mintavételi frekvencia szorozva a mintánkénti bitszámmal, $8000\\cdot8=64\\,\\mathrm{kbit/s}$."
       }
      ]
     },
@@ -1218,12 +1218,12 @@
        "correct": true
       },
       {
-       "text": "Kisebb kodekbitsebesség, de nagyobb fejrész-arány",
-       "why": "Ez akkor helyes, ha ez a kis bitsebességű kodek (pl. G.729 a G.711 helyett) hatása: kevesebb a beszéd bitje, de a fejrész aránya nő."
+       "text": "Nagyobb sávigény, de kisebb csomagolási késleltetés",
+       "why": "Fordítva: kevesebb fejrész megy, ezért a sávigény csökken, a szegmensekre viszont tovább kell várni."
       },
       {
-       "text": "Szünetben kevesebb csomag, a vevő komfortzajt ad",
-       "why": "Ez akkor helyes, ha ez a hangaktivitás-érzékelés (VAD) hatása: beszédszünetben nem megy csomag."
+       "text": "Kisebb kodekbitsebesség, de nagyobb fejrész-arány",
+       "why": "A kodek bitsebessége nem függ a csomagolástól, a fejrész aránya pedig csökken, mert több beszédre jut egy fej."
       }
      ]
     },
@@ -1255,11 +1255,11 @@
       },
       {
        "text": "A csomagba tett $n$ darab kodekszegmenst",
-       "why": "Ez akkor helyes, ha ez a csomag hasznos terhe, $n\\,L_{sz}$; a fejrész ehhez jön hozzá."
+       "why": "Ez a csomag hasznos terhe, $n\\,L_{sz}$; a fejrész ehhez jön hozzá."
       },
       {
        "text": "A kodeket, az IP-címet és a portot (SDP-leírás)",
-       "why": "Ez akkor helyes, ha ezt a SIP INVITE üzenet viszi a hívás felépítésekor (SDP-leírás), nem a beszédcsomag fejrésze."
+       "why": "Ezt a SIP INVITE üzenet viszi a hívás felépítésekor (SDP-leírás), nem a beszédcsomag fejrésze."
       }
      ]
     },
@@ -1291,11 +1291,11 @@
       },
       {
        "text": "SIP, INVITE-tal",
-       "why": "Ez akkor helyes, ha a SIP a jelzés: felépíti (INVITE … ACK) és bontja (BYE) a hívást, a beszédet nem viszi."
+       "why": "A SIP a jelzés: felépíti (INVITE … ACK) és bontja (BYE) a hívást, a beszédet nem viszi."
       },
       {
        "text": "IGMP, multicasttal",
-       "why": "Ez akkor helyes, ha az IGMP-vel jelzi a vevő a routernek, melyik multicast csoportot (pl. IPTV-csatornát) kéri."
+       "why": "Az IGMP-vel jelzi a vevő a routernek, melyik multicast csoportot (pl. IPTV-csatornát) kéri."
       }
      ]
     },
@@ -1328,11 +1328,11 @@
       },
       {
        "text": "A csomagok késleltetése ingadozik (jitter)",
-       "why": "Ez akkor helyes, ha a jitter miatt kell a vevőben puffer (de-jitter puffer): kiegyenlíti a csomagok eltérő késését."
+       "why": "A jitter miatt kell a vevőben puffer (de-jitter puffer): kiegyenlíti a csomagok eltérő késését."
       },
       {
        "text": "A fejrész sokkal nagyobb a hasznos tehernél",
-       "why": "Ez akkor helyes, ha ezért sokszorosa kis szegmensű kodeknél a sávigény a kodek bitsebességének ($47$ byte fejrész, $10$ byte beszéd)."
+       "why": "A fejrész valóban nagy, és ez növeli a sávigényt, de UDP felett is így van. A TCP ellen az újraküldés okozta késés szól."
       }
      ]
     },
@@ -1353,22 +1353,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Késleltetési feladatban miből áll a VoIP teljes egyirányú késleltetése?",
+    "prompt": "Késleltetési feladatban miből áll a VoIP teljes egyirányú késleltetése?\n\nJelölések: $n$ szegmensek száma csomagonként, $t_{sz}$ szegmensidő, a többi tag az index szerinti késleltetés.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$t_\\text{VoIP}=n\\,t_{sz}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$",
+       "text": "$n\\,t_{sz}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$",
        "correct": true
       },
       {
-       "text": "$t_\\text{GSM}=(t_\\text{keret}+t_\\text{kód}+8\\,T_\\text{TDMA})\\cdot 2$",
-       "why": "Ez akkor helyes, ha ez a GSM A→B beszédkésleltetése: beszédkeret, kódolás és 8 keretes átlapolás, kétszer a rádiós szakaszon."
+       "text": "$t_{sz}/n+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}$",
+       "why": "A csomaghoz mind az $n$ szegmenst ki kell várni, ez $n\\,t_{sz}$ idő, nem $t_{sz}/n$."
       },
       {
-       "text": "$B_c=(n\\,L_{sz}+L_\\text{fej})\\cdot 8\\cdot r_{cs}$",
-       "why": "Ez akkor helyes, ha ez a VoIP sávigénye kifejtve: csomagméret bitben szorozva a csomagsebességgel."
+       "text": "$2\\,(n\\,t_{sz}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás})$",
+       "why": "Ez az oda-vissza út lenne. Az egyirányú késleltetésben minden tag egyszer szerepel."
       }
      ]
     },
@@ -1400,11 +1400,11 @@
       },
       {
        "text": "A sorban állási késleltetést",
-       "why": "Ez akkor helyes, ha ez Kománál $t_r$ (a kártyán $t_\\text{sor}$): várakozás a routerek soraiban."
+       "why": "Ez Kománál $t_r$ (a kártyán $t_\\text{sor}$): várakozás a routerek soraiban."
       },
       {
        "text": "A csomag továbbítási idejét",
-       "why": "Ez akkor helyes, ha ez Kománál $T$ (a kártyán $t_\\text{továbbítás}$): ennyi idő, amíg a csomag kimegy a vonalra."
+       "why": "Ez Kománál $T$ (a kártyán $t_\\text{továbbítás}$): ennyi idő, amíg a csomag kimegy a vonalra."
       }
      ]
     },
@@ -1436,15 +1436,15 @@
       },
       {
        "text": "bit/s",
-       "why": "Ez akkor helyes, ha ez a kodek bitsebességének ($R_\\text{kodek}$) és a sávigénynek ($B_c$) az egysége."
+       "why": "Ez a kodek bitsebességének ($R_\\text{kodek}$) és a sávigénynek ($B_c$) az egysége."
       },
       {
        "text": "byte",
-       "why": "Ez akkor helyes, ha ez a szegmens ($L_{sz}$) és a fejrész ($L_\\text{fej}$) méretének egysége a feladatokban."
+       "why": "Ez a szegmens ($L_{sz}$) és a fejrész ($L_\\text{fej}$) méretének egysége a feladatokban."
       }
      ]
     },
-    "explain": "Az $r_{cs}=1/(n\\,t_{sz})$ azt mondja meg, hány csomag megy másodpercenként. Ha „bit/s”-ot írsz mellé, a javító pontot von le.\n\n**Jelölések:** $r_{cs}$ csomagsebesség [csomag/s], $n$ egy csomagba tett beszédszegmensek száma [db], $t_{sz}$ egy beszédszegmens hossza (szegmensidő) [s], $R_\\text{kodek}$ a kodek bitsebessége [bit/s], $B_c$ egy hívásirány sávigénye [bit/s], $L_{sz}$ egy beszédszegmens mérete [byte], $L_\\text{fej}$ a csomag fejrésze (2. réteg, IP, UDP, RTP) [byte]"
+    "explain": "Az $r_{cs}=1/(n\\,t_{sz})$ azt mondja meg, hány csomag megy másodpercenként. A bit/s ettől eltérő mennyiség: ahhoz a csomag bitjeivel is szorozni kell.\n\n**Jelölések:** $r_{cs}$ csomagsebesség [csomag/s], $n$ egy csomagba tett beszédszegmensek száma [db], $t_{sz}$ egy beszédszegmens hossza (szegmensidő) [s], $R_\\text{kodek}$ a kodek bitsebessége [bit/s], $B_c$ egy hívásirány sávigénye [bit/s], $L_{sz}$ egy beszédszegmens mérete [byte], $L_\\text{fej}$ a csomag fejrésze (2. réteg, IP, UDP, RTP) [byte]"
    }
   ]
  },
@@ -1472,11 +1472,11 @@
       },
       {
        "text": "$8\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a G.729 kodek: $10\\,\\mathrm{byte}$ beszéd $10\\,\\mathrm{ms}$ alatt."
+       "why": "Ez a G.729 kodek: $10\\,\\mathrm{byte}$ beszéd $10\\,\\mathrm{ms}$ alatt."
       },
       {
        "text": "$13\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a GSM teljes sebességű beszédkódolója: $20\\,\\mathrm{ms}$-onként $260$ bit."
+       "why": "Ez a GSM teljes sebességű beszédkódolója: $20\\,\\mathrm{ms}$-onként $260$ bit."
       }
      ]
     },
@@ -1507,12 +1507,12 @@
        "correct": true
       },
       {
-       "text": "Mert az újraküldött csomag későn érkezne",
-       "why": "Ez akkor helyes, ha ezért nem TCP felett viszik a beszédet, hanem UDP felett, újraküldés nélkül."
+       "text": "Mert rövid szegmensnél a kodek több bitet ad másodpercenként",
+       "why": "A kodek bitsebessége állandó, nem függ a szegmens hosszától. A többlet a fejrészekből jön."
       },
       {
-       "text": "Mert beszédszünetben nem megy csomag",
-       "why": "Ez akkor helyes, ha ez a VAD: a sávigényt csökkenti (kb. 30–50%), nem növeli."
+       "text": "Mert minden szegmenst kétszer küld el az adó",
+       "why": "Nincs ismételt küldés. Minden csomag egyszer megy, de mindegyik viszi a teljes fejrészt."
       }
      ]
     },
@@ -1539,16 +1539,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A hasznos terhet: $L_{cs}-L_\\text{fej}$",
+       "text": "A hasznos terhet, a fejrész levonásával",
        "correct": true
       },
       {
-       "text": "A csomagsebességet: $\\dfrac{1}{n\\,t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a sávigény-feladat első lépése, ha a kodek adatai és $n$ adottak."
+       "text": "A csomagsebességet, a szegmensidőből",
+       "why": "Ez a sávigény-feladat első lépése, ha a kodek adatai és $n$ adottak."
       },
       {
-       "text": "A csomagméretet: $(n\\,L_{sz}+L_\\text{fej})\\cdot 8$",
-       "why": "Ez akkor helyes, ha ez a sávigény-feladat második lépése, ha a szegmensméret és $n$ adott."
+       "text": "A csomagméretet, a szegmensek méretéből",
+       "why": "Ez a sávigény-feladat második lépése, ha a szegmensméret és $n$ adott."
       }
      ]
     },
@@ -1580,11 +1580,11 @@
       },
       {
        "text": "Időbélyeget és sorszámot ad minden beszédcsomaghoz",
-       "why": "Ez akkor helyes, ha ezt az RTP teszi: a vevő ebből rakja sorba és ütemezi a lejátszást."
+       "why": "Ezt az RTP teszi: a vevő ebből rakja sorba és ütemezi a lejátszást."
       },
       {
        "text": "Több szegmenst gyűjt egy csomagba a fejrész miatt",
-       "why": "Ez akkor helyes, ha ez a csomagolás ($n$ szegmens/csomag): kisebb sávigény, de nagyobb késleltetés."
+       "why": "Ez a csomagolás ($n$ szegmens/csomag): kisebb sávigény, de nagyobb késleltetés."
       }
      ]
     },
@@ -1605,22 +1605,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a felajánlott forgalmat?",
+    "prompt": "Melyik kifejezés adja a felajánlott forgalmat?\n\nJelölések: $\\lambda$ hívásintenzitás, $h$ átlagos tartási idő, $P_B$ blokkolási valószínűség.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$A=\\lambda\\,h$",
+       "text": "$\\lambda\\,h$",
        "correct": true
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított (kiszolgált) forgalom, $Y$: a felajánlottból a blokkolt rész elvész."
+       "text": "$\\dfrac{\\lambda}{h}$",
+       "why": "Hosszabb hívások több kiszolgálót foglalnak, ezért a tartási idővel szorozni kell, nem osztani."
       },
       {
-       "text": "$a=\\dfrac{A}{N}\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez egy kiszolgáló átlagos kihasználtsága, $a$: a kiszolgált forgalom egy kiszolgálóra."
+       "text": "$\\lambda\\,h\\,(1-P_B)$",
+       "why": "Ez a lebonyolított forgalom. A felajánlottban a később blokkolt hívások is benne vannak."
       }
      ]
     },
@@ -1652,11 +1652,11 @@
       },
       {
        "text": "hívás/óra",
-       "why": "Ez akkor helyes, ha ez a hívásintenzitás ($\\lambda$) egysége, például $60\\,000$ hívás/óra."
+       "why": "Ez a hívásintenzitás ($\\lambda$) egysége, például $60\\,000$ hívás/óra."
       },
       {
        "text": "perc",
-       "why": "Ez akkor helyes, ha ez az átlagos tartási idő ($h$) egysége, például $h=3$ perc."
+       "why": "Ez az átlagos tartási idő ($h$) egysége, például $h=3$ perc."
       }
      ]
     },
@@ -1688,11 +1688,11 @@
       },
       {
        "text": "Véges számú kiszolgálónál a ténylegesen foglaltak átlagos számát",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom, $Y=A(1-P_B)$: a blokkolt igények nélkül."
+       "why": "Ez a lebonyolított forgalom, $Y=A(1-P_B)$: a blokkolt igények nélkül."
       },
       {
        "text": "Egy kiszolgáló idejének azt a hányadát, amikor foglalt",
-       "why": "Ez akkor helyes, ha ez a kihasználtság, $a=\\dfrac{A}{N}(1-P_B)$, pl. $2$ autónál, $A=6\\,\\mathrm{Erl}$, $P_B=0{,}72$ mellett autónként $\\frac62\\cdot0{,}28=0{,}84$."
+       "why": "Ez a kihasználtság, $a=\\dfrac{A}{N}(1-P_B)$, pl. $2$ autónál, $A=6\\,\\mathrm{Erl}$, $P_B=0{,}72$ mellett autónként $\\frac62\\cdot0{,}28=0{,}84$."
       }
      ]
     },
@@ -1713,22 +1713,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik az Erlang-B képlet zárt alakja?",
+    "prompt": "Melyik az Erlang-B képlet zárt alakja?\n\nJelölések: $A$ felajánlott forgalom, $N$ kiszolgálók száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
+       "text": "$\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
        "correct": true
       },
       {
-       "text": "$B(k)=\\dfrac{A\\,B(k-1)}{k+A\\,B(k-1)}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B rekurzió: $B(0)=1$-ből indul, és számológéppel a táblázatot helyettesíti."
+       "text": "$\\dfrac{A^N/N!}{\\sum_{k=1}^{N}A^k/k!}$",
+       "why": "A nevezőből kimaradt a $k=0$ tag, amely $1$. Az az állapot is számít, amikor minden kiszolgáló szabad."
       },
       {
-       "text": "$P_B=\\dfrac{A}{1+A}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B képlet egyetlen kiszolgálóra ($N=1$)."
+       "text": "$\\dfrac{A^N}{\\sum_{k=0}^{N}A^k}$",
+       "why": "Hiányoznak a faktoriálisok: a számlálóban $N!$, a nevező tagjaiban $k!$ az osztó."
       }
      ]
     },
@@ -1760,11 +1760,11 @@
       },
       {
        "text": "Várakozásos rendszert: akinek nem jut kiszolgáló, sorba áll",
-       "why": "Ez akkor helyes, ha ezt az Erlang-C írja le; ott a stabilitáshoz $N>A$ kell."
+       "why": "Ezt az Erlang-C írja le; ott a stabilitáshoz $N>A$ kell."
       },
       {
        "text": "Végtelen sok kiszolgálót, ahol senkit sem utasítanak el",
-       "why": "Ez akkor helyes, ha ezzel szemléltetjük a felajánlott forgalmat: ilyenkor átlagosan $A$ kiszolgáló foglalt."
+       "why": "Ezzel szemléltetjük a felajánlott forgalmat: ilyenkor átlagosan $A$ kiszolgáló foglalt."
       }
      ]
     },
@@ -1785,7 +1785,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik az Erlang-B rekurzió, amellyel táblázat nélkül, számológéppel számolhatsz?",
+    "prompt": "Melyik az Erlang-B rekurzió, amellyel táblázat nélkül, számológéppel számolhatsz?\n\nJelölések: $B(k)$ blokkolás $k$ kiszolgálóval, $A$ felajánlott forgalom.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1795,12 +1795,12 @@
        "correct": true
       },
       {
-       "text": "$P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}$",
-       "why": "Ez akkor helyes, ha ez az Erlang-B zárt alakja: kis $N$-re kézzel is kiszámolható."
+       "text": "$B(k)=\\dfrac{A\\,B(k-1)}{1+A\\,B(k-1)}$, $B(0)=1$",
+       "why": "A nevező első tagja $k$, a kiszolgálók száma az adott lépésben, nem $1$. Ez csak az első lépésben egyezik."
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom: a blokkolás kiszámítása után jön."
+       "text": "$B(k)=\\dfrac{A\\,B(k-1)}{k+A\\,B(k-1)}$, $B(0)=0$",
+       "why": "Nulláról indulva minden érték nulla maradna. Kiszolgáló nélkül minden igény elvész, ezért $B(0)=1$."
       }
      ]
     },
@@ -1821,22 +1821,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mivé egyszerűsödik az Erlang-B képlet egyetlen kiszolgálóra?",
+    "prompt": "Mivé egyszerűsödik az Erlang-B képlet egyetlen kiszolgálóra?\n\nJelölések: $A$ felajánlott forgalom, $N$ kiszolgálók száma, $P_B$ blokkolási valószínűség.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$P_B=\\dfrac{A}{1+A}$",
+       "text": "$\\dfrac{A}{1+A}$",
        "correct": true
       },
       {
-       "text": "$a=\\dfrac{A}{N}\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez egy kiszolgáló átlagos kihasználtsága."
+       "text": "$\\dfrac{A}{N}\\,(1-P_B)$",
+       "why": "Ez egy kiszolgáló átlagos kihasználtsága."
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom; $N=1$-nél ez a csatorna foglalt időaránya (pl. $\\frac13\\cdot\\frac34=\\frac14\\,\\mathrm{Erl}$)."
+       "text": "$A\\,(1-P_B)$",
+       "why": "Ez a lebonyolított forgalom; $N=1$-nél ez a csatorna foglalt időaránya (pl. $\\frac13\\cdot\\frac34=\\frac14\\,\\mathrm{Erl}$)."
       }
      ]
     },
@@ -1857,22 +1857,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a lebonyolított (kiszolgált) forgalmat?",
+    "prompt": "Melyik kifejezés adja a lebonyolított (kiszolgált) forgalmat?\n\nJelölések: $A$ felajánlott forgalom, $P_B$ blokkolási valószínűség, $\\lambda$ hívásintenzitás, $h$ átlagos tartási idő, $N$ kiszolgálók száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$Y=A\\,(1-P_B)$",
+       "text": "$A\\,(1-P_B)$",
        "correct": true
       },
       {
-       "text": "$A=\\lambda\\,h$",
-       "why": "Ez akkor helyes, ha ez a felajánlott forgalom, $A$: blokkolás nélkül ennyi lenne."
+       "text": "$\\lambda\\,h$",
+       "why": "Ez a felajánlott forgalom, $A$: blokkolás nélkül ennyi lenne."
       },
       {
-       "text": "$a=\\dfrac{A}{N}\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez egy kiszolgáló átlagos kihasználtsága: a kiszolgált forgalom $N$ kiszolgálóra osztva."
+       "text": "$\\dfrac{A}{N}\\,(1-P_B)$",
+       "why": "Ez egy kiszolgáló átlagos kihasználtsága: a kiszolgált forgalom $N$ kiszolgálóra osztva."
       }
      ]
     },
@@ -1893,22 +1893,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja egy kiszolgáló átlagos kihasználtságát?",
+    "prompt": "Melyik kifejezés adja egy kiszolgáló átlagos kihasználtságát?\n\nJelölések: $A$ felajánlott forgalom, $P_B$ blokkolási valószínűség, $N$ kiszolgálók száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$a=\\dfrac{A}{N}\\,(1-P_B)$",
+       "text": "$\\dfrac{A}{N}\\,(1-P_B)$",
        "correct": true
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom: az összes kiszolgáló együtt, nem egy."
+       "text": "$A\\,(1-P_B)$",
+       "why": "Ez a lebonyolított forgalom: az összes kiszolgáló együtt, nem egy."
       },
       {
-       "text": "$P_B\\big|_{N=1}=\\dfrac{A}{1+A}$",
-       "why": "Ez akkor helyes, ha ez a blokkolási valószínűség egyetlen kiszolgálóra ($N=1$)."
+       "text": "$\\dfrac{A}{1+A}$",
+       "why": "Ez a blokkolási valószínűség egyetlen kiszolgálóra ($N=1$)."
       }
      ]
     },
@@ -1929,7 +1929,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mivel kezdesz egy Erlang-méretezési feladatot?",
+    "prompt": "Mivel kezdesz egy Erlang-méretezési feladatot?\n\nJelölések: $\\lambda$ hívásintenzitás, $h$ átlagos tartási idő, $N$ kiszolgálók száma, $P_B$ blokkolási valószínűség.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1940,11 +1940,11 @@
       },
       {
        "text": "A táblázatból a legkisebb megfelelő $N$ kikeresésével",
-       "why": "Ez akkor helyes, ha ez a második lépés: a már kiszámolt $A$-hoz keresed a táblázatban."
+       "why": "Ez a második lépés: a már kiszámolt $A$-hoz keresed a táblázatban."
       },
       {
        "text": "A kihasználtság kiszámításával: $a=\\dfrac{A}{N}(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez az utolsó lépés, amikor $N$ és $P_B$ már megvan."
+       "why": "Ez az utolsó lépés, amikor $N$ és $P_B$ már megvan."
       }
      ]
     },
@@ -1954,7 +1954,7 @@
  },
  {
   "id": "ik-q-kv14-011",
-  "title": "Adott forgalom és megengedett blokkolás mellett hogyan választod ki a kiszolgálók számát a",
+  "title": "Adott forgalom és megengedett blokkolás mellett hogyan választod ki a kiszolgálók számát a táblázatból?\n\nJelölések: $B(N,A)$ a blokkolás $N$ kiszolgálóval és $A$ forgalommal, $P_B$ a megengedett blokkolás.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -1965,7 +1965,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Adott forgalom és megengedett blokkolás mellett hogyan választod ki a kiszolgálók számát a táblázatból?",
+    "prompt": "Adott forgalom és megengedett blokkolás mellett hogyan választod ki a kiszolgálók számát a táblázatból?\n\nJelölések: $B(N,A)$ a blokkolás $N$ kiszolgálóval és $A$ forgalommal, $P_B$ a megengedett blokkolás.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1976,11 +1976,11 @@
       },
       {
        "text": "A legkisebb $N$, amelyre $N>A$",
-       "why": "Ez akkor helyes, ha ez a várakozásos (Erlang-C) rendszer stabilitási feltétele: ott ez adja a minimális kiszolgálószámot."
+       "why": "Ez a várakozásos (Erlang-C) rendszer stabilitási feltétele. Veszteséges rendszerben $N>A$ mellett is lehet a blokkolás a korlát fölött."
       },
       {
-       "text": "A legnagyobb $n$, amelyre $t_\\text{össz}<150\\,\\mathrm{ms}$",
-       "why": "Ez akkor helyes, ha ez a VoIP-késleltetési feladat: legfeljebb hány szegmens mehet egy csomagba."
+       "text": "A legnagyobb $N$, amelyre $B(N,A)\\ge P_B$",
+       "why": "Ez az utolsó olyan kiszolgálószám, amely még kevés. A blokkolásnak a korlát alá kell kerülnie."
       }
      ]
     },
@@ -1990,7 +1990,7 @@
  },
  {
   "id": "ik-q-kv14-012",
-  "title": "GSM-cellás Erlang-feladatban hogyan kapod meg egy cella beszédcsatornáinak (kiszolgálóinak",
+  "title": "GSM-cellás Erlang-feladatban hogyan kapod meg egy cella beszédcsatornáinak (kiszolgálóinak) számát? A tört eredményt lefelé kerekíted.\n\nJelölések: $K$ vivők száma, $N$ klaszterméret.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -2001,22 +2001,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "GSM-cellás Erlang-feladatban hogyan kapod meg egy cella beszédcsatornáinak (kiszolgálóinak) számát?",
+    "prompt": "GSM-cellás Erlang-feladatban hogyan kapod meg egy cella beszédcsatornáinak (kiszolgálóinak) számát? A tört eredményt lefelé kerekíted.\n\nJelölések: $K$ vivők száma, $N$ klaszterméret.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\dfrac{K\\cdot 8}{N}$, lefelé kerekítve",
+       "text": "$\\dfrac{K\\cdot 8}{N}$",
        "correct": true
       },
       {
-       "text": "$R\\sqrt{3N}$, a cellasugárból",
-       "why": "Ez akkor helyes, ha ez a társcsatornás távolság, $D=R\\sqrt{3N}$: milyen messze van a legközelebbi azonos frekvenciás cella."
+       "text": "$K\\cdot 8$",
+       "why": "Ez a teljes klaszter csatornaszáma. A vivőkön a klaszter $N$ cellája osztozik."
       },
       {
-       "text": "$\\dfrac{A}{h}$, a táblázati forgalomból",
-       "why": "Ez akkor helyes, ha ez a hívásintenzitás: a táblázatból kapott $A$-ból ez a következő lépés."
+       "text": "$\\dfrac{K}{N}$",
+       "why": "Ez csak a cellánkénti vivők száma. Minden vivőn $8$ időrés van."
       }
      ]
     },
@@ -2048,11 +2048,11 @@
       },
       {
        "text": "Ugyanannyi kiszolgálóra több igény jut, nő a blokkolás",
-       "why": "Ez akkor helyes, ha ez akkor történik, ha a felajánlott forgalom nő, de a kiszolgálók száma nem változik."
+       "why": "Ez akkor történik, ha a felajánlott forgalom nő, de a kiszolgálók száma nem változik. Itt a forgalom marad, és a követelmény szigorodik."
       },
       {
        "text": "Senki sem vész el, de az igények sorban várnak",
-       "why": "Ez akkor helyes, ha ez a várakozásos (Erlang-C) rendszer: ott a blokkolt igény nem megy el, hanem vár."
+       "why": "Ez a várakozásos (Erlang-C) rendszer: ott a blokkolt igény nem megy el, hanem vár."
       }
      ]
     },
@@ -2062,7 +2062,7 @@
  },
  {
   "id": "ik-q-kv14-014",
-  "title": "Exponenciális tartási időnél mekkora annak valószínűsége, hogy egy hívás egy adott időnél ",
+  "title": "Exponenciális tartási időnél mekkora annak valószínűsége, hogy egy hívás egy adott időnél tovább tart?\n\nJelölések: $t$ a megadott idő, $h$ átlagos tartási idő.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -2073,22 +2073,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Exponenciális tartási időnél mekkora annak valószínűsége, hogy egy hívás egy adott időnél tovább tart?",
+    "prompt": "Exponenciális tartási időnél mekkora annak valószínűsége, hogy egy hívás egy adott időnél tovább tart?\n\nJelölések: $t$ a megadott idő, $h$ átlagos tartási idő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$P(\\tau>t)=e^{-t/h}$",
+       "text": "$e^{-t/h}$",
        "correct": true
       },
       {
-       "text": "$P_k=e^{-\\mu(k-1)}-e^{-\\mu k}$",
-       "why": "Ez akkor helyes, ha ez annak valószínűsége, hogy a hívás éppen a $k$-adik percben ér véget (percdíjas számlázás)."
+       "text": "$1-e^{-t/h}$",
+       "why": "Ez annak valószínűsége, hogy a hívás legfeljebb $t$ ideig tart, vagyis a rövidebb hívások aránya."
       },
       {
-       "text": "$k_\\text{átl}=\\dfrac{1}{1-e^{-\\mu}}$",
-       "why": "Ez akkor helyes, ha ez a megkezdett percek várható száma: $\\mu=0{,}5$ /perc esetén $1/(1-e^{-0{,}5})\\approx2{,}54$."
+       "text": "$e^{-h/t}$",
+       "why": "Fordítva van a tört. A kitevőben az idő áll az átlaghoz mérve: $-t/h$."
       }
      ]
     },
@@ -2115,16 +2115,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Két érkezés közti átlagos idő, $1/\\lambda$",
+       "text": "Két érkezés közti átlagos idő, az intenzitás reciproka",
        "correct": true
       },
       {
-       "text": "Egy kiszolgálás átlagos ideje, $h$",
-       "why": "Ez akkor helyes, ha ez a tartási idő: meddig van bent egy vásárló. Az üzletes Erlang-feladatban ezt keressük, kb. 6 perc."
+       "text": "Az érkezési intenzitás, vagyis az időegységenkénti érkezések száma",
+       "why": "Az intenzitás ennek a reciproka: $1/10$ vásárló percenként. A $10$ perc idő, nem darabszám."
       },
       {
-       "text": "Két keretcsúszás közti idő, $T$",
-       "why": "Ez akkor helyes, ha ez a két saját órájú E1-központ közti keretcsúszás ideje, $T=1/(2\\delta f_0)$."
+       "text": "Egy kiszolgálás átlagos ideje, vagyis amíg egy vásárló bent van",
+       "why": "Az a tartási idő. A mondat arról szól, milyen sűrűn érkeznek a vásárlók, nem arról, meddig maradnak."
       }
      ]
     },
@@ -2156,11 +2156,11 @@
       },
       {
        "text": "Hívásintenzitás: időegységenként hány hívás érkezik",
-       "why": "Ez akkor helyes, ha ez a $\\lambda$, az $A=\\lambda h$ első tényezője."
+       "why": "Ez a $\\lambda$, az $A=\\lambda h$ első tényezője."
       },
       {
        "text": "Kihasználtság: a kiszolgáló idejének foglalt hányada",
-       "why": "Ez akkor helyes, ha ez az $a=\\dfrac{A}{N}(1-P_B)$ kihasználtság."
+       "why": "Ez az $a=\\dfrac{A}{N}(1-P_B)$ kihasználtság."
       }
      ]
     },
@@ -2181,7 +2181,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mi kell egy várakozásos (Erlang-C) rendszer stabilitásához?",
+    "prompt": "Mi kell egy várakozásos (Erlang-C) rendszer stabilitásához?\n\nJelölések: $N$ kiszolgálók száma, $A$ felajánlott forgalom.",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -2191,12 +2191,12 @@
        "correct": true
       },
       {
-       "text": "Közös óra a központok között (szinkronizálás)",
-       "why": "Ez akkor helyes, ha ez a keretcsúszás ellenszere két digitális központ között."
+       "text": "Ugyanannyi kiszolgáló, mint a felajánlott forgalom: $N=A$",
+       "why": "Ekkor nincs tartalék. A véletlen torlódásokat a rendszer nem tudja ledolgozni, és a sor minden határon túl nő."
       },
       {
-       "text": "Azonos időegység a $\\lambda$-ban és a $h$-ban",
-       "why": "Ez akkor helyes, ha ez az $A=\\lambda h$ kiszámításának feltétele."
+       "text": "Egy kiszolgáló is elég, mert senkinek az igénye nem vész el",
+       "why": "Éppen azért nő a sor a végtelenségig, mert semmi nem vész el, és több munka érkezik, mint amennyi elvégezhető."
       }
      ]
     },
@@ -2206,7 +2206,7 @@
  },
  {
   "id": "ik-q-kv14-018",
-  "title": "A táblázatból megvan a cella forgalma. Melyik kifejezéssel kapod belőle a hívásintenzitást",
+  "title": "A táblázatból megvan a cella forgalma. Melyik kifejezéssel kapod belőle a hívásintenzitást?\n\nJelölések: $A$ a cella forgalma, $h$ átlagos hívásidő.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -2217,22 +2217,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "A táblázatból megvan a cella forgalma. Melyik kifejezéssel kapod belőle a hívásintenzitást?",
+    "prompt": "A táblázatból megvan a cella forgalma. Melyik kifejezéssel kapod belőle a hívásintenzitást?\n\nJelölések: $A$ a cella forgalma, $h$ átlagos hívásidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\lambda=\\dfrac{A}{h}$",
+       "text": "$\\dfrac{A}{h}$",
        "correct": true
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom: ennyi kiszolgáló foglalt átlagosan."
+       "text": "$A\\cdot h$",
+       "why": "A forgalom $A=\\lambda h$. Ebből $\\lambda$-hoz osztani kell a tartási idővel."
       },
       {
-       "text": "$N_\\text{cella}=\\dfrac{K\\cdot 8}{N}$",
-       "why": "Ez akkor helyes, ha ez a cella csatornaszáma (vivők × időrések / klaszterméret), az előző lépés."
+       "text": "$\\dfrac{h}{A}$",
+       "why": "Fordítva osztottál. Az $A=\\lambda h$ összefüggésből $\\lambda=A/h$."
       }
      ]
     },
@@ -2264,11 +2264,11 @@
       },
       {
        "text": "Mert a vivőket a klaszter cellái között osztják szét",
-       "why": "Ez akkor helyes, ha ezért kevesebb a cellánkénti csatorna az összesnél: $124\\cdot8/12=82{,}7$."
+       "why": "Ezért kevesebb a cellánkénti csatorna az összesnél: $124\\cdot8/12=82{,}7$."
       },
       {
        "text": "Mert a táblázatban a forgalmat felfelé kerekítjük",
-       "why": "Ez akkor helyes, ha ez a táblázat használati szabálya, ha a kiszámolt $A$ nincs benne: a biztonságos irány."
+       "why": "Ez a táblázat használati szabálya, ha a kiszámolt $A$ nincs benne: a biztonságos irány."
       }
      ]
     },
@@ -2300,11 +2300,11 @@
       },
       {
        "text": "Lefelé, mert csak egész csatornát lehet kiosztani",
-       "why": "Ez akkor helyes, ha ez a cellánkénti csatornaszám kerekítése: $82{,}7$ helyett $82$ csatorna."
+       "why": "Ez a cellánkénti csatornaszám kerekítése: $82{,}7$ helyett $82$ csatorna."
       },
       {
        "text": "Lefelé, mert a késleltetési korlát nem léphető túl",
-       "why": "Ez akkor helyes, ha ez a VoIP szegmensszáma: $n<2{,}96$ esetén $n=2$."
+       "why": "Ez a VoIP szegmensszáma: $n<2{,}96$ esetén $n=2$."
       }
      ]
     },
@@ -2336,11 +2336,11 @@
       },
       {
        "text": "Annak esélyét, hogy egy hívás egy adott időnél tovább tart",
-       "why": "Ez akkor helyes, ha ez exponenciális tartási időnél $e^{-t/h}$."
+       "why": "Ez exponenciális tartási időnél $e^{-t/h}$."
       },
       {
        "text": "Az idő azon hányadát, amikor egy kiszolgáló foglalt",
-       "why": "Ez akkor helyes, ha ez a kihasználtság, $a=\\dfrac{A}{N}(1-P_B)$."
+       "why": "Ez a kihasználtság, $a=\\dfrac{A}{N}(1-P_B)$."
       }
      ]
     },
@@ -2350,7 +2350,7 @@
  },
  {
   "id": "ik-q-kv14-022",
-  "title": "Két saját órájú E1-központ között legrosszabb esetben milyen időközönként csúszik meg egy ",
+  "title": "Két saját órájú E1-központ között legrosszabb esetben milyen időközönként csúszik meg egy keret?\n\nJelölések: $\\delta$ egy óra relatív pontossága, $f_0$ keretfrekvencia.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -2361,22 +2361,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Két saját órájú E1-központ között legrosszabb esetben milyen időközönként csúszik meg egy keret?",
+    "prompt": "Két saját órájú E1-központ között legrosszabb esetben milyen időközönként csúszik meg egy keret?\n\nJelölések: $\\delta$ egy óra relatív pontossága, $f_0$ keretfrekvencia.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$T=\\dfrac{1}{2\\delta f_0}$",
+       "text": "$\\dfrac{1}{2\\delta f_0}$",
        "correct": true
       },
       {
-       "text": "$T_\\text{keret}=\\dfrac{1}{f_0}$",
-       "why": "Ez akkor helyes, ha ez egy E1-keret hossza: $8\\,\\mathrm{kHz}$-nél $125\\,\\mu\\mathrm{s}$."
+       "text": "$\\dfrac{1}{\\delta f_0}$",
+       "why": "Ez csak az egyik óra eltérésével számol. Legrosszabb esetben a két óra ellentétes irányba tér el, ezért $2\\delta$ kell."
       },
       {
-       "text": "$k_\\text{átl}=\\dfrac{1}{1-e^{-\\mu}}$",
-       "why": "Ez akkor helyes, ha ez a megkezdett percek várható száma exponenciális hívásidőnél (percdíjas számlázás), $\\mu=0{,}5$ /perc esetén $1/(1-e^{-0{,}5})\\approx2{,}54$ perc."
+       "text": "$\\dfrac{1}{f_0}$",
+       "why": "Ez egy E1-keret hossza, $8\\,\\mathrm{kHz}$-nél $125\\,\\mu\\mathrm{s}$, nem a csúszások közti idő."
       }
      ]
     },
@@ -2408,11 +2408,11 @@
       },
       {
        "text": "A területén lévő mobilok ideiglenes adatait",
-       "why": "Ez akkor helyes, ha ez a VLR, a látogatói adatbázis (TMSI, helyterület)."
+       "why": "Ez a VLR, a látogatói adatbázis (TMSI, helyterület)."
       },
       {
        "text": "A SIM titkos kulcsát és a hitelesítő hármasokat",
-       "why": "Ez akkor helyes, ha ez az AuC: tárolja a $K_i$-t, és előállítja a RAND, SRES, $K_c$ hármast."
+       "why": "Ez az AuC: tárolja a $K_i$-t, és előállítja a RAND, SRES, $K_c$ hármast."
       }
      ]
     },
@@ -2444,11 +2444,11 @@
       },
       {
        "text": "Az előfizetők törzsadatát és az aktuális VLR-jüket",
-       "why": "Ez akkor helyes, ha ez a HLR, a honi adatbázis."
+       "why": "Ez a HLR, a honi adatbázis."
       },
       {
        "text": "A készülékek IMEI-jét fehér, fekete és szürke listán",
-       "why": "Ez akkor helyes, ha ez az EIR, a készülék-nyilvántartás."
+       "why": "Ez az EIR, a készülék-nyilvántartás."
       }
      ]
     },
@@ -2480,11 +2480,11 @@
       },
       {
        "text": "Tárolja a készülékek IMEI-listáit: fehér, fekete, szürke",
-       "why": "Ez akkor helyes, ha ez az EIR, a készülék-nyilvántartás."
+       "why": "Ez az EIR, a készülék-nyilvántartás."
       },
       {
        "text": "Tárolja az IMSI és a hívószám (MSISDN) összerendelését",
-       "why": "Ez akkor helyes, ha ez a HLR: csak ott van meg ez az összerendelés."
+       "why": "Ez a HLR: csak ott van meg ez az összerendelés."
       }
      ]
     },
@@ -2516,11 +2516,11 @@
       },
       {
        "text": "Az előfizetőt a SIM titkos kulcsával (hitelesítés)",
-       "why": "Ez akkor helyes, ha ezt az AuC adataival végzik (RAND, SRES)."
+       "why": "Ezt az AuC adataival végzik (RAND, SRES)."
       },
       {
        "text": "Hogy melyik szolgáltatóhoz került át a hívószám",
-       "why": "Ez akkor helyes, ha ezt az FNR, a számhordozhatósági adatbázis mondja meg."
+       "why": "Ezt az FNR, a számhordozhatósági adatbázis mondja meg."
       }
      ]
     },
@@ -2552,11 +2552,11 @@
       },
       {
        "text": "Hogy a hordozott szám a jó HLR-hez jusson",
-       "why": "Ez akkor helyes, ha erre az FNR adatbázis való (számhordozhatóság)."
+       "why": "Erre az FNR adatbázis való (számhordozhatóság)."
       },
       {
        "text": "Hogy a lopott készüléket ki lehessen tiltani",
-       "why": "Ez akkor helyes, ha erre az EIR fekete listája való (IMEI alapján)."
+       "why": "Erre az EIR fekete listája való (IMEI alapján)."
       }
      ]
     },
@@ -2588,11 +2588,11 @@
       },
       {
        "text": "Az előfizető nemzetközi azonosítója a SIM-en",
-       "why": "Ez akkor helyes, ha ez az IMSI."
+       "why": "Ez az IMSI."
       },
       {
        "text": "A készülék gyári azonosítója",
-       "why": "Ez akkor helyes, ha ez az IMEI, az EIR ellenőrzi."
+       "why": "Ez az IMEI, az EIR ellenőrzi."
       }
      ]
     },
@@ -2624,11 +2624,11 @@
       },
       {
        "text": "A hívott látogatott MSC/VLR-jéhez",
-       "why": "Ez akkor helyes, ha ez a második lépés: a HLR válasza után jut ide a hívás, a VLR adja meg a helyterületet."
+       "why": "Ez a második lépés: a HLR válasza után jut ide a hívás, a VLR adja meg a helyterületet."
       },
       {
        "text": "A küldő honos SMSC-jéhez",
-       "why": "Ez akkor helyes, ha ez az SMS útja: a küldött üzenetet a küldő honos SMSC-je fogadja."
+       "why": "Ez az SMS útja: a küldött üzenetet a küldő honos SMSC-je fogadja."
       }
      ]
     },
@@ -2660,11 +2660,11 @@
       },
       {
        "text": "A mobil új helyterületre lépve bejelenti a helyét",
-       "why": "Ez akkor helyes, ha ez a helyfrissítés (location update, LU)."
+       "why": "Ez a helyfrissítés (location update, LU)."
       },
       {
        "text": "A hálózat hívás közben átadja a mobilt a szomszéd cellának",
-       "why": "Ez akkor helyes, ha ez a hívásátadás (handover, HO)."
+       "why": "Ez a hívásátadás (handover, HO)."
       }
      ]
     },
@@ -2696,11 +2696,11 @@
       },
       {
        "text": "Hívás nélkül, új helyterületre lépve",
-       "why": "Ez akkor helyes, ha ilyenkor helyfrissítés (LU) van."
+       "why": "Ilyenkor helyfrissítés (LU) van."
       },
       {
        "text": "Bejövő hívásnál, ha a mobil cellája nem ismert",
-       "why": "Ez akkor helyes, ha ilyenkor paging van: a helyterület minden cellája szólítja a mobilt."
+       "why": "Ilyenkor paging van: a helyterület minden cellája szólítja a mobilt."
       }
      ]
     },
@@ -2732,11 +2732,11 @@
       },
       {
        "text": "Hívás közben, amikor másik cellába ér",
-       "why": "Ez akkor helyes, ha ilyenkor hívásátadás (HO) van, nem helyfrissítés."
+       "why": "Ilyenkor hívásátadás (HO) van, nem helyfrissítés."
       },
       {
        "text": "Amikor a hálózat bejövő hívásnál keresi",
-       "why": "Ez akkor helyes, ha ez a paging: a mobil erre válaszol, de ez nem helyfrissítés."
+       "why": "Ez a paging: a mobil erre válaszol, de ez nem helyfrissítés."
       }
      ]
     },
@@ -2768,11 +2768,11 @@
       },
       {
        "text": "A címzett honos HLR-je, akárhol van a címzett",
-       "why": "Ez akkor helyes, ha ezt kérdezi le az SMSC (SRI4SM), hogy megtudja, hol van a címzett; nem kézbesít."
+       "why": "Ezt kérdezi le az SMSC (SRI4SM), hogy megtudja, hol van a címzett; nem kézbesít."
       },
       {
        "text": "A küldőt éppen kiszolgáló hálózat EIR-je",
-       "why": "Ez akkor helyes, ha ez ellenőrzi a küldő készülékét: az EIR mindig a kiszolgáló hálózaté."
+       "why": "Ez ellenőrzi a küldő készülékét: az EIR mindig a kiszolgáló hálózaté."
       }
      ]
     },
@@ -2803,12 +2803,12 @@
        "correct": true
       },
       {
-       "text": "SUBMIT, SRI4SM, ForwardSM, kézbesítési jelentés",
-       "why": "Ez akkor helyes, ha ez a GSM SMS útja: küldés az SMSC-be, HLR-lekérdezés, továbbítás, nyugta."
+       "text": "INVITE, 180 Ringing, 100 Trying, ACK, 200 OK",
+       "why": "A 100 Trying csak azt jelzi, hogy a kérés megérkezett, ezért megelőzi a csengést. Az ACK pedig a 200 OK nyugtája, tehát utána jön."
       },
       {
-       "text": "SRI a HLR-hez, útvonal, paging, hitelesítés",
-       "why": "Ez akkor helyes, ha ez a bejövő GSM-hívás menete: a hívott megkeresése."
+       "text": "INVITE, 100 Trying, 200 OK, 180 Ringing, ACK",
+       "why": "A 200 OK azt jelenti, hogy a hívott felvette. A csengés (180 Ringing) ezt megelőzi."
       }
      ]
     },
@@ -2888,11 +2888,11 @@
       },
       {
        "text": "Egy E1-keret egy időrése (TDM)",
-       "why": "Ez akkor helyes, ha ez egy beszédcsatorna a vezetékes E1-en, $64\\,\\mathrm{kbit/s}$."
+       "why": "Ez egy beszédcsatorna a vezetékes E1-en, $64\\,\\mathrm{kbit/s}$."
       },
       {
        "text": "Egy $200\\,\\mathrm{kHz}$-es vivő mind a 8 időrése",
-       "why": "Ez akkor helyes, ha ez egy teljes vivő (frekvenciapár): 8 beszélgetés osztozik rajta."
+       "why": "Ez egy teljes vivő (frekvenciapár): 8 beszélgetés osztozik rajta."
       }
      ]
     },
@@ -2924,11 +2924,11 @@
       },
       {
        "text": "A központok egy közös órához vannak szinkronizálva",
-       "why": "Ez akkor helyes, ha ez a keretcsúszás ellenszere: közös órával nincs csúszás."
+       "why": "Ez a keretcsúszás ellenszere: közös órával nincs csúszás."
       },
       {
        "text": "A 30 csatorna jelzése egy közös időrésben megy",
-       "why": "Ez akkor helyes, ha ez az E1 TS16 időrése: 16 keretes multikeretben viszi a jelzést."
+       "why": "Ez az E1 TS16 időrése: 16 keretes multikeretben viszi a jelzést."
       }
      ]
     },
@@ -2959,12 +2959,12 @@
        "correct": true
       },
       {
-       "text": "Az átlapolás 8 TDMA-keretre szórja a biteket",
-       "why": "Ez akkor helyes, ha ebből jön ugyanebben a képletben a $8\\,T_\\text{TDMA}$ tag."
+       "text": "A hang oda-vissza utat tesz meg, mint a visszhang",
+       "why": "A kérdés az, mikor hallja B azt, amit A mond, ez egyirányú út. A két rádiós szakasz miatt kell a kettes szorzó."
       },
       {
-       "text": "Két óra ellentétes irányba téved, így az eltérés $2\\delta$",
-       "why": "Ez akkor helyes, ha ez a keretcsúszás legrosszabb esete két E1-központ között: $T=1/(2\\delta f_0)$."
+       "text": "A kódolás és a dekódolás is ugyanannyi ideig tart",
+       "why": "A kettes szorzó a teljes rádiós láncra vonatkozik, nem csak a kódolásra: A felfelé, B lefelé irányban is végigmegy rajta a beszéd."
       }
      ]
     },
@@ -2996,11 +2996,11 @@
       },
       {
        "text": "Megmondja, melyik VLR alatt van éppen az előfizető",
-       "why": "Ez akkor helyes, ha ezt a HLR tudja."
+       "why": "Ezt a HLR tudja."
       },
       {
        "text": "Megmondja, hogy a készülék lopott-e (IMEI)",
-       "why": "Ez akkor helyes, ha ezt az EIR tudja (fekete lista)."
+       "why": "Ezt az EIR tudja (fekete lista)."
       }
      ]
     },
@@ -3021,22 +3021,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik képlettel kapod a tartási idő eloszlásának paraméterét?",
+    "prompt": "Melyik képlettel kapod a tartási idő eloszlásának paraméterét?\n\nJelölések: $p$ a $t$ időnél hosszabb hívások aránya, a keresett paraméter $\\mu=1/h$, ahol $h$ az átlagos tartási idő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$\\mu=-\\dfrac{\\ln p}{t}$",
+       "text": "$-\\dfrac{\\ln p}{t}$",
        "correct": true
       },
       {
-       "text": "$h=\\dfrac{1}{\\mu}$",
-       "why": "Ez akkor helyes, ha ez az átlagos tartási idő: a paraméter ismeretében ezzel kapod meg, pl. $1/0{,}34\\approx2{,}94$ perc (ez a feladat $\\mu$-je)."
+       "text": "$-\\dfrac{t}{\\ln p}$",
+       "why": "Ez az átlagos tartási idő, itt kb. $2{,}94$ perc. A paraméter ennek a reciproka."
       },
       {
-       "text": "$k_\\text{átl}=\\dfrac{1}{1-e^{-\\mu}}$",
-       "why": "Ez akkor helyes, ha ez a megkezdett percek várható száma percalapú számlázásnál; a paraméter ismeretében számolod."
+       "text": "$-\\dfrac{\\ln(1-p)}{t}$",
+       "why": "Ez akkor lenne jó, ha $p$ a rövidebb hívások aránya volna. Itt $p$ a hosszabbaké, ezért $e^{-\\mu t}=p$."
       }
      ]
     },
@@ -3046,7 +3046,7 @@
  },
  {
   "id": "ik-q-kv14-302",
-  "title": "Percalapú számlázásnál melyik kifejezés adja, átlagosan hány megkezdett percet fizet egy h",
+  "title": "Percalapú számlázásnál melyik kifejezés adja, átlagosan hány megkezdett percet fizet egy hívás?\n\nJelölések: $\\mu=1/h$ a tartási idő paramétere, $h$ átlagos hívásidő, $k$ a megkezdett percek száma.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3057,22 +3057,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Percalapú számlázásnál melyik kifejezés adja, átlagosan hány megkezdett percet fizet egy hívás?",
+    "prompt": "Percalapú számlázásnál melyik kifejezés adja, átlagosan hány megkezdett percet fizet egy hívás?\n\nJelölések: $\\mu=1/h$ a tartási idő paramétere, $h$ átlagos hívásidő, $k$ a megkezdett percek száma.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$k_\\text{átl}=\\dfrac{1}{1-e^{-\\mu}}$",
+       "text": "$\\dfrac{1}{1-e^{-\\mu}}$",
        "correct": true
       },
       {
-       "text": "$h=\\dfrac{1}{\\mu}$",
-       "why": "Ez akkor helyes, ha ez az átlagos hívásidő percben: másodperc-alapú számlázásnál ennyi percet fizet átlagosan egy hívás."
+       "text": "$\\dfrac{1}{\\mu}$",
+       "why": "Ez az átlagos hívásidő percben: másodperc-alapú számlázásnál ennyi percet fizet átlagosan egy hívás."
       },
       {
-       "text": "$P_k=e^{-\\mu(k-1)}-e^{-\\mu k}$",
-       "why": "Ez akkor helyes, ha ez annak a valószínűsége, hogy egy hívás pontosan $k$ megkezdett percet fizet."
+       "text": "$e^{-\\mu(k-1)}-e^{-\\mu k}$",
+       "why": "Ez annak a valószínűsége, hogy egy hívás pontosan $k$ megkezdett percet fizet."
       }
      ]
     },
@@ -3082,7 +3082,7 @@
  },
  {
   "id": "ik-q-kv14-303",
-  "title": "Percalapú számlázásnál mekkora annak a valószínűsége, hogy egy hívás pontosan $k$ megkezde",
+  "title": "Percalapú számlázásnál mekkora annak a valószínűsége, hogy egy hívás pontosan $k$ megkezdett percet fizet?\n\nJelölések: $\\mu=1/h$ a tartási idő paramétere, $h$ átlagos hívásidő.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3093,22 +3093,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Percalapú számlázásnál mekkora annak a valószínűsége, hogy egy hívás pontosan $k$ megkezdett percet fizet?",
+    "prompt": "Percalapú számlázásnál mekkora annak a valószínűsége, hogy egy hívás pontosan $k$ megkezdett percet fizet?\n\nJelölések: $\\mu=1/h$ a tartási idő paramétere, $h$ átlagos hívásidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$P_k=e^{-\\mu(k-1)}-e^{-\\mu k}$",
+       "text": "$e^{-\\mu(k-1)}-e^{-\\mu k}$",
        "correct": true
       },
       {
-       "text": "$P(t>k)=e^{-\\mu k}$",
-       "why": "Ez akkor helyes, ha ez annak a valószínűsége, hogy a hívás $k$ percnél tovább tart, vagyis $k$-nál több percet fizet."
+       "text": "$e^{-\\mu k}$",
+       "why": "Ez annak a valószínűsége, hogy a hívás $k$ percnél tovább tart, vagyis $k$-nál több percet fizet."
       },
       {
-       "text": "$k_\\text{átl}=\\dfrac{1}{1-e^{-\\mu}}$",
-       "why": "Ez akkor helyes, ha ez a megkezdett percek várható száma: az átlagos díjhoz ezt szorzod a percdíjjal."
+       "text": "$\\dfrac{1}{1-e^{-\\mu}}$",
+       "why": "Ez a megkezdett percek várható száma: az átlagos díjhoz ezt szorzod a percdíjjal."
       }
      ]
     },
@@ -3130,22 +3130,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a vonal szükséges sávszélességét?",
+    "prompt": "Melyik kifejezés adja a vonal szükséges sávszélességét?\n\nJelölések: $N$ egyidejű hívások száma, $B_c$ egy hívás sávigénye, $A$ felajánlott forgalom.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$B=N\\,B_c$",
+       "text": "$N\\,B_c$",
        "correct": true
       },
       {
-       "text": "$A=\\lambda\\,h$",
-       "why": "Ez akkor helyes, ha ez a felajánlott forgalom (Erlangban): ebből és a blokkolásból kaptad a méretezésnél a $28$ vonalat; sávszélesség csak a vonalszámból lesz."
+       "text": "$A\\,B_c$",
+       "why": "Az $A$ csak az egyszerre zajló hívások átlaga. Csúcsban $N$ hívás is lehet, a vonalnak azt is el kell vinnie."
       },
       {
-       "text": "$B_c=L_{cs}\\,r_{cs}$",
-       "why": "Ez akkor helyes, ha ez egyetlen hívás (egy irány) sávigénye, $B_c$: ezt kell még megszorozni az egyidejű hívások számával."
+       "text": "$\\dfrac{B_c}{N}$",
+       "why": "Ennyi jutna egy hívásra, ha $B_c$ sávon osztoznának. Minden hívásnak külön $B_c$ kell, ezért szorozni kell."
       }
      ]
     },
@@ -3166,22 +3166,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a napi hívásszámot?",
+    "prompt": "Melyik kifejezés adja a napi hívásszámot?\n\nJelölések: $\\lambda$ hívásintenzitás hívás/órában.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$n_\\text{nap}=\\lambda\\,T_\\text{nap}$",
+       "text": "$\\lambda\\cdot24$",
        "correct": true
       },
       {
-       "text": "$\\lambda=\\dfrac{A}{h}$",
-       "why": "Ez akkor helyes, ha ez a hívásintenzitás a forgalomból és a tartási időből: ha a táblázatból a forgalom jött ki, előbb ezzel kapod meg $\\lambda$-t."
+       "text": "$\\dfrac{\\lambda}{24}$",
+       "why": "Egy nap $24$ órából áll, ezért az óránkénti hívásszámot szorozni kell, nem osztani."
       },
       {
-       "text": "$t_\\text{ügyf}=\\dfrac{M}{n_\\text{nap}}$",
-       "why": "Ez akkor helyes, ha ez egy ügyfél két hívása között eltelt átlagos idő napban: $M$ ügyfél osztozik a napi $n_\\text{nap}$ híváson."
+       "text": "$\\lambda\\cdot1440$",
+       "why": "Az $1440$ a nap hossza percben. A hívás/órában adott intenzitáshoz a napot órában kell venni."
       }
      ]
     },
@@ -3191,7 +3191,7 @@
  },
  {
   "id": "ik-q-kv14-306",
-  "title": "Hány naponként hív átlagosan egy ügyfél, ha ismert az ügyfelek száma és a napi hívásszám?",
+  "title": "Hány naponként hív átlagosan egy ügyfél, ha ismert az ügyfelek száma és a napi hívásszám?\n\nJelölések: $M$ ügyfelek száma, $n_\\text{nap}$ napi hívásszám.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3202,22 +3202,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Hány naponként hív átlagosan egy ügyfél, ha ismert az ügyfelek száma és a napi hívásszám?",
+    "prompt": "Hány naponként hív átlagosan egy ügyfél, ha ismert az ügyfelek száma és a napi hívásszám?\n\nJelölések: $M$ ügyfelek száma, $n_\\text{nap}$ napi hívásszám.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$t_\\text{ügyf}=\\dfrac{M}{n_\\text{nap}}$",
+       "text": "$\\dfrac{M}{n_\\text{nap}}$",
        "correct": true
       },
       {
-       "text": "$n_\\text{nap}=\\lambda\\,T_\\text{nap}$",
-       "why": "Ez akkor helyes, ha ez a napi hívásszám: az óránkénti intenzitás szorozva a nap hosszával."
+       "text": "$\\dfrac{n_\\text{nap}}{M}$",
+       "why": "Ez az egy ügyfélre jutó napi hívásszám. A két hívás közti idő ennek a reciproka."
       },
       {
-       "text": "$t_\\text{köz}=\\dfrac{1}{\\lambda}$",
-       "why": "Ez akkor helyes, ha ez két egymást követő hívás között eltelt átlagos idő az egész rendszerben (bármelyik ügyféltől)."
+       "text": "$\\dfrac{1}{n_\\text{nap}}$",
+       "why": "Ez két egymást követő, bármelyik ügyféltől érkező hívás közti idő. Egy adott ügyfélre még szorozni kell az ügyfelek számával."
       }
      ]
     },
@@ -3238,22 +3238,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik kifejezés adja a felajánlott forgalmat ezekből az adatokból?",
+    "prompt": "Melyik kifejezés adja a felajánlott forgalmat ezekből az adatokból?\n\nJelölések: $M$ előfizetők száma, $\\lambda_1$ egy előfizető hívásintenzitása, $h$ átlagos tartási idő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$A=M\\,\\lambda_1\\,h$",
+       "text": "$M\\,\\lambda_1\\,h$",
        "correct": true
       },
       {
-       "text": "$t_\\text{ügyf}=\\dfrac{M}{n_\\text{nap}}$",
-       "why": "Ez akkor helyes, ha ez egy előfizető két hívása között eltelt átlagos idő (napban), ha a napi hívásszám ismert."
+       "text": "$\\lambda_1\\,h$",
+       "why": "Ez egyetlen előfizető forgalma. Az összes előfizetőét kell venni, ezért $M$-mel is szorozni kell."
       },
       {
-       "text": "$Y=A\\,(1-P_B)$",
-       "why": "Ez akkor helyes, ha ez a lebonyolított forgalom: a felajánlottból a blokkolt rész nélkül."
+       "text": "$\\dfrac{M\\,\\lambda_1}{h}$",
+       "why": "A forgalom a hívásintenzitás és a tartási idő szorzata, nem hányadosa."
       }
      ]
     },
@@ -3285,11 +3285,11 @@
       },
       {
        "text": "$58\\,\\mathrm{byte}$",
-       "why": "Ez akkor helyes, ha ez Ethernettel együtt: a $40$ byte mellé $18$ byte 2. rétegbeli fej jön."
+       "why": "Ez Ethernettel együtt: a $40$ byte mellé $18$ byte 2. rétegbeli fej jön."
       },
       {
        "text": "$47\\,\\mathrm{byte}$",
-       "why": "Ez akkor helyes, ha ezt a teljes fejrészt (2. réteggel együtt) adja meg több vizsgafeladat; ilyenkor a megadott értékkel számolsz."
+       "why": "Ezt a teljes fejrészt (2. réteggel együtt) adja meg több vizsgafeladat; ilyenkor a megadott értékkel számolsz."
       }
      ]
     },
@@ -3310,22 +3310,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Hogyan számolod egy csomag továbbítási (kiküldési) késleltetését?",
+    "prompt": "Hogyan számolod egy csomag továbbítási (kiküldési) késleltetését?\n\nJelölések: $L_{cs}$ csomagméret bitben, $R_\\text{vonal}$ a vonal bitsebessége, $d$ távolság, $v$ a jel terjedési sebessége, $n$ szegmensek száma csomagonként, $t_{sz}$ szegmensidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$t_\\text{továbbítás}=\\dfrac{L_{cs}}{R_\\text{vonal}}$",
+       "text": "$\\dfrac{L_{cs}}{R_\\text{vonal}}$",
        "correct": true
       },
       {
-       "text": "$t_\\text{terjedés}=\\dfrac{d}{v}$",
-       "why": "Ez akkor helyes, ha ez a terjedési késleltetés: a távolság osztva a jel terjedési sebességével."
+       "text": "$\\dfrac{d}{v}$",
+       "why": "Ez a terjedési késleltetés: a távolság osztva a jel terjedési sebességével."
       },
       {
-       "text": "$t_\\text{csomagolás}=n\\,t_{sz}$",
-       "why": "Ez akkor helyes, ha ez a csomagolási késleltetés: ennyi beszédet kell összegyűjteni egy csomaghoz."
+       "text": "$n\\,t_{sz}$",
+       "why": "Ez a csomagolási késleltetés: ennyi beszédet kell összegyűjteni egy csomaghoz."
       }
      ]
     },
@@ -3335,7 +3335,7 @@
  },
  {
   "id": "ik-q-kv13-303",
-  "title": "A sávigényhez $5\\,\\%$ hívásszervezési (jelzés-) többletet kell hozzáadni. Melyik kifejezés",
+  "title": "A sávigényhez $5\\,\\%$ hívásszervezési (jelzés-) többletet kell hozzáadni. Melyik kifejezés kell?\n\nJelölések: $B_c$ egy hívásirány sávigénye jelzés nélkül.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3346,22 +3346,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "A sávigényhez $5\\,\\%$ hívásszervezési (jelzés-) többletet kell hozzáadni. Melyik kifejezés kell?",
+    "prompt": "A sávigényhez $5\\,\\%$ hívásszervezési (jelzés-) többletet kell hozzáadni. Melyik kifejezés kell?\n\nJelölések: $B_c$ egy hívásirány sávigénye jelzés nélkül.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$B_\\text{jelz}=1{,}05\\,B_c$",
+       "text": "$1{,}05\\,B_c$",
        "correct": true
       },
       {
-       "text": "$B_\\text{két}=2\\,B_c$",
-       "why": "Ez akkor helyes, ha ez egy beszélgetés két irányának együttes sávigénye."
+       "text": "$0{,}05\\,B_c$",
+       "why": "Ez csak maga a többlet. Az eredeti sávigényt is hozzá kell adni."
       },
       {
-       "text": "$B=N\\,B_c$",
-       "why": "Ez akkor helyes, ha ez $N$ egyidejű hívás sávigénye, pl. Erlang-méretezés után."
+       "text": "$0{,}95\\,B_c$",
+       "why": "Ez $5\\,\\%$-kal csökkentené a sávigényt. A jelzés többletet jelent."
       }
      ]
     },
@@ -3382,22 +3382,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "A fejrész arányát a teljes csomaghoz viszonyítva kérik. Melyik hányadost számolod?",
+    "prompt": "A fejrész arányát a teljes csomaghoz viszonyítva kérik. Melyik hányadost számolod?\n\nJelölések: $L_\\text{fej}$ fejrész mérete, $n$ szegmensek száma csomagonként, $L_{sz}$ szegmensméret.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$a_\\text{cs}=\\dfrac{L_\\text{fej}}{n\\,L_{sz}+L_\\text{fej}}$",
+       "text": "$\\dfrac{L_\\text{fej}}{n\\,L_{sz}+L_\\text{fej}}$",
        "correct": true
       },
       {
-       "text": "$a_\\text{teher}=\\dfrac{L_\\text{fej}}{n\\,L_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a fejrész a hasznos teherhez viszonyítva (pl. $58/160=36\\,\\%$); mindig mondd meg, mihez viszonyítasz."
+       "text": "$\\dfrac{L_\\text{fej}}{n\\,L_{sz}}$",
+       "why": "Ez a fejrész a hasznos teherhez viszonyítva, például $58/160=36\\,\\%$. A kérdés a teljes csomagra vonatkozik."
       },
       {
-       "text": "$\\dfrac{B_c}{R_\\text{kodek}}=\\dfrac{L_{cs}\\,r_{cs}}{R_\\text{kodek}}$",
-       "why": "Ez akkor helyes, ha ez azt adja meg, hányszorosa egy hívásirány sávigénye a kodek bitsebességének."
+       "text": "$\\dfrac{n\\,L_{sz}}{n\\,L_{sz}+L_\\text{fej}}$",
+       "why": "Ez a hasznos teher aránya a teljes csomagban, nem a fejrészé."
       }
      ]
     },
@@ -3407,7 +3407,7 @@
  },
  {
   "id": "ik-q-kv13-305",
-  "title": "Ismert a kodek bitsebessége és a szegmensidő. Hogyan kapod egy szegmens méretét byte-ban?",
+  "title": "Ismert a kodek bitsebessége és a szegmensidő. Hogyan kapod egy szegmens méretét byte-ban?\n\nJelölések: $R_\\text{kodek}$ a kodek bitsebessége, $t_{sz}$ szegmensidő.",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3418,22 +3418,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Ismert a kodek bitsebessége és a szegmensidő. Hogyan kapod egy szegmens méretét byte-ban?",
+    "prompt": "Ismert a kodek bitsebessége és a szegmensidő. Hogyan kapod egy szegmens méretét byte-ban?\n\nJelölések: $R_\\text{kodek}$ a kodek bitsebessége, $t_{sz}$ szegmensidő.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$L_{sz}=\\dfrac{R_\\text{kodek}\\,t_{sz}}{8}$",
+       "text": "$\\dfrac{R_\\text{kodek}\\,t_{sz}}{8}$",
        "correct": true
       },
       {
-       "text": "$L_{cs}=(n\\,L_{sz}+L_\\text{fej})\\cdot8$",
-       "why": "Ez akkor helyes, ha ez egy csomag mérete bitben: $n$ szegmens és a fejrész, byte-ból bitre váltva."
+       "text": "$R_\\text{kodek}\\,t_{sz}\\cdot8$",
+       "why": "Az $R_\\text{kodek}\\,t_{sz}$ bitben adja a méretet. Byte-hoz $8$-cal osztani kell, nem szorozni."
       },
       {
-       "text": "$r_{cs}=\\dfrac{1}{n\\,t_{sz}}$",
-       "why": "Ez akkor helyes, ha ez a csomagsebesség (csomag/s), ha egy csomagba $n$ szegmens kerül."
+       "text": "$\\dfrac{R_\\text{kodek}}{8\\,t_{sz}}$",
+       "why": "Hosszabb szegmensbe több beszéd kerül, ezért a szegmensidővel szorozni kell, nem osztani."
       }
      ]
     },
@@ -3454,22 +3454,22 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mekkora legyen legalább a vevő de-jitter pufferének késleltetése?",
+    "prompt": "Mekkora legyen legalább a vevő de-jitter pufferének késleltetése?\n\nJelölések: $D_{\\max}$ a legnagyobb, $D_{\\min}$ a legkisebb csomagkésleltetés.",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "$t_\\text{puffer}\\ge D_{\\max}-D_{\\min}$",
+       "text": "$D_{\\max}-D_{\\min}$",
        "correct": true
       },
       {
-       "text": "$t_\\text{csomagolás}=n\\,t_{sz}$",
-       "why": "Ez akkor helyes, ha ez a csomagolási késleltetés: ennyi beszédet gyűjt össze az adó egy csomaghoz."
+       "text": "$D_{\\max}$",
+       "why": "Csak az ingadozást kell kiegyenlíteni. A $D_{\\min}$ minden csomagnál közös, ezt nem kell pufferelni, így ennél kevesebb is elég."
       },
       {
-       "text": "$t_\\text{továbbítás}=\\dfrac{L_{cs}}{R_\\text{vonal}}$",
-       "why": "Ez akkor helyes, ha ez a továbbítási késleltetés: a csomag kiküldésének ideje a vonalra."
+       "text": "$\\dfrac{D_{\\max}+D_{\\min}}{2}$",
+       "why": "Ez a két szélső érték átlaga, nem az ingadozás mértéke. A leggyorsabb csomagnak a leglassabbat kell megvárnia."
       }
      ]
     },
@@ -3501,11 +3501,11 @@
       },
       {
        "text": "$64\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a G.711 (PCM) kodek: $8\\,\\mathrm{kHz}\\cdot8\\,\\mathrm{bit}$."
+       "why": "Ez a G.711 (PCM) kodek: $8\\,\\mathrm{kHz}\\cdot8\\,\\mathrm{bit}$."
       },
       {
        "text": "$13\\,\\mathrm{kbit/s}$",
-       "why": "Ez akkor helyes, ha ez a GSM full-rate beszédkódoló kimenete."
+       "why": "Ez a GSM full-rate beszédkódoló kimenete."
       }
      ]
     },
@@ -3532,16 +3532,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\text{E1}=32\\cdot8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
+       "text": "$32\\cdot8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{ir}=8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha ez egy időrés, azaz egy beszédcsatorna sebessége: $64\\,\\mathrm{kbit/s}$."
+       "text": "$30\\cdot8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
+       "why": "Ez csak a beszédcsatornák sebessége. A TS0 és a TS16 időrés bitjei is átmennek a vonalon."
       },
       {
-       "text": "$R_\\text{jelz}=\\dfrac{4\\,\\mathrm{bit}}{16\\cdot125\\,\\mu\\mathrm{s}}$",
-       "why": "Ez akkor helyes, ha ez egy beszédcsatorna jelzéseinek sebessége a TS16-ban: $2\\,\\mathrm{kbit/s}$."
+       "text": "$8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
+       "why": "Ez egyetlen időrés, azaz egy beszédcsatorna sebessége: $64\\,\\mathrm{kbit/s}$."
       }
      ]
     },
@@ -3568,16 +3568,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$T_\\text{E1}=\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
+       "text": "$\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
        "correct": true
       },
       {
-       "text": "$T_b=\\dfrac{1}{2{,}048\\,\\mathrm{Mbit/s}}$",
-       "why": "Ez akkor helyes, ha ez egy bit ideje ($0{,}49\\,\\mu\\mathrm{s}$); egy időrés $8$ bit."
+       "text": "$\\dfrac{125\\,\\mu\\mathrm{s}}{30}$",
+       "why": "A keretben mind a $32$ időrés helyet foglal, a két szolgálati időrés is, nem csak a $30$ beszédcsatorna."
       },
       {
-       "text": "$T_\\text{GSM}=\\dfrac{4{,}615\\,\\mathrm{ms}}{8}$",
-       "why": "Ez akkor helyes, ha ez a GSM-időrés hossza ($577\\,\\mu\\mathrm{s}$): a TDMA-keret nyolc időrésre osztva."
+       "text": "$\\dfrac{1}{2{,}048\\,\\mathrm{Mbit/s}}$",
+       "why": "Ez egyetlen bit ideje ($0{,}49\\,\\mu\\mathrm{s}$). Egy időrés $8$ bitből áll."
       }
      ]
     },
@@ -3587,7 +3587,7 @@
  },
  {
   "id": "ik-q-kv16-303",
-  "title": "Egy beszédcsatornára a TS16-ban $16$ keretenként $4$ bit jelzés jut. Melyik kifejezés adja",
+  "title": "Egy beszédcsatornára a TS16-ban $16$ keretenként $4$ bit jelzés jut. Melyik kifejezés adja a csatorna jelzéssebességét?",
   "unit": "u11-forgalom",
   "tipus": "kartya",
   "tema": [
@@ -3604,16 +3604,16 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$R_\\text{jelz}=\\dfrac{4\\,\\mathrm{bit}}{16\\cdot125\\,\\mu\\mathrm{s}}$",
+       "text": "$\\dfrac{4\\,\\mathrm{bit}}{16\\cdot125\\,\\mu\\mathrm{s}}$",
        "correct": true
       },
       {
-       "text": "$R_\\text{TS16}=8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
-       "why": "Ez akkor helyes, ha ez a teljes TS16 sebessége ($64\\,\\mathrm{kbit/s}$), ezen osztozik a $30$ beszédcsatorna."
+       "text": "$\\dfrac{4\\,\\mathrm{bit}}{125\\,\\mu\\mathrm{s}}$",
+       "why": "Egy csatorna nem minden keretben kap jelzésbiteket, csak $16$ keretenként egyszer."
       },
       {
-       "text": "$T_\\text{E1}=\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
-       "why": "Ez akkor helyes, ha ez egy E1-időrés hossza."
+       "text": "$8\\,\\mathrm{bit}\\cdot8\\,\\mathrm{kHz}$",
+       "why": "Ez a teljes TS16 sebessége ($64\\,\\mathrm{kbit/s}$), ezen osztozik a $30$ beszédcsatorna."
       }
      ]
     },

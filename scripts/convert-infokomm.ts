@@ -155,7 +155,7 @@ const qStep = (q: any, i: number) => ({
   id: `s${i + 1}`,
   prompt: q.q,
   hints: [],
-  answer: { kind: 'choice', options: [{ text: q.correct, correct: true }, ...q.wrong.map((w: any) => ({ text: w.text, why: `Ez akkor helyes, ha ${w.is.replace(/^[A-ZÁÉ]/, (c: string) => c.toLowerCase())}` }))] },
+  answer: { kind: 'choice', options: [{ text: q.correct, correct: true }, ...q.wrong.map((w: any) => ({ text: w.text, why: w.is.replace(/^[a-záéíóöőúüű]/, (c: string) => c.toUpperCase()) }))] },
   explain: q.why + symTable(q.jel) + (q.pelda ? `\n\n**Példa:** ${q.pelda}` : ''),
 })
 const chains = new Map<string, any[]>()
@@ -175,7 +175,7 @@ const mkQ = (id: string, title: string, items: any[]) => {
   })
 }
 for (const [cid, items] of chains) mkQ(`ik-q-${slug(cid)}`, items[0].chain.title, items.sort((a, b) => a.chain.part - b.chain.part))
-for (const q of singles) mkQ(`ik-q-${slug(q.id)}`, q.q.replace(/\$[^$]*\$/g, (m: string) => m).slice(0, 90), [q])
+for (const q of singles) mkQ(`ik-q-${slug(q.id)}`, q.q.replace(/\$[^$]*\$/g, (m: string) => m), [q])
 
 // ---------- write per unit ----------
 const write = (arr: any[], tag: string) => {

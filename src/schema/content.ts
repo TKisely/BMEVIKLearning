@@ -45,8 +45,8 @@ export const Answer: z.ZodType<any> = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('choice'), options: z.array(Option).min(2) }),
   z.object({ kind: z.literal('multi'), options: z.array(Option).min(1), optional: z.array(z.string()).optional() }),
   z.object({ kind: z.literal('number'), value: z.number(), unit: z.string(), tol: z.number().positive().optional(), alt: z.array(z.number()).optional() }),
-  z.object({ kind: z.literal('term'), accept: z.array(z.string()).min(1), display: z.string().optional(), choices: z.array(z.string()).optional() }),
-  z.object({ kind: z.literal('formula'), expr: z.string(), vars: z.record(z.string(), z.tuple([z.number(), z.number()])), tex: z.string().optional(), tiles: z.array(z.string()).optional() }),
+  z.object({ kind: z.literal('term'), accept: z.array(z.string()).min(1), display: z.string().optional(), choices: z.array(z.string()).optional(), cols: z.number().int().positive().optional() }),
+  z.object({ kind: z.literal('formula'), expr: z.string(), vars: z.record(z.string(), z.tuple([z.number(), z.number()])), tex: z.string().optional(), symTex: z.record(z.string(), z.string()).optional(), tiles: z.array(z.string()).optional() }),
   z.object({ kind: z.literal('self'), answer: z.string() }),
 ])
 
@@ -57,6 +57,8 @@ export const Step = z.object({
   answer: Answer,
   mistakes: z.array(z.object({ when: Answer, msg: z.string() })).optional(),
   explain: z.string().default(''),
+  /** rule ids (docs/CONTENT_RULES.md) whose automatic hit a reader checked and found false */
+  reviewed: z.array(z.string()).optional(),
 })
 
 export const Exercise = z.object({

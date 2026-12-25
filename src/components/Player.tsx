@@ -7,7 +7,7 @@ import { Star } from './Star'
 import { recordQuestion } from '../lib/progress'
 import { FormulaFirst, filledFormula, CalcBox, WordFormula, explainFor } from './Guided'
 import { unitOf, inForm } from '../lib/guided'
-import { parseNumber, numberMatches, numberDiagnosis, termMatches, formulaEquivalent, formatNumber, exprToTex } from '../lib/answer'
+import { naturalOrder, parseNumber, numberMatches, numberDiagnosis, termMatches, formulaEquivalent, formatNumber, exprToTex } from '../lib/answer'
 
 export interface RStep {
   id: string
@@ -77,7 +77,12 @@ export function check(step: RStep, st: StepState): { ok: boolean | null; msg?: s
       const extra = st.picked.filter((i) => !want.includes(i)).length
       if (!st.picked.length) return { ok: null, msg: 'Jelöld ki az összes helyeset, aztán Enter.' }
       if (!miss && !extra) return { ok: true }
-      return { ok: false, msg: [miss && `${miss} hiányzik`, extra && `${extra} fölösleges`].filter(Boolean).join(', ') + '.' }
+      const count = [miss && `${miss} hiányzik`, extra && `${extra} fölösleges`].filter(Boolean).join(', ') + '.'
+      // a note written for exactly this set of picks, otherwise the reason of the first wrong pick
+      const texts = st.picked.map((i) => a.options[i].text).sort().join('|')
+      const note = (step.mistakes ?? []).find((m) => m.when.options?.map((o: any) => o.text).sort().join('|') === texts)?.msg
+        ?? st.picked.map((i) => a.options[i]).find((o: any) => !o.correct && o.why)?.why
+      return { ok: false, msg: note ? `${count} ${note}` : count }
     }
     case 'term': {
       if (!st.text.trim()) return { ok: null, msg: 'Válassz vagy írj be valamit.' }
@@ -103,17 +108,18 @@ export function solutionText(a: any): string {
   switch (a.kind) {
     case 'number': return `${formatNumber(a.value)}${a.unit ? ' ' + a.unit : ''}`
     case 'term': return a.display ?? a.accept[0]
-    case 'formula': return katex.renderToString(a.tex ?? exprToTex(a.expr), { throwOnError: false })
+    case 'formula': return katex.renderToString(a.tex ?? exprToTex(a.expr, a.symTex), { throwOnError: false })
     default: return ''
   }
 }
 
 /** display order of a choice step's options: shuffled, "Egyik sem / Mindkettő / Mindegyik" style answers stay last */
-const LAST = /^(?:<[^>]+>)*\s*(egyik sem|mindkett|mindegyik|mindegy|mindh[aá]rom)/i
+const LAST = /^(?:<[^>]+>)*\s*(egyik sem|semelyik|mindkett|mindegyik|mindegy|mindh[aá]rom)/i
 function shuffleOrder(step: RStep): number[] {
   const a = step.answer as any
   if (a.kind !== 'choice' && a.kind !== 'multi') return []
   const idx = a.options.map((_: any, k: number) => k)
+  if (naturalOrder(a.options.map((o: any) => o.text))) return idx
   const tail = idx.filter((k: number) => LAST.test(a.options[k].html))
   const head = idx.filter((k: number) => !tail.includes(k))
   for (let i = head.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [head[i], head[j]] = [head[j], head[i]] }
@@ -439,9 +445,9 @@ function StepInput({ step, st, set, pick, pickTerm, submit, resolved, pool, orde
       return <ChoiceInput options={o.map((k) => a.options[k])} picked={st.picked.map((k: number) => o.indexOf(k))} onPick={(d) => pick(o[d])} disabled={resolved} multi={a.kind === 'multi'} wrong={wrong} />
     }
     case 'term':
-      return <TermInput choices={a.choices} bits={a.bits} value={st.text} onChange={edit} onSubmit={submit} onPick={pickTerm} disabled={resolved} pool={pool} wrong={wrong} />
+      return <TermInput key={step.id} choices={a.choices} bits={a.bits} keys={a.keys} cols={a.cols} value={st.text} onChange={edit} onSubmit={submit} onPick={pickTerm} disabled={resolved} pool={pool} wrong={wrong} />
     case 'formula':
-      return <FormulaInput expr={a.expr} vars={a.vars} value={st.text} onChange={edit} onSubmit={submit} disabled={resolved} wrong={wrong} />
+      return <FormulaInput symTex={a.symTex} expr={a.expr} vars={a.vars} value={st.text} onChange={edit} onSubmit={submit} disabled={resolved} wrong={wrong} />
     default:
       return null
   }

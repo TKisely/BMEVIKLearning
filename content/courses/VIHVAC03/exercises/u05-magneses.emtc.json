@@ -69,7 +69,7 @@
       }
      ]
     },
-    "explain": "$H=\\dfrac{I/4}{2\\pi R/2}$, $B=\\mu_0H=B=\\dfrac{\\mu_0I}{4\\pi R}$."
+    "explain": "$H=\\dfrac{I/4}{2\\pi R/2}$, $B=\\mu_0H=\\dfrac{\\mu_0I}{4\\pi R}$."
    }
   ]
  },
@@ -143,7 +143,7 @@
       }
      ]
     },
-    "explain": "$H=\\dfrac{I/9}{2\\pi R/3}$, $B=\\mu_0H=B=\\dfrac{\\mu_0I}{6\\pi R}$."
+    "explain": "$H=\\dfrac{I/9}{2\\pi R/3}$, $B=\\mu_0H=\\dfrac{\\mu_0I}{6\\pi R}$."
    }
   ]
  },
@@ -158,7 +158,7 @@
   ],
   "ev": "2019",
   "origin": "2019 ZH, A csoport, 2. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
-  "statement": "Egy levegőben lévő, hosszú, egyenes koaxiális kábel erében $I_1=3$ A, köpenyében $I_2=5$ A egyenáram folyik, **azonos irányba**. A külső átmérő (a kulcs szerint) $d=18$ mm. Adja meg a mágneses térerősség nagyságát a köpeny külső felszínén!",
+  "statement": "Egy levegőben lévő, hosszú, egyenes koaxiális kábel erében $I_1=3$ A, köpenyében $I_2=5$ A egyenáram folyik, **azonos irányba**. A külső átmérő $d=18$ mm. Adja meg a mágneses térerősség nagyságát a köpeny külső felszínén!",
   "steps": [
    {
     "id": "theta",
@@ -218,7 +218,7 @@
        "value": 53.1,
        "unit": "A/m"
       },
-      "msg": "Ez az ér felszínén lenne a tér ($I_1/(\\pi d)$), a kérdés a köpeny külső felszínére vonatkozik."
+      "msg": "Ez csak az ér áramából jön ($I_1/(\\pi d)$). A köpeny külső felszínén húzott kör a köpeny áramát is körülzárja."
      }
     ],
     "explain": "**Képlet:** $H=\\dfrac{I_1+I_2}{\\pi\\cdot d}$\n\n**Behelyettesítés:** $I_1\\mapsto3\\ \\mathrm{A}$, $I_2\\mapsto5\\ \\mathrm{A}$, $d\\mapsto18\\ \\mathrm{mm}$\n\n**Számolva:** $H=\\dfrac{8}{\\pi\\cdot0{,}018}\\approx141{,}5$ A/m\n\nA gerjesztési törvény szerint $H\\cdot d\\pi=I_1+I_2$, mert a két áram azonos irányú."
@@ -262,7 +262,7 @@
       },
       {
        "text": "$F=\\dfrac{\\mu_0I^2l}{\\pi d}$",
-       "why": "Ez a két vezető közötti felezővonalon mért tér alapján számolna, de a vezető helyén csak a másik vezető tere hat."
+       "why": "Ez $d/2$ távolsággal számol, de a másik vezető $d$ távolságra van."
       },
       {
        "text": "$F=QvB$",
@@ -287,13 +287,13 @@
      "value": 75,
      "unit": "µN"
     },
-    "explain": "**Képlet:** $F=\\dfrac{\\mu_0\\cdot I^2\\cdot l}{2\\pi\\cdot d}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $I\\mapsto5\\ \\mathrm{A}$, $l\\mapsto3\\ \\mathrm{m}$, $d\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $F=2\\cdot10^{-7}\\cdot\\dfrac{25\\cdot3}{0{,}2}=75\\ \\mu$N\n\n$\\mu_0=4\\pi\\cdot10^{-7}$ H/m $\\approx1{,}257\\ \\mu$H/m, így az erő közvetlenül $\\mu$N-ban jön ki. Ellentétes áramoknál taszító."
+    "explain": "**Képlet:** $F=\\dfrac{\\mu_0\\cdot I^2\\cdot l}{2\\pi\\cdot d}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $I\\mapsto5\\ \\mathrm{A}$, $l\\mapsto3\\ \\mathrm{m}$, $d\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $F=2\\cdot10^{-7}\\cdot\\dfrac{25\\cdot3}{0{,}2}=75\\ \\mu$N\n\n$\\mu_0=4\\pi\\cdot10^{-7}$ H/m $\\approx1{,}257\\ \\mu$H/m, így az erő közvetlenül $\\mu$N-ban jön ki."
    },
    {
     "id": "irany",
     "prompt": "Vonzó vagy taszító az erő?",
     "hints": [
-     "Azonos irányú áramok vonzzák egymást."
+     "Rajzold be az egyik vezető helyén a másik terét, majd nézd meg az $\\mathbf{F}=I\\,\\mathbf{l}\\times\\mathbf{B}$ erő irányát."
     ],
     "answer": {
      "kind": "choice",
@@ -426,7 +426,7 @@
       },
       {
        "text": "$L\\approx\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac dR$",
-       "why": "Ez a hosszegységre eső induktivitás (H/m), a kulcs is így adta meg. Az $l$ hosszú szakaszé ennek $l$-szerese."
+       "why": "Ez a hosszegységre eső induktivitás (H/m). Az $l$ hosszú szakaszé ennek $l$-szerese."
       },
       {
        "text": "$L=\\dfrac{\\mu_0l}{2\\pi}\\ln\\dfrac{r_2}{r_1}$",
@@ -457,7 +457,7 @@
   "steps": [
    {
     "id": "keplet",
-    "prompt": "Melyik képlettel becsülünk?",
+    "prompt": "Melyik képlettel becsülünk? ($N$ a menetszám, $a$ a tekercs sugara, $l$ a hossza)",
     "hints": [
      "Hosszú szolenoidban $H\\approx NI/l$.",
      "$\\Psi=N\\mu_0Ha^2\\pi$"
@@ -496,7 +496,7 @@
      "value": 0.355,
      "unit": "mH"
     },
-    "explain": "**Képlet:** $L=\\dfrac{\\mu_0\\cdot N^2\\cdot\\pi\\cdot r^2}{l}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $N\\mapsto300$, $r\\mapsto0{,}02\\ \\mathrm{m}$, $l\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $L\\approx\\dfrac{4\\pi\\cdot10^{-7}\\cdot9\\cdot10^4\\cdot\\pi\\cdot4\\cdot10^{-4}}{0{,}4}\\approx0{,}355$ mH"
+    "explain": "**Képlet:** $L=\\dfrac{\\mu_0\\cdot N^2\\cdot\\pi\\cdot a^2}{l}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $N\\mapsto300$, $a\\mapsto0{,}02\\ \\mathrm{m}$, $l\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $L\\approx\\dfrac{4\\pi\\cdot10^{-7}\\cdot9\\cdot10^4\\cdot\\pi\\cdot4\\cdot10^{-4}}{0{,}4}\\approx0{,}355$ mH"
    }
   ],
   "summary": "A tekercs hossza a sugár tízszerese, ezért a közelítés elfogadható. A végeken a tér kisebb, a valódi érték néhány százalékkal kisebb.",
@@ -504,8 +504,8 @@
    "L": "öninduktivitás",
    "\\mu_0": "vákuum permeabilitása",
    "N": "menetszám",
-   "r": "szolenoid sugara",
-   "l": "szolenoid hossza"
+   "l": "szolenoid hossza",
+   "a": "szolenoid sugara"
   }
  },
  {
@@ -722,7 +722,7 @@
   "steps": [
    {
     "id": "B",
-    "prompt": "Mi a válasz?",
+    "prompt": "Mekkora az indukcióvektor nagysága, $|\\mathbf{B}|$?",
     "hints": [
      "$\\mathbf{B}=\\mu_0(\\mathbf{H}+\\mathbf{M})$ vektoriális összeg."
     ],
@@ -730,7 +730,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Nem lehetséges, kevés az adat",
+       "text": "Nem határozható meg",
        "correct": true,
        "why": "Az irányok nélkül a vektoriális összeg nagysága nem számolható."
       },
@@ -802,9 +802,9 @@
     ],
     "answer": {
      "kind": "self",
-     "answer": "$I$ a vezető árama, $\\mathrm{d}\\mathbf{l}'$ a vezető áramirányú ívelemvektora az $\\mathbf{r}'$ helyen (az integrálás futó pontja), $\\mathbf{r}$ a megfigyelési pont helyvektora. Az ábrán a görbe vezető, rajta $\\mathrm{d}\\mathbf{l}'$, és az $\\mathbf{r}-\\mathbf{r}'$ vektor a vezetőtől a $P$ pontba mutat."
+     "answer": "$I$ a vezető árama, $\\mathrm{d}\\mathbf{l}'$ a vezető áramirányú ívelemvektora az $\\mathbf{r}'$ helyen (az integrálás futó pontja), $\\mathbf{r}$ a megfigyelési pont helyvektora. A rajzon a görbe a vezető, rajta $\\mathrm{d}\\mathbf{l}'$, és az $\\mathbf{r}-\\mathbf{r}'$ vektor a vezetőtől a $P$ pontba mutat."
     },
-    "explain": "A ZH-ban egy ábra is kellett a jelölésekkel."
+    "explain": "Egy vázlat segít: a görbe vezető, rajta $\\mathrm{d}\\mathbf{l}'$, és az $\\mathbf{r}-\\mathbf{r}'$ vektor a vezetőtől a $P$ megfigyelési pontig."
    }
   ]
  },
@@ -839,7 +839,7 @@
        "why": "Ez csak időben állandó (stacionárius) térben igaz."
       },
       {
-       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\Theta$",
+       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\int_S\\left(\\mathbf{J}+\\dfrac{\\partial\\mathbf{D}}{\\partial t}\\right)\\mathrm{d}\\mathbf{A}$",
        "why": "Ez a gerjesztési törvény, a mágneses tér körintegrálja."
       },
       {
@@ -902,7 +902,7 @@
        "why": "Ez csak időben állandó (stacionárius) térben igaz."
       },
       {
-       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\Theta$",
+       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\int_S\\left(\\mathbf{J}+\\dfrac{\\partial\\mathbf{D}}{\\partial t}\\right)\\mathrm{d}\\mathbf{A}$",
        "why": "Ez a gerjesztési törvény, a mágneses tér körintegrálja."
       },
       {
@@ -961,15 +961,15 @@
        "correct": true
       },
       {
-       "text": "$u=L_{12}i$",
+       "text": "$|u_i|=L_{12}i$",
        "why": "Ez a fluxus ($\\Psi=L_{12}i$), nem feszültség."
       },
       {
-       "text": "$u=\\tfrac12L_{12}i^2$",
+       "text": "$|u_i|=\\tfrac12L_{12}i^2$",
        "why": "Ez energia jellegű kifejezés."
       },
       {
-       "text": "$u=Ri$",
+       "text": "$|u_i|=Ri$",
        "why": "Ez az Ohm-törvény, a hurok ellenállása nincs megadva."
       }
      ]
@@ -1024,15 +1024,15 @@
        "correct": true
       },
       {
-       "text": "$u=L_{12}i$",
+       "text": "$|u_i|=L_{12}i$",
        "why": "Ez a fluxus ($\\Psi=L_{12}i$), nem feszültség."
       },
       {
-       "text": "$u=\\tfrac12L_{12}i^2$",
+       "text": "$|u_i|=\\tfrac12L_{12}i^2$",
        "why": "Ez energia jellegű kifejezés."
       },
       {
-       "text": "$u=Ri$",
+       "text": "$|u_i|=Ri$",
        "why": "Ez az Ohm-törvény, a hurok ellenállása nincs megadva."
       }
      ]
@@ -1117,10 +1117,24 @@
     "explain": "**Képlet:** $W_0=\\dfrac{1}{2}L_1\\cdot I_1^2+\\dfrac{1}{2}L_2\\cdot I_2^2+M\\cdot I_1\\cdot I_2$\n\n**Behelyettesítés:** $L_1\\mapsto50\\ \\mathrm{mH}$, $I_1\\mapsto2\\ \\mathrm{A}$, $L_2\\mapsto50\\ \\mathrm{mH}$, $I_2\\mapsto2\\ \\mathrm{A}$, $M\\mapsto12\\ \\mathrm{mH}$\n\n**Számolva:** $W_0=0{,}1+0{,}1+0{,}048=0{,}248$ J"
    },
    {
-    "id": "dW",
-    "prompt": "Mennyivel nő az energia ($\\Delta W$)? Az áram növelése után ($I_1=3\\ \\mathrm{A}$, $I_2=2\\ \\mathrm{A}$) a tárolt energia $W_1=0{,}225+0{,}1+0{,}072=0{,}397\\ \\mathrm{J}$.",
+    "id": "W1",
+    "prompt": "Mekkora a tárolt energia az áram növelése után ($W_1$)?",
     "hints": [
-     "Utána $I_1=3$ A, $I_2=2$ A."
+     "Csak az egyik áram változik, ezért a három tagból kettő lesz más.",
+     "$I_1=3$ A, $I_2=2$ A"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.397,
+     "unit": "J"
+    },
+    "explain": "**Képlet:** $W_1=\\dfrac{1}{2}L_1\\cdot I_1^2+\\dfrac{1}{2}L_2\\cdot I_2^2+M\\cdot I_1\\cdot I_2$\n\n**Behelyettesítés:** $L_1\\mapsto50\\ \\mathrm{mH}$, $I_1\\mapsto3\\ \\mathrm{A}$, $L_2\\mapsto50\\ \\mathrm{mH}$, $I_2\\mapsto2\\ \\mathrm{A}$, $M\\mapsto12\\ \\mathrm{mH}$\n\n**Számolva:** $W_1=0{,}225+0{,}1+0{,}072=0{,}397$ J"
+   },
+   {
+    "id": "dW",
+    "prompt": "Mennyivel nő az energia ($\\Delta W$)?",
+    "hints": [
+     "A két tárolt energia különbsége kell."
     ],
     "answer": {
      "kind": "number",
@@ -1200,7 +1214,7 @@
   "steps": [
    {
     "id": "integral",
-    "prompt": "Hogyan számoljuk a fluxust?",
+    "prompt": "Hogyan számoljuk a fluxust? ($b$ a keret oldala, $r_1$ és $r_2$ a két párhuzamos oldal távolsága a vezetőtől)",
     "hints": [
      "$B(r)=\\dfrac{\\mu_0I}{2\\pi r}$, merőleges a keret síkjára.",
      "A felületelem $b\\,\\mathrm{d}r$ csík, ezen $B$ állandó."
@@ -1240,7 +1254,7 @@
      "value": 4.16e-05,
      "unit": "Wb"
     },
-    "explain": "**Képlet:** $\\Phi=\\dfrac{\\mu_0\\cdot I\\cdot a}{2\\pi}\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $I\\mapsto300\\ \\mathrm{A}$, $a\\mapsto1\\ \\mathrm{m}$, $r_2\\mapsto2\\ \\mathrm{m}$, $r_1\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\Phi=2\\cdot10^{-7}\\cdot300\\cdot1\\cdot\\ln2\\approx4{,}16\\cdot10^{-5}$ Wb"
+    "explain": "**Képlet:** $\\Phi=\\dfrac{\\mu_0\\cdot I\\cdot b}{2\\pi}\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $I\\mapsto300\\ \\mathrm{A}$, $b\\mapsto1\\ \\mathrm{m}$, $r_2\\mapsto2\\ \\mathrm{m}$, $r_1\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\Phi=2\\cdot10^{-7}\\cdot300\\cdot1\\cdot\\ln2\\approx4{,}16\\cdot10^{-5}$ Wb"
    }
   ],
   "summary": "A forrás „Gauss-féle gerjesztési törvényt” ír. A gerjesztési törvény Ampère nevéhez fűződik, a Gauss-tétel a fluxusra vonatkozik.",
@@ -1248,9 +1262,9 @@
    "\\Phi": "keret fluxusa",
    "\\mu_0": "vákuum permeabilitása",
    "I": "vezető árama",
-   "a": "keret oldalhossza",
    "r_1": "közelebbi oldal távolsága",
-   "r_2": "távolabbi oldal távolsága"
+   "r_2": "távolabbi oldal távolsága",
+   "b": "keret oldalhossza"
   }
  },
  {
@@ -1267,7 +1281,7 @@
   "steps": [
    {
     "id": "elv",
-    "prompt": "Miért forgathatjuk el a felületet?",
+    "prompt": "Miért számolhatunk úgy, mintha a ferde felület sugárirányban állna?",
     "hints": [
      "$\\Phi=l\\,[A_z(r_1)-A_z(r_2)]$"
     ],
@@ -1275,7 +1289,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "A fluxus csak a két, árammal párhuzamos él távolságától függ",
+       "text": "Mert a fluxus csak a két, árammal párhuzamos él távolságától függ",
        "correct": true,
        "why": "A vektorpotenciál csak $r$-től függ."
       },
@@ -1428,7 +1442,7 @@
        "value": 314,
        "unit": "A"
       },
-      "msg": "A forrás is ezt számolja a $H\\cdot2\\pi R=I$ összefüggéssel, de az egyenes vezetőre érvényes, nem a körvezető középpontjára."
+      "msg": "Ez a $H\\cdot2\\pi R=I$ összefüggésből jön, ami a hosszú egyenes vezetőre érvényes, nem a körvezető középpontjára."
      }
     ],
     "explain": "**Képlet:** $I=2R\\cdot H$\n\n**Behelyettesítés:** $R\\mapsto0{,}05\\ \\mathrm{m}$, $H\\mapsto10^{3}\\ \\mathrm{A/m}$\n\n**Számolva:** $I=2\\cdot0{,}05\\cdot10^3=100$ A\n\nA körvezető középpontjában $H=\\dfrac{I}{2R}$, ebből fejeztük ki az áramot."
@@ -1589,7 +1603,7 @@
    },
    {
     "id": "L21",
-    "prompt": "b) Mekkora $L_{21}$, előjellel?",
+    "prompt": "b) Mekkora a két hurok kölcsönös induktivitása ($L_{21}$), előjellel?",
     "hints": [
      "A 2. hurok fluxusa $\\mu_0H\\cdot r_2^2\\pi$.",
      "A referenciairányok ellentétesek, a fluxus negatív.",
@@ -1614,7 +1628,7 @@
    },
    {
     "id": "psi1",
-    "prompt": "c) Mekkora $\\psi_1$?",
+    "prompt": "c) Mekkora az 1. hurok fluxusa ($\\psi_1$)?",
     "hints": [
      "$L_{12}=L_{21}$, nem kell a kis hurok bonyolult terét kiszámolni.",
      "$\\psi_1=L_{12}I_2$"
@@ -1647,7 +1661,7 @@
     "id": "emel",
     "prompt": "e) Hogyan változik $|L_{21}|$, ha a kis hurkot felemeljük?",
     "hints": [
-     "A nagy hurok tere a tengelyen a középponttól távolodva csökken."
+     "Írd fel a nagy hurok terét a tengelyen $h$ magasságban. Mi történik a vezetődarabok és a megfigyelési pont távolságával?"
     ],
     "answer": {
      "kind": "choice",
@@ -1730,7 +1744,7 @@
    },
    {
     "id": "L21",
-    "prompt": "b) Mekkora $L_{21}$, előjellel?",
+    "prompt": "b) Mekkora a két hurok kölcsönös induktivitása ($L_{21}$), előjellel?",
     "hints": [
      "A 2. hurok fluxusa $\\mu_0H\\cdot r_2^2\\pi$.",
      "A referenciairányok ellentétesek, a fluxus negatív.",
@@ -1755,7 +1769,7 @@
    },
    {
     "id": "psi1",
-    "prompt": "c) Mekkora $\\psi_1$?",
+    "prompt": "c) Mekkora az 1. hurok fluxusa ($\\psi_1$)?",
     "hints": [
      "$L_{12}=L_{21}$, nem kell a kis hurok bonyolult terét kiszámolni.",
      "$\\psi_1=L_{12}I_2$"
@@ -1788,7 +1802,7 @@
     "id": "emel",
     "prompt": "e) Hogyan változik $|L_{21}|$, ha a kis hurkot felemeljük?",
     "hints": [
-     "A nagy hurok tere a tengelyen a középponttól távolodva csökken."
+     "Írd fel a nagy hurok terét a tengelyen $h$ magasságban. Mi történik a vezetődarabok és a megfigyelési pont távolságával?"
     ],
     "answer": {
      "kind": "choice",
@@ -1889,7 +1903,7 @@
        "value": 1.18,
        "unit": "µH/m"
       },
-      "msg": "Ez az A csoport eredménye, ahol a pár vezetői csak $d$ távolságra vannak."
+      "msg": "Ez $d$ távolsággal jön ki. Itt a párt az 1. és a 3. vezető alkotja, a távolságuk $d+D$."
      }
     ],
     "explain": "**Képlet:** $L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{s-a}{a}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $a\\mapsto4\\ \\mathrm{mm}$, $s\\mapsto0{,}28\\ \\mathrm{m}$\n\n**Számolva:** $L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{0{,}276}{0{,}004}\\approx1{,}69\\ \\mu$H/m\n\nAz 1. és 3. vezető távolsága $s=d+D=0{,}28$ m. Az $a$ elhanyagolásával $1{,}70\\ \\mu$H/m, ez is elfogadott."
@@ -1911,7 +1925,7 @@
    },
    {
     "id": "LAB",
-    "prompt": "d) IMSc: mekkora az $AB$ kapcsok közötti eredő induktivitás ($L_{AB}$)?",
+    "prompt": "d) IMSc: mekkora a sorba kötött két kettősvezeték eredő induktivitása ($L_{AB}$)?",
     "hints": [
      "Mindkét párban ugyanaz az áram folyik.",
      "$L_{AB}=2l(L'+M')$"
@@ -2140,7 +2154,7 @@
    "emt-biot-savart"
   ],
   "origin": "4. gyakorlat, 6. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 6. fejezet)",
-  "statement": "Két hosszú, párhuzamos, $d$ távolságra lévő vezetőben ellentétes irányban $I=20$ A folyik (1.: befelé, 2.: kifelé). Határozza meg $\\mathbf{H}$-t a két vezető közötti felezőpontban ($P_1$), a 2. vezetőn túl, attól $d/2$-re ($P_2$), és az 1. vezető felett $d/2$ magasan ($P_3$)! A nagyságot $I/(\\pi d)$ egységben adja meg.",
+  "statement": "Két hosszú, párhuzamos, $d$ távolságra lévő vezetőben ellentétes irányban $I=20$ A folyik (1.: befelé, 2.: kifelé). Határozza meg $\\mathbf{H}$-t a két vezető közötti felezőpontban ($P_1$), a 2. vezetőn túl, attól $d/2$-re ($P_2$), és az 1. vezető felett $d/2$ magasan ($P_3$)!",
   "steps": [
    {
     "id": "H1",
@@ -2258,7 +2272,7 @@
       },
       {
        "text": "$H=\\dfrac{I}{2\\pi}\\cdot\\dfrac{1}{r_3^2-r_2^2}$",
-       "why": "Ez a füzet hibás alakja, hiányzik az $r$-függés. A helyes alak $r=r_2$-nél $I/(2\\pi r_2)$, $r=r_3$-nál nulla."
+       "why": "Dimenzióban sem térerősség, és hiányzik az $r$-függés. A helyes alak $r=r_2$-nél $I/(2\\pi r_2)$, $r=r_3$-nál nulla."
       },
       {
        "text": "$H=\\dfrac{I}{2\\pi r}$",
@@ -2354,8 +2368,8 @@
        "correct": true
       },
       {
-       "text": "$H=\\dfrac{NI}{l}$ a tekercs hosszával",
-       "why": "Ez a hosszú egyenes szolenoidé. A toroidnál a közepes erővonalhossz $2\\pi R$, így végül ugyanez az alak."
+       "text": "$H=\\dfrac{NI}{2R}$",
+       "why": "Ez egy $N$ menetes, lapos körtekercs középpontjában lévő tér."
       },
       {
        "text": "$H=\\dfrac{I}{2\\pi R}$",

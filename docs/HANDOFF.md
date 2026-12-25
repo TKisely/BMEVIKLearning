@@ -3,17 +3,19 @@
 State: playable site for VITMAB05 (Infokomm) and VIHVAC03 (EMT), published at github.com/TKisely/BMEVIKLearning.
 Setup and commands: `README.md`. Rules from owner feedback: `docs/PROJECT_KNOWLEDGE.md` (read it first).
 
-Content: 2 courses, 19 units, 85 lessons, 1143 exercises, 3809 steps.
+Content: 2 courses, 19 units, 85 lessons, 1143 exercises, 3795 steps.
 
 Done beyond the first build:
 - Guided number steps everywhere (formula tiles, substitution, calculator), formula in words, alternative forms.
 - Stars, "Januári lista", "Gyakran rontott", mock exam from stars, full guided exam tasks in the Játszótér.
 - Retry and restart on every finish screen, shuffled options, folds for added data.
 - All substituted values of exam tasks reviewed for traceability.
+- Every exercise read against `docs/CONTENT_RULES.md` (about 3000 text, option and step fixes). Automatic checks:
+  `validate:content`, `report:rules`, `tests/play.test.ts` (plays every step).
 
 Open, owner decides:
-- About 12 step prompts state an intermediate value that is part of the solution (ik-v26-c6 lbar, ik-e09-3 asz_d,
-  ik-v26-b2 P, ik-v21-k05 fmax and fmin, image force components in the emt sarok tasks). Turn them into own steps?
+- Some step prompts still state an intermediate value that is part of the solution (e.g. ik-e09-3 asz_d, ik-v26-b2 P,
+  ik-v21-k05 fmax and fmin). Turn them into own steps?
 - 457 option, mistake, hint and prompt texts still contain semicolons or dashes, against the language rule.
 
 Open, technical:
@@ -21,7 +23,9 @@ Open, technical:
   ik-v26-d7 c_N. They fall back to calculator input.
 - `npm audit` lists 5 vulnerabilities in dependencies (3 moderate, 2 high, e.g. domutils). Not analysed or updated yet.
 - Keyboard hint says 1 to 4 while there can be 7 tiles.
-- One-symbol formulas offer few tiles.
 - Content doubts: 8 EMT tételek marked "Nem követelmény", inferred variant data in emtb and emtc, u04 noise gain 20 dB.
+- Doubts from the full read: emt-tvg-nyitott-veg (10 kHz or 10 MHz), ik-tk09-17 `ts` (front and back porch maybe swapped),
+  ik-ka-083 accepts 1000, GSM delay 160 ms in ik-tk10-15 but 116 ms in ik-q-kv12-301, rewritten 2021 statements
+  (ik-v21-k06, k17, k22, k27, k29), duplicate cards kv10-003/008/010/012/013 and kv15-001/012/013/005/011.
 - Rights of the past exam texts and images are not reviewed, although the repository is public.
 - Not built: badges, certificates, offline mode, e2e tests. `docs/ROADMAP.md` boxes do not reflect the autopilot build.

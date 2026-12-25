@@ -24,11 +24,11 @@
       },
       {
        "text": "Mekkora a fázistűrés: $\\pm180^\\circ/M$",
-       "why": "Ez akkor helyes, ha ez egy másik feladat, a konstellációs kérdés lépése: mekkora fázishibánál marad helyes a döntés."
+       "why": "Ez egy másik feladat, a konstellációs kérdés lépése: mekkora fázishibánál marad helyes a döntés."
       },
       {
        "text": "Mekkora a sáv: $B=R_s(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez a lánc utolsó lépése; ehhez már kell a szimbólumsebesség."
+       "why": "Ez a lánc utolsó lépése; ehhez már kell a szimbólumsebesség."
       }
      ]
     },
@@ -47,15 +47,15 @@
       },
       {
        "text": "$B=R_s(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez a vivőre ültetett jel sávja, a lánc utolsó lépése."
+       "why": "Ez a vivőre ültetett jel sávja, a lánc utolsó lépése."
       },
       {
-       "text": "$P_\\text{átl}=2(M-1)/3$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye ($\\pm1,\\pm3,\\ldots$ koordinátákkal)."
+       "text": "$R_s=R_b\\log_2M$",
+       "why": "Fordítva: ha egy szimbólum több bitet visz, kevesebb szimbólum kell másodpercenként, ezért osztani kell."
       }
      ]
     },
-    "explain": "Ha egy szimbólum több bitet visz, másodpercenként kevesebb szimbólum kell, ezért osztasz $\\log_2M$-mel: $500/4=125\\,\\mathrm{kBd}$.\n\n**Jelölések:** $R_s$ szimbólumsebesség [Bd], $R_b$ bitsebesség [bit/s], $M$ a konstelláció pontjainak száma [–], $B$ a modulált jel sávszélessége [Hz], $\\alpha$ lekerekítési tényező (roll-off) [–], $P_\\text{átl}$ a négyzetes $M$-QAM átlagteljesítménye ($\\pm1,\\pm3,\\ldots$ koordinátákkal) [–]"
+    "explain": "Ha egy szimbólum több bitet visz, másodpercenként kevesebb szimbólum kell, ezért osztasz $\\log_2M$-mel: $500/4=125\\,\\mathrm{kBd}$.\n\n**Jelölések:** $R_s$ szimbólumsebesség [Bd], $R_b$ bitsebesség [bit/s], $M$ a konstelláció pontjainak száma [–], $B$ a modulált jel sávszélessége [Hz], $\\alpha$ lekerekítési tényező (roll-off) [–]"
    },
    {
     "id": "s3",
@@ -70,11 +70,11 @@
       },
       {
        "text": "Duobináris jel: szabályozott ISI, prekódolással",
-       "why": "Ez akkor helyes, ha ez a Nyquist II. (duobináris) átvitel: ott az ISI szándékos, a vevő ismeri és kiveszi."
+       "why": "Ez a Nyquist II. (duobináris) átvitel: ott az ISI szándékos, a vevő ismeri és kiveszi."
       },
       {
        "text": "Teljes lekerekítés: legnyitottabb szem, kétszeres sáv",
-       "why": "Ez akkor helyes, ha ez az $\\alpha=1$ emelt koszinusz: vivős jelnél $B=2R_s$, a legkevésbé időzítésérzékeny, de a legszélesebb sávú."
+       "why": "Ez az $\\alpha=1$ emelt koszinusz: vivős jelnél $B=2R_s$, a legkevésbé időzítésérzékeny, de a legszélesebb sávú."
       }
      ]
     },
@@ -92,16 +92,16 @@
        "correct": true
       },
       {
-       "text": "$d_{\\min}=2R\\sin(\\pi/M)$",
-       "why": "Ez akkor helyes, ha ez az $M$-PSK két szomszédos pontjának távolsága $R$ sugarú körön: a zajtűrést méri."
+       "text": "$B=\\dfrac{R_s(1+\\alpha)}{2}$",
+       "why": "Ez az alapsávi jel sávszélessége. Vivőre ültetve mindkét oldalsáv megjelenik, ezért a sáv kétszer ekkora."
       },
       {
        "text": "$B\\approx2(f_D+f_m)$",
-       "why": "Ez akkor helyes, ha ez a Carson-szabály, az FM-jel sávszélessége (7. téma)."
+       "why": "Ez a Carson-szabály, az FM-jel sávszélessége."
       }
      ]
     },
-    "explain": "Vivőre ültetve a spektrum a vivő mindkét oldalán megjelenik, ezért a sáv $R_s(1+\\alpha)$; $\\alpha=0$-nál éppen $R_s=125\\,\\mathrm{kHz}$ (az előző lépésből: $500/4=125\\,\\mathrm{kBd}$).\n\n**Jelölések:** $B$ a modulált jel sávszélessége [Hz], $R_s$ szimbólumsebesség [Bd], $\\alpha$ lekerekítési tényező [–], $d_{\\min}$ két szomszédos konstellációs pont távolsága [V], $R$ a PSK-konstelláció körének sugara [V], $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–], $M$ a konstelláció pontjainak száma [–], $f_D$ frekvencialöket [Hz], $f_m$ moduláló frekvencia [Hz]"
+    "explain": "Vivőre ültetve a spektrum a vivő mindkét oldalán megjelenik, ezért a sáv $R_s(1+\\alpha)$; $\\alpha=0$-nál éppen $R_s=125\\,\\mathrm{kHz}$ (az előző lépésből: $500/4=125\\,\\mathrm{kBd}$).\n\n**Jelölések:** $B$ a modulált jel sávszélessége [Hz], $R_s$ szimbólumsebesség [Bd], $\\alpha$ lekerekítési tényező [–], $f_D$ frekvencialöket [Hz], $f_m$ moduláló frekvencia [Hz]"
    }
   ]
  },
@@ -130,11 +130,11 @@
       },
       {
        "text": "A legkülső pont távolsága az origótól",
-       "why": "Ez akkor helyes, ha ez a csúcsteljesítményhez (PAPR) kell, főleg QAM-nál."
+       "why": "Ez a csúcsteljesítményhez (PAPR) kell, főleg QAM-nál."
       },
       {
        "text": "A legkisebb ponttávolság: $2R\\sin(\\pi/M)$",
-       "why": "Ez akkor helyes, ha ez a szomszédos pontok egyenes távolsága: a zaj okozta hibához kell, nem a fázistűréshez."
+       "why": "Ez a szomszédos pontok egyenes távolsága: a zaj okozta hibához kell, nem a fázistűréshez."
       }
      ]
     },
@@ -153,11 +153,11 @@
       },
       {
        "text": "A sarokpontot a saját döntési tartománya határáig forgatod",
-       "why": "Ez akkor helyes, ha ez a négyzetes QAM fázistűrésének módszere: ott a sarokpont a döntő."
+       "why": "Ez a négyzetes QAM fázistűrésének módszere: ott a sarokpont a döntő."
       },
       {
        "text": "Összeveted a Doppler-forgással: $360^\\circ\\,\\Delta f\\,T$",
-       "why": "Ez akkor helyes, ha ennyit fordul a konstelláció szimbólumonként; ez akkor okoz hibát, ha eléri a fázistűrést."
+       "why": "Ennyit fordul a konstelláció szimbólumonként; ez akkor okoz hibát, ha eléri a fázistűrést."
       }
      ]
     },
@@ -165,7 +165,7 @@
    },
    {
     "id": "s3",
-    "prompt": "Egy vett pont $I$, $Q$ koordinátái adottak. Hogyan döntöd el, melyik szimbólum?",
+    "prompt": "16-PSK-nál egy vett pont $I$, $Q$ koordinátái adottak. Hogyan döntöd el, melyik szimbólum?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -176,11 +176,11 @@
       },
       {
        "text": "Megnézed, melyik síknegyedbe esik",
-       "why": "Ez akkor helyes, ha ez QPSK-nál elég: ott minden pont döntési tartománya a saját síknegyede."
+       "why": "Ez QPSK-nál elég: ott minden pont döntési tartománya a saját síknegyede."
       },
       {
        "text": "Mindkét koordinátát a $0$, $\\pm2$ küszöbökhöz veted",
-       "why": "Ez akkor helyes, ha ez a 16-QAM döntése: tengelyenként külön, négyzetrácsos küszöbökkel."
+       "why": "Ez a 16-QAM döntése: tengelyenként külön, négyzetrácsos küszöbökkel."
       }
      ]
     },
@@ -199,11 +199,11 @@
       },
       {
        "text": "A külső pontok: QAM-nál ott a legkisebb az erősítéstűrés",
-       "why": "Ez akkor helyes, ha ez a négyzetes QAM erősítés- és csillapítástűrése: a szűk keresztmetszet a külső pontoknál van."
+       "why": "Ez a négyzetes QAM erősítés- és csillapítástűrése: a szűk keresztmetszet a külső pontoknál van."
       },
       {
        "text": "A Doppler: a konstelláció szimbólumonként elfordul",
-       "why": "Ez akkor helyes, ha a mozgó vevő frekvenciaeltolódása a fázist forgatja; ez a fázistűrést fogyasztja, nem az amplitúdót."
+       "why": "A mozgó vevő frekvenciaeltolódása a fázist forgatja; ez a fázistűrést fogyasztja, nem az amplitúdót."
       }
      ]
     },
@@ -236,11 +236,11 @@
       },
       {
        "text": "A két jelzőfrekvencia számtani közepe",
-       "why": "Ez akkor helyes, ha ez a vivő- (közép)frekvencia: a két jelzőfrekvencia ettől $\\pm f_D$-re van."
+       "why": "Ez a vivő- (közép)frekvencia: a két jelzőfrekvencia ettől $\\pm f_D$-re van."
       },
       {
        "text": "Az oszcillátor és a vett jel különbsége",
-       "why": "Ez akkor helyes, ha ez a szuperheterodin vevő középfrekvenciája."
+       "why": "Ez a szuperheterodin vevő középfrekvenciája."
       }
      ]
     },
@@ -248,7 +248,7 @@
    },
    {
     "id": "s2",
-    "prompt": "Melyik MSK-feltétel köti össze a löketet a bitidővel?",
+    "prompt": "Melyik MSK-feltétel köti össze a löketet a bitidővel ($h=2f_DT$ a modulációs index)?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -258,16 +258,16 @@
        "correct": true
       },
       {
-       "text": "Vivős Nyquist-sáv: $B=R_s(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez a vivős digitális jel sávszélessége emelt koszinuszos elemi jellel (pl. a DVB-C feladatban)."
+       "text": "Bitidő alatt $2\\pi$ fáziskülönbség: $h=1$",
+       "why": "A két jel ekkor is ortogonális, de a löket kétszer akkora. Az MSK a legkisebb ortogonális löketet használja."
       },
       {
-       "text": "Alapsávi Nyquist-határ: $R_s\\le2B$",
-       "why": "Ez akkor helyes, ha ez az ISI-mentes alapsávi átvitel legnagyobb jelzési sebessége."
+       "text": "Bitidő alatt $\\pi/2$ fáziskülönbség: $h=0{,}25$",
+       "why": "Ekkora löketnél a két jel egy bitidő alatt még nem ortogonális."
       }
      ]
     },
-    "explain": "Az MSK a legkisebb löketű folytonos fázisú FSK: a két jelzőfrekvencia fázisa egy bitidő alatt $2\\pi\\cdot2f_D\\cdot T=\\pi$-vel tér el, így éppen ortogonálisak. Ebből $h=2f_DT=0{,}5$.\n\n**Jelölések:** $\\pi$ fél periódusnyi fázis ($180^\\circ$) [rad], $h$ modulációs index: $2f_DT$ [–], $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $B$ sávszélesség [Hz], $R_s$ szimbólumsebesség [Bd], $\\alpha$ lekerekítési tényező [–]"
+    "explain": "Az MSK a legkisebb löketű folytonos fázisú FSK: a két jelzőfrekvencia fázisa egy bitidő alatt $2\\pi\\cdot2f_D\\cdot T=\\pi$-vel tér el, így éppen ortogonálisak. Ebből $h=2f_DT=0{,}5$.\n\n**Jelölések:** $\\pi$ fél periódusnyi fázis ($180^\\circ$) [rad], $h$ modulációs index: $2f_DT$ [–], $f_D$ frekvencialöket [Hz], $T$ bitidő [s]"
    },
    {
     "id": "s3",
@@ -281,16 +281,16 @@
        "correct": true
       },
       {
-       "text": "$f_D=(f_2-f_1)/2$",
-       "why": "Ez akkor helyes, ha ez a feladat első lépése: a löket a két jelzőfrekvenciából."
+       "text": "$R_b=2f_D$",
+       "why": "Ez $2f_DT=1$ esetén jönne ki. Az MSK-nál $2f_DT=0{,}5$."
       },
       {
        "text": "$R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez többszintű modulációnál a bitsebesség; bináris MSK-nál $M=2$, így $R_b=R_s$."
+       "why": "Ez többszintű modulációnál a bitsebesség; bináris MSK-nál $M=2$, így $R_b=R_s$."
       }
      ]
     },
-    "explain": "$2f_DT=0{,}5$, ebből $T=1/(4f_D)$: a bitsebesség a löket négyszerese, itt $4\\cdot1000\\,\\mathrm{Hz}=4000\\,\\mathrm{bit/s}$.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $h$ modulációs index [–], $f_2$ a felső jelzőfrekvencia [Hz], $f_1$ az alsó jelzőfrekvencia [Hz], $R_s$ szimbólumsebesség [Bd], $M$ a konstelláció pontjainak száma [–]"
+    "explain": "$2f_DT=0{,}5$, ebből $T=1/(4f_D)$: a bitsebesség a löket négyszerese, itt $4\\cdot1000\\,\\mathrm{Hz}=4000\\,\\mathrm{bit/s}$.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $h$ modulációs index [–], $R_s$ szimbólumsebesség [Bd], $M$ a konstelláció pontjainak száma [–]"
    }
   ]
  },
@@ -318,11 +318,11 @@
       },
       {
        "text": "A pontok átlagteljesítményével: $\\frac1M\\sum_i d_i^2$",
-       "why": "Ez akkor helyes, ha ez a QAM-konstellációk összevetése; PSK-nál minden pont egyforma sugarú."
+       "why": "Ez a QAM-konstellációk összevetése; PSK-nál minden pont egyforma sugarú."
       },
       {
        "text": "A szimbólumsebességgel: $R_b/\\log_2M$",
-       "why": "Ez akkor helyes, ha ez a sávszélesség-számítás első lépése."
+       "why": "Ez a sávszélesség-számítás első lépése."
       }
      ]
     },
@@ -341,11 +341,11 @@
       },
       {
        "text": "Fél pontköz: a döntési határig",
-       "why": "Ez akkor helyes, ha ez QAM-nál igaz, ahol amplitúdóban is vannak szomszédos pontok."
+       "why": "Ez QAM-nál igaz, ahol amplitúdóban is vannak szomszédos pontok."
       },
       {
        "text": "Fél szögtávolság: $\\pm11{,}25^\\circ$",
-       "why": "Ez akkor helyes, ha ez a 16-PSK fázishiba-tűrése (ugyanennek a kérdésnek a másik fele): a döntési határ a szomszédos pontok között félúton van."
+       "why": "Ez a 16-PSK fázishiba-tűrése (ugyanennek a kérdésnek a másik fele): a döntési határ a szomszédos pontok között félúton van."
       }
      ]
     },
@@ -364,11 +364,11 @@
       },
       {
        "text": "A szomszédos pontok szögtávolsága",
-       "why": "Ez akkor helyes, ha ez a fázishiba-tűrést korlátozza: $16$ pontnál $\\pm11{,}25^\\circ$."
+       "why": "Ez a fázishiba-tűrést korlátozza: $16$ pontnál $\\pm11{,}25^\\circ$."
       },
       {
        "text": "A lekerekítési tényező ($\\alpha$)",
-       "why": "Ez akkor helyes, ha ez a sávszélességet szabja meg: $B=R_s(1+\\alpha)$."
+       "why": "Ez a sávszélességet szabja meg: $B=R_s(1+\\alpha)$."
       }
      ]
     },
@@ -387,11 +387,11 @@
       },
       {
        "text": "MSK: $h=0{,}5$, folytonos fázissal",
-       "why": "Ez akkor helyes, ha ez a minimális löketű FSK: ott a „minimális” a frekvencialöketre vonatkozik."
+       "why": "Ez a minimális löketű FSK: ott a „minimális” a frekvencialöketre vonatkozik."
       },
       {
        "text": "Nyitott szem: $h_0-(M-1)h_1>0$",
-       "why": "Ez akkor helyes, ha ez a PAM-szem nyitottságának feltétele, ha az elemi jelnek van ISI-je."
+       "why": "Ez a PAM-szem nyitottságának feltétele, ha az elemi jelnek van ISI-je."
       }
      ]
     },
@@ -423,11 +423,11 @@
       },
       {
        "text": "Az alapsávi Nyquist-határ: $R_s\\le2B$",
-       "why": "Ez akkor helyes, ha ez alapsávi jelre igaz; vivős jelnél a két oldalsáv miatt nincs kettes szorzó."
+       "why": "Ez alapsávi jelre igaz; vivős jelnél a két oldalsáv miatt nincs kettes szorzó."
       },
       {
        "text": "A műsorszám: nettó $R_b$ per $1{,}5\\,\\mathrm{Mbit/s}$",
-       "why": "Ez akkor helyes, ha ez az utolsó lépés: előbb a nettó bitsebesség kell."
+       "why": "Ez az utolsó lépés: előbb a nettó bitsebesség kell."
       }
      ]
     },
@@ -445,16 +445,16 @@
        "correct": true
       },
       {
-       "text": "$B=R_s(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez az előző lépés összefüggése: a vivős jel sávszélessége."
+       "text": "$R_b=64\\,R_s$",
+       "why": "A 64 a konstelláció pontjainak száma. Egy szimbólum $\\log_264=6$ bitet visz."
       },
       {
        "text": "$R_b=f_s\\,b$",
-       "why": "Ez akkor helyes, ha ez a PCM bitsebessége: mintavételi frekvencia × bit/minta (pl. G.711: $8000\\cdot8$)."
+       "why": "Ez a PCM bitsebessége: mintavételi frekvencia × bit/minta (pl. G.711: $8000\\cdot8$)."
       }
      ]
     },
-    "explain": "Egy $M$ pontos konstelláció szimbóluma $\\log_2M$ bitet visz; 64QAM-nál $\\log_264=6$.\n\n**Jelölések:** $R_b$ bruttó (csatorna-) bitsebesség [bit/s], $R_s$ szimbólumsebesség [Bd], $M$ a konstelláció pontjainak száma [–], $B$ a csatorna sávszélessége [Hz], $\\alpha$ lekerekítési tényező [–], $f_s$ mintavételi frekvencia [Hz], $b$ bitek száma mintánként [bit]\n\n**Példa:** $R_s=8\\,\\mathrm{MHz}/1{,}15\\approx6{,}957\\,\\mathrm{MBd}$: $R_b=6\\cdot6{,}957\\approx41{,}74\\,\\mathrm{Mbit/s}$."
+    "explain": "Egy $M$ pontos konstelláció szimbóluma $\\log_2M$ bitet visz; 64QAM-nál $\\log_264=6$.\n\n**Jelölések:** $R_b$ bruttó (csatorna-) bitsebesség [bit/s], $R_s$ szimbólumsebesség [Bd], $M$ a konstelláció pontjainak száma [–], $f_s$ mintavételi frekvencia [Hz], $b$ bitek száma mintánként [bit]\n\n**Példa:** $R_s=8\\,\\mathrm{MHz}/1{,}15\\approx6{,}957\\,\\mathrm{MBd}$: $R_b=6\\cdot6{,}957\\approx41{,}74\\,\\mathrm{Mbit/s}$."
    },
    {
     "id": "s3",
@@ -469,11 +469,11 @@
       },
       {
        "text": "Osztom $1{,}5\\,\\mathrm{Mbit/s}$-mal: műsorszám",
-       "why": "Ez akkor helyes, ha ez az utolsó lépés: előbb le kell vonni a hibavédő kódolás többletét."
+       "why": "Ez az utolsó lépés: előbb le kell vonni a hibavédő kódolás többletét."
       },
       {
        "text": "Osztom $\\log_264$-gyel: szimbólumsebesség",
-       "why": "Ez akkor helyes, ha ez az előző lépés visszafelé: bitsebességből szimbólumsebesség, pl. a 16-PSK feladatban."
+       "why": "Ez az előző lépés visszafelé: bitsebességből szimbólumsebesség, pl. a 16-PSK feladatban."
       }
      ]
     },
@@ -481,32 +481,32 @@
    },
    {
     "id": "s4",
-    "prompt": "Megvan a nettó bitsebesség. Mit osztasz mivel a műsorok számához?",
+    "prompt": "A nettó bitsebesség $37{,}57\\,\\mathrm{Mbit/s}$. Hogyan lesz belőle a műsorok száma?",
     "hints": [],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "A nettó bitsebességet egy műsor $1{,}5\\,\\mathrm{Mbit/s}$-jával",
+       "text": "Osztom $1{,}5\\,\\mathrm{Mbit/s}$-mal, és lefelé kerekítek",
        "correct": true
       },
       {
-       "text": "A bitsebességet a sávszélességgel: $R_b/B$",
-       "why": "Ez akkor helyes, ha ez a spektrális hatékonyság [bit/s/Hz]: a moduláció jóságát méri, nem a műsorszámot."
+       "text": "Osztom $1{,}5\\,\\mathrm{Mbit/s}$-mal, és felfelé kerekítek",
+       "why": "A 26. műsorhoz már $39\\,\\mathrm{Mbit/s}$ kellene, ennyi nincs. Tört műsor nem fér el, ezért lefelé kell kerekíteni."
       },
       {
-       "text": "A vivők számát a klaszterméretre: $K/N$",
-       "why": "Ez akkor helyes, ha ez a cellánkénti vivőszám."
+       "text": "Osztom a $8\\,\\mathrm{MHz}$-es sávszélességgel, és lefelé kerekítek",
+       "why": "Ez a spektrális hatékonyságot adná [bit/s/Hz], nem a műsorok számát."
       }
      ]
     },
-    "explain": "Minden műsor $1{,}5\\,\\mathrm{Mbit/s}$-ot kér a nettó bitsebességből. A hányadost lefelé kerekíted: tört műsor nem fér el.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $B$ a csatorna sávszélessége [Hz], $K$ vivők száma [db], $N$ klaszterméret [db cella]"
+    "explain": "Minden műsor $1{,}5\\,\\mathrm{Mbit/s}$-ot kér a nettó bitsebességből: $37{,}57/1{,}5\\approx25{,}05$. A hányadost lefelé kerekíted, mert tört műsor nem fér el, így $25$ műsor fér a csatornába."
    }
   ]
  },
  {
   "id": "ik-q-lw-07",
-  "title": "2025.06.13 vizsga · 32-QAM sávszélességből visszafelé, kereszt-konstelláció",
+  "title": "2025.06.13 vizsga · 32-QAM: szimbólumsebesség, nettó bitsebesség, konstelláció",
   "unit": "u07-digmod",
   "tipus": "kartya",
   "tema": [
@@ -554,7 +554,7 @@
        "value": 3,
        "unit": "bit"
       },
-      "msg": "Ez a 2024.06.14-i 8-QAM feladat szimbólumonkénti bitszáma. Itt 32QAM van."
+      "msg": "Ez 8 pontos konstellációnál lenne igaz ($\\log_28=3$). Itt 32QAM van."
      }
     ],
     "explain": "**Képlet:** $b=\\log_2M$\n\n**Behelyettesítés:** $M\\mapsto32$\n\n**Számolva:** $b=\\log_2 32=5\\ \\mathrm{bit}$\n\n$2^5=32$, egy szimbólum $5$ bitet visz."
@@ -598,7 +598,7 @@
        "value": 547.9,
        "unit": "kbit/s"
       },
-      "msg": "Fordítva szoroztál: a $\\frac{206}{188}$-os szorzó nettóból adja a bruttót (mint a 2024.06.14-i 8-QAM feladatban). Itt a bruttó adott, a nettó kisebb."
+      "msg": "Fordítva szoroztál: a $\\frac{206}{188}$-os szorzó nettóból adja a bruttót. Itt a bruttó adott, a nettó kisebb."
      },
      {
       "when": {
@@ -624,11 +624,11 @@
       },
       {
        "text": "Téglalapot: $8\\times4$-es rács",
-       "why": "Ez akkor helyes, ha ez is 32 pont ugyanakkora $d_{\\min}$-nel, de az átlagteljesítmény $26$ a kereszt $20$-a helyett ($1{,}14\\,\\mathrm{dB}$), a csúcs $58$ a $34$ helyett."
+       "why": "Ez is 32 pont ugyanakkora $d_{\\min}$-nel, de az átlagteljesítmény $26$ a kereszt $20$-a helyett ($1{,}14\\,\\mathrm{dB}$), a csúcs $58$ a $34$ helyett."
       },
       {
        "text": "Kört: 32 pont egy körön (32-PSK)",
-       "why": "Ez akkor helyes, ha ez a 32-PSK: azonos amplitúdó, de a pontok sokkal közelebb vannak egymáshoz, rosszabb a hibatűrés."
+       "why": "Ez a 32-PSK: azonos amplitúdó, de a pontok sokkal közelebb vannak egymáshoz, rosszabb a hibatűrés."
       }
      ]
     },
@@ -647,15 +647,18 @@
       },
       {
        "text": "$I=0,\\pm2,\\pm4,\\pm6$ és $Q=0,\\pm2$",
-       "why": "Ez akkor helyes, ha ez a $8\\times4$-es téglalap-konstelláció küszöbrendszere."
+       "why": "Ez a $8\\times4$-es téglalap-konstelláció küszöbrendszere."
       },
       {
        "text": "$I=0$ és $Q=0$: négy negyed",
-       "why": "Ez akkor helyes, ha ez a 4-QAM (QPSK) döntési határa: a két tengely."
+       "why": "Ez a 4-QAM (QPSK) döntési határa: a két tengely."
       }
      ]
     },
-    "explain": "A pontok $I,Q\\in\\{\\pm1,\\pm3,\\pm5\\}$; a küszöbök a szomszédos pontok felezőpontjaiban vannak: $0,\\pm2,\\pm4$ mindkét tengelyen. A $(\\pm5,\\pm5)$ üres sarokban az átló dönt a két szomszéd, pl. $(5,3)$ és $(3,5)$ között.\n\n**Jelölések:** $I$ a konstellációs pont fázisban lévő (vízszintes) koordinátája, $Q$ a konstellációs pont kvadratúra (függőleges) koordinátája"
+    "explain": "A pontok $I,Q\\in\\{\\pm1,\\pm3,\\pm5\\}$; a küszöbök a szomszédos pontok felezőpontjaiban vannak: $0,\\pm2,\\pm4$ mindkét tengelyen. A $(\\pm5,\\pm5)$ üres sarokban az átló dönt a két szomszéd, pl. $(5,3)$ és $(3,5)$ között.\n\n**Jelölések:** $I$ a konstellációs pont fázisban lévő (vízszintes) koordinátája, $Q$ a konstellációs pont kvadratúra (függőleges) koordinátája",
+    "reviewed": [
+     "V10"
+    ]
    }
   ],
   "jelek": {
@@ -694,11 +697,11 @@
       },
       {
        "text": "A jel csúcs- és átlagteljesítményének hányadosát",
-       "why": "Ez akkor helyes, ha ez a PAPR: a konstelláció egészéből számolt jellemző (sarokpont teljesítménye / átlagteljesítmény)."
+       "why": "Ez a PAPR: a konstelláció egészéből számolt jellemző (sarokpont teljesítménye / átlagteljesítmény)."
       },
       {
        "text": "A másodpercenként átvitt szimbólumok számát",
-       "why": "Ez akkor helyes, ha ez a szimbólumsebesség ($R_s=1/T$, baudban): időbeli jellemző, nem egy pont tulajdonsága."
+       "why": "Ez a szimbólumsebesség ($R_s=1/T$, baudban): időbeli jellemző, nem egy pont tulajdonsága."
       }
      ]
     },
@@ -730,16 +733,16 @@
        "correct": true
       },
       {
-       "text": "$P_\\text{QAM}=\\dfrac{2(M-1)}{3}$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye, ha a koordináták $\\pm1,\\pm3,\\ldots$."
+       "text": "$b=\\sqrt M$",
+       "why": "A $\\sqrt M$ a négyzetes QAM tengelyenkénti szintjeinek száma, nem a biteké."
       },
       {
-       "text": "$\\Delta\\varphi_{\\max}=\\pm\\dfrac{180^\\circ}{M}$",
-       "why": "Ez akkor helyes, ha ez az $M$-PSK fázistűrése zajmentesen: ekkora elforgatást visel el döntési hiba nélkül."
+       "text": "$b=2^M$",
+       "why": "Fordítva: $b$ bittel $2^b$ különböző pont címezhető, tehát $M=2^b$."
       }
      ]
     },
-    "explain": "$M=2^k$ különböző pont pontosan $k$ bitet tud megkülönböztetni, tehát $k=\\log_2M$: QPSK 2, 16-QAM 4, 64-QAM 6 bit.\n\n**Jelölések:** $b$ egy szimbólum által vitt bitek száma [bit], $P_\\text{QAM}$ négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál [–], $\\Delta\\varphi_{\\max}$ a még hibamentesen elviselt fázishiba [°], $M$ a konstelláció pontjainak (szimbólumainak) száma [–], $k$ egy szimbólum által hordozott bitek száma [bit]"
+    "explain": "$M=2^k$ különböző pont pontosan $k$ bitet tud megkülönböztetni, tehát $k=\\log_2M$: QPSK 2, 16-QAM 4, 64-QAM 6 bit.\n\n**Jelölések:** $b$ egy szimbólum által vitt bitek száma [bit], $M$ a konstelláció pontjainak (szimbólumainak) száma [–], $k$ egy szimbólum által hordozott bitek száma [bit]"
    }
   ]
  },
@@ -766,22 +769,22 @@
        "correct": true
       },
       {
-       "text": "$R_b=4f_D$",
-       "why": "Ez akkor helyes, ha ez az MSK bitsebessége a frekvencialöketből (az $f_D\\,T=1/4$ feltételből)."
+       "text": "$R_s=R_b\\log_2M$",
+       "why": "Fordítva: egy szimbólum több bitet visz, ezért a bitsebesség a nagyobb."
       },
       {
-       "text": "$B=(1+\\alpha)R_s$",
-       "why": "Ez akkor helyes, ha ez egy vivős digitális jel sávszélessége $\\alpha$ lekerekítésű emelt koszinuszos szűréssel."
+       "text": "$R_b=R_s\\,M$",
+       "why": "Az $M$ a konstelláció pontjainak száma. Egy szimbólum $\\log_2M$ bitet visz."
       }
      ]
     },
-    "explain": "Másodpercenként $R_s$ szimbólum megy, és mindegyik $\\log_2M$ bitet visz, így a bitek száma másodpercenként ezek szorzata; binárisnál ($M=2$) $R_b=R_s$.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ szimbólumsebesség (jelzési sebesség), $1/T$ [Bd], $M$ a konstelláció pontjainak száma [–], $f_D$ frekvencialöket (FSK/MSK) [Hz], $T$ szimbólumidő [s], $B$ a vivős jel sávszélessége [Hz], $\\alpha$ a szűrő lekerekítési tényezője, 0…1 [–]"
+    "explain": "Másodpercenként $R_s$ szimbólum megy, és mindegyik $\\log_2M$ bitet visz, így a bitek száma másodpercenként ezek szorzata; binárisnál ($M=2$) $R_b=R_s$.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ szimbólumsebesség (jelzési sebesség), $1/T$ [Bd], $M$ a konstelláció pontjainak száma [–], $T$ szimbólumidő [s]"
    }
   ]
  },
  {
   "id": "ik-q-kv09-004",
-  "title": "Mekkora sávszélességet foglal egy vivős (modulált) digitális jel emelt koszinuszos, lekere",
+  "title": "Mekkora sávszélességet foglal egy vivős (modulált) digitális jel emelt koszinuszos, lekerekített szűréssel?",
   "unit": "u07-digmod",
   "tipus": "kartya",
   "tema": [
@@ -803,11 +806,11 @@
       },
       {
        "text": "$B_\\text{min}=R_s$",
-       "why": "Ez akkor helyes, ha ez az elméleti (Nyquist-) minimum vivős jelnél ideális, lekerekítés nélküli ($\\alpha=0$) szűrővel."
+       "why": "Ez az elméleti (Nyquist-) minimum vivős jelnél ideális, lekerekítés nélküli ($\\alpha=0$) szűrővel."
       },
       {
        "text": "$B=\\dfrac{(1+\\alpha)R_s}{2}$",
-       "why": "Ez akkor helyes, ha ez az alapsávi (nem modulált) PAM-jel sávszélessége ugyanilyen szűrővel: alapsávban csak a pozitív frekvenciákat számoljuk (8. téma)."
+       "why": "Ez az alapsávi (nem modulált) PAM-jel sávszélessége ugyanilyen szűrővel: alapsávban csak a pozitív frekvenciákat számoljuk."
       }
      ]
     },
@@ -840,11 +843,11 @@
       },
       {
        "text": "A bitet a fázis váltása jelzi, nem az abszolút fázis",
-       "why": "Ez akkor helyes, ha ez a differenciális PSK (DBPSK, DQPSK): így a vevőnek nem kell abszolút fázisreferencia."
+       "why": "Ez a differenciális PSK (DBPSK, DQPSK): így a vevőnek nem kell abszolút fázisreferencia."
       },
       {
        "text": "A sarokpontokat a tengelyek mellé helyezik át",
-       "why": "Ez akkor helyes, ha ez a QAM csúcsteljesítményének csökkentése; csak akkor ér valamit, ha az új pont amplitúdója kisebb."
+       "why": "Ez a QAM csúcsteljesítményének csökkentése; csak akkor ér valamit, ha az új pont amplitúdója kisebb."
       }
      ]
     },
@@ -875,16 +878,16 @@
        "correct": true
       },
       {
-       "text": "$F=\\dfrac{f_1+f_2}{2}$",
-       "why": "Ez akkor helyes, ha ez az FSK vivője: a két jelzőfrekvencia számtani közepe."
+       "text": "$f_D=\\dfrac{f_1+f_2}{2}$",
+       "why": "Ez a két jelzőfrekvencia közepe, vagyis a vivő. A löket az ettől mért kitérés."
       },
       {
-       "text": "$R_b=4f_D$",
-       "why": "Ez akkor helyes, ha ez az MSK bitsebessége, ha a löket már ismert."
+       "text": "$f_D=\\lvert f_2-f_1\\rvert$",
+       "why": "Ez a két jelzőfrekvencia teljes távolsága, $2f_D$. A löket ennek a fele."
       }
      ]
     },
-    "explain": "A vivő a két jelzőfrekvencia közepén van, a jel ehhez képest $\\pm f_D$-t tér ki; a teljes különbség tehát $2f_D$, a löket ennek fele.\n\n**Jelölések:** $f_D$ frekvencialöket: a kitérés a vivőtől [Hz], $f_2$ a másik jelzőfrekvencia [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $F$ az FSK vivőfrekvenciája (a két jelzőfrekvencia közepe) [Hz], $R_b$ bitsebesség [bit/s]\n\n**Példa:** $f_1=1200\\,\\mathrm{Hz}$, $f_2=2200\\,\\mathrm{Hz}$: $f_D=\\dfrac{2200-1200}{2}=500\\,\\mathrm{Hz}$."
+    "explain": "A vivő a két jelzőfrekvencia közepén van, a jel ehhez képest $\\pm f_D$-t tér ki; a teljes különbség tehát $2f_D$, a löket ennek fele.\n\n**Jelölések:** $f_D$ frekvencialöket: a kitérés a vivőtől [Hz], $f_2$ a másik jelzőfrekvencia [Hz], $f_1$ az egyik jelzőfrekvencia [Hz]\n\n**Példa:** $f_1=1200\\,\\mathrm{Hz}$, $f_2=2200\\,\\mathrm{Hz}$: $f_D=\\dfrac{2200-1200}{2}=500\\,\\mathrm{Hz}$."
    }
   ]
  },
@@ -901,7 +904,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mi az MSK feltétele ($T$ a bitidő)?",
+    "prompt": "Mi az MSK feltétele ($T$ a bitidő, $f_D$ a frekvencialöket)?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -911,16 +914,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\varphi=360^\\circ\\,\\Delta f\\,T$",
-       "why": "Ez akkor helyes, ha ennyit fordul a konstelláció egy szimbólumidő alatt $\\Delta f$ Doppler-eltolódásnál."
+       "text": "$f_D\\,T=\\dfrac12$",
+       "why": "A két jel ekkor is ortogonális, de a löket kétszer akkora. Az MSK a legkisebb ortogonális löketet használja."
       },
       {
-       "text": "$R_s=\\dfrac1T$",
-       "why": "Ez akkor helyes, ha ez a szimbólumsebesség definíciója: másodpercenként $1/T$ szimbólum megy."
+       "text": "$f_D\\,T=1$",
+       "why": "Ez az MSK löketének négyszerese, fölöslegesen széles sávot foglal."
       }
      ]
     },
-    "explain": "Ez a legkisebb löket, amelynél a két jelzőfrekvencia egy bit alatt ortogonális, ezért az MSK sávtakarékos; vele $\\lvert f_2-f_1\\rvert=2f_D=2\\cdot\\frac{1}{4T}=1/(2T)$ és $R_b=4f_D$.\n\n**Jelölések:** $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $f_2$ a másik jelzőfrekvencia [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $R_b$ bitsebesség [bit/s], $\\Delta\\varphi$ a konstelláció elfordulása egy szimbólum alatt [°], $\\Delta f$ Doppler-eltolódás [Hz], $R_s$ szimbólumsebesség [Bd]\n\n**Példa:** $R_b=1200\\,\\mathrm{bit/s}$ ($T=1/1200\\,\\mathrm{s}$): $f_D=\\dfrac{1200}{4}=300\\,\\mathrm{Hz}$, $\\lvert f_2-f_1\\rvert=600\\,\\mathrm{Hz}$."
+    "explain": "Ez a legkisebb löket, amelynél a két jelzőfrekvencia egy bit alatt ortogonális, ezért az MSK sávtakarékos; vele $\\lvert f_2-f_1\\rvert=2f_D=2\\cdot\\frac{1}{4T}=1/(2T)$ és $R_b=4f_D$.\n\n**Jelölések:** $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $f_2$ a másik jelzőfrekvencia [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $R_b$ bitsebesség [bit/s]\n\n**Példa:** $R_b=1200\\,\\mathrm{bit/s}$ ($T=1/1200\\,\\mathrm{s}$): $f_D=\\dfrac{1200}{4}=300\\,\\mathrm{Hz}$, $\\lvert f_2-f_1\\rvert=600\\,\\mathrm{Hz}$."
    }
   ]
  },
@@ -948,11 +951,11 @@
       },
       {
        "text": "A DVB-C kábeltévés csatorna",
-       "why": "Ez akkor helyes, ha ez egy vivős QAM-et (pl. 64- vagy 256-QAM) használ emelt koszinuszos szűréssel (11. téma)."
+       "why": "Ez egy vivős QAM-et (pl. 64- vagy 256-QAM) használ emelt koszinuszos szűréssel."
       },
       {
        "text": "A 600 baudos telefonvonali modem",
-       "why": "Ez akkor helyes, ha ez differenciális PSK-t használ (DBPSK 600 bit/s, DQPSK 1200 bit/s)."
+       "why": "Ez differenciális PSK-t használ (DBPSK 600 bit/s, DQPSK 1200 bit/s)."
       }
      ]
     },
@@ -983,16 +986,16 @@
        "correct": true
       },
       {
-       "text": "$\\mathrm{PAPR}=\\dfrac{P_\\text{csúcs}}{P_\\text{átl}}$",
-       "why": "Ez akkor helyes, ha ez a csúcs- és átlagteljesítmény aránya; a csúcs a sarokpont $I^2+Q^2$-e."
+       "text": "$P_\\text{átl}=\\dfrac{M-1}{3}$",
+       "why": "Ez csak az egyik tengely átlaga. A teljesítmény $I^2+Q^2$, a két tengely összeadódik."
       },
       {
-       "text": "$\\Delta\\varphi_{\\max}=\\pm\\dfrac{180^\\circ}{M}$",
-       "why": "Ez akkor helyes, ha ez az $M$-PSK fázistűrése zajmentesen."
+       "text": "$P_\\text{átl}=2(\\sqrt M-1)^2$",
+       "why": "Ez a sarokpont teljesítménye, vagyis a csúcs, nem az átlag."
       }
      ]
     },
-    "explain": "A pontok $I^2+Q^2$ teljesítményének átlaga: egy tengelyen a $1^2,3^2,\\ldots$ négyzetek átlaga, két tengelyre ennek kétszerese. 16-QAM-ra $\\frac{2\\cdot15}{3}=10$, 64-QAM-ra $\\frac{2\\cdot63}{3}=42$.\n\n**Jelölések:** $P_\\text{átl}$ a konstelláció pontjainak átlagos teljesítménye (normált, $I^2+Q^2$ átlaga) [–], $M$ a konstelláció pontjainak száma [–], $I$ a pont fázisban lévő (vízszintes) koordinátája [–], $Q$ a pont kvadratúra (függőleges) koordinátája [–], $P_\\text{csúcs}$ a legnagyobb (sarokpont-) teljesítmény, normált [–], $\\Delta\\varphi_{\\max}$ a még hibamentesen elviselt fázishiba (fázistűrés) [°]"
+    "explain": "A pontok $I^2+Q^2$ teljesítményének átlaga: egy tengelyen a $1^2,3^2,\\ldots$ négyzetek átlaga, két tengelyre ennek kétszerese. 16-QAM-ra $\\frac{2\\cdot15}{3}=10$, 64-QAM-ra $\\frac{2\\cdot63}{3}=42$.\n\n**Jelölések:** $P_\\text{átl}$ a konstelláció pontjainak átlagos teljesítménye (normált, $I^2+Q^2$ átlaga) [–], $M$ a konstelláció pontjainak száma [–], $I$ a pont fázisban lévő (vízszintes) koordinátája [–], $Q$ a pont kvadratúra (függőleges) koordinátája [–]"
    }
   ]
  },
@@ -1020,11 +1023,11 @@
       },
       {
        "text": "A csúcsérték és az effektív érték hányadosát",
-       "why": "Ez akkor helyes, ha ez a csúcstényező (feszültségben, $U_\\text{max}/U_\\mathrm{eff}$), szinusznál $\\sqrt2$; négyzete a PAPR (1. téma)."
+       "why": "Ez a csúcstényező (feszültségben, $U_\\text{max}/U_\\mathrm{eff}$), szinusznál $\\sqrt2$; négyzete a PAPR."
       },
       {
        "text": "A két legközelebbi pont távolságát",
-       "why": "Ez akkor helyes, ha ez a minimális ponttávolság ($d_\\text{min}$): ettől függ a zajtűrés."
+       "why": "Ez a minimális ponttávolság ($d_\\text{min}$): ettől függ a zajtűrés."
       }
      ]
     },
@@ -1056,11 +1059,11 @@
       },
       {
        "text": "Ugyanazon a vivőn felváltva adnak, mindenki a saját időrésében",
-       "why": "Ez akkor helyes, ha ez a TDMA (pl. GSM: 8 időrés vivőnként)."
+       "why": "Ez a TDMA (pl. GSM: 8 időrés vivőnként)."
       },
       {
        "text": "Mindenki saját frekvenciasávot kap, köztük védősávval",
-       "why": "Ez akkor helyes, ha ez az FDMA (frekvenciaosztásos többszörös hozzáférés)."
+       "why": "Ez az FDMA (frekvenciaosztásos többszörös hozzáférés)."
       }
      ]
     },
@@ -1092,11 +1095,11 @@
       },
       {
        "text": "Kiszámolod a szögét: $\\operatorname{arctg}(Q/I)$",
-       "why": "Ez akkor helyes, ha ez a fázishiba számításának lépése: a vett és a küldött pont szögét veszed, majd kivonod."
+       "why": "Az $\\operatorname{arctg}(Q/I)$ a szemközti síknegyedeket nem különbözteti meg: $(1,1)$-re és $(-1,-1)$-re is $45^\\circ$-ot ad."
       },
       {
        "text": "Megnézed, a külső pont a küszöb alá esik-e",
-       "why": "Ez akkor helyes, ha ez a QAM csillapítástűrésének vizsgálata."
+       "why": "Ez a QAM csillapítástűrésének vizsgálata."
       }
      ]
     },
@@ -1128,11 +1131,11 @@
       },
       {
        "text": "A legbelső pont",
-       "why": "Ez akkor helyes, ha ez a pont az erősítéstűrést korlátozza: 16-QAM-nál erősítéskor ($g>1$) ez lépi át elsőként a küszöböt, ezért $1\\cdot g<2$, vagyis $g<2$."
+       "why": "Ez a pont az erősítéstűrést korlátozza: 16-QAM-nál erősítéskor ($g>1$) ez lépi át elsőként a küszöböt, ezért $1\\cdot g<2$, vagyis $g<2$."
       },
       {
        "text": "Bármelyik, mert mind egy körön van",
-       "why": "Ez akkor helyes, ha ez az $M$-PSK: minden pont azonos sugarú, a tűrés mindegyikre $\\pm180^\\circ/M$."
+       "why": "Ez az $M$-PSK: minden pont azonos sugarú, a tűrés mindegyikre $\\pm180^\\circ/M$."
       }
      ]
     },
@@ -1164,11 +1167,11 @@
       },
       {
        "text": "bit/s, azaz bit másodpercenként",
-       "why": "Ez akkor helyes, ha ez a bitsebesség egysége; a bitsebesség a szimbólumsebesség $\\log_2M$-szerese."
+       "why": "Ez a bitsebesség egysége; a bitsebesség a szimbólumsebesség $\\log_2M$-szerese."
       },
       {
        "text": "hertz (Hz), azaz periódus/s",
-       "why": "Ez akkor helyes, ha ez a sávszélesség és a frekvencialöket egysége."
+       "why": "Ez a sávszélesség és a frekvencialöket egysége."
       }
      ]
     },
@@ -1199,16 +1202,16 @@
        "correct": true
       },
       {
-       "text": "$b=\\log_2M$",
-       "why": "Ez akkor helyes, ha ennyi bitet visz egy szimbólum $M$ pontú konstellációnál."
+       "text": "$\\Delta\\varphi_{\\max}=\\pm\\dfrac{360^\\circ}{M}$",
+       "why": "Ez a szomszédos pontok szögtávolsága. A döntési határ félúton van."
       },
       {
-       "text": "$P_\\text{QAM}=\\dfrac{2(M-1)}{3}$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye ($\\pm1,\\pm3,\\ldots$ koordinátáknál)."
+       "text": "$\\Delta\\varphi_{\\max}=\\pm\\dfrac{90^\\circ}{M}$",
+       "why": "Kétszer felezted a szögtávolságot. A $360^\\circ/M$ fele $180^\\circ/M$."
       }
      ]
     },
-    "explain": "Az $M$ pont egyenletesen ül a körön, egy döntési tartomány $360^\\circ/M$-es körcikk, a pont a közepén: QPSK $\\pm45^\\circ$, 8-PSK $\\pm22{,}5^\\circ$.\n\n**Jelölések:** $\\Delta\\varphi_{\\max}$ a még hibamentesen elviselt fázishiba [°], $b$ egy szimbólum által vitt bitek száma [bit], $P_\\text{QAM}$ négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál [–], $M$ a PSK-konstelláció pontjainak száma [–]"
+    "explain": "Az $M$ pont egyenletesen ül a körön, egy döntési tartomány $360^\\circ/M$-es körcikk, a pont a közepén: QPSK $\\pm45^\\circ$, 8-PSK $\\pm22{,}5^\\circ$.\n\n**Jelölések:** $\\Delta\\varphi_{\\max}$ a még hibamentesen elviselt fázishiba [°], $M$ a PSK-konstelláció pontjainak száma [–]"
    }
   ]
  },
@@ -1235,16 +1238,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta f=f_v\\,\\dfrac{u}{c}$",
-       "why": "Ez akkor helyes, ha ez maga a Doppler-eltolódás $u$ sebességű mobilnál és $f_v$ vivőnél; a Doppler-feladat első lépése."
+       "text": "$\\Delta\\varphi=360^\\circ\\,\\dfrac{\\Delta f}{T}$",
+       "why": "A fordulatok száma frekvencia szorozva idővel, nem a kettő hányadosa."
       },
       {
-       "text": "$f_D\\,T=\\dfrac14$",
-       "why": "Ez akkor helyes, ha ez az MSK feltétele a frekvencialöketre."
+       "text": "$\\Delta\\varphi=180^\\circ\\,\\Delta f\\,T$",
+       "why": "Egy teljes periódus $360^\\circ$, nem $180^\\circ$."
       }
      ]
     },
-    "explain": "A $\\Delta f$ frekvenciaeltérés másodpercenként $\\Delta f$ teljes fordulatot ad, $T$ alatt $\\Delta f\\,T$ fordulatot, azaz $360^\\circ\\,\\Delta f\\,T$-t. Hibát akkor okoz, ha a szimbólumról szimbólumra összeadódó elfordulás eléri a fázistűrést.\n\n**Jelölések:** $\\Delta\\varphi$ a konstelláció elfordulása egy szimbólum alatt [°], $\\Delta f$ Doppler-eltolódás [Hz], $T$ szimbólumidő [s], $f_v$ vivőfrekvencia [Hz], $u$ a mobil sebessége [m/s], $c$ fénysebesség, $3\\cdot10^8$ [m/s], $f_D$ frekvencialöket (MSK) [Hz]\n\n**Példa:** $\\Delta f=100\\,\\mathrm{Hz}$, $T=1/2400\\,\\mathrm{s}$: $\\Delta\\varphi=360^\\circ\\cdot100\\cdot\\dfrac{1}{2400}=15^\\circ$."
+    "explain": "A $\\Delta f$ frekvenciaeltérés másodpercenként $\\Delta f$ teljes fordulatot ad, $T$ alatt $\\Delta f\\,T$ fordulatot, azaz $360^\\circ\\,\\Delta f\\,T$-t. Hibát akkor okoz, ha a szimbólumról szimbólumra összeadódó elfordulás eléri a fázistűrést.\n\n**Jelölések:** $\\Delta\\varphi$ a konstelláció elfordulása egy szimbólum alatt [°], $\\Delta f$ Doppler-eltolódás [Hz], $T$ szimbólumidő [s]\n\n**Példa:** $\\Delta f=100\\,\\mathrm{Hz}$, $T=1/2400\\,\\mathrm{s}$: $\\Delta\\varphi=360^\\circ\\cdot100\\cdot\\dfrac{1}{2400}=15^\\circ$."
    }
   ]
  },
@@ -1272,11 +1275,11 @@
       },
       {
        "text": "Megnézed, melyik síknegyedbe esik a vett pont",
-       "why": "Ez akkor helyes, ha ez a QPSK döntés: így kapod meg a vett bitpárt."
+       "why": "Ez a QPSK döntés: így kapod meg a vett bitpárt."
       },
       {
        "text": "A tűrést elosztod a szimbólumonkénti elfordulással",
-       "why": "Ez akkor helyes, ha Így kapod meg, hány szimbólum alatt éri el a Doppler-fordulás a fázistűrést."
+       "why": "Így azt kapod meg, hány szimbólum alatt éri el a Doppler-elfordulás a fázistűrést."
       }
      ]
     },
@@ -1309,11 +1312,11 @@
       },
       {
        "text": "A szomszédos pontok csak 1 bitben térnek el",
-       "why": "Ez akkor helyes, ha ez a Gray-kódolás: a szimbólumhibából így csak 1 bithiba lesz; bármelyik konstellációra alkalmazható."
+       "why": "Ez a Gray-kódolás: a szimbólumhibából így csak 1 bithiba lesz; bármelyik konstellációra alkalmazható."
       },
       {
        "text": "Nem kell hozzá abszolút fázisreferencia",
-       "why": "Ez akkor helyes, ha ez a differenciális PSK (DBPSK, DQPSK) előnye."
+       "why": "Ez a differenciális PSK (DBPSK, DQPSK) előnye."
       }
      ]
     },
@@ -1344,16 +1347,16 @@
        "correct": true
       },
       {
-       "text": "$f_D=\\dfrac{\\lvert f_2-f_1\\rvert}{2}$",
-       "why": "Ez akkor helyes, ha ez az FSK frekvencialökete: ennyire van mindkét jelzőfrekvencia a vivőtől."
+       "text": "$F=\\dfrac{\\lvert f_2-f_1\\rvert}{2}$",
+       "why": "Ez a frekvencialöket: ennyire van mindkét jelzőfrekvencia a vivőtől."
       },
       {
-       "text": "$R_b=4f_D$",
-       "why": "Ez akkor helyes, ha ez az MSK bitsebessége a löketből."
+       "text": "$F=\\sqrt{f_1f_2}$",
+       "why": "Ez a mértani közép. A két jelzőfrekvencia egyenlő távolságra van a vivőtől, ezért a számtani közép kell."
       }
      ]
     },
-    "explain": "A két jelzőfrekvencia a vivő körül szimmetrikusan, $\\pm f_D$-re van, így a vivő a számtani közepük.\n\n**Jelölések:** $F$ az FSK vivőfrekvenciája (a két jelzőfrekvencia közepe) [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $f_2$ a másik jelzőfrekvencia [Hz], $f_D$ frekvencialöket: a jelzőfrekvenciák kitérése a vivőtől [Hz], $R_b$ bitsebesség [bit/s]\n\n**Példa:** $f_1=1200\\,\\mathrm{Hz}$, $f_2=2200\\,\\mathrm{Hz}$: $F=\\dfrac{1200+2200}{2}=1700\\,\\mathrm{Hz}$."
+    "explain": "A két jelzőfrekvencia a vivő körül szimmetrikusan, $\\pm f_D$-re van, így a vivő a számtani közepük.\n\n**Jelölések:** $F$ az FSK vivőfrekvenciája (a két jelzőfrekvencia közepe) [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $f_2$ a másik jelzőfrekvencia [Hz], $f_D$ frekvencialöket: a jelzőfrekvenciák kitérése a vivőtől [Hz]\n\n**Példa:** $f_1=1200\\,\\mathrm{Hz}$, $f_2=2200\\,\\mathrm{Hz}$: $F=\\dfrac{1200+2200}{2}=1700\\,\\mathrm{Hz}$."
    }
   ]
  },
@@ -1381,11 +1384,11 @@
       },
       {
        "text": "A legbelső pont, mert átlépheti a küszöböt",
-       "why": "Ez akkor helyes, ha ez erősítéskor ($g>1$) korlátoz 16-QAM-nál: $1\\cdot g<2$."
+       "why": "Ez erősítéskor ($g>1$) korlátoz 16-QAM-nál: $1\\cdot g<2$."
       },
       {
        "text": "Egyik sem, mert a pont a síknegyedében marad",
-       "why": "Ez akkor helyes, ha ez a QPSK: bármilyen pozitív erősítést elvisel, mert a küszöb a két tengely."
+       "why": "Ez a QPSK: bármilyen pozitív erősítést elvisel, mert a küszöb a két tengely."
       }
      ]
     },
@@ -1416,16 +1419,16 @@
        "correct": true
       },
       {
-       "text": "$f_D=\\dfrac{\\lvert f_2-f_1\\rvert}{2}$",
-       "why": "Ez akkor helyes, ha ez a löket kiszámítása a két jelzőfrekvenciából, az MSK-feladat első lépése."
+       "text": "$R_b=2f_D$",
+       "why": "Ez $f_DT=1/2$ esetén jönne ki. Az MSK-nál $f_DT=1/4$."
       },
       {
-       "text": "$R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez a bitsebesség általában, a szimbólumsebességből és a konstelláció méretéből."
+       "text": "$R_b=\\dfrac{f_D}{4}$",
+       "why": "Fordítva rendezted: $f_DT=1/4$-ből $1/T=4f_D$."
       }
      ]
     },
-    "explain": "Az MSK feltétele $f_D\\,T=1/4$, ebből $R_b=1/T=4f_D$ (binárisnál egy szimbólum egy bit).\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $f_D$ frekvencialöket [Hz], $T$ bitidő [s], $f_2$ a másik jelzőfrekvencia [Hz], $f_1$ az egyik jelzőfrekvencia [Hz], $R_s$ szimbólumsebesség [Bd], $M$ a konstelláció pontjainak száma [–]\n\n**Példa:** $f_D=300\\,\\mathrm{Hz}$: $R_b=4\\cdot300=1200\\,\\mathrm{bit/s}$."
+    "explain": "Az MSK feltétele $f_D\\,T=1/4$, ebből $R_b=1/T=4f_D$ (binárisnál egy szimbólum egy bit).\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $f_D$ frekvencialöket [Hz], $T$ bitidő [s]\n\n**Példa:** $f_D=300\\,\\mathrm{Hz}$: $R_b=4\\cdot300=1200\\,\\mathrm{bit/s}$."
    }
   ]
  },
@@ -1453,11 +1456,11 @@
       },
       {
        "text": "A csatornán átvitt összes bité, a kódolás után",
-       "why": "Ez akkor helyes, ha ez a bruttó bitsebesség: $v_\\text{br}=R_s\\log_2M$, ebben a hibavédő bitek is benne vannak."
+       "why": "Ez a bruttó bitsebesség: $v_\\text{br}=R_s\\log_2M$, ebben a hibavédő bitek is benne vannak."
       },
       {
        "text": "A másodpercenként küldött szimbólumok száma",
-       "why": "Ez akkor helyes, ha ez a jelzési (szimbólum-) sebesség, $R_s$, mértékegysége a baud."
+       "why": "Ez a jelzési (szimbólum-) sebesség, $R_s$, mértékegysége a baud."
       }
      ]
     },
@@ -1478,7 +1481,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik képlettel számolod a vett jel frekvenciaeltolódását a mozgás sebességéből?",
+    "prompt": "Melyik képlettel számolod a vett jel frekvenciaeltolódását a mozgás $v$ sebességéből és a $\\lambda$ hullámhosszból?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1488,16 +1491,16 @@
        "correct": true
       },
       {
-       "text": "$\\Delta\\varphi=360^\\circ\\,\\Delta f\\,T$",
-       "why": "Ez akkor helyes, ha ez a konstelláció elfordulása egy szimbólumidő alatt: a frekvenciaeltolódás ismeretében ez a következő lépés."
+       "text": "$\\Delta f=\\dfrac{2v}{\\lambda}$",
+       "why": "Ez a radar képlete, ahol a hullám oda és vissza is megteszi az utat. Itt a vevő egyszer veszi a jelet."
       },
       {
-       "text": "$\\lambda=\\dfrac{c}{f}$",
-       "why": "Ez akkor helyes, ha ez a hullámhossz a frekvenciából: a frekvenciaeltolódáshoz előbb ezt számolod ki."
+       "text": "$\\Delta f=v\\,\\lambda$",
+       "why": "A mértékegysége $\\mathrm{m^2/s}$ lenne, nem Hz. Rövidebb hullámhossznál nagyobb az eltolódás, ezért osztani kell."
       }
      ]
     },
-    "explain": "A Doppler-eltolódás a sebesség és a hullámhossz hányadosa: közeledéskor nő, távolodáskor csökken a vett frekvencia. $900\\,\\mathrm{MHz}$-en ($\\lambda=\\frac13\\,\\mathrm{m}$) $30\\,\\mathrm{m/s}$-nál $30/\\frac13=90\\,\\mathrm{Hz}$.\n\n**Jelölések:** $v$ a vevő (vagy adó) sebessége a terjedés irányában [m/s], $\\lambda$ hullámhossz [m], $\\Delta f$ Doppler-eltolódás [Hz], $f$ vivőfrekvencia [Hz], $T$ szimbólumidő [s], $c$ fénysebesség, $3\\cdot10^8$ [m/s], $\\Delta\\varphi$ a konstelláció elfordulása egy szimbólum alatt [°]"
+    "explain": "A Doppler-eltolódás a sebesség és a hullámhossz hányadosa: közeledéskor nő, távolodáskor csökken a vett frekvencia. $900\\,\\mathrm{MHz}$-en ($\\lambda=\\frac13\\,\\mathrm{m}$) $30\\,\\mathrm{m/s}$-nál $30/\\frac13=90\\,\\mathrm{Hz}$.\n\n**Jelölések:** $v$ a vevő (vagy adó) sebessége a terjedés irányában [m/s], $\\lambda$ hullámhossz [m], $\\Delta f$ Doppler-eltolódás [Hz]"
    }
   ]
  },
@@ -1525,16 +1528,16 @@
        "correct": true
       },
       {
-       "text": "$\\varphi_\\text{sz}=\\dfrac{360^\\circ}{M}$",
-       "why": "Ez akkor helyes, ha ez a szomszédos pontok szögtávolsága; a fázistűrés ennek a fele."
+       "text": "$d=2R\\sin\\dfrac{2\\pi}{M}$",
+       "why": "A két pont közti szög $2\\pi/M$, de az egyenlő szárú háromszög felezésekor ennek a fele, $\\pi/M$ kerül a szinuszba."
       },
       {
-       "text": "$r=\\sqrt{I^2+Q^2}$",
-       "why": "Ez akkor helyes, ha ez egy pont távolsága az origótól a koordinátáiból; PSK-nál ez maga a kör sugara."
+       "text": "$d=\\dfrac{2\\pi R}{M}$",
+       "why": "Ez a két pont közti ív hossza. Az egyenes távolság ennél rövidebb."
       }
      ]
     },
-    "explain": "Két szomszédos pont és az origó egyenlő szárú háromszöget alkot: a szárak $R$ hosszúak, a közbezárt szög $2\\pi/M$, a szemközti oldal $2R\\sin(\\pi/M)$. Ezzel hasonlítod össze a konstellációk zajtűrését: 8-PSK-nál $2\\sin22{,}5^\\circ\\,R=0{,}765R$, QPSK-nál $2\\sin45^\\circ\\,R=1{,}414R$.\n\n**Jelölések:** $R$ a PSK-kör sugara (a pontok amplitúdója), $\\pi$ $\\pi$ radián $=180^\\circ$, $M$ a konstelláció pontjainak száma, $I$ a pont fázisban lévő koordinátája [–], $Q$ a pont kvadratúra koordinátája [–], $d$ két szomszédos konstellációs pont távolsága [–], $\\varphi_\\text{sz}$ szomszédos PSK-pontok szögtávolsága [°], $r$ a pont távolsága az origótól [–]"
+    "explain": "Két szomszédos pont és az origó egyenlő szárú háromszöget alkot: a szárak $R$ hosszúak, a közbezárt szög $2\\pi/M$, a szemközti oldal $2R\\sin(\\pi/M)$. Ezzel hasonlítod össze a konstellációk zajtűrését: 8-PSK-nál $2\\sin22{,}5^\\circ\\,R=0{,}765R$, QPSK-nál $2\\sin45^\\circ\\,R=1{,}414R$.\n\n**Jelölések:** $R$ a PSK-kör sugara (a pontok amplitúdója), $\\pi$ $\\pi$ radián $=180^\\circ$, $M$ a konstelláció pontjainak száma, $d$ két szomszédos konstellációs pont távolsága [–]"
    }
   ]
  },
@@ -1551,7 +1554,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Melyik képletbe helyettesítesz a fázistűréshez?",
+    "prompt": "Melyik képletbe helyettesítesz a fázistűréshez ($K$ a legkülső küszöb, $r_\\text{sarok}$ a sarokpont távolsága az origótól)?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1562,15 +1565,15 @@
       },
       {
        "text": "$\\Delta\\varphi_{\\max}=\\dfrac{180^\\circ}{M}$",
-       "why": "Ez akkor helyes, ha ez az $M$-PSK fázistűrése: körön a szomszédos pontok szögtávolságának fele."
+       "why": "Ez az $M$-PSK fázistűrése: körön a szomszédos pontok szögtávolságának fele."
       },
       {
-       "text": "$\\Delta\\varphi=360^\\circ\\,\\Delta f\\,T$",
-       "why": "Ez akkor helyes, ha ez a konstelláció elfordulása egy szimbólumidő alatt Doppler-eltolódásnál; ezt hasonlítod a fázistűréshez."
+       "text": "$\\Delta\\varphi_{\\max}=\\operatorname{arcsin}\\dfrac{K}{r_\\text{sarok}}$",
+       "why": "Ez az a szög, ahol a pont a küszöbre esik. A pont $45^\\circ$-ról indul, a tűrés a kettő különbsége."
       }
      ]
     },
-    "explain": "Négyzetes QAM-nél a sarokpont dönt. Ez $45^\\circ$-os irányban van; elforgatva akkor lép ki a döntési tartományából, amikor az egyik koordinátája a legkülső küszöbre csökken: $r_\\text{sarok}\\sin(45^\\circ-\\varphi)=K$. 64-QAM-nál a sarokpont $(7,7)$, $r_\\text{sarok}=\\sqrt{7^2+7^2}=\\sqrt{98}$, a legkülső küszöb $K=6$: $45^\\circ-\\operatorname{arcsin}\\frac{6}{\\sqrt{98}}=45^\\circ-37{,}3^\\circ\\approx7{,}7^\\circ$.\n\n**Jelölések:** $K$ a legkülső döntési küszöb (itt $6$), $r_\\text{sarok}$ a sarokpont távolsága az origótól (itt $\\sqrt{7^2+7^2}$), $\\varphi$ a konstelláció elfordulásának szöge (a fázistűrés határán) [°], $M$ a PSK-konstelláció pontjainak száma [–], $\\Delta f$ Doppler-eltolódás [Hz], $T$ szimbólumidő [s], $\\Delta\\varphi_{\\max}$ a fázistűrés: a még hibamentesen elviselt elfordulás [°], $\\Delta\\varphi$ a konstelláció elfordulása egy szimbólum alatt [°]"
+    "explain": "Négyzetes QAM-nél a sarokpont dönt. Ez $45^\\circ$-os irányban van; elforgatva akkor lép ki a döntési tartományából, amikor az egyik koordinátája a legkülső küszöbre csökken: $r_\\text{sarok}\\sin(45^\\circ-\\varphi)=K$. 64-QAM-nál a sarokpont $(7,7)$, $r_\\text{sarok}=\\sqrt{7^2+7^2}=\\sqrt{98}$, a legkülső küszöb $K=6$: $45^\\circ-\\operatorname{arcsin}\\frac{6}{\\sqrt{98}}=45^\\circ-37{,}3^\\circ\\approx7{,}7^\\circ$.\n\n**Jelölések:** $K$ a legkülső döntési küszöb (itt $6$), $r_\\text{sarok}$ a sarokpont távolsága az origótól (itt $\\sqrt{7^2+7^2}$), $\\varphi$ a konstelláció elfordulásának szöge (a fázistűrés határán) [°], $M$ a PSK-konstelláció pontjainak száma [–], $\\Delta\\varphi_{\\max}$ a fázistűrés: a még hibamentesen elviselt elfordulás [°]"
    }
   ]
  },
@@ -1598,11 +1601,11 @@
       },
       {
        "text": "$3g\\le4$",
-       "why": "Ez akkor helyes, ha ez ugyanennél a rácsnál az erősítés korlátja: a $\\pm3$-as pont nem lépheti át a $\\pm4$-es küszöböt."
+       "why": "Ez ugyanennél a rácsnál az erősítés korlátja: a $\\pm3$-as pont nem lépheti át a $\\pm4$-es küszöböt."
       },
       {
        "text": "$7g\\ge6$",
-       "why": "Ez akkor helyes, ha ez a 64-QAM ($\\pm1\\ldots\\pm7$, legkülső küszöb $\\pm6$) csillapítási korlátja."
+       "why": "Ez a 64-QAM ($\\pm1\\ldots\\pm7$, legkülső küszöb $\\pm6$) csillapítási korlátja."
       }
      ]
     },
@@ -1633,22 +1636,22 @@
        "correct": true
       },
       {
-       "text": "$a_d=20\\lg\\dfrac{d_1}{d_2}$",
-       "why": "Ez akkor helyes, ha ez két konstelláció minimális ponttávolságának aránya dB-ben azonos átlagteljesítménynél (QPSK és 8-PSK: $20\\lg\\frac{1{,}414}{0{,}765}\\approx5{,}3\\,\\mathrm{dB}$)."
+       "text": "$\\mathrm{PAPR}=20\\lg\\dfrac{P_{\\max}}{P_\\text{átl}}$",
+       "why": "A $20\\lg$ feszültségek arányához való. Itt teljesítmények aránya áll, ehhez $10\\lg$ kell."
       },
       {
-       "text": "$L=20\\lg\\dfrac{p}{p_0}$",
-       "why": "Ez akkor helyes, ha ez a hangnyomásszint: a hangnyomás aránya a $20\\,\\mu\\mathrm{Pa}$-os küszöbhöz."
+       "text": "$\\mathrm{PAPR}=10\\lg\\dfrac{P_\\text{átl}}{P_{\\max}}$",
+       "why": "Fordított arány: negatív dB-t adna, pedig a csúcs nagyobb az átlagnál."
       }
      ]
     },
-    "explain": "Teljesítmények arányát $10\\lg$-gal váltod dB-re (feszültség, távolság, nyomás arányát $20\\lg$-gal). 36-QAM-nál a koordináták $\\pm1,\\pm3,\\pm5$. Egy pont teljesítménye $I^2+Q^2$: a csúcs a sarokpont, $5^2+5^2=50$; az átlag négyzetes rácsra $\\frac{2(M-1)}{3}=\\frac{2\\cdot35}{3}=23{,}33$. Az arány $50/23{,}33=2{,}14$, ez $10\\lg2{,}14\\approx3{,}3\\,\\mathrm{dB}$.\n\n**Jelölések:** $P_{\\max}$ csúcsteljesítmény: a legkülső pont, 36-QAM-nál $5^2+5^2=50$, $P_\\text{átl}$ átlagteljesítmény, 36-QAM-nál $23{,}33$, $d_1$ az egyik konstelláció minimális ponttávolsága [–], $d_2$ a másik konstelláció minimális ponttávolsága [–], $p$ hangnyomás [Pa], $p_0$ vonatkoztatási hangnyomás, $20\\,\\mu\\mathrm{Pa}$ [Pa], $I$ a pont fázisban lévő (vízszintes) koordinátája, $Q$ a pont kvadratúra (függőleges) koordinátája, $M$ a konstelláció pontjainak száma (itt $36$), $a_d$ két minimális ponttávolság aránya decibelben [dB], $L$ hangnyomásszint [dB]"
+    "explain": "Teljesítmények arányát $10\\lg$-gal váltod dB-re (feszültség, távolság, nyomás arányát $20\\lg$-gal). 36-QAM-nál a koordináták $\\pm1,\\pm3,\\pm5$. Egy pont teljesítménye $I^2+Q^2$: a csúcs a sarokpont, $5^2+5^2=50$; az átlag négyzetes rácsra $\\frac{2(M-1)}{3}=\\frac{2\\cdot35}{3}=23{,}33$. Az arány $50/23{,}33=2{,}14$, ez $10\\lg2{,}14\\approx3{,}3\\,\\mathrm{dB}$.\n\n**Jelölések:** $P_{\\max}$ csúcsteljesítmény: a legkülső pont, 36-QAM-nál $5^2+5^2=50$, $P_\\text{átl}$ átlagteljesítmény, 36-QAM-nál $23{,}33$, $I$ a pont fázisban lévő (vízszintes) koordinátája, $Q$ a pont kvadratúra (függőleges) koordinátája, $M$ a konstelláció pontjainak száma (itt $36$)"
    }
   ]
  },
  {
   "id": "ik-q-kv09-306",
-  "title": "Nem négyzetes konstelláció (pl. $8$ pontos QAM) átlagteljesítményét kérik. Hogyan számolod",
+  "title": "Nem négyzetes konstelláció (pl. $8$ pontos QAM) átlagteljesítményét kérik. Hogyan számolod?",
   "unit": "u07-digmod",
   "tipus": "kartya",
   "tema": [
@@ -1670,11 +1673,11 @@
       },
       {
        "text": "$P_\\text{átl}=\\dfrac{2(M-1)}{3}$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál."
+       "why": "Ez a négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál."
       },
       {
-       "text": "$P=I^2+Q^2$",
-       "why": "Ez akkor helyes, ha ez egyetlen pont teljesítménye; a legkülső pontra ez a csúcsteljesítmény."
+       "text": "$P_\\text{átl}=\\dfrac1M\\Bigl(\\sum_i I_i+\\sum_i Q_i\\Bigr)^2$",
+       "why": "Előbb kell négyzetre emelni, és csak utána összegezni. Szimmetrikus konstellációnál ez az összeg nulla lenne."
       }
      ]
     },
@@ -1705,16 +1708,16 @@
        "correct": true
       },
       {
-       "text": "$R_s\\le\\dfrac{B}{1+\\alpha}$",
-       "why": "Ez akkor helyes, ha ez a sávba férő legnagyobb szimbólumsebesség, $R_s$; a bitsebességet ezzel elosztva is a keresett értéket kapod, ez annak az első lépése."
+       "text": "$\\log_2M\\ge\\dfrac{R_b}{B\\,(1+\\alpha)}$",
+       "why": "A lekerekítés növeli a sávigényt, ezért több bit kell szimbólumonként, nem kevesebb."
       },
       {
-       "text": "$R_s=\\dfrac{R_b}{\\log_2M}$",
-       "why": "Ez akkor helyes, ha ez a szimbólumsebesség, ha a moduláció már adott."
+       "text": "$\\log_2M\\ge\\dfrac{B}{R_b\\,(1+\\alpha)}$",
+       "why": "Fordított arány: eszerint nagyobb bitsebességhez kevesebb bit is elég lenne szimbólumonként."
       }
      ]
     },
-    "explain": "A sávba legfeljebb $B/(1+\\alpha)$ szimbólum/s fér, ennyi szimbólummal kell elvinni $R_b$-t. Szimbólumonként tehát $R_b(1+\\alpha)/B$ bit kell. Ezt felfelé kerekíted egész $\\log_2M$-re (pl. $3{,}1$ esetén $4$ bit, 16-QAM), mert kevesebb bittel nem fér el.\n\n**Jelölések:** $R_b$ az átviendő bitsebesség [bit/s], $\\alpha$ a lekerekítési tényező, $B$ a rendelkezésre álló sávszélesség [Hz], $M$ a konstelláció pontjainak száma [–], $R_s$ szimbólumsebesség [Bd]"
+    "explain": "A sávba legfeljebb $B/(1+\\alpha)$ szimbólum/s fér, ennyi szimbólummal kell elvinni $R_b$-t. Szimbólumonként tehát $R_b(1+\\alpha)/B$ bit kell. Ezt felfelé kerekíted egész $\\log_2M$-re (pl. $3{,}1$ esetén $4$ bit, 16-QAM), mert kevesebb bittel nem fér el.\n\n**Jelölések:** $R_b$ az átviendő bitsebesség [bit/s], $\\alpha$ a lekerekítési tényező, $B$ a rendelkezésre álló sávszélesség [Hz], $M$ a konstelláció pontjainak száma [–]"
    }
   ]
  }

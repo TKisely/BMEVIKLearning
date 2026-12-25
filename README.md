@@ -67,6 +67,7 @@ Az oldal a http://localhost:4321/ címen nyílik meg, és a kód módosításait
 | `npm test` | automatikus tesztek |
 | `npm run check` | tartalom, build és tesztek együtt, feltöltés előtt futtasd |
 | `npm run report:guides` | számolós lépések, amelyek nem játszhatók képletkirakóként |
+| `npm run report:rules` | feladatok, amelyek megsértik a `docs/CONTENT_RULES.md` mérhető szabályait |
 | `npm run report:values` | behelyettesített értékek, amelyek forrása nem látszik |
 
 ### Mi hol van

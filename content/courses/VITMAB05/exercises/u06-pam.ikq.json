@@ -23,16 +23,16 @@
        "correct": true
       },
       {
-       "text": "$R_b=R_s\\log_2M$",
-       "why": "Ez akkor helyes, ha ez a bitsebesség a jelzési sebességből; erre a lánc egy későbbi lépésében lesz szükség."
+       "text": "$B=R_s(1+\\alpha)$, rendezve $R_s$-re",
+       "why": "Ez a **vivős** (modulált) jel sávszélessége. Alapsávban csak a fele kell."
       },
       {
-       "text": "$h(kT)=0$, ha $k\\neq0$",
-       "why": "Ez akkor helyes, ha ez a Nyquist I. feltétel időtartományban: az ISI-mentességet írja le, nem a sebességet."
+       "text": "$B=R_s(1-\\alpha)/2$, rendezve $R_s$-re",
+       "why": "Eddig tart a spektrum **lapos** része. A sáv végéig még a lecsengő szakasz is hozzátartozik."
       }
      ]
     },
-    "explain": "Alapsávban az emelt koszinuszos spektrum $R_s/2$-ig tart, és ezen túl $\\alpha$ arányban lecseng: $B=R_s(1+\\alpha)/2$, ebből $R_s=2B/(1+\\alpha)$.\n\n**Jelölések:** $B$ a csatorna sávszélessége [Hz], $R_s$ jelzési (szimbólum)sebesség, $1/T$ [Bd], $\\alpha$ lekerekítési tényező [–], $R_b$ bitsebesség [bit/s], $M$ a jelszintek száma [–], $h(kT)$ az elemi jel értéke a $kT$ pillanatban [V], $k$ a mintavételi pillanat sorszáma, egész [–], $T$ jelzési idő: egy szimbólum hossza [s]\n\n**Példa:** $B=3\\,\\mathrm{kHz}$, $\\alpha=0{,}5$: $R_s=\\dfrac{2\\cdot3000}{1+0{,}5}=4000\\,\\mathrm{Bd}$."
+    "explain": "Alapsávban az emelt koszinuszos spektrum $R_s/2$-ig tart, és ezen túl $\\alpha$ arányban lecseng: $B=R_s(1+\\alpha)/2$, ebből $R_s=2B/(1+\\alpha)$.\n\n**Jelölések:** $B$ a csatorna sávszélessége [Hz], $R_s$ jelzési (szimbólum)sebesség, $1/T$ [Bd], $\\alpha$ lekerekítési tényező [–], $T$ jelzési idő: egy szimbólum hossza [s]\n\n**Példa:** $B=3\\,\\mathrm{kHz}$, $\\alpha=0{,}5$: $R_s=\\dfrac{2\\cdot3000}{1+0{,}5}=4000\\,\\mathrm{Bd}$."
    },
    {
     "id": "s2",
@@ -47,11 +47,11 @@
       },
       {
        "text": "Duobináris jel: szabályozott ISI, prekódolással",
-       "why": "Ez akkor helyes, ha ez a Nyquist II. átvitel: az ISI szándékos, ezért nem „ISI-mentes”."
+       "why": "Ez a Nyquist II. átvitel: az ISI szándékos, ezért nem „ISI-mentes”."
       },
       {
        "text": "Teljes lekerekítés: legnyitottabb szem, kétszeres sáv",
-       "why": "Ez akkor helyes, ha ez az $\\alpha=1$ eset: a legszélesebb sáv, de a legkisebb időzítésérzékenység."
+       "why": "Ez az $\\alpha=1$ eset: a legszélesebb sáv, de a legkisebb időzítésérzékenység."
       }
      ]
     },
@@ -69,20 +69,20 @@
        "correct": true
       },
       {
-       "text": "$B=R_s(1+\\alpha)/2$",
-       "why": "Ez akkor helyes, ha ez az alapsávi Nyquist-sáv; ezt a lánc első lépésében már használtad."
+       "text": "$R_b=R_s\\,M$",
+       "why": "Az $M$ a szintek száma. Egy szimbólum nem $M$, hanem $\\log_2M$ bitet visz."
       },
       {
-       "text": "$P_\\text{átl}=2(M-1)/3$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye (9. téma)."
+       "text": "$R_b=\\dfrac{R_s}{\\log_2M}$",
+       "why": "Fordítva: a bitsebességet osztod $\\log_2M$-mel, ha a jelzési sebességet keresed."
       }
      ]
     },
-    "explain": "Minden szimbólum $\\log_2M$ bitet visz; négy szintnél kétszer annyi bit/s jut át ugyanazon a sávon.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési sebesség [Bd], $M$ a jelszintek száma [–], $B$ alapsávi sávszélesség [Hz], $\\alpha$ lekerekítési tényező (roll-off) [–], $P_\\text{átl}$ a négyzetes $M$-QAM átlagteljesítménye ($\\pm1,\\pm3,\\ldots$ koordinátákkal) [–]\n\n**Példa:** $R_s=4000\\,\\mathrm{Bd}$, $M=4$: $R_b=4000\\cdot\\log_24=8000\\,\\mathrm{bit/s}$."
+    "explain": "Minden szimbólum $\\log_2M$ bitet visz; négy szintnél kétszer annyi bit/s jut át ugyanazon a sávon.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési sebesség [Bd], $M$ a jelszintek száma [–]\n\n**Példa:** $R_s=4000\\,\\mathrm{Bd}$, $M=4$: $R_b=4000\\cdot\\log_24=8000\\,\\mathrm{bit/s}$."
    },
    {
     "id": "s4",
-    "prompt": "Fordított kérdés: adott a bitsebesség, a szintszám és a sávszélesség, és azt kérdezik, mekkora lekerekítés fér bele. Hogyan számolsz?",
+    "prompt": "Fordított kérdés alapsávi jelre: adott a bitsebesség, a szintszám és a sávszélesség, és azt kérdezik, mekkora lekerekítés fér bele. Hogyan számolsz?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -92,16 +92,16 @@
        "correct": true
       },
       {
-       "text": "Az elemi jel mintáiból a legrosszabb esetet nézed",
-       "why": "Ez akkor helyes, ha ez az ISI-vizsgálat lépése: van-e döntési hiba adott elemi jellel."
+       "text": "$R_s$-ből $\\alpha=B/R_s-1$, és ellenőrzöd: $0\\le\\alpha\\le1$",
+       "why": "Ez a **vivős** jel képlete ($B=R_s(1+\\alpha)$). Alapsávban a sáv ennek a fele."
       },
       {
-       "text": "A $k$-adik tartomány határait számolod",
-       "why": "Ez akkor helyes, ha ez a sáváteresztő mintavételezés lépése (2. téma)."
+       "text": "$R_b$-ből $\\alpha=2B/R_b-1$, és ellenőrzöd: $0\\le\\alpha\\le1$",
+       "why": "A sávot a szimbólumsebesség szabja meg, nem a bitsebesség. Előbb $R_s=R_b/\\log_2M$ kell."
       }
      ]
     },
-    "explain": "Előbb $R_s=R_b/\\log_2M$, aztán a $B=R_s(1+\\alpha)/2$-t rendezed $\\alpha$-ra. Negatív érték azt jelenti, hogy az $R_s$ ISI-mentesen nem fér el.\n\n**Jelölések:** $R_s$ jelzési sebesség [Bd], $\\alpha$ lekerekítési tényező [–], $B$ sávszélesség [Hz], $R_b$ bitsebesség [bit/s], $M$ a jelszintek száma [–], $k$ a sáváteresztő mintavétel tartományának sorszáma [–]"
+    "explain": "Előbb $R_s=R_b/\\log_2M$, aztán a $B=R_s(1+\\alpha)/2$-t rendezed $\\alpha$-ra. Negatív érték azt jelenti, hogy az $R_s$ ISI-mentesen nem fér el.\n\n**Jelölések:** $R_s$ jelzési sebesség [Bd], $\\alpha$ lekerekítési tényező [–], $B$ sávszélesség [Hz], $R_b$ bitsebesség [bit/s], $M$ a jelszintek száma [–]"
    }
   ]
  },
@@ -129,16 +129,16 @@
        "correct": true
       },
       {
-       "text": "$y_{\\min}=h_0-h_1$",
-       "why": "Ez akkor helyes, ha ez a legrosszabb minta (ha az előző szimbólum ellentétes előjelű); erre a következő lépésben lesz szükség."
+       "text": "$y_k=h_0d_k+h_1d_{k+1}$",
+       "why": "A **következő** szimbólum elemi jele még el sem indult. A $k$-adik időrésbe az **előző** szimbólum második lépcsője lóg át."
       },
       {
-       "text": "$c_k=b_k+b_{k-1}$",
-       "why": "Ez akkor helyes, ha ez a duobináris átvitel kimeneti szintje (Nyquist II.), $\\{0,1,2\\}$ értékekkel."
+       "text": "$y_k=(h_0+h_1)d_k$",
+       "why": "A $h_1$ nem a saját szimbólumot szorozza, hanem az előzőt. Ez a képlet csak $d_{k-1}=d_k$ esetén adna jó értéket."
       }
      ]
     },
-    "explain": "A $k$-adik mintában a saját szimbólum $h_0$-szoros súllyal szerepel, és hozzáadódik az előző szimbólum elemi jelének „farka” is, $h_1$-szeres súllyal.\n\n**Jelölések:** $y_k$ a $k$-adik mintavételi pillanatban vett érték [V], $h_0$ az elemi jel mintája a saját időrésben [V], $h_1$ az elemi jel mintája a következő időrésben [V], $d_k$ a $k$-adik szimbólum, $\\pm1$ [–], $d_{k-1}$ az előző szimbólum [–], $k$ az időrés sorszáma [–], $y_{\\min}$ a legrosszabb (legkisebb) minta [V], $c_k$ a duobináris kimeneti szint, $\\{0,1,2\\}$ [–], $b_k$ a $k$-adik prekódolt bit [–], $b_{k-1}$ az előző prekódolt bit [–]\n\n**Példa:** $h_0=1{,}15\\,\\mathrm{V}$, $h_1=0{,}25\\,\\mathrm{V}$, $d_k=+1$, $d_{k-1}=-1$: $y_k=1{,}15\\cdot1+0{,}25\\cdot(-1)=0{,}9\\,\\mathrm{V}$."
+    "explain": "A $k$-adik mintában a saját szimbólum $h_0$-szoros súllyal szerepel, és hozzáadódik az előző szimbólum elemi jelének „farka” is, $h_1$-szeres súllyal.\n\n**Jelölések:** $y_k$ a $k$-adik mintavételi pillanatban vett érték [V], $h_0$ az elemi jel mintája a saját időrésben [V], $h_1$ az elemi jel mintája a következő időrésben [V], $d_k$ a $k$-adik szimbólum, $\\pm1$ [–], $d_{k-1}$ az előző szimbólum [–], $k$ az időrés sorszáma [–], $\\{0,1,2\\}$ [–]\n\n**Példa:** $h_0=1{,}15\\,\\mathrm{V}$, $h_1=0{,}25\\,\\mathrm{V}$, $d_k=+1$, $d_{k-1}=-1$: $y_k=1{,}15\\cdot1+0{,}25\\cdot(-1)=0{,}9\\,\\mathrm{V}$."
    },
    {
     "id": "s2",
@@ -153,11 +153,11 @@
       },
       {
        "text": "$0$-nál és $\\pm2h_0$-nál; a $+3\\to+1$ átmenetet",
-       "why": "Ez akkor helyes, ha ez a négyszintű ($\\pm1$, $\\pm3$) eset; erről a lánc következő két lépése szól."
+       "why": "Ez a négyszintű ($\\pm1$, $\\pm3$) eset. Két szintnél csak egy küszöb van."
       },
       {
        "text": "Gauss-zajnál a $\\Phi(-h_0/\\sigma)$ valószínűséget",
-       "why": "Ez akkor helyes, ha ez a zaj okozta döntési hiba valószínűsége ($\\Phi$ az eloszlásfüggvény, $\\sigma$ a zaj szórása)."
+       "why": "Ez a zaj okozta döntési hiba valószínűsége ($\\Phi$ az eloszlásfüggvény, $\\sigma$ a zaj szórása)."
       }
      ]
     },
@@ -176,11 +176,11 @@
       },
       {
        "text": "Csak $0$-nál",
-       "why": "Ez akkor helyes, ha ez a kétszintű ($\\pm1$) eset; ezt az előző lépésben vizsgáltad."
+       "why": "Ez a kétszintű ($\\pm1$) eset. Négy szint között három küszöb kell."
       },
       {
        "text": "Mindkét tengelyen $0$ és $\\pm2$ (16-QAM)",
-       "why": "Ez akkor helyes, ha ezek a 16-QAM küszöbei a $\\pm1$, $\\pm3$ koordinátájú pontokhoz (9. téma)."
+       "why": "Ezek a 16-QAM küszöbei a $\\pm1$, $\\pm3$ koordinátájú pontokhoz."
       }
      ]
     },
@@ -194,26 +194,26 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Ha $h_0-(M-1)h_1>0$, vagyis $h_0>3h_1$",
+       "text": "Ha $h_0-3h_1>0$",
        "correct": true
       },
       {
        "text": "Ha $h_0-h_1>0$",
-       "why": "Ez akkor helyes, ha ez a kétszintű (bináris) üzem feltétele; ezt a lánc második lépésében vizsgáltad."
+       "why": "Ez a kétszintű (bináris) üzem feltétele. Négy szintnél az előző szimbólum $\\pm3$ is lehet."
       },
       {
-       "text": "Ha $m\\le1$",
-       "why": "Ez akkor helyes, ha ez az AM túlmoduláció-mentességének feltétele (7. téma)."
+       "text": "Ha $2h_0-3h_1>0$",
+       "why": "A $2h_0$ a szomszédos szintek teljes távolsága. A küszöb félúton van, ezért a tűrés csak $h_0$."
       }
      ]
     },
-    "explain": "A legrosszabb esetben a $+1$-es szimbólumot az előző $-3$-as húzza le: $h_0-3h_1$. Ha ez pozitív, a minta a $0$-s küszöb jó oldalán marad; a $\\pm2h_0$-s küszöböket is így kell ellenőrizni.\n\n**Jelölések:** $h_0$ az elemi jel mintája a saját időrésben [V], $h_1$ az elemi jel mintája a következő időrésben [V], $M$ a jelszintek száma, itt $4$ [–], $m$ AM modulációs mélység [–]\n\n**Példa:** $h_0=1{,}15$, $h_1=0{,}25$: $1{,}15-3\\cdot0{,}25=0{,}4>0$, alkalmas. $h_0=1{,}25$, $h_1=0{,}45$: $1{,}25-3\\cdot0{,}45=-0{,}1<0$, nem alkalmas."
+    "explain": "A legrosszabb esetben a $+1$-es szimbólumot az előző $-3$-as húzza le: $h_0-3h_1$. Ha ez pozitív, a minta a $0$-s küszöb jó oldalán marad; a $\\pm2h_0$-s küszöböket is így kell ellenőrizni.\n\n**Jelölések:** $h_0$ az elemi jel mintája a saját időrésben [V], $h_1$ az elemi jel mintája a következő időrésben [V], $M$ a jelszintek száma, itt $4$ [–]\n\n**Példa:** $h_0=1{,}15$, $h_1=0{,}25$: $1{,}15-3\\cdot0{,}25=0{,}4>0$, alkalmas. $h_0=1{,}25$, $h_1=0{,}45$: $1{,}25-3\\cdot0{,}45=-0{,}1<0$, nem alkalmas."
    }
   ]
  },
  {
   "id": "ik-q-lv-14",
-  "title": "2020/2 vizsga · PAM ISI-vel, 1,25 / 0,45",
+  "title": "2020/2 vizsga · PAM, kétlépcsős elemi jel, 1,25 / 0,45",
   "unit": "u06-pam",
   "tipus": "kartya",
   "tema": [
@@ -225,7 +225,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mi a $k$-adik időrés mintája?",
+    "prompt": "Mi a $k$-adik időrés mintája, ha az elemi jel első lépcsője $h_0$, a második $h_1$?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -236,15 +236,15 @@
       },
       {
        "text": "$y_k=h_0d_k$",
-       "why": "Ez akkor helyes, ha ez ISI-mentes (Nyquist-) elemi jelnél igaz, ahol az elemi jel a többi mintavételi pontban nulla."
+       "why": "Ez csak ISI-mentes elemi jelnél igaz. Itt az előző szimbólum elemi jele $7T/4$-nél még $0{,}45$ V."
       },
       {
-       "text": "$s(t)=U_v(1+m\\cos\\omega_mt)\\cos\\omega_vt$",
-       "why": "Ez akkor helyes, ha ez az AM-DSB jel időfüggvénye."
+       "text": "$y_k=h_0d_k+h_1d_{k+1}$",
+       "why": "A **következő** szimbólum elemi jele még el sem indult. A $k$-adik időrésbe az **előző** szimbólum második lépcsője lóg át."
       }
      ]
     },
-    "explain": "A $k$-adik mintavételi pillanatban a saját elemi jel $h_0=1{,}25\\,\\mathrm{V}$-ot ad, az előző szimbólum elemi jele még belóg, $h_1=0{,}45\\,\\mathrm{V}$-tal; a kettő a szimbólumokkal szorozva összeadódik.\n\n**Jelölések:** $y_k$ a $k$-adik mintavételi érték [V], $h_0$ az elemi jel értéke a saját időrésében, $3T/4$-nél [V], $d_k$ a $k$-adik szimbólum ($\\pm1$), $h_1$ az elemi jel értéke a következő időrésben (belógás) [V], $d_{k-1}$ az előző szimbólum, $k$ az időrés sorszáma, $T$ szimbólumidő [s], $s(t)$ az AM-DSB jel időfüggvénye [V], $U_v$ a vivő amplitúdója [V], $m$ modulációs mélység [–], $\\omega_m$ a moduláló jel körfrekvenciája [rad/s], $\\omega_v$ a vivő körfrekvenciája [rad/s]\n\n**Példa:** $d_k=+1$, $d_{k-1}=-1$: $y_k=1{,}25\\cdot1+0{,}45\\cdot(-1)=0{,}8\\,\\mathrm{V}$."
+    "explain": "A $k$-adik mintavételi pillanatban a saját elemi jel $h_0=1{,}25\\,\\mathrm{V}$-ot ad, az előző szimbólum elemi jele még belóg, $h_1=0{,}45\\,\\mathrm{V}$-tal; a kettő a szimbólumokkal szorozva összeadódik.\n\n**Jelölések:** $y_k$ a $k$-adik mintavételi érték [V], $h_0$ az elemi jel értéke a saját időrésében, $3T/4$-nél [V], $d_k$ a $k$-adik szimbólum ($\\pm1$), $h_1$ az elemi jel értéke a következő időrésben (belógás) [V], $d_{k-1}$ az előző szimbólum, $k$ az időrés sorszáma, $T$ szimbólumidő [s]\n\n**Példa:** $d_k=+1$, $d_{k-1}=-1$: $y_k=1{,}25\\cdot1+0{,}45\\cdot(-1)=0{,}8\\,\\mathrm{V}$."
    },
    {
     "id": "s2",
@@ -259,11 +259,11 @@
       },
       {
        "text": "Van ISI, és hibát okoz: a szem bezárul",
-       "why": "Ez akkor helyes, ha ez a feladat négyszintű esete: ott $h_0-3h_1<0$, a szem zárt."
+       "why": "Ez a feladat négyszintű esete: ott $h_0-3h_1<0$, a szem zárt."
       },
       {
        "text": "Nincs ISI: a minta csak a saját szimbólumtól függ",
-       "why": "Ez akkor helyes, ha ez Nyquist-elemi jelnél igaz, ahol a többi mintavételi pontban az elemi jel nulla."
+       "why": "Ez Nyquist-elemi jelnél igaz, ahol a többi mintavételi pontban az elemi jel nulla."
       }
      ]
     },
@@ -282,11 +282,11 @@
       },
       {
        "text": "A $-1$ és $+1$ közé: $0\\,\\mathrm{V}$",
-       "why": "Ez akkor helyes, ha a $0\\,\\mathrm{V}$ a középső küszöb, a $-1$ és $+1$ szint között."
+       "why": "A $0\\,\\mathrm{V}$ a középső küszöb, a $-1$ és $+1$ szint között."
       },
       {
        "text": "A $+1$-es szint aljára: $h_0-3h_1$",
-       "why": "Ez akkor helyes, ha ez a $+1$-es szimbólum legkisebb mintája (ha az előző $-3$ volt): a szemnyitottság vizsgálatához kell."
+       "why": "Ez a $+1$-es szimbólum legkisebb mintája (ha az előző $-3$ volt): a szemnyitottság vizsgálatához kell."
       }
      ]
     },
@@ -305,11 +305,11 @@
       },
       {
        "text": "A jelzési sebességtől: $R_s\\le2B$",
-       "why": "Ez akkor helyes, ha ez a sávkorlátos csatornán elérhető legnagyobb ISI-mentes jelzési sebesség; itt az elemi jel adott."
+       "why": "Ez a sávkorlátos csatornán elérhető legnagyobb ISI-mentes jelzési sebesség. Itt az elemi jel adott."
       },
       {
        "text": "A foglalt sávtól: $B=R_s(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez a vivős digitális jel sávszélessége emelt koszinuszos elemi jellel."
+       "why": "Ez a vivős digitális jel sávszélessége emelt koszinuszos elemi jellel."
       }
      ]
     },
@@ -343,11 +343,11 @@
       },
       {
        "text": "Nyitott szem: $h_0-(M-1)h_1>0$",
-       "why": "Ez akkor helyes, ha ez a szemábra feltétele, ha az elemi jel időtartományban adott és van ISI-je."
+       "why": "Ez a szemábra feltétele, ha az elemi jel időtartományban adott és van ISI-je."
       },
       {
        "text": "Mintavételi tétel: $f_s\\ge2f_{\\max}$",
-       "why": "Ez akkor helyes, ha ez az átlapolódásmentes mintavétel feltétele; az ISI-mentességet nem ez adja."
+       "why": "Ez az átlapolódásmentes mintavétel feltétele. Az ISI-mentességet nem ez adja."
       }
      ]
     },
@@ -365,16 +365,16 @@
        "correct": true
       },
       {
-       "text": "$R_s\\le2B$: alapsávi Nyquist-határ",
-       "why": "Ez akkor helyes, ha ez a sávkorlátos alapsávi csatorna legnagyobb ISI-mentes jelzési sebessége."
+       "text": "$R_b=4R_s$: szimbólumonként $4$ bit",
+       "why": "A 4 a szintek száma. Négy szintet $\\log_24=2$ bittel lehet megkülönböztetni."
       },
       {
-       "text": "$R_b=f_s\\,b$: PCM-bitsebesség",
-       "why": "Ez akkor helyes, ha ez a PCM bitsebessége: mintavételi frekvencia × bit/minta."
+       "text": "$R_b=R_s/\\log_24$: bitenként $2$ szimbólum",
+       "why": "Fordítva: egy szimbólum visz 2 bitet, ezért a bitsebesség a nagyobb."
       }
      ]
     },
-    "explain": "Egy $M$-szintű szimbólum $\\log_2M$ bitet visz ($2^{\\log_2M}=M$ különböző bitkombináció), négy szintnél kettőt.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési (szimbólum)sebesség [Bd], $M$ a szintek száma [–], $T$ szimbólumidő [s], $B$ a csatorna sávszélessége [Hz], $f_s$ mintavételi frekvencia [Hz], $b$ bitek száma mintánként [bit]\n\n**Példa:** $R_s=100\\,\\mathrm{kBd}$: $R_b=100\\cdot\\log_24=200\\,\\mathrm{kbit/s}$."
+    "explain": "Egy $M$-szintű szimbólum $\\log_2M$ bitet visz ($2^{\\log_2M}=M$ különböző bitkombináció), négy szintnél kettőt.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési (szimbólum)sebesség [Bd], $M$ a szintek száma [–], $T$ szimbólumidő [s]\n\n**Példa:** $R_s=100\\,\\mathrm{kBd}$: $R_b=100\\cdot\\log_24=200\\,\\mathrm{kbit/s}$."
    },
    {
     "id": "s3",
@@ -389,11 +389,11 @@
       },
       {
        "text": "A sáv: a jelzési sebesség nem lehet nagyobb $2B$-nél",
-       "why": "Ez akkor helyes, ha ez a jelzési sebességet korlátozza; a szintszám növelése a sávot és a jelzési sebességet nem változtatja."
+       "why": "Ez a jelzési sebességet korlátozza. A szintszám növelése a sávot és a jelzési sebességet nem változtatja."
       },
       {
        "text": "A kvantálás: bitenként kb. $6\\,\\mathrm{dB}$ SNR",
-       "why": "Ez akkor helyes, ha ez a kvantáló jel-zaj viszonya: minden további bit kb. $6\\,\\mathrm{dB}$-t javít."
+       "why": "Ez a kvantáló jel-zaj viszonya: minden további bit kb. $6\\,\\mathrm{dB}$-t javít."
       }
      ]
     },
@@ -452,7 +452,7 @@
        "value": 4,
        "unit": "bit"
       },
-      "msg": "$4\\cdot120=480\\,\\mathrm{kbit/s}<500\\,\\mathrm{kbit/s}$, ez kevés (a 2025.01.09-i hallgatói válasz). A bitszámot felfelé kell kerekíteni. $130\\,\\mathrm{kBd}$-dal (2026.12.14-i elővizsga) viszont $4$ bit elég: $520\\,\\mathrm{kbit/s}$."
+      "msg": "$4\\cdot120=480\\,\\mathrm{kbit/s}<500\\,\\mathrm{kbit/s}$, ez kevés. A bitszámot felfelé kell kerekíteni."
      }
     ],
     "explain": "**Képlet:** $b=\\left\\lceil\\dfrac{R_{b,\\min}}{R_s}\\right\\rceil$\n\n**Behelyettesítés:** $R_{b,\\min}\\mapsto500\\ \\mathrm{kbit/s}$, $R_s\\mapsto120\\ \\mathrm{kBd}$\n\n**Számolva:** $b=\\lceil4{,}17\\rceil=5\\ \\mathrm{bit}$\n\nA jelzési sebesség (és vele a szűrő) adott, a bitsebességet csak a szimbólumonkénti bitszám növelheti. $500/120=4{,}17$, a bitszám egész, ezért felfelé kerekítünk: $5$ bit.\n\n**Jelölések:** $M$ szintszám [1], $B_{\\min}$ a vevőszűrő legkisebb sávhatára [Hz], $R_s$ jelzési (szimbólum)sebesség [Bd]"
@@ -474,7 +474,7 @@
        "value": 16,
        "unit": ""
       },
-      "msg": "A 16 szintű PAM $120\\,\\mathrm{kBd}$-on csak $480\\,\\mathrm{kbit/s}$-ot ad, ez kevés. $130\\,\\mathrm{kBd}$-dal $520\\,\\mathrm{kbit/s}$ lenne, ott ez a válasz."
+      "msg": "A 16 szintű PAM $120\\,\\mathrm{kBd}$-on csak $480\\,\\mathrm{kbit/s}$-ot ad, ez kevés."
      }
     ],
     "explain": "**Képlet:** $M=2^{b}$\n\n**Behelyettesítés:** $b\\mapsto5$\n\n**Számolva:** $M=2^{5}=32$\n\n$5$ bit/szimbólum $2^5=32$ szintet jelent.\n\n**Jelölések:** $M$ szintszám [1], $R_b$ bitsebesség [bit/s], $B$ a vevőszűrő sávhatára [Hz], $\\alpha$ lekerekítési tényező [1], $R_s$ jelzési (szimbólum)sebesség [Bd]"
@@ -514,11 +514,11 @@
       },
       {
        "text": "Négyszögimpulzus: $\\mathrm{sinc}$ alakú, végtelen spektrum",
-       "why": "Ez akkor helyes, ha ez a $T$ hosszú négyszög elemi jel spektruma: végtelen sávú, a sávkorlátos vevőszűrő torzítaná."
+       "why": "Ez a $T$ hosszú négyszög elemi jel spektruma: végtelen sávú, a sávkorlátos vevőszűrő torzítaná."
       },
       {
        "text": "Gauss-szűrt impulzus, mint a GSM GMSK-jában",
-       "why": "Ez akkor helyes, ha a GMSK Gauss-szűrője a sávot szűkíti, és szándékosan némi ISI-t enged meg; nem Nyquist-elemi jel."
+       "why": "A GMSK Gauss-szűrője a sávot szűkíti, és szándékosan némi ISI-t enged meg. Nem Nyquist-elemi jel."
       }
      ]
     },
@@ -554,20 +554,20 @@
      "kind": "choice",
      "options": [
       {
-       "text": "$\\alpha=1$-es emelt koszinusz, sáv $1/T=2\\,\\mathrm{kHz}$",
+       "text": "$\\alpha=1$-es emelt koszinusz, lapos rész nélkül",
        "correct": true
       },
       {
        "text": "Ideális aluláteresztő ($\\alpha=0$), $\\mathrm{sinc}$ időfüggvénnyel",
-       "why": "Ez akkor helyes, ha ez a legkisebb sávú Nyquist-elemi jel, sávja $\\frac{1}{2T}$; a $\\cos^2$ ennél kétszer szélesebb."
+       "why": "Az ideális aluláteresztő spektruma négyszög, és $\\frac1{2T}$-nél véget ér. A $\\cos^2$ kétszer ilyen széles, és fokozatosan csökken."
       },
       {
        "text": "$\\alpha=0{,}5$-ös emelt koszinusz, lapos résszel",
-       "why": "Ez akkor helyes, ha ilyen a 2024.06.21-i $120\\,\\mathrm{kBd}$-os feladat elemi jele: $|f|\\le(1-\\alpha)/(2T)$-ig lapos. A $\\cos^2$-nek nincs lapos része."
+       "why": "Az $\\alpha=0{,}5$-ös spektrum $|f|\\le(1-\\alpha)/(2T)$-ig lapos. A $\\cos^2$-nek nincs lapos része."
       }
      ]
     },
-    "explain": "$\\cos^2x=\\frac{1+\\cos2x}{2}$, így $H(f)=\\frac{h_0T}{2}(1+\\cos\\pi fT)$, ha $|f|<1/T$: betű szerint az $\\alpha=1$-es emelt koszinusz, sáv $1/T=2\\,\\mathrm{kHz}$, félérték $1\\,\\mathrm{kHz}$-nél.\n\n**Jelölések:** $H(f)$ az elemi jel spektruma, $h_0$ az elemi jel csúcsértéke, $T$ jelzési idő ($0{,}5\\,\\mathrm{ms}$), $\\alpha$ lekerekítési tényező [–], $x$ tetszőleges szög (azonosság), $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]"
+    "explain": "$\\cos^2x=\\frac{1+\\cos2x}{2}$, így $H(f)=\\frac{h_0T}{2}(1+\\cos\\pi fT)$, ha $|f|<1/T$: betű szerint az $\\alpha=1$-es emelt koszinusz.\n\n**Jelölések:** $H(f)$ az elemi jel spektruma, $h_0$ az elemi jel csúcsértéke, $T$ jelzési idő ($0{,}5\\,\\mathrm{ms}$), $\\alpha$ lekerekítési tényező [–], $x$ tetszőleges szög (azonosság), $\\pi$ a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [–]"
    },
    {
     "id": "s2",
@@ -582,11 +582,11 @@
       },
       {
        "text": "Van ISI, de binárisan nem okoz hibát",
-       "why": "Ez akkor helyes, ha ez a 2025.05.20-i lépcsős elemi jel ($1{,}05/0{,}15$) esete: ott a második lépcső belóg a következő résbe."
+       "why": "Ez olyan elemi jelnél igaz, amely belóg a következő időrésbe (pl. egy két lépcsős jelnél). Itt $h(kT)=0$, ha $k\\neq0$, tehát ISI sincs."
       },
       {
        "text": "Nem: a mintában $\\frac{h_0}{2}(d_k+d_{k+1})$ áll",
-       "why": "Ez akkor helyes, ha ez $T/2$-es mintavételi csúszásnál igaz (a feladat utolsó kérdése); ideális mintavételnél $h(kT)=0$, ha $k\\neq0$."
+       "why": "Ez $T/2$-es mintavételi csúszásnál igaz (a feladat utolsó kérdése). Ideális mintavételnél $h(kT)=0$, ha $k\\neq0$."
       }
      ]
     },
@@ -624,7 +624,7 @@
    },
    {
     "id": "s4",
-    "prompt": "Mekkora sávot foglal a jel egy $2\\,\\mathrm{kHz}$-es ideális aluláteresztő szűrő előtt ($B$)?",
+    "prompt": "Mekkora a jel sávszélessége ($B$)?",
     "hints": [],
     "answer": {
      "kind": "number",
@@ -650,7 +650,7 @@
       "msg": "Ennyi sávot foglalna ez az elemi jel vivőre ültetve (QAM, PSK): $R_s(1+\\alpha)$. Alapsávban a fele."
      }
     ],
-    "explain": "**Képlet:** $B=\\dfrac{1+\\alpha}{2T}$\n\n**Behelyettesítés:** $\\alpha\\mapsto1$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=\\dfrac{2}{2\\cdot0{,}5\\cdot10^{-3}}=2000\\ \\mathrm{Hz}=2\\ \\mathrm{kHz}$\n\nA $H(f)$ már $|f|\\ge1/T=2\\,\\mathrm{kHz}$-nél nulla, így az ideális $2\\,\\mathrm{kHz}$-es aluláteresztő semmit nem vág le belőle: a szűrő nem okoz áthallást.\n\n**Jelölések:** $B$ a jel sávszélessége [Hz], $\\alpha$ lekerekítési tényező (itt $1$), $T$ jelzési idő ($0{,}5\\,\\mathrm{ms}$), $B_{\\min}$ a Nyquist-féle legkisebb sáv [Hz], $R_s$ jelzési (szimbólum)sebesség [Bd], $H(f)$ az elemi jel spektruma, $f$ frekvencia [Hz]"
+    "explain": "**Képlet:** $B=\\dfrac{1+\\alpha}{2T}$\n\n**Behelyettesítés:** $\\alpha\\mapsto1$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=\\dfrac{2}{2\\cdot0{,}5\\cdot10^{-3}}=2000\\ \\mathrm{Hz}=2\\ \\mathrm{kHz}$\n\nA $H(f)$ már $|f|\\ge1/T=2\\,\\mathrm{kHz}$-nél nulla, így egy ideális $2\\,\\mathrm{kHz}$-es aluláteresztő semmit nem vágna le belőle, és nem okozna áthallást.\n\n**Jelölések:** $B$ a jel sávszélessége [Hz], $\\alpha$ lekerekítési tényező (itt $1$), $T$ jelzési idő ($0{,}5\\,\\mathrm{ms}$), $B_{\\min}$ a Nyquist-féle legkisebb sáv [Hz], $R_s$ jelzési (szimbólum)sebesség [Bd], $H(f)$ az elemi jel spektruma, $f$ frekvencia [Hz]"
    },
    {
     "id": "s5",
@@ -665,11 +665,11 @@
       },
       {
        "text": "Nincs: $h(kT)=0$, ha $k\\neq0$",
-       "why": "Ez akkor helyes, ha ez ideális mintavételnél igaz (Nyquist); $T/2$-es csúszásnál $h(\\pm T/2)=0{,}5h_0$."
+       "why": "Ez csak ideális mintavételnél igaz (Nyquist). A $T/2$-es csúszásnál $h(\\pm T/2)=0{,}5h_0$."
       },
       {
        "text": "Van ISI, de a szem nyitva: $h_0-(M-1)h_1>0$",
-       "why": "Ez akkor helyes, ha ez a nyitott szem feltétele (pl. a lépcsős $1{,}05/0{,}15$-ös elemi jel 4 szintnél); itt a legrosszabb áthallás $7{,}5h_0$, a fél szintköz $0{,}5h_0$."
+       "why": "Ez a nyitott szem feltétele (pl. a lépcsős $1{,}05/0{,}15$-ös elemi jel 4 szintnél). Itt a legrosszabb áthallás $7{,}5h_0$, a fél szintköz $0{,}5h_0$."
       }
      ]
     },
@@ -698,7 +698,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Mi a PAM-jel értéke a $k$-adik jelzési időben?",
+    "prompt": "Mi a PAM-jel értéke a $k$-adik jelzési időben, ha az elemi jel első lépcsője $h_0$, a második $h_1$?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -709,11 +709,11 @@
       },
       {
        "text": "$s_k=h_0d_k$",
-       "why": "Ez akkor helyes, ha ez ISI-mentes elemi jelnél igaz, amely egy jelzési időn belül véget ér (vagy a többi mintavételi pontban nulla)."
+       "why": "Ez ISI-mentes elemi jelnél igaz, amely egy jelzési időn belül véget ér (vagy a többi mintavételi pontban nulla)."
       },
       {
        "text": "$y_k=\\frac{h_0}{2}(d_k+d_{k+1})$",
-       "why": "Ez akkor helyes, ha ez a $\\cos^2$-spektrumú elemi jel mintája $T/2$-es csúszásnál: ott a következő szimbólum lóg be."
+       "why": "Ez a $\\cos^2$-spektrumú elemi jel mintája $T/2$-es csúszásnál: ott a következő szimbólum lóg be."
       }
      ]
     },
@@ -762,11 +762,11 @@
       },
       {
        "text": "Van ISI, és a szem bezárul",
-       "why": "Ez akkor helyes, ha ez a feladat nyolcszintű esete (a következő lépések): ott $7\\cdot0{,}15=1{,}05$, a szem nyílása $0$."
+       "why": "Ez a feladat nyolcszintű esete (a következő lépések): ott $7\\cdot0{,}15=1{,}05$, a szem nyílása $0$."
       },
       {
        "text": "Nincs ISI: a minta csak a saját szimbólumtól függ",
-       "why": "Ez akkor helyes, ha ez Nyquist-elemi jelnél (pl. a $\\cos^2$-spektrumúnál ideális mintavétellel) igaz; itt a $0{,}15$-ös farok belóg."
+       "why": "Ez Nyquist-elemi jelnél (pl. a $\\cos^2$-spektrumúnál ideális mintavétellel) igaz. Itt a $0{,}15$-ös farok belóg."
       }
      ]
     },
@@ -785,11 +785,11 @@
       },
       {
        "text": "A teljes szintközzel: $2h_0=2{,}1$",
-       "why": "Ez akkor helyes, ha ez a szomszédos szintek távolsága; a küszöb a felezőpontban van, a tűrés ennek a fele."
+       "why": "Ez a szomszédos szintek távolsága. A küszöb a felezőpontban van, a tűrés ennek a fele."
       },
       {
        "text": "A $0$-s küszöbbel: csak az előjel számít",
-       "why": "Ez akkor helyes, ha ez a bináris döntés (előző lépés); nyolc szintnél a küszöbök $0$, $\\pm2{,}1$, $\\pm4{,}2$, $\\pm6{,}3$."
+       "why": "Ez a bináris döntés (előző lépés). Nyolc szintnél a küszöbök $0$, $\\pm2{,}1$, $\\pm4{,}2$, $\\pm6{,}3$."
       }
      ]
     },
@@ -838,11 +838,11 @@
       },
       {
        "text": "Igen: $(M-1)h_1=3\\cdot0{,}15=0{,}45<h_0$",
-       "why": "Ez akkor helyes, ha ez ugyanennek az elemi jelnek a négyszintű esete: ott a szem nyitva, a tartalék $1{,}05-0{,}45=0{,}6$."
+       "why": "Ez ugyanennek az elemi jelnek a négyszintű esete: ott a szem nyitva, a tartalék $1{,}05-0{,}45=0{,}6$."
       },
       {
-       "text": "Nem: $1{,}25-3\\cdot0{,}45<0$, a szem zárt",
-       "why": "Ez akkor helyes, ha ez a 2020/2-es $1{,}25/0{,}45$-ös elemi jel négyszintű esete: ott a szem negatív nyílással zárt."
+       "text": "Nem: $M\\,h_1=8\\cdot0{,}15=1{,}2>h_0$, a szem negatív nyílással zárt",
+       "why": "A legnagyobb szimbólum abszolút értéke nem $M=8$, hanem $M-1=7$. A szem nyílása így pontosan $0$, nem negatív."
       }
      ]
     },
@@ -880,16 +880,16 @@
        "correct": true
       },
       {
-       "text": "$B=\\dfrac{(1+\\alpha)\\,R_s}{2}$",
-       "why": "Ez akkor helyes, ha ez az emelt koszinuszos alapsávi jel sávszélessége a jelzési sebességből."
+       "text": "$R_b=R_s\\,M$",
+       "why": "Az $M$ a szintek száma. Egy szimbólum $\\log_2M$ bitet visz, nem $M$-et."
       },
       {
-       "text": "$R_s=\\dfrac1T$",
-       "why": "Ez akkor helyes, ha ez a jelzési sebesség a jelzési időből."
+       "text": "$R_b=\\dfrac{R_s}{\\log_2M}$",
+       "why": "Fordítva: ha $R_b$-t osztod $\\log_2M$-mel, a jelzési sebességet kapod."
       }
      ]
     },
-    "explain": "Egy $M$ szintű szimbólum $\\log_2M$ bitet visz, ezért a bitsebesség a szimbólumsebesség $\\log_2M$-szerese: négyszintű jelnél a baudszám kétszerese.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési (szimbólum)sebesség [Bd], $M$ a szintek (szimbólumok) száma [–], $B$ az emelt koszinuszos alapsávi jel sávszélessége [Hz], $\\alpha$ roll-off (lekerekítési) tényező, 0 és 1 között [–], $T$ jelzési idő: egy szimbólum hossza [s]\n\n**Példa:** négyszintű PAM ($M=4$), $R_s=1200\\,\\mathrm{Bd}$: $R_b=1200\\cdot\\log_24=1200\\cdot2=2400\\,\\mathrm{bit/s}$."
+    "explain": "Egy $M$ szintű szimbólum $\\log_2M$ bitet visz, ezért a bitsebesség a szimbólumsebesség $\\log_2M$-szerese: négyszintű jelnél a baudszám kétszerese.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $R_s$ jelzési (szimbólum)sebesség [Bd], $M$ a szintek (szimbólumok) száma [–]\n\n**Példa:** négyszintű PAM ($M=4$), $R_s=1200\\,\\mathrm{Bd}$: $R_b=1200\\cdot\\log_24=1200\\cdot2=2400\\,\\mathrm{bit/s}$."
    }
   ]
  },
@@ -917,11 +917,11 @@
       },
       {
        "text": "A bitsebességet: bit per másodperc",
-       "why": "Ez akkor helyes, ha a bitsebesség egysége a $\\mathrm{bit/s}$; a jelzési sebességből $R_b=R_s\\log_2M$."
+       "why": "A bitsebesség egysége a $\\mathrm{bit/s}$. A jelzési sebességből $R_b=R_s\\log_2M$."
       },
       {
        "text": "A jelzési időt: egy szimbólum hossza másodpercben",
-       "why": "Ez akkor helyes, ha ez $T$, egysége a másodperc; $R_s=1/T$."
+       "why": "Ez $T$, egysége a másodperc: $R_s=1/T$."
       }
      ]
     },
@@ -953,11 +953,11 @@
       },
       {
        "text": "A mintában a Gauss-eloszlású zaj is benne van",
-       "why": "Ez akkor helyes, ha ez az additív zaj; ez okozza a döntési hibát $p=\\Phi(-h_0/\\sigma)$ szerint."
+       "why": "Ez az additív zaj. Ez okozza a döntési hibát $p=\\Phi(-h_0/\\sigma)$ szerint."
       },
       {
        "text": "A minta függ a mintavételi pillanat elcsúszásától",
-       "why": "Ez akkor helyes, ha ez az időzítési hiba (jitter); a tűrését a szem vízszintes nyitottsága mutatja."
+       "why": "Ez az időzítési hiba (jitter). A tűrését a szem vízszintes nyitottsága mutatja."
       }
      ]
     },
@@ -989,11 +989,11 @@
       },
       {
        "text": "$\\sum_kH\\!\\left(f-\\dfrac kT\\right)=\\text{állandó}$",
-       "why": "Ez akkor helyes, ha ez ugyanennek a feltételnek a frekvenciatartománybeli alakja."
+       "why": "Ez ugyanennek a feltételnek a frekvenciatartománybeli alakja."
       },
       {
        "text": "$h_0>(M-1)\\,h_1$",
-       "why": "Ez akkor helyes, ha ez a gyors próba arra, hogy ISI mellett is nyitva marad-e egy $M$ szintű PAM szeme."
+       "why": "Ez a gyors próba arra, hogy ISI mellett is nyitva marad-e egy $M$ szintű PAM szeme."
       }
      ]
     },
@@ -1003,7 +1003,7 @@
  },
  {
   "id": "ik-q-kv08-005",
-  "title": "ISI-mentes átvitelhez melyik pontra kell szimmetrikusnak lennie a spektrum lecsengő szakas",
+  "title": "ISI-mentes átvitelhez melyik pontra kell szimmetrikusnak lennie a spektrum lecsengő szakaszának?",
   "unit": "u06-pam",
   "tipus": "kartya",
   "tema": [
@@ -1025,11 +1025,11 @@
       },
       {
        "text": "Az $\\dfrac{1+\\alpha}{2T}$ pontra, ahol a spektrum véget ér",
-       "why": "Ez akkor helyes, ha ez a spektrum vége, az alapsávi $B$ sávszélesség; ebből számolod $\\alpha$-t."
+       "why": "Ez a spektrum vége, az alapsávi $B$ sávszélesség. Ebből számolod $\\alpha$-t."
       },
       {
        "text": "Az $f_v$ vivőre, ahol az AM-oldalsávok tükröződnek",
-       "why": "Ez akkor helyes, ha ez az AM-DSB spektrum szimmetriája: az oldalsávok $f_v\\pm f_m$-en vannak."
+       "why": "Ez az AM-DSB spektrum szimmetriája: az oldalsávok $f_v\\pm f_m$-en vannak."
       }
      ]
     },
@@ -1061,11 +1061,11 @@
       },
       {
        "text": "$B=R_s\\,(1+\\alpha)$",
-       "why": "Ez akkor helyes, ha ez a modulált (sávátviteli) jel sávszélessége, pl. PSK-nál vagy DVB-C-nél: az alapsávi kétszerese."
+       "why": "Ez a modulált (sávátviteli) jel sávszélessége, pl. PSK-nál vagy DVB-C-nél: az alapsávi kétszerese."
       },
       {
        "text": "$B\\approx2\\,(f_D+f_m)$",
-       "why": "Ez akkor helyes, ha ez a Carson-szabály, az FM-jel sávszélessége."
+       "why": "Ez a Carson-szabály, az FM-jel sávszélessége."
       }
      ]
     },
@@ -1097,11 +1097,11 @@
       },
       {
        "text": "Több bitet szimbólumonként, de kisebb zajtartalékot",
-       "why": "Ez akkor helyes, ha ez a nagyobb szintszám ($M$) hatása: $R_b=R_s\\log_2M$ nő, de a szintek közelebb kerülnek."
+       "why": "Ez a nagyobb szintszám ($M$) hatása: $R_b=R_s\\log_2M$ nő, de a szintek közelebb kerülnek."
       },
       {
        "text": "Kisebb sávot ($1/(2T)$), de három szintet és kisebb zajtartalékot",
-       "why": "Ez akkor helyes, ha ez a duobináris (Nyquist II.) átvitel előnye és ára."
+       "why": "Ez a duobináris (Nyquist II.) átvitel előnye és ára."
       }
      ]
     },
@@ -1133,11 +1133,11 @@
       },
       {
        "text": "Az időzítési tűrést: mennyit csúszhat a mintavétel",
-       "why": "Ez akkor helyes, ha ezt a szem vízszintes nyitottsága mutatja."
+       "why": "Ezt a szem vízszintes nyitottsága mutatja."
       },
       {
        "text": "A zajt és az ISI-t: mennyire szórnak a minták",
-       "why": "Ez akkor helyes, ha ezt a szem vonalainak vastagsága mutatja."
+       "why": "Ezt a szem vonalainak vastagsága mutatja."
       }
      ]
     },
@@ -1169,11 +1169,11 @@
       },
       {
        "text": "Felírod a mintát: $y_k=h_0d_k+h_1d_{k-1}$",
-       "why": "Ez akkor helyes, ha ez a második lépés: a vett mintát a leolvasott értékekkel fejezed ki."
+       "why": "Ez a második lépés: a vett mintát a leolvasott értékekkel fejezed ki."
       },
       {
        "text": "Kijelölöd a küszöböket a szintek közepén",
-       "why": "Ez akkor helyes, ha ez a többszintű eset harmadik lépése, a legrosszabb minták vizsgálata előtt."
+       "why": "Ez a többszintű eset harmadik lépése, a legrosszabb minták vizsgálata előtt."
       }
      ]
     },
@@ -1206,11 +1206,11 @@
       },
       {
        "text": "$h(kT)=0$, ha $k\\neq0$",
-       "why": "Ez akkor helyes, ha ez a Nyquist I. feltétel: ekkor egyáltalán nincs ISI."
+       "why": "Ez a Nyquist I. feltétel: ekkor egyáltalán nincs ISI."
       },
       {
        "text": "$p=\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
-       "why": "Ez akkor helyes, ha ez a kétszintű PAM hibavalószínűsége Gauss-zajban."
+       "why": "Ez a kétszintű PAM hibavalószínűsége Gauss-zajban."
       }
      ]
     },
@@ -1243,11 +1243,11 @@
       },
       {
        "text": "A szemábra vízszintes közepére, a legnyitottabb pontra",
-       "why": "Ez akkor helyes, ha ide teszed a mintavételi időpontot: itt a legnagyobb a zajtartalék."
+       "why": "Ide teszed a mintavételi időpontot: itt a legnagyobb a zajtartalék."
       },
       {
        "text": "A vivőre, a két oldalsáv közé",
-       "why": "Ez akkor helyes, ha ez az AM-DSB spektrum közepe, $f_v$."
+       "why": "Ez az AM-DSB spektrum közepe, $f_v$."
       }
      ]
     },
@@ -1278,16 +1278,16 @@
        "correct": true
       },
       {
-       "text": "$p=2\\,\\dfrac{L-1}{L}\\,\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
-       "why": "Ez akkor helyes, ha ez az $L$ szintű PAM hibavalószínűsége: a belső szintek két irányba tévedhetnek."
+       "text": "$p=2\\,\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
+       "why": "Kétszer akkora hiba csak a többszintű jel belső szintjeinél van, mert azok két irányba tévedhetnek. Két szintnél mindegyik csak a küszöb felé tévedhet."
       },
       {
-       "text": "$h_0>(M-1)\\,h_1$",
-       "why": "Ez akkor helyes, ha ez a többszintű PAM szemének nyitottsági próbája ISI mellett."
+       "text": "$p=1-\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
+       "why": "Ez a **helyes** döntés valószínűsége, 1-hez közeli érték."
       }
      ]
     },
-    "explain": "Hiba akkor van, ha a zaj nagyobb $h_0$-nál és ellentétes előjelű; ennek valószínűsége $\\Phi(-h_0/\\sigma)$. Ha $\\Phi$ a komplementer függvény (egyes gyakorlatokon), ugyanez $\\Phi(h_0/\\sigma)$; írd le, melyiket használod.\n\n**Jelölések:** $p$ bithiba-valószínűség [–], $\\Phi$ a standard normális eloszlásfüggvény, $h_0$ az elemi jel mintája a saját szimbólum mintavételi pillanatában [V], $\\sigma$ a Gauss-zaj szórása [V], $L$ a PAM szintjeinek száma [–], $M$ a szintek (szimbólumok) száma [–], $h_1$ az elemi jel mintája egy szimbólummal később: ennyivel szól bele az előző szimbólum [V]\n\n**Példa:** $h_0=0{,}3\\,\\mathrm{V}$, $\\sigma=0{,}1\\,\\mathrm{V}$: $p=\\Phi(-3)\\approx1{,}35\\cdot10^{-3}$."
+    "explain": "Hiba akkor van, ha a zaj nagyobb $h_0$-nál és ellentétes előjelű; ennek valószínűsége $\\Phi(-h_0/\\sigma)$. Ha $\\Phi$ a komplementer függvény (egyes gyakorlatokon), ugyanez $\\Phi(h_0/\\sigma)$; írd le, melyiket használod.\n\n**Jelölések:** $p$ bithiba-valószínűség [–], $\\Phi$ a standard normális eloszlásfüggvény, $h_0$ az elemi jel mintája a saját szimbólum mintavételi pillanatában [V], $\\sigma$ a Gauss-zaj szórása [V]\n\n**Példa:** $h_0=0{,}3\\,\\mathrm{V}$, $\\sigma=0{,}1\\,\\mathrm{V}$: $p=\\Phi(-3)\\approx1{,}35\\cdot10^{-3}$."
    }
   ]
  },
@@ -1315,11 +1315,11 @@
       },
       {
        "text": "Mert a prekódolás után minden szimbólum önálló",
-       "why": "Ez akkor helyes, ha ezért nem terjed tovább a hiba duobináris átvitelnél."
+       "why": "Ezért nem terjed tovább a hiba duobináris átvitelnél."
       },
       {
        "text": "Mert a nagyobb roll-off gyorsabban lecsengő impulzust ad",
-       "why": "Ez akkor helyes, ha ezért tűri jobban az időzítési hibát a nagyobb $\\alpha$."
+       "why": "Ezért tűri jobban az időzítési hibát a nagyobb $\\alpha$."
       }
      ]
     },
@@ -1351,11 +1351,11 @@
       },
       {
        "text": "A sáv $1/(2T)$ lehet, ideális szűrő nélkül is",
-       "why": "Ez akkor helyes, ha ezt maga a duobináris (kontrollált ISI-s) jelalak adja, nem a prekódolás."
+       "why": "Ezt maga a duobináris (kontrollált ISI-s) jelalak adja, nem a prekódolás."
       },
       {
        "text": "Elnyomja a magas frekvenciás zajt a vevőben",
-       "why": "Ez akkor helyes, ha ez az FM pre-/de-emphasis feladata."
+       "why": "Ez az FM pre-/de-emphasis feladata."
       }
      ]
     },
@@ -1376,7 +1376,7 @@
   "steps": [
    {
     "id": "s1",
-    "prompt": "Hogyan dekódolod a duobináris $c_k\\in\\{0,1,2\\}$ szintet?",
+    "prompt": "Hogyan dekódolod a prekódolt duobináris $c_k\\in\\{0,1,2\\}$ szintet?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1386,12 +1386,12 @@
        "correct": true
       },
       {
-       "text": "$c_k=b_k+b_{k-1}$",
-       "why": "Ez akkor helyes, ha ez az adó oldala: így képződik az átvitt szint a prekódolt bitekből."
+       "text": "$a_k=c_k-a_{k-1}$",
+       "why": "Így a **prekódolás nélküli** duobináris jelet dekódolnád, és egy hibás döntés továbbterjedne."
       },
       {
-       "text": "$b_k=a_k\\oplus b_{k-1}$",
-       "why": "Ez akkor helyes, ha ez a prekódolás az adóban, $b_0=0$ kezdőértékkel."
+       "text": "$a_k=1$, ha $c_k\\ge1$, különben $0$",
+       "why": "A $c_k=2$ két egyforma prekódolt bitből jön ($b_k=b_{k-1}=1$), ehhez $a_k=0$ tartozik."
       }
      ]
     },
@@ -1423,11 +1423,11 @@
       },
       {
        "text": "A legnagyobb szimbólum abszolút értékét",
-       "why": "Ez akkor helyes, ha ez $M-1$: pl. $\\pm1,\\pm3$ szinteknél $3$."
+       "why": "Ez $M-1$: pl. $\\pm1,\\pm3$ szinteknél $3$."
       },
       {
        "text": "A szükséges döntési küszöbök számát",
-       "why": "Ez akkor helyes, ha ezek száma szintén $M-1$: négyszintű jelnél a küszöbök $0$ és $\\pm2h_0$, pl. $h_0=1{,}15$-nél $\\pm2{,}3$."
+       "why": "Ezek száma szintén $M-1$: négyszintű jelnél a küszöbök $0$ és $\\pm2h_0$, pl. $h_0=1{,}15$-nél $\\pm2{,}3$."
       }
      ]
     },
@@ -1459,11 +1459,11 @@
       },
       {
        "text": "$P_e=\\Phi\\left(-\\dfrac{h_0}{\\sigma}\\right)$",
-       "why": "Ez akkor helyes, ha ez a kétszintű PAM hibavalószínűsége: mindkét szintnek csak egy szomszédja van."
+       "why": "Ez a kétszintű PAM hibavalószínűsége: mindkét szintnek csak egy szomszédja van."
       },
       {
        "text": "$P=h_0^2\\,\\dfrac{M^2-1}{3}$",
-       "why": "Ez akkor helyes, ha ez az $M$ szintű PAM átlagteljesítménye $\\pm h_0,\\pm3h_0,\\ldots$ szinteknél."
+       "why": "Ez az $M$ szintű PAM átlagteljesítménye $\\pm h_0,\\pm3h_0,\\ldots$ szinteknél."
       }
      ]
     },
@@ -1473,7 +1473,7 @@
  },
  {
   "id": "ik-q-kv08-302",
-  "title": "Mekkora az $M$ szintű PAM-jel átlagteljesítménye, ha a szintek $\\pm h_0,\\pm3h_0,\\ldots$ és",
+  "title": "Mekkora az $M$ szintű PAM-jel átlagteljesítménye, ha a szintek $\\pm h_0,\\pm3h_0,\\ldots$ és egyformán valószínűek?",
   "unit": "u06-pam",
   "tipus": "kartya",
   "tema": [
@@ -1494,16 +1494,16 @@
        "correct": true
       },
       {
-       "text": "$P_\\text{csúcs}=(M-1)^2h_0^2$",
-       "why": "Ez akkor helyes, ha ez a csúcsteljesítmény: a legkülső, $\\pm(M-1)h_0$ szint négyzete."
+       "text": "$P=h_0^2\\,(M-1)^2$",
+       "why": "Ez a **csúcsteljesítmény**: a legkülső, $\\pm(M-1)h_0$ szint négyzete, nem az átlag."
       },
       {
-       "text": "$P_\\text{QAM}=\\dfrac{2(M-1)}{3}$",
-       "why": "Ez akkor helyes, ha ez a négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál."
+       "text": "$P=h_0^2\\,\\dfrac{2(M-1)}{3}$",
+       "why": "Ez a négyzetes $M$-QAM átlagteljesítménye, ahol az $M$ pont két tengelyen oszlik el."
       }
      ]
     },
-    "explain": "Az $1,9,25,\\ldots,(M-1)^2$ négyzetek átlaga $(M^2-1)/3$. Két szintnél $h_0^2$, négynél $(16-1)/3=5$, azaz $5h_0^2$, nyolcnál $(64-1)/3=21$, azaz $21h_0^2$: azonos hibavalószínűséghez a szintszámmal gyorsan nő a szükséges teljesítmény.\n\n**Jelölések:** $P$ átlagteljesítmény [V²], $P_\\text{csúcs}$ csúcsteljesítmény [V²], $P_\\text{QAM}$ négyzetes $M$-QAM átlagteljesítménye $\\pm1,\\pm3,\\ldots$ koordinátáknál [–], $h_0$ a legkisebb szint (távolság a küszöbtől) [V], $M$ a szintek száma [–]"
+    "explain": "Az $1,9,25,\\ldots,(M-1)^2$ négyzetek átlaga $(M^2-1)/3$. Két szintnél $h_0^2$, négynél $(16-1)/3=5$, azaz $5h_0^2$, nyolcnál $(64-1)/3=21$, azaz $21h_0^2$: azonos hibavalószínűséghez a szintszámmal gyorsan nő a szükséges teljesítmény.\n\n**Jelölések:** $P$ átlagteljesítmény [V²], $h_0$ a legkisebb szint (távolság a küszöbtől) [V], $M$ a szintek száma [–]"
    }
   ]
  },
@@ -1531,11 +1531,11 @@
       },
       {
        "text": "$y_{\\min}=h_0-(M-1)|h_1|$",
-       "why": "Ez akkor helyes, ha ez a legrosszabb minta, ha csak egy szomszédos minta (utóhatás) van."
+       "why": "Ez a legrosszabb minta, ha csak egy szomszédos minta (utóhatás) van."
       },
       {
        "text": "$y_k=h_0d_k+h_1d_{k-1}$",
-       "why": "Ez akkor helyes, ha ez a minta egy adott adatsorozatnál: konkrét szimbólumokra számolod vele."
+       "why": "Ez a minta egy adott adatsorozatnál: konkrét szimbólumokra számolod vele."
       }
      ]
     },
@@ -1545,7 +1545,7 @@
  },
  {
   "id": "ik-q-kv08-304",
-  "title": "Az emelt koszinuszos spektrum lecsengő szakasza $f_1$-től $f_2$-ig tart. Melyik képlettel ",
+  "title": "Az emelt koszinuszos spektrum lecsengő szakasza $f_1$-től $f_2$-ig tart. Melyik képlettel kapod a lekerekítési tényezőt?",
   "unit": "u06-pam",
   "tipus": "kartya",
   "tema": [
@@ -1566,16 +1566,16 @@
        "correct": true
       },
       {
-       "text": "$\\dfrac{1}{2T}=\\dfrac{f_1+f_2}{2}$",
-       "why": "Ez akkor helyes, ha ez a Nyquist-frekvencia: a lecsengő szakasz közepe, amelyre a spektrum szimmetrikus; ebből kapod a jelzési sebességet."
+       "text": "$\\alpha=\\dfrac{f_2-f_1}{f_2}$",
+       "why": "A lecsengés szélessége $\\alpha/T$, ezt $1/T$-vel kell osztani, az pedig $f_1+f_2$, nem $f_2$."
       },
       {
-       "text": "$f_D=\\dfrac{|f_2-f_1|}{2}$",
-       "why": "Ez akkor helyes, ha ez az FSK- vagy MSK-jel frekvencialökete a két jelzőfrekvenciából."
+       "text": "$\\alpha=\\dfrac{f_2-f_1}{2}$",
+       "why": "Ez a lecsengés félszélessége Hz-ben. A lekerekítési tényező mértékegység nélküli arány."
       }
      ]
     },
-    "explain": "A lecsengés $\\frac{1-\\alpha}{2T}$-től $\\frac{1+\\alpha}{2T}$-ig tart: a különbségük $\\alpha/T$, az összegük $1/T$, a hányadosuk éppen $\\alpha$. Pl. $0{,}8$ és $1{,}2\\,\\mathrm{MHz}$: $\\alpha=0{,}4/2=0{,}2$, és $1/T=0{,}8+1{,}2=2\\,\\mathrm{MBd}$.\n\n**Jelölések:** $\\alpha$ lekerekítési (roll-off) tényező [–], $f_1$ a lecsengő szakasz kezdete [Hz], $f_2$ a lecsengő szakasz vége [Hz], $T$ jelzési idő [s], $f_D$ frekvencialöket [Hz]"
+    "explain": "A lecsengés $\\frac{1-\\alpha}{2T}$-től $\\frac{1+\\alpha}{2T}$-ig tart: a különbségük $\\alpha/T$, az összegük $1/T$, a hányadosuk éppen $\\alpha$. Pl. $0{,}8$ és $1{,}2\\,\\mathrm{MHz}$: $\\alpha=0{,}4/2=0{,}2$, és $1/T=0{,}8+1{,}2=2\\,\\mathrm{MBd}$.\n\n**Jelölések:** $\\alpha$ lekerekítési (roll-off) tényező [–], $f_1$ a lecsengő szakasz kezdete [Hz], $f_2$ a lecsengő szakasz vége [Hz], $T$ jelzési idő [s]"
    }
   ]
  },
@@ -1603,11 +1603,11 @@
       },
       {
        "text": "A döntési küszöböt, $(h_0+3h_0)/2$-t",
-       "why": "Ez akkor helyes, ha ez a négyszintű PAM felső küszöbe: két szomszédos szint felezőpontja."
+       "why": "Ez a négyszintű PAM felső küszöbe: két szomszédos szint felezőpontja."
       },
       {
        "text": "A legrosszabb mintát, $h_0-(M-1)h_1$-et",
-       "why": "Ez akkor helyes, ha ez az áthallás (ISI) vizsgálatának lépése: azt mondja meg, nyitva marad-e a szem."
+       "why": "Ez az áthallás (ISI) vizsgálatának lépése: azt mondja meg, nyitva marad-e a szem."
       }
      ]
     },
@@ -1638,16 +1638,16 @@
        "correct": true
       },
       {
-       "text": "$T_b=\\dfrac{1}{R_b}$",
-       "why": "Ez akkor helyes, ha ez a bitidő: egy bit hossza, ami $M>2$-nél rövidebb a szimbólumidőnél."
+       "text": "$T=\\dfrac{1}{R_b}$",
+       "why": "Ez a **bitidő**. Egy szimbólum $\\log_2M$ bitből áll, ezért ennyiszer hosszabb."
       },
       {
-       "text": "$\\dfrac1T=\\dfrac{2B}{1+\\alpha}$",
-       "why": "Ez akkor helyes, ha ez a legnagyobb ISI-mentes jelzési sebesség az alapsávi sávszélességből, emelt koszinuszos jelnél."
+       "text": "$T=\\dfrac{M}{R_b}$",
+       "why": "Egy szimbólum nem $M$, hanem $\\log_2M$ bitet visz."
       }
      ]
     },
-    "explain": "Egy szimbólum $\\log_2M$ bitet visz, ezért $\\log_2M$ bitidőnyi ideig tart: $T=\\log_2M\\cdot T_b$. Pl. $4\\,\\mathrm{Mbit/s}$ és négy szint: $T=2/(4\\cdot10^6)=0{,}5\\,\\mu\\mathrm{s}$, azaz $R_s=2\\,\\mathrm{MBd}$.\n\n**Jelölések:** $T$ szimbólumidő (jelzési idő) [s], $M$ a szintek száma [–], $R_b$ bitsebesség [bit/s], $T_b$ bitidő [s], $R_s$ jelzési (szimbólum)sebesség [Bd], $B$ alapsávi sávszélesség [Hz], $\\alpha$ lekerekítési (roll-off) tényező [–]"
+    "explain": "Egy szimbólum $\\log_2M$ bitet visz, ezért $\\log_2M$ bitidőnyi ideig tart: $T=\\log_2M\\cdot T_b$. Pl. $4\\,\\mathrm{Mbit/s}$ és négy szint: $T=2/(4\\cdot10^6)=0{,}5\\,\\mu\\mathrm{s}$, azaz $R_s=2\\,\\mathrm{MBd}$.\n\n**Jelölések:** $T$ szimbólumidő (jelzési idő) [s], $M$ a szintek száma [–], $R_b$ bitsebesség [bit/s], $T_b$ bitidő [s], $R_s$ jelzési (szimbólum)sebesség [Bd]"
    }
   ]
  }

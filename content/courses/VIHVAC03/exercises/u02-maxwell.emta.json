@@ -23,7 +23,7 @@
      "value": 6000,
      "unit": "km"
     },
-    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^5\\ \\mathrm{km/s}$, $f\\mapsto50\\ \\mathrm{Hz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^5}{50}=6000\\ \\mathrm{km}$\n\nA fénysebességet km/s-ban írva a hullámhossz egyből km-ben adódik. Ez $6\\cdot10^6$ m, sokszorosa a szigetelő $0{,}5$ m-es méretének."
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^5\\ \\mathrm{km/s}$, $f\\mapsto50\\ \\mathrm{Hz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^5}{50}=6000\\ \\mathrm{km}$\n\nA fénysebességet km/s-ban írva a hullámhossz egyből km-ben adódik. Ez $6\\cdot10^6$ m."
    },
    {
     "id": "dont",
@@ -42,11 +42,11 @@
       },
       {
        "text": "Nem alkalmazható",
-       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+       "why": "A $0{,}5$ m-es méret elenyésző a $6000$ km-es hullámhosszhoz képest, ezért a tér késleltetése elhanyagolható."
       },
       {
        "text": "A döntéshez a szigetelő permittivitása is kell",
-       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+       "why": "A permittivitás a hullámhosszt csak néhányszorosára rövidíti, ez itt nem változtat a döntésen."
       }
      ]
     },
@@ -102,11 +102,11 @@
       },
       {
        "text": "Igen, alkalmazható",
-       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+       "why": "A $0{,}25$ m-es méret összemérhető a $0{,}3$ m-es hullámhosszal, ezért a hullámjelenségek nem hanyagolhatók el."
       },
       {
        "text": "A döntéshez a szigetelő permittivitása is kell",
-       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+       "why": "A permittivitás a hullámhosszt csak néhányszorosára rövidíti, ez itt nem változtat a döntésen."
       }
      ]
     },
@@ -150,7 +150,7 @@
     "prompt": "Alkalmazható-e az elektrosztatikus modell?",
     "hints": [
      "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
-     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+     "A hosszegységre eső kapacitás a kérdés. Gondold végig, hogy a kábel hossza vagy a keresztmetszete a mérvadó méret."
     ],
     "answer": {
      "kind": "choice",
@@ -162,11 +162,11 @@
       },
       {
        "text": "Nem alkalmazható",
-       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+       "why": "A kábel hossza valóban összemérhető a hullámhosszal, de a hosszegységre eső kapacitást a keresztmetszet tere adja, és az $1$ cm sokkal kisebb $30$ cm-nél."
       },
       {
        "text": "A döntéshez a szigetelő permittivitása is kell",
-       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+       "why": "A permittivitás a hullámhosszt csak néhányszorosára rövidíti, ez itt nem változtat a döntésen."
       }
      ]
     },
@@ -210,7 +210,7 @@
     "prompt": "Alkalmazható-e az elektrosztatikus modell?",
     "hints": [
      "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
-     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+     "A hosszegységre eső kapacitás a kérdés. Gondold végig, hogy a kábel hossza vagy a keresztmetszete a mérvadó méret."
     ],
     "answer": {
      "kind": "choice",
@@ -222,11 +222,11 @@
       },
       {
        "text": "Nem alkalmazható",
-       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+       "why": "A kábel hossza valóban nagyobb a hullámhossznál, de a hosszegységre eső kapacitást a keresztmetszet tere adja, és az $1$ cm sokkal kisebb $12{,}5$ cm-nél."
       },
       {
        "text": "A döntéshez a szigetelő permittivitása is kell",
-       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+       "why": "A permittivitás a hullámhosszt csak néhányszorosára rövidíti, ez itt nem változtat a döntésen."
       }
      ]
     },
@@ -378,12 +378,12 @@
        "correct": true
       },
       {
-       "text": "A Poynting-vektor fluxusa",
-       "why": "Ez a kisugárzott teljesítmény, szigetelőben is megmarad."
+       "text": "A Poynting-vektor fluxusa és a tárolt energia változása",
+       "why": "Ezek szigetelőben is megmaradnak: a tér energiát tárol, és az energia a felületen kiáramolhat."
       },
       {
-       "text": "A tárolt energia változása",
-       "why": "Ez a mérleg bal oldala, mindig szerepel."
+       "text": "A Joule-hő és a Poynting-vektor fluxusa",
+       "why": "A Joule-hő valóban kiesik, a fluxus viszont nem, mert szigetelő felületén is áramlik át energia."
       }
      ]
     },
@@ -452,12 +452,12 @@
        "correct": true
       },
       {
-       "text": "$\\mathbf S=\\mathbf E\\times\\mathbf H$",
-       "why": "Ez a Poynting-vektor, teljesítménysűrűség W/m$^2$-ben."
+       "text": "$w=\\varepsilon_0E^2+\\mu_0H^2$",
+       "why": "Hiányzik az $\\frac12$ szorzó, ez a kétszerese a helyes értéknek."
       },
       {
-       "text": "$W=\\frac12CU^2$",
-       "why": "Ez egy kondenzátor teljes energiája, nem a tér energiasűrűsége."
+       "text": "$\\mathbf S=\\mathbf E\\times\\mathbf H$",
+       "why": "Ez a Poynting-vektor, teljesítménysűrűség W/m$^2$-ben."
       }
      ]
     },
@@ -523,7 +523,10 @@
       }
      ]
     },
-    "explain": "III. mágneses Gauss-törvény: $\\oint\\mathbf B\\,\\mathrm d\\mathbf A=0$."
+    "explain": "III. mágneses Gauss-törvény: $\\oint\\mathbf B\\,\\mathrm d\\mathbf A=0$.",
+    "reviewed": [
+     "V10"
+    ]
    },
    {
     "id": "ind",
@@ -700,7 +703,7 @@
      "kind": "choice",
      "options": [
       {
-       "text": "Indukciótörvény egy keskeny hurokra, a magasság nullához tart",
+       "text": "Indukciótörvény egy keskeny hurokra",
        "correct": true
       },
       {
@@ -713,7 +716,7 @@
       }
      ]
     },
-    "explain": "A hurok területe nullához tart, így a fluxusváltozás eltűnik."
+    "explain": "A hurok magassága nullához tart, így a területe és vele a fluxusváltozás is eltűnik."
    }
   ]
  },
@@ -747,8 +750,8 @@
        "why": "Ez csak lineáris, izotrop közegben igaz."
       },
       {
-       "text": "$\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)$",
-       "why": "Ez a mágneses megfelelője."
+       "text": "$\\mathbf D=\\varepsilon_0\\mathbf E-\\mathbf P$",
+       "why": "Előjelhiba: a polarizáció hozzáadódik a vákuumbeli $\\varepsilon_0\\mathbf E$ taghoz."
       }
      ]
     },
@@ -772,8 +775,8 @@
        "why": "A vákuum $\\varepsilon_0\\mathbf E$ tagja is hozzáad."
       },
       {
-       "text": "$\\mu_r=1+\\chi_m$",
-       "why": "Ez a relatív permeabilitás."
+       "text": "$\\varepsilon_r=1-\\chi$",
+       "why": "Előjelhiba: a polarizáció növeli az eltolást, ezért a relatív permittivitás egynél nagyobb."
       }
      ]
     },
