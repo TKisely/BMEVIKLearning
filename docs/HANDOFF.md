@@ -19,6 +19,7 @@ Open, owner decides:
 Open, technical:
 - 4 steps whose substituted formula does not give the answer: ik-v26-c5 dmin, ik-tk03-13 hamming, ik-tk06-14 pe2,
   ik-v26-d7 c_N. They fall back to calculator input.
+- `npm audit` lists 5 vulnerabilities in dependencies (3 moderate, 2 high, e.g. domutils). Not analysed or updated yet.
 - Keyboard hint says 1 to 4 while there can be 7 tiles.
 - One-symbol formulas offer few tiles.
 - Content doubts: 8 EMT tételek marked "Nem követelmény", inferred variant data in emtb and emtc, u04 noise gain 20 dB.

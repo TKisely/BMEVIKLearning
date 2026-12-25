@@ -8,7 +8,7 @@ Az oldal a saját gépeden fut. Nincs fiók, szerver vagy adatgyűjtés, a halad
 
 ### 1. Telepítsd, ami kell
 
-- **Node.js 22** (legalább 22.12): https://nodejs.org
+- **Node.js 22** (22.19 vagy újabb 22-es): https://nodejs.org
 - **Git**: https://git-scm.com. Macen a `git --version` parancs felajánlja a telepítést.
 
 Ellenőrzés:
@@ -135,6 +135,7 @@ Az oldal futtatásához és fejlesztéséhez egyik sem kell.
 | Jelenség | Megoldás |
 |---|---|
 | `npm ci` hibát ír | Nézd meg a `node --version` kimenetét, legalább 22.12 kell. |
+| `npm ci` figyelmeztetéseket ír (`EBADENGINE`, `vulnerabilities`) | Ettől még működik. Hiba csak akkor van, ha a parancs `npm error` sorral áll le. |
 | „A 4322-es port foglalt” | Az oldal már fut, vagy indítsd más porton: `npm run serve -- 4330` |
 | Régi változat látszik | Futtasd újra az `npm start` parancsot, majd frissítsd az oldalt. |
 | Üres listák, hiányzó feladatok | A build megszakadt. Futtasd: `npm run validate:content`, javítsd a hibát, majd `npm start` |
