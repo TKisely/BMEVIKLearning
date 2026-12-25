@@ -53,7 +53,7 @@ Body: Markdown. Boxes with container syntax (one level, no nesting):
 …
 :::
 ```
-Box kinds: `elmelet`, `pelda` (worked example), `figyelem`, `tipp`, `osszefoglalo`.
+Box kinds: `elmelet`, `pelda` (worked example), `figyelem`, `tipp`, `osszefoglalo`, and `lenyithato` (closed fold).
 A lesson may end with up to 3 quick check questions (`:::check <exercise-id>`), referencing exercises by id.
 
 ## Exercise (exercises/<unit>.json is an array of these)

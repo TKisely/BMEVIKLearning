@@ -3,7 +3,13 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
+  "engines": { "node": ">=22.12.0" },
   "scripts": {
+    "start": "npm run build && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "npm run validate:content && npm test && npm run build",
+    "report:guides": "tsx scripts/guide-report.ts",
+    "report:values": "tsx scripts/value-report.ts",
     "data": "tsx scripts/build-data.ts",
     "convert:infokomm": "tsx scripts/convert-infokomm.ts",
     "validate:content": "tsx scripts/build-data.ts --check",

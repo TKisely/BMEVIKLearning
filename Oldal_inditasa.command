@@ -19,6 +19,11 @@ if lsof -nP -iTCP:$PORT -sTCP:LISTEN >/dev/null 2>&1; then
   read -k1 "?Nyomj meg egy gombot a bezáráshoz."; exit 0
 fi
 
+if [[ ! -d node_modules ]]; then
+  echo "Első indítás, telepítem a függőségeket…"
+  npm ci || { read -k1 "?A telepítés nem sikerült. Nyomj meg egy gombot."; exit 1 }
+fi
+
 if [[ ! -f dist/index.html ]]; then
   echo "Nincs még kész változat, most elkészítem (pár perc)…"
   npm run build || { read -k1 "?A build nem sikerült. Nyomj meg egy gombot."; exit 1 }

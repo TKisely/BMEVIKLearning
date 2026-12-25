@@ -21,25 +21,28 @@ No accounts, no server: all progress stays in the browser (IndexedDB) with expor
 - All learner state goes through `src/lib/progress` only (from S05 on).
 - Textbooks (`rights: textbook-private` in MANIFEST) are reference only: never copy their text, figures or problem wording into `content/`.
 - From `~/AI Learning` use only already worked-out material (list: `docs/research/LOCAL_INVENTORY.md`).
-  Raw input comes from KOMA and Tarhely (`docs/SOURCES.md`). Never move or change files outside this repo.
+  Raw input comes from KOMA and Tarhely (`docs/SOURCES.md`, private links only in the untracked `docs/SOURCES.local.md`). Never move or change files outside this repo.
 - Downloads from KOMA, Tarhely or vik.wiki need the owner's OK per batch (file list + size).
 - Never read large source files in full. Use indexes, page ranges and subagents.
 
 ## Session workflow
-- One session = one roadmap item. Start: read this file, `docs/HANDOFF.md`, `docs/ROADMAP.md`.
+- One session = one roadmap item. Start: read this file, `docs/HANDOFF.md`, `docs/PROJECT_KNOWLEDGE.md`, `docs/ROADMAP.md`.
 - End: tick the item in `docs/ROADMAP.md`, overwrite `docs/HANDOFF.md` (max 40 lines), commit with a message
   starting with the session id (e.g. "S03: ...").
 
 ## Commands
-Defined from S01/S02 on: `npm run build`, `npm run dev`, `npm test`, `npm run validate:content`, `npm run e2e`.
+`npm ci` once, then `npm start` (build + serve on 4322), `npm run dev` (4321), `npm run check` before every push.
+All commands and setup on a new computer: `README.md`. Not built yet: e2e tests.
 
 ## Where things are (read on demand, do not import)
+- Rules from owner feedback, content patterns, traps: `docs/PROJECT_KNOWLEDGE.md` (read before editing exercises or the player)
 - Product: `docs/PRD.md`
 - Plan and status: `docs/ROADMAP.md`, `docs/HANDOFF.md`, `docs/SESSION_PROMPTS.md`
 - Research basis: `docs/research/REPORT.md`
 - Decisions: `docs/decisions/ADR-*.md`
 - Sources: `docs/SOURCES.md`, `docs/research/LOCAL_INVENTORY.md`, `sources/MANIFEST.csv`
-- Later: `docs/ARCHITECTURE.md` (S02), `docs/CONTENT_SCHEMA.md` (S01), `docs/GAMIFICATION.md` (S08)
+- Content fields: `docs/CONTENT_SCHEMA.md`
+- Later: `docs/ARCHITECTURE.md` (S02), `docs/GAMIFICATION.md` (S08)
 
 ## Course codes
 Store the current code, keep older ones as aliases. Verified on vik.wiki 2026-12-20:
