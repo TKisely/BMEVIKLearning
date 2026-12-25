@@ -1,0 +1,25 @@
+{
+  "code": "VITMAB05",
+  "aliases": ["VITMAB03", "VITMA301"],
+  "nick": ["infokomm", "infokommunikacio", "infokom"],
+  "name": "Infokommunikáció",
+  "track": ["ee"],
+  "semester": 4,
+  "credits": 6,
+  "department": "TMIT",
+  "summary": "Jelek, mintavételezés, kódolás, rádiós összeköttetések, analóg és digitális moduláció, hang és kép, műsorszórás, cellás mobilhálózat, forgalmi méretezés. Számolós típuspéldák a vizsgára.",
+  "exam": "Írásbeli vizsga, számolós feladatokkal. Egy nagyZH a félév közben.",
+  "units": [
+    { "id": "u01-jelek", "title": "Jelek, teljesítmény, decibel", "summary": "Jelteljesítmény, csúcstényező, dB és dBm számolás." },
+    { "id": "u02-mintavetel", "title": "Mintavételezés és kvantálás", "summary": "Mintavételi tétel, aliasing, kvantálási zaj, jel-zaj viszony." },
+    { "id": "u03-kodolas", "title": "Forráskódolás és hibavédő kódolás", "summary": "Entrópia, Huffman, blokk-kódok, kódtávolság, szindróma." },
+    { "id": "u04-radio", "title": "Rádiós összeköttetések", "summary": "Szabadtéri csillapítás, antenna, teljesítménymérleg, kétutas terjedés." },
+    { "id": "u05-analog", "title": "Analóg moduláció és a szuperheterodin vevő", "summary": "AM, FM, PM, Carson-szabály, keverés, tükörfrekvencia." },
+    { "id": "u06-pam", "title": "Digitális alapsávi átvitel", "summary": "PAM, Nyquist, szimbólumközti áthallás, bitsebesség." },
+    { "id": "u07-digmod", "title": "Digitális moduláció", "summary": "ASK, FSK, PSK, QAM, konstelláció, spektrális hatékonyság." },
+    { "id": "u08-hang-kep", "title": "Hang, hallás, kép, látás", "summary": "Hangosság, phon és dB, színek, képfelbontás, adatmennyiség." },
+    { "id": "u09-musorszoras", "title": "Műsorszórás", "summary": "FM sztereó, digitális TV (DVB-T), OFDM." },
+    { "id": "u10-mobil", "title": "Cellás mobilhálózat (GSM)", "summary": "Cellaméret, frekvencia újrafelhasználás, GSM azonosítók, barangolás." },
+    { "id": "u11-forgalom", "title": "Forgalmi méretezés és VoIP", "summary": "Erlang B, forgalom, VoIP csomagolás és késleltetés." }
+  ]
+}

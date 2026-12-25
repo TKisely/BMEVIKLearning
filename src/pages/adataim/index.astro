@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'
+import { MyData } from '../../components/Widgets'
+---
+<Base title="Adataim">
+  <h1>Adataim</h1>
+  <MyData client:only="react" />
+</Base>

@@ -1,0 +1,6 @@
+---
+// Static star button; Base.astro binds every [data-star] button on the page (bindStaticStars).
+interface Props { k: string; t: string; h: string; s?: string; class?: string }
+const { k, t, h, s, class: cls } = Astro.props
+---
+<button type="button" class={'star' + (cls ? ' ' + cls : '')} data-star={k} data-t={t} data-h={h} data-s={s} aria-pressed="false" aria-label="Csillagozás" title="Csillagozás"><span aria-hidden="true">☆</span></button>

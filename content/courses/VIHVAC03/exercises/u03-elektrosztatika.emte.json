@@ -1,0 +1,179 @@
+[
+ {
+  "id": "emt-beugro-potencial-jelentes",
+  "title": "A skalárpotenciál fizikai jelentése",
+  "unit": "u03-elektrosztatika",
+  "tipus": "kartya",
+  "tema": [
+   "emt-potencial"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 10., 12. és 14. tétel keresztkérdés",
+  "statement": "Fizikailag mit jelent a $\\Phi$ skalárpotenciál?",
+  "steps": [
+   {
+    "id": "jelentes",
+    "prompt": "Mit jelent $\\Phi$ egy pontban?",
+    "hints": [
+     "Egységnyi pozitív töltés mozgatásakor végzett munka."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "az adott pont és a viszonyítási pont közötti feszültséget",
+       "correct": true
+      },
+      {
+       "text": "a térfogategységben tárolt energiát",
+       "why": "Ez az energiasűrűség, J/m³."
+      },
+      {
+       "text": "az egységnyi felületen átáramló teljesítményt",
+       "why": "Ez a Poynting-vektor nagysága, W/m²."
+      }
+     ]
+    },
+    "explain": "Az egységnyi pozitív töltésnek a pontból a viszonyítási pontba mozgatásakor a tér által végzett munka, azaz a feszültség."
+   },
+   {
+    "id": "ter",
+    "prompt": "Hogyan kapjuk a potenciálból a térerősséget?",
+    "hints": [
+     "Negatív gradiens."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{E} = -\\nabla\\Phi$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$",
+       "why": "Így kapjuk a vektorpotenciálból a mágneses indukciót."
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
+       "why": "Ez a Poisson-egyenlet, a potenciál meghatározására szolgál."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E} = -\\nabla\\Phi$, és $U_{AB} = \\Phi(A) - \\Phi(B)$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-keptoltes",
+  "title": "Hová kerülhet a képtöltés?",
+  "unit": "u03-elektrosztatika",
+  "tipus": "kartya",
+  "tema": [
+   "emt-tukrozes",
+   "emt-peremertek"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 15. és 16. tétel keresztkérdés",
+  "statement": "Tükrözésnél hová szabad a képtöltést elhelyezni?",
+  "steps": [
+   {
+    "id": "hova",
+    "prompt": "Hová, és miért csak oda?",
+    "hints": [
+     "Mi történne a Poisson-egyenlettel, ha a tartományba tennénk?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Kizárólag a vizsgált tartományon kívülre. A tartománybeli töltéseloszlás nem változhat, így ott a Poisson-egyenlet változatlan marad. Ha a peremfeltételek is teljesülnek, az egyértelműségi tétel miatt a kapott tér a helyes megoldás."
+    },
+    "explain": "Tartományon kívül, az egyértelműségi tétel miatt."
+   },
+   {
+    "id": "sik",
+    "prompt": "Földelt fémsík felett $h$ magasságban $Q$ ponttöltés. Hol és mekkora a képtöltés?",
+    "hints": [
+     "A síkon $\\Phi = 0$ kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-Q$, a sík alatt $h$ mélységben",
+       "correct": true
+      },
+      {
+       "text": "$+Q$, a sík alatt $h$ mélységben",
+       "why": "Azonos előjelű tükörforrás az áramlási térben kell, szigetelő határnál."
+      },
+      {
+       "text": "három képtöltés",
+       "why": "Ez a 90°-os földelt sarok esete."
+      }
+     ]
+    },
+    "explain": "$-Q$ a $-h$ helyen, így a $z = 0$ síkon $\\Phi = 0$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-reszkapacitas",
+  "title": "A részkapacitások tulajdonságai",
+  "unit": "u03-elektrosztatika",
+  "tipus": "kartya",
+  "tema": [
+   "emt-kapacitas"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 20. tétel keresztkérdés",
+  "statement": "$Q_i = C_{i0}\\Phi_i + \\sum_{j \\ne i} C_{ij}(\\Phi_i - \\Phi_j)$",
+  "steps": [
+   {
+    "id": "tul",
+    "prompt": "Milyen tulajdonságúak a részkapacitások?",
+    "hints": [
+     "Kondenzátorként viselkednek a helyettesítő hálózatban."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "nemnegatívak és szimmetrikusak: $C_{ij} \\ge 0$, $C_{i0} \\ge 0$, $C_{ij} = C_{ji}$",
+       "correct": true
+      },
+      {
+       "text": "$c_{ij} \\le 0$ ($i \\ne j$)",
+       "why": "Ez a kölcsönös kapacitási együttható előjele, nem a részkapacitásé."
+      },
+      {
+       "text": "$[c] = [p]^{-1}$",
+       "why": "Ez a kapacitási és a potenciálegyütthatók mátrixának kapcsolata."
+      }
+     ]
+    },
+    "explain": "$C_{ij} = -c_{ij} \\ge 0$, és szimmetrikusak."
+   },
+   {
+    "id": "c12",
+    "prompt": "Hogyan kapjuk a két elektróda közötti részkapacitást a kapacitási együtthatókból?",
+    "hints": [
+     "A kölcsönös együttható nempozitív, a részkapacitás nemnegatív."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C_{ij} = -c_{ij}$",
+       "correct": true
+      },
+      {
+       "text": "$C_{i0} = \\sum_j c_{ij}$",
+       "why": "Ez a földhöz mért részkapacitás."
+      },
+      {
+       "text": "$c_{ii}$",
+       "why": "Ez a saját kapacitási együttható, nem részkapacitás."
+      }
+     ]
+    },
+    "explain": "$C_{ij} = -c_{ij}$."
+   }
+  ]
+ }
+]

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro'
+import StarBtn from '../../components/StarBtn.astro'
+import site from '../../generated/site.json'
+import formulas from '../../generated/formulas.json'
+export function getStaticPaths() {
+  return site.courses.map((c) => ({ params: { code: c.code }, props: { c } }))
+}
+const { c } = Astro.props as any
+const fs = (formulas as any[]).filter((f) => f.code === c.code)
+---
+<Base title={`Képletek: ${c.name}`} wide>
+  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a></div>
+  <h1>Képletgyűjtemény</h1>
+  {c.units.map((u: any) => {
+    const list = fs.filter((f) => f.unit === u.id)
+    return list.length > 0 && (
+      <section id={u.id} class="section">
+        <h2>{u.title}</h2>
+        <div class="formula-grid">
+          {list.map((f) => (
+            <div class="formula-card" id={f.id}>
+              <div class="title-row"><h4>{f.title}</h4><StarBtn k={`k:${f.id}`} t={f.title} h={`/kepletek/${c.code}/#${f.id}`} s={`Képlet, ${u.title}`} class="sm" /></div>
+              <div set:html={f.tex} />
+              {f.use && <div class="prose small" set:html={f.use} />}
+              {f.symbols?.length > 0 && <ul class="sym-list">{f.symbols.map((s: any) => <li><span set:html={s[0]} />: <span set:html={s[1]} /></li>)}</ul>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  })}
+</Base>

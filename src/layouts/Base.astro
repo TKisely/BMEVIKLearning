@@ -1,0 +1,58 @@
+---
+import 'katex/dist/katex.min.css'
+import '../styles/global.css'
+import { SearchBox } from '../components/Search'
+interface Props { title: string; wide?: boolean; noSearch?: boolean }
+const { title, wide, noSearch } = Astro.props
+const path = Astro.url.pathname
+const nav = [
+  ['/', 'Kurzusok'],
+  ['/ismetles/', 'Napi ismétlés'],
+  ['/vizsga/', 'Próbavizsga'],
+  ['/kereses/', 'Tudástár'],
+  ['/adataim/', 'Adataim'],
+  ['/jatszoter/', 'Játszótér'],
+]
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · VIK Tudástár</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231865f2'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>V</text></svg>" />
+    <script is:inline>try{const t=localStorage.getItem('tudastar-tema');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"><span class="logo">V</span> VIK Tudástár</a>
+      {!noSearch && <div class="top-search"><SearchBox client:load /></div>}
+      <nav class="mainnav">
+        {nav.map(([h, n]) => <a href={h} class={(h === '/' ? path === '/' : path.startsWith(h)) ? 'on' : ''}>{n}</a>)}
+        <a href="/csillagos/" class={'nav-star' + (path.startsWith('/csillagos') || path.startsWith('/lista') ? ' on' : '')} title="Csillagos"><span aria-hidden="true">★</span><span class="nav-star-txt"> Csillagos</span> <span class="star-count" data-star-count hidden></span></a>
+        <button class="theme-btn" id="theme-btn" title="Világos vagy sötét téma" aria-label="Téma váltása">◐</button>
+      </nav>
+    </header>
+    <main class={wide ? 'wide' : ''}>
+      <slot />
+    </main>
+    <footer class="foot">
+      <p>A haladásod csak ebben a böngészőben tárolódik, sehová nem küldjük el. <a href="/adataim/">Mentés, betöltés, törlés</a></p>
+      <p class="muted small">Nem hivatalos egyetemi oldal. Hallgatói kidolgozásokból készült, hibát találhatsz benne.</p>
+    </footer>
+    <script>
+      import { bindStaticStars } from '../lib/starbind'
+      bindStaticStars()
+      import { watchBuild } from '../lib/buildwatch'
+      watchBuild()
+    </script>
+    <script is:inline>
+      document.getElementById('theme-btn')?.addEventListener('click', () => {
+        const d = document.documentElement
+        const next = d.dataset.theme === 'dark' ? 'light' : 'dark'
+        d.dataset.theme = next
+        try { localStorage.setItem('tudastar-tema', next) } catch {}
+      })
+    </script>
+  </body>
+</html>

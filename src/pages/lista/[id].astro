@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro'
+import StarBtn from '../../components/StarBtn.astro'
+import { StarAll } from '../../components/Star'
+import site from '../../generated/site.json'
+import lists from '../../generated/lists.json'
+export function getStaticPaths() {
+  return (lists as any[]).map((l) => ({ params: { id: l.id }, props: { l } }))
+}
+const { l } = Astro.props as any
+const c: any = site.courses.find((x) => x.code === l.code)
+const exIds: string[] = [...new Set<string>(l.sheets.flatMap((s: any) => s.items.map((it: any) => it.ex)))]
+const first = new Map<string, any>()
+for (const s of l.sheets) for (const it of s.items) if (!first.has(it.ex)) first.set(it.ex, { t: it.title, s: `${s.title}, ${it.n} feladat` })
+const exStars = exIds.map((id) => ({ key: 'f:' + id, t: first.get(id).t, h: '/feladat/?id=' + id, s: first.get(id).s }))
+const marked = exIds.filter((id) => l.sheets.some((s: any) => s.items.some((it: any) => it.ex === id && it.mark)))
+---
+<Base title={l.title}>
+  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a> › <a href="/csillagos/">Csillagos</a></div>
+  <h1>{l.title}</h1>
+  <p>{l.intro}</p>
+  <p class="small"><span class="mark-chip">biztos</span> = {l.mark}</p>
+  <div class="st-actions">
+    <a class="btn primary" href={`/jatszoter/#teljes-ik:@${l.id}`}>Vezetett végigjátszás ({exIds.length})</a>
+    <a class="btn" href={`/gyakorlas/?ids=${marked.join(',')}&t=${encodeURIComponent(l.title + ': biztos típusok')}`}>Csak a biztos típusok ({marked.length})</a>
+    <StarAll client:only="react" items={exStars} on={`Mind a ${exIds.length} feladat csillagozása`} off="Csillagok levétele a lista feladatairól" />
+  </div>
+  {l.sheets.map((s: any) => (
+    <section class="sheet card" id={s.id}>
+      <div class="sheet-head"><h2>{s.title}</h2><StarBtn k={`v:${l.code}/${s.id}`} t={s.title} h={`/lista/${l.id}/#${s.id}`} s={l.title} /></div>
+      <ol>
+        {s.items.map((it: any) => (
+          <li>
+            <span class="n">{it.n}</span>
+            <a href={`/feladat/?id=${it.ex}`}>{it.title}{it.mark && <span class="mark-chip" title="a 4 szinte biztos típus egyike">biztos</span>}</a>
+            {it.tipus === 'vizsgafeladat' && <a class="btn small play" href={`/jatszoter/#teljes-ik:${it.ex}`} title="Vezetett megoldás">▶</a>}
+            <StarBtn k={`f:${it.ex}`} t={it.title} h={`/feladat/?id=${it.ex}`} s={`${s.title}, ${it.n} feladat`} class="sm" />
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+  <p class="muted small">{l.note}</p>
+</Base>

@@ -1,0 +1,3021 @@
+[
+ {
+  "id": "emt-gy6-1",
+  "title": "Rövid, veszteséges vezeték lánckarakterisztikája",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-lanckarakterisztika",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, saját füzet 6. gyakorlat (2021), 1. feladat (rekonstruált szöveg)",
+  "statement": "Egy távvezeték terjedési együtthatója $\\gamma=1{,}1\\cdot10^{-3}\\,\\mathrm{e}^{j79{,}9^\\circ}$ 1/km, hullámimpedanciája $Z_0\\approx818\\ \\Omega$, hossza $l=20$ km. Számítsa ki a lánckarakterisztika elemeit! Mennyire pontos a kis $|\\gamma l|$ esetén használható közelítés?",
+  "steps": [
+   {
+    "id": "gl",
+    "prompt": "Mekkora a $|\\gamma l|$ szorzat?",
+    "hints": [
+     "A két mennyiség nagyságát szorozd össze, a km egység kiesik.",
+     "$|\\gamma l|=|\\gamma|\\cdot l$",
+     "$1{,}1\\cdot10^{-3}\\cdot20$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.022,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|\\gamma l|=|\\gamma|\\cdot l$\n\n**Behelyettesítés:** $|\\gamma|\\mapsto1{,}1\\cdot10^{-3}\\ \\mathrm{1/km}$, $l\\mapsto20\\ \\mathrm{km}$\n\n**Számolva:** $|\\gamma l|=1{,}1\\cdot10^{-3}\\cdot20=0{,}022$\n\n$\\gamma l=1{,}1\\cdot10^{-3}\\cdot20\\,\\mathrm{e}^{j79{,}9^\\circ}=2{,}2\\cdot10^{-2}\\,\\mathrm{e}^{j79{,}9^\\circ}=0{,}00386+j\\,0{,}02166$, tehát $|\\gamma l|=0{,}022$."
+   },
+   {
+    "id": "taylor",
+    "prompt": "$|\\gamma l|\\ll1$. Melyik közelítés használható a lánckarakterisztika elemeire?",
+    "hints": [
+     "A hiperbolikus függvények Taylor-sorának első tagjait kell venni.",
+     "$\\operatorname{sh}x\\approx x$, a $\\operatorname{ch}x$ sorában a második tag $x^2/2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{sh}(\\gamma l)\\approx\\gamma l$, $\\operatorname{ch}(\\gamma l)\\approx1+\\frac{(\\gamma l)^2}{2}$",
+       "correct": true,
+       "why": "Ezek a sorfejtés első tagjai, a hiba itt $10^{-6}$ nagyságrendű."
+      },
+      {
+       "text": "$\\operatorname{sh}(\\gamma l)\\approx j\\sin\\beta l$, $\\operatorname{ch}(\\gamma l)\\approx\\cos\\beta l$",
+       "why": "Ez ideális vezetékre pontos ($\\alpha=0$), itt a vezeték veszteséges."
+      },
+      {
+       "text": "$\\operatorname{sh}(\\gamma l)\\approx\\frac{\\mathrm{e}^{\\gamma l}}{2}$, $\\operatorname{ch}(\\gamma l)\\approx\\frac{\\mathrm{e}^{\\gamma l}}{2}$",
+       "why": "Ez nagy $|\\gamma l|$ esetén érvényes, amikor az $\\mathrm{e}^{-\\gamma l}$ tag elhanyagolható."
+      }
+     ]
+    },
+    "explain": "$\\operatorname{sh}(\\gamma l)\\approx\\gamma l=0{,}00386+j\\,0{,}02166$, $\\operatorname{ch}(\\gamma l)\\approx1+\\frac{4{,}84\\cdot10^{-4}\\,\\mathrm{e}^{j159{,}8^\\circ}}{2}\\approx0{,}99977+j\\,0{,}0000836$. A pontos értékektől az eltérés $10^{-6}$ nagyságrendű."
+   },
+   {
+    "id": "koncentralt",
+    "prompt": "Milyen helyettesítő kép adódik a közelítésből?",
+    "hints": [
+     "Írd fel a lánckarakterisztikát $\\operatorname{sh}\\approx\\gamma l$, $\\operatorname{ch}\\approx1$ helyettesítéssel.",
+     "$\\gamma Z_0=R'+j\\omega L'$ és $\\gamma/Z_0=G'+j\\omega C'$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$U_1\\approx U_2+Z_0\\gamma l\\,I_2$, $I_1\\approx\\frac{\\gamma l}{Z_0}U_2+I_2$. Ez egy soros $Z_0\\gamma l=(R'+j\\omega L')l$ impedancia és egy párhuzamos $\\gamma l/Z_0=(G'+j\\omega C')l$ admittancia, vagyis a rövid vezeték koncentrált paraméteres helyettesítő képe."
+    },
+    "explain": "Rövid vezetéken a lánckarakterisztika egy soros impedanciára és egy párhuzamos admittanciára egyszerűsödik."
+   }
+  ],
+  "summary": "A füzetben szereplő fázisszámítás jelentése a hiányzó feladatszöveg nélkül nem állapítható meg, ezért az kimaradt.",
+  "jelek": {
+   "|\\gamma l|": "terjedési együttható és hossz szorzata",
+   "|\\gamma|": "terjedési együttható nagysága",
+   "l": "vezeték hossza"
+  }
+ },
+ {
+  "id": "emt-gy6-2",
+  "title": "Ideális vezeték, adott bemeneti feszültség: $U_2$ és $I_2$",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-lanckarakterisztika",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, saját füzet 6. gyakorlat (2021), 2. feladat",
+  "statement": "Ideális, légszigetelésű távvezeték adatai: $Z_0=160\\ \\Omega$, $l=500$ m, $Z_2=100+j10\\ \\Omega$, $U_1=100$ V, $f=1$ MHz. Határozza meg a lezárás feszültségét és áramát ($U_2$, $I_2$)!",
+  "steps": [
+   {
+    "id": "lambda",
+    "prompt": "Mekkora a hullámhossz a vezetéken?",
+    "hints": [
+     "Légszigetelésű ideális vezetéken a hullám fénysebességgel terjed.",
+     "$\\lambda=c/f$",
+     "$3\\cdot10^8/10^6$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 300,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{MHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^{8}}{10^{6}}=300\\ \\mathrm{m}$\n\n$\\beta=\\frac{2\\pi f}{c}=\\frac{2\\pi}{300}$ 1/m, $\\lambda=\\frac{2\\pi}{\\beta}=300$ m. Így $\\beta l=\\frac{10\\pi}{3}=3\\pi+\\frac{\\pi}{3}$, $\\cos\\beta l=-0{,}5$, $\\sin\\beta l=-0{,}866$ (harmadik negyed)."
+   },
+   {
+    "id": "keplet",
+    "prompt": "Melyik összefüggésből kapod $U_2$-t?",
+    "hints": [
+     "Ismert a bemenet feszültsége és a lezárás impedanciája.",
+     "Írd fel a lánckarakterisztika első sorát, és helyettesítsd be $I_2=U_2/Z_2$-t."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U_2=\\dfrac{U_1}{\\cos\\beta l+j\\dfrac{Z_0}{Z_2}\\sin\\beta l}$",
+       "correct": true,
+       "why": "A lánckarakterisztika első sora $I_2=U_2/Z_2$ helyettesítéssel."
+      },
+      {
+       "text": "$U_2=\\dfrac{U_1}{\\cos\\beta l}$",
+       "why": "Ez csak szakadással lezárt vezetékre igaz ($I_2=0$)."
+      },
+      {
+       "text": "$U_2=U_1\\dfrac{Z_2}{Z_2+Z_0}$",
+       "why": "Ez egy koncentrált feszültségosztó, a vezeték fázisforgatását nem veszi figyelembe."
+      },
+      {
+       "text": "$U_2=U_1(1+r)$",
+       "why": "Az $(1+r)$ szorzó a lezárásra érkező $U_2^+$ hullámból adja $U_2$-t, nem $U_1$-ből."
+      }
+     ]
+    },
+    "explain": "$U_1=U_2\\cos\\beta l+jZ_0I_2\\sin\\beta l$ és $I_2=U_2/Z_2$, ebből $U_2=\\frac{U_1}{\\cos\\beta l+j\\frac{Z_0}{Z_2}\\sin\\beta l}$."
+   },
+   {
+    "id": "u2abs",
+    "prompt": "Mekkora $|U_2|$?",
+    "hints": [
+     "Számold ki $Z_0/Z_2=1{,}584-j0{,}158$ értékét, majd a nevezőt.",
+     "Nevező: $-0{,}5+j(1{,}584-j0{,}158)(-0{,}866)$",
+     "Nevező $=-0{,}637-j1{,}372=1{,}513\\,\\mathrm{e}^{-j114{,}9^\\circ}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 66.1,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_2|=\\dfrac{|U_1|}{|K|}$\n\n**Behelyettesítés:** $|U_1|\\mapsto100\\ \\mathrm{V}$, $|K|\\mapsto1{,}513$\n\n**Számolva:** $|U_2|=\\dfrac{100}{1{,}513}\\approx66{,}1\\ \\mathrm{V}$\n\n$U_2=\\frac{100}{1{,}513\\,\\mathrm{e}^{-j114{,}9^\\circ}}\\approx66{,}1\\,\\mathrm{e}^{j114{,}9^\\circ}$ V, tehát $|U_2|\\approx66{,}1$ V."
+   },
+   {
+    "id": "u2fazis",
+    "prompt": "Mekkora $U_2$ fázisszöge (fokban)?",
+    "hints": [
+     "Osztásnál a nevező szöge előjelet vált.",
+     "A nevező szöge $-114{,}9^\\circ$ (harmadik negyed: $-180^\\circ+65{,}1^\\circ$)."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 114.9,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi_{U_2}=\\varphi_{U_1}-\\varphi_K$\n\n**Behelyettesítés:** $\\varphi_{U_1}\\mapsto0$°, $\\varphi_K\\mapsto-114{,}9$°\n\n**Számolva:** $\\varphi_{U_2}=0-(-114{,}9)=114{,}9$\n\n$\\arg U_2=0^\\circ-(-114{,}9^\\circ)=114{,}9^\\circ$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -114.9,
+       "unit": "°"
+      },
+      "msg": "A nevező szöge $-114{,}9^\\circ$, de osztásnál előjelet vált. A füzetben is ez a hiba volt ($245{,}05^\\circ=-114{,}95^\\circ$)."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 245.05,
+       "unit": "°"
+      },
+      "msg": "$245{,}05^\\circ=-114{,}95^\\circ$, ez előjelhibás. Osztásnál a nevező szöge előjelet vált."
+     }
+    ]
+   },
+   {
+    "id": "i2abs",
+    "prompt": "Mekkora $|I_2|$?",
+    "hints": [
+     "$I_2=U_2/Z_2$",
+     "$|Z_2|=|100+j10|\\approx100{,}5\\ \\Omega$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.658,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $|I_2|=\\dfrac{|U_2|}{\\sqrt{R_2^2+X_2^2}}=\\dfrac{|U_2|}{|Z_2|}$\n\n**Behelyettesítés:** $|U_2|\\mapsto66{,}1\\ \\mathrm{V}$, $R_2\\mapsto100\\ \\mathrm{\\Omega}$, $X_2\\mapsto10\\ \\mathrm{\\Omega}$, $|Z_2|\\mapsto100{,}5\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|I_2|=\\dfrac{66{,}1}{100{,}5}\\approx0{,}658\\ \\mathrm{A}$\n\n$I_2=\\frac{66{,}1\\,\\mathrm{e}^{j114{,}9^\\circ}}{100{,}5\\,\\mathrm{e}^{j5{,}71^\\circ}}\\approx0{,}658\\,\\mathrm{e}^{j109{,}2^\\circ}$ A.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.627,
+       "unit": "A"
+      },
+      "msg": "A füzetben szereplő $2{,}627$ A hibás: $|I_2|=|U_2|/|Z_2|=66{,}1/100{,}5\\approx0{,}658$ A."
+     }
+    ]
+   },
+   {
+    "id": "i2fazis",
+    "prompt": "Mekkora $I_2$ fázisszöge (fokban)?",
+    "hints": [
+     "$\\arg I_2=\\arg U_2-\\arg Z_2$",
+     "$\\arg Z_2=\\operatorname{arctg}(10/100)=5{,}71^\\circ$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 109.2,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi_{I_2}=\\varphi_{U_2}-\\varphi_{Z_2}$\n\n**Behelyettesítés:** $\\varphi_{U_2}\\mapsto114{,}9$°, $\\varphi_{Z_2}\\mapsto5{,}71$°\n\n**Számolva:** $\\varphi_{I_2}=114{,}9-5{,}71\\approx109{,}2$\n\n$114{,}9^\\circ-5{,}71^\\circ\\approx109{,}2^\\circ$. Az áram $5{,}7^\\circ$-kal késik, a lezárás kissé induktív."
+   }
+  ],
+  "summary": "A füzet $U_2$ szöge előjelhibás ($245{,}05^\\circ$ helyett $114{,}9^\\circ$ a helyes), és az $I_2$ nagysága is hibás volt. A $\\cos$ és $\\sin$ előjelét mindig a negyed vizsgálatával döntsd el.",
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "c": "fénysebesség",
+   "f": "frekvencia",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "|U_1|": "bemenő feszültség nagysága",
+   "|K|": "nevező abszolút értéke",
+   "\\varphi_{U_2}": "lezárás feszültségének fázisa",
+   "\\varphi_{U_1}": "bemenő feszültség fázisa",
+   "\\varphi_K": "nevező fázisszöge",
+   "|I_2|": "lezárás áramának nagysága",
+   "R_2": "lezárás ellenállása",
+   "X_2": "lezárás reaktanciája",
+   "|Z_2|": "lezáró impedancia nagysága",
+   "\\varphi_{I_2}": "lezárás áramának fázisa",
+   "\\varphi_{Z_2}": "lezáró impedancia szöge"
+  }
+ },
+ {
+  "id": "emt-gy6-4",
+  "title": "Feszültségeloszlás két ismert végfeszültséggel",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, saját füzet 6. gyakorlat (2021), 4. feladat",
+  "statement": "Ideális távvezeték adatai: $U_1=10$ V, $U_2=9\\,\\mathrm{e}^{j1{,}8}$ V, $Z_0=75\\ \\Omega$, $\\beta=2{,}856$ 1/m, $l=1$ m. Határozza meg a feszültség és az áram hely szerinti eloszlását, és a feszültségamplitúdó szélső értékeit!",
+  "steps": [
+   {
+    "id": "perem",
+    "prompt": "Milyen egyenletrendszerből kapod $U^+$-t és $U^-$-t?",
+    "hints": [
+     "$U(z)=U^+\\mathrm{e}^{-j\\beta z}+U^-\\mathrm{e}^{j\\beta z}$",
+     "A két végen ismert a feszültség."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U^++U^-=U_1$ és $U^+\\mathrm{e}^{-j\\beta l}+U^-\\mathrm{e}^{j\\beta l}=U_2$",
+       "correct": true,
+       "why": "A két peremfeltétel két lineáris egyenlet a két ismeretlenre."
+      },
+      {
+       "text": "$U^-=rU^+$ és $U^++U^-=U_1$",
+       "why": "Ehhez ismerni kellene a lezárás reflexiós tényezőjét, itt nincs megadva lezáró impedancia."
+      },
+      {
+       "text": "$U^+-U^-=Z_0I_1$ és $U^++U^-=U_1$",
+       "why": "Ez akkor használható, ha a bemenet árama ismert, itt nem az."
+      },
+      {
+       "text": "$U_1=U_2\\cos\\beta l$",
+       "why": "Ez csak szakadással lezárt vezetékre igaz."
+      }
+     ]
+    },
+    "explain": "$U(0)=U^++U^-=U_1$, $U(l)=U^+\\mathrm{e}^{-j\\beta l}+U^-\\mathrm{e}^{j\\beta l}=U_2$. Megoldva $U^+\\approx17{,}06\\,\\mathrm{e}^{j2{,}238}$ V, $U^-\\approx24{,}54\\,\\mathrm{e}^{-j0{,}578}$ V."
+   },
+   {
+    "id": "up",
+    "prompt": "Mekkora $|U^+|$?",
+    "hints": [
+     "Oldd meg a két egyenletet komplex számokkal.",
+     "$U^-=\\frac{U_2-U_1\\mathrm{e}^{-j\\beta l}}{\\mathrm{e}^{j\\beta l}-\\mathrm{e}^{-j\\beta l}}$, $U^+=U_1-U^-$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.06,
+     "unit": "V"
+    },
+    "explain": "$U^+\\approx17{,}06\\,\\mathrm{e}^{j2{,}238}$ V."
+   },
+   {
+    "id": "um",
+    "prompt": "Mekkora $|U^-|$?",
+    "hints": [
+     "$U^-=U_1-U^+$ (komplexen)."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 24.54,
+     "unit": "V"
+    },
+    "explain": "$U^-\\approx24{,}54\\,\\mathrm{e}^{-j0{,}578}$ V. Itt $|U^-|>|U^+|$, ami passzív lezárásnál nem lehetséges, a vezeték végén is forrásnak kell lennie."
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora a legnagyobb feszültségamplitúdó?",
+    "hints": [
+     "Emeld ki a nagyobbik hullámot: $|U(z)|=|U^-|\\left|1+\\frac{U^+}{U^-}\\mathrm{e}^{-j2\\beta z}\\right|$.",
+     "$|U^+/U^-|=0{,}695$",
+     "$U_{\\max}=|U^-|(1+0{,}695)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 41.6,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=|U^+|+|U^-|$\n\n**Behelyettesítés:** $|U^+|\\mapsto17{,}06\\ \\mathrm{V}$, $|U^-|\\mapsto24{,}54\\ \\mathrm{V}$\n\n**Számolva:** $U_{\\max}=17{,}06+24{,}54\\approx41{,}6\\ \\mathrm{V}$\n\n$U_{\\max}=24{,}54\\cdot1{,}695\\approx41{,}6$ V, és ez a vezetéken fel is lép.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 28.92,
+       "unit": "V"
+      },
+      "msg": "Ez $|U^+|(1+0{,}695)$. A nagyobbik hullámot, $U^-$-t kell kiemelni."
+     }
+    ]
+   },
+   {
+    "id": "umin",
+    "prompt": "Mekkora a legkisebb feszültségamplitúdó a $0\\le z\\le1$ m szakaszon?",
+    "hints": [
+     "Az elméleti minimum $|U^-|(1-0{,}695)=7{,}48$ V. Nézd meg, hogy a helye a vezetékre esik-e.",
+     "$\\lambda/2=\\pi/\\beta\\approx1{,}1$ m, a vezeték ennél rövidebb."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 9.0,
+     "unit": "V"
+    },
+    "explain": "Az elméleti minimum $7{,}48$ V, de a helye a vezetéken kívülre esik. Numerikusan végigszámolva a $0\\le z\\le1$ m szakaszon a legkisebb amplitúdó $9{,}0$ V, a vezeték végén.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 7.48,
+       "unit": "V"
+      },
+      "msg": "Ez az elméleti minimum, de a helye kívül esik a $1$ m hosszú vezetéken. A legkisebb érték a vezetéken $9{,}0$ V, a végén."
+     }
+    ]
+   }
+  ],
+  "summary": "Az „elég egy $\\lambda/2$ szakaszt nézni” csak akkor igaz, ha a vezeték legalább ilyen hosszú.",
+  "jelek": {
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "|U^+|": "pozitív irányú hullám amplitúdója",
+   "|U^-|": "negatív irányú hullám amplitúdója"
+  }
+ },
+ {
+  "id": "emt-gy6-5",
+  "title": "Rosszul illesztett audiokábel",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-allohullamarany"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, saját füzet 6. gyakorlat (2021), 5. feladat",
+  "statement": "Ideális légvezeték ($c=3\\cdot10^8$ m/s), $Z_0=75\\ \\Omega$, $f=5$ MHz, $l=200$ m. Primer oldal: $u_s(t)=100\\,\\mathrm{V}\\cos(\\omega t)$ forrás $R_1=12\\ \\Omega$ belső ellenállással. Szekunder oldal: $Z_2=100+j200\\ \\Omega$. Mekkora a reflexiós tényező a lezárásnál? Adja meg a legnagyobb és legkisebb amplitúdót és az állóhullámarányt!",
+  "steps": [
+   {
+    "id": "r2abs",
+    "prompt": "Mekkora $|r_2|$?",
+    "hints": [
+     "$r_2=\\frac{Z_2-Z_0}{Z_2+Z_0}$",
+     "$\\frac{25+j200}{175+j200}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.7584,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|r_2|=\\sqrt{\\dfrac{(R_2-Z_0)^2+X_2^2}{(R_2+Z_0)^2+X_2^2}}$\n\n**Behelyettesítés:** $R_2\\mapsto100\\ \\mathrm{\\Omega}$, $X_2\\mapsto200\\ \\mathrm{\\Omega}$, $Z_0\\mapsto75\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|r_2|=\\sqrt{\\dfrac{25^2+200^2}{175^2+200^2}}\\approx0{,}7584$\n\n$r_2=\\frac{25+j200}{175+j200}\\approx0{,}7584\\,\\mathrm{e}^{j0{,}595}$."
+   },
+   {
+    "id": "r2fazis",
+    "prompt": "Mekkora $r_2$ fázisszöge (fokban)?",
+    "hints": [
+     "A számláló és a nevező szögének különbsége.",
+     "$\\operatorname{arctg}(200/25)-\\operatorname{arctg}(200/175)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 34.1,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi_{r_2}=\\varphi_A-\\varphi_B$\n\n**Behelyettesítés:** $\\varphi_A\\mapsto82{,}9$°, $\\varphi_B\\mapsto48{,}8$°\n\n**Számolva:** $\\varphi_{r_2}=82{,}9-48{,}8\\approx34{,}1$\n\n$82{,}9^\\circ-48{,}8^\\circ\\approx34{,}1^\\circ$ ($0{,}595$ rad)."
+   },
+   {
+    "id": "up",
+    "prompt": "Mekkora a pozitív irányú hullám $|U^+|$ amplitúdója a $z=0$ helyen?",
+    "hints": [
+     "A visszavert hullám a vezeték elején: $r_e=r_2\\mathrm{e}^{-j2\\beta l}\\approx0{,}7584\\,\\mathrm{e}^{j2{,}689}$.",
+     "A forrásra $U(0)=U_s-R_1I(0)$, ebből $U^+\\left[(1+r_e)+\\frac{R_1}{Z_0}(1-r_e)\\right]=U_s$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 153.9,
+     "unit": "V"
+    },
+    "explain": "$\\beta=0{,}1047$ 1/m, $\\beta l=\\frac{20\\pi}{3}$, $r_e\\approx0{,}7584\\,\\mathrm{e}^{j2{,}689}$. $U^+\\approx153{,}9\\,\\mathrm{e}^{-j0{,}443}$ V, $U^-=r_eU^+\\approx116{,}7\\,\\mathrm{e}^{j2{,}246}$ V."
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora a legnagyobb feszültségamplitúdó?",
+    "hints": [
+     "$U_{\\max}=|U^+|(1+|r_2|)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 270.6,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=|U^+|\\cdot(1+|r_2|)$\n\n**Behelyettesítés:** $|U^+|\\mapsto153{,}9\\ \\mathrm{V}$, $|r_2|\\mapsto0{,}7584$\n\n**Számolva:** $U_{\\max}=153{,}9\\cdot1{,}7584\\approx270{,}6\\ \\mathrm{V}$\n\n$U_{\\max}=153{,}9\\cdot1{,}7584\\approx270{,}6$ V."
+   },
+   {
+    "id": "umin",
+    "prompt": "Mekkora a legkisebb feszültségamplitúdó?",
+    "hints": [
+     "$U_{\\min}=|U^+|(1-|r_2|)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 37.2,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\min}=|U^+|\\cdot(1-|r_2|)$\n\n**Behelyettesítés:** $|U^+|\\mapsto153{,}9\\ \\mathrm{V}$, $|r_2|\\mapsto0{,}7584$\n\n**Számolva:** $U_{\\min}=153{,}9\\cdot0{,}2416\\approx37{,}2\\ \\mathrm{V}$\n\n$U_{\\min}=153{,}9\\cdot0{,}2416\\approx37{,}2$ V."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora az állóhullámarány?",
+    "hints": [
+     "$\\sigma=\\frac{1+|r|}{1-|r|}$ vagy $U_{\\max}/U_{\\min}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.28,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\sigma=\\dfrac{1+|r_2|}{1-|r_2|}$\n\n**Behelyettesítés:** $|r_2|\\mapsto0{,}7584$\n\n**Számolva:** $\\sigma=\\dfrac{1{,}7584}{0{,}2416}\\approx7{,}28$\n\n$\\sigma=\\frac{1{,}7584}{0{,}2416}\\approx7{,}28$. Nagy érték, a kábel rosszul illesztett."
+   }
+  ],
+  "jelek": {
+   "|r_2|": "reflexiós tényező nagysága",
+   "R_2": "lezárás ellenállása",
+   "X_2": "lezárás reaktanciája",
+   "Z_0": "hullámimpedancia",
+   "\\varphi_{r_2}": "reflexiós tényező szöge",
+   "\\varphi_A": "számláló szöge",
+   "\\varphi_B": "nevező szöge",
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "U_{\\min}": "legkisebb feszültségamplitúdó",
+   "|U^+|": "pozitív irányú hullám amplitúdója",
+   "\\sigma": "állóhullámarány"
+  }
+ },
+ {
+  "id": "emt-gy6-6",
+  "title": "Kapacitással lezárt vezeték",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-allohullamarany",
+   "emt-lanckarakterisztika"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, saját füzet 6. gyakorlat (2021), 6. feladat",
+  "statement": "$Z_0=50\\ \\Omega$, $v=3\\cdot10^8$ m/s (légszigetelés), $l=100$ m, $U_1=100$ V, $f=50$ MHz, a lezárás egy $C=31{,}8$ pF kapacitás. Határozza meg a legnagyobb és legkisebb amplitúdót és a lezárás feszültségét!",
+  "steps": [
+   {
+    "id": "z2",
+    "prompt": "Mekkora a lezárás reaktanciája, $X_2=\\operatorname{Im}Z_2$?",
+    "hints": [
+     "$Z_2=\\frac{1}{j\\omega C}=-j\\frac{1}{\\omega C}$",
+     "$\\frac{1}{2\\pi\\cdot50\\cdot10^6\\cdot31{,}8\\cdot10^{-12}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -100,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $X_2=-\\dfrac{1}{2\\pi f C}$\n\n**Behelyettesítés:** $f\\mapsto50\\ \\mathrm{MHz}$, $C\\mapsto31{,}8\\ \\mathrm{pF}$\n\n**Számolva:** $X_2=-\\dfrac{1}{2\\pi\\cdot50\\cdot10^{6}\\cdot31{,}8\\cdot10^{-12}}\\approx-100\\ \\mathrm{\\Omega}$\n\n$Z_2=-j\\frac{1}{2\\pi\\cdot50\\cdot10^6\\cdot31{,}8\\cdot10^{-12}}\\approx-j100\\ \\Omega$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 100,
+       "unit": "Ω"
+      },
+      "msg": "Kapacitásnál a reaktancia negatív: $Z_2=1/(j\\omega C)=-j/(\\omega C)$."
+     }
+    ]
+   },
+   {
+    "id": "rabs",
+    "prompt": "Mekkora $|r_2|$?",
+    "hints": [
+     "Tisztán reaktív lezárás teljesítményt nem nyel el.",
+     "$r_2=\\frac{-j100-50}{-j100+50}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|r_2|=\\sqrt{\\dfrac{(R_2-Z_0)^2+X_2^2}{(R_2+Z_0)^2+X_2^2}}$\n\n**Behelyettesítés:** $R_2\\mapsto0\\ \\mathrm{\\Omega}$, $X_2\\mapsto-100\\ \\mathrm{\\Omega}$, $Z_0\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|r_2|=\\sqrt{\\dfrac{50^2+100^2}{50^2+100^2}}=1$\n\n$r_2=-\\frac{1+2j}{1-2j}\\approx\\mathrm{e}^{-j0{,}927}$, tehát $|r_2|=1$, tisztán állóhullám alakul ki."
+   },
+   {
+    "id": "rfazis",
+    "prompt": "Mekkora $r_2$ fázisszöge (fokban)?",
+    "hints": [
+     "$r_2=-\\frac{1+2j}{1-2j}$",
+     "$-0{,}927$ rad átváltva fokba."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -53.1,
+     "unit": "°",
+     "alt": [
+      306.9
+     ]
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{180}{\\pi}\\,\\varphi_\\mathrm{rad}$\n\n**Behelyettesítés:** $\\varphi_\\mathrm{rad}\\mapsto-0{,}927\\ \\mathrm{rad}$\n\n**Számolva:** $\\varphi=\\dfrac{180}{\\pi}\\cdot(-0{,}927)\\approx-53{,}1$\n\n$\\arg r_2=-0{,}927$ rad $\\approx-53{,}1^\\circ$."
+   },
+   {
+    "id": "u2",
+    "prompt": "Mekkora a lezárás feszültségének nagysága, $|U_2|$?",
+    "hints": [
+     "$U_2=\\frac{U_1}{\\cos\\beta l+j\\frac{Z_0}{Z_2}\\sin\\beta l}$",
+     "$\\beta=\\omega/v\\approx1{,}047$ 1/m, $\\beta l\\approx104{,}7$ rad. Ne kerekítsd túl korán!"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1483,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_2|=\\dfrac{|U_1|}{\\left|\\cos\\left(360^\\circ\\cdot\\dfrac{f\\,l}{c}\\right)+\\dfrac{Z_0}{X_2}\\sin\\left(360^\\circ\\cdot\\dfrac{f\\,l}{c}\\right)\\right|}$ (légszigetelésű vezetéken $\\beta l=2\\pi fl/c$, a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $|U_1|\\mapsto100\\ \\mathrm{V}$, $f\\mapsto50\\ \\mathrm{MHz}$, $l\\mapsto100\\ \\mathrm{m}$, $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $X_2\\mapsto-100{,}1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $\\beta l=6000^\\circ$, $\\cos\\beta l=-0{,}5$, $\\sin\\beta l=-0{,}866$, $|U_2|=\\dfrac{100}{|-0{,}5+0{,}4995\\cdot0{,}866|}\\approx1483\\ \\mathrm{V}$\n\nA lánckarakterisztikából $|U_2|\\approx1483$ V.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1492,
+       "unit": "V"
+      },
+      "msg": "Ez a füzet értéke, a $\\beta=1{,}05$ és $Z_2=-j100$ kerekítéséből ered. A $\\beta l\\approx104{,}7$ rad szögben a második tizedesjegy is számít."
+     }
+    ]
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora a legnagyobb feszültségamplitúdó a vezetéken?",
+    "hints": [
+     "Tisztán állóhullám: $|U(z)|=U_{\\max}|\\cos(\\beta z-\\varphi_0)|$.",
+     "$U_{\\max}=2|U_2^+|$, és $U_2=U_2^+(1+r_2)$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1658,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{2|U_2|}{\\sqrt{(1+r_\\mathrm{re})^2+r_\\mathrm{im}^2}}$\n\n**Behelyettesítés:** $|U_2|\\mapsto1483\\ \\mathrm{V}$, $r_\\mathrm{re}\\mapsto0{,}6$, $r_\\mathrm{im}\\mapsto-0{,}8$\n\n**Számolva:** $U_{\\max}=\\dfrac{2\\cdot1483}{\\sqrt{1{,}6^2+0{,}8^2}}\\approx1658\\ \\mathrm{V}$\n\n$U_{\\max}=\\frac{2|U_2|}{|1+r_2|}\\approx1658$ V, $U_{\\min}=0$. A $100$ V bemenet mellett több mint $1{,}6$ kV lép fel, mert közel rezonancia van.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1669,
+       "unit": "V"
+      },
+      "msg": "Ez a füzet kerekített értéke, pontos $\\beta$-val $1658$ V."
+     }
+    ]
+   },
+   {
+    "id": "umin",
+    "prompt": "Mekkora a legkisebb feszültségamplitúdó a vezetéken?",
+    "hints": [
+     "$|r_2|=1$ esetén a két hullám amplitúdója egyenlő."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\min}=U_{\\max}\\cdot\\dfrac{1-|r_2|}{1+|r_2|}$\n\n**Behelyettesítés:** $U_{\\max}\\mapsto1658\\ \\mathrm{V}$, $|r_2|\\mapsto1$\n\n**Számolva:** $U_{\\min}=1658\\cdot\\dfrac{0}{2}=0\\ \\mathrm{V}$\n\n$U_{\\min}=|U_2^+|(1-|r_2|)=0$, csomópontok alakulnak ki."
+   }
+  ],
+  "jelek": {
+   "l": "vezeték hossza",
+   "X_2": "lezárás reaktanciája",
+   "f": "frekvencia",
+   "C": "lezáró kapacitás",
+   "|r_2|": "reflexiós tényező nagysága",
+   "R_2": "lezárás ellenállása",
+   "Z_0": "hullámimpedancia",
+   "\\varphi": "fázisszög fokban",
+   "\\varphi_\\mathrm{rad}": "fázisszög radiánban",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "|U_1|": "bemenő feszültség nagysága",
+   "\\cos\\beta l": "elektromos hossz koszinusza",
+   "\\sin\\beta l": "elektromos hossz szinusza",
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "U_{\\min}": "legkisebb feszültségamplitúdó",
+   "r_\\mathrm{re}": "reflexiós tényező valós része",
+   "r_\\mathrm{im}": "reflexiós tényező képzetes része"
+  }
+ },
+ {
+  "id": "emt-tvg-taviro",
+  "title": "Távíró-egyenletek és hullámellenállás",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-taviro-egyenletek",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: távíró-egyenletek és hullámellenállás, a), b)",
+  "statement": "a) Írja fel a távíró-egyenleteket ideális távvezetékre az időtartományban! b) Adja meg a hullámellenállás definícióját távvezeték esetén!",
+  "steps": [
+   {
+    "id": "taviro",
+    "prompt": "Melyik egyenletpár a távíró-egyenletek ideális vezetékre?",
+    "hints": [
+     "Ideális vezetéken $R'=G'=0$.",
+     "Egy kis szakaszra írd fel a Kirchhoff-törvényeket."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{\\partial u}{\\partial x}=-L'\\dfrac{\\partial i}{\\partial t}$, $\\dfrac{\\partial i}{\\partial x}=-C'\\dfrac{\\partial u}{\\partial t}$",
+       "correct": true
+      },
+      {
+       "text": "$-\\dfrac{\\partial u}{\\partial z}=R'i+L'\\dfrac{\\partial i}{\\partial t}$, $-\\dfrac{\\partial i}{\\partial z}=G'u+C'\\dfrac{\\partial u}{\\partial t}$",
+       "why": "Ez a veszteséges vezeték általános alakja, ideális vezetéken $R'=G'=0$."
+      },
+      {
+       "text": "$\\dfrac{\\mathrm{d}^2U}{\\mathrm{d}z^2}=\\gamma^2U$",
+       "why": "Ez a Helmholtz-egyenlet szinuszos állandósult állapotra, komplex amplitúdókkal."
+      },
+      {
+       "text": "$\\dfrac{\\partial^2u}{\\partial z^2}=L'C'\\dfrac{\\partial^2u}{\\partial t^2}$",
+       "why": "Ez a hullámegyenlet, a két távíró-egyenletből kapjuk."
+      }
+     ]
+    },
+    "explain": "$\\frac{\\partial u(x,t)}{\\partial x}=-L'\\frac{\\partial i(x,t)}{\\partial t}$, $\\frac{\\partial i(x,t)}{\\partial x}=-C'\\frac{\\partial u(x,t)}{\\partial t}$."
+   },
+   {
+    "id": "z0def",
+    "prompt": "Mi a hullámellenállás definíciója?",
+    "hints": [
+     "Egyetlen haladó hullám feszültségét és áramát hasonlítsd össze."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A pozitív irányban haladó feszültséghullám és áramhullám komplex amplitúdójának hányadosa: $Z_0=U^+/I^+=-U^-/I^-$."
+    },
+    "explain": "$Z_0=U^+/I^+=-U^-/I^-$, ideális vezetéken $Z_0=\\sqrt{L'/C'}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tvg-hullamegyenlet",
+  "title": "A feszültség hullámegyenlete ideális vezetéken",
+  "unit": "u06-tavvezetek",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-taviro-egyenletek",
+   "emt-terjedesi-egyutthato"
+  ],
+  "ev": "2019",
+  "origin": "ZH 2019 A, 5. feladat (EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény)",
+  "statement": "Írja fel az $L'$ és $C'$ paraméterekkel jellemzett ideális távvezetéken a feszültség hely-időfüggvényére vonatkozó parciális differenciálegyenletet!",
+  "steps": [
+   {
+    "id": "pde",
+    "prompt": "Melyik a keresett egyenlet?",
+    "hints": [
+     "Az első távíró-egyenletet deriváld hely szerint, és helyettesítsd be a másodikat."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{\\partial^2u}{\\partial z^2}=L'C'\\dfrac{\\partial^2u}{\\partial t^2}$",
+       "correct": true
+      },
+      {
+       "text": "$\\dfrac{\\partial u}{\\partial z}=-L'\\dfrac{\\partial i}{\\partial t}$",
+       "why": "Ez az első távíró-egyenlet, még az áramot is tartalmazza."
+      },
+      {
+       "text": "$\\dfrac{\\mathrm{d}^2U}{\\mathrm{d}z^2}=\\gamma^2U$",
+       "why": "Ez a Helmholtz-egyenlet, szinuszos esetben komplex amplitúdóra."
+      },
+      {
+       "text": "$\\Delta\\mathbf{E}=\\mu\\varepsilon\\dfrac{\\partial^2\\mathbf{E}}{\\partial t^2}$",
+       "why": "Ez a térerősség hullámegyenlete szigetelőben, a síkhullámoknál használjuk."
+      }
+     ]
+    },
+    "explain": "$\\frac{\\partial^2u(z,t)}{\\partial z^2}=L'C'\\frac{\\partial^2u(z,t)}{\\partial t^2}$, a terjedési sebesség $v=1/\\sqrt{L'C'}$."
+   },
+   {
+    "id": "v",
+    "prompt": "Mekkora ebből a hullám terjedési sebessége?",
+    "hints": [
+     "A hullámegyenlet $\\partial^2u/\\partial z^2=\\frac{1}{v^2}\\partial^2u/\\partial t^2$ alakú."
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "1/sqrt(L*C)",
+     "vars": {
+      "L": [
+       1e-07,
+       1e-05
+      ],
+      "C": [
+       1e-12,
+       1e-10
+      ]
+     },
+     "tex": "v=\\frac{1}{\\sqrt{L'C'}}"
+    },
+    "explain": "$v=\\frac{1}{\\sqrt{L'C'}}$, légszigetelésnél ez $c$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tvg-vegfesz",
+  "title": "Hullámok amplitúdója a végfeszültségekből",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-lanckarakterisztika"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: hullámok amplitúdója a végfeszültségekből",
+  "statement": "Egy ideális távvezeték bemenetén a feszültség komplex amplitúdója $U_1=500$ V, a lezárásán $U_2=400\\,\\mathrm{e}^{-j\\pi/2}$ V. A hullámimpedancia $Z_0=75\\ \\Omega$, a fázisegyüttható $\\beta=0{,}3\\pi$ 1/m, a vezeték hossza $h=15$ m. a) Írja fel a feszültséget a két irányba haladó hullám összegeként! b) Határozza meg a lezáráson átfolyó $I_2$ áramot! c) Adja meg azt a legkisebb $x_1$ koordinátát, ahol a feszültség amplitúdója minimális!",
+  "steps": [
+   {
+    "id": "up",
+    "prompt": "Mekkora $U_0^+$ (valós)?",
+    "hints": [
+     "$\\beta h=4{,}5\\pi$, így $\\mathrm{e}^{-j\\beta h}=-j$, $\\mathrm{e}^{j\\beta h}=j$.",
+     "$U_0^++U_0^-=500$ és $-jU_0^++jU_0^-=-400j$, vagyis $U_0^+-U_0^-=400$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 450,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_0^+=\\dfrac{U_1+|U_2|}{2}$\n\n**Behelyettesítés:** $U_1\\mapsto500\\ \\mathrm{V}$, $|U_2|\\mapsto400\\ \\mathrm{V}$\n\n**Számolva:** $U_0^+=\\dfrac{500+400}{2}=450\\ \\mathrm{V}$\n\nA két egyenlet összegéből $U_0^+=450$ V."
+   },
+   {
+    "id": "um",
+    "prompt": "Mekkora $U_0^-$?",
+    "hints": [
+     "$U_0^-=500-U_0^+$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_0^-=\\dfrac{U_1-|U_2|}{2}$\n\n**Behelyettesítés:** $U_1\\mapsto500\\ \\mathrm{V}$, $|U_2|\\mapsto400\\ \\mathrm{V}$\n\n**Számolva:** $U_0^-=\\dfrac{500-400}{2}=50\\ \\mathrm{V}$\n\n$U_0^-=50$ V, tehát $U(x)=450\\,\\mathrm{e}^{-j\\beta x}+50\\,\\mathrm{e}^{j\\beta x}$ V."
+   },
+   {
+    "id": "i2abs",
+    "prompt": "Mekkora $|I_2|$?",
+    "hints": [
+     "$I_2=\\frac{U_0^+\\mathrm{e}^{-j\\beta h}-U_0^-\\mathrm{e}^{j\\beta h}}{Z_0}$",
+     "$\\frac{-450j-50j}{75}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.67,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $|I_2|=\\dfrac{U_0^++U_0^-}{Z_0}=\\dfrac{U_1}{Z_0}$\n\n**Behelyettesítés:** $U_0^+\\mapsto450\\ \\mathrm{V}$, $U_0^-\\mapsto50\\ \\mathrm{V}$, $Z_0\\mapsto75\\ \\mathrm{\\Omega}$, $U_1\\mapsto500\\ \\mathrm{V}$\n\n**Számolva:** $|I_2|=\\dfrac{450+50}{75}\\approx6{,}67\\ \\mathrm{A}$\n\n$I_2=\\frac{-450j-50j}{75}=-j6{,}67$ A. A lánckarakterisztikából is: $j\\cdot75\\cdot I_2=500$."
+   },
+   {
+    "id": "i2fazis",
+    "prompt": "Mekkora $I_2$ fázisszöge (fokban)?",
+    "hints": [
+     "$I_2=-j6{,}67$ A"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -90,
+     "unit": "°",
+     "alt": [
+      270
+     ]
+    },
+    "explain": "$-j$ szöge $-90^\\circ$."
+   },
+   {
+    "id": "x1",
+    "prompt": "Hol van az első feszültségminimum ($x_1$)?",
+    "hints": [
+     "A két hullám ott oltja ki egymást a legjobban, ahol ellentétes fázisúak.",
+     "$2\\beta x_1=\\pi$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.67,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $x_1=\\dfrac{\\pi}{2\\beta}$\n\n**Behelyettesítés:** $\\beta\\mapsto0{,}3\\pi\\ \\mathrm{1/m}$\n\n**Számolva:** $x_1=\\dfrac{\\pi}{0{,}6\\pi}\\approx1{,}67\\ \\mathrm{m}$\n\n$x_1=\\frac{\\pi}{2\\beta}=\\frac{1}{0{,}6}\\approx1{,}67$ m. Itt az amplitúdó $450-50=400$ V. A vezeték végén is minimum van, mert $2\\beta h=9\\pi$."
+   }
+  ],
+  "summary": "Ideális vezetéken a hullámok amplitúdója nem változik: $|U^+|=450$ V, $|U^-|=50$ V végig. Az elején azonos fázisúak ($500$ V), a végén ellentétesek ($400$ V).",
+  "jelek": {
+   "U_0^+": "pozitív irányú hullám amplitúdója",
+   "U_0^-": "negatív irányú hullám amplitúdója",
+   "U_1": "bemenő feszültség",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "|I_2|": "lezárás áramának nagysága",
+   "Z_0": "hullámimpedancia",
+   "x_1": "első minimum helye",
+   "\\beta": "fázisegyüttható"
+  }
+ },
+ {
+  "id": "emt-tvg-reflexio-def",
+  "title": "A reflexiós tényező definíciója",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-reflexio",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: reflexiós tényező, kérdések",
+  "statement": "a) Definiálja a reflexiós tényezőt, mint a hely függvényét egy mondatban! b) Adja meg a távvezeték lezárására vonatkozó reflexiós együttható definícióját!",
+  "steps": [
+   {
+    "id": "rx",
+    "prompt": "a) Mi a reflexiós tényező a hely függvényében?",
+    "hints": [
+     "Két haladó hullám hányadosáról van szó."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A negatív, illetve pozitív irányba haladó feszültséghullám adott pontbeli komplex amplitúdójának hányadosa: $r(x)=\\dfrac{U^-\\mathrm{e}^{\\gamma x}}{U^+\\mathrm{e}^{-\\gamma x}}$."
+    },
+    "explain": "$r(x)=\\frac{U^-\\mathrm{e}^{\\gamma x}}{U^+\\mathrm{e}^{-\\gamma x}}$"
+   },
+   {
+    "id": "r2",
+    "prompt": "b) Melyik képlet adja a lezárás reflexiós tényezőjét?",
+    "hints": [
+     "A lezárásnál a feszültség és az áram aránya $Z_2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r_2=\\dfrac{Z_2-Z_0}{Z_2+Z_0}$",
+       "correct": true
+      },
+      {
+       "text": "$\\sigma=\\dfrac{1+|r|}{1-|r|}$",
+       "why": "Ez az állóhullámarány, a reflexiós tényezőből számoljuk."
+      },
+      {
+       "text": "$t=\\dfrac{2Z_2}{Z_2+Z_1}$",
+       "why": "Ez a transzmissziós tényező két közeg határán."
+      },
+      {
+       "text": "$Z_{be}=\\dfrac{Z_0^2}{Z_2}$",
+       "why": "Ez a negyedhullámú vezeték bemeneti impedanciája."
+      }
+     ]
+    },
+    "explain": "$r_2=\\frac{U_2^-}{U_2^+}=\\frac{Z_2-Z_0}{Z_2+Z_0}$: a lezárásról visszaverődő és a lezárás felé haladó hullám hányadosa a lezárás helyén."
+   }
+  ]
+ },
+ {
+  "id": "emt-tvg-r2",
+  "title": "Lezáró ellenállás a hullámokból",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: lezáró ellenállás a hullámokból",
+  "statement": "Egy $Z_0=600\\ \\Omega$ hullámimpedanciájú ideális távvezeték $R_2$ lezáró ellenállásán $U_2^+=180$ V és $U_2^-=60$ V. Mekkora a lezáró ellenállás?",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Mekkora a reflexiós tényező?",
+    "hints": [
+     "$r=U_2^-/U_2^+$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.3333,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $r=\\dfrac{U_2^-}{U_2^+}$\n\n**Behelyettesítés:** $U_2^-\\mapsto60\\ \\mathrm{V}$, $U_2^+\\mapsto180\\ \\mathrm{V}$\n\n**Számolva:** $r=\\dfrac{60}{180}\\approx0{,}333$\n\n$r=\\frac{60}{180}=\\frac13$."
+   },
+   {
+    "id": "r2",
+    "prompt": "Mekkora $R_2$?",
+    "hints": [
+     "$r=\\frac{R_2-Z_0}{R_2+Z_0}$, fejezd ki $R_2$-t.",
+     "$R_2=Z_0\\frac{1+r}{1-r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1200,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R_2=Z_0\\cdot\\dfrac{1+r}{1-r}$\n\n**Behelyettesítés:** $Z_0\\mapsto600\\ \\mathrm{\\Omega}$, $r\\mapsto0{,}3333$\n\n**Számolva:** $R_2=600\\cdot\\dfrac{1{,}3333}{0{,}6667}\\approx1200\\ \\mathrm{\\Omega}$\n\n$R_2=600\\cdot\\frac{1+1/3}{1-1/3}=1200\\ \\Omega=1{,}2$ k$\\Omega$."
+   }
+  ],
+  "jelek": {
+   "r": "reflexiós tényező",
+   "U_2^-": "reflektált hullám amplitúdója",
+   "U_2^+": "beeső hullám amplitúdója",
+   "R_2": "lezáró ellenállás",
+   "Z_0": "hullámimpedancia"
+  }
+ },
+ {
+  "id": "emt-tvg-rlc",
+  "title": "Párhuzamos RLC kör mint lezárás",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: RLC lezárás",
+  "statement": "Adja meg a reflexiós tényezőt egy ideális, légszigetelésű távvezeték lezárásán (a lezárás egy párhuzamos RLC kör), ha $Z_0=75\\ \\Omega$, $R=75\\ \\Omega$, $L=0{,}5$ mH, $C=2$ nF és $\\omega=5\\cdot10^6$ 1/s!",
+  "steps": [
+   {
+    "id": "rez",
+    "prompt": "Mekkora a lezárás ellenállása, $\\operatorname{Re}Z_2$?",
+    "hints": [
+     "Párhuzamos körnél az admittanciák adódnak össze: $Y=\\frac1R+j\\left(\\omega C-\\frac{1}{\\omega L}\\right)$.",
+     "$Y=0{,}01333+j(0{,}01-0{,}0004)$ S",
+     "$Z_2=1/Y$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 49.39,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R_2=\\dfrac{1/R}{(1/R)^2+\\left(\\omega C-\\dfrac{1}{\\omega L}\\right)^2}=\\dfrac{G}{G^2+B^2}$\n\n**Behelyettesítés:** $R\\mapsto75\\ \\mathrm{\\Omega}$, $\\omega\\mapsto5\\cdot10^{6}\\ \\mathrm{1/s}$, $C\\mapsto2\\ \\mathrm{nF}$, $L\\mapsto0{,}5\\ \\mathrm{mH}$, $G\\mapsto0{,}01333\\ \\mathrm{S}$, $B\\mapsto0{,}0096\\ \\mathrm{S}$\n\n**Számolva:** $R_2=\\dfrac{0{,}01333}{0{,}01333^2+0{,}0096^2}\\approx49{,}39\\ \\mathrm{\\Omega}$\n\n$Z_2=\\frac{1}{0{,}01333+j0{,}0096}\\approx49{,}39-j35{,}56\\ \\Omega$."
+   },
+   {
+    "id": "imz",
+    "prompt": "Mekkora a lezárás reaktanciája, $\\operatorname{Im}Z_2$?",
+    "hints": [
+     "$Z_2=1/Y$, a $Y$ képzetes része pozitív, ezért $Z_2$ képzetes része negatív."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -35.56,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $X_2=\\dfrac{-\\left(\\omega C-\\dfrac{1}{\\omega L}\\right)}{(1/R)^2+\\left(\\omega C-\\dfrac{1}{\\omega L}\\right)^2}=\\dfrac{-B}{G^2+B^2}$\n\n**Behelyettesítés:** $R\\mapsto75\\ \\mathrm{\\Omega}$, $\\omega\\mapsto5\\cdot10^{6}\\ \\mathrm{1/s}$, $C\\mapsto2\\ \\mathrm{nF}$, $L\\mapsto0{,}5\\ \\mathrm{mH}$, $G\\mapsto0{,}01333\\ \\mathrm{S}$, $B\\mapsto0{,}0096\\ \\mathrm{S}$\n\n**Számolva:** $X_2=\\dfrac{-0{,}0096}{0{,}01333^2+0{,}0096^2}\\approx-35{,}56\\ \\mathrm{\\Omega}$\n\n$Z_2\\approx49{,}39-j35{,}56\\ \\Omega$ (kapacitív)."
+   },
+   {
+    "id": "rabs",
+    "prompt": "Mekkora $|r|$?",
+    "hints": [
+     "$r=\\frac{Z_2-75}{Z_2+75}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.339,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|r|=\\sqrt{\\dfrac{(R_2-Z_0)^2+X_2^2}{(R_2+Z_0)^2+X_2^2}}$\n\n**Behelyettesítés:** $R_2\\mapsto49{,}39\\ \\mathrm{\\Omega}$, $X_2\\mapsto-35{,}56\\ \\mathrm{\\Omega}$, $Z_0\\mapsto75\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|r|=\\sqrt{\\dfrac{25{,}61^2+35{,}56^2}{124{,}39^2+35{,}56^2}}\\approx0{,}339$\n\n$r=\\frac{-25{,}61-j35{,}56}{124{,}39-j35{,}56}\\approx-0{,}115-j0{,}319$, $|r|\\approx0{,}339$."
+   },
+   {
+    "id": "rfazis",
+    "prompt": "Mekkora $r$ fázisszöge (fokban)?",
+    "hints": [
+     "$r\\approx-0{,}115-j0{,}319$ a harmadik negyedben van."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -109.8,
+     "unit": "°",
+     "alt": [
+      250.2
+     ]
+    },
+    "explain": "**Képlet:** $\\varphi_r=\\mathrm{arctg}\\dfrac{r_\\mathrm{im}}{r_\\mathrm{re}}-180^\\circ$ (mert $r_\\mathrm{re}<0$ és $r_\\mathrm{im}<0$, a szög a harmadik negyedben van)\n\n**Behelyettesítés:** $r_\\mathrm{re}\\mapsto-0{,}115$, $r_\\mathrm{im}\\mapsto-0{,}319$\n\n**Számolva:** $\\arg r=-180^\\circ+\\operatorname{arctg}\\frac{0{,}319}{0{,}115}\\approx-109{,}8^\\circ$."
+   }
+  ],
+  "jelek": {
+   "\\varphi_r": "reflexiós tényező szöge",
+   "r_\\mathrm{re}": "reflexiós tényező valós része",
+   "r_\\mathrm{im}": "reflexiós tényező képzetes része",
+   "R_2": "lezárás ellenállása",
+   "X_2": "lezárás reaktanciája",
+   "R": "párhuzamos ellenállás",
+   "\\omega": "körfrekvencia",
+   "C": "kapacitás",
+   "L": "induktivitás",
+   "G": "lezárás konduktanciája",
+   "B": "lezárás szuszceptanciája",
+   "|r|": "reflexiós tényező nagysága",
+   "Z_0": "hullámimpedancia"
+  }
+ },
+ {
+  "id": "emt-tvg-haladohullam",
+  "title": "A haladó hullám a lezárásnál",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: a haladó hullám a lezárásnál",
+  "statement": "Egy $Z_0=50\\ \\Omega$ hullámellenállású távvezeték lezárásán a feszültség $u_2=100\\cos(\\omega t)$ V, a lezáró kétpólus impedanciája $Z_2=(50-j50)\\ \\Omega$. Határozza meg a pozitív irányban haladó feszültséghullám komplex csúcsértékét a lezárás helyén!",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik összefüggés adja $U_2^+$-t?",
+    "hints": [
+     "A lezárás feszültsége a beeső és a visszavert hullám összege."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U_2^+=\\dfrac{U_2}{1+r}$",
+       "correct": true,
+       "why": "$U_2=U_2^++U_2^-=U_2^+(1+r)$."
+      },
+      {
+       "text": "$U_2^+=\\dfrac{U_2}{1-r}$",
+       "why": "Az $(1-r)$ szorzó az áramnál jelenik meg: $I_2=\\frac{U_2^+}{Z_0}(1-r)$."
+      },
+      {
+       "text": "$U_2^+=U_2\\dfrac{1+|r|}{2}$",
+       "why": "Ez nem a hullámok összegzése, az $|U_2^+|(1+|r|)$ alak a feszültség maximumát adja."
+      },
+      {
+       "text": "$U_2^+=\\dfrac{U_{\\max}}{1+|r|}$",
+       "why": "Ez $U_{\\max}$ ismeretében adja $|U_2^+|$-t, itt a lezárás feszültsége ismert."
+      }
+     ]
+    },
+    "explain": "$r=\\frac{-j50}{100-j50}=0{,}2-j0{,}4$, $U_2^+=\\frac{U_2}{1+r}=\\frac{100}{1{,}2-j0{,}4}$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mekkora $|U_2^+|$?",
+    "hints": [
+     "$\\frac{100}{1{,}2-j0{,}4}$, a nevező abszolút értéke $\\sqrt{1{,}6}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 79.1,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_2^+|=\\dfrac{|U_2|}{\\sqrt{(1+r_\\mathrm{re})^2+r_\\mathrm{im}^2}}$\n\n**Behelyettesítés:** $|U_2|\\mapsto100\\ \\mathrm{V}$, $r_\\mathrm{re}\\mapsto0{,}2$, $r_\\mathrm{im}\\mapsto-0{,}4$\n\n**Számolva:** $|U_2^+|=\\dfrac{100}{\\sqrt{1{,}2^2+0{,}4^2}}\\approx79{,}1\\ \\mathrm{V}$\n\n$U_2^+=75+j25$ V, $|U_2^+|\\approx79{,}1$ V."
+   },
+   {
+    "id": "fazis",
+    "prompt": "Mekkora $U_2^+$ fázisszöge (fokban)?",
+    "hints": [
+     "$U_2^+=75+j25$ V"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 18.4,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi=-\\mathrm{arctg}\\dfrac{r_\\mathrm{im}}{1+r_\\mathrm{re}}$ (mert $U_2^+=U_2/(1+r)$, és $U_2$ valós)\n\n**Behelyettesítés:** $r_\\mathrm{re}\\mapsto0{,}2$, $r_\\mathrm{im}\\mapsto-0{,}4$\n\n**Számolva:** $\\varphi=-\\mathrm{arctg}(-0{,}4/1{,}2)=\\operatorname{arctg}(25/75)\\approx18{,}4^\\circ$. A gyűjtemény csak a nagyságot adja meg, pedig a komplex csúcsértéknek szöge is van."
+   }
+  ],
+  "jelek": {
+   "\\varphi": "beeső hullám fázisszöge",
+   "|U_2^+|": "beeső hullám amplitúdója",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "r_\\mathrm{re}": "reflexiós tényező valós része",
+   "r_\\mathrm{im}": "reflexiós tényező képzetes része"
+  }
+ },
+ {
+  "id": "emt-tvg-aramhullam",
+  "title": "Feszültség szélső értékei az áramhullámokból",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-reflexio"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: legnagyobb és legkisebb amplitúdó áramhullámokból",
+  "statement": "Egy $Z_0=75\\ \\Omega$ hullámellenállású, ideális, légszigetelésű távvezeték lezárásán a beeső és a reflektált áramhullám amplitúdója $I_2^+=3$ A és $I_2^-=1$ A. Számítsa ki a vezetéken a feszültség csúcsértékének legnagyobb és legkisebb értékét!",
+  "steps": [
+   {
+    "id": "uplus",
+    "prompt": "Mekkora a beeső feszültséghullám amplitúdója, $U_2^+$?",
+    "hints": [
+     "$U^+=Z_0I^+$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 225,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_2^+=Z_0\\cdot I_2^+$\n\n**Behelyettesítés:** $Z_0\\mapsto75\\ \\mathrm{\\Omega}$, $I_2^+\\mapsto3\\ \\mathrm{A}$\n\n**Számolva:** $U_2^+=75\\cdot3=225\\ \\mathrm{V}$\n\n$U_2^+=75\\cdot3=225$ V, és $|U_2^-|=75\\cdot1=75$ V."
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora $U_{\\max}$?",
+    "hints": [
+     "$U_{\\max}=|U^+|+|U^-|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 300,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=U_2^++|U_2^-|$\n\n**Behelyettesítés:** $U_2^+\\mapsto225\\ \\mathrm{V}$, $|U_2^-|\\mapsto75\\ \\mathrm{V}$\n\n**Számolva:** $U_{\\max}=225+75=300\\ \\mathrm{V}$\n\n$U_{\\max}=225+75=300$ V."
+   },
+   {
+    "id": "umin",
+    "prompt": "Mekkora $U_{\\min}$?",
+    "hints": [
+     "$U_{\\min}=|U^+|-|U^-|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 150,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\min}=U_2^+-|U_2^-|$\n\n**Behelyettesítés:** $U_2^+\\mapsto225\\ \\mathrm{V}$, $|U_2^-|\\mapsto75\\ \\mathrm{V}$\n\n**Számolva:** $U_{\\min}=225-75=150\\ \\mathrm{V}$\n\n$U_{\\min}=225-75=150$ V. Az áram reflexiós tényezője a feszültségének ellentettje, de az amplitúdók ettől nem változnak."
+   }
+  ],
+  "jelek": {
+   "U_2^+": "beeső feszültséghullám amplitúdója",
+   "Z_0": "hullámimpedancia",
+   "I_2^+": "beeső áramhullám amplitúdója",
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "U_{\\min}": "legkisebb feszültségamplitúdó",
+   "|U_2^-|": "reflektált feszültséghullám amplitúdója"
+  }
+ },
+ {
+  "id": "emt-tvg-60ohm",
+  "title": "Ellenállással lezárt vezeték szélső értékei",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-reflexio"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: ellenállással lezárt vezeték",
+  "statement": "Légszigetelésű, ideális, $Z_0=50\\ \\Omega$ hullámellenállású távvezeték végére $60\\ \\Omega$-os ellenállás van kapcsolva, amelyen a feszültség amplitúdója $100$ V. Mekkora a legnagyobb és legkisebb feszültségamplitúdó a vezeték mentén?",
+  "steps": [
+   {
+    "id": "hol_szam",
+    "prompt": "Mekkora a lezárás reflexiós tényezője ($r$)?",
+    "hints": [
+     "$r=\\dfrac{R_2-Z_0}{R_2+Z_0}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0909,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $r=\\dfrac{R_2-Z_0}{R_2+Z_0}$\n\n**Behelyettesítés:** $R_2\\mapsto60\\ \\mathrm{\\Omega}$, $Z_0\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{60-50}{60+50}=\\dfrac{1}{11}\\approx0{,}0909$\n\nA reflexiós tényező valós és pozitív, mert a lezáró ellenállás nagyobb a hullámellenállásnál.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -0.0909,
+       "unit": ""
+      },
+      "msg": "Az előjel fordított: a számlálóban $R_2-Z_0$ áll, és $R_2>Z_0$, így $r>0$."
+     }
+    ]
+   },
+   {
+    "id": "hol",
+    "prompt": "Mi van a lezárásnál?",
+    "hints": [
+     "Számold ki $r$ előjelét: $r=\\frac{60-50}{60+50}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Feszültségmaximum",
+       "correct": true,
+       "why": "$r=1/11>0$, a beeső és a visszavert hullám a lezárásnál azonos fázisú."
+      },
+      {
+       "text": "Feszültségminimum",
+       "why": "Ez $r<0$ esetén igaz, vagyis ha $Z_2<Z_0$."
+      },
+      {
+       "text": "Csomópont, a feszültség nulla",
+       "why": "Ez rövidzárnál ($r=-1$) van."
+      },
+      {
+       "text": "Sem maximum, sem minimum",
+       "why": "Ez komplex lezárásnál fordul elő, valós lezárásnál mindig szélső érték van ott."
+      }
+     ]
+    },
+    "explain": "$r=\\frac{10}{110}=\\frac{1}{11}>0$, ezért a lezárásnál maximum van: $U_{\\max}=100$ V."
+   },
+   {
+    "id": "up",
+    "prompt": "Mekkora $|U_2^+|$?",
+    "hints": [
+     "$U_2=U_2^+(1+r)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 91.67,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_2^+|=\\dfrac{|U_2|}{1+\\dfrac{R_2-Z_0}{R_2+Z_0}}=\\dfrac{|U_2|}{1+r}$\n\n**Behelyettesítés:** $|U_2|\\mapsto100\\ \\mathrm{V}$, $R_2\\mapsto60\\ \\mathrm{\\Omega}$, $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $r\\mapsto0{,}0909$\n\n**Számolva:** $|U_2^+|=\\dfrac{100}{1+1/11}\\approx91{,}67\\ \\mathrm{V}$\n\n$|U_2^+|=\\frac{100}{1+1/11}=91{,}67$ V."
+   },
+   {
+    "id": "umin",
+    "prompt": "Mekkora $U_{\\min}$?",
+    "hints": [
+     "$U_{\\min}=|U_2^+|(1-|r|)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 83.3,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\min}=|U_2^+|\\cdot(1-r)$\n\n**Behelyettesítés:** $|U_2^+|\\mapsto91{,}67\\ \\mathrm{V}$, $r\\mapsto0{,}0909$\n\n**Számolva:** $U_{\\min}=91{,}67\\cdot\\dfrac{10}{11}\\approx83{,}3\\ \\mathrm{V}$\n\n$U_{\\min}=91{,}67\\cdot\\frac{10}{11}\\approx83{,}3$ V."
+   }
+  ],
+  "jelek": {
+   "|U_2^+|": "beeső hullám amplitúdója",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "R_2": "lezáró ellenállás",
+   "Z_0": "hullámimpedancia",
+   "r": "reflexiós tényező",
+   "U_{\\min}": "legkisebb feszültségamplitúdó"
+  }
+ },
+ {
+  "id": "emt-tvg-szakadas-umax",
+  "title": "Szakadással lezárt vezeték legnagyobb feszültsége",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-lanckarakterisztika"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: szakadással lezárt vezeték",
+  "statement": "Egy szakadással lezárt távvezeték bemenetén a feszültség komplex amplitúdója $U_1=50\\,\\mathrm{e}^{-j}$ V, $\\lambda_g=0{,}28h$. Határozza meg a feszültség maximális amplitúdóját a vezeték mentén!",
+  "steps": [
+   {
+    "id": "cos",
+    "prompt": "Mekkora $\\cos\\beta h$?",
+    "hints": [
+     "$\\beta h=\\frac{2\\pi}{\\lambda_g}h=\\frac{2\\pi}{0{,}28}$",
+     "$\\beta h=\\frac{50\\pi}{7}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.901,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\cos\\beta h=\\cos\\left(360^\\circ\\cdot\\dfrac{h}{\\lambda_g}\\right)$ (mert $\\beta=2\\pi/\\lambda_g$, és a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $h\\mapsto1$, $\\lambda_g\\mapsto0{,}28$ (a $h$ hossz egységében)\n\n**Számolva:** $\\beta h=\\frac{50\\pi}{7}$, $\\cos\\frac{50\\pi}{7}\\approx-0{,}901$."
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora $U_{\\max}$?",
+    "hints": [
+     "Szakadásnál $I_2=0$, így $U_1=U_2\\cos\\beta h$.",
+     "Szakadásnál ($r=1$) feszültségmaximum van, $U_{\\max}=|U_2|$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 55.5,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{|U_1|}{|\\cos\\beta h|}$\n\n**Behelyettesítés:** $|U_1|\\mapsto50\\ \\mathrm{V}$, $\\cos\\beta h\\mapsto-0{,}901$\n\n**Számolva:** $U_{\\max}=\\dfrac{50}{0{,}901}\\approx55{,}5\\ \\mathrm{V}$\n\n$|U_2|=\\frac{50}{0{,}901}\\approx55{,}5$ V, és mivel $r=1$, $U_{\\max}=|U_2|=2|U_2^+|\\approx55{,}5$ V."
+   }
+  ],
+  "jelek": {
+   "h": "vezeték hossza",
+   "\\lambda_g": "hullámhossz a vezetéken",
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "|U_1|": "bemenő feszültség nagysága",
+   "\\cos\\beta h": "elektromos hossz koszinusza"
+  }
+ },
+ {
+  "id": "emt-tvg-nyitott-veg",
+  "title": "Nyitott végű vezeték feszültsége 50 m-re",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: nyitott végű vezeték",
+  "statement": "Egy $Z_0=60\\ \\Omega$ hullámellenállású, ideális, légszigetelésű távvezeték nyitott végén a feszültség amplitúdója $60$ V. Számítsa ki a vezeték végétől $x=50$ m távolságban fellépő feszültség amplitúdóját, ha a frekvencia $f=10$ kHz!",
+  "steps": [
+   {
+    "id": "bx",
+    "prompt": "Mekkora $\\beta x$?",
+    "hints": [
+     "$\\beta=2\\pi f/c$",
+     "$\\frac{2\\pi\\cdot10^4\\cdot50}{3\\cdot10^8}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0105,
+     "unit": "rad"
+    },
+    "explain": "**Képlet:** $\\beta x=\\dfrac{2\\pi f x}{c}$\n\n**Behelyettesítés:** $f\\mapsto10\\ \\mathrm{kHz}$, $x\\mapsto50\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $\\beta x=\\dfrac{2\\pi\\cdot10^{4}\\cdot50}{3\\cdot10^{8}}\\approx0{,}0105\\ \\mathrm{rad}$\n\n$\\beta x=\\frac{2\\pi\\cdot10^4\\cdot50}{3\\cdot10^8}\\approx0{,}0105$ rad. A hullámhossz $30$ km."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a feszültség amplitúdója $50$ m-re?",
+    "hints": [
+     "Szakadásnál $U(x)=U_2\\cos\\beta x$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 60,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U|=|U_2|\\,\\cos\\left(\\beta x\\cdot\\dfrac{180^{\\circ}}{\\pi}\\right)$ (a $\\beta x$ radiánban van, a $180^\\circ/\\pi$ váltja fokra)\n\n**Behelyettesítés:** $|U_2|\\mapsto60\\ \\mathrm{V}$, $\\beta x\\mapsto0{,}0105$\n\n**Számolva:** $|U|=60\\cdot0{,}99994\\approx60\\ \\mathrm{V}$\n\n$|U(50\\ \\mathrm{m})|=60\\cos(0{,}0105)\\approx60$ V. Az $50$ m a $30$ km-es hullámhosszhoz képest elhanyagolható.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 30,
+       "unit": "V"
+      },
+      "msg": "Ez a gyűjtemény értéke, $f=10$ MHz-re ($\\beta x=10\\pi/3$) jönne ki. A megadott $10$ kHz-en a feszültség gyakorlatilag nem változik."
+     }
+    ]
+   }
+  ],
+  "summary": "Ha a feladat $10$ MHz-et akart írni, a helyes válasz $30$ V lenne.",
+  "jelek": {
+   "\\beta x": "fázisforgatás",
+   "f": "frekvencia",
+   "x": "távolság a vezeték végétől",
+   "c": "fénysebesség",
+   "|U|": "feszültség amplitúdója",
+   "|U_2|": "nyitott vég feszültsége",
+   "\\cos\\beta x": "fázisforgatás koszinusza"
+  }
+ },
+ {
+  "id": "emt-tvg-forrasfesz",
+  "title": "Forrásfeszültség a lezárás feszültségéből",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-lanckarakterisztika",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: forrásfeszültség a lezárás feszültségéből",
+  "statement": "Az ideális távvezeték hullámellenállása $Z_0=200\\ \\Omega$, lezáró impedanciája $Z_2=100\\,\\mathrm{e}^{j\\pi/4}\\ \\Omega$, hossza $h=15\\lambda_g/8$. $|U_2|=37{,}6$ V. Mekkora a forrás $U_1$ feszültségének amplitúdója?",
+  "steps": [
+   {
+    "id": "bh",
+    "prompt": "Mekkora $\\sin\\beta h$?",
+    "hints": [
+     "$\\beta h=\\frac{2\\pi}{\\lambda_g}\\cdot\\frac{15\\lambda_g}{8}=\\frac{15\\pi}{4}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.7071,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\sin\\beta h=\\sin\\left(360^\\circ\\cdot\\dfrac{h}{\\lambda_g}\\right)$ (mert $\\beta=2\\pi/\\lambda_g$, és a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $h\\mapsto15$, $\\lambda_g\\mapsto8$ (mert $h=15\\lambda_g/8$)\n\n**Számolva:** $\\beta h=\\frac{15\\pi}{4}$, $\\cos\\beta h=0{,}7071$, $\\sin\\beta h=-0{,}7071$."
+   },
+   {
+    "id": "u1",
+    "prompt": "Mekkora $|U_1|$?",
+    "hints": [
+     "$U_1=U_2\\left(\\cos\\beta h+j\\frac{Z_0}{Z_2}\\sin\\beta h\\right)$",
+     "$\\frac{Z_0}{Z_2}=2\\,\\mathrm{e}^{-j\\pi/4}$, a komplex értéket hagyd meg a zárójelben."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 39.2,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_1|=|U_2|\\cdot\\sqrt{K_\\mathrm{re}^2+K_\\mathrm{im}^2}$\n\n**Behelyettesítés:** $|U_2|\\mapsto37{,}6\\ \\mathrm{V}$, $K_\\mathrm{re}\\mapsto-0{,}293$, $K_\\mathrm{im}\\mapsto-1{,}0$\n\n**Számolva:** $|U_1|=37{,}6\\cdot\\sqrt{0{,}293^2+1^2}\\approx39{,}2\\ \\mathrm{V}$\n\n$|U_1|=37{,}6\\cdot|-0{,}293-j1{,}0|\\approx39{,}2$ V.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 59.4,
+       "unit": "V"
+      },
+      "msg": "Ezt kapod, ha $|Z_2|$-t írod a képletbe. A $Z_2$ abszolút értékét a képleten belül nem szabad venni, csak a végén a komplex eredményét."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\sin\\beta h": "elektromos hossz szinusza",
+   "h": "vezeték hossza",
+   "\\lambda_g": "hullámhossz a vezetéken",
+   "|U_1|": "forrásfeszültség amplitúdója",
+   "|U_2|": "lezárás feszültségének nagysága",
+   "K_\\mathrm{re}": "szorzótényező valós része",
+   "K_\\mathrm{im}": "szorzótényező képzetes része"
+  }
+ },
+ {
+  "id": "emt-tvg-z0-lc",
+  "title": "Hullámimpedancia induktivitásból és kapacitásból",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-hullamimpedancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: hullámimpedancia a geometriából, a), b)",
+  "statement": "a) Egy veszteségmentes légszigetelésű távvezeték hosszegységre eső induktivitása $5/3$ mH/km. Számítsa ki a $Z_0$ hullámellenállást! b) Adja meg annak az ideális koaxiális kábelnek a hullámimpedanciáját, amelynek szigetelése $\\varepsilon_r=4{,}5$, és 2 m hosszú szakaszának kapacitása 120 pF!",
+  "steps": [
+   {
+    "id": "a",
+    "prompt": "a) Mekkora $Z_0$?",
+    "hints": [
+     "Légszigetelésnél $c=1/\\sqrt{L'C'}$, ebből $C'=1/(c^2L')$.",
+     "$Z_0=\\sqrt{L'/C'}=cL'$",
+     "$3\\cdot10^8\\cdot1{,}667\\cdot10^{-6}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 500,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=c\\cdot L'$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $L'\\mapsto1{,}667\\cdot10^{-6}\\ \\mathrm{H/m}$\n\n**Számolva:** $Z_0=3\\cdot10^{8}\\cdot1{,}667\\cdot10^{-6}\\approx500\\ \\mathrm{\\Omega}$\n\n$C'=\\frac{1}{9\\cdot10^{16}\\cdot1{,}667\\cdot10^{-6}}\\approx6{,}67$ pF/m, $Z_0=cL'=500\\ \\Omega$. (A gyűjteményben a m$\\Omega$/km egység elírás, mH/km a helyes.)"
+   },
+   {
+    "id": "b",
+    "prompt": "b) Mekkora a koaxiális kábel $Z_0$-ja?",
+    "hints": [
+     "$C'=120\\ \\mathrm{pF}/2\\ \\mathrm{m}=60$ pF/m",
+     "Homogén kitöltésnél $L'C'=\\mu_0\\varepsilon_0\\varepsilon_r$, így $Z_0=\\frac{\\sqrt{\\varepsilon_r}}{cC'}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 118,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=\\dfrac{\\sqrt{\\varepsilon_r}}{c\\cdot C'}$\n\n**Behelyettesítés:** $\\varepsilon_r\\mapsto4{,}5$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $C'\\mapsto60\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $Z_0=\\dfrac{\\sqrt{4{,}5}}{3\\cdot10^{8}\\cdot60\\cdot10^{-12}}\\approx118\\ \\mathrm{\\Omega}$\n\n$Z_0=\\frac{\\sqrt{4{,}5}}{3\\cdot10^8\\cdot60\\cdot10^{-12}}=\\frac{2{,}121}{0{,}018}\\approx118\\ \\Omega$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 55.6,
+       "unit": "Ω"
+      },
+      "msg": "Ez $1/(cC')$, kimaradt a $\\sqrt{\\varepsilon_r}$ szorzó."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "Z_0": "hullámimpedancia",
+   "c": "fénysebesség",
+   "L'": "hosszegységre eső induktivitás",
+   "C'": "hosszegységre eső kapacitás",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-tvg-z0-meretezes",
+  "title": "Koaxiális és Lecher-vezeték méretezése",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-hullamimpedancia",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: hullámimpedancia a geometriából, c), d)",
+  "statement": "c) $Z_0=75\\ \\Omega$ hullámimpedanciájú koaxiális tápvonalat készítünk, a belső vezető sugara $r_1=0{,}6$ mm. Határozza meg a köpeny belső sugarát $\\varepsilon_r=1$ feltevéssel! d) Légszigetelésű, $Z_0=300\\ \\Omega$ hullámimpedanciájú Lecher-vezetéket készítünk $r_0=0{,}4$ mm sugarú huzalból. Határozza meg a vezetők távolságát!",
+  "jelek": {
+    "r_2": "köpeny belső sugara",
+    "r_1": "belső vezető sugara",
+    "\\varepsilon_r": "relatív permittivitás",
+    "Z_0": "hullámimpedancia",
+    "d": "vezetők távolsága",
+    "r_0": "huzal sugara"
+  },
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik képlet adja a koaxiális kábel hullámimpedanciáját?",
+    "hints": [
+     "A koaxiális és a Lecher-vezeték képlete csak a szorzóban és a logaritmus argumentumában tér el."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_0\\approx\\dfrac{60\\ \\Omega}{\\sqrt{\\varepsilon_r}}\\ln\\dfrac{r_2}{r_1}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0\\approx\\dfrac{120\\ \\Omega}{\\sqrt{\\varepsilon_r}}\\ln\\dfrac{d}{r_0}$",
+       "why": "Ez a Lecher-vezeték (kéthuzalos vezeték) hullámimpedanciája."
+      },
+      {
+       "text": "$C'=\\dfrac{2\\pi\\varepsilon}{\\ln(r_2/r_1)}$",
+       "why": "Ez a koaxiális kábel hosszegységre eső kapacitása, nem a hullámimpedanciája."
+      },
+      {
+       "text": "$Z_0=\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}\\approx120\\pi\\ \\Omega$",
+       "why": "Ez a vákuum hullámimpedanciája, síkhullámra."
+      }
+     ]
+    },
+    "explain": "$Z_0=\\frac{1}{2\\pi}\\sqrt{\\frac{\\mu}{\\varepsilon}}\\ln\\frac{r_2}{r_1}\\approx\\frac{60\\ \\Omega}{\\sqrt{\\varepsilon_r}}\\ln\\frac{r_2}{r_1}$."
+   },
+   {
+    "id": "r2",
+    "prompt": "c) Mekkora $r_2$?",
+    "hints": [
+     "$\\ln(r_2/r_1)=75/60=1{,}25$",
+     "$r_2=0{,}6\\cdot\\mathrm{e}^{1{,}25}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.09,
+     "unit": "mm"
+    },
+    "explain": "**Képlet:** $r_2=r_1\\cdot e^{\\sqrt{\\varepsilon_r}\\,Z_0/60}$\n\n**Behelyettesítés:** $r_1\\mapsto0{,}6\\ \\mathrm{mm}$, $Z_0\\mapsto75\\ \\mathrm{\\Omega}$, $\\varepsilon_r\\mapsto1$\n\n**Számolva:** $r_2=0{,}6\\cdot\\mathrm{e}^{1{,}25}\\approx2{,}09$ mm.\n\nA koaxiális vonal $Z_0=\\dfrac{60\\ \\Omega}{\\sqrt{\\varepsilon_r}}\\ln\\dfrac{r_2}{r_1}$ összefüggéséből $r_2$-re rendezve. A valódi $\\varepsilon_r=1{,}8$-del $r_2\\approx3{,}21$ mm lenne."
+   },
+   {
+    "id": "d",
+    "prompt": "d) Mekkora a vezetők $d$ távolsága?",
+    "hints": [
+     "$Z_0\\approx120\\ \\Omega\\cdot\\ln(d/r_0)$, ha $d\\gg r_0$",
+     "$\\ln(d/r_0)=2{,}5$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.87,
+     "unit": "mm"
+    },
+    "explain": "**Képlet:** $d=r_0\\cdot e^{Z_0/120}$\n\n**Behelyettesítés:** $r_0\\mapsto0{,}4\\ \\mathrm{mm}$, $Z_0\\mapsto300\\ \\mathrm{\\Omega}$\n\n**Számolva:** $d=0{,}4\\cdot\\mathrm{e}^{2{,}5}\\approx4{,}87$ mm.\n\nA légszigetelésű Lecher-vezeték $Z_0\\approx120\\ \\Omega\\cdot\\ln\\dfrac{d}{r_0}$ összefüggéséből ($d\\gg r_0$) $d$-re rendezve."
+   }
+  ]
+ },
+ {
+  "id": "emt-tvg-zbe-600",
+  "title": "Ellenállással lezárt vezeték bemeneti impedanciája",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: bemeneti impedancia, ellenállással lezárt vezeték",
+  "statement": "Az ideális, légszigetelésű távvezeték hullámimpedanciája $Z_0=400\\ \\Omega$, hossza $h=2$ km. A forrás frekvenciája $f=1$ MHz, a lezáró ellenállás $R=600\\ \\Omega$. Számítsa ki a forrásoldali bemeneti impedanciát!",
+  "steps": [
+   {
+    "id": "tg",
+    "prompt": "Mekkora $\\operatorname{tg}\\beta h$?",
+    "hints": [
+     "$\\beta h=\\frac{2\\pi fh}{c}=\\frac{40\\pi}{3}$",
+     "A tangens $\\pi$ szerint periodikus: $\\operatorname{tg}(40\\pi/3)=\\operatorname{tg}(\\pi/3)$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.732,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $t=\\mathrm{tg}\\left(360^\\circ\\cdot\\dfrac{f\\,h}{c}\\right)$ (légszigetelésű vezetéken $\\beta h=2\\pi fh/c$, a $2\\pi$ radián fokban $360^\\circ$)\n\n**Behelyettesítés:** $f\\mapsto1\\ \\mathrm{MHz}$, $h\\mapsto2000\\ \\mathrm{m}$\n\n**Számolva:** $\\operatorname{tg}\\beta h=\\operatorname{tg}2400^\\circ=\\operatorname{tg}(\\pi/3)=\\sqrt3\\approx1{,}732$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mekkora $|Z_{be}|$?",
+    "hints": [
+     "$Z_{be}=Z_0\\frac{Z_2+jZ_0\\operatorname{tg}\\beta h}{Z_0+jZ_2\\operatorname{tg}\\beta h}$",
+     "$400\\cdot\\frac{600+j400\\sqrt3}{400+j600\\sqrt3}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 329.2,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|Z_{be}|=Z_0\\cdot\\sqrt{\\dfrac{R^2+(Z_0 t)^2}{Z_0^2+(R t)^2}}$\n\n**Behelyettesítés:** $Z_0\\mapsto400\\ \\mathrm{\\Omega}$, $R\\mapsto600\\ \\mathrm{\\Omega}$, $t\\mapsto1{,}732$\n\n**Számolva:** $|Z_{be}|=400\\cdot\\sqrt{\\dfrac{600^2+692{,}8^2}{400^2+1039{,}2^2}}\\approx329{,}2\\ \\mathrm{\\Omega}$\n\n$Z_{be}=400\\cdot\\frac{600+j692{,}8}{400+j1039{,}2}\\approx329{,}2\\,\\mathrm{e}^{-j0{,}346}\\ \\Omega$."
+   },
+   {
+    "id": "fazis",
+    "prompt": "Mekkora $Z_{be}$ fázisszöge (fokban)?",
+    "hints": [
+     "A számláló és a nevező szögének különbsége: $49{,}1^\\circ-68{,}9^\\circ$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -19.8,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{180}{\\pi}\\,\\varphi_\\mathrm{rad}$\n\n**Behelyettesítés:** $\\varphi_\\mathrm{rad}\\mapsto-0{,}346\\ \\mathrm{rad}$\n\n**Számolva:** $\\varphi=\\dfrac{180}{\\pi}\\cdot(-0{,}346)\\approx-19{,}8$\n\n$-0{,}346$ rad $\\approx-19{,}8^\\circ$, a bemenet kapacitív jellegű."
+   }
+  ],
+  "jelek": {
+   "f": "frekvencia",
+   "h": "vezeték hossza",
+   "|Z_{be}|": "bemeneti impedancia nagysága",
+   "Z_0": "hullámimpedancia",
+   "R": "lezáró ellenállás",
+   "t": "elektromos hossz tangense",
+   "\\varphi": "fázisszög fokban",
+   "\\varphi_\\mathrm{rad}": "fázisszög radiánban"
+  }
+ },
+ {
+  "id": "emt-tvg-lambda4",
+  "title": "Negyedhullámú vezeték",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: negyedhullámú vezeték",
+  "statement": "Egy ideális távvezeték hullámellenállása $Z_0=60\\ \\Omega$, hossza $h=\\lambda/4$, a lezáró ellenállás $R_2=120\\ \\Omega$. Határozza meg a bemeneti impedanciát!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Mi a negyedhullámú vezeték bemeneti impedanciája?",
+    "hints": [
+     "$\\beta h=\\pi/2$, a $\\operatorname{tg}$ végtelen lesz a képletben."
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "Z0^2/Z2",
+     "vars": {
+      "Z0": [
+       10,
+       200
+      ],
+      "Z2": [
+       10,
+       500
+      ]
+     },
+     "tex": "Z_{be}=\\frac{Z_0^2}{Z_2}"
+    },
+    "explain": "$l=\\lambda/4$ esetén $Z_{be}=\\frac{Z_0^2}{Z_2}$ (impedanciatranszformátor)."
+   },
+   {
+    "id": "ertek",
+    "prompt": "Mekkora $Z_{be}$?",
+    "hints": [
+     "$\\frac{60^2}{120}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_{be}=\\dfrac{Z_0^2}{R_2}$\n\n**Behelyettesítés:** $Z_0\\mapsto60\\ \\mathrm{\\Omega}$, $R_2\\mapsto120\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_{be}=\\dfrac{3600}{120}=30\\ \\mathrm{\\Omega}$\n\n$Z_{be}=\\frac{3600}{120}=30\\ \\Omega$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 120,
+       "unit": "Ω"
+      },
+      "msg": "Ez félhullámú vezetékre ($l=\\lambda/2$) lenne igaz, ott $Z_{be}=Z_2$."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "Z_{be}": "bemeneti impedancia",
+   "Z_0": "hullámimpedancia",
+   "R_2": "lezáró ellenállás"
+  }
+ },
+ {
+  "id": "emt-tvg-rovidzar",
+  "title": "Rövidre zárt vezeték bemeneti impedanciája",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: rövidre zárt vezeték",
+  "statement": "A $Z_0=150\\ \\Omega$ hullámimpedanciájú, légszigetelésű, $\\lambda_g/5$ hosszúságú ideális távvezeték szekunder oldalát rövidre zárjuk. Határozza meg a primer oldalon mérhető bemeneti impedanciát!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik képlet adja a rövidre zárt vezeték bemeneti impedanciáját?",
+    "hints": [
+     "A $Z_{be}$ általános képletébe $Z_2=0$-t írj."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_{be}=jZ_0\\operatorname{tg}\\beta l$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{be}=-jZ_0\\operatorname{ctg}\\beta l$",
+       "why": "Ez a szakadással lezárt vezeték bemeneti impedanciája."
+      },
+      {
+       "text": "$Z_{be}=\\dfrac{Z_0^2}{Z_2}$",
+       "why": "Ez csak $l=\\lambda/4$ esetén igaz."
+      },
+      {
+       "text": "$Z_0=\\sqrt{Z_{sz}Z_{rz}}$",
+       "why": "Ez a hullámimpedanciát adja üresjárási és rövidzárási mérésből."
+      }
+     ]
+    },
+    "explain": "$Z_2=0$ esetén $Z_{be}=jZ_0\\operatorname{tg}\\beta l$, tisztán reaktív."
+   },
+   {
+    "id": "x",
+    "prompt": "Mekkora a bemeneti reaktancia, $\\operatorname{Im}Z_{be}$?",
+    "hints": [
+     "$\\beta l=2\\pi/5$",
+     "$\\operatorname{tg}(72^\\circ)=3{,}078$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 461.7,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $X_{be}=Z_0\\cdot t$\n\n**Behelyettesítés:** $Z_0\\mapsto150\\ \\mathrm{\\Omega}$, $t\\mapsto3{,}078$\n\n**Számolva:** $X_{be}=150\\cdot3{,}078\\approx461{,}7\\ \\mathrm{\\Omega}$\n\n$Z_{be}=j150\\cdot3{,}078\\approx j461{,}7\\ \\Omega$, induktív."
+   }
+  ],
+  "jelek": {
+   "X_{be}": "bemeneti reaktancia",
+   "Z_0": "hullámimpedancia",
+   "t": "elektromos hossz tangense"
+  }
+ },
+ {
+  "id": "emt-tvg-meddo-rz",
+  "title": "Rövidzár árama a meddő teljesítményből",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-lanckarakterisztika"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: meddő teljesítményből a rövidzár árama",
+  "statement": "Egy háromnyolcad hullámhossz hosszúságú, rövidzárral lezárt, $50\\ \\Omega$ hullámellenállású veszteségmentes távvezeték bemenetén a meddő teljesítmény $-100$ var. Adja meg a rövidzár áramának effektív értékét!",
+  "steps": [
+   {
+    "id": "zbe",
+    "prompt": "Mekkora a bemeneti reaktancia, $\\operatorname{Im}Z_{be}$?",
+    "hints": [
+     "$Z_{be}=jZ_0\\operatorname{tg}\\beta l$, $\\beta l=3\\pi/4$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -50,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $X_{be}=Z_0\\cdot\\mathrm{tg}\\left(360^\\circ\\cdot l/\\lambda\\right)$ (rövidzárnál $Z_{be}=jZ_0\\operatorname{tg}\\beta l$, és $\\beta l=2\\pi l/\\lambda$)\n\n**Behelyettesítés:** $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $l/\\lambda\\mapsto0{,}375$ (háromnyolcad hullámhossz)\n\n**Számolva:** $X_{be}=50\\cdot(-1)=-50\\ \\mathrm{\\Omega}$\n\n$Z_{be}=j50\\operatorname{tg}(3\\pi/4)=-j50\\ \\Omega$."
+   },
+   {
+    "id": "i1",
+    "prompt": "Mekkora a bemeneti áram amplitúdója, $|I_1|$?",
+    "hints": [
+     "$Q=\\frac12|I_1|^2X_{be}$",
+     "$-100=\\frac12|I_1|^2(-50)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $|I_1|=\\sqrt{\\dfrac{2Q}{X_{be}}}$\n\n**Behelyettesítés:** $Q\\mapsto-100\\ \\mathrm{var}$, $X_{be}\\mapsto-50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|I_1|=\\sqrt{\\dfrac{2\\cdot100}{50}}=2\\ \\mathrm{A}$\n\n$|I_1|^2=\\frac{2\\cdot100}{50}=4$, $|I_1|=2$ A."
+   },
+   {
+    "id": "i2",
+    "prompt": "Mekkora a rövidzár áramának effektív értéke?",
+    "hints": [
+     "Rövidzárnál $U_2=0$, így a lánckarakterisztikából $I_1=I_2\\cos\\beta l$.",
+     "$|I_2|=2/|\\cos(3\\pi/4)|$, majd osztás $\\sqrt2$-vel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $I_{2,\\mathrm{eff}}=\\dfrac{|I_1|}{\\sqrt2\\cdot\\left|\\cos\\left(360^\\circ\\cdot l/\\lambda\\right)\\right|}$\n\n**Behelyettesítés:** $|I_1|\\mapsto2\\ \\mathrm{A}$, $l/\\lambda\\mapsto0{,}375$\n\n**Számolva:** $I_{2,\\mathrm{eff}}=\\dfrac{2}{\\sqrt2\\cdot0{,}7071}=2\\ \\mathrm{A}$\n\n$|I_2|=\\frac{2}{0{,}7071}=2{,}83$ A, $I_{2,\\mathrm{eff}}=\\frac{2{,}83}{\\sqrt2}=2$ A.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.83,
+       "unit": "A"
+      },
+      "msg": "Ez a csúcsérték. Az effektív értékhez még $\\sqrt2$-vel osztani kell."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "l/\\lambda": "hossz hullámhosszban",
+   "X_{be}": "bemeneti reaktancia",
+   "Z_0": "hullámimpedancia",
+   "t": "elektromos hossz tangense",
+   "|I_1|": "bemeneti áram amplitúdója",
+   "Q": "meddő teljesítmény",
+   "I_{2,\\mathrm{eff}}": "rövidzár áramának effektív értéke",
+   "\\cos\\beta l": "elektromos hossz koszinusza"
+  }
+ },
+ {
+  "id": "emt-tvg-szakadas-aram",
+  "title": "Szakadással lezárt vezeték forrásárama",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: szakadással lezárt vezeték árama",
+  "statement": "Egy ideális, légszigetelésű távvezeték hullámimpedanciája $Z_0=75\\ \\Omega$, hossza $h=5$ m. A vezetéket $U=250$ V amplitúdójú, $f=100$ MHz frekvenciájú szinuszos feszültségforrás táplálja. Határozza meg a forrás áramának amplitúdóját, ha a vezeték végén szakadás van!",
+  "steps": [
+   {
+    "id": "zbe",
+    "prompt": "Mekkora $|Z_{be}|$?",
+    "hints": [
+     "$\\lambda=3$ m, $\\beta h=10\\pi/3$",
+     "Szakadásnál $Z_{be}=\\frac{Z_0}{j\\operatorname{tg}\\beta h}$, $\\operatorname{tg}(10\\pi/3)=\\sqrt3$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 43.3,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|Z_{be}|=\\dfrac{Z_0}{t}$\n\n**Behelyettesítés:** $Z_0\\mapsto75\\ \\mathrm{\\Omega}$, $t\\mapsto1{,}732$\n\n**Számolva:** $|Z_{be}|=\\dfrac{75}{1{,}732}\\approx43{,}3\\ \\mathrm{\\Omega}$\n\n$Z_{be}=\\frac{75}{j\\sqrt3}=-j43{,}3\\ \\Omega$."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora a forrás áramának amplitúdója?",
+    "hints": [
+     "$|I|=U/|Z_{be}|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.77,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $|I|=\\dfrac{U}{|Z_{be}|}$\n\n**Behelyettesítés:** $U\\mapsto250\\ \\mathrm{V}$, $|Z_{be}|\\mapsto43{,}3\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|I|=\\dfrac{250}{43{,}3}\\approx5{,}77\\ \\mathrm{A}$\n\n$|I|=\\frac{250}{43{,}3}\\approx5{,}77$ A."
+   }
+  ],
+  "jelek": {
+   "|Z_{be}|": "bemeneti impedancia nagysága",
+   "Z_0": "hullámimpedancia",
+   "t": "elektromos hossz tangense",
+   "|I|": "forrás áramának amplitúdója",
+   "U": "forrásfeszültség amplitúdója"
+  }
+ },
+ {
+  "id": "emt-tvg-meddo-sz",
+  "title": "Szakadás feszültsége a meddő teljesítményből",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-lanckarakterisztika"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: szakadás feszültsége a meddő teljesítményből",
+  "statement": "Egy ötnyolcad hullámhossz hosszúságú, szakadással lezárt, $50\\ \\Omega$ hullámellenállású veszteségmentes távvezeték bemenetén a meddő teljesítmény $-25$ var. Adja meg a szakadás feszültségének effektív értékét!",
+  "steps": [
+   {
+    "id": "u1",
+    "prompt": "Mekkora a bemeneti feszültség amplitúdója, $|U_1|$?",
+    "hints": [
+     "$Z_{be}=-jZ_0\\operatorname{ctg}(5\\pi/4)=-j50\\ \\Omega$",
+     "$Q=\\frac12\\frac{|U_1|^2}{|Z_{be}|}\\sin(-90^\\circ)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $|U_1|=\\sqrt{2Q\\cdot X_{be}}$\n\n**Behelyettesítés:** $Q\\mapsto-25\\ \\mathrm{var}$, $X_{be}\\mapsto-50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|U_1|=\\sqrt{2\\cdot25\\cdot50}=50\\ \\mathrm{V}$\n\n$-25=-\\frac12\\frac{|U_1|^2}{50}$, így $|U_1|=50$ V."
+   },
+   {
+    "id": "u2",
+    "prompt": "Mekkora a szakadás feszültségének effektív értéke?",
+    "hints": [
+     "Szakadásnál $U_1=U_2\\cos\\beta h$.",
+     "$|U_2|=50/|\\cos(5\\pi/4)|=70{,}7$ V"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{2,\\mathrm{eff}}=\\dfrac{|U_1|}{\\sqrt2\\cdot\\left|\\cos\\left(360^\\circ\\cdot l/\\lambda\\right)\\right|}$ (mert $\\beta l=2\\pi l/\\lambda$)\n\n**Behelyettesítés:** $|U_1|\\mapsto50\\ \\mathrm{V}$, $l/\\lambda\\mapsto0{,}625$ (ötnyolcad hullámhossz)\n\n**Számolva:** $U_{2,\\mathrm{eff}}=\\dfrac{50}{\\sqrt2\\cdot0{,}7071}=50\\ \\mathrm{V}$\n\n$|U_2|=\\frac{50}{0{,}7071}=70{,}7$ V, $U_{2,\\mathrm{eff}}=\\frac{70{,}7}{\\sqrt2}=50$ V.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 70.7,
+       "unit": "V"
+      },
+      "msg": "Ez a csúcsérték. Az effektív értékhez még $\\sqrt2$-vel osztani kell."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "l/\\lambda": "hossz hullámhosszban",
+   "|U_1|": "bemeneti feszültség amplitúdója",
+   "Q": "meddő teljesítmény",
+   "X_{be}": "bemeneti reaktancia",
+   "U_{2,\\mathrm{eff}}": "szakadás feszültségének effektív értéke",
+   "\\cos\\beta l": "elektromos hossz koszinusza"
+  }
+ },
+ {
+  "id": "emt-tvg-illesztett-p",
+  "title": "Illesztett vezeték teljesítménye",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-reflexio"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: illesztett vezeték teljesítménye",
+  "statement": "Egy $Z_0=240\\ \\Omega$ hullámellenállású ideális távvezetéket $u_s(t)=120\\cos(\\omega t)$ V feszültséggel táplálunk. Határozza meg a forrás hatásos és meddő teljesítményét, ha a vezeték másik végén $R=Z_0$ ellenállás van!",
+  "steps": [
+   {
+    "id": "p",
+    "prompt": "Mekkora a hatásos teljesítmény?",
+    "hints": [
+     "Illesztett lezárásnál $Z_{be}=Z_0$ minden hosszra.",
+     "$P=\\frac{U^2}{2Z_0}$ (csúcsértékkel)"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "W"
+    },
+    "explain": "**Képlet:** $P=\\dfrac{U^2}{2Z_0}$\n\n**Behelyettesítés:** $U\\mapsto120\\ \\mathrm{V}$, $Z_0\\mapsto240\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=\\dfrac{120^2}{2\\cdot240}=30\\ \\mathrm{W}$\n\n$P=\\frac{120^2}{2\\cdot240}=30$ W.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 60,
+       "unit": "W"
+      },
+      "msg": "A $120$ V csúcsérték, a teljesítményhez $\\frac12$ szorzó kell."
+     }
+    ]
+   },
+   {
+    "id": "q",
+    "prompt": "Mekkora a meddő teljesítmény?",
+    "hints": [
+     "$Z_{be}=Z_0$ valós."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0,
+     "unit": "var"
+    },
+    "explain": "$Z_{be}$ valós, ezért $Q=0$ var."
+   }
+  ],
+  "jelek": {
+   "P": "hatásos teljesítmény",
+   "U": "forrásfeszültség csúcsértéke",
+   "Z_0": "hullámimpedancia"
+  }
+ },
+ {
+  "id": "emt-tvg-vswr-z0",
+  "title": "Hullámimpedancia az állóhullámarányból",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-reflexio",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: állóhullámarány, a), b)",
+  "statement": "a) Adja meg az állóhullámarány definícióját és határait! b) Egy ideális távvezeték lezáró ellenállása $R_2=90\\ \\Omega$. Mekkora a vezeték $Z_0$ hullámimpedanciája, ha az állóhullámarány $4/3$ és $R_2>Z_0$?",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "a) Mi az állóhullámarány, és milyen értékeket vehet fel?",
+    "hints": [
+     "A vezeték mentén mérhető amplitúdók hányadosa."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\sigma=\\dfrac{U_{\\max}}{U_{\\min}}=\\dfrac{1+|r|}{1-|r|}$, értéke $1\\le\\sigma\\le\\infty$. Illesztésnél $1$, szakadás, rövidzár vagy tisztán reaktív lezárás esetén végtelen."
+    },
+    "explain": "$\\sigma=\\frac{U_{\\max}}{U_{\\min}}=\\frac{1+|r|}{1-|r|}$, $1\\le\\sigma\\le\\infty$."
+   },
+   {
+    "id": "r",
+    "prompt": "b) Mekkora $r$?",
+    "hints": [
+     "$|r|=\\frac{\\sigma-1}{\\sigma+1}$",
+     "$R_2>Z_0$ miatt $r$ pozitív."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.1429,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|r|=\\dfrac{\\sigma-1}{\\sigma+1}$\n\n**Behelyettesítés:** $\\sigma\\mapsto1{,}3333$\n\n**Számolva:** $|r|=\\dfrac{1/3}{7/3}=\\dfrac{1}{7}\\approx0{,}1429$\n\n$|r|=\\frac{4/3-1}{4/3+1}=\\frac17$, és $R_2>Z_0$ miatt $r=+\\frac17$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -0.1429,
+       "unit": ""
+      },
+      "msg": "$R_2>Z_0$ esetén $r=\\frac{R_2-Z_0}{R_2+Z_0}$ pozitív."
+     }
+    ]
+   },
+   {
+    "id": "z0",
+    "prompt": "b) Mekkora $Z_0$?",
+    "hints": [
+     "$\\frac{90-Z_0}{90+Z_0}=\\frac17$",
+     "$Z_0=90\\cdot\\frac{1-r}{1+r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 67.5,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=R_2\\cdot\\dfrac{1-r}{1+r}$\n\n**Behelyettesítés:** $R_2\\mapsto90\\ \\mathrm{\\Omega}$, $r\\mapsto0{,}1429$\n\n**Számolva:** $Z_0=90\\cdot\\dfrac{6/7}{8/7}=67{,}5\\ \\mathrm{\\Omega}$\n\n$Z_0=90\\cdot\\frac{6/7}{8/7}=67{,}5\\ \\Omega$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 120,
+       "unit": "Ω"
+      },
+      "msg": "Ez $r=-1/7$-ből jön, ami $R_2<Z_0$ esetet jelentene, ellentmond a feltételnek."
+     }
+    ]
+   }
+  ],
+  "summary": "A gyűjteményben a $\\pm1/7$ előjelek fel vannak cserélve, de a végeredmény ($67{,}5\\ \\Omega$) helyes.",
+  "jelek": {
+   "|r|": "reflexiós tényező nagysága",
+   "\\sigma": "állóhullámarány",
+   "Z_0": "hullámimpedancia",
+   "R_2": "lezáró ellenállás",
+   "r": "reflexiós tényező"
+  }
+ },
+ {
+  "id": "emt-tvg-szallithato-p",
+  "title": "Szállítható teljesítmény adott állóhullámarány mellett",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: állóhullámarány, c), d)",
+  "statement": "c) Legfeljebb mekkora hatásos teljesítmény szállítható egy $50\\ \\Omega$ hullámellenállású kábelen, ha VSWR $=1{,}4$ és a megengedett maximális feszültségamplitúdó $2$ kV? d) Ugyanez $75\\ \\Omega$-os kábelen, VSWR $=1{,}8$ és $8$ A megengedett áramamplitúdó mellett?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggés adja a szállított teljesítményt a feszültség maximumából?",
+    "hints": [
+     "$P=\\frac{|U^+|^2-|U^-|^2}{2Z_0}$, és $U_{\\max}U_{\\min}=(|U^+|+|U^-|)(|U^+|-|U^-|)$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P=\\dfrac{U_{\\max}^2}{2Z_0\\sigma}$",
+       "correct": true
+      },
+      {
+       "text": "$P=\\dfrac{U_{\\max}^2}{2Z_0}$",
+       "why": "Ez csak illesztett vezetéken ($\\sigma=1$) igaz."
+      },
+      {
+       "text": "$P=\\dfrac{U_{\\max}^2\\,\\sigma}{2Z_0}$",
+       "why": "Ez a beeső hullám teljesítményénél is nagyobb lenne, a $\\sigma$ a nevezőbe kerül."
+      },
+      {
+       "text": "$P=\\tfrac12R_sI^2$",
+       "why": "Ez a Hertz-dipólus kisugárzott teljesítménye."
+      }
+     ]
+    },
+    "explain": "$P=\\frac{U_{\\max}U_{\\min}}{2Z_0}=\\frac{U_{\\max}^2}{2Z_0\\sigma}$."
+   },
+   {
+    "id": "pc",
+    "prompt": "c) Mekkora a szállítható teljesítmény?",
+    "hints": [
+     "$\\frac{2000^2}{2\\cdot50\\cdot1{,}4}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 28.6,
+     "unit": "kW"
+    },
+    "explain": "**Képlet:** $P=\\dfrac{U_{\\max}^2}{2Z_0\\sigma}$\n\n**Behelyettesítés:** $U_{\\max}\\mapsto2\\ \\mathrm{kV}$, $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $\\sigma\\mapsto1{,}4$\n\n**Számolva:** $P=\\dfrac{4\\cdot10^{6}}{2\\cdot50\\cdot1{,}4}\\approx28{,}6\\cdot10^{3}\\ \\mathrm{W}$\n\n$P_c=\\frac{4\\cdot10^6}{140}\\approx28{,}6$ kW."
+   },
+   {
+    "id": "pd",
+    "prompt": "d) Mekkora a szállítható teljesítmény az áramkorlát mellett?",
+    "hints": [
+     "Az áramra ugyanígy: $P=\\frac{Z_0I_{\\max}^2}{2\\sigma}$",
+     "$\\frac{75\\cdot64}{2\\cdot1{,}8}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.33,
+     "unit": "kW"
+    },
+    "explain": "**Képlet:** $P=\\dfrac{Z_0 I_{\\max}^2}{2\\sigma}$\n\n**Behelyettesítés:** $Z_0\\mapsto75\\ \\mathrm{\\Omega}$, $I_{\\max}\\mapsto8\\ \\mathrm{A}$, $\\sigma\\mapsto1{,}8$\n\n**Számolva:** $P=\\dfrac{75\\cdot8^2}{2\\cdot1{,}8}\\approx1{,}33\\cdot10^{3}\\ \\mathrm{W}$\n\n$P_d=\\frac{75\\cdot8^2}{2\\cdot1{,}8}\\approx1{,}33$ kW."
+   }
+  ],
+  "jelek": {
+   "P": "szállítható teljesítmény",
+   "U_{\\max}": "megengedett feszültségamplitúdó",
+   "I_{\\max}": "megengedett áramamplitúdó",
+   "Z_0": "hullámimpedancia",
+   "\\sigma": "állóhullámarány"
+  }
+ },
+ {
+  "id": "emt-tvg-rezonancia",
+  "title": "Rezonanciafrekvenciák egyforma végeknél",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-tavvezetek-rezonancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: rezonanciafrekvenciák, a), b), c)",
+  "statement": "a) Adja meg egy mindkét végén rövidre zárt, $l=3$ km hosszú, légszigetelésű távvezeték két egymást követő rezonanciafrekvenciájának különbségét! b) Mekkora a hossza a mindkét végén rövidre zárt, légszigetelésű, ideális távvezetéknek, ha a legkisebb rezonanciafrekvenciája $300$ MHz? c) Melyik a legkisebb rezonanciafrekvencia egy mindkét végén nyitott, $l=5$ km hosszú légszigetelésű távvezetéken?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Mi a rezonancia feltétele, ha a vezeték két vége egyforma (mindkettő rövidzár vagy mindkettő szakadás)?",
+    "hints": [
+     "Rövidzáron feszültség csomópont, szakadáson duzzadóhely van."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$l=k\\dfrac{\\lambda}{2}$, $f_k=k\\dfrac{v}{2l}$",
+       "correct": true
+      },
+      {
+       "text": "$l=(2k-1)\\dfrac{\\lambda}{4}$, $f_k=(2k-1)\\dfrac{v}{4l}$",
+       "why": "Ez akkor igaz, ha az egyik vég rövidzár, a másik szakadás."
+      },
+      {
+       "text": "$l=k\\lambda$, $f_k=k\\dfrac{v}{l}$",
+       "why": "Két szomszédos csomópont távolsága $\\lambda/2$, nem $\\lambda$."
+      },
+      {
+       "text": "$f_h=\\dfrac{c}{\\lambda_h}$",
+       "why": "Ez a csőtápvonal határfrekvenciája."
+      }
+     ]
+    },
+    "explain": "Két egyforma végnél $l=k\\frac\\lambda2$, $f_k=k\\frac{v}{2l}$."
+   },
+   {
+    "id": "a",
+    "prompt": "a) Mekkora két szomszédos rezonanciafrekvencia különbsége?",
+    "hints": [
+     "$\\Delta f=\\frac{c}{2l}$",
+     "$\\frac{3\\cdot10^8}{6000}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $\\Delta f=\\dfrac{c}{2l}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $l\\mapsto3\\cdot10^{3}\\ \\mathrm{m}$\n\n**Számolva:** $\\Delta f=\\dfrac{3\\cdot10^{8}}{6\\cdot10^{3}}=50\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$\\Delta f=\\frac{c}{2l}=50$ kHz (az első három: $50$, $100$, $150$ kHz)."
+   },
+   {
+    "id": "b",
+    "prompt": "b) Milyen hosszú a vezeték?",
+    "hints": [
+     "$l=\\frac{\\lambda_1}{2}=\\frac{c}{2f_1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $l=\\dfrac{c}{2f_1}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $f_1\\mapsto300\\ \\mathrm{MHz}$\n\n**Számolva:** $l=\\dfrac{3\\cdot10^{8}}{2\\cdot3\\cdot10^{8}}=0{,}5\\ \\mathrm{m}$\n\n$l=\\frac{3\\cdot10^8}{2\\cdot3\\cdot10^8}=0{,}5$ m."
+   },
+   {
+    "id": "c",
+    "prompt": "c) Mekkora a legkisebb rezonanciafrekvencia?",
+    "hints": [
+     "Mindkét végén nyitott vezetéknél is $l=\\lambda/2$.",
+     "$f_1=\\frac{c}{2l}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_1=\\dfrac{c}{2l}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $l\\mapsto5\\cdot10^{3}\\ \\mathrm{m}$\n\n**Számolva:** $f_1=\\dfrac{3\\cdot10^{8}}{10^{4}}=30\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$f_1=\\frac{3\\cdot10^8}{10^4}=30$ kHz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 15,
+       "unit": "kHz"
+      },
+      "msg": "Ez $l=\\lambda/4$ feltétel, ami rövidzár és szakadás kombinációjára igaz."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\Delta f": "rezonanciafrekvenciák különbsége",
+   "c": "fénysebesség",
+   "l": "vezeték hossza",
+   "f_1": "legkisebb rezonanciafrekvencia"
+  }
+ },
+ {
+  "id": "emt-tvg-rezonancia-rzsz",
+  "title": "Rezonancia: egyik vég rövidzár, a másik szakadás",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-tavvezetek-rezonancia",
+   "emt-tavvezetek"
+  ],
+  "origin": "EMT gyakorlati tankönyv 7. fejezet, távvezetékes feladatgyűjtemény: rezonanciafrekvenciák, d)",
+  "statement": "Egy ideális, $l=300$ m hosszú légszigetelésű távvezeték egyik végén rövidzár, a másik végén szakadás van. Adja meg a három legkisebb rezonanciafrekvenciát!",
+  "steps": [
+   {
+    "id": "f1",
+    "prompt": "Mekkora a legkisebb rezonanciafrekvencia?",
+    "hints": [
+     "$l=(2k-1)\\frac\\lambda4$",
+     "$f_1=\\frac{c}{4l}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 250,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_1=\\dfrac{c}{4l}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $l\\mapsto300\\ \\mathrm{m}$\n\n**Számolva:** $f_1=\\dfrac{3\\cdot10^{8}}{1200}=250\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$f_1=\\frac{3\\cdot10^8}{1200}=250$ kHz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 500,
+       "unit": "kHz"
+      },
+      "msg": "Ez az egyforma végek képlete ($c/2l$). Rövidzár és szakadás esetén $l=\\lambda/4$."
+     }
+    ]
+   },
+   {
+    "id": "f2",
+    "prompt": "Mekkora a második rezonanciafrekvencia?",
+    "hints": [
+     "$f_k=(2k-1)\\frac{c}{4l}$, csak páratlan többszörösök."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 750,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_2=\\dfrac{3c}{4l}=3f_1$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $l\\mapsto300\\ \\mathrm{m}$, $f_1\\mapsto250\\ \\mathrm{kHz}$\n\n**Számolva:** $f_2=3\\cdot250=750\\ \\mathrm{kHz}$\n\n$f_2=3\\cdot250=750$ kHz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 500,
+       "unit": "kHz"
+      },
+      "msg": "Itt csak a páratlan többszörösök rezonálnak."
+     }
+    ]
+   },
+   {
+    "id": "f3",
+    "prompt": "Mekkora a harmadik rezonanciafrekvencia?",
+    "hints": [
+     "$f_3=5\\cdot f_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1250,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_3=\\dfrac{5c}{4l}=5f_1$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $l\\mapsto300\\ \\mathrm{m}$, $f_1\\mapsto250\\ \\mathrm{kHz}$\n\n**Számolva:** $f_3=5\\cdot250=1250\\ \\mathrm{kHz}$\n\n$f_3=5\\cdot250=1250$ kHz."
+   }
+  ],
+  "jelek": {
+   "f_1": "legkisebb rezonanciafrekvencia",
+   "f_2": "második rezonanciafrekvencia",
+   "f_3": "harmadik rezonanciafrekvencia",
+   "c": "fénysebesség",
+   "l": "vezeték hossza"
+  }
+ },
+ {
+  "id": "emt-40-9",
+  "title": "Hullámimpedancia az állóhullámarányból",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 9. feladat",
+  "statement": "Egy ideális légvezetéket $Z_2=120\\ \\Omega$ ellenállással zárunk le. A mért állóhullámarány $\\sigma=1$. Mekkora a távvezeték hullámimpedanciája?",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Mekkora a reflexiós tényező, ha $\\sigma=1$?",
+    "hints": [
+     "$|r|=\\frac{\\sigma-1}{\\sigma+1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|r|=\\dfrac{\\sigma-1}{\\sigma+1}$\n\n**Behelyettesítés:** $\\sigma\\mapsto1$\n\n**Számolva:** $|r|=\\dfrac{1-1}{1+1}=0$\n\n$|r|=0$, a vezeték illesztett."
+   },
+   {
+    "id": "z0",
+    "prompt": "Mekkora $Z_0$?",
+    "hints": [
+     "$r=0$ akkor és csak akkor, ha $Z_2=Z_0$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 120,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=Z_2\\cdot\\dfrac{1-r}{1+r}$\n\n**Behelyettesítés:** $Z_2\\mapsto120\\ \\mathrm{\\Omega}$, $r\\mapsto0$\n\n**Számolva:** $Z_0=120\\cdot\\dfrac{1-0}{1+0}=120\\ \\mathrm{\\Omega}$\n\n$Z_0=Z_2=120\\ \\Omega$."
+   }
+  ],
+  "jelek": {
+   "|r|": "reflexiós tényező nagysága",
+   "\\sigma": "állóhullámarány",
+   "Z_0": "hullámimpedancia",
+   "Z_2": "lezáró ellenállás",
+   "r": "reflexiós tényező"
+  }
+ },
+ {
+  "id": "emt-40-10",
+  "title": "Üresen járó vezeték legkisebb rezonanciafrekvenciája",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-tavvezetek-rezonancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 10. feladat",
+  "statement": "Egy $L=500$ m hosszú, üresen járó légvezetéket ideális feszültségforrás táplál. Mekkora a legkisebb rezonáns frekvenciája?",
+  "steps": [
+   {
+    "id": "felt",
+    "prompt": "Mi a rezonancia feltétele?",
+    "hints": [
+     "Az ideális feszültségforrás a szabad rezgésnél rövidzárként viselkedik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L=\\lambda/4$, mert a forrásnál csomópont, a nyitott végen duzzadóhely van",
+       "correct": true
+      },
+      {
+       "text": "$L=\\lambda/2$, mert mindkét végen csomópont van",
+       "why": "Ez két rövidzárral lezárt vezetékre igaz."
+      },
+      {
+       "text": "$L=\\lambda$",
+       "why": "A legkisebb rezonanciánál a vezetéken csak egy negyed hullám fér el."
+      },
+      {
+       "text": "$L=\\lambda/8$",
+       "why": "Ilyen hossznál $\\operatorname{tg}\\beta l=1$, ez nem rezonanciafeltétel."
+      }
+     ]
+    },
+    "explain": "A forrás rövidzárként viselkedik, a nyitott végen duzzadóhely van, ezért $L=\\lambda_{\\max}/4$."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora a legkisebb rezonanciafrekvencia?",
+    "hints": [
+     "$\\lambda_{\\max}=4L=2000$ m",
+     "$f=c/\\lambda$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 150,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_{\\min}=\\dfrac{c}{4L}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $L\\mapsto500\\ \\mathrm{m}$\n\n**Számolva:** $f_{\\min}=\\dfrac{3\\cdot10^{8}}{2000}=150\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$f_{\\min}=\\frac{3\\cdot10^8}{2000}=150$ kHz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 300,
+       "unit": "kHz"
+      },
+      "msg": "Ez $L=\\lambda/2$ feltételből jön. A forrás rövidzár, a vég szakadás, így $L=\\lambda/4$."
+     }
+    ]
+   }
+  ],
+  "summary": "A forrás szövegében a „hullámhossz a hossz negyede” fordítva szerepel: a vezeték hossza a hullámhossz negyede.",
+  "jelek": {
+   "f_{\\min}": "legkisebb rezonanciafrekvencia",
+   "c": "fénysebesség",
+   "L": "vezeték hossza"
+  }
+ },
+ {
+  "id": "emt-40-11",
+  "title": "Bekapcsolás üresen járó kábelen",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-menetdiagram",
+   "emt-reflexio"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 11. feladat",
+  "statement": "Üresen járó, $100$ m hosszú koaxiális kábel bemenetére a $t=0$ pillanatban $U=1$ kV egyenfeszültséget kapcsolunk. Mekkora lesz a kábel közepén a köpeny és az ér között mérhető feszültség $t=2\\ \\mu$s múlva? A szigetelésre $\\varepsilon_r=9$, $\\mu_r=1$.",
+  "steps": [
+   {
+    "id": "v",
+    "prompt": "Mekkora a terjedési sebesség a kábelben?",
+    "hints": [
+     "$v=c/\\sqrt{\\varepsilon_r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100000000.0,
+     "unit": "m/s"
+    },
+    "explain": "**Képlet:** $v=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $\\varepsilon_r\\mapsto9$\n\n**Számolva:** $v=\\dfrac{3\\cdot10^{8}}{3}=10^{8}\\ \\mathrm{m/s}$\n\n$v=\\frac{3\\cdot10^8}{3}=10^8$ m/s."
+   },
+   {
+    "id": "tau",
+    "prompt": "Mekkora a kábel futási ideje?",
+    "hints": [
+     "$\\tau=l/v$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1,
+     "unit": "μs"
+    },
+    "explain": "**Képlet:** $\\tau=\\dfrac{l}{v}$\n\n**Behelyettesítés:** $l\\mapsto100\\ \\mathrm{m}$, $v\\mapsto10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $\\tau=\\dfrac{100}{10^{8}}=10^{-6}\\ \\mathrm{s}$\n\n$\\tau=\\frac{100}{10^8}=1\\ \\mu$s."
+   },
+   {
+    "id": "refl",
+    "prompt": "Mekkora a reflexiós tényező a forrásnál és a nyitott végen?",
+    "hints": [
+     "Ideális feszültségforrás belső impedanciája nulla, a nyitott vég $Z_2=\\infty$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r_1=-1$, $r_2=+1$",
+       "correct": true
+      },
+      {
+       "text": "$r_1=+1$, $r_2=-1$",
+       "why": "Fordítva: a feszültségforrás rövidzárként, a nyitott vég szakadásként hat."
+      },
+      {
+       "text": "$r_1=0$, $r_2=+1$",
+       "why": "$r_1=0$ akkor lenne, ha a forrás belső ellenállása $Z_0$ lenne."
+      },
+      {
+       "text": "$r_1=-1$, $r_2=0$",
+       "why": "$r_2=0$ illesztett lezárásnál van."
+      }
+     ]
+    },
+    "explain": "$r_1=-1$ (ideális feszültségforrás), $r_2=+1$ (szakadás)."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a feszültség a kábel közepén $t=2\\ \\mu$s-kor?",
+    "hints": [
+     "A közepére a hullám $0{,}5\\ \\mu$s-kor ér ($1$ kV).",
+     "A nyitott végről visszavert $+1$ kV $1{,}5\\ \\mu$s-kor érkezik, a forrásról visszavert $-1$ kV csak $2{,}5\\ \\mu$s-kor."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "kV"
+    },
+    "explain": "**Képlet:** $u_k=U\\cdot(1+r)$\n\n**Behelyettesítés:** $U\\mapsto1\\ \\mathrm{kV}$, $r\\mapsto1$\n\n**Számolva:** $u_k=1\\cdot(1+1)=2\\ \\mathrm{kV}$\n\n$2\\ \\mu$s-kor a beeső és a nyitott végről visszavert hullám van jelen: $1+1=2$ kV.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1,
+       "unit": "kV"
+      },
+      "msg": "A nyitott végről visszavert hullám már $1{,}5\\ \\mu$s-kor visszaért a közepére."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "v": "terjedési sebesség",
+   "c": "fénysebesség",
+   "\\varepsilon_r": "relatív permittivitás",
+   "\\tau": "futási idő",
+   "l": "kábel hossza",
+   "u_k": "feszültség a kábel közepén",
+   "U": "bekapcsolt egyenfeszültség",
+   "r": "reflexiós tényező a nyitott végen"
+  }
+ },
+ {
+  "id": "emt-40-12",
+  "title": "Elágazó vezeték bekapcsolása",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-menetdiagram",
+   "emt-reflexio"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 12. feladat",
+  "statement": "Egy 10 km hosszú, $Z_0=100\\ \\Omega$ hullámellenállású távvezetékre a $t=0$ pillanatban 400 kV egyenfeszültséget kapcsolunk. Adja meg a vezeték áramának időfüggvényét a betáplálástól 6 km távolságban, ha a vezeték terhelése két párhuzamosan kapcsolt, $Z_1=200\\ \\Omega$ hullámellenállású távvezeték!",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Mekkora a reflexiós tényező a csatlakozási pontban?",
+    "hints": [
+     "A hullám a két $200\\ \\Omega$-os vezeték hullámimpedanciáját párhuzamosan látja."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $r=\\dfrac{Z_1/2-Z_0}{Z_1/2+Z_0}$\n\n**Behelyettesítés:** $Z_1\\mapsto200\\ \\mathrm{\\Omega}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{100-100}{100+100}=0$\n\n$200\\parallel200=100\\ \\Omega=Z_0$, ezért $r=0$, nincs visszaverődés."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora az áramhullám?",
+    "hints": [
+     "$I=U/Z_0$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4,
+     "unit": "kA"
+    },
+    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto400\\ \\mathrm{kV}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{400\\cdot10^{3}}{100}=4\\cdot10^{3}\\ \\mathrm{A}$\n\n$I=\\frac{400\\ \\mathrm{kV}}{100\\ \\Omega}=4$ kA."
+   },
+   {
+    "id": "t",
+    "prompt": "Mennyi idő alatt ér a hullám a 6 km-re levő pontba ($x=6\\ \\mathrm{km}=6000\\ \\mathrm{m}$)?",
+    "hints": [
+     "$t=x/c$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 20,
+     "unit": "μs"
+    },
+    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto6000\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{6000}{3\\cdot10^{8}}=20\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{6000}{3\\cdot10^8}=20\\ \\mu$s, tehát $i(6\\ \\mathrm{km},t)=4\\ \\mathrm{kA}\\cdot\\varepsilon(t-20\\ \\mu\\mathrm{s})$."
+   }
+  ],
+  "jelek": {
+   "r": "reflexiós tényező",
+   "Z_1": "leágazó vezetékek hullámimpedanciája",
+   "Z_0": "hullámimpedancia",
+   "I": "áramhullám",
+   "U": "bekapcsolt egyenfeszültség",
+   "t": "terjedési idő",
+   "x": "távolság a betáplálástól",
+   "c": "fénysebesség"
+  }
+ },
+ {
+  "id": "emt-40-13-14",
+  "title": "Hullámimpedancia üresjárási és rövidzárási mérésből",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 13. és 14. feladat",
+  "statement": "Egy távvezetéken üresjáráskor $Z_{sz}=-j25\\ \\Omega$, rövidzáráskor $Z_{rz}=j100\\ \\Omega$ bemeneti impedanciát mértek. Mekkora a hullámimpedancia? (14. feladat: $Z_{sz}=-j30\\ \\Omega$, $Z_{rz}=j30\\ \\Omega$.)",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggés adja a hullámimpedanciát?",
+    "hints": [
+     "$Z_{sz}=\\frac{Z_0}{j\\operatorname{tg}\\beta l}$, $Z_{rz}=jZ_0\\operatorname{tg}\\beta l$. Mi esik ki a szorzatból?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_0=\\sqrt{Z_{sz}Z_{rz}}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0=\\sqrt{Z_{rz}/Z_{sz}}$",
+       "why": "A hányadosból a tangens adódik: $Z_{rz}/Z_{sz}=-\\operatorname{tg}^2\\beta l$."
+      },
+      {
+       "text": "$Z_{be}=\\dfrac{Z_0^2}{Z_2}$",
+       "why": "Ez a negyedhullámú vezeték bemeneti impedanciája."
+      },
+      {
+       "text": "$Z_0=\\sqrt{L'/C'}$",
+       "why": "Ez is a hullámimpedancia, de a vezeték paramétereiből, nem mérésből."
+      }
+     ]
+    },
+    "explain": "A kettő szorzatából a tangens kiesik: $Z_0=\\sqrt{Z_{sz}Z_{rz}}$."
+   },
+   {
+    "id": "z13",
+    "prompt": "13. feladat: mekkora $Z_0$? A mért impedanciák tisztán képzetesek: $Z_{sz}=jX_{sz}$ és $Z_{rz}=jX_{rz}$, itt $X_{sz}=-25\\ \\Omega$ és $X_{rz}=100\\ \\Omega$.",
+    "hints": [
+     "$\\sqrt{(-j25)(j100)}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-25\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{25\\cdot100}=50\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{(-j25)(j100)}=\\sqrt{2500}=50\\ \\Omega$, és $\\operatorname{tg}\\beta l=2$."
+   },
+   {
+    "id": "z14",
+    "prompt": "14. feladat: mekkora $Z_0$? Most $X_{sz}=-30\\ \\Omega$ és $X_{rz}=30\\ \\Omega$.",
+    "hints": [
+     "$\\sqrt{(-j30)(j30)}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-30\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto30\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{30\\cdot30}=30\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{900}=30\\ \\Omega$, és $\\operatorname{tg}\\beta l=1$ (például $l=\\lambda/8$)."
+   }
+  ],
+  "jelek": {
+   "Z_0": "hullámimpedancia",
+   "X_{sz}": "üresjárási bemeneti reaktancia",
+   "X_{rz}": "rövidzárási bemeneti reaktancia"
+  }
+ },
+ {
+  "id": "emt-40-28",
+  "title": "Induktivitás a hullámparaméterekből",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-terjedesi-egyutthato",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 28. feladat",
+  "statement": "Egy távvezeték paraméterei $f=800$ Hz frekvencián: $Z_0=568\\,\\mathrm{e}^{-j7{,}5^\\circ}\\ \\Omega$, $\\gamma=17{,}7\\cdot10^{-3}\\,\\mathrm{e}^{j81{,}2^\\circ}$ 1/km. Számítsa ki a vezeték 1 km hosszú szakaszának induktivitását!",
+  "steps": [
+   {
+    "id": "kulcs",
+    "prompt": "Melyik összefüggés vezet célhoz feltevés nélkül?",
+    "hints": [
+     "Szorozd össze $\\gamma$ és $Z_0$ definícióját."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\gamma Z_0=R'+j\\omega L'$",
+       "correct": true
+      },
+      {
+       "text": "$\\gamma/Z_0=G'+j\\omega C'$",
+       "why": "Ez a keresztirányú admittanciát adja, nem az induktivitást."
+      },
+      {
+       "text": "$Z_0=\\sqrt{L'/C'}$",
+       "why": "Ez csak ideális vezetéken pontos, itt $Z_0$ komplex."
+      },
+      {
+       "text": "$\\beta=\\omega\\sqrt{L'C'}$",
+       "why": "Ez csak ideális vezetékre igaz."
+      }
+     ]
+    },
+    "explain": "$\\gamma Z_0=\\sqrt{(R'+j\\omega L')(G'+j\\omega C')}\\cdot\\sqrt{\\frac{R'+j\\omega L'}{G'+j\\omega C'}}=R'+j\\omega L'$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mekkora $|\\gamma Z_0|$ (1 km-re)?",
+    "hints": [
+     "$17{,}7\\cdot10^{-3}\\cdot568$",
+     "A szög $81{,}2^\\circ-7{,}5^\\circ=73{,}7^\\circ$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 10.05,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|\\gamma Z_0|=|\\gamma|\\,|Z_0|$\n\n**Behelyettesítés:** $|\\gamma|\\mapsto17{,}7\\cdot10^{-3}\\ \\mathrm{1/km}$, $|Z_0|\\mapsto568\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|\\gamma Z_0|=17{,}7\\cdot10^{-3}\\cdot568\\approx10{,}05\\ \\mathrm{\\Omega/km}$\n\n$\\gamma Z_0\\approx10{,}05\\,\\mathrm{e}^{j73{,}7^\\circ}=2{,}82+j9{,}65\\ \\Omega$/km."
+   },
+   {
+    "id": "l",
+    "prompt": "Mekkora az 1 km-es szakasz induktivitása?",
+    "hints": [
+     "$\\omega L'=\\operatorname{Im}(\\gamma Z_0)=9{,}65\\ \\Omega$/km",
+     "$L'=\\frac{9{,}65}{2\\pi\\cdot800}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.92,
+     "unit": "mH",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $L=\\dfrac{X'}{2\\pi f}$\n\n**Behelyettesítés:** $X'\\mapsto9{,}65\\ \\mathrm{\\Omega/km}$, $f\\mapsto800\\ \\mathrm{Hz}$\n\n**Számolva:** $L=\\dfrac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92\\cdot10^{-3}\\ \\mathrm{H}$\n\n$L'=\\frac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92$ mH/km, az 1 km-es szakaszé $L\\approx1{,}9$ mH.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.09,
+       "unit": "mH"
+      },
+      "msg": "Ez a forrás hibás eredménye: $R'=0$ feltevéssel, ráadásul a $\\gamma^2$ valós és képzetes részét felcserélve számolt. Az $R'\\approx2{,}8\\ \\Omega$/km, tehát a feltevés sem igaz."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "|\\gamma Z_0|": "soros impedancia nagysága",
+   "|\\gamma|": "terjedési együttható nagysága",
+   "|Z_0|": "hullámimpedancia nagysága",
+   "L": "szakasz induktivitása",
+   "X'": "hosszegységre eső soros reaktancia",
+   "f": "frekvencia"
+  }
+ },
+ {
+  "id": "emt-40-29",
+  "title": "Hullámimpedancia a terjedési együtthatóból",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-hullamimpedancia",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 29. feladat",
+  "statement": "Mekkora az $f=50$ Hz-en üzemelő távvezeték hullámimpedanciája, ha a terjedési együtthatója $\\gamma=0{,}023\\,\\mathrm{e}^{j85^\\circ}$ 1/km, soros veszteségi ellenállása $R'=0{,}879\\ \\Omega$/m, hosszegységre eső induktivitása $L'=15{,}9$ mH/m? (A „/m” valószínűleg elírás, számoljon km-re vonatkozó értékekkel, ahogy $\\gamma$ is meg van adva.)",
+  "steps": [
+   {
+    "id": "soros",
+    "prompt": "Mekkora a soros impedancia nagysága, $|R'+j\\omega L'|$?",
+    "hints": [
+     "$\\omega L'=2\\pi\\cdot50\\cdot15{,}9\\cdot10^{-3}=4{,}995\\ \\Omega$/km"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.072,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|Z'|=\\sqrt{R'^2+(2\\pi f L')^2}$\n\n**Behelyettesítés:** $R'\\mapsto0{,}879\\ \\mathrm{\\Omega/km}$, $f\\mapsto50\\ \\mathrm{Hz}$, $L'\\mapsto15{,}9\\cdot10^{-3}\\ \\mathrm{H/km}$\n\n**Számolva:** $|Z'|=\\sqrt{0{,}879^2+4{,}995^2}\\approx5{,}072\\ \\mathrm{\\Omega/km}$\n\n$R'+j\\omega L'=0{,}879+j4{,}995=5{,}072\\,\\mathrm{e}^{j80^\\circ}\\ \\Omega$/km."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mekkora $|Z_0|$?",
+    "hints": [
+     "$Z_0=\\frac{R'+j\\omega L'}{\\gamma}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 220.5,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|Z_0|=\\dfrac{|Z'|}{|\\gamma|}$\n\n**Behelyettesítés:** $|Z'|\\mapsto5{,}072\\ \\mathrm{\\Omega/km}$, $|\\gamma|\\mapsto0{,}023\\ \\mathrm{1/km}$\n\n**Számolva:** $|Z_0|=\\dfrac{5{,}072}{0{,}023}\\approx220{,}5\\ \\mathrm{\\Omega}$\n\n$Z_0=\\frac{5{,}072\\,\\mathrm{e}^{j80^\\circ}}{0{,}023\\,\\mathrm{e}^{j85^\\circ}}\\approx220{,}5\\,\\mathrm{e}^{-j5^\\circ}\\ \\Omega$."
+   },
+   {
+    "id": "fazis",
+    "prompt": "Mekkora $Z_0$ fázisszöge (fokban)?",
+    "hints": [
+     "$80^\\circ-85^\\circ$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -5,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi_{Z_0}=\\varphi_{Z'}-\\varphi_\\gamma$\n\n**Behelyettesítés:** $\\varphi_{Z'}\\mapsto80$°, $\\varphi_\\gamma\\mapsto85$°\n\n**Számolva:** $\\varphi_{Z_0}=80-85=-5$\n\n$\\arg Z_0=80^\\circ-85^\\circ=-5^\\circ$."
+   }
+  ],
+  "summary": "Az eredeti feladat $R'$-t és $L'$-t „/m” egységben adja meg. Azzal következetesen $220{,}5$ k$\\Omega$ jönne ki, ami $50$ Hz-es vezetéknél irreális, ezért km-re vonatkozó értékekkel számolunk.",
+  "jelek": {
+   "|Z'|": "soros impedancia nagysága",
+   "R'": "hosszegységre eső ellenállás",
+   "f": "frekvencia",
+   "L'": "hosszegységre eső induktivitás",
+   "|Z_0|": "hullámimpedancia nagysága",
+   "|\\gamma|": "terjedési együttható nagysága",
+   "\\varphi_{Z_0}": "hullámimpedancia szöge",
+   "\\varphi_{Z'}": "soros impedancia szöge",
+   "\\varphi_\\gamma": "terjedési együttható szöge"
+  }
+ },
+ {
+  "id": "emt-40-30",
+  "title": "Ellenállással lezárt légvezeték szélső értékei",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-reflexio"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 30. feladat",
+  "statement": "Egy $Z_0=600\\ \\Omega$ hullámellenállású veszteségmentes légvezeték $Z_2=300\\ \\Omega$ lezárásán a szinuszos feszültség amplitúdója $U_2=120$ V. Számítsa ki a vezeték mentén fellépő legnagyobb és legkisebb feszültségamplitúdót!",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Mekkora a reflexiós tényező?",
+    "hints": [
+     "$r=\\frac{Z_2-Z_0}{Z_2+Z_0}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.3333,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $r=\\dfrac{Z_2-Z_0}{Z_2+Z_0}$\n\n**Behelyettesítés:** $Z_2\\mapsto300\\ \\mathrm{\\Omega}$, $Z_0\\mapsto600\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{300-600}{900}\\approx-0{,}333$\n\n$r=\\frac{300-600}{900}=-\\frac13$."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora az állóhullámarány?",
+    "hints": [
+     "$\\sigma=\\frac{1+|r|}{1-|r|}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\sigma=\\dfrac{1+|r|}{1-|r|}$\n\n**Behelyettesítés:** $|r|\\mapsto0{,}3333$\n\n**Számolva:** $\\sigma=\\dfrac{4/3}{2/3}=2$\n\n$\\sigma=\\frac{4/3}{2/3}=2$."
+   },
+   {
+    "id": "hol",
+    "prompt": "Mi van a lezárásnál?",
+    "hints": [
+     "Valós lezárásnál $r$ előjele dönt."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Feszültségminimum",
+       "correct": true,
+       "why": "$r<0$ ($Z_2<Z_0$), a visszavert hullám ellenfázisú."
+      },
+      {
+       "text": "Feszültségmaximum",
+       "why": "Ez $r>0$, azaz $Z_2>Z_0$ esetén van."
+      },
+      {
+       "text": "Csomópont",
+       "why": "Csomópont csak $|r|=1$ esetén van."
+      },
+      {
+       "text": "Egyik sem",
+       "why": "Valós lezárásnál a lezárásnál mindig szélső érték van."
+      }
+     ]
+    },
+    "explain": "$r<0$, ezért a lezárásnál minimum van: $U_{\\min}=U_2=120$ V."
+   },
+   {
+    "id": "umax",
+    "prompt": "Mekkora $U_{\\max}$?",
+    "hints": [
+     "$U_{\\max}=\\sigma U_{\\min}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 240,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\sigma\\cdot U_2=|U_2^+|\\cdot(1+|r|)$\n\n**Behelyettesítés:** $\\sigma\\mapsto2$, $U_2\\mapsto120\\ \\mathrm{V}$, $|U_2^+|\\mapsto180\\ \\mathrm{V}$, $|r|\\mapsto0{,}3333$\n\n**Számolva:** $U_{\\max}=2\\cdot120=240\\ \\mathrm{V}$\n\n$U_{\\max}=2\\cdot120=240$ V, a lezárástól $\\lambda/4$-re. Ellenőrzés: $|U_2^+|=\\frac{120}{1-1/3}=180$ V, $180\\cdot\\frac43=240$ V.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 120,
+       "unit": "V"
+      },
+      "msg": "A forrás itt hibázott: a lezárásnál nem maximum, hanem minimum van, mert $r<0$."
+     }
+    ]
+   }
+  ],
+  "summary": "A forrás szerint $U_{\\max}=120$ V és $U_{\\min}=60$ V. Ez hibás, mert $r<0$ esetén a lezárásnál minimum van.",
+  "jelek": {
+   "r": "reflexiós tényező",
+   "Z_2": "lezáró ellenállás",
+   "Z_0": "hullámimpedancia",
+   "\\sigma": "állóhullámarány",
+   "|r|": "reflexiós tényező nagysága",
+   "U_{\\max}": "legnagyobb feszültségamplitúdó",
+   "U_2": "lezárás feszültsége",
+   "|U_2^+|": "beeső hullám amplitúdója"
+  }
+ },
+ {
+  "id": "emt-40-35",
+  "title": "Bekapcsolás illesztett vezetéken",
+  "unit": "u06-tavvezetek",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-menetdiagram",
+   "emt-reflexio"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 35. feladat",
+  "statement": "Egy 250 m hosszú, a végén hullámellenállással lezárt, $Z_0=60\\ \\Omega$ hullámellenállású ideális légvezeték bemenetére a $t=0$ pillanatban 120 V egyenfeszültséget kapcsolunk. Adja meg az áram időfüggvényét a bemenettől 50 m távolságra!",
+  "steps": [
+   {
+    "id": "i",
+    "prompt": "Mekkora az áramlépcső?",
+    "hints": [
+     "Illesztett lezárásnál nincs visszaverődés.",
+     "$I=U/Z_0$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto120\\ \\mathrm{V}$, $Z_0\\mapsto60\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{120}{60}=2\\ \\mathrm{A}$\n\n$I=\\frac{120}{60}=2$ A."
+   },
+   {
+    "id": "t",
+    "prompt": "Mikor ér a lépcső az 50 m-re levő pontba?",
+    "hints": [
+     "$t=x/c$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.167,
+     "unit": "μs"
+    },
+    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto50\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{50}{3\\cdot10^{8}}\\approx0{,}167\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{50}{3\\cdot10^8}\\approx0{,}167\\ \\mu$s, tehát $i(50\\ \\mathrm{m},t)=2\\ \\mathrm{A}\\cdot\\varepsilon(t-0{,}167\\ \\mu\\mathrm{s})$."
+   }
+  ],
+  "jelek": {
+   "I": "áramlépcső",
+   "U": "bekapcsolt egyenfeszültség",
+   "Z_0": "hullámimpedancia",
+   "t": "terjedési idő",
+   "x": "távolság a bemenettől",
+   "c": "fénysebesség"
+  }
+ }
+]

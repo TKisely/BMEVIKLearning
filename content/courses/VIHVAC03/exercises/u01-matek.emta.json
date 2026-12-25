@@ -1,0 +1,1411 @@
+[
+ {
+  "id": "emt-m-fok-radian",
+  "title": "Átváltás fok és radián között",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Fok és radián",
+  "statement": "Váltsd át a $75^\\circ$-os szöget radiánba, és a $2{,}5$ rad szöget fokba!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggéssel váltasz fokból radiánba?",
+    "hints": [
+     "A teljes kör $360^\\circ$, ami $2\\pi$ radián."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\alpha[\\text{rad}]=\\alpha[^\\circ]\\cdot\\dfrac{\\pi}{180^\\circ}$",
+       "correct": true
+      },
+      {
+       "text": "$\\alpha[^\\circ]=\\alpha[\\text{rad}]\\cdot\\dfrac{180^\\circ}{\\pi}$",
+       "why": "Ez a visszaváltás, radiánból fokba."
+      },
+      {
+       "text": "$\\omega=2\\pi f$",
+       "why": "Ez a körfrekvencia és a frekvencia kapcsolata, nem szögátváltás."
+      }
+     ]
+    },
+    "explain": "$360^\\circ=2\\pi$, ezért $\\alpha[\\text{rad}]=\\alpha[^\\circ]\\cdot\\pi/180^\\circ$."
+   },
+   {
+    "id": "rad",
+    "prompt": "Mennyi $75^\\circ$ radiánban ($\\alpha_\\mathrm{rad}$)?",
+    "hints": [
+     "Szorozd meg $\\pi/180$-nal."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.309,
+     "unit": "rad"
+    },
+    "explain": "**Képlet:** $\\alpha_\\mathrm{rad}=\\alpha_\\mathrm{fok}\\cdot\\dfrac{\\pi}{180}$\n\n**Behelyettesítés:** $\\alpha_\\mathrm{fok}\\mapsto75$\n\n**Számolva:** $\\alpha_\\mathrm{rad}=75\\cdot\\dfrac{\\pi}{180}\\approx1{,}309$ rad"
+   },
+   {
+    "id": "fok",
+    "prompt": "Mennyi $2{,}5$ rad fokban ($\\alpha_\\mathrm{fok}$)?",
+    "hints": [
+     "Szorozd meg $180/\\pi$-vel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 143.2,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\alpha_\\mathrm{fok}=\\alpha_\\mathrm{rad}\\cdot\\dfrac{180}{\\pi}$\n\n**Behelyettesítés:** $\\alpha_\\mathrm{rad}\\mapsto2{,}5$\n\n**Számolva:** $\\alpha_\\mathrm{fok}=2{,}5\\cdot\\dfrac{180^\\circ}{\\pi}\\approx143{,}2^\\circ$"
+   }
+  ],
+  "summary": "A hullámok fázisa ($\\beta l$, $\\omega t$) mindig radiánban jön ki, ott a számológépet RAD üzemmódba kell állítani.",
+  "jelek": {
+   "\\alpha_\\mathrm{rad}": "szög radiánban",
+   "\\alpha_\\mathrm{fok}": "szög fokban"
+  }
+ },
+ {
+  "id": "emt-m-nagy-szog",
+  "title": "Nagy szög visszavezetése: $\\beta l=10\\pi/3$",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Nagy szögek visszavezetése (távvezeték, 7. fejezet)",
+  "statement": "Egy távvezetékes feladatban $\\beta l=10\\pi/3$. Add meg $\\cos\\beta l$, $\\sin\\beta l$ és $\\operatorname{tg}\\beta l$ értékét!",
+  "jelek": {
+    "\\cos\\beta l": "elektromos hossz koszinusza",
+    "\\sin\\beta l": "elektromos hossz szinusza",
+    "\\operatorname{tg}\\beta l": "elektromos hossz tangense",
+    "\\beta l": "elektromos hossz"
+  },
+  "steps": [
+   {
+    "id": "negyed",
+    "prompt": "Melyik negyedbe esik a szög?",
+    "hints": [
+     "Vond le $2\\pi$ egész többszöröseit.",
+     "$\\frac{10\\pi}{3}=2\\pi+\\frac{4\\pi}{3}$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "III. negyed",
+       "correct": true
+      },
+      {
+       "text": "I. negyed",
+       "why": "Ott lenne a szög, ha $\\pi/3$ maradna a $2\\pi$ levonása után."
+      },
+      {
+       "text": "II. negyed",
+       "why": "A $\\pi/2$ és $\\pi$ közötti szögek esnek ide, a $4\\pi/3$ nagyobb $\\pi$-nél."
+      },
+      {
+       "text": "IV. negyed",
+       "why": "A $3\\pi/2$ és $2\\pi$ közötti szögek esnek ide."
+      }
+     ]
+    },
+    "explain": "$\\frac{10\\pi}{3}=2\\pi+\\frac{4\\pi}{3}$, és $\\frac{4\\pi}3=\\pi+\\frac\\pi3$, ez a III. negyed."
+   },
+   {
+    "id": "cos",
+    "prompt": "Mennyi $\\cos\\beta l$?",
+    "hints": [
+     "A III. negyedben a koszinusz negatív.",
+     "$\\cos\\frac{\\pi}{3}=0{,}5$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\cos\\beta l=\\cos\\left(\\beta l\\cdot\\dfrac{180^{\\circ}}{\\pi}\\right)$ (a számológép fokban számol)\n\n**Behelyettesítés:** $\\beta l\\mapsto10{,}472$ (radiánban, $10\\pi/3$)\n\n**Számolva:** $\\cos600^\\circ=\\cos\\frac{10\\pi}{3}=-\\cos\\frac\\pi3=-0{,}5$."
+   },
+   {
+    "id": "sin",
+    "prompt": "Mennyi $\\sin\\beta l$?",
+    "hints": [
+     "A III. negyedben a szinusz is negatív.",
+     "$\\sin\\frac{\\pi}{3}=0{,}866$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.866,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\sin\\beta l=\\sin\\left(\\beta l\\cdot\\dfrac{180^{\\circ}}{\\pi}\\right)$ (a számológép fokban számol)\n\n**Behelyettesítés:** $\\beta l\\mapsto10{,}472$ (radiánban, $10\\pi/3$)\n\n**Számolva:** $\\sin600^\\circ=\\sin\\frac{10\\pi}{3}=-\\sin\\frac\\pi3=-0{,}866$."
+   },
+   {
+    "id": "tg",
+    "prompt": "Mennyi $\\operatorname{tg}\\beta l$?",
+    "hints": [
+     "A tangens $\\pi$ szerint periodikus.",
+     "A III. negyedben a tangens pozitív."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.732,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\operatorname{tg}\\beta l=\\operatorname{tg}\\left(\\beta l\\cdot\\dfrac{180^{\\circ}}{\\pi}\\right)$ (a számológép fokban számol)\n\n**Behelyettesítés:** $\\beta l\\mapsto10{,}472$ (radiánban, $10\\pi/3$)\n\n**Számolva:** $\\operatorname{tg}600^\\circ=\\operatorname{tg}\\frac{10\\pi}3=\\operatorname{tg}\\frac\\pi3=\\sqrt3\\approx1{,}732$."
+   }
+  ]
+ },
+ {
+  "id": "emt-m-cos75",
+  "title": "$\\cos 75^\\circ$ pontos értéke addíciós tétellel",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-komplex"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Addíciós tételek",
+  "statement": "Számítsd ki $\\cos75^\\circ$ értékét nevezetes szögek segítségével!",
+  "steps": [
+   {
+    "id": "bont",
+    "prompt": "Hogyan bontod fel a szöget?",
+    "hints": [
+     "Keress két nevezetes szöget, amelyek összege $75^\\circ$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$75^\\circ=45^\\circ+30^\\circ$, koszinuszos addíciós tétel",
+       "correct": true
+      },
+      {
+       "text": "$75^\\circ=2\\cdot37{,}5^\\circ$, kétszeres szög képlete",
+       "why": "A $37{,}5^\\circ$ nem nevezetes szög, így nem jutunk pontos értékhez."
+      },
+      {
+       "text": "$\\cos^2\\alpha=\\frac{1+\\cos2\\alpha}{2}$ fokcsökkentés",
+       "why": "Ez a négyzet kifejezésére jó, például a teljesítmény időátlagánál."
+      }
+     ]
+    },
+    "explain": "$\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta$, $\\alpha=45^\\circ$, $\\beta=30^\\circ$."
+   },
+   {
+    "id": "ertek",
+    "prompt": "Mennyi $\\cos75^\\circ$?",
+    "hints": [
+     "$\\cos45^\\circ=\\sin45^\\circ=\\frac{\\sqrt2}2$, $\\cos30^\\circ=\\frac{\\sqrt3}2$, $\\sin30^\\circ=\\frac12$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.2588,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\cos(\\alpha+\\beta)={\\cos\\alpha}\\cdot{\\cos\\beta}-{\\sin\\alpha}\\cdot{\\sin\\beta}$\n\n**Behelyettesítés:** $\\cos\\alpha\\mapsto0{,}7071$, $\\cos\\beta\\mapsto0{,}8660$, $\\sin\\alpha\\mapsto0{,}7071$, $\\sin\\beta\\mapsto0{,}5$\n\n**Számolva:** $\\cos75^\\circ=\\frac{\\sqrt2}{2}\\cdot\\frac{\\sqrt3}{2}-\\frac{\\sqrt2}{2}\\cdot\\frac12=\\frac{\\sqrt6-\\sqrt2}{4}\\approx0{,}2588$\n\nItt $\\alpha=45^\\circ$ és $\\beta=30^\\circ$. Ugyanennyi $\\sin15^\\circ$ is."
+   }
+  ],
+  "jelek": {
+   "\\cos(\\alpha+\\beta)": "összegszög koszinusza",
+   "\\cos\\alpha": "első szög koszinusza",
+   "\\cos\\beta": "második szög koszinusza",
+   "\\sin\\alpha": "első szög szinusza",
+   "\\sin\\beta": "második szög szinusza"
+  }
+ },
+ {
+  "id": "emt-m-hatasos-teljesitmeny",
+  "title": "A hatásos teljesítmény képlete",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-fazor",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Kétszeres szög és fokcsökkentés",
+  "statement": "$u(t)=U\\cos\\omega t$ és $i(t)=I\\cos(\\omega t-\\varphi)$. Mekkora a hatásos teljesítmény, ha $U=10$ V, $I=2$ A (csúcsértékek) és $\\varphi=30^\\circ$?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik képlet adja a $p(t)=u(t)i(t)$ időátlagát?",
+    "hints": [
+     "Alakítsd a szorzatot összeggé, a $2\\omega t$ frekvenciás tag átlaga nulla."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P=\\frac12UI\\cos\\varphi$",
+       "correct": true
+      },
+      {
+       "text": "$P=UI\\cos\\varphi$",
+       "why": "Ez effektív értékekkel igaz. A tárgyban a fazor csúcsértéket tartalmaz."
+      },
+      {
+       "text": "$S=\\frac12\\hat U\\hat I^*$",
+       "why": "Ez a komplex teljesítmény, ennek csak a valós része a hatásos teljesítmény."
+      }
+     ]
+    },
+    "explain": "$p(t)=\\frac{UI}{2}[\\cos\\varphi+\\cos(2\\omega t-\\varphi)]$, a második tag átlaga nulla, így $P=\\frac12UI\\cos\\varphi$."
+   },
+   {
+    "id": "P",
+    "prompt": "Mennyi a hatásos teljesítmény ($P$)?",
+    "hints": [
+     "$\\cos30^\\circ\\approx0{,}866$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.66,
+     "unit": "W"
+    },
+    "explain": "**Képlet:** $P=\\dfrac{1}{2}\\cdot U\\cdot I\\cdot\\cos\\varphi$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $I\\mapsto2\\ \\mathrm{A}$, $\\varphi\\mapsto30^\\circ$\n\n**Számolva:** $P=\\frac12\\cdot10\\cdot2\\cdot0{,}866=8{,}66$ W",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 17.32,
+       "unit": "W"
+      },
+      "msg": "Ez az $\\frac12$ szorzó nélküli érték. Csúcsértékekkel kell a $\\frac12$."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\varphi": "fáziskülönbség",
+   "P": "hatásos teljesítmény",
+   "U": "feszültség csúcsértéke",
+   "I": "áram csúcsértéke",
+   "\\cos\\varphi": "teljesítménytényező"
+  }
+ },
+ {
+  "id": "emt-m-osszevonas",
+  "title": "$a\\cos x+b\\sin x$ összevonása: $-\\cos x+\\sqrt3\\sin x$",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Az $a\\cos x+b\\sin x$ összevonása",
+  "statement": "Írd fel $-\\cos x+\\sqrt3\\sin x$ értékét $C\\cos(x-\\varphi)$ alakban!",
+  "steps": [
+   {
+    "id": "C",
+    "prompt": "Mennyi $C$?",
+    "hints": [
+     "$C=\\sqrt{a^2+b^2}$",
+     "$a=-1$, $b=\\sqrt3$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $C=\\sqrt{a^2+b^2}$\n\n**Behelyettesítés:** $a\\mapsto-1$, $b\\mapsto1{,}732$\n\n**Számolva:** $C=\\sqrt{1+3}=2$\n\nItt $a=-1$ a $\\cos x$, $b=\\sqrt3$ a $\\sin x$ együtthatója."
+   },
+   {
+    "id": "negyed",
+    "prompt": "Melyik negyedbe esik $\\varphi$?",
+    "hints": [
+     "$\\cos\\varphi$ előjele $a$-é, $\\sin\\varphi$ előjele $b$-é."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "II. negyed, mert $\\cos\\varphi<0$ és $\\sin\\varphi>0$",
+       "correct": true
+      },
+      {
+       "text": "IV. negyed, ezt adja az $\\operatorname{arctg}(b/a)$",
+       "why": "A számológép $\\operatorname{arctg}$ függvénye csak $-90^\\circ$ és $90^\\circ$ közötti szöget ad, $a<0$ esetén hibás."
+      },
+      {
+       "text": "I. negyed",
+       "why": "Akkor lenne, ha $a$ és $b$ is pozitív."
+      }
+     ]
+    },
+    "explain": "$\\cos\\varphi=-\\frac12$, $\\sin\\varphi=\\frac{\\sqrt3}2$, tehát II. negyed."
+   },
+   {
+    "id": "phi",
+    "prompt": "Mennyi $\\varphi$ fokban?",
+    "hints": [
+     "$\\operatorname{arctg}(-\\sqrt3)=-60^\\circ$, ehhez $180^\\circ$-ot kell adni."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 120,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi=180^\\circ+\\mathrm{arctg}\\dfrac{b}{a}$ (mert $a<0$, a szög a második negyedben van)\n\n**Behelyettesítés:** $a\\mapsto-1$, $b\\mapsto1{,}732$ (ez $\\sqrt3$)\n\n**Számolva:** $\\varphi=180^\\circ-60^\\circ=120^\\circ$, az eredmény $2\\cos(x-120^\\circ)$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -60,
+       "unit": "°"
+      },
+      "msg": "Ez a számológép $\\operatorname{arctg}$ értéke, $a<0$ miatt még $180^\\circ$-ot hozzá kell adni."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\varphi": "fázisszög",
+   "C": "összevont amplitúdó",
+   "a": "koszinuszos tag együtthatója",
+   "b": "szinuszos tag együtthatója"
+  }
+ },
+ {
+  "id": "emt-m-osszevonas-negyed",
+  "title": "Összevonás a III. negyedben: $-3\\cos x-4\\sin x$",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Mind a négy negyed egy táblázatban",
+  "statement": "Írd fel $-3\\cos x-4\\sin x$ értékét $C\\cos(x-\\varphi)$ alakban!",
+  "steps": [
+   {
+    "id": "C",
+    "prompt": "Mennyi $C$?",
+    "hints": [
+     "$C=\\sqrt{a^2+b^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $C=\\sqrt{a^2+b^2}$\n\n**Behelyettesítés:** $a\\mapsto-3$, $b\\mapsto-4$\n\n**Számolva:** $C=\\sqrt{9+16}=5$"
+   },
+   {
+    "id": "phi",
+    "prompt": "Mennyi $\\varphi$ fokban ($-180^\\circ$ és $180^\\circ$ között)?",
+    "hints": [
+     "$a<0$, $b<0$: III. negyed.",
+     "$\\operatorname{arctg}(4/3)=53{,}13^\\circ$, ebből $180^\\circ$-ot vonunk le."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -126.87,
+     "unit": "°",
+     "alt": [
+      233.13
+     ]
+    },
+    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{b}{a}-180^\\circ$ (mert $a<0$ és $b<0$, a szög a harmadik negyedben van)\n\n**Behelyettesítés:** $a\\mapsto-3$, $b\\mapsto-4$\n\n**Számolva:** $\\varphi=53{,}13^\\circ-180^\\circ=-126{,}87^\\circ$, az eredmény $5\\cos(x+126{,}87^\\circ)$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 53.13,
+       "unit": "°"
+      },
+      "msg": "Ez a számológép $\\operatorname{arctg}(b/a)$ értéke, a III. negyed miatt nem jó."
+     }
+    ]
+   }
+  ],
+  "summary": "Az $\\operatorname{atan2}(b,a)$ függvény (számológépen $\\operatorname{Pol}$) rögtön a helyes negyedet adja.",
+  "jelek": {
+   "\\varphi": "fázisszög",
+   "C": "összevont amplitúdó",
+   "a": "koszinuszos tag együtthatója",
+   "b": "szinuszos tag együtthatója"
+  }
+ },
+ {
+  "id": "emt-m-polar-algebrai",
+  "title": "Exponenciális és algebrai alak közti átváltás",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Átváltás a két alak között",
+  "statement": "a) Írd fel $2\\mathrm{e}^{j120^\\circ}$ algebrai alakját! b) Írd fel $3-j4$ exponenciális alakját!",
+  "steps": [
+   {
+    "id": "re",
+    "prompt": "a) Mennyi $2\\mathrm{e}^{j120^\\circ}$ valós része ($x$)?",
+    "hints": [
+     "$z=|z|(\\cos\\varphi+j\\sin\\varphi)$",
+     "$\\cos120^\\circ=-\\frac12$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $x=r\\cdot\\cos\\varphi$\n\n**Behelyettesítés:** $r\\mapsto2$, $\\varphi\\mapsto120^\\circ$\n\n**Számolva:** $x=2\\cos120^\\circ=-1$"
+   },
+   {
+    "id": "im",
+    "prompt": "a) Mennyi a képzetes része ($y$)?",
+    "hints": [
+     "$\\sin120^\\circ=\\frac{\\sqrt3}{2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.732,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $y=r\\cdot\\sin\\varphi$\n\n**Behelyettesítés:** $r\\mapsto2$, $\\varphi\\mapsto120^\\circ$\n\n**Számolva:** $y=2\\sin120^\\circ=\\sqrt3\\approx1{,}732$\n\nTehát $-1+j1{,}732$."
+   },
+   {
+    "id": "abs",
+    "prompt": "b) Mennyi $|3-j4|$?",
+    "hints": [
+     "$|z|=\\sqrt{a^2+b^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|z|=\\sqrt{a^2+b^2}$\n\n**Behelyettesítés:** $a\\mapsto3$, $b\\mapsto-4$\n\n**Számolva:** $|3-j4|=\\sqrt{9+16}=5$"
+   },
+   {
+    "id": "arg",
+    "prompt": "b) Mennyi a szöge fokban?",
+    "hints": [
+     "Valós rész pozitív, képzetes negatív: IV. negyed, itt az $\\operatorname{arctg}$ helyes."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -53.13,
+     "unit": "°",
+     "alt": [
+      306.87
+     ]
+    },
+    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{b}{a}$ (mert $a>0$, nem kell $180^\\circ$-ot hozzáadni)\n\n**Behelyettesítés:** $a\\mapsto3$, $b\\mapsto-4$\n\n**Számolva:** $\\varphi=\\mathrm{arctg}(-4/3)=-53{,}13^\\circ$, tehát $3-j4=5\\mathrm{e}^{-j53{,}13^\\circ}$."
+   }
+  ],
+  "jelek": {
+   "\\varphi": "szög",
+   "x": "valós rész",
+   "y": "képzetes rész",
+   "r": "abszolút érték",
+   "\\cos\\varphi": "szög koszinusza",
+   "\\sin\\varphi": "szög szinusza",
+   "|z|": "abszolút érték",
+   "a": "valós rész",
+   "b": "képzetes rész"
+  }
+ },
+ {
+  "id": "emt-m-harmadik-negyed",
+  "title": "Komplex szám a III. negyedben: $-0{,}637-j1{,}372$",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Abszolút érték, szög (7. fejezet, 2. gyakorlati feladat)",
+  "statement": "Add meg $z=-0{,}637-j1{,}372$ abszolút értékét és szögét!",
+  "steps": [
+   {
+    "id": "abs",
+    "prompt": "Mennyi $|z|$?",
+    "hints": [
+     "$|z|=\\sqrt{a^2+b^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.513,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|z|=\\sqrt{a^2+b^2}$\n\n**Behelyettesítés:** $a\\mapsto-0{,}637$, $b\\mapsto-1{,}372$\n\n**Számolva:** $|z|=\\sqrt{0{,}637^2+1{,}372^2}=1{,}513$"
+   },
+   {
+    "id": "arg",
+    "prompt": "Mennyi a szöge fokban ($-180^\\circ$ és $180^\\circ$ között)?",
+    "hints": [
+     "Mindkét rész negatív: III. negyed.",
+     "$\\operatorname{arctg}(1{,}372/0{,}637)=65{,}1^\\circ$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -114.9,
+     "unit": "°",
+     "alt": [
+      245.1
+     ]
+    },
+    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{b}{a}-180^\\circ$ (mert $a<0$ és $b<0$, a szög a harmadik negyedben van)\n\n**Behelyettesítés:** $a\\mapsto-0{,}637$, $b\\mapsto-1{,}372$\n\n**Számolva:** $\\varphi=65{,}1^\\circ-180^\\circ=-114{,}9^\\circ$ (ugyanaz, mint $245{,}1^\\circ$).",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 65.1,
+       "unit": "°"
+      },
+      "msg": "Ez negyedhiba: a III. negyedben lévő számhoz nem tartozhat I. negyedbeli szög."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\varphi": "szög",
+   "|z|": "abszolút érték",
+   "a": "valós rész",
+   "b": "képzetes rész"
+  }
+ },
+ {
+  "id": "emt-m-osztas",
+  "title": "Komplex osztás: reflexiós tényező",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Műveletek (7. fejezet)",
+  "statement": "Számítsd ki $\\dfrac{-j50}{100-j50}$ értékét algebrai alakban!",
+  "steps": [
+   {
+    "id": "modszer",
+    "prompt": "Hogyan teszed valóssá a nevezőt?",
+    "hints": [
+     "$zz^*=|z|^2$ valós."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Bővítés a nevező konjugáltjával, $100+j50$-nel",
+       "correct": true
+      },
+      {
+       "text": "Bővítés $j$-vel",
+       "why": "A $j$-vel szorzás csak $90^\\circ$-os forgatás, a nevező nem lesz valós."
+      },
+      {
+       "text": "Bővítés a nevezővel, $100-j50$-nel",
+       "why": "Így a nevező $(100-j50)^2$, ami még mindig komplex."
+      }
+     ]
+    },
+    "explain": "$\\dfrac{-j50(100+j50)}{100^2+50^2}$"
+   },
+   {
+    "id": "re",
+    "prompt": "Mennyi a valós rész ($x$)?",
+    "hints": [
+     "A számláló $-j5000-j^2 2500=2500-j5000$, a nevező $12500$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.2,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $x=\\dfrac{a\\cdot c+b\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $a\\mapsto0$, $b\\mapsto-50$, $c\\mapsto100$, $d\\mapsto-50$\n\n**Számolva:** $x=\\dfrac{0\\cdot100+(-50)(-50)}{100^2+50^2}=\\dfrac{2500}{12500}=0{,}2$\n\nItt a számláló $a+jb=-j50$, a nevező $c+jd=100-j50$, és a nevező konjugáltjával bővítettünk."
+   },
+   {
+    "id": "im",
+    "prompt": "Mennyi a képzetes rész ($y$)?",
+    "hints": [
+     "$-5000/12500$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.4,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $y=\\dfrac{b\\cdot c-a\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $a\\mapsto0$, $b\\mapsto-50$, $c\\mapsto100$, $d\\mapsto-50$\n\n**Számolva:** $y=\\dfrac{-50\\cdot100-0}{12500}=\\dfrac{-5000}{12500}=-0{,}4$\n\nAz eredmény $0{,}2-j0{,}4$."
+   }
+  ],
+  "jelek": {
+   "x": "hányados valós része",
+   "y": "hányados képzetes része",
+   "a": "számláló valós része",
+   "b": "számláló képzetes része",
+   "c": "nevező valós része",
+   "d": "nevező képzetes része"
+  }
+ },
+ {
+  "id": "emt-m-osztas-ketfele",
+  "title": "Osztás kétféleképpen: $\\frac{1+j}{1-j}$",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), A konjugálás szabályai",
+  "statement": "Számítsd ki $\\dfrac{1+j}{1-j}$ értékét!",
+  "steps": [
+   {
+    "id": "polar",
+    "prompt": "Polár alakban $1+j=\\sqrt2\\,\\mathrm{e}^{j45^\\circ}$ és $1-j=\\sqrt2\\,\\mathrm{e}^{-j45^\\circ}$. Mennyi a hányados szöge fokban?",
+    "hints": [
+     "Osztásnál a szögek kivonódnak."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 90,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi=\\varphi_1-\\varphi_2$\n\n**Behelyettesítés:** $\\varphi_1\\mapsto45$, $\\varphi_2\\mapsto-45$\n\n**Számolva:** $\\varphi=45^\\circ-(-45^\\circ)=90^\\circ$\n\nAz abszolút érték $\\sqrt2/\\sqrt2=1$."
+   },
+   {
+    "id": "ered",
+    "prompt": "Mi az eredmény?",
+    "hints": [
+     "$\\mathrm{e}^{j90^\\circ}=?$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$j$",
+       "correct": true
+      },
+      {
+       "text": "$1$",
+       "why": "Ez a hányados abszolút értéke, nem maga a hányados."
+      },
+      {
+       "text": "$-j$",
+       "why": "Ez $\\mathrm{e}^{-j90^\\circ}$, vagyis $1/j$."
+      },
+      {
+       "text": "$-1$",
+       "why": "Ez $\\mathrm{e}^{j180^\\circ}$."
+      }
+     ]
+    },
+    "explain": "Algebrai alakban: $\\frac{(1+j)^2}{(1-j)(1+j)}=\\frac{2j}{2}=j$."
+   }
+  ],
+  "jelek": {
+   "\\varphi": "hányados szöge",
+   "\\varphi_1": "számláló szöge",
+   "\\varphi_2": "nevező szöge"
+  }
+ },
+ {
+  "id": "emt-m-reciprok",
+  "title": "Komplex szám reciproka",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Műveletek (7. fejezet, 2. gyakorlati feladat)",
+  "statement": "Számítsd ki $\\dfrac{1}{-0{,}637-j1{,}372}$ értékét! A nevező abszolút értéke $1{,}513$, szöge $-114{,}9^\\circ$.",
+  "steps": [
+   {
+    "id": "abs",
+    "prompt": "Mennyi a reciprok abszolút értéke ($|w|$)?",
+    "hints": [
+     "$|1/z|=1/|z|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.661,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|w|=\\dfrac{1}{|z|}$\n\n**Behelyettesítés:** $|z|\\mapsto1{,}513$\n\n**Számolva:** $|w|=1/1{,}513=0{,}661$"
+   },
+   {
+    "id": "arg",
+    "prompt": "Mennyi a reciprok szöge fokban ($\\varphi_w$)?",
+    "hints": [
+     "A reciprok szöge az eredeti ellentettje."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 114.9,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi_w=-\\varphi_z$\n\n**Behelyettesítés:** $\\varphi_z\\mapsto-114{,}9$\n\n**Számolva:** $\\varphi_w=-(-114{,}9^\\circ)=114{,}9^\\circ$",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -65.1,
+       "unit": "°"
+      },
+      "msg": "Ez a negyedhiba: a nevező szöge nem $65{,}1^\\circ$, hanem $-114{,}9^\\circ$."
+     }
+    ]
+   },
+   {
+    "id": "re",
+    "prompt": "Mennyi a reciprok valós része ($x$)?",
+    "hints": [
+     "$0{,}661\\cos114{,}9^\\circ$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.278,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $x=|w|\\cdot\\cos\\varphi_w$\n\n**Behelyettesítés:** $|w|\\mapsto0{,}661$, $\\varphi_w\\mapsto114{,}9^\\circ$\n\n**Számolva:** $x=0{,}661\\cos114{,}9^\\circ=-0{,}278$"
+   },
+   {
+    "id": "im",
+    "prompt": "Mennyi a képzetes része ($y$)?",
+    "hints": [
+     "$0{,}661\\sin114{,}9^\\circ$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.6,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $y=|w|\\cdot\\sin\\varphi_w$\n\n**Behelyettesítés:** $|w|\\mapsto0{,}661$, $\\varphi_w\\mapsto114{,}9^\\circ$\n\n**Számolva:** $y=0{,}661\\sin114{,}9^\\circ=0{,}600$\n\nTehát $-0{,}278+j0{,}600$."
+   }
+  ],
+  "jelek": {
+   "|w|": "reciprok abszolút értéke",
+   "|z|": "nevező abszolút értéke",
+   "\\varphi_w": "reciprok szöge",
+   "\\varphi_z": "nevező szöge",
+   "x": "reciprok valós része",
+   "y": "reciprok képzetes része",
+   "\\cos\\varphi_w": "reciprok szögének koszinusza",
+   "\\sin\\varphi_w": "reciprok szögének szinusza"
+  }
+ },
+ {
+  "id": "emt-m-fazor-osszeg",
+  "title": "Két szinuszos feszültség összege fazorokkal",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-fazor",
+   "emt-komplex",
+   "emt-trigonometria"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Komplex amplitúdó (fazor)",
+  "statement": "Add össze az $u_1(t)=3\\cos\\omega t$ és az $u_2(t)=4\\sin\\omega t$ feszültséget (voltban)!",
+  "steps": [
+   {
+    "id": "u2",
+    "prompt": "Mi $u_2$ fazora?",
+    "hints": [
+     "Hozd koszinuszos alakra: $4\\sin\\omega t=4\\cos(\\omega t-90^\\circ)$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\hat U_2=-j4$",
+       "correct": true
+      },
+      {
+       "text": "$\\hat U_2=j4$",
+       "why": "Ez $4\\cos(\\omega t+90^\\circ)=-4\\sin\\omega t$ fazora lenne."
+      },
+      {
+       "text": "$\\hat U_2=4$",
+       "why": "Ez $4\\cos\\omega t$ fazora."
+      }
+     ]
+    },
+    "explain": "$\\hat U_2=4\\mathrm{e}^{-j90^\\circ}=-j4$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mennyi az összeg amplitúdója ($U_m$)?",
+    "hints": [
+     "$\\hat U=3-j4$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_m=\\sqrt{U_\\mathrm{re}^2+U_\\mathrm{im}^2}$\n\n**Behelyettesítés:** $U_\\mathrm{re}\\mapsto3\\ \\mathrm{V}$, $U_\\mathrm{im}\\mapsto-4\\ \\mathrm{V}$\n\n**Számolva:** $U_m=|3-j4|=5$ V\n\nAz összeg fazora $3-j4$, mert a $\\sin\\omega t$ fazora $-j$."
+   },
+   {
+    "id": "phi",
+    "prompt": "Mennyi a fázisszöge fokban?",
+    "hints": [
+     "IV. negyed, az $\\operatorname{arctg}$ itt helyes."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -53.13,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\varphi=\\mathrm{arctg}\\dfrac{U_\\mathrm{im}}{U_\\mathrm{re}}$ (mert $U_\\mathrm{re}>0$, nem kell $180^\\circ$-ot hozzáadni)\n\n**Behelyettesítés:** $U_\\mathrm{re}\\mapsto3\\ \\mathrm{V}$, $U_\\mathrm{im}\\mapsto-4\\ \\mathrm{V}$ (a fazor $3-j4$)\n\n**Számolva:** $\\varphi=-53{,}13^\\circ$, tehát $u(t)=5\\cos(\\omega t-53{,}13^\\circ)$ V."
+   }
+  ],
+  "jelek": {
+   "\\varphi": "fázisszög",
+   "U_m": "összeg amplitúdója",
+   "U_\\mathrm{re}": "fazor valós része",
+   "U_\\mathrm{im}": "fazor képzetes része"
+  }
+ },
+ {
+  "id": "emt-m-atviteli-fv",
+  "title": "Elsőrendű átviteli függvény abszolút értéke és fázisa",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-fazor",
+   "emt-decibel"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Komplex függvények abszolút értéke és fázisa",
+  "statement": "$H(j\\omega)=\\dfrac{1}{1+j\\omega\\tau}$. Mennyi $|H|$ és $\\arg H$ az $\\omega\\tau=1$ pontban?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik a jó kifejezés $|H|$-ra?",
+    "hints": [
+     "Tört abszolút értéke a számláló és a nevező abszolút értékének hányadosa."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|H|=\\dfrac{1}{\\sqrt{1+\\omega^2\\tau^2}}$",
+       "correct": true
+      },
+      {
+       "text": "$|H|=\\dfrac{1}{1+\\omega\\tau}$",
+       "why": "Ez akkor lenne igaz, ha a nevező két tagja valós volna, de $j\\omega\\tau$ képzetes."
+      },
+      {
+       "text": "$\\arg H=-\\operatorname{arctg}\\omega\\tau$",
+       "why": "Ez a fázis, nem az abszolút érték."
+      }
+     ]
+    },
+    "explain": "$|1+j\\omega\\tau|=\\sqrt{1+\\omega^2\\tau^2}$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mennyi $|H|$, ha $\\omega\\tau=1$?",
+    "hints": [
+     "$1/\\sqrt2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.707,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|H|=\\dfrac{1}{\\sqrt{1+(\\omega\\tau)^2}}$\n\n**Behelyettesítés:** $\\omega\\tau\\mapsto1$\n\n**Számolva:** $|H|=1/\\sqrt2\\approx0{,}707$\n\nEz $-3$ dB."
+   },
+   {
+    "id": "arg",
+    "prompt": "Mennyi $\\arg H$ fokban?",
+    "hints": [
+     "$\\arg H=-\\operatorname{arctg}\\omega\\tau$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -45,
+     "unit": "°"
+    },
+    "explain": "**Képlet:** $\\arg H=-\\mathrm{arctg}(\\omega\\tau)$\n\n**Behelyettesítés:** $\\omega\\tau\\mapsto1$\n\n**Számolva:** $\\arg H=-\\mathrm{arctg}\\,1=-45^\\circ$."
+   }
+  ],
+  "jelek": {
+   "\\arg H": "átviteli függvény szöge",
+   "|H|": "átviteli függvény abszolút értéke",
+   "\\omega\\tau": "normált körfrekvencia"
+  }
+ },
+ {
+  "id": "emt-m-bemeneti-impedancia",
+  "title": "Távvezeték bemeneti impedanciája komplex osztással",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Komplex függvények (7. fejezet)",
+  "statement": "$Z_0=50\\ \\Omega$, $Z_2=100\\ \\Omega$, $\\beta l=\\pi/4$. $Z_\\text{be}=Z_0\\dfrac{Z_2+jZ_0\\operatorname{tg}\\beta l}{Z_0+jZ_2\\operatorname{tg}\\beta l}$. Számítsd ki $Z_\\text{be}$-t!",
+  "steps": [
+   {
+    "id": "re",
+    "prompt": "Mennyi $Z_\\text{be}$ valós része ($R_\\mathrm{be}$)?",
+    "hints": [
+     "$\\operatorname{tg}\\beta l=1$, így $50\\cdot\\frac{100+j50}{50+j100}$.",
+     "Bővíts a nevező konjugáltjával: a tört $0{,}8-j0{,}6$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 40,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R_\\mathrm{be}=Z_0\\cdot\\dfrac{a\\cdot c+b\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $a\\mapsto100$, $b\\mapsto50$, $c\\mapsto50$, $d\\mapsto100$\n\n**Számolva:** $R_\\mathrm{be}=50\\cdot\\dfrac{100\\cdot50+50\\cdot100}{50^2+100^2}=50\\cdot0{,}8=40\\ \\mathrm{\\Omega}$\n\n$\\operatorname{tg}\\beta l=1$, így a tört $\\frac{a+jb}{c+jd}=\\frac{100+j50}{50+j100}$. Bővítve: $\\frac{(100+j50)(50-j100)}{12500}=0{,}8-j0{,}6$."
+   },
+   {
+    "id": "im",
+    "prompt": "Mennyi a képzetes része ($X_\\mathrm{be}$)?",
+    "hints": [
+     "$50\\cdot(-0{,}6)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -30,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $X_\\mathrm{be}=Z_0\\cdot\\dfrac{b\\cdot c-a\\cdot d}{c^2+d^2}$\n\n**Behelyettesítés:** $Z_0\\mapsto50\\ \\mathrm{\\Omega}$, $a\\mapsto100$, $b\\mapsto50$, $c\\mapsto50$, $d\\mapsto100$\n\n**Számolva:** $X_\\mathrm{be}=50\\cdot\\dfrac{2500-10000}{12500}=50\\cdot(-0{,}6)=-30\\ \\mathrm{\\Omega}$\n\n$Z_\\text{be}=40-j30\\ \\mathrm{\\Omega}$."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mennyi $|Z_\\text{be}|$?",
+    "hints": [
+     "$\\sqrt{40^2+30^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $|Z_\\mathrm{be}|=\\sqrt{R_\\mathrm{be}^2+X_\\mathrm{be}^2}$\n\n**Behelyettesítés:** $R_\\mathrm{be}\\mapsto40\\ \\mathrm{\\Omega}$, $X_\\mathrm{be}\\mapsto-30\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|Z_\\text{be}|=\\sqrt{40^2+30^2}=50\\ \\mathrm{\\Omega}$\n\nSzöge $-36{,}87^\\circ$ (kapacitív jellegű)."
+   }
+  ],
+  "jelek": {
+   "R_\\mathrm{be}": "bemeneti rezisztencia",
+   "X_\\mathrm{be}": "bemeneti reaktancia",
+   "|Z_\\mathrm{be}|": "bemeneti impedancia abszolút értéke",
+   "Z_0": "hullámimpedancia",
+   "a": "számláló valós része",
+   "b": "számláló képzetes része",
+   "c": "nevező valós része",
+   "d": "nevező képzetes része"
+  }
+ },
+ {
+  "id": "emt-m-ch-komplex",
+  "title": "Hiperbolikus koszinusz komplex argumentummal",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-trigonometria",
+   "emt-komplex"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Hiperbolikus függvények",
+  "statement": "Számítsd ki $\\operatorname{ch}(0{,}5+j\\pi/3)$ értékét! ($\\operatorname{ch}0{,}5=1{,}1276$, $\\operatorname{sh}0{,}5=0{,}5211$)",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik azonosságot használod?",
+    "hints": [
+     "Az addíciós tételekhez hasonló alak."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{ch}(x+jy)=\\operatorname{ch}x\\cos y+j\\operatorname{sh}x\\sin y$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{sh}(x+jy)=\\operatorname{sh}x\\cos y+j\\operatorname{ch}x\\sin y$",
+       "why": "Ez a hiperbolikus szinuszé."
+      },
+      {
+       "text": "$\\operatorname{ch}^2x-\\operatorname{sh}^2x=1$",
+       "why": "Ez a két függvény kapcsolata, komplex argumentum felbontására nem jó."
+      }
+     ]
+    },
+    "explain": "$\\operatorname{ch}(x+jy)=\\operatorname{ch}x\\cos y+j\\operatorname{sh}x\\sin y$"
+   },
+   {
+    "id": "re",
+    "prompt": "Mennyi a valós rész ($x$)?",
+    "hints": [
+     "$1{,}1276\\cdot\\cos(\\pi/3)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.564,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $x=\\operatorname{ch}\\alpha\\cdot{\\cos\\beta}$\n\n**Behelyettesítés:** $\\operatorname{ch}\\alpha\\mapsto1{,}1276$, $\\cos\\beta\\mapsto0{,}5$\n\n**Számolva:** $x=1{,}1276\\cdot0{,}5=0{,}564$\n\nItt $\\alpha=0{,}5$ és $\\beta=\\pi/3$."
+   },
+   {
+    "id": "im",
+    "prompt": "Mennyi a képzetes rész ($y$)?",
+    "hints": [
+     "$0{,}5211\\cdot\\sin(\\pi/3)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.451,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $y=\\operatorname{sh}\\alpha\\cdot{\\sin\\beta}$\n\n**Behelyettesítés:** $\\operatorname{sh}\\alpha\\mapsto0{,}5211$, $\\sin\\beta\\mapsto0{,}866$\n\n**Számolva:** $y=0{,}5211\\cdot0{,}866=0{,}451$"
+   }
+  ],
+  "jelek": {
+   "x": "valós rész",
+   "y": "képzetes rész",
+   "\\operatorname{ch}\\alpha": "valós rész koszinusz hiperbolikusza",
+   "\\operatorname{sh}\\alpha": "valós rész szinusz hiperbolikusza",
+   "\\cos\\beta": "képzetes rész koszinusza",
+   "\\sin\\beta": "képzetes rész szinusza"
+  }
+ },
+ {
+  "id": "emt-m-decibel-neper",
+  "title": "Decibel és neper",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-decibel",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Decibel, Neper",
+  "statement": "a) Hány dB a feszültség felére csökkenése? b) Hány dB 1 Np?",
+  "steps": [
+   {
+    "id": "db",
+    "prompt": "a) Mennyi $20\\lg0{,}5$ ($a_\\mathrm{dB}$)?",
+    "hints": [
+     "Feszültségaránynál $20\\lg$ kell, mert a teljesítmény a négyzettel arányos."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -6.02,
+     "unit": "dB"
+    },
+    "explain": "**Képlet:** $a_\\mathrm{dB}=20\\lg q$\n\n**Behelyettesítés:** $q\\mapsto0{,}5$\n\n**Számolva:** $a_\\mathrm{dB}=20\\lg0{,}5\\approx-6{,}02$ dB\n\nEz a teljesítmény negyedére csökkenése.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -3.01,
+       "unit": "dB"
+      },
+      "msg": "Ez a $10\\lg0{,}5$, teljesítmény felezésére igaz, feszültségnél $20\\lg$ kell."
+     }
+    ]
+   },
+   {
+    "id": "np",
+    "prompt": "b) Hány dB 1 Np?",
+    "hints": [
+     "$1\\ \\text{Np}=20\\lg\\mathrm{e}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.686,
+     "unit": "dB"
+    },
+    "explain": "**Képlet:** $a_\\mathrm{dB}=\\dfrac{20}{\\ln10}\\cdot a_\\mathrm{Np}$\n\n**Behelyettesítés:** $a_\\mathrm{Np}\\mapsto1$\n\n**Számolva:** $a_\\mathrm{dB}=20\\lg\\mathrm{e}\\approx8{,}686$ dB\n\n$\\lg\\mathrm{e}=1/\\ln10$, ezért $20\\lg\\mathrm{e}=20/\\ln10$."
+   }
+  ],
+  "jelek": {
+   "a_\\mathrm{dB}": "csillapítás decibelben",
+   "a_\\mathrm{Np}": "csillapítás neperben",
+   "q": "feszültségarány"
+  }
+ },
+ {
+  "id": "emt-m-vektorszorzat",
+  "title": "Vektoriális szorzat (Lorentz-erő)",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-vektoralgebra",
+   "emt-vektoranalizis"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Vektoriális szorzat (6. fejezet, Lorentz-erő)",
+  "statement": "Számítsd ki a $(4;3;0)\\times(0;0;0{,}012)$ vektoriális szorzatot!",
+  "steps": [
+   {
+    "id": "x",
+    "prompt": "Mennyi az $x$ komponens ($c_x$)?",
+    "hints": [
+     "$a_yb_z-a_zb_y$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.036,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $c_x=a_y\\cdot b_z-a_z\\cdot b_y$\n\n**Behelyettesítés:** $a_y\\mapsto3$, $b_z\\mapsto0{,}012$, $a_z\\mapsto0$, $b_y\\mapsto0$\n\n**Számolva:** $c_x=3\\cdot0{,}012-0\\cdot0=0{,}036$"
+   },
+   {
+    "id": "y",
+    "prompt": "Mennyi az $y$ komponens ($c_y$)?",
+    "hints": [
+     "$a_zb_x-a_xb_z$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.048,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $c_y=a_z\\cdot b_x-a_x\\cdot b_z$\n\n**Behelyettesítés:** $a_z\\mapsto0$, $b_x\\mapsto0$, $a_x\\mapsto4$, $b_z\\mapsto0{,}012$\n\n**Számolva:** $c_y=0\\cdot0-4\\cdot0{,}012=-0{,}048$"
+   },
+   {
+    "id": "z",
+    "prompt": "Mennyi a $z$ komponens ($c_z$)?",
+    "hints": [
+     "$a_xb_y-a_yb_x$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $c_z=a_x\\cdot b_y-a_y\\cdot b_x$\n\n**Behelyettesítés:** $a_x\\mapsto4$, $b_y\\mapsto0$, $a_y\\mapsto3$, $b_x\\mapsto0$\n\n**Számolva:** $c_z=4\\cdot0-3\\cdot0=0$"
+   }
+  ],
+  "jelek": {
+   "c_x": "szorzat x komponense",
+   "c_y": "szorzat y komponense",
+   "c_z": "szorzat z komponense",
+   "a_x": "első vektor x komponense",
+   "a_y": "első vektor y komponense",
+   "a_z": "első vektor z komponense",
+   "b_x": "második vektor x komponense",
+   "b_y": "második vektor y komponense",
+   "b_z": "második vektor z komponense"
+  }
+ },
+ {
+  "id": "emt-m-gradiens-ponttoltes",
+  "title": "A ponttöltés tere a potenciálból",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-vektoranalizis",
+   "emt-koordinatarendszer",
+   "emt-potencial"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Gradiens",
+  "statement": "A ponttöltés potenciálja $\\varphi(r)=\\dfrac{Q}{4\\pi\\varepsilon r}$. Határozd meg $\\mathbf E$-t!",
+  "steps": [
+   {
+    "id": "grad",
+    "prompt": "A potenciál csak $r$-től függ. Melyik gradienstag marad meg gömbi koordinátákban?",
+    "hints": [
+     "$\\mathbf E=-\\operatorname{grad}\\varphi$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{\\partial\\varphi}{\\partial r}\\mathbf e_r$",
+       "correct": true
+      },
+      {
+       "text": "$\\dfrac1r\\dfrac{\\partial\\varphi}{\\partial\\vartheta}\\mathbf e_\\vartheta$",
+       "why": "Ez akkor számítana, ha a potenciál függne a $\\vartheta$ szögtől."
+      },
+      {
+       "text": "$\\dfrac{1}{r\\sin\\vartheta}\\dfrac{\\partial\\varphi}{\\partial\\varphi}\\mathbf e_\\varphi$",
+       "why": "Ez az azimut szerinti tag, itt nulla."
+      }
+     ]
+    },
+    "explain": "$\\operatorname{grad}\\varphi=\\frac{\\mathrm d\\varphi}{\\mathrm dr}\\mathbf e_r=-\\frac{Q}{4\\pi\\varepsilon r^2}\\mathbf e_r$"
+   },
+   {
+    "id": "E",
+    "prompt": "Add meg $\\mathbf E$-t!",
+    "hints": [
+     "Deriváld $1/r$-t, majd vedd az ellentettjét."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf E=\\dfrac{Q}{4\\pi\\varepsilon r^2}\\mathbf e_r$, sugárirányban kifelé. A szintfelületek gömbök, a térerősség merőleges rájuk."
+    },
+    "explain": "$\\mathbf E=-\\operatorname{grad}\\varphi=\\frac{Q}{4\\pi\\varepsilon r^2}\\mathbf e_r$."
+   }
+  ]
+ },
+ {
+  "id": "emt-m-div-rot",
+  "title": "Divergencia és rotáció egyszerű mezőkön",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-vektoranalizis",
+   "emt-potencial"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Divergencia, Rotáció",
+  "statement": "a) Mennyi a $\\mathbf v=x\\,\\mathbf e_x$ mező divergenciája? b) Mennyi a $\\mathbf v=-y\\,\\mathbf e_x+x\\,\\mathbf e_y$ mező rotációjának $z$ komponense?",
+  "steps": [
+   {
+    "id": "div",
+    "prompt": "a) $\\operatorname{div}\\mathbf v=?$",
+    "hints": [
+     "$\\operatorname{div}\\mathbf v=\\frac{\\partial v_x}{\\partial x}+\\frac{\\partial v_y}{\\partial y}+\\frac{\\partial v_z}{\\partial z}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1,
+     "unit": ""
+    },
+    "explain": "$\\frac{\\partial x}{\\partial x}=1$ minden pontban, a mező mindenhol egyenletesen forrásos."
+   },
+   {
+    "id": "rot",
+    "prompt": "b) $(\\operatorname{rot}\\mathbf v)_z=?$",
+    "hints": [
+     "$(\\operatorname{rot}\\mathbf v)_z=\\frac{\\partial v_y}{\\partial x}-\\frac{\\partial v_x}{\\partial y}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": ""
+    },
+    "explain": "$\\frac{\\partial x}{\\partial x}-\\frac{\\partial(-y)}{\\partial y}=2$, a mező mindenhol egyformán örvényes."
+   },
+   {
+    "id": "azon",
+    "prompt": "Melyik azonosság miatt létezik skalárpotenciál örvénymentes térben?",
+    "hints": [
+     "Gondolj a $\\mathbf E=-\\operatorname{grad}\\varphi$ alakra."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{rot}\\operatorname{grad}f=\\mathbf 0$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{div}\\operatorname{rot}\\mathbf v=0$",
+       "why": "Ez a vektorpotenciál létezését és a folytonossági egyenletet adja."
+      },
+      {
+       "text": "$\\operatorname{rot}\\operatorname{rot}\\mathbf v=\\operatorname{grad}\\operatorname{div}\\mathbf v-\\Delta\\mathbf v$",
+       "why": "Ez a hullámegyenlet levezetéséhez kell."
+      }
+     ]
+    },
+    "explain": "Mivel $\\operatorname{rot}\\operatorname{grad}f=\\mathbf 0$, egy örvénymentes mező mindig felírható gradiensként."
+   }
+  ]
+ },
+ {
+  "id": "emt-m-integraltetelek",
+  "title": "A Gauss- és a Stokes-tétel ellenőrzése",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-integraltetel",
+   "emt-vektoranalizis"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Integráltételek",
+  "statement": "a) $\\mathbf v=x\\mathbf e_x+y\\mathbf e_y+z\\mathbf e_z$, $R=2$ sugarú gömb. b) $\\mathbf v=-y\\mathbf e_x+x\\mathbf e_y$, $R=2$ sugarú kör a $z=0$ síkban. Ellenőrizd a tételeket!",
+  "steps": [
+   {
+    "id": "gauss",
+    "prompt": "a) Mennyi a gömbből kilépő fluxus ($\\Phi$)?",
+    "hints": [
+     "$\\operatorname{div}\\mathbf v=3$, a térfogati integrál $3\\cdot\\frac43\\pi R^3$.",
+     "A felületen a mező merőleges és nagysága $R$: $R\\cdot4\\pi R^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100.53,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\Phi=4\\pi R^3$\n\n**Behelyettesítés:** $R\\mapsto2$\n\n**Számolva:** $\\Phi=4\\pi\\cdot8\\approx100{,}53$\n\n$\\operatorname{div}\\mathbf v=3$, a térfogat $\\frac43\\pi R^3$, a szorzatuk $4\\pi R^3$. A felületi integrál is ennyi, a két oldal egyenlő."
+   },
+   {
+    "id": "stokes",
+    "prompt": "b) Mennyi a cirkuláció a körön ($\\Gamma$)?",
+    "hints": [
+     "A mező érintőirányú, nagysága $R$: $R\\cdot2\\pi R$.",
+     "$\\operatorname{rot}\\mathbf v=2\\mathbf e_z$, fluxusa $2\\pi R^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 25.13,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\Gamma=2\\pi R^2$\n\n**Behelyettesítés:** $R\\mapsto2$\n\n**Számolva:** $\\Gamma=8\\pi\\approx25{,}13$\n\n$(\\operatorname{rot}\\mathbf v)_z=2$, a körlap területe $\\pi R^2$, a szorzatuk $2\\pi R^2$. A vonalintegrál is ennyi, a két oldal egyenlő."
+   }
+  ],
+  "jelek": {
+   "\\Phi": "kilépő fluxus",
+   "\\Gamma": "cirkuláció",
+   "R": "sugár"
+  }
+ },
+ {
+  "id": "emt-m-gyok-j",
+  "title": "$\\sqrt j$ és a jól vezető közeg",
+  "unit": "u01-matek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-komplex",
+   "emt-fazor"
+  ],
+  "origin": "EMT gyakorlati tankönyv, 2. fejezet (Matematikai eszköztár), Hatványozás és gyökvonás",
+  "statement": "Mennyi $\\sqrt j$? Ezt a jól vezető közeg terjedési együtthatójánál használjuk.",
+  "steps": [
+   {
+    "id": "arg",
+    "prompt": "Mennyi $j$ szöge fokban?",
+    "hints": [
+     "$j=\\mathrm{e}^{j\\pi/2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 90,
+     "unit": "°"
+    },
+    "explain": "$j=\\mathrm{e}^{j90^\\circ}$."
+   },
+   {
+    "id": "ered",
+    "prompt": "Mennyi $\\sqrt j$?",
+    "hints": [
+     "Gyökvonásnál a szög feleződik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{1+j}{\\sqrt2}$",
+       "correct": true
+      },
+      {
+       "text": "$j$",
+       "why": "Ez $\\sqrt{-1}$."
+      },
+      {
+       "text": "$\\dfrac{1-j}{\\sqrt2}$",
+       "why": "Ez $\\sqrt{-j}$, vagyis $\\mathrm{e}^{-j45^\\circ}$."
+      }
+     ]
+    },
+    "explain": "$\\sqrt j=\\mathrm{e}^{j45^\\circ}=\\frac{1+j}{\\sqrt2}$, ezért jó vezetőben a csillapítás és a fázistényező egyenlő."
+   }
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+---
+import Base from '../../../layouts/Base.astro'
+import StarBtn from '../../../components/StarBtn.astro'
+import { SkillBoard } from '../../../components/Session'
+import { ExerciseStatus } from '../../../components/Widgets'
+import site from '../../../generated/site.json'
+import fs from 'node:fs'
+export function getStaticPaths() {
+  return site.courses.flatMap((c) => c.units.map((u) => ({ params: { code: c.code, unit: u.id }, props: { c, u } })))
+}
+const { c, u } = Astro.props as any
+const exs: any[] = JSON.parse(fs.readFileSync(`public/data/ex/${c.code}/${u.id}.json`, 'utf8'))
+const TIP: Record<string, string> = { vizsgafeladat: 'Régi vizsgafeladatok', 'zh-feladat': 'Régi ZH-feladatok', gyakorlo: 'Gyakorló feladatok', kartya: 'Gyors kérdések', tetel: 'Szóbeli tételek' }
+const groups = Object.keys(TIP).map((k) => [k, exs.filter((e) => e.tipus === k)] as const).filter(([, l]) => l.length)
+const ids = exs.map((e) => e.id)
+---
+<Base title={u.title} wide>
+  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a></div>
+  <div class="side-layout">
+    <nav class="side-nav">
+      {c.units.map((x: any) => <a class={x.id === u.id ? 'on' : ''} href={`/kurzus/${c.code}/${x.id}/`}>{x.title}</a>)}
+    </nav>
+    <div>
+      <div class="title-row"><h1>{u.title}</h1><StarBtn k={`u:${c.code}/${u.id}`} t={u.title} h={`/kurzus/${c.code}/${u.id}/`} s={c.name} /></div>
+      <p class="muted">{u.summary}</p>
+      {u.lessons.length > 0 && (
+        <section class="section card">
+          <h2>Leckék</h2>
+          <ul class="lesson-list">
+            {u.lessons.map((l: any) => <li class="with-star"><a href={`/lecke/${l.id}/`}>📖 {l.title} <span class="muted small">{l.minutes ? `${l.minutes} perc` : ''}</span></a><StarBtn k={`l:${l.id}`} t={l.title} h={`/lecke/${l.id}/`} s={u.title} class="sm" /></li>)}
+          </ul>
+        </section>
+      )}
+      <section class="section card">
+        <h2>Témakörök és gyakorlás</h2>
+        <SkillBoard client:only="react" skills={u.skills} course={c.code} unit={u.id} />
+      </section>
+      <section class="section ex-groups">
+        <h2>Az összes feladat</h2>
+        {groups.map(([k, l]) => (
+          <details open={k !== 'kartya'}>
+            <summary>{TIP[k]} ({l.length})</summary>
+            <ul class="ex-list">
+              {l.map((e: any) => <li class="with-star"><a data-ex={e.id} href={`/feladat/?id=${e.id}`}>{e.title}{e.ev && <span class="muted small"> · {e.ev}</span>}</a><StarBtn k={`f:${e.id}`} t={e.title} h={`/feladat/?id=${e.id}`} s={u.title} class="sm" /></li>)}
+            </ul>
+          </details>
+        ))}
+      </section>
+      <ExerciseStatus client:only="react" ids={ids} />
+    </div>
+  </div>
+</Base>

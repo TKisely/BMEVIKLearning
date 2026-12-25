@@ -1,0 +1,4023 @@
+[
+ {
+  "id": "emt-tetel-01",
+  "title": "1. tétel: Az elektrodinamika globális leírása",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-maxwell"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 1. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse az elektrodinamika globális mennyiségekkel történő leírását. Térjen ki a görbék és felületek irányításának kérdésére, az alapmennyiségekre, valamint azok mérési elvére. Adja meg a Maxwell-egyenletek globális alakját, és értelmezze azt.",
+  "steps": [
+   {
+    "id": "mennyisegek",
+    "prompt": "Sorold fel a globális mennyiségeket, és mondd meg, hogyan tartozik össze a görbe körüljárása és a felület normálisa.",
+    "hints": [
+     "Gondolj arra, mit mér a voltmérő, az ampermérő és a fluxusmérő.",
+     "Öt mennyiség: két fluxus, feszültség, áram, töltés."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Feszültség $U$, áram $I$, töltés $Q$, elektromos fluxus $\\Psi_e = \\int \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A}$, mágneses fluxus $\\Phi = \\int \\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A}$.\n- A zárt görbe körüljárását és a kifeszített felület normálisát a jobbkéz-szabály (jobbcsavar-szabály) köti össze."
+    },
+    "explain": "A globális leírás integrált mennyiségekkel dolgozik, a mezők pontbeli értéke helyett."
+   },
+   {
+    "id": "faraday",
+    "prompt": "Melyik a Faraday-féle indukciótörvény globális alakja?",
+    "hints": [
+     "Az indukciótörvény az elektromos tér cirkulációját köti a mágneses fluxus változásához."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\oint_L \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r} = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_L \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{r} = I + \\frac{\\mathrm{d}\\Psi_e}{\\mathrm{d}t}$",
+       "why": "Ez a gerjesztési törvény (Ampère és Maxwell), a mágneses tér örvényeit adja."
+      },
+      {
+       "text": "$\\oint_A \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A} = Q_{\\text{belül}}$",
+       "why": "Ez az elektromos Gauss-törvény."
+      },
+      {
+       "text": "$\\oint_A \\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A} = 0$",
+       "why": "Ez a mágneses Gauss-törvény, a mágneses fluxus forrásmentessége."
+      }
+     ]
+    },
+    "explain": "Faraday: $\\oint_L \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r} = -\\mathrm{d}\\Phi/\\mathrm{d}t$, a változó mágneses fluxus örvényes elektromos teret kelt."
+   },
+   {
+    "id": "negy",
+    "prompt": "Írd fel mind a négy Maxwell-egyenletet globális alakban, a nevükkel együtt.",
+    "hints": [
+     "Két egyenlet zárt görbére (cirkuláció), kettő zárt felületre (fluxus) vonatkozik."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "1. $\\oint_L \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{r} = I + \\frac{\\mathrm{d}\\Psi_e}{\\mathrm{d}t}$ (gerjesztési törvény)\n2. $\\oint_L \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r} = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$ (Faraday-féle indukciótörvény)\n3. $\\oint_A \\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A} = 0$ (mágneses Gauss-törvény)\n4. $\\oint_A \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A} = Q_{\\text{belül}}$ (elektromos Gauss-törvény)"
+    },
+    "explain": "Két cirkulációs és két fluxusos egyenlet."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-02",
+  "title": "2. tétel: Vektoranalitikai leírás, Maxwell-egyenletek",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-maxwell",
+   "emt-vektoranalizis",
+   "emt-integraltetel"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 2. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektrodinamika vektoranalitikai leírását. Foglalja össze a vonatkozó matematikai apparátust: skalár- és vektormezők, vonal menti és felületi integrálás, differenciáloperátorok, integráltételek, a vektoranalízis alaptétele (felbontási tétel). Írja fel és értelmezze a Maxwell-egyenletek integrális és differenciális alakját.",
+  "steps": [
+   {
+    "id": "operatorok",
+    "prompt": "Mit képez a gradiens, a divergencia és a rotáció (miből mit), és mi a szemléletes jelentésük?",
+    "hints": [
+     "Gondolj a $\\nabla$ szorzási módjaira: skalárral, skalárisan, vektoriálisan."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- $\\operatorname{grad}\\Phi = \\nabla\\Phi$: skalármezőből vektormező, a legnagyobb növekedés iránya.\n- $\\operatorname{div}\\mathbf{V} = \\nabla\\cdot\\mathbf{V}$: vektormezőből skalármező, forrássűrűség.\n- $\\operatorname{rot}\\mathbf{V} = \\nabla\\times\\mathbf{V}$: vektormezőből vektormező, örvénysűrűség.\n- $\\Delta\\Phi = \\operatorname{div}(\\operatorname{grad}\\Phi)$ a Laplace-operátor."
+    },
+    "explain": "Három operátor, három szorzási mód a nablával."
+   },
+   {
+    "id": "gauss-o",
+    "prompt": "Melyik a Gauss-Osztrogradszkij-tétel?",
+    "hints": [
+     "Zárt felületi fluxus és térfogati forrás kapcsolata."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\oint_A \\mathbf{V}\\cdot\\mathrm{d}\\mathbf{A} = \\int_V \\operatorname{div}\\mathbf{V}\\,\\mathrm{d}V$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_L \\mathbf{V}\\cdot\\mathrm{d}\\mathbf{r} = \\int_A \\operatorname{rot}\\mathbf{V}\\cdot\\mathrm{d}\\mathbf{A}$",
+       "why": "Ez a Stokes-tétel, a cirkulációt köti az örvénysűrűség fluxusához."
+      },
+      {
+       "text": "$\\mathbf{V} = -\\nabla\\Phi + \\nabla\\times\\mathbf{A}$",
+       "why": "Ez a Helmholtz-féle felbontási tétel."
+      },
+      {
+       "text": "$\\oint_A \\mathbf{J}\\cdot\\mathrm{d}\\mathbf{A} = -\\frac{\\mathrm{d}Q_{\\text{belül}}}{\\mathrm{d}t}$",
+       "why": "Ez a folytonossági egyenlet integrális alakja, nem matematikai tétel."
+      }
+     ]
+    },
+    "explain": "Gauss-Osztrogradszkij: a zárt felületen kilépő fluxus egyenlő a térfogatbeli források összegével."
+   },
+   {
+    "id": "helmholtz",
+    "prompt": "Mondd ki a Helmholtz-féle felbontási tételt.",
+    "hints": [
+     "Két részre bontunk: egy örvénymentes és egy forrásmentes részre."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Bármely kellően sima, a végtelenben lecsengő $\\mathbf{V}$ vektormező egyértelműen felbontható egy örvénymentes ($\\nabla\\times\\mathbf{V}_1 = \\mathbf{0}$) és egy forrásmentes ($\\nabla\\cdot\\mathbf{V}_2 = 0$) mező összegére: $\\mathbf{V} = -\\nabla\\Phi + \\nabla\\times\\mathbf{A}$."
+    },
+    "explain": "A vektoranalízis alaptétele: a forrásai és örvényei meghatározzák a mezőt."
+   },
+   {
+    "id": "maxwell",
+    "prompt": "Írd fel a Maxwell-egyenleteket differenciális és integrális alakban, és értelmezd őket egy-egy mondatban.",
+    "hints": [
+     "A rotációs egyenletekből a Stokes-tétellel, a divergenciásakból a Gauss-Osztrogradszkij-tétellel kapod az integrális alakot."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial \\mathbf{D}}{\\partial t} \\iff \\oint_L \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{r} = I + \\int_A \\frac{\\partial \\mathbf{D}}{\\partial t}\\cdot\\mathrm{d}\\mathbf{A}$$\n$$\\nabla\\times\\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t} \\iff \\oint_L \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r} = -\\int_A \\frac{\\partial \\mathbf{B}}{\\partial t}\\cdot\\mathrm{d}\\mathbf{A}$$\n$$\\nabla\\cdot\\mathbf{B} = 0 \\iff \\oint_A \\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A} = 0, \\qquad \\nabla\\cdot\\mathbf{D} = \\rho \\iff \\oint_A \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A} = Q_{\\text{belül}}$$\n- I.: a mágneses tér örvényeit a vezetési és az eltolási áram kelti.\n- II.: a változó mágneses tér örvényes elektromos teret indukál.\n- III.: a mágneses indukció forrásmentes (nincs mágneses monopólus).\n- IV.: az elektromos eltolás forrásai a szabad töltések."
+    },
+    "explain": "Nyugvó görbékre és felületekre a két alak egyenértékű."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-03",
+  "title": "3. tétel: Konstitúciós egyenletek, a közegek osztályozása",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-anyagjellemzok"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 3. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a konstitúciós egyenleteket, és osztályozza ezek alapján a közegeket.",
+  "steps": [
+   {
+    "id": "altalanos",
+    "prompt": "Melyik összefüggés érvényes minden közegben (definíció, nem anyagi modell)?",
+    "hints": [
+     "Melyik alakban nincs anyagjellemző?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{D} = \\varepsilon\\mathbf{E}$",
+       "why": "Csak lineáris, izotrop, memóriamentes közegben igaz."
+      },
+      {
+       "text": "$\\mathbf{B} = \\mu\\mathbf{H}$",
+       "why": "Csak lineáris, izotrop mágneses közegben igaz, ferromágnesnél csak munkaponti közelítés."
+      },
+      {
+       "text": "$\\mathbf{J} = \\sigma\\mathbf{E}$",
+       "why": "Ez a differenciális Ohm-törvény beiktatott tér nélkül, lineáris vezetőre."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$ és $\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M})$ definíciók, az $\\varepsilon\\mathbf{E}$, $\\mu\\mathbf{H}$ alak már anyagi modell."
+   },
+   {
+    "id": "egyenletek",
+    "prompt": "Írd fel a három konstitúciós egyenletet.",
+    "hints": [
+     "D és E, B és H, J és E kapcsolata."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P} = \\varepsilon\\mathbf{E}, \\quad \\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = \\mu\\mathbf{H}, \\quad \\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$$\nAz utolsó alakok lineáris, izotrop közegre érvényesek, $\\mathbf{E}_b$ a beiktatott térerősség."
+    },
+    "explain": "A konstitúciós egyenletek írják le az anyag válaszát a térre."
+   },
+   {
+    "id": "osztalyozas",
+    "prompt": "Milyen szempontok szerint osztályozzuk a közegeket? Mondj mindegyikre egy példát vagy feltételt.",
+    "hints": [
+     "Öt párt keress: térerősség, irány, hely, idő, frekvencia szerint."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- **Lineáris vagy nemlineáris:** $\\varepsilon, \\mu, \\sigma$ független a térerősségtől (nemlineáris pl. a ferromágnes hiszterézissel).\n- **Izotrop vagy anizotrop:** skalár vagy tenzor anyagjellemző (anizotrop pl. a kristály).\n- **Homogén vagy inhomogén:** az anyagjellemzők helytől függetlenek vagy sem.\n- **Időinvariáns vagy időben változó.**\n- **Nem diszperzív vagy diszperzív (memóriás):** az anyagjellemző függ a frekvenciától, pl. $\\varepsilon(\\omega)$."
+    },
+    "explain": "Öt szempont: linearitás, izotrópia, homogenitás, időinvariancia, diszperzió."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-04",
+  "title": "4. tétel: Töltésmegmaradás, folytonossági egyenlet",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-maxwell"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 4. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Fogalmazza meg a töltésmegmaradás elvét (folytonossági egyenlet) többféle matematikai alakban. Milyen kapcsolatban áll ez a Maxwell-egyenletekkel?",
+  "steps": [
+   {
+    "id": "diff",
+    "prompt": "Melyik a folytonossági egyenlet differenciális alakja?",
+    "hints": [
+     "A kifolyó áramsűrűség és a töltés időbeli változása együtt nulla."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t} = 0$",
+       "correct": true
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{J} = 0$",
+       "why": "Ez csak stacionárius áramlásra igaz, ott a töltéssűrűség időben állandó."
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{D} = \\rho$",
+       "why": "Ez az elektromos Gauss-törvény."
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{B} = 0$",
+       "why": "Ez a mágneses Gauss-törvény."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot\\mathbf{J} + \\partial\\rho/\\partial t = 0$: a töltés nem keletkezik és nem tűnik el."
+   },
+   {
+    "id": "integralis",
+    "prompt": "Írd fel az integrális alakot, és mondd meg a fizikai jelentését.",
+    "hints": [
+     "Integráld a differenciális alakot térfogatra, és használd a Gauss-Osztrogradszkij-tételt."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\oint_A \\mathbf{J}\\cdot\\mathrm{d}\\mathbf{A} = -\\frac{\\mathrm{d}Q_{\\text{belül}}}{\\mathrm{d}t} = -\\frac{\\mathrm{d}}{\\mathrm{d}t}\\int_V \\rho\\,\\mathrm{d}V$$\nA zárt felületen kifolyó áram egyenlő a bezárt töltés csökkenési ütemével."
+    },
+    "explain": "A differenciális alakból a Gauss-Osztrogradszkij-tétellel."
+   },
+   {
+    "id": "maxwellbol",
+    "prompt": "Vezesd le a folytonossági egyenletet a Maxwell-egyenletekből.",
+    "hints": [
+     "Vedd az I. Maxwell-egyenlet divergenciáját.",
+     "Egy rotáció divergenciája azonosan nulla."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Az I. egyenlet divergenciáját véve, mivel $\\nabla\\cdot(\\nabla\\times\\mathbf{H}) \\equiv 0$:\n$$0 = \\nabla\\cdot\\mathbf{J} + \\frac{\\partial}{\\partial t}(\\nabla\\cdot\\mathbf{D}) = \\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t}$$\n(a IV. egyenlet szerint $\\nabla\\cdot\\mathbf{D} = \\rho$). Maxwell az eltolási áram bevezetésével tette a gerjesztési törvényt összhangba a töltésmegmaradással."
+    },
+    "explain": "A folytonossági egyenlet az I. és a IV. Maxwell-egyenlet következménye."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-05",
+  "title": "5. tétel: Energiasűrűség, Poynting-vektor, energiamérleg",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-energia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 5. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektromágneses térben az energiasűrűségre és az energiaáramlásra vonatkozó általános összefüggéseket. Írja fel az energiamérleget, és definiálja a Poynting-vektort.",
+  "steps": [
+   {
+    "id": "poynting",
+    "prompt": "Melyik a (pillanatnyi) Poynting-vektor?",
+    "hints": [
+     "Az energiaáram-sűrűség iránya merőleges E-re és H-ra is."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{S}_{\\text{átl}} = \\frac{1}{2}\\mathrm{Re}\\{\\mathbf{E}\\times\\mathbf{H}^*\\}$",
+       "why": "Ez az időátlag szinuszos állandósult állapotban, csúcsérték-fazorokkal."
+      },
+      {
+       "text": "$w = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} + \\frac{1}{2}\\mathbf{H}\\cdot\\mathbf{B}$",
+       "why": "Ez az energiasűrűség, mértékegysége J/m³."
+      },
+      {
+       "text": "$p_J = \\frac{J^2}{\\sigma}$",
+       "why": "Ez a Joule-veszteség teljesítménysűrűsége."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$, mértékegysége W/m², iránya az energiaáramlás iránya."
+   },
+   {
+    "id": "w",
+    "prompt": "Írd fel az elektromágneses energiasűrűséget, és mondd meg, milyen közegre érvényes ez az alak.",
+    "hints": [
+     "Elektromos és mágneses rész összege."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$w = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} + \\frac{1}{2}\\mathbf{H}\\cdot\\mathbf{B} = \\frac{1}{2}\\varepsilon E^2 + \\frac{1}{2}\\mu H^2 \\quad [\\mathrm{J/m^3}]$$ Lineáris, időinvariáns, nem diszperzív közegre. Általánosan a mérlegben $\\mathbf{E}\\cdot\\partial_t\\mathbf{D} + \\mathbf{H}\\cdot\\partial_t\\mathbf{B}$ áll."
+    },
+    "explain": "Elektromos és mágneses energiasűrűség összege."
+   },
+   {
+    "id": "merleg",
+    "prompt": "Írd fel a Poynting-tételt differenciális és integrális alakban, beiktatott térrel, és értelmezd.",
+    "hints": [
+     "Indulj a $-\\partial w/\\partial t = \\nabla\\cdot\\mathbf{S} + \\mathbf{J}\\cdot\\mathbf{E}$ alakból.",
+     "Helyettesítsd $\\mathbf{E}$-t a $\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$ összefüggésből."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$-\\frac{\\partial w}{\\partial t} = \\nabla\\cdot\\mathbf{S} + \\frac{J^2}{\\sigma} - \\mathbf{J}\\cdot\\mathbf{E}_b$$\n$$-\\frac{\\mathrm{d}}{\\mathrm{d}t}\\int_V w\\,\\mathrm{d}V = \\oint_A (\\mathbf{E}\\times\\mathbf{H})\\cdot\\mathrm{d}\\mathbf{A} + \\int_V \\frac{J^2}{\\sigma}\\,\\mathrm{d}V - \\int_V \\mathbf{J}\\cdot\\mathbf{E}_b\\,\\mathrm{d}V$$\n(itt $\\mathbf{J}\\cdot\\mathbf{E} = J^2/\\sigma - \\mathbf{J}\\cdot\\mathbf{E}_b$). A tárolt energia csökkenése egyenlő a felületen kiáramló teljesítmény és a Joule-veszteség összegével, csökkentve a beiktatott források által betáplált teljesítménnyel."
+    },
+    "explain": "Energiamérleg: tárolás, kiáramlás, veszteség, betáplálás."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-06",
+  "title": "6. tétel: Folytonossági feltételek közeghatáron",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-hatarfeltetel"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 6. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektromágneses vektormezők közeghatáron teljesülő folytonossági feltételeit. Hogyan változnak a térjellemzők a határon, ha ott felületi töltéssűrűség, illetve felületi áram van jelen? Mondjon ezekre gyakorlati példát.",
+  "steps": [
+   {
+    "id": "ugrik",
+    "prompt": "Melyik komponens ugrik, ha a határon $\\sigma_s$ felületi töltéssűrűség van?",
+    "hints": [
+     "Melyik Maxwell-egyenletben szerepel a töltés?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$D_n$: $D_{2n} - D_{1n} = \\sigma_s$",
+       "correct": true
+      },
+      {
+       "text": "$E_t$",
+       "why": "Az elektromos térerősség tangenciális komponense mindig folytonos (II. Maxwell-egyenlet)."
+      },
+      {
+       "text": "$B_n$",
+       "why": "A mágneses indukció normális komponense mindig folytonos (III. Maxwell-egyenlet)."
+      },
+      {
+       "text": "$H_t$",
+       "why": "Ez felületi áram ($\\mathbf{K}$) esetén ugrik, nem felületi töltésnél."
+      }
+     ]
+    },
+    "explain": "A IV. egyenletből: $\\mathbf{n}_{12}\\cdot(\\mathbf{D}_2 - \\mathbf{D}_1) = \\sigma_s$."
+   },
+   {
+    "id": "negy",
+    "prompt": "Írd fel mind a négy határfeltételt ($\\mathbf{n}_{12}$ normálissal), és mondd meg, melyik Maxwell-egyenletből jön.",
+    "hints": [
+     "Rotációs egyenletből tangenciális, divergenciásból normális feltétel jön."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "1. $\\mathbf{n}_{12}\\times(\\mathbf{E}_2 - \\mathbf{E}_1) = \\mathbf{0}$, $E_{1t} = E_{2t}$ mindig (II.)\n2. $\\mathbf{n}_{12}\\times(\\mathbf{H}_2 - \\mathbf{H}_1) = \\mathbf{K}$, felületi áram nélkül $H_{1t} = H_{2t}$ (I.)\n3. $\\mathbf{n}_{12}\\cdot(\\mathbf{B}_2 - \\mathbf{B}_1) = 0$, $B_{1n} = B_{2n}$ mindig (III.)\n4. $\\mathbf{n}_{12}\\cdot(\\mathbf{D}_2 - \\mathbf{D}_1) = \\sigma_s$ (IV.)"
+    },
+    "explain": "Két tangenciális és két normális feltétel."
+   },
+   {
+    "id": "pelda",
+    "prompt": "Mondj gyakorlati példát a felületi töltésre és a felületi áramra.",
+    "hints": [
+     "Fémelektróda és ideális vezető."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Töltött fémelektróda felületén $\\sigma_s$ ül, a fém belsejében $D = 0$, így kívül $D_n = \\sigma_s$.\n- Ideális vezető felületén változó térben $\\mathbf{K}$ felületi áram folyik, belül $\\mathbf{H} = \\mathbf{0}$, így $\\mathbf{n}\\times\\mathbf{H} = \\mathbf{K}$. Véges vezetőképességnél a skin-hatás $\\delta$ vastag rétegben folyó áramot ad, ott $H_t$ folytonos."
+    },
+    "explain": "Vezető felületén mindkét ugrás megjelenik."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-07",
+  "title": "7. tétel: Beiktatott mezők",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-beiktatott",
+   "emt-energia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 7. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a beiktatott mezők szerepét a nem elektromágneses eredetű töltésmozgató hatás leírásában, és illusztrálja példákkal.",
+  "steps": [
+   {
+    "id": "fogalom",
+    "prompt": "Mi a beiktatott térerősség ($\\mathbf{E}_b$), és hol különbözik nullától?",
+    "hints": [
+     "Térerősség dimenziójú, de nem elektromágneses eredetű."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A nem elektromágneses eredetű (kémiai, termikus, mechanikai, fény általi) töltésmozgató hatást egy fiktív, egységnyi töltésre ható erőként, térerősség dimenziójú mennyiségként vesszük figyelembe. Csak a forrás (generátor) belsejében nem nulla."
+    },
+    "explain": "Generátorok, telepek modellje a térelméletben."
+   },
+   {
+    "id": "ohm",
+    "prompt": "Hogyan módosul a differenciális Ohm-törvény beiktatott térrel?",
+    "hints": [
+     "A beiktatott tér ugyanúgy hajtja a töltéseket, mint az elektromos tér."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{J} = \\sigma\\mathbf{E}$",
+       "why": "Ez beiktatott tér nélküli vezetőre igaz."
+      },
+      {
+       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
+       "why": "Ez az eltolásvektor definíciója, nem áramsűrűség."
+      },
+      {
+       "text": "$\\mathbf{E} = -\\nabla\\Phi$",
+       "why": "Ez a skalárpotenciál bevezetése örvénymentes térben."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$."
+   },
+   {
+    "id": "u0",
+    "prompt": "Mekkora a forrásfeszültség, és mekkora a beiktatott tér által betáplált teljesítménysűrűség?",
+    "hints": [
+     "Üresjárásban nem folyik áram, tehát $\\mathbf{E} + \\mathbf{E}_b = \\mathbf{0}$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Üresjárásban $\\mathbf{J} = \\mathbf{0}$, így a generátorban $\\mathbf{E} = -\\mathbf{E}_b$, és $U_0 = \\int_{-}^{+}\\mathbf{E}_b\\cdot\\mathrm{d}\\mathbf{r}$ (a generátoron belül, a negatív kapocstól a pozitív felé).\n- Betáplált teljesítménysűrűség: $p_b = +\\mathbf{J}\\cdot\\mathbf{E}_b$. Generátorban $\\mathbf{J}\\parallel\\mathbf{E}_b$, így pozitív. Töltődő akkumulátornál $\\mathbf{J}$ és $\\mathbf{E}_b$ ellentétes, $p_b < 0$, a forrás energiát vesz fel."
+    },
+    "explain": "A Poynting-tételben ez $-\\mathbf{J}\\cdot\\mathbf{E}_b$-ként a veszteségek oldalán áll."
+   },
+   {
+    "id": "peldak",
+    "prompt": "Mondj példákat beiktatott térre.",
+    "hints": [
+     "Kémiai, termikus, fény, mechanikai eredet."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Galvánelem, akkumulátor (kémiai), termoelem, Seebeck-hatás (termikus), fotoelem, napelem (fény), Van de Graaff-generátor (mechanikai töltésszállítás). Mozgó vezetőben a $\\mathbf{v}\\times\\mathbf{B}$ tag is beiktatott térként kezelhető (mozgási indukció)."
+    },
+    "explain": "Minden nem elektromágneses töltésmozgatás ide tartozik."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-08",
+  "title": "8. tétel: Az elektrodinamika felosztása",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-modell",
+   "emt-maxwell"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 8. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektrodinamika felosztását ~~a dimenzióanalízis segítségével, térjen ki a szinuszos időbeli változás speciális esetére~~. Mondjon példákat az egyes területek tipikus alkalmazására.\n\nAz áthúzott rész a 2022/23. őszi tételsorban nem követelmény.",
+  "steps": [
+   {
+    "id": "osztalyok",
+    "prompt": "Sorold fel a tartományokat a feltételükkel együtt.",
+    "hints": [
+     "Négy szint: semmi sem változik, áram folyik, lassan változik, hullámok."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- **Statikus:** $\\partial/\\partial t = 0$, $\\mathbf{J} = \\mathbf{0}$, az elektromos és a mágneses tér szétválik (elektrosztatika, magnetosztatika).\n- **Stacionárius:** $\\partial/\\partial t = 0$, $\\mathbf{J} \\ne \\mathbf{0}$ (egyenáram): áramlási tér és az áramok mágneses tere.\n- **Kvázistacionárius:** lassan változó tér, a rendszer mérete $\\ll \\lambda$. Mágneses esetben az eltolási áram elhanyagolható, az indukció nem. Elektromos esetben az indukált feszültség hanyagolható el.\n- **Gyorsan változó (teljes elektrodinamika):** a méret összemérhető a hullámhosszal, hullámjelenségek."
+    },
+    "explain": "Az időbeli változás gyorsasága és a méret és hullámhossz aránya dönt."
+   },
+   {
+    "id": "trafo",
+    "prompt": "Melyik tartományba tartozik a transzformátor és a villamos gép?",
+    "hints": [
+     "A működéshez indukció kell, de a méret jóval kisebb a hullámhossznál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mágneses kvázistacionárius tér",
+       "correct": true
+      },
+      {
+       "text": "Elektrosztatika",
+       "why": "Ide a kondenzátorok, szigetelések, elektrosztatikus festés tartozik."
+      },
+      {
+       "text": "Stacionárius tér",
+       "why": "Ide a földelések, ellenállások, egyenáramú elektromágnesek tartoznak."
+      },
+      {
+       "text": "Gyorsan változó tér",
+       "why": "Ide a távvezetékek, antennák, mikrohullámú eszközök tartoznak."
+      }
+     ]
+    },
+    "explain": "Transzformátor, villamos gép, örvényáramú fék, indukciós hevítés: mágneses kvázistacionárius."
+   },
+   {
+    "id": "peldak",
+    "prompt": "Mondj alkalmazást mindegyik tartományra.",
+    "hints": [
+     "Minden tartományhoz egy-két eszköz elég."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Elektrosztatika: kondenzátor, szigetelés méretezése, festés, porleválasztás. Magnetosztatika: mágneses rögzítő, érzékelő. Stacionárius: földelés, ellenállás, egyenáramú elektromágnes. Kvázistacionárius: transzformátor, villamos gép, indukciós hevítés, áramkiszorítás. Gyorsan változó: távvezeték, antenna, mikrohullámú eszköz, rádiós terjedés."
+    },
+    "explain": "Az alkalmazás jól mutatja, melyik közelítés elég."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-10",
+  "title": "10. tétel: Az elektrosztatika egyenletei és energiája",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-gauss",
+   "emt-hatarfeltetel",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 10. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Írja fel és értelmezze az elektrosztatika Maxwell-egyenleteit differenciális alakban, valamint a vonatkozó konstitúciós egyenleteket és folytonossági feltételeket. Hogyan számítható ki az elektromos tér energiája?",
+  "steps": [
+   {
+    "id": "alapegy",
+    "prompt": "Melyik az elektrosztatika két alapegyenlete?",
+    "hints": [
+     "Sztatikában $\\partial/\\partial t = 0$ és $\\mathbf{J} = \\mathbf{0}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$, $\\operatorname{div}\\mathbf{D} = \\rho$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf{H} = \\mathbf{J}$, $\\operatorname{div}\\mathbf{B} = 0$",
+       "why": "Ez a stacionárius áramok mágneses terének két egyenlete."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf{J} = 0$, $\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$",
+       "why": "Ez a stacionárius áramlási tér két egyenlete."
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf{E} = -\\frac{\\partial \\mathbf{B}}{\\partial t}$, $\\operatorname{div}\\mathbf{D} = \\rho$",
+       "why": "Ez időben változó térre igaz, sztatikában a jobb oldal nulla."
+      }
+     ]
+    },
+    "explain": "Örvénymentesség és Gauss-törvény: $\\nabla\\times\\mathbf{E} = \\mathbf{0}$, $\\nabla\\cdot\\mathbf{D} = \\rho$."
+   },
+   {
+    "id": "konst-hatar",
+    "prompt": "Írd fel a konstitúciós egyenletet és a két folytonossági feltételt.",
+    "hints": [
+     "Egy tangenciális és egy normális feltétel kell."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf{D} = \\varepsilon\\mathbf{E}$. Határon: $E_{1t} = E_{2t}$, $D_{2n} - D_{1n} = \\sigma_s$."
+    },
+    "explain": "A II. és a IV. Maxwell-egyenletből."
+   },
+   {
+    "id": "energia",
+    "prompt": "Hogyan számítható az elektrosztatikus tér energiája?",
+    "hints": [
+     "Az energiasűrűség térfogati integrálja."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W_e = \\frac{1}{2}\\int_V \\mathbf{E}\\cdot\\mathbf{D}\\,\\mathrm{d}V$",
+       "correct": true
+      },
+      {
+       "text": "$W_m = \\frac{1}{2}\\int_V \\mathbf{H}\\cdot\\mathbf{B}\\,\\mathrm{d}V$",
+       "why": "Ez a mágneses tér energiája."
+      },
+      {
+       "text": "$P = \\int_V \\frac{J^2}{\\sigma}\\,\\mathrm{d}V$",
+       "why": "Ez a Joule-veszteség teljesítménye, nem energia."
+      },
+      {
+       "text": "$W = \\frac{1}{2}LI^2$",
+       "why": "Ez egy tekercs mágneses energiája."
+      }
+     ]
+    },
+    "explain": "$W_e = \\frac{1}{2}\\int_V \\varepsilon E^2\\,\\mathrm{d}V$, elektródarendszerre $\\frac{1}{2}\\sum Q_i\\Phi_i$, kondenzátorra $\\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$."
+   },
+   {
+    "id": "elektroda",
+    "prompt": "Hogyan írható fel az energia elektródarendszerre és kondenzátorra, és mire kell figyelni ponttöltéseknél?",
+    "hints": [
+     "Töltés szorozva potenciállal, fele."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Lineáris közegben, térfogati töltés nélkül, $\\Phi(\\infty) = 0$ mellett $W_e = \\frac{1}{2}\\sum_i Q_i\\Phi_i$. Kondenzátorra $W_e = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C}$. Ponttöltéseknél $\\Phi_i$ csak a többi töltés potenciálja lehet, a saját energia végtelen."
+    },
+    "explain": "Az energia a töltésekkel és potenciálokkal is kifejezhető."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-11",
+  "title": "11. tétel: Dielektromos polarizáció",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-dielektromos-polarizacio",
+   "emt-anyagjellemzok"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 11. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutassa be a dielektromos polarizáció egyszerűsített anyagszerkezeti modelljét, az elektromos térerősség és az eltolás vektorának kapcsolatát, valamint a dielektromos állandó bevezetését.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Írd le az anyagszerkezeti modellt és a polarizációs vektort.",
+    "hints": [
+     "Kétféle polarizáció: elmozdulás és beállás."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Dielektrikumban csak kötött töltések vannak. Külső tér hatására a pozitív és negatív töltésközéppontok elmozdulnak (deformációs polarizáció), vagy a meglévő dipólusok beállnak a tér irányába (orientációs polarizáció).\n$\\mathbf{P} = \\lim_{\\Delta V\\to 0}\\frac{\\sum\\mathbf{p}_i}{\\Delta V}$ $[\\mathrm{C/m^2}]$, a térfogategységre eső dipólusnyomaték."
+    },
+    "explain": "A polarizáció a kötött töltések rendeződése."
+   },
+   {
+    "id": "d",
+    "prompt": "Mi az elektromos eltolás vektorának definíciója?",
+    "hints": [
+     "A vákuumbeli részhez hozzáadjuk a polarizációt."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M})$",
+       "why": "Ez a mágneses megfelelője, a B, H, M kapcsolata."
+      },
+      {
+       "text": "$\\mathbf{P} = \\chi_e\\varepsilon_0\\mathbf{E}$",
+       "why": "Ez a lineáris, izotrop közeg polarizációja, nem D definíciója."
+      },
+      {
+       "text": "$\\rho_p = -\\nabla\\cdot\\mathbf{P}$",
+       "why": "Ez a kötött (polarizációs) töltéssűrűség."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$."
+   },
+   {
+    "id": "eps",
+    "prompt": "Hogyan jutunk el $\\varepsilon_r$-ig, és miért kell egyáltalán $\\mathbf{D}$?",
+    "hints": [
+     "Helyettesítsd $\\mathbf{P}$-t a $\\mathbf{D}$ definíciójába."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Lineáris, izotrop közegben $\\mathbf{P} = \\chi_e\\varepsilon_0\\mathbf{E}$, így $\\mathbf{D} = \\varepsilon_0(1 + \\chi_e)\\mathbf{E} = \\varepsilon_0\\varepsilon_r\\mathbf{E} = \\varepsilon\\mathbf{E}$, ahol $\\varepsilon_r = 1 + \\chi_e$.\nA polarizáció kötött töltést hoz létre: $\\rho_p = -\\nabla\\cdot\\mathbf{P}$, a felületen $\\sigma_p = \\mathbf{n}\\cdot\\mathbf{P}$. Így $\\nabla\\cdot(\\varepsilon_0\\mathbf{E} + \\mathbf{P}) = \\rho$, vagyis $\\mathbf{D}$ forrásai csak a szabad, ismert töltések."
+    },
+    "explain": "A D bevezetésével a kötött töltéseket nem kell ismerni."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-12",
+  "title": "12. tétel: Elektrosztatikai skalárpotenciál",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-potencial",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 12. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektrosztatikai skalárpotenciál fogalmát, bevezetésének módját, valamint kapcsolatát a feszültséggel és a térerősséggel. Hogyan fejezhető ki az elektromos tér energiája a potenciállal?",
+  "steps": [
+   {
+    "id": "bevezetes",
+    "prompt": "Hogyan vezetjük be az elektrosztatikai skalárpotenciált?",
+    "hints": [
+     "Örvénymentes mező gradiensként írható."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{E} = -\\nabla\\Phi$, mert $\\nabla\\times\\mathbf{E} = \\mathbf{0}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$, mert $\\nabla\\cdot\\mathbf{B} = 0$",
+       "why": "Ez a mágneses vektorpotenciál bevezetése."
+      },
+      {
+       "text": "$\\mathbf{H} = -\\nabla\\Phi_m$ árammentes térben",
+       "why": "Ez a mágneses skalárpotenciál."
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
+       "why": "Ez a Poisson-egyenlet, a potenciálra vonatkozó egyenlet, nem a bevezetése."
+      }
+     ]
+    },
+    "explain": "Az örvénymentességből: $\\mathbf{E} = -\\nabla\\Phi$."
+   },
+   {
+    "id": "feszultseg",
+    "prompt": "Hogyan kapcsolódik a potenciál a feszültséghez, és mi a referenciapont szerepe?",
+    "hints": [
+     "Integráld $-\\nabla\\Phi$-t A-tól B-ig."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$U_{AB} = \\int_A^B \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r} = \\Phi(A) - \\Phi(B)$, az útvonaltól független. A potenciál egy referenciaponthoz viszonyított feszültség. Véges töltéseloszlásnál a referencia a végtelen, $\\Phi(\\infty) = 0$."
+    },
+    "explain": "A feszültség potenciálkülönbség."
+   },
+   {
+    "id": "energia",
+    "prompt": "Fejezd ki az elektromos tér energiáját a potenciállal.",
+    "hints": [
+     "Töltéssűrűség szorozva potenciállal, fele, térfogatra és felületre."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$W_e = \\frac{1}{2}\\int_V \\rho\\Phi\\,\\mathrm{d}V + \\frac{1}{2}\\int_A \\sigma_s\\Phi\\,\\mathrm{d}A$ (lineáris közeg, $\\Phi(\\infty) = 0$). Elektródarendszerre $W_e = \\frac{1}{2}\\sum_k Q_k\\Phi_k$."
+    },
+    "explain": "Ugyanaz az energia, mint a $\\frac{1}{2}\\int \\mathbf{E}\\cdot\\mathbf{D}$ alak."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-13",
+  "title": "13. tétel: Egyszerű töltéselrendezések tere",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-ponttoltes",
+   "emt-vonaltoltes",
+   "emt-feluleti-toltes"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 13. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutassa be néhány egyszerű töltéselrendezés (ponttöltés, egyenes vonaltöltés, töltött síkfelület, dipólus) sztatikus elektromos terét és potenciálterét! Milyen módszerrel lehet, illetve célszerű ezeket számolni?",
+  "steps": [
+   {
+    "id": "modszer",
+    "prompt": "Milyen módszerrel számolunk?",
+    "hints": [
+     "Van-e olyan zárt felület, amelyen D állandó?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Szimmetrikus elrendezésnél a Gauss-törvénnyel, egyébként szuperpozícióval vagy Coulomb-integrállal."
+    },
+    "explain": "Szimmetria esetén a Gauss-törvény a leggyorsabb."
+   },
+   {
+    "id": "pont",
+    "prompt": "Mekkora a $Q$ ponttöltés térerőssége $r$ távolságban?",
+    "hints": [
+     "Gauss-felület: $4\\pi r^2$ felületű gömb."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$E = \\frac{Q}{4\\pi\\varepsilon r^2}$",
+       "correct": true
+      },
+      {
+       "text": "$E = \\frac{q}{2\\pi\\varepsilon r}$",
+       "why": "Ez az egyenes vonaltöltés tere."
+      },
+      {
+       "text": "$E = \\frac{\\sigma_s}{2\\varepsilon}$",
+       "why": "Ez a végtelen töltött sík tere."
+      },
+      {
+       "text": "$\\Phi = \\frac{Q}{4\\pi\\varepsilon r}$",
+       "why": "Ez a ponttöltés potenciálja, nem a térerőssége."
+      }
+     ]
+    },
+    "explain": "$D \\cdot 4\\pi r^2 = Q$, így $E = Q/(4\\pi\\varepsilon r^2)$."
+   },
+   {
+    "id": "vonal",
+    "prompt": "Melyik az egyenes vonaltöltés potenciálja?",
+    "hints": [
+     "Integráld a $q/(2\\pi\\varepsilon r)$ teret.",
+     "Logaritmus jön ki, a végtelen nem lehet referencia."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Phi = \\frac{q}{2\\pi\\varepsilon}\\ln\\frac{r_0}{r}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Phi = \\frac{Q}{4\\pi\\varepsilon r}$",
+       "why": "Ez a ponttöltés potenciálja, ott a végtelen lehet a referencia."
+      },
+      {
+       "text": "$\\Phi = -\\frac{\\sigma_s}{2\\varepsilon}|z| + C$",
+       "why": "Ez a töltött sík potenciálja."
+      },
+      {
+       "text": "$\\Phi = \\frac{p\\cos\\theta}{4\\pi\\varepsilon r^2}$",
+       "why": "Ez a dipólus potenciálja távol a dipólustól."
+      }
+     ]
+    },
+    "explain": "$\\Phi = \\frac{q}{2\\pi\\varepsilon}\\ln\\frac{r_0}{r}$, $r_0$ a referenciatávolság."
+   },
+   {
+    "id": "sik-dipolus",
+    "prompt": "Írd fel a töltött sík és a dipólus terét.",
+    "hints": [
+     "A sík tere nem függ a távolságtól.",
+     "A dipólus potenciálja $1/r^2$, tere $1/r^3$ szerint csökken."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Sík: $\\mathbf{E} = \\frac{\\sigma_s}{2\\varepsilon}\\,\\mathrm{sgn}(z)\\,\\mathbf{e}_z$, állandó nagyság, a két oldalon ellentétes irány, $\\Phi = -\\frac{\\sigma_s}{2\\varepsilon}|z| + C$.\n- Dipólus ($p = Qd$, $r \\gg d$): $\\Phi = \\frac{p\\cos\\theta}{4\\pi\\varepsilon r^2}$, $\\mathbf{E} = \\frac{p}{4\\pi\\varepsilon r^3}(2\\cos\\theta\\,\\mathbf{e}_r + \\sin\\theta\\,\\mathbf{e}_\\theta)$."
+    },
+    "explain": "Sík: állandó tér. Dipólus: gyorsan lecsengő tér."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-14",
+  "title": "14. tétel: Poisson-egyenlet és általános megoldása",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-potencial"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 14. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Írja fel és értelmezze az elektrosztatika Poisson-egyenletét, és adja meg a homogén közegben érvényes, általános megoldását! Miért körülményes ennek a formulának a használata a gyakorlati esetek nagy részében?",
+  "steps": [
+   {
+    "id": "poisson",
+    "prompt": "Melyik az elektrosztatika Poisson-egyenlete homogén közegben?",
+    "hints": [
+     "Írd be $\\mathbf{E} = -\\nabla\\Phi$-t a $\\nabla\\cdot(\\varepsilon\\mathbf{E}) = \\rho$ egyenletbe."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\Phi = -\\frac{\\rho}{\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\Phi = \\nabla\\cdot\\mathbf{E}_b$",
+       "why": "Ez a stacionárius áramlási tér Poisson-egyenlete homogén vezetőben."
+      },
+      {
+       "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
+       "why": "Ez a mágneses vektorpotenciál egyenlete."
+      },
+      {
+       "text": "$\\Delta\\mathbf{E} - \\gamma^2\\mathbf{E} = \\mathbf{0}$",
+       "why": "Ez a Helmholtz-egyenlet szinuszos hullámokra."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot(-\\varepsilon\\nabla\\Phi) = \\rho$, homogén közegben $\\Delta\\Phi = -\\rho/\\varepsilon$. Töltésmentes helyen $\\Delta\\Phi = 0$ (Laplace)."
+   },
+   {
+    "id": "megoldas",
+    "prompt": "Add meg az általános megoldást korlátlan homogén térben.",
+    "hints": [
+     "A ponttöltés potenciáljának szuperpozíciója."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\Phi(\\mathbf{r}) = \\frac{1}{4\\pi\\varepsilon}\\int_V \\frac{\\rho(\\mathbf{r}')}{|\\mathbf{r} - \\mathbf{r}'|}\\,\\mathrm{d}V'$$ (Coulomb-integrál, véges töltéseloszlás, $\\Phi(\\infty) = 0$)."
+    },
+    "explain": "Ponttöltések potenciáljainak összege integrál alakban."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért körülményes a gyakorlatban?",
+    "hints": [
+     "Mit ismerünk tipikusan: a töltést vagy az elektróda feszültségét?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "1. $\\rho$ ritkán ismert előre, többnyire az elektródák potenciálja adott.\n2. A vezetők felületi töltése maga is a megoldástól függ.\n3. Bonyolult geometriánál az integrál zárt alakban nem számítható."
+    },
+    "explain": "Ezért peremérték-feladatként oldjuk meg."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-15",
+  "title": "15. tétel: Az elektrosztatika peremérték-feladata",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-peremertek",
+   "emt-potencial"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 15. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Fogalmazza meg az elektrosztatika peremérték-feladatát.",
+  "steps": [
+   {
+    "id": "feladat",
+    "prompt": "Fogalmazd meg a peremérték-feladatot.",
+    "hints": [
+     "Egyenlet a belsejében, feltétel a peremen."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Keressük azt a $\\Phi(\\mathbf{r})$ potenciált a $V$ tartományban, amely a belsejében kielégíti a Poisson-egyenletet, $\\nabla\\cdot(\\varepsilon\\nabla\\Phi) = -\\rho$ (homogén közegben $\\Delta\\Phi = -\\rho/\\varepsilon$), a közeghatárokon a folytonossági feltételeket, a peremen pedig az előírt peremfeltételeket."
+    },
+    "explain": "Differenciálegyenlet és peremfeltételek együtt."
+   },
+   {
+    "id": "neumann",
+    "prompt": "Mit ír elő a Neumann-peremfeltétel?",
+    "hints": [
+     "$\\partial\\Phi/\\partial n = -E_n$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A potenciál normális deriváltját a peremen: $\\partial\\Phi/\\partial n = g$",
+       "correct": true
+      },
+      {
+       "text": "A potenciál értékét a peremen: $\\Phi = f$",
+       "why": "Ez a Dirichlet-peremfeltétel."
+      },
+      {
+       "text": "A perem egyes részein az értéket, más részein a deriváltat",
+       "why": "Ez a vegyes peremfeltétel."
+      },
+      {
+       "text": "Az elektróda ekvipotenciális, potenciálja vagy össztöltése adott",
+       "why": "Ez az elektródafeltétel."
+      }
+     ]
+    },
+    "explain": "Neumann: $\\partial\\Phi/\\partial n$ adott, ez a térerősség normális komponensének ellentettje."
+   },
+   {
+    "id": "egyertelmuseg",
+    "prompt": "Mondd ki az egyértelműségi tételt.",
+    "hints": [
+     "Legfeljebb egy megoldás."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Adott $\\rho$ és $\\varepsilon$ mellett a feladatnak legfeljebb egy megoldása van, ha a peremen $\\Phi$ vagy $\\partial\\Phi/\\partial n$ elő van írva. Neumann esetén egy additív konstans erejéig, és ott a Gauss-törvénnyel összhangban álló kompatibilitási feltétel is kell."
+    },
+    "explain": "Ez teszi lehetővé a tükrözést és a helyettesítő töltéseket."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-16",
+  "title": "16. tétel: Helyettesítő töltések, tükrözés",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-tukrozes",
+   "emt-peremertek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 16. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a helyettesítő töltések módszerét és a töltéstükrözés elvét. Hogyan épül ez a módszer a peremérték-feladat egyértelmű megoldhatóságára?",
+  "steps": [
+   {
+    "id": "elv",
+    "prompt": "Mi a helyettesítő töltések módszerének elve?",
+    "hints": [
+     "Hová kerülnek a fiktív töltések?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A vezető felületet eltávolítjuk, és a vizsgált tartományon kívül elhelyezett fiktív (helyettesítő, tükör) töltésekkel pótoljuk úgy, hogy a peremfeltétel teljesüljön."
+    },
+    "explain": "A fiktív töltések mindig a vizsgált tartományon kívül vannak."
+   },
+   {
+    "id": "sik",
+    "prompt": "Földelt fémsík felett $h$ magasságban $Q$ ponttöltés van. Mivel helyettesítjük a síkot?",
+    "hints": [
+     "A $z = 0$ síkban $\\Phi = 0$ kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-Q$ tükörtöltéssel $-h$ mélységben",
+       "correct": true
+      },
+      {
+       "text": "$+Q$ tükörforrással a sík túloldalán",
+       "why": "Azonos előjelű tükörforrás az áramlási térben kell, szigetelő határnál (talajfelszín)."
+      },
+      {
+       "text": "Három tükörtöltéssel",
+       "why": "Ez a 90°-os földelt sarok esete: $-Q$, $-Q$ és az átellenes pontban $+Q$."
+      }
+     ]
+    },
+    "explain": "A $-Q$ tükörtöltés a $z = 0$ síkban pontosan $\\Phi = 0$-t ad."
+   },
+   {
+    "id": "egyertelmuseg",
+    "prompt": "Miért adja a módszer a helyes teret?",
+    "hints": [
+     "Az egyértelműségi tételre kell hivatkozni."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A helyettesítő töltések a tartományon kívül vannak, így belül a Poisson-egyenlet nem változik, és a peremfeltétel is teljesül. Az egyértelműségi tétel miatt ez az egyetlen megoldás, tehát a tartományban azonos az eredeti elrendezés terével."
+    },
+    "explain": "Ugyanaz az egyenlet és ugyanaz a peremfeltétel, tehát ugyanaz a megoldás."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-17",
+  "title": "17. tétel: Vezetők elektrosztatikus térben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-vezeto-elektrosztatika",
+   "emt-hatarfeltetel"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 17. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a vezető anyagok viselkedését elektrosztatikus térben, valamint a vezető-szigetelő határon érvényes folytonossági feltételeket.",
+  "steps": [
+   {
+    "id": "tulajdonsagok",
+    "prompt": "Mit tudunk a vezetőről elektrosztatikus egyensúlyban?",
+    "hints": [
+     "Négy állítás: tér, töltés, töltés helye, potenciál."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "1. Belsejében $\\mathbf{E} = \\mathbf{0}$.\n2. Belsejében nincs tértöltés, $\\rho = 0$.\n3. A töltés a felületen ül (üreges vezetőnél, ha az üregben töltés van, a belső felületen is).\n4. Az egész vezető ekvipotenciális, $\\Phi = $ állandó."
+    },
+    "explain": "A szabad töltések addig mozognak, amíg a belső tér meg nem szűnik."
+   },
+   {
+    "id": "hatar",
+    "prompt": "Melyik feltétel érvényes a vezető felületén (a szigetelő felőli oldalon)?",
+    "hints": [
+     "A vezetőben nincs tér, így a térerősség csak merőleges lehet a felületre."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$E_t = 0$, $D_n = \\sigma_s$",
+       "correct": true
+      },
+      {
+       "text": "$E_{1t} = E_{2t}$, $D_{2n} - D_{1n} = \\sigma_s$",
+       "why": "Ez két szigetelő közötti határ általános feltétele."
+      },
+      {
+       "text": "$J_{1n} = J_{2n}$, $J_{1t}/\\sigma_1 = J_{2t}/\\sigma_2$",
+       "why": "Ez a stacionárius áramlási tér határfeltétele."
+      }
+     ]
+    },
+    "explain": "$E_t = 0$ és $D_n = \\sigma_s$, így $E_n = \\sigma_s/\\varepsilon$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-18",
+  "title": "18. tétel: Elektróda, elektródarendszer energiája, földelés",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-vezeto-elektrosztatika",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 18. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Definiálja az elektróda fogalmát. Hogyan fejezhető ki az elektródarendszer energiája? Mit jelent a „földelés” az elektrosztatika tárgykörében?",
+  "steps": [
+   {
+    "id": "elektroda",
+    "prompt": "Mi az elektróda?",
+    "hints": [
+     "Ekvipotenciális test, potenciál vagy töltés adott."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Jó vezetőből álló, ekvipotenciális felületű test, amelynek a potenciálja vagy (lebegő elektródánál) a töltése adott. Elektrosztatikus teret hoz létre a környező szigetelőben."
+    },
+    "explain": "Az elektróda a peremfeltételt adja."
+   },
+   {
+    "id": "energia",
+    "prompt": "Mennyi $N$ elektróda energiája?",
+    "hints": [
+     "Töltés szorozva potenciállal, összegezve, fele."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W_e = \\frac{1}{2}\\sum_{k=1}^N Q_k\\Phi_k$",
+       "correct": true
+      },
+      {
+       "text": "$W_m = \\frac{1}{2}\\sum_i\\sum_k L_{ik}I_iI_k$",
+       "why": "Ez a tekercsrendszer mágneses energiája."
+      },
+      {
+       "text": "$W_m = \\frac{1}{2}\\int_V \\mathbf{H}\\cdot\\mathbf{B}\\,\\mathrm{d}V$",
+       "why": "Ez a mágneses tér energiája."
+      }
+     ]
+    },
+    "explain": "$W_e = \\frac{1}{2}\\sum Q_k\\Phi_k$, lineáris közegben, térfogati töltés nélkül, nullpont a végtelen vagy a föld."
+   },
+   {
+    "id": "foldeles",
+    "prompt": "Mit jelent a földelés elektrosztatikában?",
+    "hints": [
+     "Melyik potenciál lesz rögzített?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Az elektródát összekötjük a végtelennek tekintett, nulla potenciálú vezető környezettel (a Földdel). A földelt elektróda potenciálja $\\Phi = 0$."
+    },
+    "explain": "A föld a potenciál nullpontja."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-19",
+  "title": "19. tétel: Kapacitás",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 19. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a kapacitás fogalmát és energetikai hátterét, fejezze ki a kapacitást a térjellemző mennyiségekkel. Térjen ki az „önmagában álló elektróda” esetére is.",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mi a kapacitás definíciója?",
+    "hints": [
+     "Töltés és feszültség aránya."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C = \\frac{Q}{U}$",
+       "correct": true
+      },
+      {
+       "text": "$G = \\frac{I}{U}$",
+       "why": "Ez a konduktancia, az áramlási tér megfelelője."
+      },
+      {
+       "text": "$L = \\frac{\\Psi}{I}$",
+       "why": "Ez az induktivitás."
+      },
+      {
+       "text": "$C = 4\\pi\\varepsilon R$",
+       "why": "Ez egy önmagában álló gömb kapacitása, nem a definíció."
+      }
+     ]
+    },
+    "explain": "$C = Q/U$, mértékegysége F = C/V."
+   },
+   {
+    "id": "terjellemzo",
+    "prompt": "Fejezd ki a kapacitást térjellemzőkkel és energiával.",
+    "hints": [
+     "A töltés a Gauss-törvényből, a feszültség vonalintegrálból."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$C = \\frac{\\oint_A \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A}}{\\int_1^2 \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}}, \\qquad W_e = \\frac{1}{2}CU^2 = \\frac{Q^2}{2C} \\implies C = \\frac{2W_e}{U^2}$$"
+    },
+    "explain": "Számláló: töltés, nevező: feszültség."
+   },
+   {
+    "id": "gomb",
+    "prompt": "Mekkora egy $R$ sugarú, önmagában álló fémgömb kapacitása?",
+    "hints": [
+     "A második elektróda a végtelen, $C = Q/\\Phi$.",
+     "$\\Phi = Q/(4\\pi\\varepsilon R)$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C = 4\\pi\\varepsilon R$",
+       "correct": true
+      },
+      {
+       "text": "$C' = \\frac{2\\pi\\varepsilon}{\\ln(r_2/r_1)}$",
+       "why": "Ez a koaxiális kábel hosszegységre eső kapacitása."
+      },
+      {
+       "text": "$C' = \\frac{\\pi\\varepsilon}{\\ln(d/r_0)}$",
+       "why": "Ez a kéteres vezeték hosszegységre eső kapacitása."
+      }
+     ]
+    },
+    "explain": "$C = Q/\\Phi = 4\\pi\\varepsilon R$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-20",
+  "title": "20. tétel: Elektródarendszer, részkapacitások",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 20. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az elektródarendszert jellemző együtthatókat, különös tekintettel a részkapacitásokra. Adjon az utóbbiakra szemléletes értelmezést. Hogyan írható fel ezekkel az elektromos térben tárolt energia?",
+  "steps": [
+   {
+    "id": "egyutthatok",
+    "prompt": "Írd fel a kapacitási együtthatókat és tulajdonságaikat.",
+    "hints": [
+     "Lineáris kapcsolat töltés és potenciál között."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$Q_i = \\sum_j c_{ij}\\Phi_j$, ahol $c_{ii} > 0$, $c_{ij} \\le 0$ ($i \\ne j$, leárnyékolt elektródáknál 0), $c_{ij} = c_{ji}$. Fordítva $\\Phi_i = \\sum_j p_{ij}Q_j$ potenciálegyütthatókkal, $[c] = [p]^{-1}$."
+    },
+    "explain": "A kapacitási mátrix szimmetrikus."
+   },
+   {
+    "id": "c10",
+    "prompt": "Melyik az 1. elektróda és a föld közötti részkapacitás?",
+    "hints": [
+     "A földhöz mért részkapacitás a mátrix sorösszege."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C_{10} = \\sum_j c_{1j}$",
+       "correct": true
+      },
+      {
+       "text": "$C_{12} = -c_{12}$",
+       "why": "Ez az 1. és a 2. elektróda közötti részkapacitás."
+      },
+      {
+       "text": "$c_{11}$",
+       "why": "Ez a saját kapacitási együttható, nem részkapacitás."
+      }
+     ]
+    },
+    "explain": "$C_{i0} = \\sum_j c_{ij}$, $C_{ij} = -c_{ij}$."
+   },
+   {
+    "id": "energia",
+    "prompt": "Írd fel két elektróda és föld esetén a töltéseket és az energiát részkapacitásokkal.",
+    "hints": [
+     "Minden részkapacitás egy kondenzátor a hálózatban, energiája $\\frac{1}{2}CU^2$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$Q_1 = C_{10}\\Phi_1 + C_{12}(\\Phi_1 - \\Phi_2), \\quad Q_2 = C_{20}\\Phi_2 + C_{12}(\\Phi_2 - \\Phi_1)$$\n$$W_e = \\frac{1}{2}C_{10}\\Phi_1^2 + \\frac{1}{2}C_{20}\\Phi_2^2 + \\frac{1}{2}C_{12}(\\Phi_1 - \\Phi_2)^2$$\nSzemléletesen: helyettesítő kapacitáshálózat, a részkapacitások nemnegatívak és szimmetrikusak."
+    },
+    "explain": "Az energia a részkapacitások energiáinak összege."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-21",
+  "title": "21. tétel: Töltésrelaxáció",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-toltesrelaxacio",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 21. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a töltésrelaxáció jelenségét. Milyen kapcsolatban áll a folyamat időállandója a modellfeltevésekkel? Jellemzően mely esetben használhatjuk a stacionárius áramlás modelljét?",
+  "steps": [
+   {
+    "id": "tau",
+    "prompt": "Mekkora a töltésrelaxáció időállandója?",
+    "hints": [
+     "Permittivitás és vezetőképesség hányadosa."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\tau = \\frac{\\varepsilon}{\\sigma}$",
+       "correct": true
+      },
+      {
+       "text": "$\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}}$",
+       "why": "Ez a behatolási mélység, hossz dimenziójú."
+      },
+      {
+       "text": "$v = \\frac{1}{\\sqrt{\\varepsilon\\mu}}$",
+       "why": "Ez a hullám terjedési sebessége."
+      }
+     ]
+    },
+    "explain": "$\\tau = \\varepsilon/\\sigma$."
+   },
+   {
+    "id": "levezetes",
+    "prompt": "Vezesd le a töltéssűrűség időfüggését.",
+    "hints": [
+     "Írd be $\\mathbf{J} = \\sigma\\mathbf{E}$-t a folytonossági egyenletbe.",
+     "$\\nabla\\cdot\\mathbf{E} = \\rho/\\varepsilon$ homogén közegben."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Folytonossági egyenlet, Ohm-törvény, Gauss-törvény:\n$$\\nabla\\cdot(\\sigma\\mathbf{E}) + \\frac{\\partial\\rho}{\\partial t} = 0 \\implies \\frac{\\sigma}{\\varepsilon}\\rho + \\frac{\\partial\\rho}{\\partial t} = 0 \\implies \\rho(t) = \\rho_0 e^{-t/\\tau}, \\quad \\tau = \\frac{\\varepsilon}{\\sigma}$$"
+    },
+    "explain": "Elsőrendű lineáris differenciálegyenlet, exponenciális lecsengés."
+   },
+   {
+    "id": "modell",
+    "prompt": "Mit ad a képlet jó vezetőre, és mikor használható a stacionárius áramlás modellje?",
+    "hints": [
+     "Hasonlítsd össze a periódusidőt és a relaxációs időt."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Rézre ($\\sigma \\approx 58\\,\\mathrm{MS/m}$) $\\tau \\approx 10^{-19}\\,\\mathrm{s}$, a töltés szinte azonnal a felületre kerül. Modellkorlát: ilyen rövid időn a $\\mathbf{J} = \\sigma\\mathbf{E}$ fémekben már nem érvényes (az ütközési idő kb. $10^{-14}\\,\\mathrm{s}$), de a következtetés áll. Stacionárius modell akkor jó, ha a gerjesztés periódusideje jóval nagyobb $\\tau$-nál, ekkor $\\nabla\\cdot\\mathbf{J} = 0$."
+    },
+    "explain": "$T \\gg \\tau$ esetén a tértöltés már lecsengett."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-22",
+  "title": "22. tétel: A stacionárius áramlás alapegyenletei",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-aramlasi-alapegyenletek",
+   "emt-joule-teljesitmeny"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 22. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Vezesse le a stacionárius áramlás alapegyenleteit a Maxwell-egyenletekből differenciális alakban. Írja fel az ún. differenciális Ohm-törvényt, valamint a vonatkozó közeghatár-feltételeket. Hogyan számítható a térbeli áramlás által a vezető anyagban keltett hőteljesítmény (Joule-veszteség)?",
+  "steps": [
+   {
+    "id": "alap",
+    "prompt": "Melyik a stacionárius áramlás két alapegyenlete?",
+    "hints": [
+     "$\\partial/\\partial t = 0$, de $\\mathbf{J} \\ne \\mathbf{0}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$, $\\operatorname{div}\\mathbf{D} = \\rho$",
+       "why": "Ez az elektrosztatika két alapegyenlete."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf{J} = 0$, $\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf{H} = \\mathbf{J}$, $\\operatorname{div}\\mathbf{B} = 0$",
+       "why": "Ez a stacionárius áramok mágneses terének két egyenlete."
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t} = 0$",
+       "why": "Ez az általános folytonossági egyenlet, időben változó töltéssel."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot\\mathbf{J} = 0$ (az I. egyenlet divergenciájából) és $\\nabla\\times\\mathbf{E} = \\mathbf{0}$ (a II. egyenletből)."
+   },
+   {
+    "id": "ohm-hatar",
+    "prompt": "Írd fel a differenciális Ohm-törvényt és a közeghatár-feltételeket.",
+    "hints": [
+     "Tangenciális E és normális J folytonos."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$.\n- $E_{1t} = E_{2t}$, azaz $J_{1t}/\\sigma_1 = J_{2t}/\\sigma_2$.\n- $J_{1n} = J_{2n}$. A határon általában állandó felületi töltés ül: $\\sigma_s = J_n\\left(\\frac{\\varepsilon_2}{\\sigma_2} - \\frac{\\varepsilon_1}{\\sigma_1}\\right)$.\n- Vezető és szigetelő határán $J_n = 0$, így $\\partial\\Phi/\\partial n = 0$ (homogén Neumann-feltétel, ha ott $\\mathbf{E}_b = \\mathbf{0}$)."
+    },
+    "explain": "A div J = 0 miatt J normális komponense folytonos."
+   },
+   {
+    "id": "joule",
+    "prompt": "Mekkora a Joule-veszteség teljesítménysűrűsége?",
+    "hints": [
+     "W/m³ mértékegységű, mindig nemnegatív."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$p_J = \\frac{J^2}{\\sigma}$",
+       "correct": true
+      },
+      {
+       "text": "$w = \\frac{1}{2}\\varepsilon E^2$",
+       "why": "Ez az elektromos energiasűrűség, J/m³."
+      },
+      {
+       "text": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$",
+       "why": "Ez a Poynting-vektor, W/m²."
+      },
+      {
+       "text": "$p_b = \\mathbf{J}\\cdot\\mathbf{E}_b$",
+       "why": "Ez a beiktatott tér által betáplált teljesítménysűrűség."
+      }
+     ]
+    },
+    "explain": "$p_J = J^2/\\sigma$, $P_J = \\int_V J^2/\\sigma\\,\\mathrm{d}V = I^2R$ (két ekvipotenciális elektróda között, beiktatott tér nélkül). Ott ez $\\sigma E^2$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-23",
+  "title": "23. tétel: Skalárpotenciál az áramlási térben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-aramlasi-alapegyenletek",
+   "emt-potencial"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 23. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Definiáljon skalárpotenciált az áramlási térben, és írja fel rá a Poisson-egyenletet.",
+  "steps": [
+   {
+    "id": "potencial",
+    "prompt": "Miért és hogyan vezethető be a potenciál?",
+    "hints": [
+     "Ugyanaz az ok, mint elektrosztatikában."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Mivel $\\nabla\\times\\mathbf{E} = \\mathbf{0}$, bevezethető $\\mathbf{E} = -\\nabla\\Phi$."
+    },
+    "explain": "Örvénymentes tér gradiensként írható."
+   },
+   {
+    "id": "poisson",
+    "prompt": "Melyik a Poisson-egyenlet homogén vezető közegben, beiktatott térrel?",
+    "hints": [
+     "Indulj $\\nabla\\cdot\\mathbf{J} = 0$-ból, és írd be $\\mathbf{J} = \\sigma(-\\nabla\\Phi + \\mathbf{E}_b)$-t."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\Phi = \\nabla\\cdot\\mathbf{E}_b$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\frac{\\rho}{\\varepsilon}$",
+       "why": "Ez az elektrosztatika Poisson-egyenlete."
+      },
+      {
+       "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
+       "why": "Ez a mágneses vektorpotenciál egyenlete."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot(-\\sigma\\nabla\\Phi) = -\\nabla\\cdot(\\sigma\\mathbf{E}_b)$, homogén $\\sigma$-ra $\\Delta\\Phi = \\nabla\\cdot\\mathbf{E}_b$. Ahol $\\mathbf{E}_b = \\mathbf{0}$, ott $\\Delta\\Phi = 0$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-24",
+  "title": "24. tétel: Áram-pontforrás és áram-vonalforrás",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-aramsuruseg",
+   "emt-foldelo"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 24. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutassa be néhány egyszerű elrendezés (áram-pontforrás, áram-vonalforrás) elektromos mezőjét és potenciálterét. Mondjon példák ezek alkalmazására.",
+  "steps": [
+   {
+    "id": "pont",
+    "prompt": "Mekkora a potenciál a homogén, $\\sigma$ vezetőképességű teljes térben álló $I$ áramú pontforrás körül?",
+    "hints": [
+     "$J = I/(4\\pi r^2)$, $E = J/\\sigma$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Phi = \\frac{I}{4\\pi\\sigma r}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Phi = \\frac{I}{2\\pi\\sigma r}$",
+       "why": "Ez a talajfelszínen lévő pontforrás (félgömbföldelő), ott csak a féltérbe folyik az áram."
+      },
+      {
+       "text": "$\\Phi = \\frac{i}{2\\pi\\sigma}\\ln\\frac{r_0}{r}$",
+       "why": "Ez az áram-vonalforrás potenciálja."
+      },
+      {
+       "text": "$\\Phi = \\frac{Q}{4\\pi\\varepsilon r}$",
+       "why": "Ez az elektrosztatikus ponttöltés potenciálja."
+      }
+     ]
+    },
+    "explain": "$J = \\frac{I}{4\\pi r^2}$, $E = \\frac{I}{4\\pi\\sigma r^2}$, $\\Phi = \\frac{I}{4\\pi\\sigma r}$. Alkalmazás: mélyen elásott gömbföldelő."
+   },
+   {
+    "id": "felgomb",
+    "prompt": "Mekkora az $r_0$ sugarú félgömbföldelő földelési ellenállása?",
+    "hints": [
+     "A felszínen $\\Phi(r_0) = \\frac{I}{2\\pi\\sigma r_0}$.",
+     "$R_g = \\Phi(r_0)/I$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_g = \\frac{1}{2\\pi\\sigma r_0}$",
+       "correct": true
+      },
+      {
+       "text": "$C = 4\\pi\\varepsilon R$",
+       "why": "Ez az önmagában álló gömb kapacitása."
+      },
+      {
+       "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
+       "why": "Ez egy hengeres huzal egyenáramú ellenállása."
+      }
+     ]
+    },
+    "explain": "$R_g = \\Phi(r_0)/I = 1/(2\\pi\\sigma r_0)$. Ugyanebből a potenciáleloszlásból számolható a lépésfeszültség is."
+   },
+   {
+    "id": "vonal",
+    "prompt": "Írd fel az áram-vonalforrás terét, és mondj rá alkalmazást.",
+    "hints": [
+     "Hengerszimmetria, $2\\pi r$ kerület."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$J = \\frac{i}{2\\pi r}$, $E = \\frac{i}{2\\pi\\sigma r}$, $\\Phi = \\frac{i}{2\\pi\\sigma}\\ln\\frac{r_0}{r}$ ($i$ [A/m], $r_0$ referenciatávolság). Alkalmazás: hosszú szalag- vagy rúdföldelő, vízszintes földelővezeték."
+    },
+    "explain": "A vonaltöltés analógiája."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-25",
+  "title": "25. tétel: Ellenállás és vezetés térelméletben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 25. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az ellenállás (rezisztencia) és a vezetés (konduktancia) fogalmát térelméleti megközelítésben. Hogyan általánosíthatók ezek tetszőleges számú elektródára?",
+  "steps": [
+   {
+    "id": "g",
+    "prompt": "Hogyan fejezhető ki a konduktancia térjellemzőkkel?",
+    "hints": [
+     "Áram osztva feszültséggel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$G = \\frac{\\oint_A \\mathbf{J}\\cdot\\mathrm{d}\\mathbf{A}}{\\int_1^2 \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}}$",
+       "correct": true
+      },
+      {
+       "text": "$C = \\frac{\\oint_A \\mathbf{D}\\cdot\\mathrm{d}\\mathbf{A}}{\\int_1^2 \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}}$",
+       "why": "Ez a kapacitás térjellemzőkkel."
+      },
+      {
+       "text": "$L = \\frac{\\Psi}{I}$",
+       "why": "Ez az induktivitás."
+      }
+     ]
+    },
+    "explain": "$G = 1/R = I/U$, homogén közegben $\\sigma\\oint\\mathbf{E}\\cdot\\mathrm{d}\\mathbf{A}/\\int\\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}$."
+   },
+   {
+    "id": "n",
+    "prompt": "Hogyan általánosítható $N$ elektródára?",
+    "hints": [
+     "A részkapacitások analógiája."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$I_k = \\sum_j G_{kj}\\Phi_j$, $G_{kk} > 0$ saját, $G_{kj} \\le 0$ ($k \\ne j$) kölcsönös vezetési együttható ($I_k$ az elektródából kifolyó áram). Részkonduktanciák: két elektróda között $-G_{kj}$, a földhöz $\\sum_j G_{kj}$, a részkapacitások mintájára."
+    },
+    "explain": "Ugyanaz a mátrixos leírás, mint az elektródarendszernél."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-26",
+  "title": "26. tétel: Áramlás és elektrosztatika analógiája",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-aramlasi-analogia",
+   "emt-foldelo"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 26. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Miben áll, és meddig terjed a stacionárius áramlás és az elektrosztatika analógiája? Mondjon példát a tükrözés módszerének alkalmazására áramlási tereknél.",
+  "steps": [
+   {
+    "id": "alap",
+    "prompt": "Miben áll az analógia? Add meg a megfeleltetést.",
+    "hints": [
+     "Ugyanaz a Laplace-egyenlet."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Mindkét térben $\\mathbf{E} = -\\nabla\\Phi$, és homogén, forrásmentes térrészben $\\Delta\\Phi = 0$. Megfeleltetés: $\\mathbf{D} = \\varepsilon\\mathbf{E} \\leftrightarrow \\mathbf{J} = \\sigma\\mathbf{E}$, $\\varepsilon \\leftrightarrow \\sigma$, $Q \\leftrightarrow I$, $C \\leftrightarrow G$."
+    },
+    "explain": "Ugyanaz az egyenlet, ugyanaz a geometria, ugyanaz a megoldás."
+   },
+   {
+    "id": "cg",
+    "prompt": "Mi a kapcsolat $C$ és $G$ között azonos geometriánál, homogén közegben?",
+    "hints": [
+     "Cseréld $\\varepsilon$-t $\\sigma$-ra."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$G = \\frac{\\sigma}{\\varepsilon}C$",
+       "correct": true
+      },
+      {
+       "text": "$L'C' = \\varepsilon\\mu$",
+       "why": "Ez a távvezeték hosszegységre eső induktivitása és kapacitása közti kapcsolat."
+      },
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "why": "Ez a távvezeték hullámimpedanciája."
+      }
+     ]
+    },
+    "explain": "$G = \\frac{\\sigma}{\\varepsilon}C$, azaz $RC = \\varepsilon/\\sigma = \\tau$."
+   },
+   {
+    "id": "perem",
+    "prompt": "Milyen peremfeltétel érvényes a talajfelszínen egy földelő terében?",
+    "hints": [
+     "A levegőbe nem folyik áram."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J_n = 0$ (homogén Neumann), mert a levegő szigetel",
+       "correct": true
+      },
+      {
+       "text": "$\\Phi = 0$ (Dirichlet)",
+       "why": "Ez a földelt fémsík feltétele elektrosztatikában, oda $-Q$ tükörtöltés kell."
+      },
+      {
+       "text": "$E_t = 0$",
+       "why": "Ez a vezető felületén igaz elektrosztatikában."
+      }
+     ]
+    },
+    "explain": "$J_n = 0$, ezt azonos előjelű ($+I$) tükörforrás biztosítja a felszín felett."
+   },
+   {
+    "id": "hatar",
+    "prompt": "Hol vannak az analógia határai?",
+    "hints": [
+     "Gondolj az elektródára, a szigetelő határra, a rétegzett közegre és az energiára."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Az elektróda csak $\\sigma_{\\text{el}} \\gg \\sigma$ esetén ekvipotenciális. A $J_n = 0$ szigetelő határnak nincs pontos elektrosztatikai párja (nincs $\\varepsilon = 0$ közeg), és a szigetelőben közben elektrosztatikus tér van. Rétegzett közegben csak $\\sigma_1/\\sigma_2 = \\varepsilon_1/\\varepsilon_2$ esetén pontos. A tárolt energia és a disszipált teljesítmény nem feleltethető meg egymásnak."
+    },
+    "explain": "Négy korlát, mindegyik a két fizikai helyzet eltéréséből jön."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-27",
+  "title": "27. tétel: Magnetosztatika, mágneses skalárpotenciál",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 27. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse a magnetosztatika alapegyenleteit, vezesse be a mágneses skalárpotenciált, és írja fel a Poisson-egyenletet.",
+  "steps": [
+   {
+    "id": "phim",
+    "prompt": "Hogyan vezetjük be a mágneses skalárpotenciált?",
+    "hints": [
+     "Ahol $\\mathbf{J} = \\mathbf{0}$, ott $\\nabla\\times\\mathbf{H} = \\mathbf{0}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{H} = -\\nabla\\Phi_m$ árammentes, egyszeresen összefüggő térrészben",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$",
+       "why": "Ez a mágneses vektorpotenciál, ott áram is lehet."
+      },
+      {
+       "text": "$\\mathbf{E} = -\\nabla\\Phi$",
+       "why": "Ez az elektrosztatikai skalárpotenciál."
+      }
+     ]
+    },
+    "explain": "Árammentes térrészben $\\mathbf{H} = -\\nabla\\Phi_m$."
+   },
+   {
+    "id": "poisson",
+    "prompt": "Írd fel a rá vonatkozó Laplace- és Poisson-egyenletet.",
+    "hints": [
+     "Írd be $\\mathbf{H} = -\\nabla\\Phi_m$-t a $\\nabla\\cdot\\mathbf{B} = 0$ egyenletbe."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\nabla\\cdot\\mathbf{B} = 0$ miatt homogén $\\mu$-nél $\\Delta\\Phi_m = 0$. Mágnesezett közegben $\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M})$-ből $\\Delta\\Phi_m = \\nabla\\cdot\\mathbf{M}$."
+    },
+    "explain": "A mágnesezettség divergenciája a forrás."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-28",
+  "title": "28. tétel: Stacionárius áramok mágneses tere",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-magneses-alapegyenletek",
+   "emt-energia-magneses",
+   "emt-vektorpotencial"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 28. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Írja fel a stacionárius áramok keltette mágneses tér alapegyenleteit, a vonatkozó konstitúciós egyenletet és közeghatár-feltételeket. Hogyan számítható a stacionárius mágneses térben tárolt energia?",
+  "steps": [
+   {
+    "id": "alap",
+    "prompt": "Melyik a stacionárius mágneses tér két alapegyenlete?",
+    "hints": [
+     "Gerjesztési törvény eltolási áram nélkül, és mágneses Gauss-törvény."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$, $\\operatorname{div}\\mathbf{D} = \\rho$",
+       "why": "Ez az elektrosztatika két alapegyenlete."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf{J} = 0$, $\\operatorname{rot}\\mathbf{E} = \\mathbf{0}$",
+       "why": "Ez a stacionárius áramlási tér két egyenlete."
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf{H} = \\mathbf{J}$, $\\operatorname{div}\\mathbf{B} = 0$",
+       "correct": true
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{J} + \\frac{\\partial \\rho}{\\partial t} = 0$",
+       "why": "Ez az általános folytonossági egyenlet, időben változó töltéssel."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\times\\mathbf{H} = \\mathbf{J}$, $\\nabla\\cdot\\mathbf{B} = 0$."
+   },
+   {
+    "id": "konst-hatar",
+    "prompt": "Írd fel a konstitúciós egyenletet és a határfeltételeket.",
+    "hints": [
+     "B normális, H tangenciális komponense."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf{B} = \\mu\\mathbf{H}$. Határon $B_{1n} = B_{2n}$ mindig, és $\\mathbf{n}_{12}\\times(\\mathbf{H}_2 - \\mathbf{H}_1) = \\mathbf{K}$, felületi áram nélkül $H_{1t} = H_{2t}$."
+    },
+    "explain": "A III. és az I. Maxwell-egyenletből."
+   },
+   {
+    "id": "energia",
+    "prompt": "Hogyan számítható a mágneses térben tárolt energia (lineáris közeg)?",
+    "hints": [
+     "A mágneses energiasűrűség integrálja."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W_m = \\frac{1}{2}\\int_V \\mathbf{H}\\cdot\\mathbf{B}\\,\\mathrm{d}V$",
+       "correct": true
+      },
+      {
+       "text": "$W_e = \\frac{1}{2}\\int_V \\mathbf{E}\\cdot\\mathbf{D}\\,\\mathrm{d}V$",
+       "why": "Ez az elektromos tér energiája."
+      },
+      {
+       "text": "$W_e = \\frac{1}{2}\\sum Q_k\\Phi_k$",
+       "why": "Ez az elektródarendszer energiája."
+      },
+      {
+       "text": "$P = \\int_V \\frac{J^2}{\\sigma}\\,\\mathrm{d}V$",
+       "why": "Ez a Joule-veszteség teljesítménye."
+      }
+     ]
+    },
+    "explain": "$W_m = \\frac{1}{2}\\int\\mu H^2\\,\\mathrm{d}V = \\frac{1}{2}LI^2$. Általánosan $w = \\int_0^B \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{B}$."
+   },
+   {
+    "id": "vektorpot",
+    "prompt": "Vezesd be a mágneses vektorpotenciált, és add meg az egyenletét.",
+    "hints": [
+     "Forrásmentes mező rotációként írható."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\nabla\\cdot\\mathbf{B} = 0$ miatt $\\mathbf{B} = \\nabla\\times\\mathbf{A}$. Coulomb-mértékben ($\\nabla\\cdot\\mathbf{A} = 0$) homogén közegben $\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$, megoldása korlátlan térben $\\mathbf{A}(\\mathbf{r}) = \\frac{\\mu}{4\\pi}\\int_V \\frac{\\mathbf{J}(\\mathbf{r}')}{|\\mathbf{r} - \\mathbf{r}'|}\\,\\mathrm{d}V'$."
+    },
+    "explain": "A Coulomb-integrál mágneses megfelelője."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-29",
+  "title": "29. tétel: Vonaláram, szolenoid, toroid tere",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-gerjesztesi-torveny",
+   "emt-szolenoid-toroid"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 29. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutassa be néhány egyszerű elrendezés (vonaláram, szolenoidtekercs, toroidtekercs) mágneses terét. Milyen módszerrel lehet, illetve célszerű ezeket számolni?",
+  "steps": [
+   {
+    "id": "vonal",
+    "prompt": "Mekkora a végtelen hosszú egyenes vezető mágneses térerőssége a vezetőn kívül, $r$ távolságban?",
+    "hints": [
+     "Gerjesztési törvény egy $2\\pi r$ kerületű körre."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H = \\frac{I}{2\\pi r}$",
+       "correct": true
+      },
+      {
+       "text": "$H = \\frac{Ir}{2\\pi a^2}$",
+       "why": "Ez az $a$ sugarú vezető belsejében érvényes."
+      },
+      {
+       "text": "$H = \\frac{NI}{l}$",
+       "why": "Ez a hosszú szolenoid belsejében érvényes."
+      },
+      {
+       "text": "$H = \\frac{I}{2R}$",
+       "why": "Ez a köráram középpontjában érvényes."
+      }
+     ]
+    },
+    "explain": "$H\\cdot 2\\pi r = I$, így $H = I/(2\\pi r)$."
+   },
+   {
+    "id": "szolenoid",
+    "prompt": "Mekkora a térerősség egy sűrűn tekercselt, hosszú szolenoid belsejében?",
+    "hints": [
+     "Kívül a tér elhanyagolható, a teljes gerjesztés a tekercs hosszán esik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H = \\frac{NI}{l}$",
+       "correct": true
+      },
+      {
+       "text": "$H = \\frac{NI}{2\\pi r}$",
+       "why": "Ez a toroidtekercs belsejében érvényes."
+      },
+      {
+       "text": "$H = \\frac{I}{2\\pi r}$",
+       "why": "Ez az egyenes vezető tere."
+      }
+     ]
+    },
+    "explain": "$H = NI/l$, $B = \\mu_0\\mu_r NI/l$, kívül $H \\approx 0$."
+   },
+   {
+    "id": "toroid",
+    "prompt": "Írd fel a toroid terét, és mondd meg, milyen módszerrel számolunk.",
+    "hints": [
+     "A körülfogott gerjesztés $NI$, a kör kerülete $2\\pi r$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Toroidban $H(r) = \\frac{NI}{2\\pi r}$, vékony toroidra $H \\approx \\frac{NI}{2\\pi R}$. Kívül és a középső nyílásban $H = 0$. Nagy szimmetriánál a gerjesztési törvényt, egyedi vezetéknél a Biot-Savart-törvényt használjuk."
+    },
+    "explain": "Szimmetria esetén gerjesztési törvény, egyébként Biot-Savart."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-30",
+  "title": "30. tétel: Mágneses dipólus, mágnesezettség, anyagok",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-magneses-anyagok",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 30. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a mágneses dipólus és a mágnesezettség fogalmát, a mágneses térerősség- és indukcióvektor kapcsolatát és a permeabilitás bevezetését. Hogyan osztályozzuk az anyagokat mágneses tulajdonságuk szerint?",
+  "steps": [
+   {
+    "id": "dipolus",
+    "prompt": "Definiáld a mágneses dipólusnyomatékot és a mágnesezettséget.",
+    "hints": [
+     "Áram szorozva felülettel."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf{m} = IA\\,\\mathbf{n}$ [A·m²] egy $I$ áramú, $A$ területű hurokra. $\\mathbf{M} = \\lim_{\\Delta V\\to 0}\\frac{\\sum\\mathbf{m}_i}{\\Delta V}$ [A/m], a térfogategységre eső dipólusnyomaték."
+    },
+    "explain": "A polarizációs vektor mágneses megfelelője."
+   },
+   {
+    "id": "bhm",
+    "prompt": "Hogyan kapcsolódik $\\mathbf{B}$, $\\mathbf{H}$ és $\\mathbf{M}$?",
+    "hints": [
+     "$\\mu_0$ kiemelve áll elöl."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M})$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{D} = \\varepsilon_0\\mathbf{E} + \\mathbf{P}$",
+       "why": "Ez az elektromos megfelelője."
+      },
+      {
+       "text": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$",
+       "why": "Ez a vektorpotenciál bevezetése."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{B} = \\mu_0(\\mathbf{H} + \\mathbf{M}) = \\mu_0(1 + \\chi_m)\\mathbf{H} = \\mu_0\\mu_r\\mathbf{H}$, $\\mu_r = 1 + \\chi_m$."
+   },
+   {
+    "id": "dia",
+    "prompt": "Melyik anyag diamágneses?",
+    "hints": [
+     "Diamágneses: $\\mu_r < 1$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "réz",
+       "correct": true
+      },
+      {
+       "text": "alumínium",
+       "why": "Paramágneses, $\\mu_r$ kicsit nagyobb 1-nél."
+      },
+      {
+       "text": "vas",
+       "why": "Ferromágneses, $\\mu_r \\gg 1$, nemlineáris."
+      },
+      {
+       "text": "ferrit",
+       "why": "Ferrimágneses."
+      }
+     ]
+    },
+    "explain": "Réz és víz diamágneses ($\\chi_m < 0$)."
+   },
+   {
+    "id": "osztalyozas",
+    "prompt": "Osztályozd az anyagokat mágneses tulajdonságuk szerint.",
+    "hints": [
+     "A szuszceptibilitás előjele és nagysága dönt."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Diamágneses: $\\mu_r < 1$, gyengén gyengíti a teret (réz, víz).\n- Paramágneses: $\\mu_r > 1$, gyengén erősít (alumínium, levegő).\n- Ferromágneses: $\\mu_r \\gg 1$, nemlineáris, hiszterézis (vas, nikkel, kobalt), itt $\\mathbf{B} = \\mu\\mathbf{H}$ csak munkaponti közelítés.\n- További: antiferromágneses és ferrimágneses (ferritek)."
+    },
+    "explain": "Három fő csoport és két további."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-31",
+  "title": "31. tétel: Biot-Savart-törvény",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-biot-savart"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 31. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse és értelmezze a Biot-Savart-törvényt, illusztrálja egy egyszerű példával (pl. kör alakú hurok).",
+  "steps": [
+   {
+    "id": "torveny",
+    "prompt": "Írd fel a Biot-Savart-törvényt, és nevezd meg a mennyiségeket.",
+    "hints": [
+     "Vonalelem vektoriálisan szorozva az egységvektorral, osztva a távolság négyzetével."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\mathbf{H}(\\mathbf{r}) = \\frac{I}{4\\pi}\\int_L \\frac{\\mathrm{d}\\mathbf{l}'\\times\\mathbf{e}_R}{R^2}$$ ahol $\\mathbf{r}'$ a forráspont, $R = |\\mathbf{r} - \\mathbf{r}'|$, $\\mathbf{e}_R$ a forrásponttól a megfigyelési pont felé mutat."
+    },
+    "explain": "Az áramelemek hozzájárulásainak összege."
+   },
+   {
+    "id": "kor",
+    "prompt": "Mekkora a térerősség egy $R$ sugarú köráram középpontjában?",
+    "hints": [
+     "A középpontban $\\mathrm{d}\\mathbf{l}' \\perp \\mathbf{e}_R$, és a távolság mindenhol $R$.",
+     "Az integrál $\\int \\mathrm{d}l = 2\\pi R$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H = \\frac{I}{2R}$",
+       "correct": true
+      },
+      {
+       "text": "$H = \\frac{I}{2\\pi r}$",
+       "why": "Ez a végtelen egyenes vezető tere."
+      },
+      {
+       "text": "$H = \\frac{NI}{l}$",
+       "why": "Ez a szolenoid belsejének tere."
+      },
+      {
+       "text": "$H = \\frac{NI}{2\\pi R}$",
+       "why": "Ez a vékony toroid tere."
+      }
+     ]
+    },
+    "explain": "$H = \\frac{I}{4\\pi R^2}\\cdot 2\\pi R = \\frac{I}{2R}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-32",
+  "title": "32. tétel: Ön- és kölcsönös indukció, belső induktivitás",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-induktivitas",
+   "emt-kolcsonos-induktivitas",
+   "emt-energia-magneses"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 32. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az ön- és kölcsönös indukció fogalmát vékony vezetőre és kiterjedt áramlásra egyaránt. Mit jelent a belső induktivitás? Ismertesse a tekercsrendszer energiájára vonatkozó formulát.",
+  "steps": [
+   {
+    "id": "l",
+    "prompt": "Hogyan definiáljuk vékony vezetőre az öninduktivitást?",
+    "hints": [
+     "Saját fluxuskapcsolódás osztva a saját árammal."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L = \\frac{\\Psi}{I} = \\frac{N\\Phi}{I}$",
+       "correct": true
+      },
+      {
+       "text": "$L = \\frac{2W_m}{I^2}$",
+       "why": "Ez az energiás definíció, kiterjedt áramlásra használjuk, ahol a fluxuskapcsolódás nem egyértelmű."
+      },
+      {
+       "text": "$L_{21} = \\frac{\\Psi_{21}}{I_1}$",
+       "why": "Ez a kölcsönös induktivitás."
+      },
+      {
+       "text": "$C = \\frac{Q}{U}$",
+       "why": "Ez a kapacitás."
+      }
+     ]
+    },
+    "explain": "$L = \\Psi/I$, mértékegysége H = Vs/A."
+   },
+   {
+    "id": "kiterjedt",
+    "prompt": "Hogyan definiáljuk az induktivitást kiterjedt áramlásra, és mi a kölcsönös induktivitás?",
+    "hints": [
+     "Energia vagy vektorpotenciál segítségével."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Kiterjedt áramlásnál (végtelen vékony huzalra $L \\to \\infty$ lenne) energiával: $L = \\frac{2W_m}{I^2} = \\frac{1}{I^2}\\int_V \\mathbf{A}\\cdot\\mathbf{J}\\,\\mathrm{d}V$, $M = \\frac{1}{I_1I_2}\\int_V \\mathbf{A}_1\\cdot\\mathbf{J}_2\\,\\mathrm{d}V$.\nKölcsönös: $L_{21} = \\Psi_{21}/I_1 = L_{12}$. Neumann-formula: $L_{12} = \\frac{\\mu}{4\\pi}\\oint_{L_1}\\oint_{L_2}\\frac{\\mathrm{d}\\mathbf{l}_1\\cdot\\mathrm{d}\\mathbf{l}_2}{r_{12}}$."
+    },
+    "explain": "Az energiás definíció mindig egyértelmű."
+   },
+   {
+    "id": "belso",
+    "prompt": "Mekkora egy nemmágneses hengeres huzal egyenáramú belső induktivitása hosszegységenként?",
+    "hints": [
+     "$L_b' = \\mu/(8\\pi)$.",
+     "$\\mu_0 = 4\\pi\\cdot 10^{-7}\\,\\mathrm{H/m}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "nH/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 200,
+       "unit": "nH/m"
+      },
+      "msg": "Ez $\\mu_0/(2\\pi)$, a nevezőben $8\\pi$ áll."
+     }
+    ],
+    "explain": "**Képlet:** $L_b'=\\dfrac{\\mu_0}{8\\pi}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$\n\n**Számolva:** $L_b'=\\dfrac{4\\pi\\cdot10^{-7}}{8\\pi}=5\\cdot10^{-8}\\ \\mathrm{H/m}=50\\ \\mathrm{nH/m}$\n\nAz eredmény a sugártól független."
+   },
+   {
+    "id": "energia",
+    "prompt": "Írd fel a tekercsrendszer energiáját.",
+    "hints": [
+     "Saját tagok és a kölcsönös tag."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$W_m = \\frac{1}{2}L_1I_1^2 + \\frac{1}{2}L_2I_2^2 \\pm MI_1I_2$, általánosan $W_m = \\frac{1}{2}\\sum_i\\sum_k L_{ik}I_iI_k$."
+    },
+    "explain": "A kölcsönös tag előjele a tekercsek csatolásának irányától függ."
+   }
+  ],
+  "jelek": {
+   "L_b'": "belső induktivitás hosszegységre",
+   "\\mu_0": "vákuum permeabilitása"
+  }
+ },
+ {
+  "id": "emt-tetel-33",
+  "title": "33. tétel: Nyugalmi és mozgási indukció",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-indukcio"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 33. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutassa be az indukálási jelenségeket (nyugalmi és mozgási), valamint az indukált feszültség számítását. ~~Írja fel a differenciális Ohm-törvény mozgó közegben érvényes alakját.~~\n\nAz áthúzott rész a 2022/23. őszi tételsorban nem követelmény.",
+  "steps": [
+   {
+    "id": "faraday",
+    "prompt": "Melyik a Faraday-féle indukciótörvény?",
+    "hints": [
+     "A fluxus változási sebessége, negatív előjellel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U_{\\text{ind}} = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_L \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{r} = I$",
+       "why": "Ez a gerjesztési törvény stacionárius esetben."
+      },
+      {
+       "text": "$U = \\oint_L (\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$",
+       "why": "Ez csak a mozgási indukció része."
+      },
+      {
+       "text": "$L = \\frac{\\Psi}{I}$",
+       "why": "Ez az induktivitás definíciója."
+      }
+     ]
+    },
+    "explain": "$U_{\\text{ind}} = -\\mathrm{d}\\Phi/\\mathrm{d}t$, a körüljárás és a normális a jobbcsavar-szabály szerint tartozik össze."
+   },
+   {
+    "id": "nyugalmi",
+    "prompt": "Mi a nyugalmi indukció, és hogyan számoljuk?",
+    "hints": [
+     "Mi változik: a tér vagy a hurok helyzete?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A hurok áll, a tér időben változik: $U_{\\text{nyugalmi}} = -\\int_A \\frac{\\partial\\mathbf{B}}{\\partial t}\\cdot\\mathrm{d}\\mathbf{A}$. Nyugvó hurokra $U_{\\text{ind}} = \\oint_L \\mathbf{E}\\cdot\\mathrm{d}\\mathbf{r}$."
+    },
+    "explain": "Változó tér, álló hurok."
+   },
+   {
+    "id": "mozgasi",
+    "prompt": "Mi a mozgási indukció, és mi az egyesített alak?",
+    "hints": [
+     "Lorentz-erő a mozgó töltésekre."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Időben állandó tér, a vezető $\\mathbf{v}$ sebességgel mozog, a Lorentz-erő választja szét a töltéseket ($\\mathbf{E}_b = \\mathbf{v}\\times\\mathbf{B}$): $U_{\\text{mozgási}} = \\oint_L (\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$.\nEgyesítve: $U_{\\text{ind}} = -\\int_A \\frac{\\partial\\mathbf{B}}{\\partial t}\\cdot\\mathrm{d}\\mathbf{A} + \\oint_L (\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r} = \\oint_L (\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$."
+    },
+    "explain": "Álló tér, mozgó vezető. A kettő együtt adja a teljes fluxusváltozást."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-34",
+  "title": "34. tétel: Indukált feszültség a kapocsfeszültségben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-indukcio",
+   "emt-induktivitas"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 34. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Miként jelenik meg az indukált feszültség a kapocsfeszültségben?",
+  "steps": [
+   {
+    "id": "kirchhoff",
+    "prompt": "Miért kell általánosítani Kirchhoff feszültségtörvényét?",
+    "hints": [
+     "Örvényes-e az elektromos tér?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Változó térben a térerősség nem örvénymentes, $\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t \\ne \\mathbf{0}$, így a feszültség függ az úttól."
+    },
+    "explain": "A kapocsfeszültséget a tekercsen kívüli úton mérjük."
+   },
+   {
+    "id": "uk",
+    "prompt": "Mekkora egy tekercs kapocsfeszültsége fogyasztói referenciairányban (állandó $L$)?",
+    "hints": [
+     "Ohmos esés mínusz az indukált feszültség, ahol $u_{\\text{ind}} = -\\mathrm{d}\\Psi/\\mathrm{d}t$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$u_k = iR + L\\frac{\\mathrm{d}i}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$U_{\\text{ind}} = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$",
+       "why": "Ez maga az indukált feszültség, nem a kapocsfeszültség."
+      },
+      {
+       "text": "$W = \\frac{1}{2}LI^2$",
+       "why": "Ez a tekercs energiája."
+      }
+     ]
+    },
+    "explain": "$u_k = iR - u_{\\text{ind}} = iR + \\mathrm{d}\\Psi/\\mathrm{d}t = iR + L\\,\\mathrm{d}i/\\mathrm{d}t$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-35",
+  "title": "35. tétel: A távvezeték elosztott paraméterű modellje",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-tavvezetek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 35. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a távvezeték elosztott paraméterű modelljét, és adja meg a távvezeték-paraméterek értelmezését. Meddig terjed a modell érvényességi köre, azaz milyen feltételek mellett írható le egy hullámvezető viselkedése az ismertetett modellel?",
+  "steps": [
+   {
+    "id": "parameterek",
+    "prompt": "Sorold fel a négy elosztott paramétert a jelentésükkel.",
+    "hints": [
+     "Két soros és két párhuzamos elem egy $\\Delta z$ hosszú szakaszon."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- $R'$ [Ω/m]: soros ellenállás, a vezető Joule-vesztesége.\n- $L'$ [H/m]: soros induktivitás, mágneses energiatárolás.\n- $G'$ [S/m]: párhuzamos átvezetés, a szigetelő szivárgási vesztesége.\n- $C'$ [F/m]: párhuzamos kapacitás, elektromos energiatárolás."
+    },
+    "explain": "Hosszegységre eső elemek."
+   },
+   {
+    "id": "g",
+    "prompt": "Melyik paraméter írja le a szigetelő szivárgási veszteségét?",
+    "hints": [
+     "A szigetelő a két vezető között van, tehát párhuzamos elem."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$G'$",
+       "correct": true
+      },
+      {
+       "text": "$R'$",
+       "why": "Ez a vezetők Joule-vesztesége."
+      },
+      {
+       "text": "$L'$",
+       "why": "Ez a mágneses energiatárolás."
+      },
+      {
+       "text": "$C'$",
+       "why": "Ez az elektromos energiatárolás."
+      }
+     ]
+    },
+    "explain": "$G'$ [S/m], párhuzamos átvezetés."
+   },
+   {
+    "id": "ervenyesseg",
+    "prompt": "Mikor érvényes a modell?",
+    "hints": [
+     "Méret, geometria, hullámtípus."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "1. A keresztmetszet sokkal kisebb a hullámhossznál ($d \\ll \\lambda$).\n2. Legalább két vezető, $z$ irányban állandó keresztmetszet, homogén szigetelő.\n3. TEM hullám terjed ($E_z = 0$, $H_z = 0$). Veszteséges vezetőnél kis $E_z$ is van, a hullám kvázi TEM, a modell ekkor is jó közelítés."
+    },
+    "explain": "TEM hullám és kis keresztmetszet kell."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-36",
+  "title": "36. tétel: Távvezeték-konstrukciók",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-tavvezetek",
+   "emt-induktivitas"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 36. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Mutasson be néhány gyakori távvezeték-konstrukciót, és jellemezze azok elektromos és mágneses terét. Hogyan befolyásolja a távvezeték geometriája a vezetékparamétereket? Miért „lóg ki a sorból” a hosszegységre eső ellenállás ($R'$)?",
+  "steps": [
+   {
+    "id": "koax",
+    "prompt": "Mekkora a koaxiális kábel hosszegységre eső kapacitása?",
+    "hints": [
+     "Hengerkondenzátor, egységnyi hosszra."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C' = \\frac{2\\pi\\varepsilon}{\\ln(r_2/r_1)}$",
+       "correct": true
+      },
+      {
+       "text": "$C' = \\frac{\\pi\\varepsilon}{\\ln(d/r_0)}$",
+       "why": "Ez a kéteres (Lecher) vezeték közelítő kapacitása, $d \\gg r_0$."
+      },
+      {
+       "text": "$L' = \\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$",
+       "why": "Ez a koax hosszegységre eső (külső) induktivitása."
+      },
+      {
+       "text": "$C = 4\\pi\\varepsilon R$",
+       "why": "Ez az önmagában álló gömb kapacitása."
+      }
+     ]
+    },
+    "explain": "$C' = 2\\pi\\varepsilon/\\ln(r_2/r_1)$, $L' = \\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$. A térben sugárirányú E és koncentrikus H vonalak."
+   },
+   {
+    "id": "lecher",
+    "prompt": "Jellemezd a kéteres vezetéket és tereit.",
+    "hints": [
+     "Logaritmus a távolság és a sugár arányával."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$C' \\approx \\frac{\\pi\\varepsilon}{\\ln(d/r_0)}$, $L' \\approx \\frac{\\mu}{\\pi}\\ln(d/r_0)$ ($d \\gg r_0$), pontosan $C' = \\frac{\\pi\\varepsilon}{\\mathrm{arcosh}(d/2r_0)}$. Az E és H vonalak egymásra merőleges körívek (bipoláris koordináták). További konstrukció: mikroszalag (kvázi TEM)."
+    },
+    "explain": "A geometria a logaritmus argumentumán keresztül hat."
+   },
+   {
+    "id": "rvesszo",
+    "prompt": "Miért „lóg ki a sorból” $R'$?",
+    "hints": [
+     "Hol van a tér, amely az adott paramétert meghatározza?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$L'$, $C'$, $G'$ értékét a szigetelőbeli, harántirányú, sztatikus jellegű tér határozza meg (homogén szigetelőre $G'/C' = \\sigma/\\varepsilon$, $L'C' = \\varepsilon\\mu$). $R'$ az egyetlen, amelyet a vezetők belsejében lévő tér határoz meg, és a skin-hatás miatt frekvenciafüggő: egyenáramon $R' = \\frac{1}{\\sigma A}$, erős skin-hatásnál $R' \\propto \\sqrt{f}$."
+    },
+    "explain": "R' a vezető belsejéből jön, a többi a szigetelőből."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-37",
+  "title": "37. tétel: Távíróegyenletek, hullámegyenlet",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-taviro-egyenletek",
+   "emt-hullamimpedancia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 37. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Írja fel a távíró egyenleteket, vezesse le a hullámegyenletet, és adja meg az utóbbi általános megoldását (időtartományban) ideális távvezetékre.",
+  "steps": [
+   {
+    "id": "tavirok",
+    "prompt": "Írd fel a távíróegyenleteket időtartományban.",
+    "hints": [
+     "Soros elemeken feszültség esik, párhuzamos elemeken áram folyik el."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\frac{\\partial u}{\\partial z} = -R'i - L'\\frac{\\partial i}{\\partial t}, \\qquad \\frac{\\partial i}{\\partial z} = -G'u - C'\\frac{\\partial u}{\\partial t}$$"
+    },
+    "explain": "Egy $\\Delta z$ szakaszra felírt Kirchhoff-egyenletekből."
+   },
+   {
+    "id": "hullamegy",
+    "prompt": "Vezesd le a hullámegyenletet ideális vezetékre.",
+    "hints": [
+     "Deriváld az első egyenletet $z$ szerint."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$R' = G' = 0$ mellett az első egyenletet $z$ szerint deriválva és a másodikat behelyettesítve: $$\\frac{\\partial^2 u}{\\partial z^2} = L'C'\\frac{\\partial^2 u}{\\partial t^2} = \\frac{1}{v^2}\\frac{\\partial^2 u}{\\partial t^2}, \\quad v = \\frac{1}{\\sqrt{L'C'}} = \\frac{1}{\\sqrt{\\varepsilon\\mu}}$$"
+    },
+    "explain": "Másodrendű hullámegyenlet, $v$ sebességgel."
+   },
+   {
+    "id": "dalembert",
+    "prompt": "Melyik a hullámegyenlet általános megoldása időtartományban?",
+    "hints": [
+     "Tetszőleges alakú hullám halad mindkét irányba."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$u(z,t) = f_1(t - z/v) + f_2(t + z/v)$",
+       "correct": true
+      },
+      {
+       "text": "$U(z) = U^+e^{-\\gamma z} + U^-e^{+\\gamma z}$",
+       "why": "Ez a Helmholtz-egyenlet megoldása szinuszos állandósult állapotban."
+      },
+      {
+       "text": "$\\rho(t) = \\rho_0e^{-t/\\tau}$",
+       "why": "Ez a töltésrelaxáció."
+      }
+     ]
+    },
+    "explain": "D'Alembert-megoldás: $f_1$ a $+z$, $f_2$ a $-z$ irányba halad."
+   },
+   {
+    "id": "z0",
+    "prompt": "Mekkora az ideális távvezeték hullámimpedanciája?",
+    "hints": [
+     "Az áram $i = \\frac{1}{Z_0}(f_1 - f_2)$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "correct": true
+      },
+      {
+       "text": "$v = \\frac{1}{\\sqrt{L'C'}}$",
+       "why": "Ez a terjedési sebesség."
+      },
+      {
+       "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
+       "why": "Ez a síkhullám hullámimpedanciája a közegben."
+      }
+     ]
+    },
+    "explain": "$Z_0 = \\sqrt{L'/C'}$, és $i(z,t) = \\frac{1}{Z_0}[f_1(t - z/v) - f_2(t + z/v)]$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-38",
+  "title": "38. tétel: Távvezeték Helmholtz-egyenlete, hullámparaméterek",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-taviro-egyenletek",
+   "emt-terjedesi-egyutthato",
+   "emt-hullamimpedancia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 38. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Vezesse le a távvezeték Helmholtz-egyenletét, adja meg és értelmezze annak általános megoldását. Mutassa be a távvezeték hullámparamétereit, ill. kapcsolatukat a fázissebességgel és a hullámhosszal, térjen ki az ideális távvezeték esetére.",
+  "steps": [
+   {
+    "id": "komplex",
+    "prompt": "Írd fel a távíróegyenleteket komplex alakban és a Helmholtz-egyenletet.",
+    "hints": [
+     "$\\partial/\\partial t \\to j\\omega$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\frac{\\mathrm{d}U}{\\mathrm{d}z} = -(R' + j\\omega L')I = -Z'I, \\quad \\frac{\\mathrm{d}I}{\\mathrm{d}z} = -(G' + j\\omega C')U = -Y'U$$ $$\\frac{\\mathrm{d}^2U}{\\mathrm{d}z^2} - \\gamma^2U = 0$$"
+    },
+    "explain": "Fazorokkal a parciális egyenletek közönségessé válnak."
+   },
+   {
+    "id": "gamma",
+    "prompt": "Mekkora az általános (veszteséges) távvezeték terjedési tényezője?",
+    "hints": [
+     "Szorzat alatt gyök, nem hányados."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\gamma = \\sqrt{Z'Y'} = \\sqrt{(R' + j\\omega L')(G' + j\\omega C')}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0 = \\sqrt{Z'/Y'}$",
+       "why": "Ez a hullámimpedancia."
+      },
+      {
+       "text": "$\\gamma = j\\omega\\sqrt{L'C'}$",
+       "why": "Ez csak ideális vezetékre igaz."
+      },
+      {
+       "text": "$\\gamma = \\sqrt{j\\omega\\mu(\\sigma + j\\omega\\varepsilon)}$",
+       "why": "Ez a síkhullám terjedési tényezője."
+      }
+     ]
+    },
+    "explain": "$\\gamma = \\sqrt{Z'Y'} = \\alpha + j\\beta$."
+   },
+   {
+    "id": "megoldas",
+    "prompt": "Add meg és értelmezd az általános megoldást.",
+    "hints": [
+     "Két, ellentétes irányba haladó hullám."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$U(z) = U^+e^{-\\gamma z} + U^-e^{+\\gamma z}$, $I(z) = \\frac{1}{Z_0}(U^+e^{-\\gamma z} - U^-e^{+\\gamma z})$. Az első tag a $+z$, a második a $-z$ irányban haladó, csillapodó hullám. $U^+$ és $U^-$ a peremfeltételekből (generátor, lezárás) adódik."
+    },
+    "explain": "Haladó és visszavert hullám."
+   },
+   {
+    "id": "parameterek",
+    "prompt": "Mik a hullámparaméterek, és mi a helyzet ideális vezetéknél?",
+    "hints": [
+     "Ideális: $R' = G' = 0$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\alpha$ [Np/m] csillapítási tényező, $\\beta$ [rad/m] fázisállandó, $Z_0 = \\sqrt{\\frac{R' + j\\omega L'}{G' + j\\omega C'}}$, $v_f = \\omega/\\beta$, $\\lambda = 2\\pi/\\beta = v_f/f$. Ideális vezetékre $\\alpha = 0$, $\\beta = \\omega\\sqrt{L'C'}$, $Z_0 = \\sqrt{L'/C'}$ tisztán valós, $v_f = 1/\\sqrt{L'C'}$ frekvenciafüggetlen (nincs diszperzió)."
+    },
+    "explain": "Ideális vezetéken nincs csillapítás és diszperzió."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-39",
+  "title": "39. tétel: Reflexiós tényező, speciális lezárások",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-reflexio"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 39. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Definiálja a reflexiós tényezőt, ismertesse speciális lezárások (illesztett, nyitott végű, rövidre zárt) esetén az ideális távvezetéken kialakuló áram- és feszültségviszonyokat.",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Hogyan definiáljuk a lezárás reflexiós tényezőjét?",
+    "hints": [
+     "Visszavert és haladó feszültség hányadosa a lezárásnál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r_L = \\frac{U^-}{U^+} = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
+       "correct": true
+      },
+      {
+       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
+       "why": "Ez a reflexiós tényező nagysága az állóhullámarányból."
+      },
+      {
+       "text": "$r = \\frac{Z_{w2} - Z_{w1}}{Z_{w2} + Z_{w1}}$",
+       "why": "Ez a síkhullám reflexiós tényezője közeghatáron."
+      },
+      {
+       "text": "$\\sigma = \\frac{1 + |r|}{1 - |r|}$",
+       "why": "Ez az állóhullámarány."
+      }
+     ]
+    },
+    "explain": "$r_L = (Z_L - Z_0)/(Z_L + Z_0)$."
+   },
+   {
+    "id": "rovidzar",
+    "prompt": "Mi jellemzi a rövidre zárt vezetéket?",
+    "hints": [
+     "$Z_L = 0$, a végén nem lehet feszültség."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r_L = -1$, a lezárásnál feszültségcsomópont és áramhas",
+       "correct": true
+      },
+      {
+       "text": "$r_L = +1$, a lezárásnál feszültséghas és áramcsomópont",
+       "why": "Ez a szakadás (nyitott vég)."
+      },
+      {
+       "text": "$r_L = 0$, tiszta haladóhullám",
+       "why": "Ez az illesztett lezárás, $Z_L = Z_0$."
+      }
+     ]
+    },
+    "explain": "Rövidzár: $r_L = -1$, tiszta állóhullám."
+   },
+   {
+    "id": "eloszlas",
+    "prompt": "Hogyan alakul a feszültség és az áram a vezeték mentén rövidzárnál és szakadásnál?",
+    "hints": [
+     "Rövidzárnál a végén U = 0, ezért szinusz."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A lezárástól mért $x$ távolságban: rövidzárnál $U = 2jU^+\\sin\\beta x$, $I = \\frac{2U^+}{Z_0}\\cos\\beta x$, $Z_{\\text{be}} = jZ_0\\tan\\beta x$. Szakadásnál $U = 2U^+\\cos\\beta x$, $I = \\frac{2jU^+}{Z_0}\\sin\\beta x$, $Z_{\\text{be}} = -jZ_0\\cot\\beta x$. A csomópontok $\\lambda/2$-ként ismétlődnek, a feszültség- és áramcsomópontok $\\lambda/4$-gyel eltoltak, $U$ és $I$ között 90° az időbeli fáziskülönbség. Illesztett lezárásnál $Z_{\\text{be}} = Z_0$ mindenhol."
+    },
+    "explain": "Tiszta állóhullám, nincs teljesítményszállítás."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-40",
+  "title": "40. tétel: Tetszőleges lezárás, állóhullám és haladóhullám",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-reflexio",
+   "emt-allohullamarany"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 40. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a tetszőleges impedanciával lezárt ideális távvezeték feszültség- és áramviszonyait, valamint az állóhullám-haladóhullám felbontást.",
+  "steps": [
+   {
+    "id": "ux",
+    "prompt": "Írd fel a feszültséget és az áramot a lezárástól mért $x$ távolságban.",
+    "hints": [
+     "Haladó hullám és a $r_L$-szeres visszavert hullám összege."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$U(x) = U^+e^{j\\beta x}(1 + r_Le^{-2j\\beta x}), \\qquad I(x) = \\frac{U^+}{Z_0}e^{j\\beta x}(1 - r_Le^{-2j\\beta x})$$"
+    },
+    "explain": "$U^+$ a haladó hullám amplitúdója a lezárásnál."
+   },
+   {
+    "id": "felbontas",
+    "prompt": "Mi az állóhullám és haladóhullám felbontás?",
+    "hints": [
+     "A kisebbik amplitúdó a haladó, a maradék az álló rész."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A feszültségeloszlás felbontható egy $|U^+|(1 - |r_L|)$ amplitúdójú tiszta haladóhullámra és egy $2|r_L||U^+|$ amplitúdójú tiszta állóhullámra. Az állóhullám rész önmagában nem szállít hatásos teljesítményt."
+    },
+    "explain": "Ez az amplitúdók felbontása, a teljesítmény nem osztható fel így."
+   },
+   {
+    "id": "p",
+    "prompt": "Mekkora a vezetéken szállított teljes hatásos teljesítmény?",
+    "hints": [
+     "Haladó mínusz visszavert teljesítmény: $P^+ - P^-$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
+       "correct": true
+      },
+      {
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|)^2$",
+       "why": "Ez csak a haladó rész saját teljesítménye. A különbséget a két rész kereszttagjai adják."
+      },
+      {
+       "text": "$P = 0$",
+       "why": "Ez csak tiszta állóhullámnál ($|r_L| = 1$) igaz."
+      }
+     ]
+    },
+    "explain": "$P = P^+ - P^- = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$, helytől független."
+   }
+  ],
+  "summary": "Csapda: nem igaz, hogy csak a haladóhullám rész szállítja a teljes teljesítményt. A $P = P^+ - P^-$ felbontás (teljes amplitúdójú haladó és visszavert hullám) viszont pontos."
+ },
+ {
+  "id": "emt-tetel-41",
+  "title": "41. tétel: Feszültségminimum és maximum, állóhullámarány",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-allohullamarany",
+   "emt-reflexio"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 41. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Hogyan határozhatók meg a feszültségamplitúdó minimum- és maximumhelyei a távvezeték mentén, a lezárás ismeretében? Definiálja az állóhullámarányt, és ismertesse számítását. Hogyan használható ez a mennyiség nagyfrekvenciás impedanciamérésre?",
+  "steps": [
+   {
+    "id": "umax",
+    "prompt": "Mekkora a feszültségamplitúdó maximuma a vezeték mentén?",
+    "hints": [
+     "$|U(x)| = |U^+|\\cdot|1 + |r_L|e^{j(\\phi_r - 2\\beta x)}|$, maximum azonos fázisnál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|U|_{\\max} = |U^+|(1 + |r_L|)$",
+       "correct": true
+      },
+      {
+       "text": "$|U|_{\\min} = |U^+|(1 - |r_L|)$",
+       "why": "Ez a minimum, ahol a két tag ellentétes fázisú."
+      },
+      {
+       "text": "$2|r_L||U^+|$",
+       "why": "Ez az állóhullám rész amplitúdója a felbontásban."
+      }
+     ]
+    },
+    "explain": "Maximum, ahol $\\phi_r - 2\\beta x = 2k\\pi$: $|U^+|(1 + |r_L|)$."
+   },
+   {
+    "id": "swr",
+    "prompt": "Hogyan számítható az állóhullámarány?",
+    "hints": [
+     "$\\sigma = |U|_{\\max}/|U|_{\\min}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sigma = \\frac{1 + |r_L|}{1 - |r_L|}$",
+       "correct": true
+      },
+      {
+       "text": "$|r_L| = \\frac{\\sigma - 1}{\\sigma + 1}$",
+       "why": "Ez a fordított irány: az állóhullámarányból a reflexiós tényező nagysága."
+      },
+      {
+       "text": "$r_L = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
+       "why": "Ez a reflexiós tényező a lezárás impedanciájából."
+      }
+     ]
+    },
+    "explain": "$\\sigma = \\frac{|U|_{\\max}}{|U|_{\\min}} = \\frac{1 + |r_L|}{1 - |r_L|}$, $1 \\le \\sigma \\le \\infty$, tisztán reaktív lezárásnál végtelen."
+   },
+   {
+    "id": "meres",
+    "prompt": "Hogyan mérhető vele impedancia?",
+    "hints": [
+     "Két mért adat kell: az arány és a minimum helye."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Mérővonalon megmérjük $\\sigma$-t és az első feszültségminimum helyét ($x_{\\min}$):\n1. $|r_L| = \\frac{\\sigma - 1}{\\sigma + 1}$\n2. $\\phi_r = 2\\beta x_{\\min} + \\pi$\n3. $Z_L = Z_0\\frac{1 + r_L}{1 - r_L}$"
+    },
+    "explain": "Nagysága az SWR-ből, fázisa a minimum helyéből."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-42",
+  "title": "42. tétel: Teljesítmény az ideális távvezetéken",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-allohullamarany"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 42. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse az ideális távvezetéken szállított hatásos teljesítmény számítását. Milyen összefüggések vannak a teljesítményáramlás és a hullámkép (álló-, ill. haladóhullám) között?",
+  "steps": [
+   {
+    "id": "p",
+    "prompt": "Mekkora a szállított hatásos teljesítmény?",
+    "hints": [
+     "Haladó mínusz visszavert."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P = \\frac{1}{2}\\mathrm{Re}\\{UI^*\\} = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
+       "correct": true
+      },
+      {
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|)^2$",
+       "why": "Ez a felbontás haladó részének saját teljesítménye, nem a teljes."
+      },
+      {
+       "text": "$\\mathbf{S}_{\\text{átl}} = \\frac{1}{2}\\frac{|E_0|^2}{Z_w}\\mathbf{e}_z$",
+       "why": "Ez a síkhullám teljesítménysűrűsége."
+      }
+     ]
+    },
+    "explain": "$P = P^+ - P^-$."
+   },
+   {
+    "id": "allo",
+    "prompt": "Mennyi teljesítményt szállít a tiszta állóhullám?",
+    "hints": [
+     "Helyettesíts $|r_L| = 1$-et."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$|r_L| = 1$ esetén $P = 0$, a tiszta állóhullám nem szállít hatásos teljesítményt."
+    },
+    "explain": "U és I időben 90°-ra van egymástól."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-43",
+  "title": "43. tétel: A távvezeték mint kétkapu, láncparaméterek",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-lanckarakterisztika",
+   "emt-bemeneti-impedancia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 43. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a távvezeték kétkapuként történő leírását a láncparaméterek segítségével. ~~Definiálja a kétkapu szórási paramétereit. Milyen kapcsolatban állnak a szórási változók a Helmholtz-egyenlet megoldásában szereplő amplitúdókkal?~~\n\nAz áthúzott rész (szórási paraméterek) a 2022/23. őszi tételsorban nem követelmény.",
+  "steps": [
+   {
+    "id": "lanc",
+    "prompt": "Írd fel a távvezeték-szakasz láncmátrixát.",
+    "hints": [
+     "Az átlóban cosh, a mellékátlóban sinh áll."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$$\\begin{bmatrix} U_1 \\\\ I_1 \\end{bmatrix} = \\begin{bmatrix} \\cosh\\gamma l & Z_0\\sinh\\gamma l \\\\ \\frac{1}{Z_0}\\sinh\\gamma l & \\cosh\\gamma l \\end{bmatrix}\\begin{bmatrix} U_2 \\\\ I_2 \\end{bmatrix}$$ ($I_2$ a terhelés felé pozitív)."
+    },
+    "explain": "A Helmholtz-egyenlet megoldásából a két kapu mennyiségeivel kifejezve."
+   },
+   {
+    "id": "ideal",
+    "prompt": "Mi a láncmátrix $A$ eleme ideális vezetékre?",
+    "hints": [
+     "$\\gamma = j\\beta$, és $\\cosh(j\\beta l) = \\cos\\beta l$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\cos\\beta l$",
+       "correct": true
+      },
+      {
+       "text": "$\\cosh\\gamma l$",
+       "why": "Ez az általános, veszteséges alak."
+      },
+      {
+       "text": "$jZ_0\\sin\\beta l$",
+       "why": "Ez az ideális vezeték B eleme."
+      }
+     ]
+    },
+    "explain": "Ideális vezetékre $A = D = \\cos\\beta l$, $B = jZ_0\\sin\\beta l$, $C = \\frac{j}{Z_0}\\sin\\beta l$."
+   },
+   {
+    "id": "tulajdonsag",
+    "prompt": "Milyen tulajdonságai vannak, és hogyan kapjuk belőle a bemeneti impedanciát?",
+    "hints": [
+     "Reciprok és szimmetrikus kétkapu."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A determináns $\\cosh^2\\gamma l - \\sinh^2\\gamma l = 1$ (reciprok), $A = D$ (szimmetrikus). Kaszkád szakaszok láncmátrixai összeszorzódnak. $U_2 = Z_LI_2$ beírásával $Z_{\\text{be}} = \\frac{AZ_L + B}{CZ_L + D}$."
+    },
+    "explain": "A bemeneti impedancia közvetlenül adódik."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-44",
+  "title": "44. tétel: Bemeneti impedancia, illesztés",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-bemeneti-impedancia",
+   "emt-reflexio"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 44. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a távvezeték bemeneti impedanciájának fogalmát, számítási módját és speciális eseteit. Hogyan használható ez a mennyiség illesztési feladat megoldására?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Mekkora az $l$ hosszú, $Z_L$ lezárású ideális vezeték bemeneti impedanciája?",
+    "hints": [
+     "Az általános képletben $Z_L$ és $\\tan\\beta l$ is szerepel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_{\\text{be}} = Z_0\\frac{Z_L + jZ_0\\tan\\beta l}{Z_0 + jZ_L\\tan\\beta l}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{\\text{be}} = \\frac{Z_0^2}{Z_L}$",
+       "why": "Ez csak $\\lambda/4$ hosszú szakaszra igaz."
+      },
+      {
+       "text": "$Z_{\\text{be}} = jZ_0\\tan\\beta l$",
+       "why": "Ez csak rövidzárral lezárt vezetékre igaz."
+      },
+      {
+       "text": "$r_L = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
+       "why": "Ez a reflexiós tényező."
+      }
+     ]
+    },
+    "explain": "Veszteséges vezetékre $\\tan\\beta l$ helyett $\\tanh\\gamma l$ áll, $j$ nélkül."
+   },
+   {
+    "id": "negyed",
+    "prompt": "Mekkora a $\\lambda/4$ hosszú szakasz bemeneti impedanciája?",
+    "hints": [
+     "$\\beta l = \\pi/2$, $\\tan\\beta l \\to \\infty$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_{\\text{be}} = \\frac{Z_0^2}{Z_L}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{\\text{be}} = Z_L$",
+       "why": "Ez a $\\lambda/2$ hosszú szakasz, impedancia-ismétlés."
+      },
+      {
+       "text": "$Z_{\\text{be}} = -jZ_0\\,\\mathrm{ctg}\\,\\beta l$",
+       "why": "Ez a szakadással lezárt vezeték."
+      }
+     ]
+    },
+    "explain": "$\\beta l = \\pi/2$ esetén $Z_{\\text{be}} = Z_0^2/Z_L$ (negyedhullámos transzformátor)."
+   },
+   {
+    "id": "jelleg",
+    "prompt": "Milyen jellegű a rövidre zárt vezeték bemeneti impedanciája, ha $0 < \\beta l < \\pi/2$?",
+    "hints": [
+     "$Z_{\\text{be}} = jZ_0\\tan\\beta l$, és $\\tan\\beta l > 0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "induktív",
+       "correct": true
+      },
+      {
+       "text": "kapacitív",
+       "why": "Ez $\\pi/2 < \\beta l < \\pi$ esetén igaz, vagy rövid szakadt vezetékre."
+      },
+      {
+       "text": "tisztán valós",
+       "why": "Ez az illesztett lezárásra igaz."
+      }
+     ]
+    },
+    "explain": "Pozitív képzetes rész, induktív. A jelleg $\\lambda/2$-ként ismétlődik."
+   },
+   {
+    "id": "illesztes",
+    "prompt": "Hogyan illesztünk negyedhullámos szakasszal és csonkkal?",
+    "hints": [
+     "A $\\lambda/4$ szakasz bemeneti impedanciája $Z_0^2/R_L$, ennek kell $R_1$-nek lennie."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Negyedhullámos illesztés: $R_L$ és $R_1$ közé $Z_0 = \\sqrt{R_1R_L}$ hullámimpedanciájú $\\lambda/4$ szakasz.\n- Csonkos illesztés: a lezárástól olyan $d$ távolságot keresünk, ahol $\\mathrm{Re}\\{Y_{\\text{be}}\\} = 1/Z_0$, ott párhuzamos rövidrezárt (vagy szakadt) csonkkal kompenzáljuk a maradék szuszceptanciát."
+    },
+    "explain": "Illesztett vezetéken nincs reflexió."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-45",
+  "title": "45. tétel: Szabadtéri hullámterjedés, hullámegyenlet",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-sikhullam",
+   "emt-maxwell"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 45. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a szabadtéri hullámterjedés általános modelljét, és vezesse le az elektromos térerősségre vonatkozó hullámegyenletet.",
+  "steps": [
+   {
+    "id": "feltevesek",
+    "prompt": "Mik a modellfeltevések?",
+    "hints": [
+     "Nincs forrás, nincs veszteség, homogén közeg."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Töltés- és árammentes ($\\rho = 0$, $\\mathbf{J} = \\mathbf{0}$), homogén, izotrop, veszteségmentes szigetelő, $\\varepsilon$ és $\\mu$ állandó. Vezető közegben egy $-\\mu\\sigma\\,\\partial_t\\mathbf{E}$ csillapító tag is megjelenik."
+    },
+    "explain": "A legegyszerűbb közeg, amelyben hullám terjedhet."
+   },
+   {
+    "id": "levezetes",
+    "prompt": "Vezesd le a hullámegyenletet.",
+    "hints": [
+     "Vedd a II. Maxwell-egyenlet rotációját.",
+     "Használd a rot rot azonosságot."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\nabla\\times\\mathbf{E} = -\\mu\\partial_t\\mathbf{H}$ rotációját véve és $\\nabla\\times\\mathbf{H} = \\varepsilon\\partial_t\\mathbf{E}$-t beírva: $\\nabla\\times\\nabla\\times\\mathbf{E} = -\\mu\\varepsilon\\partial_t^2\\mathbf{E}$. Az azonosság $\\nabla\\times\\nabla\\times\\mathbf{E} = \\nabla(\\nabla\\cdot\\mathbf{E}) - \\Delta\\mathbf{E}$, és $\\nabla\\cdot\\mathbf{E} = 0$, így $\\Delta\\mathbf{E} - \\varepsilon\\mu\\frac{\\partial^2\\mathbf{E}}{\\partial t^2} = \\mathbf{0}$."
+    },
+    "explain": "Rot rot azonosság és forrásmentesség."
+   },
+   {
+    "id": "egyenlet",
+    "prompt": "Melyik a vektor-hullámegyenlet időtartományban?",
+    "hints": [
+     "Időtartományban második időderivált szerepel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\mathbf{E} - \\varepsilon\\mu\\frac{\\partial^2\\mathbf{E}}{\\partial t^2} = \\mathbf{0}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\mathbf{E} - \\gamma^2\\mathbf{E} = \\mathbf{0}$",
+       "why": "Ez a Helmholtz-egyenlet, szinuszos állandósult állapotban."
+      },
+      {
+       "text": "$\\frac{\\partial^2 u}{\\partial z^2} = L'C'\\frac{\\partial^2 u}{\\partial t^2}$",
+       "why": "Ez az ideális távvezeték hullámegyenlete."
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\frac{\\rho}{\\varepsilon}$",
+       "why": "Ez a Poisson-egyenlet."
+      }
+     ]
+    },
+    "explain": "Terjedési sebesség vákuumban $c = 1/\\sqrt{\\varepsilon_0\\mu_0} \\approx 3\\cdot 10^8\\,\\mathrm{m/s}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-46",
+  "title": "46. tétel: Komplex amplitúdó, Helmholtz-egyenlet",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-sikhullam",
+   "emt-fazor"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 46. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a térerősségvektor komplex amplitúdójának fogalmát (szinuszos állandósult állapot), és írja fel az elektromágneses hullámok Helmholtz-egyenletét az elektromos térerősségre.",
+  "steps": [
+   {
+    "id": "fazor",
+    "prompt": "Mi a komplex amplitúdó, és mivel helyettesítjük az időderiváltat?",
+    "hints": [
+     "Valós rész, $e^{j\\omega t}$ szorzóval."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf{E}(\\mathbf{r},t) = \\mathrm{Re}\\{\\mathbf{E}(\\mathbf{r})e^{j\\omega t}\\}$, ahol $\\mathbf{E}(\\mathbf{r})$ a helyfüggő komplex amplitúdó-vektor. $\\partial/\\partial t \\to j\\omega$."
+    },
+    "explain": "Szinuszos állandósult állapot fazoros leírása."
+   },
+   {
+    "id": "rot-h",
+    "prompt": "Melyik az I. Maxwell-egyenlet komplex alakja vezető közegben ($\\mathbf{J} = \\sigma\\mathbf{E}$)?",
+    "hints": [
+     "Vezetési és eltolási áram összege."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\nabla\\times\\mathbf{H} = (\\sigma + j\\omega\\varepsilon)\\mathbf{E}$",
+       "correct": true
+      },
+      {
+       "text": "$\\nabla\\times\\mathbf{E} = -j\\omega\\mu\\mathbf{H}$",
+       "why": "Ez a II. Maxwell-egyenlet komplex alakja."
+      },
+      {
+       "text": "$\\nabla\\times\\mathbf{H} = \\mathbf{J} + \\frac{\\partial\\mathbf{D}}{\\partial t}$",
+       "why": "Ez az időtartománybeli alak."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{J} + j\\omega\\mathbf{D} = (\\sigma + j\\omega\\varepsilon)\\mathbf{E}$."
+   },
+   {
+    "id": "gamma",
+    "prompt": "Mekkora a komplex terjedési tényező általános veszteséges közegben?",
+    "hints": [
+     "A két rotációs egyenlet együtthatóinak szorzata."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\gamma = \\sqrt{j\\omega\\mu(\\sigma + j\\omega\\varepsilon)}$",
+       "correct": true
+      },
+      {
+       "text": "$\\gamma = \\sqrt{Z'Y'}$",
+       "why": "Ez a távvezeték terjedési tényezője."
+      },
+      {
+       "text": "$\\gamma = j\\omega\\sqrt{\\mu\\varepsilon}$",
+       "why": "Ez csak ideális szigetelőre ($\\sigma = 0$) igaz."
+      },
+      {
+       "text": "$\\gamma = (1+j)\\sqrt{\\frac{\\omega\\mu\\sigma}{2}}$",
+       "why": "Ez a jó vezető közelítése ($\\sigma \\gg \\omega\\varepsilon$)."
+      }
+     ]
+    },
+    "explain": "$\\Delta\\mathbf{E} - \\gamma^2\\mathbf{E} = \\mathbf{0}$, $\\gamma = \\sqrt{j\\omega\\mu(\\sigma + j\\omega\\varepsilon)} = \\alpha + j\\beta$."
+   },
+   {
+    "id": "levezetes",
+    "prompt": "Vezesd le a Helmholtz-egyenletet.",
+    "hints": [
+     "Ugyanaz a lépéssor, mint a hullámegyenletnél, csak $j\\omega$-val."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\nabla\\times\\nabla\\times\\mathbf{E} = -j\\omega\\mu\\nabla\\times\\mathbf{H} = -j\\omega\\mu(\\sigma + j\\omega\\varepsilon)\\mathbf{E}$. Mivel $\\nabla\\cdot\\mathbf{E} = 0$, a bal oldal $-\\Delta\\mathbf{E}$, így $\\Delta\\mathbf{E} - \\gamma^2\\mathbf{E} = \\mathbf{0}$."
+    },
+    "explain": "Rot rot azonosság komplex alakban."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-47",
+  "title": "47. tétel: Síkhullám, TEM, távvezeték-analógia",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-sikhullam",
+   "emt-taviro-egyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 47. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Definiálja a síkhullám fogalmát, és írja fel a síkhullám egydimenziós Helmholtz-egyenletét. Mit jelent a TEM típusú terjedés? Miben áll a síkhullám-távvezeték analógia?",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mi a síkhullám, és mi az egydimenziós Helmholtz-egyenlete?",
+    "hints": [
+     "Csak $z$-től függ."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Fázisfrontjai párhuzamos síkok, a térjellemzők csak a terjedési irány menti koordinátától függenek. $\\frac{\\mathrm{d}^2\\mathbf{E}}{\\mathrm{d}z^2} - \\gamma^2\\mathbf{E} = \\mathbf{0}$, megoldása $e^{\\mp\\gamma z}$ alakú, $\\pm z$ irányban haladó hullám."
+    },
+    "explain": "A Helmholtz-egyenlet egydimenziós alakja."
+   },
+   {
+    "id": "tem",
+    "prompt": "Mit jelent a TEM terjedés?",
+    "hints": [
+     "Transzverzális elektromos és mágneses."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$E_z = 0$ és $H_z = 0$: mindkét tér merőleges a terjedési irányra",
+       "correct": true
+      },
+      {
+       "text": "$E_z = 0$, de $H_z \\ne 0$",
+       "why": "Ez a TE módus, csőtápvonalban terjedhet."
+      },
+      {
+       "text": "$H_z = 0$, de $E_z \\ne 0$",
+       "why": "Ez a TM módus, csőtápvonalban terjedhet."
+      }
+     ]
+    },
+    "explain": "TEM: E és H is transzverzális."
+   },
+   {
+    "id": "analogia",
+    "prompt": "A síkhullám és távvezeték analógiában mi felel meg a soros impedanciának ($Z'$)?",
+    "hints": [
+     "$\\mathrm{d}E_x/\\mathrm{d}z = -j\\omega\\mu H_y$ ugyanolyan alakú, mint $\\mathrm{d}U/\\mathrm{d}z = -Z'I$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$j\\omega\\mu$",
+       "correct": true
+      },
+      {
+       "text": "$\\sigma + j\\omega\\varepsilon$",
+       "why": "Ez a párhuzamos admittancia ($Y'$) megfelelője."
+      },
+      {
+       "text": "$\\sqrt{\\frac{j\\omega\\mu}{\\sigma + j\\omega\\varepsilon}}$",
+       "why": "Ez a hullámimpedancia, $Z_0$ megfelelője."
+      }
+     ]
+    },
+    "explain": "$E_x \\leftrightarrow U$, $H_y \\leftrightarrow I$, $j\\omega\\mu \\leftrightarrow Z'$, $\\sigma + j\\omega\\varepsilon \\leftrightarrow Y'$, $Z_w \\leftrightarrow Z_0$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-48",
+  "title": "48. tétel: Síkhullám ideális szigetelőben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-sikhullam",
+   "emt-hullamimpedancia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 48. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a síkhullám viselkedését ideális szigetelőben. Térjen ki a hullámparaméterek, a fázissebesség és a hullámhossz számítására.",
+  "steps": [
+   {
+    "id": "beta",
+    "prompt": "Mennyi a csillapítás és a fázisállandó ideális szigetelőben?",
+    "hints": [
+     "$\\sigma = 0$ mellett $\\gamma = j\\omega\\sqrt{\\mu\\varepsilon}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\alpha = 0$, $\\beta = \\omega\\sqrt{\\mu\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$\\alpha = \\beta = \\sqrt{\\pi f\\mu\\sigma}$",
+       "why": "Ez a jó vezető esete."
+      },
+      {
+       "text": "$\\alpha = 0$, $\\beta = \\omega\\sqrt{L'C'}$",
+       "why": "Ez az ideális távvezeték fázisállandója."
+      }
+     ]
+    },
+    "explain": "$\\gamma = j\\omega\\sqrt{\\mu\\varepsilon}$, így $\\alpha = 0$, $\\beta = \\omega\\sqrt{\\mu\\varepsilon} = 2\\pi/\\lambda$."
+   },
+   {
+    "id": "zw",
+    "prompt": "Mekkora a közeg hullámimpedanciája?",
+    "hints": [
+     "$Z_w = E_x/H_y$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "why": "Ez a távvezeték hullámimpedanciája."
+      },
+      {
+       "text": "$Z_w = \\frac{1+j}{\\sigma\\delta}$",
+       "why": "Ez a jó vezető hullámimpedanciája."
+      }
+     ]
+    },
+    "explain": "$Z_w = \\sqrt{\\mu/\\varepsilon} = Z_0\\sqrt{\\mu_r/\\varepsilon_r}$, ahol itt $Z_0$ a vákuum hullámimpedanciája."
+   },
+   {
+    "id": "z0",
+    "prompt": "Mekkora a vákuum hullámimpedanciája?",
+    "hints": [
+     "$Z_0 = \\sqrt{\\mu_0/\\varepsilon_0}$.",
+     "Közelítőleg $120\\pi$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 376.7,
+     "unit": "Ω",
+     "alt": [
+      377
+     ]
+    },
+    "explain": "**Képlet:** $Z_0=\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $Z_0\\approx120\\pi\\approx377\\ \\Omega$"
+   },
+   {
+    "id": "vf",
+    "prompt": "Hogyan számítjuk a fázissebességet és a hullámhosszat?",
+    "hints": [
+     "A közegben lassabb a hullám, mint vákuumban."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$v_f = \\frac{1}{\\sqrt{\\varepsilon\\mu}} = \\frac{c}{\\sqrt{\\varepsilon_r\\mu_r}}$, $\\lambda = \\frac{v_f}{f} = \\frac{2\\pi}{\\beta}$."
+    },
+    "explain": "A sebesség $\\sqrt{\\varepsilon_r\\mu_r}$-szer kisebb, mint $c$."
+   }
+  ],
+  "jelek": {
+   "Z_0": "vákuum hullámimpedanciája",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-tetel-49",
+  "title": "49. tétel: Komplex Poynting-vektor, polarizáció",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-polarizacio",
+   "emt-energia"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 49. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse, hogy miként terjed az energia a síkhullámban, vezesse be és értelmezze a komplex Poynting-vektort. Ismertesse a polarizáció fogalmát és fajtáit síkhullámra vonatkozóan.",
+  "steps": [
+   {
+    "id": "sc",
+    "prompt": "Melyik a komplex Poynting-vektor (csúcsérték-fazorokkal)?",
+    "hints": [
+     "Konjugált kell, és csúcsértéknél fél szorzó."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{S}_c = \\frac{1}{2}\\mathbf{E}\\times\\mathbf{H}^*$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{S} = \\mathbf{E}\\times\\mathbf{H}$",
+       "why": "Ez a pillanatnyi Poynting-vektor, időfüggvényekkel."
+      },
+      {
+       "text": "$w = \\frac{1}{2}\\mathbf{E}\\cdot\\mathbf{D} + \\frac{1}{2}\\mathbf{H}\\cdot\\mathbf{B}$",
+       "why": "Ez az energiasűrűség."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{S}_c = \\frac{1}{2}\\mathbf{E}\\times\\mathbf{H}^*$, valós része az időátlagos teljesítménysűrűség, képzetes része a meddő. Effektív érték fazorokkal az 1/2 elmarad."
+   },
+   {
+    "id": "energia",
+    "prompt": "Hogyan terjed az energia a síkhullámban?",
+    "hints": [
+     "Elektromos és mágneses energiasűrűség egyenlő."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Veszteségmentes síkhullámban $w_e = w_m$, és $\\mathbf{S}_{\\text{átl}} = v\\,w_{\\text{átl}}\\,\\mathbf{e}_z$, az energia a fázissebességgel terjed. $+z$ irányú hullámra $\\mathbf{S}_{\\text{átl}} = \\frac{1}{2}\\frac{|E_0|^2}{Z_w}\\mathbf{e}_z$ ($E_0$ csúcsérték, $Z_w$ valós)."
+    },
+    "explain": "Teljesítménysűrűség = sebesség szorozva energiasűrűség."
+   },
+   {
+    "id": "cirk",
+    "prompt": "Milyen a polarizáció, ha $|E_x| = |E_y|$ és a fáziskülönbség $\\pm\\pi/2$?",
+    "hints": [
+     "Egyenlő amplitúdó és negyed periódus eltolás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "cirkuláris (kör)",
+       "correct": true
+      },
+      {
+       "text": "lineáris",
+       "why": "Ez akkor van, ha a fáziskülönbség 0 vagy $\\pi$, vagy az egyik komponens nulla."
+      },
+      {
+       "text": "elliptikus",
+       "why": "Ez az általános eset, amikor sem lineáris, sem cirkuláris."
+      }
+     ]
+    },
+    "explain": "Az E vektor állandó nagysággal körbeforog."
+   },
+   {
+    "id": "fajtak",
+    "prompt": "Mi a polarizáció, és mik a fajtái?",
+    "hints": [
+     "Egyenes, kör, ellipszis."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Az $\\mathbf{E}$ vektor végpontjának mozgása a terjedési irányra merőleges síkban. Lineáris ($\\Delta\\phi = 0$ vagy $\\pi$), cirkuláris ($|E_x| = |E_y|$, $\\Delta\\phi = \\pm\\pi/2$, a forgásirányt $\\Delta\\phi$ előjele adja), elliptikus (általános eset). IEEE konvenció szerint jobbos, ha a terjedési irányba nézve az óramutatóval egyezően forog, az optikai konvenció ennek ellentéte."
+    },
+    "explain": "Három fajta, a komponensek amplitúdója és fázisa dönt."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-50",
+  "title": "50. tétel: Síkhullám közeghatáron, merőleges beesés",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-meroleges-beeses",
+   "emt-hatarfeltetel"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 50. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a síkhullám viselkedését anyaghatáron, különös tekintettel a merőleges beesésre. Hogyan alkalmazható utóbbinál a távvezeték analógia? Mi a szerepe a közeghatár-feltételeknek?",
+  "steps": [
+   {
+    "id": "hatar",
+    "prompt": "Milyen határfeltételekből indulunk, és mit adnak?",
+    "hints": [
+     "Két egyenlet, két ismeretlen: $E_r$ és $E_t$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A tangenciális térerősségek folytonosak a $z = 0$ határon: $E_i + E_r = E_t$, és $H_i - H_r = H_t$, azaz $\\frac{E_i - E_r}{Z_{w1}} = \\frac{E_t}{Z_{w2}}$. (H folytonossága felületi áram nélkül, véges vezetőképességnél igaz.)"
+    },
+    "explain": "Tangenciális E és H folytonossága."
+   },
+   {
+    "id": "r",
+    "prompt": "Mekkora a reflexiós tényező merőleges beesésnél?",
+    "hints": [
+     "A 2. közeg a lezárás, az 1. közeg a vezeték."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r = \\frac{Z_{w2} - Z_{w1}}{Z_{w2} + Z_{w1}}$",
+       "correct": true
+      },
+      {
+       "text": "$t = \\frac{2Z_{w2}}{Z_{w2} + Z_{w1}}$",
+       "why": "Ez a transzmissziós (áthatolási) tényező."
+      },
+      {
+       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
+       "why": "Ez a reflexiós tényező nagysága az állóhullámarányból."
+      }
+     ]
+    },
+    "explain": "$r = \\frac{Z_{w2} - Z_{w1}}{Z_{w2} + Z_{w1}}$, $t = 1 + r$."
+   },
+   {
+    "id": "analogia",
+    "prompt": "Hogyan alkalmazható a távvezeték analógia, és mi van ferde beesésnél?",
+    "hints": [
+     "Közeg ↔ vezeték, hullámimpedancia ↔ $Z_0$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A határ két távvezeték csatlakozásának felel meg, a 2. közeg hullámimpedanciája a lezárás. Rétegzett közegnél a bemeneti impedanciát rétegről rétegre transzformáljuk. Ferde beesés: a beesési és a visszaverődési szög egyenlő, a törésre $k_1\\sin\\vartheta_1 = k_2\\sin\\vartheta_2$ (Snellius-Descartes). A tényezőket a két polarizációra a Fresnel-képletek adják. Párhuzamos polarizációnál a Brewster-szögnél nincs reflexió, sűrűbb közegből ritkábba lépve a határszög felett teljes visszaverődés van."
+    },
+    "explain": "A merőleges beesés pontosan egy távvezeték-csatlakozás."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-51",
+  "title": "51. tétel: Síkhullám vezetőben, behatolási mélység",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-behatolasi-melyseg"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 51. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse a síkhullám viselkedését vezető anyagban! Térjen ki a hullámparaméterek számítására, valamint a behatolási mélység fogalmára! Hogyan alkalmazható ez a jelenség nagyfrekvenciás terek árnyékolására?",
+  "steps": [
+   {
+    "id": "gamma",
+    "prompt": "Mekkora $\\gamma$, $\\alpha$ és $\\beta$ jó vezetőben?",
+    "hints": [
+     "Hagyd el $j\\omega\\varepsilon$-t $\\sigma$ mellett."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\sigma \\gg \\omega\\varepsilon$ esetén $\\gamma = \\sqrt{j\\omega\\mu\\sigma} = (1+j)\\sqrt{\\frac{\\omega\\mu\\sigma}{2}}$, így $\\alpha = \\beta = \\sqrt{\\pi f\\mu\\sigma}$."
+    },
+    "explain": "$\\sqrt{j} = (1+j)/\\sqrt{2}$."
+   },
+   {
+    "id": "delta",
+    "prompt": "Mekkora a behatolási mélység?",
+    "hints": [
+     "$\\delta = 1/\\alpha$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}}$",
+       "correct": true
+      },
+      {
+       "text": "$\\tau = \\frac{\\varepsilon}{\\sigma}$",
+       "why": "Ez a töltésrelaxáció időállandója."
+      },
+      {
+       "text": "$Z_w = \\frac{1+j}{\\sigma\\delta}$",
+       "why": "Ez a jó vezető hullámimpedanciája."
+      },
+      {
+       "text": "$\\lambda = \\frac{2\\pi}{\\beta}$",
+       "why": "Ez a hullámhossz általános képlete."
+      }
+     ]
+    },
+    "explain": "$\\delta = 1/\\alpha = \\sqrt{2/(\\omega\\mu\\sigma)} = 1/\\sqrt{\\pi f\\mu\\sigma}$."
+   },
+   {
+    "id": "szazalek",
+    "prompt": "Hány százalékára csökken a térerősség $\\delta$ mélységben?",
+    "hints": [
+     "$e^{-\\delta/\\delta} = e^{-1}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 36.8,
+     "unit": "%",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $\\dfrac{E}{E_0}=\\exp(-n)$\n\n**Behelyettesítés:** $n\\mapsto1$\n\n**Számolva:** $\\dfrac{E}{E_0}=e^{-1}\\approx0{,}368=36{,}8\\ \\%$\n\nA térerősség amplitúdója $E_0\\,e^{-z/\\delta}$ szerint csillapodik, és $z=\\delta$ mélységben $n=z/\\delta=1$. Ez kb. 37%."
+   },
+   {
+    "id": "arnyekolas",
+    "prompt": "Mit mondhatunk a hullámimpedanciáról, a hullámhosszról és az árnyékolásról?",
+    "hints": [
+     "Reflexió és csillapítás együtt árnyékol."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$Z_w = (1+j)\\frac{1}{\\sigma\\delta}$, nagyon kicsi, 45°-os fázisú. A vezetőben $\\lambda_v = 2\\pi\\delta$, $v_f = \\omega\\delta$, mindkettő nagyon kicsi. Árnyékolás: a kis $Z_w$ miatt a fémlapon a hullám csaknem teljesen visszaverődik ($r \\approx -1$), a behatoló maradék $e^{-d/\\delta}$ szerint csillapodik. Hatásos árnyékoláshoz $d \\gg \\delta$ falvastagság kell."
+    },
+    "explain": "Árnyékolás: visszaverődés plusz exponenciális csillapodás."
+   }
+  ],
+  "jelek": {
+   "\\frac{E}{E_0}": "térerősség aránya",
+   "n": "mélység és behatolási mélység aránya"
+  }
+ },
+ {
+  "id": "emt-tetel-52",
+  "title": "52. tétel: Áramkiszorítás hengeres vezetőben",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-behatolasi-melyseg"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 52. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Kérdés:** Ismertesse az áramkiszorítás ~~és a közelségi hatás~~ jelenségét, és szemléltesse ~~azokat~~ hengeres vezetőn. Milyen aszimptotikus modelleket ismer a hengeres vezető nagyfrekvenciás ellenállásának számítására?\n\nAz áthúzott rész (közelségi hatás) a 2022/23. őszi tételsorban nem követelmény.",
+  "steps": [
+   {
+    "id": "jelenseg",
+    "prompt": "Mi az áramkiszorítás?",
+    "hints": [
+     "Örvényáramok a vezető belsejében."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Váltakozó áramnál a vezető belsejében változó mágneses fluxus örvényáramokat indukál, amelyek a tengely közelében gyengítik, a felület felé erősítik az áramot. Az áram a felületi rétegre szorul."
+    },
+    "explain": "Skin-hatás: az áram a felületen folyik."
+   },
+   {
+    "id": "rac",
+    "prompt": "Mekkora egy $r_0$ sugarú, $l$ hosszú vezeték ellenállása nagy frekvencián ($r_0 \\gg \\delta$)?",
+    "hints": [
+     "Az áram egy $\\delta$ vastag, $2\\pi r_0$ kerületű gyűrűben folyik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_{\\mathrm{ac}} \\approx \\frac{l}{\\sigma\\cdot 2\\pi r_0\\delta}$",
+       "correct": true
+      },
+      {
+       "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
+       "why": "Ez az egyenáramú ellenállás, kis frekvencián ($r_0 \\ll \\delta$) érvényes."
+      },
+      {
+       "text": "$R_\\sim = \\frac{1}{\\sigma\\delta}$",
+       "why": "Ez a felületi (négyzetes) ellenállás, Ω egységben, hossz nélkül."
+      }
+     ]
+    },
+    "explain": "$R_{\\mathrm{ac}} \\approx \\frac{l}{\\sigma 2\\pi r_0\\delta} = R_{\\mathrm{dc}}\\frac{r_0}{2\\delta} \\propto \\sqrt{f}$."
+   },
+   {
+    "id": "aszimptota",
+    "prompt": "Add meg a pontosabb aszimptotákat.",
+    "hints": [
+     "Két határeset: $r_0 \\gg \\delta$ és $r_0 \\ll \\delta$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Nagy frekvencián $\\frac{R}{R_{\\mathrm{dc}}} \\approx \\frac{r_0}{2\\delta} + \\frac{1}{4}$, kis frekvencián $\\approx 1 + \\frac{1}{48}\\left(\\frac{r_0}{\\delta}\\right)^4$."
+    },
+    "explain": "Két aszimptotikus modell a két szélső esetre."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-53",
+  "title": "53. tétel: Hertz-dipólus, közeltér és távoltér",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-hertz-dipolus"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 53. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse a Hertz-dipólus fogalmát valamint elektromos és mágneses terének fő jellemzőit! Mit jelent a közeltér és a távoltér?",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mi a Hertz-dipólus, és mi a közeltér?",
+    "hints": [
+     "Rövid, egyenletes áramú szakasz."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$l \\ll \\lambda$ hosszú, mentén állandó $I(t) = I_0\\cos\\omega t$ áramú elemi sugárzó. Közeltérben ($r \\ll \\lambda$) az $1/r^3$ és $1/r^2$ tagok dominálnak, reaktív, meddő energiát tároló tér."
+    },
+    "explain": "Az elemi antenna modellje."
+   },
+   {
+    "id": "tavol",
+    "prompt": "Hogyan csökken a tér a távoltérben ($r \\gg \\lambda$)?",
+    "hints": [
+     "A sugárzási tér csökken a leglassabban."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1/r$ szerint",
+       "correct": true
+      },
+      {
+       "text": "$1/r^3$ szerint",
+       "why": "Ez a közeltér legerősebb tagja."
+      },
+      {
+       "text": "$1/r^2$ szerint",
+       "why": "Ez is közeltéri tag."
+      }
+     ]
+    },
+    "explain": "Távoltérben $1/r$, $\\mathbf{E} \\perp \\mathbf{H} \\perp \\mathbf{e}_r$, és $E_\\theta/H_\\phi = Z_0 \\approx 377\\,\\Omega$."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-54",
+  "title": "54. tétel: Hertz-dipólus távoltere, teljesítmény",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-hertz-dipolus"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 54. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse a Hertz-dipólus távolterének jellemzőit! Térjen ki a teljesítményáramlásra is!",
+  "steps": [
+   {
+    "id": "ter",
+    "prompt": "Írd fel a távoltér komponenseit és a Poynting-vektor időátlagát.",
+    "hints": [
+     "$E_\\theta$ és $H_\\phi$ aránya $Z_0$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$E_\\theta = jZ_0\\frac{I_0l\\beta}{4\\pi r}\\sin\\theta\\,e^{-j\\beta r}$, $H_\\phi = j\\frac{I_0l\\beta}{4\\pi r}\\sin\\theta\\,e^{-j\\beta r}$. $S_{\\text{átl}} = \\frac{1}{2}\\frac{|E_\\theta|^2}{Z_0} = \\frac{Z_0I_0^2\\beta^2l^2}{32\\pi^2r^2}\\sin^2\\theta$."
+    },
+    "explain": "A kisugárzás $\\sin^2\\theta$ szerint függ az iránytól."
+   },
+   {
+    "id": "rs",
+    "prompt": "Mekkora a Hertz-dipólus sugárzási ellenállása?",
+    "hints": [
+     "$P_s = \\frac{1}{2}R_sI_0^2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_s = 80\\pi^2\\left(\\frac{l}{\\lambda}\\right)^2$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0 \\approx 120\\pi\\,\\Omega$",
+       "why": "Ez a vákuum hullámimpedanciája."
+      },
+      {
+       "text": "$R_\\sim = \\frac{1}{\\sigma\\delta}$",
+       "why": "Ez a vezető felületi ellenállása."
+      }
+     ]
+    },
+    "explain": "$P_s = \\oint S_{\\text{átl}}\\,\\mathrm{d}A = \\frac{1}{2}R_sI_0^2$, $R_s = 80\\pi^2(l/\\lambda)^2$ Ω."
+   }
+  ]
+ },
+ {
+  "id": "emt-tetel-55",
+  "title": "55. tétel: Antennajellemzők",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-antenna",
+   "emt-hertz-dipolus"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 55. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse az alapvető antennajellemzőket (iránykarakterisztika, sugárzási ellenállás, irányhatás, antennanyereség, hatásos felület), és adja meg ezek értékét a Hertz-dipólusra!",
+  "steps": [
+   {
+    "id": "jellemzok",
+    "prompt": "Definiáld a jellemzőket, és add meg a Hertz-dipólus értékeit.",
+    "hints": [
+     "Öt jellemző: irány, ellenállás, irányhatás, nyereség, felület."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "- Iránykarakterisztika: $F(\\theta) = |E(\\theta)|/|E_{\\max}|$, Hertz-dipólusra $\\sin\\theta$.\n- Irányhatás: $D = S_{\\max}/S_{\\text{átl, gömb}}$, Hertz-dipólusra 1,5.\n- Nyereség: $G = \\eta D$, $\\eta = P_s/(P_s + P_{\\text{veszt}})$.\n- Sugárzási ellenállás: $R_s = 80\\pi^2(l/\\lambda)^2$.\n- Hatásos felület: $A_h = \\frac{\\lambda^2}{4\\pi}G$, Hertz-dipólusra $\\frac{3\\lambda^2}{8\\pi}$."
+    },
+    "explain": "Veszteségmentes Hertz-dipólusra $G = D = 1{,}5$."
+   },
+   {
+    "id": "d",
+    "prompt": "Mekkora a Hertz-dipólus irányhatása?",
+    "hints": [
+     "A maximális és a gömbre átlagolt teljesítménysűrűség aránya.",
+     "A $\\sin^2\\theta$ átlaga a gömbön $2/3$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $D=\\dfrac{4\\pi}{\\Omega_A}$\n\n**Behelyettesítés:** $\\Omega_A\\mapsto8{,}378\\ \\mathrm{sr}$\n\n**Számolva:** $D=\\dfrac{4\\pi}{8\\pi/3}=1{,}5$\n\nItt $\\Omega_A=\\int F^2\\,\\mathrm d\\Omega=8\\pi/3$ a sugárzási térszög, vagyis $D=1/(2/3)$."
+   }
+  ],
+  "jelek": {
+   "D": "irányhatás",
+   "\\Omega_A": "sugárzási térszög"
+  }
+ },
+ {
+  "id": "emt-tetel-56",
+  "title": "56. tétel: Antennák átviteli egyenlete",
+  "unit": "u08-tetelek",
+  "tipus": "tetel",
+  "tema": [
+   "emt-szobeli",
+   "emt-antenna"
+  ],
+  "ev": "2022",
+  "origin": "2022/23 ősz szóbeli tételsor, 56. tétel (EMTA ellenőrzött tételkidolgozás)",
+  "statement": "**Nem követelmény:** ez a tétel a 2022/23. őszi tételsorban teljesen áthúzva szerepel, csak a teljesség kedvéért van itt.\n\n**Kérdés:** Ismertesse az antennákra vonatkozó átviteli egyenletet, és értelmezze annak összetevőit!",
+  "steps": [
+   {
+    "id": "friis",
+    "prompt": "Melyik a Friis-féle átviteli egyenlet?",
+    "hints": [
+     "Adóteljesítmény, két nyereség és a szabadtéri csillapítás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P_v = P_aG_aG_v\\left(\\frac{\\lambda}{4\\pi r}\\right)^2$",
+       "correct": true
+      },
+      {
+       "text": "$A_h = \\frac{\\lambda^2}{4\\pi}G$",
+       "why": "Ez a hatásos felület és a nyereség kapcsolata."
+      },
+      {
+       "text": "$P_s = \\frac{1}{2}R_sI_0^2$",
+       "why": "Ez a kisugárzott teljesítmény a sugárzási ellenállással."
+      }
+     ]
+    },
+    "explain": "$P_v = P_aG_aG_v(\\lambda/4\\pi r)^2$."
+   },
+   {
+    "id": "ertelmezes",
+    "prompt": "Értelmezd a tagokat és az érvényességi feltételeket.",
+    "hints": [
+     "Mikor használhatók a nyereségek egyszerű szorzatként?"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$P_a$ az adóteljesítmény, $G_a$, $G_v$ az adó- és vevőantenna nyeresége, $r$ a távolság, $(\\lambda/4\\pi r)^2$ a szabadtéri terjedési csillapítás reciproka. Távoltérben, impedancia- és polarizációillesztés mellett, lineáris (nem dB-es) nyereségekkel érvényes."
+    },
+    "explain": "dB-ben a tagok összeadódnak."
+   }
+  ]
+ }
+]

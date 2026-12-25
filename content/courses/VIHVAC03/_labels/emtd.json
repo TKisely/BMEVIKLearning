@@ -1,0 +1,277 @@
+[
+ {
+  "id": "emt-tavvezetek",
+  "course": "VIHVAC03",
+  "name": "Távvezeték",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "tavvezetek",
+   "tavvezetekek",
+   "transmission line",
+   "tapvonal",
+   "elosztott parameteru halozat",
+   "elosztott parameter",
+   "vezetekpar",
+   "idealis tavvezetek",
+   "vesztesegmentes vezetek",
+   "legvezetek"
+  ]
+ },
+ {
+  "id": "emt-taviro-egyenletek",
+  "course": "VIHVAC03",
+  "name": "Távíró-egyenletek",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "taviro egyenletek",
+   "taviro egyenlet",
+   "taviroegyenletek",
+   "telegrafegyenlet",
+   "telegraph equations",
+   "hullamegyenlet tavvezetek",
+   "d alembert",
+   "rlgc",
+   "r l g c"
+  ]
+ },
+ {
+  "id": "emt-hullamimpedancia",
+  "course": "VIHVAC03",
+  "name": "Hullámimpedancia",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "hullamimpedancia",
+   "hullamellenallas",
+   "z0",
+   "karakterisztikus impedancia",
+   "characteristic impedance",
+   "lecher hullamimpedancia",
+   "kethuzalos tapvonal",
+   "koaxialis kabel hullamimpedancia",
+   "vakuum hullamimpedancia",
+   "kozeg hullamimpedancia",
+   "120 pi",
+   "377 ohm"
+  ]
+ },
+ {
+  "id": "emt-terjedesi-egyutthato",
+  "course": "VIHVAC03",
+  "name": "Terjedési együttható, hullámhossz",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "terjedesi egyutthato",
+   "terjedesi tenyezo",
+   "gamma",
+   "alfa",
+   "beta",
+   "csillapitasi tenyezo",
+   "fazistenyezo",
+   "fazisegyutthato",
+   "hullamhossz a vezeteken",
+   "fazissebesseg",
+   "terjedesi sebesseg",
+   "diszperzio"
+  ]
+ },
+ {
+  "id": "emt-reflexio",
+  "course": "VIHVAC03",
+  "name": "Reflexiós tényező, illesztés",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "reflexio",
+   "reflexios tenyezo",
+   "reflexios egyutthato",
+   "visszaverodes",
+   "visszavert hullam",
+   "illesztes",
+   "illesztett lezaras",
+   "lezaras",
+   "lezaro impedancia",
+   "rosszul illesztett"
+  ]
+ },
+ {
+  "id": "emt-allohullamarany",
+  "course": "VIHVAC03",
+  "name": "Állóhullám, állóhullámarány",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "allohullamarany",
+   "vswr",
+   "swr",
+   "allohullam",
+   "haladohullam",
+   "umax",
+   "umin",
+   "feszultsegmaximum",
+   "feszultsegminimum",
+   "szallithato teljesitmeny",
+   "csomopont",
+   "duzzadohely"
+  ]
+ },
+ {
+  "id": "emt-bemeneti-impedancia",
+  "course": "VIHVAC03",
+  "name": "Bemeneti impedancia",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "bemeneti impedancia",
+   "zbe",
+   "negyedhullamu vezetek",
+   "lambda/4",
+   "negyedhullamu transzformator",
+   "impedanciatranszformator",
+   "felhullamu vezetek",
+   "rovidre zart vezetek",
+   "szakadassal lezart vezetek",
+   "uresjarasi es rovidzarasi meres"
+  ]
+ },
+ {
+  "id": "emt-lanckarakterisztika",
+  "course": "VIHVAC03",
+  "name": "Lánckarakterisztika",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "lanckarakterisztika",
+   "lancmatrix",
+   "ketkapu",
+   "abcd parameterek",
+   "a parameterek",
+   "u1 u2",
+   "rovid vezetek helyettesito kep"
+  ]
+ },
+ {
+  "id": "emt-menetdiagram",
+  "course": "VIHVAC03",
+  "name": "Bekapcsolási jelenség, menetdiagram",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "menetdiagram",
+   "bekapcsolas",
+   "bekapcsolasi jelenseg",
+   "tranziens tavvezeteken",
+   "feszultseglepcso",
+   "futasi ido",
+   "aramlepcso",
+   "egysegugras tavvezeteken"
+  ]
+ },
+ {
+  "id": "emt-tavvezetek-rezonancia",
+  "course": "VIHVAC03",
+  "name": "Távvezeték rezonanciája",
+  "unit": "u06-tavvezetek",
+  "syn": [
+   "rezonancia",
+   "rezonanciafrekvencia",
+   "rezonans frekvencia",
+   "sajatfrekvencia",
+   "rezonator",
+   "legkisebb rezonanciafrekvencia"
+  ]
+ },
+ {
+  "id": "emt-sikhullam",
+  "course": "VIHVAC03",
+  "name": "Síkhullám",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "sikhullam",
+   "sikhullamok",
+   "tem hullam",
+   "helmholtz",
+   "helmholtz egyenlet",
+   "hullamegyenlet",
+   "elektromagneses hullam",
+   "uniform plane wave",
+   "plane wave",
+   "szigetelo kozeg",
+   "jobbsodras"
+  ]
+ },
+ {
+  "id": "emt-behatolasi-melyseg",
+  "course": "VIHVAC03",
+  "name": "Behatolási mélység, áramkiszorítás",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "behatolasi melyseg",
+   "skin",
+   "skin hatas",
+   "skin effect",
+   "skin melyseg",
+   "aramkiszoritas",
+   "jo vezeto",
+   "valtakozo aramu ellenallas",
+   "orvenyaram",
+   "felszini aramsuruseg"
+  ]
+ },
+ {
+  "id": "emt-meroleges-beeses",
+  "course": "VIHVAC03",
+  "name": "Merőleges beesés, törésmutató",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "meroleges beeses",
+   "toresmutato",
+   "transzmisszios tenyezo",
+   "ket kozeg hatara",
+   "sikhullam reflexio",
+   "dielektrikum reflexio",
+   "optikailag surubb"
+  ]
+ },
+ {
+  "id": "emt-polarizacio",
+  "course": "VIHVAC03",
+  "name": "Polarizáció",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "polarizacio",
+   "cirkularis polarizacio",
+   "linearis polarizacio",
+   "elliptikus polarizacio",
+   "korkoros polarizacio"
+  ]
+ },
+ {
+  "id": "emt-hertz-dipolus",
+  "course": "VIHVAC03",
+  "name": "Hertz-dipólus, sugárzás",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "hertz",
+   "hertz dipolus",
+   "elemi dipolus",
+   "sugarzas",
+   "sugarzasi ellenallas",
+   "kisugarzott teljesitmeny",
+   "tavolter",
+   "kozelter",
+   "dipolantenna",
+   "rovid antenna"
+  ]
+ },
+ {
+  "id": "emt-csotapvonal",
+  "course": "VIHVAC03",
+  "name": "Csőtápvonal (kiegészítő)",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "csotapvonal",
+   "hullamvezeto",
+   "waveguide",
+   "te10",
+   "tm11",
+   "hatarfrekvencia",
+   "hatarhullamhossz",
+   "modus"
+  ]
+ }
+]

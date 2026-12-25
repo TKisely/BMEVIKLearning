@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'
+import { SearchPage } from '../../components/Search'
+---
+<Base title="Tudástár" wide noSearch>
+  <h1>Tudástár</h1>
+  <p class="muted">Minden lecke, feladat és képlet címkékkel: félév, kurzus, típus, téma, év. Írj be egy fogalmat, vagy szűrj a bal oldalon. Mezők: <code>kurzus:emt</code> <code>tipus:zh</code> <code>ev:2023</code> <code>felev:4</code>.</p>
+  <SearchPage client:only="react" />
+</Base>

@@ -1,0 +1,953 @@
+[
+ {
+  "id": "emt-sh-z0",
+  "title": "A vákuum hullámimpedanciája",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-sikhullam",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMT gyakorlati tankönyv 8. fejezet, elméleti összefoglaló",
+  "statement": "Mekkora a vákuum (és a levegő) hullámimpedanciája, és milyen kapcsolat van síkhullámban az elektromos és a mágneses térerősség nagysága között?",
+  "steps": [
+   {
+    "id": "z0",
+    "prompt": "Mekkora $Z_0=\\sqrt{\\mu_0/\\varepsilon_0}$?",
+    "hints": [
+     "$Z_0\\approx120\\pi\\ \\Omega$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 377,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $Z_0=\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $Z_0=\\sqrt{\\dfrac{4\\pi\\cdot10^{-7}}{8{,}854\\cdot10^{-12}}}\\approx377\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{\\mu_0/\\varepsilon_0}\\approx120\\pi\\approx377\\ \\Omega$."
+   },
+   {
+    "id": "eh",
+    "prompt": "Melyik összefüggés igaz síkhullámra ideális szigetelőben?",
+    "hints": [
+     "A hullámimpedancia a két térerősség aránya."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|\\mathbf{E}|=Z|\\mathbf{H}|$, és a két tér fázisban van",
+       "correct": true
+      },
+      {
+       "text": "$|\\mathbf{H}|=Z|\\mathbf{E}|$",
+       "why": "Fordítva: $Z$ mértékegysége ohm, az $E/H$ hányados V/A."
+      },
+      {
+       "text": "$|\\mathbf{E}|=Z|\\mathbf{H}|$, és a két tér $45^\\circ$-kal eltér",
+       "why": "$45^\\circ$ eltérés jó vezetőben van, ahol $Z\\approx\\frac{1+j}{\\sigma\\delta}$."
+      },
+      {
+       "text": "$\\mathbf{E}\\parallel\\mathbf{H}$",
+       "why": "A két tér egymásra és a terjedési irányra is merőleges (TEM hullám)."
+      }
+     ]
+    },
+    "explain": "Szigetelőben $Z=\\sqrt{\\mu/\\varepsilon}$ valós, $|\\mathbf{E}|=Z|\\mathbf{H}|$, a térerősségek fázisban vannak."
+   }
+  ],
+  "jelek": {
+   "Z_0": "vákuum hullámimpedanciája",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-sh-poynting",
+  "title": "Síkhullám teljesítménysűrűsége",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-energia",
+   "emt-sikhullam"
+  ],
+  "origin": "EMT gyakorlati tankönyv 8. fejezet, elméleti összefoglaló",
+  "statement": "Hogyan számoljuk szinuszos esetben az átlagos teljesítménysűrűséget, és mennyi ez egy szigetelőben haladó síkhullámra?",
+  "steps": [
+   {
+    "id": "komplex",
+    "prompt": "Mi a komplex Poynting-vektor?",
+    "hints": [
+     "Komplex amplitúdókkal a teljesítményhez $\\frac12$ szorzó és konjugált kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{S}=\\tfrac12\\mathbf{E}\\times\\mathbf{H}^*$, valós része az átlagos teljesítménysűrűség",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{S}=\\mathbf{E}\\times\\mathbf{H}$",
+       "why": "Ez a pillanatérték, időfüggvényekkel."
+      },
+      {
+       "text": "$w=\\tfrac12\\varepsilon E^2+\\tfrac12\\mu H^2$",
+       "why": "Ez az energiasűrűség, nem a teljesítménysűrűség."
+      },
+      {
+       "text": "$\\mathbf{S}=\\tfrac12\\mathbf{E}\\times\\mathbf{H}$",
+       "why": "Komplex amplitúdóknál a mágneses térerősség konjugáltja kell."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{S}=\\frac12\\mathbf{E}\\times\\mathbf{H}^*$, $\\operatorname{Re}\\{\\mathbf{S}\\}$ az átlagos teljesítménysűrűség."
+   },
+   {
+    "id": "sik",
+    "prompt": "Mennyi az átlagos teljesítménysűrűség síkhullámra szigetelőben?",
+    "hints": [
+     "Írd be $|\\mathbf{H}|=|\\mathbf{E}|/Z$-t."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$S=\\dfrac{|E|^2}{2Z}$",
+       "correct": true
+      },
+      {
+       "text": "$S=\\dfrac{|E|^2}{Z}$",
+       "why": "Ez effektív értékkel lenne igaz, csúcsértékkel $\\frac12$ szorzó kell."
+      },
+      {
+       "text": "$S=\\dfrac{Z|E|^2}{2}$",
+       "why": "A $Z$ a nevezőben van, $S=\\frac{Z|H|^2}{2}$ a mágneses térerősséggel."
+      },
+      {
+       "text": "$P=\\dfrac{U_{\\max}^2}{2Z_0\\sigma}$",
+       "why": "Ez a távvezetéken szállított teljesítmény."
+      }
+     ]
+    },
+    "explain": "$S=\\frac{|E|^2}{2Z}=\\frac{Z|H|^2}{2}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-ea14-skin",
+  "title": "Síkhullám vezető félterében, behatolási mélység",
+  "unit": "u07-sikhullam",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-behatolasi-melyseg",
+   "emt-sikhullam"
+  ],
+  "origin": "EMT gyakorlati tankönyv 8. fejezet, saját füzet 14. előadás (2021), számpéldával kiegészítve",
+  "statement": "Levegőből síkhullám érkezik merőlegesen egy jó vezető ($\\sigma\\gg\\omega\\varepsilon$) sík felületére. Hogyan függ a vezetőben az áramsűrűség a mélységtől? Milyen ekvivalens impedanciával helyettesíthető a vezető egy $l$ hosszú, $d$ széles felületen? Számolja ki a behatolási mélységet rézre ($\\sigma=5{,}7\\cdot10^7$ S/m) $50$ Hz-en és $1$ MHz-en!",
+  "steps": [
+   {
+    "id": "j",
+    "prompt": "Hogyan függ $|J|$ a mélységtől?",
+    "hints": [
+     "Jó vezetőben $\\gamma=(1+j)/\\delta$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|J(z)|=J_0\\,\\mathrm{e}^{-z/\\delta}$",
+       "correct": true
+      },
+      {
+       "text": "$|J(z)|=J_0\\left(1-\\dfrac{z}{\\delta}\\right)$",
+       "why": "Ez csak a kezdeti érintő, amely $\\delta$-nál metszi a tengelyt."
+      },
+      {
+       "text": "$|J(z)|=J_0$, ha $z<\\delta$, különben $0$",
+       "why": "Ez az egyenletes réteg modellje, amely csak az ellenállásra ad pontos eredményt."
+      },
+      {
+       "text": "$|J(z)|=J_0\\,\\mathrm{e}^{-z/\\lambda}$",
+       "why": "A csillapítás hossza $\\delta$, a vezetőben $\\lambda=2\\pi\\delta$."
+      }
+     ]
+    },
+    "explain": "$J(z)=\\sigma E_2^+\\mathrm{e}^{-z/\\delta}\\mathrm{e}^{-jz/\\delta}$, nagysága $J_0\\mathrm{e}^{-z/\\delta}$, a fázis $z/\\delta$ radiánnal késik."
+   },
+   {
+    "id": "r",
+    "prompt": "Mekkora az ekvivalens ellenállás?",
+    "hints": [
+     "A $\\frac12Z|I_B|^2=P+jQ$ definícióból soros $RL$ kör adódik.",
+     "Olyan, mintha $\\delta$ vastag rétegben egyenletesen folyna az áram."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R=\\dfrac{l}{\\sigma d\\delta}$, és $X=R$",
+       "correct": true
+      },
+      {
+       "text": "$R=\\dfrac{l}{\\sigma A}$, és $X=0$",
+       "why": "Ez az egyenáramú ellenállás, a teljes keresztmetszettel."
+      },
+      {
+       "text": "$R'\\approx\\dfrac{1}{\\sigma2\\pi R\\delta}$",
+       "why": "Ez kör keresztmetszetű vezető hosszegységre eső ellenállása, erős áramkiszorításnál."
+      },
+      {
+       "text": "$R=\\dfrac{l}{\\sigma d\\delta}$, és $X=0$",
+       "why": "A belső induktivitás nem nulla: $L_b=R/\\omega$."
+      }
+     ]
+    },
+    "explain": "$R=\\frac{l}{\\sigma d\\delta}$, $L_b=\\frac{X}{\\omega}=\\frac{R}{\\omega}$. $f\\to\\infty$ esetén $R\\to\\infty$, $L_b\\to0$."
+   },
+   {
+    "id": "d50",
+    "prompt": "Mekkora a behatolási mélység rézben $50$ Hz-en ($\\delta_{50}$)?",
+    "hints": [
+     "$\\delta=\\sqrt{\\frac{2}{\\omega\\mu_0\\sigma}}$",
+     "$\\sqrt{\\frac{2}{2\\pi\\cdot50\\cdot4\\pi\\cdot10^{-7}\\cdot5{,}7\\cdot10^7}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 9.4,
+     "unit": "mm"
+    },
+    "explain": "**Képlet:** $\\delta_{50}=\\dfrac{1}{\\sqrt{\\pi\\,f\\,\\mu_0\\,\\sigma}}$\n\n**Behelyettesítés:** $f\\mapsto50\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto5{,}7\\cdot10^{7}\\ \\mathrm{S/m}$\n\n**Számolva:** $\\delta_{50}=\\dfrac{1}{\\sqrt{\\pi\\cdot50\\cdot4\\pi\\cdot10^{-7}\\cdot5{,}7\\cdot10^{7}}}\\approx9{,}4\\cdot10^{-3}\\ \\mathrm{m}$\n\n$\\delta_{50\\,\\mathrm{Hz}}\\approx9{,}4$ mm. Hálózati frekvencián a szokásos vezetékekben alig van áramkiszorítás."
+   },
+   {
+    "id": "d1m",
+    "prompt": "Mekkora a behatolási mélység rézben $1$ MHz-en ($\\delta$)?",
+    "hints": [
+     "$\\delta\\sim1/\\sqrt f$, a frekvencia $2\\cdot10^4$-szeresére nő."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 67,
+     "unit": "μm"
+    },
+    "explain": "**Képlet:** $\\delta=\\dfrac{\\delta_{50}}{\\sqrt{f/f_{50}}}=\\dfrac{1}{\\sqrt{\\pi\\,f\\,\\mu_0\\,\\sigma}}$\n\n**Behelyettesítés:** $\\delta_{50}\\mapsto9{,}4\\ \\mathrm{mm}$, $f\\mapsto1\\ \\mathrm{MHz}$, $f_{50}\\mapsto50\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto5{,}7\\cdot10^{7}\\ \\mathrm{S/m}$\n\n**Számolva:** $\\delta=\\dfrac{9{,}4\\cdot10^{-3}}{\\sqrt{2\\cdot10^{4}}}\\approx67\\cdot10^{-6}\\ \\mathrm{m}$\n\n$\\delta_{1\\,\\mathrm{MHz}}=\\frac{9{,}4\\ \\mathrm{mm}}{\\sqrt{2\\cdot10^4}}\\approx67\\ \\mu$m. Rádiófrekvencián az áram nagyon vékony felületi rétegben folyik."
+   }
+  ],
+  "jelek": {
+   "\\delta_{50}": "behatolási mélység 50 Hz-en",
+   "\\delta": "behatolási mélység",
+   "f": "frekvencia",
+   "f_{50}": "hálózati frekvencia",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\sigma": "vezetőképesség"
+  }
+ },
+ {
+  "id": "emt-40-15",
+  "title": "Elektromos tér a mágneses térből",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-sikhullam",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 15. feladat",
+  "statement": "Levegőben terjedő síkhullám mágneses térerőssége $\\mathbf{H}=5\\,\\mathrm{e}^{j(\\omega t-\\beta z)}\\,\\mathbf{e}_x$ A/m. Határozza meg az elektromos térerősség vektorát, ha a hullám a $z$ tengely irányában terjed!",
+  "steps": [
+   {
+    "id": "abs",
+    "prompt": "Mekkora $|\\mathbf{E}|$?",
+    "hints": [
+     "$|\\mathbf{E}|=Z_0|\\mathbf{H}|$",
+     "$377\\cdot5$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1885,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E=Z_0\\cdot H$\n\n**Behelyettesítés:** $Z_0\\mapsto120\\pi\\ \\mathrm{\\Omega}$, $H\\mapsto5\\ \\mathrm{A/m}$\n\n**Számolva:** $E=120\\pi\\cdot5\\approx1885\\ \\mathrm{V/m}$\n\n$|\\mathbf{E}|=120\\pi\\cdot5\\approx1885$ V/m."
+   },
+   {
+    "id": "irany",
+    "prompt": "Milyen irányú $\\mathbf{E}$?",
+    "hints": [
+     "$\\mathbf{E}$, $\\mathbf{H}$ és a terjedési irány jobbsodrású: $\\mathbf{E}\\times\\mathbf{H}\\parallel\\mathbf{e}_z$.",
+     "$\\mathbf{e}_y\\times\\mathbf{e}_x=-\\mathbf{e}_z$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-\\mathbf{e}_y$",
+       "correct": true,
+       "why": "$(-\\mathbf{e}_y)\\times\\mathbf{e}_x=\\mathbf{e}_z$."
+      },
+      {
+       "text": "$+\\mathbf{e}_y$",
+       "why": "$\\mathbf{e}_y\\times\\mathbf{e}_x=-\\mathbf{e}_z$, ez $-z$ irányú terjedést adna."
+      },
+      {
+       "text": "$+\\mathbf{e}_x$",
+       "why": "$\\mathbf{E}$ merőleges $\\mathbf{H}$-ra."
+      },
+      {
+       "text": "$+\\mathbf{e}_z$",
+       "why": "TEM hullámban a tér merőleges a terjedési irányra."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}=-1885\\,\\mathrm{e}^{j(\\omega t-\\beta z)}\\,\\mathbf{e}_y$ V/m."
+   }
+  ],
+  "jelek": {
+   "E": "elektromos térerősség amplitúdója",
+   "Z_0": "levegő hullámimpedanciája",
+   "H": "mágneses térerősség amplitúdója"
+  }
+ },
+ {
+  "id": "emt-40-16",
+  "title": "Cirkulárisan polarizált hullám elektromos tere",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-polarizacio",
+   "emt-sikhullam"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 16. feladat",
+  "statement": "Levegőben a $z$ irányban terjedő síkhullám mágneses térerőssége $\\mathbf{H}=5[\\cos(\\omega t)\\,\\mathbf{e}_x+\\sin(\\omega t)\\,\\mathbf{e}_y]$ $\\mu$A/m. Határozza meg az elektromos térerősség vektorát!",
+  "steps": [
+   {
+    "id": "e",
+    "prompt": "Melyik az elektromos térerősség?",
+    "hints": [
+     "A két komponenst külön kezeld: $x$ irányú $H$-hoz $-y$ irányú $E$ tartozik.",
+     "$y$ irányú $H$-hoz $+x$ irányú $E$ tartozik, mert $\\mathbf{e}_x\\times\\mathbf{e}_y=\\mathbf{e}_z$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1885\\,[\\sin(\\omega t)\\,\\mathbf{e}_x-\\cos(\\omega t)\\,\\mathbf{e}_y]$ $\\mu$V/m",
+       "correct": true
+      },
+      {
+       "text": "$1885\\,[\\cos(\\omega t)\\,\\mathbf{e}_x+\\sin(\\omega t)\\,\\mathbf{e}_y]$ $\\mu$V/m",
+       "why": "Ez párhuzamos lenne $\\mathbf{H}$-val, a két tér merőleges."
+      },
+      {
+       "text": "$1885\\,[-\\sin(\\omega t)\\,\\mathbf{e}_x+\\cos(\\omega t)\\,\\mathbf{e}_y]$ $\\mu$V/m",
+       "why": "Ez $-z$ irányú terjedéshez tartozna."
+      },
+      {
+       "text": "$1885\\,\\cos(\\omega t)\\,\\mathbf{e}_z$ $\\mu$V/m",
+       "why": "TEM hullámban nincs terjedési irányú komponens."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}=1885\\,[\\sin(\\omega t)\\,\\mathbf{e}_x-\\cos(\\omega t)\\,\\mathbf{e}_y]$ $\\mu$V/m."
+   },
+   {
+    "id": "pol",
+    "prompt": "Milyen a hullám polarizációja?",
+    "hints": [
+     "Két merőleges, egyforma amplitúdójú, $90^\\circ$-kal eltolt komponens."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Cirkuláris",
+       "correct": true,
+       "why": "Mindkét térvektor állandó nagyságú és körbeforog."
+      },
+      {
+       "text": "Lineáris",
+       "why": "Lineáris polarizációnál a komponensek azonos fázisúak."
+      },
+      {
+       "text": "Elliptikus",
+       "why": "Elliptikus polarizációnál a két komponens amplitúdója különböző."
+      },
+      {
+       "text": "Nincs polarizációja",
+       "why": "Minden síkhullámnak van polarizációja."
+      }
+     ]
+    },
+    "explain": "Egyforma amplitúdó, $90^\\circ$ fáziseltolás: cirkuláris polarizáció."
+   }
+  ]
+ },
+ {
+  "id": "emt-40-17",
+  "title": "Törésmutató a reflexióból",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-meroleges-beeses",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 17. feladat",
+  "statement": "Levegőből érkező síkhullám dielektrikumon $r=-0{,}5$ visszaverődési tényezővel reflektálódik. Mekkora a dielektrikum törésmutatója?",
+  "steps": [
+   {
+    "id": "arany",
+    "prompt": "Mekkora a hullámimpedanciák aránya, $Z_{02}/Z_{01}$?",
+    "hints": [
+     "$r=\\frac{Z_{02}-Z_{01}}{Z_{02}+Z_{01}}$",
+     "$\\frac{Z_{02}}{Z_{01}}=\\frac{1+r}{1-r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.3333,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\dfrac{Z_{02}}{Z_{01}}=\\dfrac{1+r}{1-r}$\n\n**Behelyettesítés:** $r\\mapsto-0{,}5$\n\n**Számolva:** $\\dfrac{Z_{02}}{Z_{01}}=\\dfrac{1-0{,}5}{1+0{,}5}=\\dfrac{0{,}5}{1{,}5}\\approx0{,}333$\n\n$\\frac{Z_{02}}{Z_{01}}=\\frac{0{,}5}{1{,}5}=\\frac13$."
+   },
+   {
+    "id": "n",
+    "prompt": "Mekkora a törésmutató? Nemmágneses dielektrikumban a hullámimpedancia $1/n$-szeresére csökken. Jelölje $q=Z_{02}/Z_{01}$ az előző lépés arányát.",
+    "hints": [
+     "Nem mágneses közegben $Z_{02}/Z_{01}=1/\\sqrt{\\varepsilon_r}$.",
+     "$n=\\sqrt{\\varepsilon_r\\mu_r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $n=\\dfrac{1}{q}$\n\n**Behelyettesítés:** $q\\mapsto0{,}3333$\n\n**Számolva:** $n=3$\n\nUgyanez $\\varepsilon_r$-rel: $Z_{02}/Z_{01}=1/\\sqrt{\\varepsilon_r}$, tehát $\\varepsilon_r=9$ és $n=\\sqrt{\\varepsilon_r}=3$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.3333,
+       "unit": ""
+      },
+      "msg": "A forrás $n=1/\\sqrt{\\varepsilon_r}$ definícióval $1/3$-ot kapott. A törésmutató $n=c/v$, dielektrikumban nagyobb $1$-nél."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 9,
+       "unit": ""
+      },
+      "msg": "Ez $\\varepsilon_r$. A törésmutató ennek gyöke."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\frac{Z_{02}}{Z_{01}}": "hullámimpedanciák aránya",
+   "r": "visszaverődési tényező",
+   "n": "törésmutató",
+   "\\varepsilon_r": "relatív permittivitás",
+   "q": "hullámimpedanciák aránya"
+  }
+ },
+ {
+  "id": "emt-40-18-19",
+  "title": "Terjedési együttható szigetelőben és vezetőben",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-sikhullam",
+   "emt-terjedesi-egyutthato",
+   "emt-behatolasi-melyseg"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 18. és 19. feladat",
+  "statement": "Egy közegben $\\varepsilon_r=3$, $\\mu_r=1$, $\\sigma=0$ (19. feladat: $\\sigma=0{,}1$ S/m). Mekkora itt az $f=10^6$ Hz frekvenciájú síkhullám terjedési együtthatója?",
+  "steps": [
+   {
+    "id": "beta",
+    "prompt": "18.: mekkora $\\beta$ (szigetelő, $\\gamma=j\\beta$)?",
+    "hints": [
+     "$\\beta=\\omega\\sqrt{\\mu_0\\varepsilon_0\\varepsilon_r}=\\frac{\\omega\\sqrt{\\varepsilon_r}}{c}$",
+     "$\\frac{2\\pi\\cdot10^6\\sqrt3}{3\\cdot10^8}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0363,
+     "unit": "1/m"
+    },
+    "explain": "**Képlet:** $\\beta=\\dfrac{2\\pi\\cdot f\\cdot\\sqrt{\\varepsilon_r}}{c}$\n\n**Behelyettesítés:** $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\varepsilon_r\\mapsto3$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $\\beta=\\dfrac{2\\pi\\cdot10^{6}\\cdot\\sqrt{3}}{3\\cdot10^{8}}\\approx0{,}0363\\ \\mathrm{1/m}$\n\n$\\gamma=j0{,}0363$ 1/m, csillapítás nincs, $\\lambda=2\\pi/\\beta\\approx173$ m."
+   },
+   {
+    "id": "melyik_szam",
+    "prompt": "19.: mekkora az eltolási áramot jellemző $\\omega\\varepsilon$ szorzat ($\\omega\\varepsilon$)? Add meg S/m egységben!",
+    "hints": [
+     "$\\omega\\varepsilon=2\\pi f\\varepsilon_0\\varepsilon_r$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.000167,
+     "unit": "S/m"
+    },
+    "explain": "**Képlet:** $\\omega\\varepsilon=2\\pi\\cdot f\\cdot\\varepsilon_0\\cdot\\varepsilon_r$\n\n**Behelyettesítés:** $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$\n\n**Számolva:** $\\omega\\varepsilon=2\\pi\\cdot10^{6}\\cdot8{,}854\\cdot10^{-12}\\cdot3\\approx1{,}67\\cdot10^{-4}\\ \\mathrm{S/m}$\n\nEzt kell a $\\sigma=0{,}1$ S/m vezetőképességgel összevetni: a vezetési és az eltolási áramsűrűség aránya $\\sigma/(\\omega\\varepsilon)$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 5.56e-05,
+       "unit": "S/m"
+      },
+      "msg": "Kimaradt az $\\varepsilon_r=3$ szorzó, a közeg nem levegő."
+     }
+    ]
+   },
+   {
+    "id": "melyik",
+    "prompt": "19.: melyik áram dominál $\\sigma=0{,}1$ S/m esetén?",
+    "hints": [
+     "Hasonlítsd össze $\\sigma$-t és $\\omega\\varepsilon$-t.",
+     "$\\omega\\varepsilon=2\\pi\\cdot10^6\\cdot3\\cdot8{,}854\\cdot10^{-12}\\approx1{,}67\\cdot10^{-4}$ S/m"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vezetési áram, a közeg jó vezető",
+       "correct": true,
+       "why": "$\\sigma=0{,}1\\gg\\omega\\varepsilon\\approx1{,}67\\cdot10^{-4}$ S/m."
+      },
+      {
+       "text": "Az eltolási áram, a közeg szigetelő",
+       "why": "Ehhez $\\omega\\varepsilon\\gg\\sigma$ kellene."
+      },
+      {
+       "text": "A kettő egyforma",
+       "why": "Három nagyságrend különbség van köztük."
+      },
+      {
+       "text": "Nem dönthető el a frekvencia nélkül",
+       "why": "A frekvencia adott, $1$ MHz."
+      }
+     ]
+    },
+    "explain": "$\\omega\\varepsilon\\approx1{,}67\\cdot10^{-4}$ S/m $\\ll\\sigma=0{,}1$ S/m, jó vezető."
+   },
+   {
+    "id": "gabs",
+    "prompt": "19.: mekkora $|\\gamma|$?",
+    "hints": [
+     "$\\gamma\\approx\\sqrt{j\\omega\\mu_0\\sigma}$",
+     "$\\omega\\mu_0\\sigma\\approx0{,}789$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.888,
+     "unit": "1/m"
+    },
+    "explain": "**Képlet:** $|\\gamma|=\\sqrt{2\\pi\\,f\\,\\mu_0\\,\\sigma}$\n\n**Behelyettesítés:** $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $|\\gamma|=\\sqrt{2\\pi\\cdot10^{6}\\cdot4\\pi\\cdot10^{-7}\\cdot0{,}1}=\\sqrt{0{,}789}\\approx0{,}888\\ \\mathrm{1/m}$\n\n$\\gamma\\approx\\sqrt{j\\cdot0{,}789}\\approx0{,}888\\,\\mathrm{e}^{j45^\\circ}$ 1/m."
+   },
+   {
+    "id": "delta",
+    "prompt": "19.: mekkora a behatolási mélység? Jó vezetőben $\\gamma$ szöge $45^\\circ$, ezért a csillapítási tényező $\\alpha=|\\gamma|\\cos45^\\circ\\approx0{,}628\\ \\mathrm{1/m}$.",
+    "hints": [
+     "$\\alpha\\approx\\beta\\approx0{,}628$ 1/m",
+     "$\\delta=1/\\alpha$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.59,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $\\delta=\\sqrt{\\dfrac{2}{2\\pi\\,f\\,\\mu_0\\,\\sigma}}=\\dfrac{1}{\\alpha}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}628\\ \\mathrm{1/m}$, $f\\mapsto10^{6}\\ \\mathrm{Hz}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\sigma\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $\\delta=\\sqrt{\\dfrac{2}{0{,}789}}=\\dfrac{1}{0{,}628}\\approx1{,}59\\ \\mathrm{m}$\n\n$\\delta=\\frac{1}{0{,}628}\\approx1{,}59$ m."
+   }
+  ],
+  "jelek": {
+   "\\omega\\varepsilon": "eltolási áram együtthatója",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\beta": "fázistényező",
+   "f": "frekvencia",
+   "\\varepsilon_r": "relatív permittivitás",
+   "c": "fénysebesség",
+   "|\\gamma|": "terjedési együttható abszolút értéke",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\sigma": "vezetőképesség",
+   "\\delta": "behatolási mélység",
+   "\\alpha": "csillapítási tényező"
+  }
+ },
+ {
+  "id": "emt-40-20-21",
+  "title": "Csőtápvonal határfrekvenciája",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-csotapvonal",
+   "emt-sikhullam"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 20. és 21. feladat (kiegészítő anyag, a jelenlegi tárgyban nem szerepel)",
+  "statement": "20. Egy csőtápvonal méretei: $a=2$ cm, $b=1{,}5$ cm. Mekkora a TE$_{10}$ módus határfrekvenciája? ($\\varepsilon_r=1$) 21. Egy csőtápvonal méretei: $a=3$ cm, $b=5$ cm, a kitöltő anyagra $\\varepsilon_r=3{,}2$. Mekkora a TM$_{11}$ módus határfrekvenciája?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik képlet adja a határhullámhosszat?",
+    "hints": [
+     "A határhullámhossz a módusindexektől és a méretektől függ."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\lambda_h=\\dfrac{2\\sqrt{\\varepsilon_r}}{\\sqrt{(m/a)^2+(n/b)^2}}$",
+       "correct": true
+      },
+      {
+       "text": "$\\lambda=\\dfrac{2\\pi}{\\beta}$",
+       "why": "Ez a terjedő hullám hullámhossza, nem a határhullámhossz."
+      },
+      {
+       "text": "$f_k=k\\dfrac{v}{2l}$",
+       "why": "Ez a távvezeték rezonanciafrekvenciája."
+      },
+      {
+       "text": "$\\delta=\\sqrt{\\dfrac{2}{\\omega\\mu\\sigma}}$",
+       "why": "Ez a behatolási mélység."
+      }
+     ]
+    },
+    "explain": "$\\lambda_h=\\frac{2\\sqrt{\\varepsilon_r}}{\\sqrt{(m/a)^2+(n/b)^2}}$, $f_h=c/\\lambda_h$."
+   },
+   {
+    "id": "f20",
+    "prompt": "20.: mekkora a TE$_{10}$ módus határfrekvenciája?",
+    "hints": [
+     "$m=1$, $n=0$: $\\lambda_h=2a=4$ cm"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.5,
+     "unit": "GHz"
+    },
+    "explain": "**Képlet:** $f_h=\\dfrac{c}{2a}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $a\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $f_h=\\dfrac{3\\cdot10^{8}}{0{,}04}=7{,}5\\cdot10^{9}\\ \\mathrm{Hz}$\n\n$f_h=\\frac{3\\cdot10^8}{0{,}04}=7{,}5$ GHz."
+   },
+   {
+    "id": "f21",
+    "prompt": "21.: mekkora a TM$_{11}$ módus határfrekvenciája? A TM$_{11}$ módus határhullámhossza $\\lambda_h=\\dfrac{2\\sqrt{\\varepsilon_r}}{\\sqrt{(1/a)^2+(1/b)^2}}\\approx0{,}092\\ \\mathrm{m}$.",
+    "hints": [
+     "$\\lambda_h=\\frac{2\\sqrt{3{,}2}}{\\sqrt{33{,}3^2+20^2}}$ (méterben)"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.26,
+     "unit": "GHz"
+    },
+    "explain": "**Képlet:** $f_h=\\dfrac{c}{2\\sqrt{\\varepsilon_r}}\\cdot\\sqrt{\\dfrac{1}{a^2}+\\dfrac{1}{b^2}}=\\dfrac{c}{\\lambda_h}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $\\lambda_h\\mapsto0{,}092\\ \\mathrm{m}$, $\\varepsilon_r\\mapsto3{,}2$, $a\\mapsto0{,}03\\ \\mathrm{m}$, $b\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $f_h=\\dfrac{3\\cdot10^{8}}{0{,}092}\\approx3{,}26\\cdot10^{9}\\ \\mathrm{Hz}$\n\n$\\lambda_h\\approx0{,}092$ m, $f_h\\approx3{,}26$ GHz. Ennél kisebb frekvencián a módus nem terjed."
+   }
+  ],
+  "jelek": {
+   "f_h": "határfrekvencia",
+   "c": "fénysebesség",
+   "a": "szélesebb oldal",
+   "b": "keskenyebb oldal",
+   "\\lambda_h": "határhullámhossz",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-40-22",
+  "title": "Hullámhossz a csőtápvonalban",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-csotapvonal",
+   "emt-terjedesi-egyutthato"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 22. feladat (kiegészítő anyag, a jelenlegi tárgyban nem szerepel)",
+  "statement": "Mekkora az $a=2$ cm oldalú négyzet keresztmetszetű csőtápvonalban terjedő hullám csőben mérhető hullámhossza, ha TE$_{10}$ módusban üzemel, a szabadtéri hullámhossz $\\lambda=8$ cm, a kitöltő anyag relatív permittivitása $\\varepsilon_r=16$?",
+  "steps": [
+   {
+    "id": "beta",
+    "prompt": "Mekkora a csőbeli fázistényező, $2\\pi/\\Lambda$ ($\\beta$)?",
+    "hints": [
+     "Diszperziós egyenlet: $\\left(\\frac{2\\pi}{\\lambda}\\right)^2\\varepsilon_r-\\left(\\frac{2\\pi}{\\Lambda}\\right)^2=\\left(\\frac{\\pi}{a}\\right)^2$",
+     "$\\sqrt{98\\,696-24\\,674}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 272.1,
+     "unit": "1/m"
+    },
+    "explain": "**Képlet:** $\\beta=\\sqrt{\\left(\\dfrac{2\\pi\\sqrt{\\varepsilon_r}}{\\lambda}\\right)^2-\\left(\\dfrac{\\pi}{a}\\right)^2}$\n\n**Behelyettesítés:** $\\varepsilon_r\\mapsto16$, $\\lambda\\mapsto0{,}08\\ \\mathrm{m}$, $a\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $\\beta=\\sqrt{\\left(\\dfrac{2\\pi\\cdot4}{0{,}08}\\right)^2-\\left(\\dfrac{\\pi}{0{,}02}\\right)^2}\\approx272{,}1\\ \\mathrm{1/m}$\n\n$\\frac{2\\pi}{\\Lambda}=\\sqrt{98\\,696-24\\,674}\\approx272{,}1$ 1/m."
+   },
+   {
+    "id": "lam",
+    "prompt": "Mekkora $\\Lambda$ (cm-ben)?",
+    "hints": [
+     "$\\Lambda=\\frac{2\\pi}{272{,}1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.31,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $\\Lambda=\\dfrac{2\\pi}{\\beta}$\n\n**Behelyettesítés:** $\\beta\\mapsto2{,}721\\ \\mathrm{1/cm}$\n\n**Számolva:** $\\Lambda=\\dfrac{2\\pi}{2{,}721}\\approx2{,}31\\ \\mathrm{cm}$\n\n$\\Lambda\\approx2{,}31$ cm. A kitöltő anyagban a szabad hullámhossz $\\lambda/\\sqrt{\\varepsilon_r}=2$ cm, a csőben ennél valamivel nagyobb.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2,
+       "unit": "cm"
+      },
+      "msg": "Ez az anyagbeli szabad hullámhossz, $\\lambda/\\sqrt{\\varepsilon_r}$. A csőben a hullámhossz ennél nagyobb."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\beta": "csőbeli fázistényező",
+   "\\varepsilon_r": "relatív permittivitás",
+   "\\lambda": "szabadtéri hullámhossz",
+   "a": "csőtápvonal oldala",
+   "\\Lambda": "csőbeli hullámhossz"
+  }
+ },
+ {
+  "id": "emt-40-31",
+  "title": "Hertz-dipólus árama",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-hertz-dipolus",
+   "emt-sikhullam"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 31. feladat",
+  "statement": "Egy $l=10$ cm hosszú Hertz-dipólus $f=100$ MHz frekvencián $P=100$ W teljesítményt sugároz ki. Mekkora az antenna áramának effektív értéke?",
+  "steps": [
+   {
+    "id": "rs",
+    "prompt": "Mekkora a sugárzási ellenállás? A hullámhossz $\\lambda=c/f=3\\ \\mathrm{m}$.",
+    "hints": [
+     "$\\lambda=c/f=3$ m, $l/\\lambda=1/30$",
+     "$R_s=80\\pi^2(l/\\lambda)^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.877,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R_s=80\\pi^2\\left(\\dfrac{l}{\\lambda}\\right)^2$\n\n**Behelyettesítés:** $l\\mapsto0{,}1\\ \\mathrm{m}$, $\\lambda\\mapsto3\\ \\mathrm{m}$\n\n**Számolva:** $R_s=80\\pi^2\\left(\\dfrac{0{,}1}{3}\\right)^2=789{,}6\\cdot\\dfrac{1}{900}\\approx0{,}877\\ \\mathrm{\\Omega}$\n\n$R_s=789{,}6\\cdot\\frac{1}{900}\\approx0{,}877\\ \\Omega$."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora az áram effektív értéke?",
+    "hints": [
+     "$P=\\frac12R_sI^2=R_sI_{\\mathrm{eff}}^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 10.7,
+     "unit": "A"
+    },
+    "explain": "**Képlet:** $I_\\mathrm{eff}=\\sqrt{\\dfrac{P}{R_s}}$\n\n**Behelyettesítés:** $P\\mapsto100\\ \\mathrm{W}$, $R_s\\mapsto0{,}877\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I_\\mathrm{eff}=\\sqrt{\\dfrac{100}{0{,}877}}\\approx10{,}7\\ \\mathrm{A}$\n\n$I_{\\mathrm{eff}}=\\sqrt{\\frac{100}{0{,}877}}\\approx10{,}7$ A. A rövid antenna sugárzási ellenállása kicsi, ezért nagy áram kell.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 15.1,
+       "unit": "A"
+      },
+      "msg": "Ez a csúcsérték ($\\sqrt{2P/R_s}$). Az effektív érték $\\sqrt{P/R_s}$."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "R_s": "sugárzási ellenállás",
+   "l": "dipólus hossza",
+   "\\lambda": "hullámhossz",
+   "I_\\mathrm{eff}": "áram effektív értéke",
+   "P": "kisugárzott teljesítmény"
+  }
+ },
+ {
+  "id": "emt-sh-hertz-irany",
+  "title": "A Hertz-dipólus iránykarakterisztikája",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-hertz-dipolus",
+   "emt-sikhullam"
+  ],
+  "origin": "EMT gyakorlati tankönyv 8. fejezet, elméleti összefoglaló",
+  "statement": "Hogyan függ a Hertz-dipólus távoltéri elektromos térerőssége a $\\vartheta$ szögtől és a távolságtól?",
+  "steps": [
+   {
+    "id": "irany",
+    "prompt": "Melyik irányban nem sugároz a dipólus?",
+    "hints": [
+     "$|E_\\vartheta|\\sim\\sin\\vartheta$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A dipólus tengelyének irányában",
+       "correct": true,
+       "why": "Ott $\\vartheta=0$, $\\sin\\vartheta=0$."
+      },
+      {
+       "text": "A tengelyre merőleges síkban",
+       "why": "Ott a legerősebb, $\\vartheta=90^\\circ$."
+      },
+      {
+       "text": "$\\vartheta=45^\\circ$ irányban",
+       "why": "Itt a térerősség a maximum $\\sin45^\\circ\\approx0{,}71$-szerese."
+      },
+      {
+       "text": "Minden irányban egyformán sugároz",
+       "why": "A Hertz-dipólus nem izotróp sugárzó."
+      }
+     ]
+    },
+    "explain": "$|E_\\vartheta|=Z_0\\frac{Il}{2\\lambda r}\\sin\\vartheta$, a tengely irányában nulla, merőlegesen a legnagyobb."
+   },
+   {
+    "id": "r",
+    "prompt": "Hogyan csökken a távoltéri térerősség a távolsággal?",
+    "hints": [
+     "A távoltér az $1/r$ tagokból áll."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$1/r$ szerint, a Poynting-vektor $1/r^2$ szerint",
+       "correct": true,
+       "why": "A gömbfelület $r^2$ szerint nő, így a kisugárzott teljesítmény megmarad."
+      },
+      {
+       "text": "$1/r^2$ szerint",
+       "why": "Az $1/r^2$ tagok a közeltérhez tartoznak."
+      },
+      {
+       "text": "$1/r^3$ szerint",
+       "why": "Az $1/r^3$ tag a közeltér, a sztatikus dipólus terére hasonlít."
+      },
+      {
+       "text": "Nem csökken",
+       "why": "Csak síkhullám amplitúdója állandó szigetelőben."
+      }
+     ]
+    },
+    "explain": "Távoltérben $E_\\vartheta\\sim1/r$, $S\\sim1/r^2$, a kisugárzott teljesítmény állandó."
+   }
+  ]
+ },
+ {
+  "id": "emt-40-40",
+  "title": "Legnagyobb áramsűrűség erős áramkiszorításnál",
+  "unit": "u07-sikhullam",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-behatolasi-melyseg",
+   "emt-sikhullam"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 40. feladat",
+  "statement": "Kör keresztmetszetű vezetőben folyó áram amplitúdója $I_m$. Mekkora a vezetékben fellépő legnagyobb áramsűrűség, ha a vezető $R$ sugara sokkal nagyobb, mint az áram frekvenciájához tartozó behatolási mélység?",
+  "steps": [
+   {
+    "id": "int",
+    "prompt": "Hogyan kapod meg az összáramot a felszíni áramsűrűségből?",
+    "hints": [
+     "$\\delta\\ll R$ miatt a felület síknak tekinthető, $J(x)=J(0)\\mathrm{e}^{-(1+j)x/\\delta}$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$I_m=2\\pi R\\left|\\int_0^\\infty J(x)\\,\\mathrm{d}x\\right|=2\\pi R\\,|J(0)|\\dfrac{\\delta}{|1+j|}=2\\pi R\\,|J(0)|\\dfrac{\\delta}{\\sqrt2}$."
+    },
+    "explain": "A kerület mentén összegezve $I_m=2\\pi R|J(0)|\\frac{\\delta}{\\sqrt2}$."
+   },
+   {
+    "id": "jmax",
+    "prompt": "Mekkora a legnagyobb áramsűrűség?",
+    "hints": [
+     "A felszínen a legnagyobb."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|J(0)|=\\dfrac{\\sqrt2\\,I_m}{2\\pi R\\delta}$",
+       "correct": true
+      },
+      {
+       "text": "$J=\\dfrac{I_m}{2\\pi R\\delta}$",
+       "why": "Ez a $\\delta$ vastag egyenletes réteg modellje, az ellenállásra pontos, de a felszíni áramsűrűség ennek $\\sqrt2$-szerese."
+      },
+      {
+       "text": "$J=\\mathrm{e}\\cdot\\dfrac{I_m}{2\\pi R\\delta}$",
+       "why": "A fázis is forog a mélységgel, ezért nem $\\mathrm{e}$, hanem $\\sqrt2$ a szorzó."
+      },
+      {
+       "text": "$J=\\dfrac{I_m}{R^2\\pi}$",
+       "why": "Ez az egyenletes eloszlás, áramkiszorítás nélkül."
+      }
+     ]
+    },
+    "explain": "$|J(0)|=\\frac{\\sqrt2\\,I_m}{2\\pi R\\delta}\\approx1{,}41\\,\\frac{I_m}{2\\pi R\\delta}$."
+   }
+  ],
+  "summary": "A forrás az egyenletes réteg modelljével és $J(0)=\\mathrm{e}\\cdot J(\\delta)$ alapján számolt, ez hibás. A helyes szorzó $\\sqrt2$."
+ },
+ {
+  "id": "emt-sh-delta-keplet",
+  "title": "A behatolási mélység képlete",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-behatolasi-melyseg",
+   "emt-sikhullam"
+  ],
+  "origin": "EMT gyakorlati tankönyv 8. fejezet, elméleti összefoglaló",
+  "statement": "Adja meg a jó vezetőben ($\\sigma\\gg\\omega\\varepsilon$) a behatolási mélységet, és azt, hogy milyen mélyen csökken az áramsűrűség $1\\,\\%$ alá!",
+  "jelek": {
+    "n": "mélység delta egységben",
+    "p": "megmaradó arány"
+  },
+  "steps": [
+   {
+    "id": "delta",
+    "prompt": "Mi a behatolási mélység képlete?",
+    "hints": [
+     "$\\gamma\\approx\\sqrt{j\\omega\\mu\\sigma}=\\frac{1+j}{\\delta}$"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "sqrt(2/(omega*mu*sigma))",
+     "vars": {
+      "omega": [
+       100,
+       10000000.0
+      ],
+      "mu": [
+       1e-06,
+       1e-05
+      ],
+      "sigma": [
+       1000000.0,
+       60000000.0
+      ]
+     },
+     "tex": "\\delta=\\sqrt{\\frac{2}{\\omega\\mu\\sigma}}"
+    },
+    "explain": "$\\delta=\\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$."
+   },
+   {
+    "id": "ot",
+    "prompt": "Hány $\\delta$ mélyen csökken az áramsűrűség $1\\,\\%$ alá ($n$)?",
+    "hints": [
+     "$\\mathrm{e}^{-5}\\approx0{,}0067$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $n=\\left\\lceil\\ln\\dfrac{1}{p}\\right\\rceil$ (az áramsűrűség a mélységgel exponenciálisan, $\\delta$-nként $\\mathrm{e}$-ad részére csökken)\n\n**Behelyettesítés:** $p\\mapsto0{,}01$\n\n**Számolva:** $n=\\lceil\\ln100\\rceil=\\lceil4{,}61\\rceil=5$, tehát $5\\delta$ mélyen $\\mathrm{e}^{-5}<0{,}01$. A hullám egy hullámhosszon ($2\\pi\\delta$) belül elenyészik."
+   }
+  ]
+ }
+]

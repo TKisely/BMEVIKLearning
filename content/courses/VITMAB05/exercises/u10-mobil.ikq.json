@@ -1,0 +1,3231 @@
+[
+ {
+  "id": "ik-q-la-04",
+  "title": "GSM-kapacitás: vivő, klaszter, terület",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K082, K083, kártya K083, kártya K082",
+  "statement": "Egy GSM 900-as hálózat $525$ cellával fedi le a várost, a klaszterméret $N=12$.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mivel kezdesz, ha azt keresed, hány beszélgetés lehet egyszerre a városban?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vivőszámmal: sáv / vivőtávolság, mínusz védősáv",
+       "correct": true
+      },
+      {
+       "text": "A társcsatornás távolsággal: $D=R\\sqrt{3N}$",
+       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák távolsága; a zavarhoz kell, a kapacitáshoz nem."
+      },
+      {
+       "text": "A cellánkénti csatornaszámmal: $\\lfloor K\\cdot8/N\\rfloor$",
+       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma; ehhez előbb kell a vivőszám."
+      }
+     ]
+    },
+    "explain": "Minden cellás kapacitásfeladat a vivőszámból indul: $25\\,\\mathrm{MHz}/200\\,\\mathrm{kHz}=125$, ebből egy a védősáv, így $124$ vivő marad. Ez fejből tudandó adat.\n\n**Jelölések:** $N$ klaszterméret: egy klaszter celláinak száma [db], $D$ társcsatornás távolság [m], $R$ cellasugár [m], $K$ vivők száma [db]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Megvan a vivők száma, $K$. Hány beszélgetés fér egy klaszterbe?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$K\\cdot 8$, a klaszterméret nem kell hozzá",
+       "correct": true
+      },
+      {
+       "text": "$\\lfloor K\\cdot8/N\\rfloor$ beszélgetés egy cellában",
+       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma: a klaszter kapacitását osztod szét az $N$ cella között."
+      },
+      {
+       "text": "$K/3$ vivő egy szolgáltatónál",
+       "why": "Ez akkor helyes, ha ez a szolgáltatónkénti vivőszám, ha három szolgáltató egyenlően osztozik."
+      }
+     ]
+    },
+    "explain": "A klaszterben minden vivő pontosan egyszer szerepel, akárhány cellára osztják. Minden vivő $8$ időrést, azaz $8$ beszédcsatornát visz, így a klaszter kapacitása $124\\cdot8=992$, a klaszterméret ezt nem befolyásolja.\n\n**Jelölések:** $K$ vivők száma: $200\\,\\mathrm{kHz}$-es frekvenciapárok, GSM 900-ban $124$ [db], $N$ klaszterméret [db cella]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Mire használod a következő lépésben a klaszterméretet ($N=12$)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A városi klaszterek számához: cellák / $N$",
+       "correct": true
+      },
+      {
+       "text": "A társcsatornás távolsághoz: $D=R\\sqrt{3N}$",
+       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák távolsága, a társcsatornás zavar becsléséhez kell."
+      },
+      {
+       "text": "A zavaró cellák számához: első gyűrűben $6$",
+       "why": "Ez akkor helyes, ha hatszögrácson az első gyűrűben $6$ azonos vivős cella zavar; $120^\\circ$-os szektorálással csak $2$."
+      }
+     ]
+    },
+    "explain": "Az $N$ azt adja meg, hány cella alkot egy klasztert, így a cellák számából a klaszterek száma jön ki: $525/12=43{,}75$. Ha csak teljes klasztert számolsz, $43$; írd le, melyiket választod.\n\n**Jelölések:** $N$ klaszterméret: egy klaszter celláinak száma [db], $D$ társcsatornás távolság [m], $R$ cellasugár [m]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Hogyan kapod a város összes egyidejű beszélgetését?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C_{\\text{város}}=\\dfrac{N_c}{N}\\cdot 8K$: klaszterek száma × klaszterkapacitás",
+       "correct": true
+      },
+      {
+       "text": "Cellánkénti átlag: $\\lfloor K\\cdot8/N\\rfloor$ csatorna",
+       "why": "Ez akkor helyes, ha ez egy cella átlagos csatornaszáma; a város összeséhez még a cellák számával kellene szorozni."
+      },
+      {
+       "text": "Lebonyolított forgalom: $A(1-P_B)$",
+       "why": "Ez akkor helyes, ha ez az átlagosan egyszerre folyó hívások száma, ha a forgalom és a blokkolás ismert (14. téma)."
+      }
+     ]
+    },
+    "explain": "Minden klaszter újra felhasználja mind a $K$ vivőt, és minden vivő $8$ időrést visz, így egy klaszter kapacitása $8K$. Ez annyiszor jön, ahány klaszter van ($N_c/N$).\n\n**Behelyettesítés:** $N_c=525$, $N=12$, $K=124$:\n$$C_{\\text{város}}=\\frac{525}{12}\\cdot8\\cdot124=43{,}75\\cdot992=43\\,400$$\nEz felső becslés, mert cellánként néhány időrést a vezérlőcsatornák (BCCH stb.) foglalnak.\n\n**Jelölések:** $C_{\\text{város}}$ a város egyidejű beszélgetéseinek maximális száma [db], $N_c$ a város celláinak száma, itt $525$ [db], $K$ vivők száma, GSM 900-ban $124$ [db], $N$ klaszterméret, itt $12$ [db cella], $A$ felajánlott forgalom [Erl], $P_B$ blokkolási valószínűség [–]"
+   },
+   {
+    "id": "s4_szam",
+    "prompt": "Számold ki: hány beszélgetés lehet egyszerre a városban ($C$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 43400,
+     "unit": "",
+     "tol": 0.005,
+     "alt": [
+      42656
+     ]
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 992,
+       "unit": ""
+      },
+      "msg": "Ez egy klaszter kapacitása. A város $525/12=43{,}75$ klaszter."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 520800,
+       "unit": ""
+      },
+      "msg": "Ez $525\\cdot992$: minden cellába a teljes sávot tetted. A $124$ vivőn egy klaszter $12$ cellája osztozik."
+     }
+    ],
+    "explain": "**Képlet:** $C=\\dfrac{N_c}{N}\\cdot8\\cdot K$\n\n**Behelyettesítés:** $N_c\\mapsto525$, $N\\mapsto12$, $K\\mapsto124$\n\n**Számolva:** $C=43{,}75\\cdot992=43\\,400$\n\nEz felső becslés, mert cellánként néhány időrést a vezérlőcsatornák foglalnak. Ha csak teljes klasztert számolsz: $43\\cdot992=42\\,656$."
+   }
+  ],
+  "jelek": {
+   "C": "egyidejű beszélgetések a városban",
+   "N_c": "cellák száma",
+   "N": "klaszterméret",
+   "K": "vivők száma"
+  }
+ },
+ {
+  "id": "ik-q-la-05",
+  "title": "Cellánként egész vivők",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K084, kártya K084, K089, 2014.12.15. elővizsga, 9. feladat; kártya K084; TMIT P.9.3",
+  "statement": "A GSM 900 $124$ vivőjén három szolgáltató osztozik egyenlően, a klaszter $12$ cellás.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit osztasz szét először, ha azt keresed, egy cellában hány beszélgetés lehet egy szolgáltatónál?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vivőket a szolgáltatók között: $K_\\text{szolg}=K/3$",
+       "correct": true
+      },
+      {
+       "text": "A klaszter vivőit a cellák között: $K/N$",
+       "why": "Ez akkor helyes, ha ez egyetlen szolgáltatónál a cellánkénti vivőszám; itt ez a második lépés, a szolgáltató saját vivőivel."
+      },
+      {
+       "text": "A cellákat klaszterekbe: cellák / $N$",
+       "why": "Ez akkor helyes, ha ez a klaszterek száma: a város összes beszélgetéséhez kell, egy cella kapacitásához nem."
+      }
+     ]
+    },
+    "explain": "Egy szolgáltató csak a saját vivőit oszthatja ki a celláira, ezért előbb azt kell tudni, hány vivő az övé: $124/3\\approx41$ (az egyik kidolgozott példa egész vivőkkel számol: $40+40+40+4$).\n\n**Jelölések:** $K_\\text{szolg}$ egy szolgáltató vivőinek száma [db], $K$ a sáv összes vivője, GSM 900-ban $124$ [db], $N$ klaszterméret [db cella]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Megvan a szolgáltató vivőszáma. Mi a következő lépés?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A klaszter $N$ cellája között osztom szét: $K_\\text{szolg}/N$",
+       "correct": true
+      },
+      {
+       "text": "A cellák számát osztom $N$-nel: klaszterek száma",
+       "why": "Ez akkor helyes, ha ez a városi összkapacitás lépése; egy cella kapacitásához nem kell."
+      },
+      {
+       "text": "Erlang-B-vel blokkolást számolok a cella csatornáira",
+       "why": "Ez akkor helyes, ha ez a forgalmi méretezés (14. téma): csak akkor jön, ha a cellához hívásforgalom is adott."
+      }
+     ]
+    },
+    "explain": "A klaszterben minden vivő egyetlen cellához kerül. Egy cellára így átlagosan a szolgáltató vivőinek $N$-ed része jut: kb. $41/12\\approx3{,}4$.\n\n**Jelölések:** $N$ klaszterméret [db], $K_\\text{szolg}$ egy szolgáltató vivőinek száma [db]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Az osztás nem egész (kb. $3{,}44$ vivő/cella), egy cella egész vivőt kap. Hány vivőt kap a kevesebb vivős cella ($v_{\\min}$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 3,
+     "unit": "",
+     "tol": 0.001
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.44,
+       "unit": ""
+      },
+      "msg": "Ez csak átlag. Vivőt nem lehet törtrészben kiosztani, egy cella $3$ vagy $4$ vivőt kap."
+     }
+    ],
+    "explain": "**Képlet:** $v_{\\min}=\\left\\lfloor\\dfrac{K}{n_{sz}\\cdot N}\\right\\rfloor$\n\n**Behelyettesítés:** $K\\mapsto124$, $n_{sz}\\mapsto3$, $N\\mapsto12$\n\n**Számolva:** $v_{\\min}=\\lfloor3{,}44\\rfloor=3$\n\nIdőréseket nem lehet cellák között szétosztani, a $8$ időrés a vivővel együtt megy. Ezért egy cella egész számú vivőt kap."
+   },
+   {
+    "id": "s3_2",
+    "prompt": "És hány vivőt kap a több vivős cella ($v_{\\max}$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 4,
+     "unit": "",
+     "tol": 0.001
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.44,
+       "unit": ""
+      },
+      "msg": "Ez csak átlag. Vivőt nem lehet törtrészben kiosztani, egy cella $3$ vagy $4$ vivőt kap."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 3,
+       "unit": ""
+      },
+      "msg": "Ez a kevesebb vivős cella. A több vivős cella $4$ vivőt kap."
+     }
+    ],
+    "explain": "**Képlet:** $v_{\\max}=\\left\\lceil\\dfrac{K}{n_{sz}\\cdot N}\\right\\rceil$\n\n**Behelyettesítés:** $K\\mapsto124$, $n_{sz}\\mapsto3$, $N\\mapsto12$\n\n**Számolva:** $v_{\\max}=\\lceil3{,}44\\rceil=4$\n\nIdőréseket nem lehet cellák között szétosztani, a $8$ időrés a vivővel együtt megy. Ezért egy cella $3$ vagy $4$ vivőt, azaz $24$ vagy $32$ beszédcsatornát kap, az átlag kb. $3{,}44\\cdot8=27{,}6$."
+   },
+   {
+    "id": "s4",
+    "prompt": "Mi a nagyobb klaszterméret ára és haszna?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kevesebb vivő jut egy cellára, de kisebb a társcsatornás zavar",
+       "correct": true
+      },
+      {
+       "text": "Kevesebb zavaró cella, de cellánként három irányított antenna kell",
+       "why": "Ez akkor helyes, ha ez a $120^\\circ$-os szektorálás: $6$ helyett $2$ zavaró társcsatornás cella, így kisebb klaszter is elég."
+      },
+      {
+       "text": "Kisebb sávigény, de nagyobb késleltetés",
+       "why": "Ez akkor helyes, ha ez a VoIP kompromisszuma (13. téma): több szegmens egy csomagban."
+      }
+     ]
+    },
+    "explain": "Nagyobb $N$-nél a vivők több cellára oszlanak, ezért egy cellára kevesebb jut. Az azonos vivőt használó cellák viszont távolabb kerülnek ($D=R\\sqrt{3N}$), így kisebb a társcsatornás zavar.\n\n**Jelölések:** $N$ klaszterméret [db], $D$ társcsatornás távolság [km], $R$ cellasugár [km]"
+   },
+   {
+    "id": "s5",
+    "prompt": "Ha a cella csatornaszámával tovább kell számolni (pl. Erlang-B-vel a hívásszámot), melyik értéket használod?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az átlagot, lefelé kerekítve: $\\left\\lfloor\\dfrac{K_\\text{szolg}\\cdot8}{N}\\right\\rfloor$",
+       "correct": true
+      },
+      {
+       "text": "Az egész vivős értéket: $3$ vagy $4$ vivő",
+       "why": "Ez akkor helyes, ha ez a „mit kap egy cella?” kérdésre a válasz, egy korábbi lépésben."
+      },
+      {
+       "text": "A klaszter kapacitását: $K\\cdot8$",
+       "why": "Ez akkor helyes, ha ez egy klaszter összes beszélgetése: a városi összkapacitáshoz kell."
+      }
+     ]
+    },
+    "explain": "Így számol a GSM-cella óránkénti hívásszámáról szóló vizsgafeladat is: $\\lfloor124\\cdot8/12\\rfloor=82$ csatorna, holott a valóságban $124=4\\cdot11+8\\cdot10$ miatt 4 cella 11 vivőt (88 csatorna), 8 cella 10 vivőt (80 csatorna) kap. Továbbszámoláshoz az átlag kell, a „mit kap egy cella?” kérdésre az egész vivős válasz.\n\n**Jelölések:** $K_\\text{szolg}$ a szolgáltató vivőinek száma [db], $N$ klaszterméret [db], $K$ a sáv összes vivője [db]"
+   }
+  ],
+  "jelek": {
+   "v_{\\min}": "vivők a kevesebb vivős cellában",
+   "v_{\\max}": "vivők a több vivős cellában",
+   "K": "vivők száma",
+   "n_{sz}": "szolgáltatók száma",
+   "N": "klaszterméret"
+  }
+ },
+ {
+  "id": "ik-q-la-06",
+  "title": "Hívás barangoló előfizetőnek",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2014.12.15. elővizsga, 8. feladat (app), kártya K085, K119, 2013.12.16. elővizsga, 8. feladat (app); kártya K119, kártya K086",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "MS-A1 és MS-A2 is az $\\alpha$ előfizetője. MS-A1 otthon van, MS-A2 a $\\beta$ hálózatban barangol. MS-A1 felhívja MS-A2-t. Mivel kezdesz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Felírom, ki kinek az előfizetője, és most hol van",
+       "correct": true
+      },
+      {
+       "text": "Megkeresem a hívott honos HLR-jét",
+       "why": "Ez akkor helyes, ha ez a következő lépés; ehhez előbb tudni kell, ki melyik hálózatban honos."
+      },
+      {
+       "text": "A látogatott VLR-től barangolási számot kérek",
+       "why": "Ez akkor helyes, ha ez egy későbbi lépés (MSRN); a HLR kéri, miután tudja, melyik VLR alatt van a hívott."
+      }
+     ]
+    },
+    "explain": "A HLR a honos hálózathoz, a BTS, BSC, MSC és VLR a tartózkodási helyhez tartozik. Ha nem írod fel egy kis táblázatba, ki kinek az előfizetője és hol van most, ezeket könnyű összekeverni.\n\n**Jelölések:** $\\alpha$ a két előfizető honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 barangol"
+   },
+   {
+    "id": "s2",
+    "prompt": "Melyik adatbázist kérdezi le elsőként a hívó fél MSC-je a hívás felépítésekor?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A hívott honos HLR-jét, itt az $\\alpha$-HLR-t",
+       "correct": true
+      },
+      {
+       "text": "A hívott látogatott VLR-jét, itt a $\\beta$-VLR-t",
+       "why": "Ez akkor helyes, ha ez a következő lépés: a $\\beta$-VLR adja az MSRN-t, de őt a HLR kérdezi, nem a hívó MSC."
+      },
+      {
+       "text": "A látogatott hálózat EIR-jét, itt a $\\beta$-EIR-t",
+       "why": "Ez akkor helyes, ha ez a készülék (IMEI) ellenőrzése: az EIR-t a mobilt éppen kiszolgáló MSC kérdezi."
+      }
+     ]
+    },
+    "explain": "Csak a hívott honos HLR-je tudja az MSISDN–IMSI összerendelést és azt, melyik VLR alatt van a mobil. A hívó helye nem számít: mindig a hívott fél honos HLR-jét kérdezik.\n\n**Jelölések:** $\\alpha$ MS-A1 és MS-A2 honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 barangol"
+   },
+   {
+    "id": "s3",
+    "prompt": "Az $\\alpha$-HLR tudja, hogy MS-A2 a $\\beta$-VLR alatt van. Mi alapján jut át a hívás a $\\beta$ hálózatba?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A $\\beta$-VLR ideiglenes barangolási számot ad (MSRN)",
+       "correct": true
+      },
+      {
+       "text": "Az $\\alpha$-HLR a hívószámból kikeresi az IMSI-t",
+       "why": "Ez akkor helyes, ha ez az előző lépés: a HLR az MSISDN-ből azonosítja az előfizetőt, és így tudja, melyik VLR alatt van."
+      },
+      {
+       "text": "A $\\beta$-MSC TMSI-vel kikeresi (pagingeli) a mobilt",
+       "why": "Ez akkor helyes, ha ez a következő lépés: a hívás már a $\\beta$-MSC-nél van, ott keresi meg a mobilt."
+      }
+     ]
+    },
+    "explain": "A HLR a látogatott VLR-től kér MSRN-t, ezt kapja vissza a hívó MSC, és ez alapján irányítja a hívást a $\\beta$-MSC-hez. Ott paging keresi meg a mobilt.\n\n**Jelölések:** $\\alpha$ MS-A2 honos hálózata, $\\beta$ a látogatott hálózat"
+   },
+   {
+    "id": "s4",
+    "prompt": "MS-A2 beszélgetés közben cellát vált a $\\beta$ hálózatban. Mely elemek tudnak erről?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\beta$-BTS, $\\beta$-BSC, $\\beta$-MSC (handover)",
+       "correct": true
+      },
+      {
+       "text": "$\\beta$-VLR és $\\alpha$-HLR (helyzetfrissítés)",
+       "why": "Ez akkor helyes, ha ezek hívás nélkül, helyterület-váltáskor (LU) értesülnek; ha a mobil hívás közben mozgott, csak a hívás után."
+      },
+      {
+       "text": "$\\alpha$-AuC (hitelesítés)",
+       "why": "Ez akkor helyes, ha a honos AuC adja a hitelesítéshez a RAND–SRES párokat; ezt az eredeti vizsgafeladat egy másik kérdése kérdezi."
+      }
+     ]
+    },
+    "explain": "Hívás közben handover van, ezt a látogatott hálózat rádiós része (BTS, BSC) és MSC-je intézi. A VLR és a HLR csak a hívás után, helyzetfrissítéskor értesül.\n\n**Jelölések:** $\\alpha$ MS-A2 honos hálózata, $\\beta$ a látogatott hálózat"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-la-07",
+  "title": "SMS és EIR barangoláskor",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K087, K120, kártya K087, kártya K128; 2014.12.15. elővizsga, 8. feladat (app)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "A $\\beta$-ban barangoló MS-A2 ($\\alpha$-előfizető) SMS-t küld MS-A1-nek ($\\alpha$-előfizető, kikapcsolt telefon). Hova kerül az üzenet tárolásra?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A küldő honos SMSC-jéhez, az $\\alpha$-SMSC-hez",
+       "correct": true
+      },
+      {
+       "text": "A hívott honos HLR-jéhez, az $\\alpha$-HLR-hez",
+       "why": "Ez akkor helyes, ha hívásnál ide megy az első lekérdezés; SMS-nél az SMSC kérdezi később a címzett helyét."
+      },
+      {
+       "text": "A látogatott VLR-hez, a $\\beta$-VLR-hez",
+       "why": "Ez akkor helyes, ha ez ad MSRN-t, ha a barangolót hívják."
+      }
+     ]
+    },
+    "explain": "Az SMS-t mindig a küldő honos SMSC-je fogadja, tárolja és kézbesíti, akárhol is van a küldő. A $\\beta$-MSC csak továbbítja oda.\n\n**Jelölések:** $\\alpha$ mindkét előfizető honos hálózata, $\\beta$ a látogatott hálózat, ahol MS-A2 van"
+   },
+   {
+    "id": "s2",
+    "prompt": "Kit kérdez meg ezután az SMSC?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A címzett honos HLR-jét, hogy hol van a címzett",
+       "correct": true
+      },
+      {
+       "text": "A címzett látogatott MSC-jét, hogy kézbesítsen",
+       "why": "Ez akkor helyes, ha ez a következő lépés (ForwardSM): miután a HLR megmondta, melyik MSC alatt van a címzett."
+      },
+      {
+       "text": "Az EIR-t, hogy a készülék nincs-e tiltva",
+       "why": "Ez akkor helyes, ha ez a készülék (IMEI) ellenőrzése; az EIR-t a mobilt kiszolgáló MSC kérdezi."
+      }
+     ]
+    },
+    "explain": "A címzett helyét csak a címzett honos HLR-je tudja, ahogy a hívásnál is. Ezt a lekérdezést SRI4SM-nek hívják."
+   },
+   {
+    "id": "s3",
+    "prompt": "MS-A1 telefonja ki van kapcsolva. Hol tárolódik az üzenet, és hol jegyzik fel, hogy üzenet vár?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az $\\alpha$-SMSC tárolja, az $\\alpha$-HLR jegyzi fel",
+       "correct": true
+      },
+      {
+       "text": "A $\\beta$-VLR ad MSRN-t, az $\\alpha$-HLR kéri",
+       "why": "Ez akkor helyes, ha ez a barangoló hívott fél elérése hívásnál."
+      },
+      {
+       "text": "Az $\\alpha$-AuC adja a RAND-ot, a SIM számolja az SRES-t",
+       "why": "Ez akkor helyes, ha ez a hitelesítés: a SIM és az AuC a $K_i$-ből és a RAND-ból számolja az SRES-t (A3)."
+      }
+     ]
+    },
+    "explain": "Amikor MS-A1 bejelentkezik, a HLR értesíti az SMSC-t, és az újra megpróbálja a kézbesítést.\n\n**Jelölések:** $\\alpha$ mindkét előfizető honos hálózata, $\\beta$ a látogatott hálózat, $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Hol ellenőrzik a barangoló MS-A2 készülékét (IMEI)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A $\\beta$-EIR-ben: a kiszolgáló MSC kérdezi",
+       "correct": true
+      },
+      {
+       "text": "Az $\\alpha$-AuC-ban: ez a SIM hitelesítése",
+       "why": "Ez akkor helyes, ha az előfizetőt (SIM) a honos AuC hitelesíti; ez nem a készülék ellenőrzése."
+      },
+      {
+       "text": "Az $\\alpha$-HLR-ben: ez az előfizető helye",
+       "why": "Ez akkor helyes, ha a honos HLR tudja, melyik VLR alatt van az előfizető; ezt kérdezik hívásnál és SMS-nél."
+      }
+     ]
+    },
+    "explain": "A HLR-szabállyal ellentétben az EIR-t a kiszolgáló MSC kérdezi, és az a látogatott hálózaté. Az IMEI a készüléket azonosítja, nem az előfizetőt.\n\n**Jelölések:** $\\beta$ a látogatott hálózat, ahol MS-A2 van, $\\alpha$ a honos hálózat"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-04",
+  "title": "2013/8 vizsga · Kölcsönös barangolás",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2013.12.16. elővizsga, 8. feladat (app), 2013.12.16. elővizsga, 8. feladat (app); kártya K086",
+  "statement": "Két GSM-hálózat: MS-A az $\\alpha$, MS-B a $\\beta$ előfizetője, és épp egymás hálózatában barangolnak.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "MS-A felhívja MS-B-t. Melyik HLR-t kérdezik le?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A hívott MS-B honos HLR-jét: $\\mathrm{HLR}_\\beta$",
+       "correct": true
+      },
+      {
+       "text": "A hívó MS-A honos HLR-jét: $\\mathrm{HLR}_\\alpha$",
+       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$-t a feladat SMS-es kérdésénél kérdezik le: az SMS címzettje MS-A, az $\\mathrm{SMSC}_\\beta$ tőle tudja meg, hol van."
+      },
+      {
+       "text": "A hívó helyén lévő VLR-t: $\\mathrm{VLR}_\\beta$",
+       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\beta$ tárolja a bétában barangoló MS-A adatait; hívásindításkor a hívó ellenőrzéséhez ezt használja az $\\mathrm{MSC}_\\beta$."
+      }
+     ]
+    },
+    "explain": "Mindig a hívott fél honos HLR-jét kérdezik: csak ott van meg, melyik VLR alatt van éppen. MS-B a $\\beta$ előfizetője, ezért $\\mathrm{HLR}_\\beta$, akármelyik hálózatban van.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s2",
+    "prompt": "Melyik GMSC értesül előbb a hívásról?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{GMSC}_\\beta$: ő kérdezi le a hívott HLR-jét",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{GMSC}_\\alpha$: az MSRN-nel irányított hívást veszi át",
+       "why": "Ez akkor helyes, ha a $\\mathrm{GMSC}_\\alpha$ később kap szerepet: az MSRN birtokában a hívás rajta át jut az alfa hálózatba MS-B-hez."
+      },
+      {
+       "text": "$\\mathrm{VLR}_\\alpha$: MSRN-t oszt MS-B-nek",
+       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\alpha$ a $\\mathrm{HLR}_\\beta$ kérésére ad ideiglenes barangolási számot (MSRN); ez a hívásirányítás következő lépése."
+      }
+     ]
+    },
+    "explain": "MS-A fizikailag a bétában van, és a hívott szám is béta-szám, ezért a hívás a béta MSC-jén át a $\\mathrm{GMSC}_\\beta$-hoz jut; az kérdezi a $\\mathrm{HLR}_\\beta$-t, és csak az MSRN birtokában indul tovább az alfa felé.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s3",
+    "prompt": "MS-A beszélgetés közben cellát vált. Hogy hívják ezt, és mely elemek tudnak róla?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Handover: $\\mathrm{BTS}_\\beta$, $\\mathrm{BSC}_\\beta$, $\\mathrm{MSC}_\\beta$",
+       "correct": true
+      },
+      {
+       "text": "Helyzetfrissítés: $\\mathrm{VLR}_\\beta$, VLR-váltáskor $\\mathrm{HLR}_\\alpha$",
+       "why": "Ez akkor helyes, ha ez a location update: hívás nélküli mozgásnál, helyterület- vagy VLR-váltáskor fut."
+      },
+      {
+       "text": "Hitelesítés: MS-A SIM-je és az $\\mathrm{AuC}_\\alpha$",
+       "why": "Ez akkor helyes, ha ez a bejelentkezéskor és hívásfelépítéskor futó hitelesítés: MS-A SIM-jét a honos $\\mathrm{AuC}_\\alpha$ adataival ellenőrzik."
+      }
+     ]
+    },
+    "explain": "Hívás közben a cellaváltást (handover) a látogatott hálózat rádiós része és MSC-je intézi. A VLR és a HLR csak hívás után, helyterület-váltáskor frissül.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s4",
+    "prompt": "A hívás bontása után MS-B küld SMS-t MS-A-nak. Melyik elem tárolja és kézbesíti?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A küldő honos SMSC-je: $\\mathrm{SMSC}_\\beta$",
+       "correct": true
+      },
+      {
+       "text": "A címzett honos HLR-je: $\\mathrm{HLR}_\\alpha$",
+       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$-t az SMSC kérdezi le kézbesítés előtt: tőle tudja meg, melyik MSC alatt van MS-A."
+      },
+      {
+       "text": "A címzett kiszolgáló MSC-je: $\\mathrm{MSC}_\\beta$",
+       "why": "Ez akkor helyes, ha az SMS ezen az MSC-n át jut el MS-A-hoz (a kézbesítés útja), de nem ez tárolja és kézbesíti."
+      }
+     ]
+    },
+    "explain": "Az SMS a küldő honos SMSC-jébe megy (az van a SIM-en beállítva). MS-B béta-előfizető, így az $\\mathrm{SMSC}_\\beta$; az kérdezi a címzett HLR-jét, és onnan kézbesít.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-05",
+  "title": "2020/8 vizsga · Hívás barangoló előfizetőnek",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm",
+   "ik-cellas"
+  ],
+  "origin": "2020.05.26. elővizsga, 8. feladat (app), 2020.05.26. elővizsga, 8. feladat (app); kártya K085, 2020.05.26. elővizsga, 8. feladat (app); a hallgató itt pontot vesztett",
+  "statement": "MS-A1 és MS-A2 is az $\\alpha$ előfizetője, MS-A2 a $\\beta$-ban barangol.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "MS-A1 (otthon) hívja MS-A2-t. Melyik eszközhöz érkezik először információ a hívásindításról?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A hívó cellájának bázisállomásához: $\\mathrm{BTS}_\\alpha$",
+       "correct": true
+      },
+      {
+       "text": "A hívó kiszolgáló központjához: $\\mathrm{MSC}_\\alpha$",
+       "why": "Ez akkor helyes, ha az $\\mathrm{MSC}_\\alpha$ a BTS és a BSC után kapja a hívásindítást; ő kérdezi le a $\\mathrm{HLR}_\\alpha$-t."
+      },
+      {
+       "text": "A hívott cellájának bázisállomásához: $\\mathrm{BTS}_\\beta$",
+       "why": "Ez akkor helyes, ha a $\\mathrm{BTS}_\\beta$ a hívás végén kerül sorra: ezen át csengetik ki MS-A2-t."
+      }
+     ]
+    },
+    "explain": "A hívás a rádiós interfészen indul: a mobil először a saját cellájának BTS-ével beszél, onnan BSC, majd MSC. MS-A1 otthon van, így ez az alfa-BTS.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s2",
+    "prompt": "Melyik HLR-t kérdezik le a hívás felépítésekor?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{HLR}_\\alpha$: a hívott MS-A2 honos HLR-je",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{VLR}_\\beta$: MS-A2 ideiglenes adatai",
+       "why": "Ez akkor helyes, ha a $\\mathrm{VLR}_\\beta$-t a $\\mathrm{HLR}_\\alpha$ kérdezi meg: ő ad MSRN-t MS-A2-nek, és a címét a HLR tárolja."
+      },
+      {
+       "text": "$\\mathrm{SMSC}_\\alpha$: az alfa-előfizetők SMS-tárolója",
+       "why": "Ez akkor helyes, ha az $\\mathrm{SMSC}_\\alpha$ az alfa-előfizetők által küldött SMS-eket tárolja és kézbesíti; hívásnál nem kérdezik."
+      }
+     ]
+    },
+    "explain": "Mindig a hívott fél honos HLR-jét kérdezik. MS-A2 az alfa előfizetője, akkor is, ha a bétában barangol; a $\\mathrm{HLR}_\\alpha$ tudja, hogy a $\\mathrm{VLR}_\\beta$ alatt van.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s3",
+    "prompt": "MS-A2 hívás nélkül mozog a béta hálózatban. Mely eszközök szereznek erről tudomást?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Béta BTS, BSC, MSC/VLR, VLR-váltáskor a $\\mathrm{HLR}_\\alpha$",
+       "correct": true
+      },
+      {
+       "text": "Csak a béta BTS, BSC és MSC, a VLR és a HLR nem",
+       "why": "Ez akkor helyes, ha ez a beszélgetés közbeni mozgás (handover): ott a VLR és a HLR nem kap frissítést."
+      },
+      {
+       "text": "A $\\mathrm{GMSC}_\\alpha$ és a $\\mathrm{GMSC}_\\beta$",
+       "why": "Ez akkor helyes, ha a GMSC-k a hálózatok közötti hívást irányítják; a mobil mozgásáról nem kapnak hírt."
+      }
+     ]
+    },
+    "explain": "Cellaváltáskor a béta BTS-ek és BSC-k látják a készüléket, helyterület-váltáskor az $\\mathrm{MSC}_\\beta$/$\\mathrm{VLR}_\\beta$ helyzetfrissítést kap, VLR-váltáskor a honos $\\mathrm{HLR}_\\alpha$ is frissül (ott a VLR címe van).\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $\\beta$ a béta (β) szolgáltató hálózata"
+   },
+   {
+    "id": "s4",
+    "prompt": "Melyik eszköz segítségével azonosítják MS-A1 SIM-kártyáját?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A honos hitelesítő központ: $\\mathrm{AuC}_\\alpha$",
+       "correct": true
+      },
+      {
+       "text": "A készülékregiszter: $\\mathrm{EIR}_\\alpha$",
+       "why": "Ez akkor helyes, ha az $\\mathrm{EIR}_\\alpha$ MS-A1 készülékét (IMEI) ellenőrzi tiltólistán, nem a SIM-et."
+      },
+      {
+       "text": "A honos előfizetői regiszter: $\\mathrm{HLR}_\\alpha$",
+       "why": "Ez akkor helyes, ha a $\\mathrm{HLR}_\\alpha$ MS-A1 előfizetői adatait és helyét tárolja; a hitelesítő RAND–SRES párt az AuC adja."
+      }
+     ]
+    },
+    "explain": "A SIM titkos $K_i$ kulcsát csak a SIM és a honos AuC ismeri. MS-A1 alfa-előfizető, ezért az $\\mathrm{AuC}_\\alpha$ állítja elő a RAND–SRES párt, amit az MSC/VLR összevet a SIM válaszával.\n\n**Jelölések:** $\\alpha$ az alfa (α) szolgáltató hálózata, $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-06",
+  "title": "2016.01.12. vizsga · GSM-hitelesítés",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "ev": "2016",
+  "origin": "vizsga 2016.01.12., 5. (kártya K088)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Az ábrán az AuC/HLR, az MSC/VLR és a mobil (SIM) van; meg kell nevezni a hitelesítés üzeneteit és algoritmusait. Mi indítja a hitelesítést?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az AuC véletlen RAND-ot állít elő",
+       "correct": true
+      },
+      {
+       "text": "A SIM kiszámolja a választ (SRES)",
+       "why": "Ez akkor helyes, ha ez a második lépés: a SIM a kapott RAND-ból és a saját $K_i$ kulcsából számol A3-mal."
+      },
+      {
+       "text": "Az MSC/VLR összeveti a két SRES-t",
+       "why": "Ez akkor helyes, ha ez a harmadik lépés: a döntés a látogatott MSC/VLR-ben születik."
+      }
+     ]
+    },
+    "explain": "A hitelesítés kihívás–válasz: az AuC véletlen RAND-ot generál, a SIM és az AuC ugyanazzal a $K_i$-vel számol rá választ, és a kettőt vetik össze.\n\n**Jelölések:** $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   },
+   {
+    "id": "s2",
+    "prompt": "A SIM megkapja a RAND-ot. Melyik algoritmus adja a hitelesítő választ, és mi a kimenete?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A3: $K_i$-ből és RAND-ból SRES ($32$ bit)",
+       "correct": true
+      },
+      {
+       "text": "A8: $K_i$-ből és RAND-ból $K_c$ ($64$ bit)",
+       "why": "Ez akkor helyes, ha ez a kulcsképzés, a következő lépés: a titkosító kulcsot adja, nem a hitelesítő választ."
+      },
+      {
+       "text": "A5: $K_c$-ből kulcsfolyam a burstökhöz",
+       "why": "Ez akkor helyes, ha ez a titkosítás, a feladat utolsó lépése: a hitelesítés után a rádiós szakaszt rejtjelezi."
+      }
+     ]
+    },
+    "explain": "Az A3 adja a „választ” (Signed RESponse): a $128$ bites $K_i$-ből és a $128$ bites RAND-ból $32$ bites SRES-t. A SIM és az AuC is kiszámolja, a kettőt vetik össze.\n\n**Jelölések:** $K_i$ a SIM titkos egyéni kulcsa ($128$ bit), csak a SIM és a honos AuC ismeri, $K_c$ titkosító kulcs (64 bit), az A8 kimenete [bit]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Hol vetik össze a mobil SRES-ét az AuC által előre kiszámolt SRES-sel?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az MSC/VLR-ben",
+       "correct": true
+      },
+      {
+       "text": "Az AuC-ben",
+       "why": "Ez akkor helyes, ha az AuC-ben van a $K_i$, és itt keletkezik a RAND, a várt SRES és a $K_c$; az összevetés nem itt történik."
+      },
+      {
+       "text": "A SIM-kártyán",
+       "why": "Ez akkor helyes, ha a SIM-en számolódik a mobil saját SRES-e és $K_c$-je (A3, A8); döntést nem hoz."
+      }
+     ]
+    },
+    "explain": "Az AuC a RAND–SRES–$K_c$ hármasokat előre átadja a látogatott MSC/VLR-nek, így az helyben dönt, és a $K_i$ nem megy át a hálózaton.\n\n**Jelölések:** $K_c$ titkosító kulcs (64 bit) [bit], $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Sikeres hitelesítés után a rádiós szakaszt titkosítják. Melyik kulcs és algoritmus kell?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$K_c$ (A8-ból), az A5 kulcsfolyamával XOR-olva",
+       "correct": true
+      },
+      {
+       "text": "$K_i$ és RAND, az A3 algoritmussal",
+       "why": "Ez akkor helyes, ha ez a hitelesítés: a SIM a $K_i$-ből és a RAND-ból A3-mal számolja az SRES-t."
+      },
+      {
+       "text": "Az IMEI, az EIR tiltólistájával",
+       "why": "Ez akkor helyes, ha ez a készülék ellenőrzése: az MSC/VLR az IMEI-t az EIR-ben nézi meg."
+      }
+     ]
+    },
+    "explain": "Az A8 a $K_i$-ből és a RAND-ból $64$ bites $K_c$-t képez; az A5 ebből kulcsfolyamot ad, amit a burst bitjeihez XOR-olnak.\n\n**Jelölések:** $K_c$ titkosító (cipher) kulcs ($64$ bit), az A8 kimenete, $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-07",
+  "title": "2020/6 vizsga · N = 7 klaszter, 70 FDM-csatorna",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "2020.05.26. elővizsga, 6. feladat (app)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi biztosítja, hogy az $N=7$-es klaszter hézag nélkül lefedje a síkot?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$N=i^2+ij+j^2$: $7$-nél $i=2$, $j=1$",
+       "correct": true
+      },
+      {
+       "text": "$D/R=\\sqrt{3N}$: azonos vivők távolsága",
+       "why": "Ez akkor helyes, ha ez az azonos vivőt használó cellák relatív távolsága; az FRF szerepének magyarázatához kell."
+      },
+      {
+       "text": "$K/N$: vivők száma cellánként",
+       "why": "Ez akkor helyes, ha ez egy cellára jutó vivők száma (pl. a GSM-cellás Erlang-feladat második lépése)."
+      }
+     ]
+    },
+    "explain": "Hatszögrácson csak $i^2+ij+j^2$ alakú klaszter ismételhető hézag nélkül ($1, 3, 4, 7, 9, 12\\ldots$): a szomszéd klaszter azonos cellájához $i$ cellát lépsz egyenesen, majd $60^\\circ$-ot fordulva $j$-t. Az $N=7$-es klaszter egy középső cellából és hat szomszédjából áll.\n\n**Jelölések:** $N$ klaszterméret: cellák száma egy klaszterben (FRF), $i$ lépésszám egyenesen a hatszögrácson (egész), $j$ lépésszám $60^\\circ$-os fordulás után (egész), $D$ társcsatornás távolság: két azonos vivőjű cella között [m], $R$ cellasugár [m], $K$ vivők száma [db]\n\n**Példa:** $i=2$, $j=1$: $N=2^2+2\\cdot1+1^2=4+2+1=7$."
+   },
+   {
+    "id": "s2",
+    "prompt": "A szolgáltatónak $70$ vivője (FDM-csatornája) van. Hogyan kapod, hányan telefonálhatnak egyszerre a klaszterben?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vivők számát szorzom $8$ időréssel",
+       "correct": true
+      },
+      {
+       "text": "A vivőket elosztom a $7$ cella között",
+       "why": "Ez akkor helyes, ha ez egy cellára jutó vivők száma ($10$): egy cella kapacitásához kell, nem a klaszteréhez."
+      },
+      {
+       "text": "Az Erlang-B táblázatból $1\\,\\%$-ra",
+       "why": "Ez akkor helyes, ha ez a GSM-cellás Erlang-feladat lépése, ahol átlagos óránkénti hívásszámot kérdeznek; itt az egyidejű maximum a kérdés."
+      }
+     ]
+    },
+    "explain": "Egy klaszterben minden vivő pontosan egyszer szerepel, és GSM-ben mindegyik $8$ időrést (beszédcsatornát) visz; a klaszterméret itt nem kell."
+   },
+   {
+    "id": "s3",
+    "prompt": "Mi a frekvencia-újrahasznosítási tényező (FRF) szerepe a GSM-modellben?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ennyi cellán oszlanak szét a vivők",
+       "correct": true
+      },
+      {
+       "text": "Ennyi időrés van egy vivőn",
+       "why": "Ez akkor helyes, ha ez a GSM $8$-as időrésszáma (TDMA): egy vivő ennyi beszédcsatornát visz."
+      },
+      {
+       "text": "Ennyi vivő fér a sávba",
+       "why": "Ez akkor helyes, ha ez a vivőszám (GSM 900-ban $124$): a sáv és a $200\\,\\mathrm{kHz}$-es vivőosztás adja."
+      }
+     ]
+    },
+    "explain": "Az FRF a klaszter cellaszáma: ennyi cellás csoportonként ismétlődhet ugyanaz a vivő; azonos vivő legközelebb $D=R\\sqrt{3N}$ távolságban van.\n\n**Jelölések:** $D$ társcsatornás távolság [m], $R$ cellasugár [m], $N$ klaszterméret (FRF) [db cella]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Mi a nagy FRF előnye és hátránya a kicsihez képest?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kisebb azonos csatornás zavar, de kevesebb vivő cellánként",
+       "correct": true
+      },
+      {
+       "text": "Nagyobb kapacitás, de több bázisállomás",
+       "why": "Ez akkor helyes, ha ez a cellaméret csökkentésének kompromisszuma: kisebb cellákkal ugyanaz a vivőkészlet több előfizetőt szolgál ki, de több bázisállomás kell."
+      },
+      {
+       "text": "Kisebb sávigény, de nagyobb késleltetés",
+       "why": "Ez akkor helyes, ha ez a VoIP csomagolás kompromisszuma: több szegmens csomagonként kevesebb fejrész, de hosszabb várakozás."
+      }
+     ]
+    },
+    "explain": "Nagy $N$-nél az azonos vivők messzebb vannak ($D/R=\\sqrt{3N}$ nő), kisebb az interferencia; de ugyanazt a vivőkészletet több cellára kell szétosztani.\n\n**Jelölések:** $N$ klaszterméret (FRF) [db cella], $D$ társcsatornás távolság [m], $R$ cellasugár [m]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lw-08",
+  "title": "2025.06.06. vizsga · GSM-cellák Győrben",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "2025.06.06. vizsga, 4. feladat (= 2025.01.09/2 = VikWiki 2016.06.07/3; a 2026.12.14-i elővizsgán is); kidolgozás: d_mobil.tex, 2025.06.06. vizsga, 4. feladat a); kidolgozás: d_mobil.tex, 2025.06.06. vizsga, 4. feladat b); kidolgozás: d_mobil.tex, 2025.06.06. vizsga, 4. feladat c); kidolgozás: d_mobil.tex",
+  "statement": "Győr területe kb. $170\\,\\mathrm{km^2}$, az FRF $12$, a szolgáltatók kb. $85$ GSM-cellát használnak a $900\\,\\mathrm{MHz}$-es sávban. Kérdés: mekkora egy klaszter, hányan telefonálhatnak egyszerre a városban, és hányan egy $40$ FDM-csatornás szolgáltatónál egy cellában.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mivel kezdesz, ha a klaszter méretét keresed?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A cella területével: $T_c=T/N_c=170/85=2\\,\\mathrm{km^2}$",
+       "correct": true
+      },
+      {
+       "text": "A klaszter területével: $T_k=N\\,T_c$",
+       "why": "Ez akkor helyes, ha ez a második lépés: a klaszter $N=12$ szomszédos cellából áll, ehhez előbb a cella területe kell."
+      },
+      {
+       "text": "Az $1\\,\\mathrm{km^2}$-es cellával, mint a budapesti példában",
+       "why": "Ez akkor helyes, ha az $1\\,\\mathrm{km^2}$ a gyakorlat budapesti példájának adata ($525\\,\\mathrm{km^2}$, $525$ cella). Itt a cellát a megadott adatokból számolod; a 2025.01.09-i hallgatói megoldás ezzel kétszer túl sok hívót kapott."
+      }
+     ]
+    },
+    "explain": "A $85$ cella fedi le a $170\\,\\mathrm{km^2}$-t, így egy átlagos cella $2\\,\\mathrm{km^2}$.\n\n**Az út a válaszig:** cellaterület → klaszterterület → klaszterenkénti beszélgetések → a klaszterek számával a város → egy szolgáltató egy cellában.\n\n**Jelölések:** $T_c$ egy cella területe [km²], $T$ a város területe, $170$ [km²], $N_c$ a cellák száma, $85$ [db], $T_k$ egy klaszter területe [km²], $N$ FRF: cellák száma egy klaszterben, $12$ [db]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Megvan a $2\\,\\mathrm{km^2}$-es cella. Mekkora egy klaszter területe ($T_k$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 24,
+     "unit": "km^2",
+     "tol": 0.01
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2,
+       "unit": "km^2"
+      },
+      "msg": "Ez egy cella területe, az előző lépés eredménye. A klaszter $N=12$ ilyen cellából áll."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 14.17,
+       "unit": "km^2"
+      },
+      "msg": "Ez $170/12$: a várost osztottad az FRF-fel. A klaszter cellákból áll: $T_k=N\\cdot T_c$."
+     }
+    ],
+    "explain": "**Képlet:** $T_k=N\\cdot T_c$\n\n**Behelyettesítés:** $N\\mapsto12$, $T_c\\mapsto2\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=12\\cdot2=24\\ \\mathrm{km^2}$\n\nEgy klaszter FRF-nyi szomszédos cella, amelyek együtt a teljes sávot egyszer használják: $12$ cella, egyenként $2\\,\\mathrm{km^2}$, összesen $24\\,\\mathrm{km^2}$. Csapda: $170/12\\approx14{,}2$ a várost osztaná az FRF-fel, de a klaszter cellákból áll.\n\n**Jelölések:** $T_k$ egy klaszter területe [km²], $N$ FRF: cellák száma egy klaszterben [db], $T_c$ egy cella területe [km²], $n_k$ a klaszterek száma [db], $N_c$ a cellák száma [db], $T$ a város területe [km²]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Hány beszélgetés mehet egyszerre egy klaszterben a teljes GSM 900-as sávval ($M_k$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 992,
+     "unit": "",
+     "tol": 0.001
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 320,
+       "unit": ""
+      },
+      "msg": "Ez egy $40$ vivős szolgáltató klaszterenkénti kapacitása. A város összes telefonálójához mind a $124$ vivő kell."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 124,
+       "unit": ""
+      },
+      "msg": "Ez a vivők száma. Vivőnként még $8$ időrés, azaz $8$ beszélgetés megy."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 1000,
+       "unit": ""
+      },
+      "msg": "$125$ vivővel számoltál. A $25\\,\\mathrm{MHz}/200\\,\\mathrm{kHz}=125$-ből egy védősáv, a tárgy konvenciója $124$ vivő."
+     }
+    ],
+    "explain": "**Képlet:** $M_k=K\\cdot8$\n\n**Behelyettesítés:** $K\\mapsto124$\n\n**Számolva:** $M_k=124\\cdot8=992$\n\nEgy klaszterben minden GSM 900-as vivő pontosan egyszer szerepel, és vivőnként $8$ időrés = $8$ beszélgetés megy (TDMA). A tárgy konvenciója: $124$ vivő ($125$-ből egy védősáv)."
+   },
+   {
+    "id": "s4",
+    "prompt": "Megvan a klaszterenkénti $992$ beszélgetés. Hányan telefonálhatnak egyszerre az egész városban ($M$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 7027,
+     "unit": "",
+     "tol": 0.015,
+     "alt": [
+      6944
+     ]
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 13888,
+       "unit": ""
+      },
+      "msg": "Ez $1\\,\\mathrm{km^2}$-es cellával jönne ki ($14$ klaszter), kétszer túl sok. A cella $170/85=2\\,\\mathrm{km^2}$, így csak kb. $7$ klaszter van."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.333,
+       "unit": ""
+      },
+      "msg": "Ez a feladat utolsó lépése: egy $40$ vivős szolgáltató vivői cellánként ($40/12$)."
+     }
+    ],
+    "explain": "**Képlet:** $M=\\dfrac{N_c}{N}\\cdot M_k$\n\n**Behelyettesítés:** $N_c\\mapsto85$, $N\\mapsto12$, $M_k\\mapsto992$\n\n**Számolva:** $M=\\dfrac{85}{12}\\cdot992\\approx7027$\n\nA klaszterek száma $n_k=N_c/N=85/12\\approx7{,}08$ (ugyanaz, mint $T/T_k=170/24$), és mindegyikben újra a teljes sáv megy: $M=7{,}08\\cdot992\\approx7027$, vagyis kb. **7000** egyidejű beszélgetés. Csapda: $1\\,\\mathrm{km^2}$-es cellával $14$ klaszter és $13\\,888$ jönne ki, kétszer túl sok.\n\n**Jelölések:** $n_k$ a klaszterek száma [db], $N_c$ a cellák száma, $85$ [db], $N$ FRF: cellák száma egy klaszterben, $12$ [db], $T$ a város területe [km²], $T_k$ egy klaszter területe [km²], $M$ egyidejű beszélgetések száma a városban [db]"
+   },
+   {
+    "id": "s5",
+    "prompt": "Egy szolgáltatónak $40$ FDM-csatornája (vivője) van. Hányan telefonálhatnak nála egyszerre egy cellában a kevesebb vivős cellákban ($M_{\\min}$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 24,
+     "unit": "",
+     "tol": 0.001
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 26.67,
+       "unit": ""
+      },
+      "msg": "A $26{,}7$ csak átlag. Vivőt nem lehet törtrészben kiosztani: $8$ cellában $3$ vivő ($24$ beszélgetés), $4$ cellában $4$ vivő ($32$)."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 320,
+       "unit": ""
+      },
+      "msg": "Ez a szolgáltató egész klaszterének egyidejű kapacitása ($40\\cdot8$). Ezen a $12$ cella osztozik."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 82,
+       "unit": ""
+      },
+      "msg": "Ez a teljes GSM 900-as sáv egy cellára ($124/12\\cdot8$), minden szolgáltató együtt."
+     }
+    ],
+    "explain": "**Képlet:** $M_{\\min}=\\left\\lfloor\\dfrac{K_s}{N}\\right\\rfloor\\cdot8$\n\n**Behelyettesítés:** $K_s\\mapsto40$, $N\\mapsto12$\n\n**Számolva:** $M_{\\min}=\\lfloor3{,}33\\rfloor\\cdot8=3\\cdot8=24$\n\nEgy cellára egész számú vivő jut: $40=8\\cdot3+4\\cdot4$, így $8$ cella $3$ vivőt kap, azaz $24$ beszélgetést."
+   },
+   {
+    "id": "s5_2",
+    "prompt": "És hányan telefonálhatnak egyszerre ennél a szolgáltatónál a több vivős cellákban ($M_{\\max}$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 32,
+     "unit": "",
+     "tol": 0.001
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 24,
+       "unit": ""
+      },
+      "msg": "Ez a kevesebb vivős cellák értéke. A több vivős cellák $4$ vivőt kapnak."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 26.67,
+       "unit": ""
+      },
+      "msg": "A $26{,}7$ csak átlag. Egy cella egész számú vivőt kap: $3$ vagy $4$."
+     }
+    ],
+    "explain": "**Képlet:** $M_{\\max}=\\left\\lceil\\dfrac{K_s}{N}\\right\\rceil\\cdot8$\n\n**Behelyettesítés:** $K_s\\mapsto40$, $N\\mapsto12$\n\n**Számolva:** $M_{\\max}=\\lceil3{,}33\\rceil\\cdot8=4\\cdot8=32$\n\nA $40$ vivőt a klaszter $12$ cellája között osztják szét, egy cellára egész számú vivő jut: $40=8\\cdot3+4\\cdot4$, így $8$ cellában $3\\cdot8=24$, $4$ cellában $4\\cdot8=32$ beszélgetés (átlag $26{,}7$). Az egész városban ez a szolgáltató $40\\cdot8\\cdot85/12\\approx2267$ hívást vihet."
+   }
+  ],
+  "jelek": {
+   "T_k": "klaszter területe",
+   "N": "klaszterméret",
+   "T_c": "cella területe",
+   "M_k": "beszélgetések egy klaszterben",
+   "K": "vivők száma",
+   "M": "egyidejű hívások a városban",
+   "N_c": "cellák száma",
+   "M_{\\min}": "beszélgetések a kevesebb vivős cellában",
+   "M_{\\max}": "beszélgetések a több vivős cellában",
+   "K_s": "szolgáltató vivőinek száma"
+  }
+ },
+ {
+  "id": "ik-q-lw-09",
+  "title": "2026.06.02. elővizsga · SIM-funkciók, TMSI, IMEI",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2026.06.02. elővizsga, 4. feladat a); kidolgozás: d_mobil.tex, 2026.06.02. elővizsga, 4. feladat b); kidolgozás: d_mobil.tex, 2026.06.02. elővizsga, 4. feladat c); kidolgozás: d_mobil.tex, 2026.12.14. elővizsga TMSI–IMSI–IMEI kérdése (a 2026.06.02/4 rokona); kidolgozás: d_mobil.tex",
+  "statement": "A SIM kártya egy smartcard különböző GSM-specifikus funkciókkal: le kell írni legalább hármat. Ezután: mire és hol használják a TMSI-t, illetve az IMEI-t. (A 2026.12.14-i elővizsgán: TMSI, IMSI, IMEI összevetése.)",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik hármas sorol fel csupa GSM-specifikus SIM-képességet?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$K_i$ és IMSI tárolása, A3-hitelesítés, A8-kulcsképzés",
+       "correct": true
+      },
+      {
+       "text": "A5-titkosítás, IMEI tárolása, EIR-lekérdezés",
+       "why": "Ez akkor helyes, ha ezek a készülék és a hálózat dolgai: az A5-öt a készülék futtatja a $K_c$-vel, az IMEI a készüléké, az EIR-t az MSC kérdezi."
+      },
+      {
+       "text": "MSISDN tárolása, TMSI-kiosztás, VLR-frissítés",
+       "why": "Ez akkor helyes, ha ezek hálózati feladatok: az MSISDN-t a HLR rendeli az IMSI-hez, a TMSI-t a kiszolgáló VLR osztja ki (a SIM csak tárolja)."
+      }
+     ]
+    },
+    "explain": "A SIM tárol, számol és véd:\n- **tárol:** IMSI és a titkos $K_i$ (soha nem hagyja el a kártyát), továbbá TMSI, utolsó LAI, $K_c$, SMSC-cím, SMS-ek, telefonkönyv;\n- **számol:** A3 (RAND-ból és $K_i$-ből SRES), A8 (ugyanebből $K_c$);\n- **véd:** PIN (3 hibás próba után zár), PUK-kal oldható fel.\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa (128 bit), csak a SIM és a honos AuC ismeri, $K_c$ rejtjelező kulcs, az A8 kimenete [bit]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Mire való a TMSI a rádiós szakaszon?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az IMSI helyett küldik: az előfizető névtelenségét védi",
+       "correct": true
+      },
+      {
+       "text": "A készüléket azonosítja, a lopott telefonok kiszűrésére",
+       "why": "Ez akkor helyes, ha ez az IMEI szerepe: a kiszolgáló MSC a saját EIR-jének listáin ellenőrzi."
+      },
+      {
+       "text": "Az előfizető hívószáma: ezt tárcsázza a hívó fél",
+       "why": "Ez akkor helyes, ha ez az MSISDN: nincs a SIM-en, a HLR rendeli az IMSI-hez."
+      }
+     ]
+    },
+    "explain": "Keresésnél (paging), helyzetfrissítésnél és hívásindításnál a levegőben a $32$ bites TMSI megy az IMSI helyett, így lehallgatással nem követhető, ki hol van. Az IMSI csak akkor megy ki, ha nincs érvényes TMSI (pl. első bejelentkezés)."
+   },
+   {
+    "id": "s3",
+    "prompt": "Az előfizető új helyterületre lép. Ki ad neki új TMSI-t, és hol lesz meg?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A kiszolgáló VLR; a VLR-ben és a SIM-en",
+       "correct": true
+      },
+      {
+       "text": "A honos HLR; a HLR-ben és az AuC-ben",
+       "why": "Ez akkor helyes, ha ezek az IMSI helyei a honos hálózatban: a HLR az előfizetési adatokat, az AuC a $K_i$-t tartja az IMSI-hez."
+      },
+      {
+       "text": "A gyártó; a készülékben és az EIR listáin",
+       "why": "Ez akkor helyes, ha Így van az IMEI: a gyártó adja, az EIR fehér, fekete és szürke listáin szerepel."
+      }
+     ]
+    },
+    "explain": "A TMSI-t a kiszolgáló VLR osztja ki (a titkosítás bekapcsolása után, rejtjelezve), és rendszeresen, pl. helyterület-váltáskor újat ad. A VLR az IMSI mellett tárolja, a mobil a SIM-en; csak az adott VLR területén értelmes.\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa, az AuC az IMSI-hez rendelve tárolja"
+   },
+   {
+    "id": "s4",
+    "prompt": "Barangoláskor ki ellenőrzi az IMEI-t, és hol?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A kiszolgáló MSC, a saját hálózata EIR-jénél",
+       "correct": true
+      },
+      {
+       "text": "A honos AuC, a $K_i$ alapján",
+       "why": "Ez akkor helyes, ha Így hitelesítik az előfizetőt (a SIM-et): az AuC az IMSI-hez tartozó $K_i$-vel számol; ez mindig a honos hálózatban van."
+      },
+      {
+       "text": "A honos HLR, az előfizetési adatok között",
+       "why": "Ez akkor helyes, ha a HLR az IMSI-hez rendelt előfizetési adatokat tartja (MSISDN, jogosultságok, melyik VLR alatt van); készüléklistát nem."
+      }
+     ]
+    },
+    "explain": "Az IMEI a készülék (nem az előfizető) 15 jegyű azonosítója, a gyártó adja. A kiszolgáló (barangolásnál a látogatott) hálózat MSC/VLR-je lekéri, és a saját EIR-jénél nézi meg: fehér lista = engedélyezett, fekete = tiltott (pl. lopott), szürke = megfigyelt. Az EIR tehát a kiszolgáló hálózaté, az AuC mindig a honos hálózaté.\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa (az AuC is tárolja)"
+   },
+   {
+    "id": "s5",
+    "prompt": "A rokon 2026.12.14-i kérdés az IMSI-t is kéri. Melyik azonosítóval kér a VLR hitelesítési adatot a honos AuC-től?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az IMSI-vel: az AuC ehhez keresi ki a $K_i$-t",
+       "correct": true
+      },
+      {
+       "text": "A TMSI-vel: ezt csak a kiosztó VLR ismeri",
+       "why": "Ez akkor helyes, ha a TMSI csak az adott VLR területén értelmes; a rádiós szakaszon helyettesíti az IMSI-t, a honos hálózat nem ismeri."
+      },
+      {
+       "text": "Az IMEI-vel: ez a készülék azonosítója",
+       "why": "Ez akkor helyes, ha az IMEI-vel a készüléket ellenőrzik az EIR-ben; az előfizető hitelesítéséhez nincs köze."
+      }
+     ]
+    },
+    "explain": "Az IMSI (15 jegy: MCC + MNC + MSIN) az előfizető állandó azonosítója: a honos szolgáltató adja a SIM kiadásakor, a SIM, a HLR és az AuC tárolja (ideiglenesen a VLR is). Hitelesítéskor az AuC az IMSI alapján kikeresi a $K_i$-t, RAND-ot sorsol, és SRES-t, $K_c$-t számol.\n\n| | mit azonosít | ki adja / hol van |\n|---|---|---|\n| IMSI | előfizető | honos szolgáltató; SIM, HLR, AuC |\n| TMSI | előfizető, ideiglenesen | kiszolgáló VLR; SIM, VLR |\n| IMEI | készülék | gyártó; készülék, EIR-listák |\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa, az AuC az IMSI-hez rendelve tárolja, $K_c$ rejtjelező kulcs, az A8 kimenete"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lw-10",
+  "title": "2026, 2. vizsga · Barangolás jelölőnégyzetekkel",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2026, 2. vizsga, 2. feladat (rokon: 2013.12.16/8); kidolgozás: d_mobil.tex, 2026, 2. vizsga, 2. feladat a); kidolgozás: d_mobil.tex, 2026, 2. vizsga, 2. feladat b); kidolgozás: d_mobil.tex, 2026, 2. vizsga, 2. feladat c); kidolgozás: d_mobil.tex",
+  "statement": "Alfa-GSM és Beta-GSM: MS-A Alfa-előfizető, MS-B Beta-előfizető, és épp egymás hálózatában barangolnak. Jelölőnégyzetekkel kell megjelölni az igaz elemeket: MS-A hívja MS-B-t, hívás közben cellát vált, utána újraindítják, majd MS-B SMS-t küld MS-A-nak. Csak a teljesen jó jelölés ér pontot.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "MS-A (Alfa-előfizető) a Beta hálózatban van. Mely elemek szolgálják ki a rádión és a kapcsolásban?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-BTS, Beta-BSC, Beta-MSC/VLR",
+       "correct": true
+      },
+      {
+       "text": "Alfa-HLR és Alfa-AuC",
+       "why": "Ez akkor helyes, ha ezek MS-A honos elemei: előfizetési adatai és $K_i$-je ott van, bárhol barangol, de a hívást nem ezek kapcsolják."
+      },
+      {
+       "text": "Alfa-BSC, Alfa-MSC/VLR",
+       "why": "Ez akkor helyes, ha ezek szolgálnák ki MS-A-t, ha otthon lenne; most az Alfa hálózatban barangoló MS-B-t szolgálják ki."
+      }
+     ]
+    },
+    "explain": "**A szabály az egész feladathoz:**\n- rádiós elemek, MSC, VLR, EIR: annak a hálózatnak az elemei, ahol a készülék **van**;\n- HLR, AuC: ahol **előfizető**;\n- SMSC: a **küldő** honos hálózatáé; hívásnál a **hívott** HLR-jét kérdezik.\n\nTipikus tévedés: „MS-A Alfa-előfizető, tehát minden Alfa”.\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa, a honos AuC tárolja"
+   },
+   {
+    "id": "s2",
+    "prompt": "MS-A felhívja MS-B-t. A felsoroltak közül ki értesül legelőbb, és melyik HLR-t kérdezik?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-BSC; a hívott MS-B honos Beta-HLR-jét",
+       "correct": true
+      },
+      {
+       "text": "Alfa-BSC; az Alfa-HLR-t",
+       "why": "Ez akkor helyes, ha az Alfa-BSC akkor értesülne elsőként, ha MS-A otthon lenne; az Alfa-HLR-t akkor kérdeznék, ha a hívott Alfa-előfizető lenne (pl. MS-B hívná MS-A-t)."
+      },
+      {
+       "text": "Beta-GMSC; a Beta-HLR-t",
+       "why": "Ez akkor helyes, ha a Beta-HLR jó, de a Beta-GMSC csak a Beta-BSC és a Beta-MSC után, a HLR lekérdezésekor kerül sorra."
+      }
+     ]
+    },
+    "explain": "MS-A hívásigénye a kiszolgáló Beta-BTS-en át elsőként a Beta-BSC-hez fut (a BTS nincs a listán). A hívott MS-B barangol, a helyét csak a honos Beta-HLR ismeri: tőle kérnek MSRN-t, ezzel jut el a hívás az MS-B-t kiszolgáló Alfa-MSC-hez. A hívó honos HLR-jét a hívás irányításához nem kérdezik."
+   },
+   {
+    "id": "s3",
+    "prompt": "Az 5 perces hívás közben MS-A a buszon cellát vált. A felsoroltak közül ki tud róla?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-BSC és Beta-MSC (handover)",
+       "correct": true
+      },
+      {
+       "text": "Beta-HLR és Beta-FNR",
+       "why": "Ez akkor helyes, ha a Beta-HLR a Beta-előfizetők honos regisztere, a hívás közbeni cellaváltásról amúgy sem kap hírt; a Beta-FNR a számhordozhatóság adatbázisa."
+      },
+      {
+       "text": "Alfa-BSC és Alfa-MSC",
+       "why": "Ez akkor helyes, ha ezek az Alfa hálózatban lévő MS-B-t szolgálják ki; szolgáltatók között nincs handover."
+      }
+     ]
+    },
+    "explain": "Beszélgetés közbeni cellaváltás = handover: a kiszolgáló (Beta) BSC méri a jelszinteket és vezérli, BSC-k közötti váltásnál a Beta-MSC vezényel (BSC-n belülinél utólag értesítik). HLR-hez beszélgetés közben nem megy hír."
+   },
+   {
+    "id": "s4",
+    "prompt": "A hívás után MS-A-t újraindítják. A felsoroltak közül melyeket kérdezik le a bejelentkezéskor?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-VLR és Beta-EIR",
+       "correct": true
+      },
+      {
+       "text": "Beta-VLR és Alfa-VLR",
+       "why": "Ez akkor helyes, ha a Beta-VLR jó, az Alfa-VLR nem: MS-A nem az Alfa területén van (az Alfa-HLR frissülhet, a VLR-je nem). A lapon a hallgató ezt jelölte."
+      },
+      {
+       "text": "Alfa-FNR és Beta-EIR",
+       "why": "Ez akkor helyes, ha a Beta-EIR jó (IMEI-ellenőrzés a kiszolgáló hálózatban), az Alfa-FNR nem: az a számhordozás miatti hívószám-irányításhoz kell."
+      }
+     ]
+    },
+    "explain": "Újraindításkor a készülék bejelentkezik (IMSI attach, helyzetfrissítés) a kiszolgáló hálózatban: a Beta-VLR veszi fel, és ő kér hitelesítési adatot az Alfa-HLR/AuC-től; a Beta-MSC a készülék IMEI-jét a saját hálózata EIR-jénél ellenőrzi. (A Beta-EIR bejelölése a tárgy konvenciója; hivatalos kulcs nincs.)"
+   },
+   {
+    "id": "s5",
+    "prompt": "MS-B SMS-t küld MS-A-nak, aki nem tudja fogadni. Melyik SMSC kapja, és ki kér később értesítést az Alfa-HLR-től?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mindkettő a Beta-SMSC (a küldő honos SMSC-je)",
+       "correct": true
+      },
+      {
+       "text": "Mindkettő az Alfa-SMSC (a címzett honos SMSC-je)",
+       "why": "Ez akkor helyes, ha az Alfa-SMSC akkor kezelné, ha egy Alfa-előfizető (pl. MS-A) küldene SMS-t; a címzett hálózata ezt nem befolyásolja."
+      },
+      {
+       "text": "Beta-SMSC, de az értesítést a Beta-MSC kéri",
+       "why": "Ez akkor helyes, ha a Beta-MSC a címzett MS-A-t kiszolgáló központ: rajta át kézbesítenek, sikertelenségnél csak hibát jelez az SMSC-nek, üzenetet nem tárol."
+      }
+     ]
+    },
+    "explain": "Út: MS-B (az Alfa rádiós hálózatán és Alfa-MSC-jén át) → Beta-SMSC (a küldő honos SMSC-je) → Alfa-HLR (a címzett HLR-je: MS-A a Beta-MSC alatt van) → Beta-MSC → MS-A. Ha nem sikerül, a Beta-SMSC megőrzi az üzenetet, és jelzést kér az Alfa-HLR-től, amely szól, amikor MS-A újra elérhető. A teljes jelölés c)-ben: Beta-SMSC, Beta-MSC; értesítést a Beta-SMSC kér."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-001",
+  "title": "Mi a vivő a GSM cellás feladataiban?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas",
+   "ik-gsm"
+  ],
+  "origin": "kártya K083",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a vivő a GSM cellás feladataiban?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Egy 200 kHz-es frekvenciapár (fel- és lefelé)",
+       "correct": true
+      },
+      {
+       "text": "Egy vivő egy időrése, egy beszélgetés helye",
+       "why": "Ez akkor helyes, ha ez a beszédcsatorna: egy vivőnek egy időrése."
+      },
+      {
+       "text": "Szomszédos cellák csoportja, amelyben minden vivő egyszer szerepel",
+       "why": "Ez akkor helyes, ha ez a klaszter ($N$ cella)."
+      }
+     ]
+    },
+    "explain": "A régi vizsgák „FDM-csatornának” hívják. A vivők számát $K$ jelöli (GSM 900-ban 124), és minden vivő 8 időrésre van osztva.\n\n**Jelölések:** $K$ vivők (200 kHz-es frekvenciapárok) száma [db], $N$ klaszterméret [db cella]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-002",
+  "title": "Hány időrésre osztják egy GSM-vivőt?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K083",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hány időrésre osztják egy GSM-vivőt?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "8 időrésre",
+       "correct": true
+      },
+      {
+       "text": "4 burstre",
+       "why": "Ez akkor helyes, ha egy 20 ms-os beszédkeret 456 bitje ennyi burstbe kerül, burstönként 114 bit."
+      },
+      {
+       "text": "3 szektorra",
+       "why": "Ez akkor helyes, ha ennyi 120°-os szektorra osztható egy cella szektorálásnál (irányított antennákkal)."
+      }
+     ]
+    },
+    "explain": "TDMA: a vivőn 8 felhasználó felváltva ad, egy időrés 577 µs, a keret $8\\cdot577\\,\\mu\\mathrm{s}\\approx4{,}615\\,\\mathrm{ms}$."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-003",
+  "title": "Mi a beszédcsatorna a cellás feladatokban?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "README, egységes jelölés",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a beszédcsatorna a cellás feladatokban?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Egy vivő egy időrése",
+       "correct": true
+      },
+      {
+       "text": "Egy 200 kHz-es frekvenciapár",
+       "why": "Ez akkor helyes, ha ez a vivő (régi nevén FDM-csatorna)."
+      },
+      {
+       "text": "Egy cella egy 120°-os szektora",
+       "why": "Ez akkor helyes, ha ez a szektor, egy irányított antenna lefedett területe."
+      }
+     ]
+    },
+    "explain": "Egy vivő 8 időrésre van osztva, és minden időrés egy beszélgetést visz, így egy vivőn 8 beszélgetés mehet egyszerre."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-004",
+  "title": "Mi a klaszter?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K082",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a klaszter?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$N$ szomszédos cella, amelyben minden vivő csak egyszer szerepel",
+       "correct": true
+      },
+      {
+       "text": "Egy bázisállomás (BTS) által lefedett terület",
+       "why": "Ez akkor helyes, ha ez a cella."
+      },
+      {
+       "text": "Cellák csoportja, amelyen belül a mobil nem küld helyzetfrissítést",
+       "why": "Ez akkor helyes, ha ez a helyterület (LA): csak LA-váltáskor van helyzetfrissítés."
+      }
+     ]
+    },
+    "explain": "A klaszteren belül szétosztjuk az összes vivőt; a szomszéd klaszter ugyanígy újra felhasználja őket.\n\n**Jelölések:** $N$ klaszterméret (cellák száma egy klaszterben) [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-005",
+  "title": "Mit osztunk szét a klaszter cellái között?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K084",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit osztunk szét a klaszter cellái között?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Egész vivőket, az időréseikkel együtt",
+       "correct": true
+      },
+      {
+       "text": "A vivő időréseit, a cella felhasználói között",
+       "why": "Ez akkor helyes, ha ez a TDMA: egy cellán belül a vivő 8 időrésén osztoznak a felhasználók."
+      },
+      {
+       "text": "A 124 vivőt, a szolgáltatók között",
+       "why": "Ez akkor helyes, ha ez a szolgáltatók közti felosztás (pl. három szolgáltatónál 124/3 ≈ 41 vivő), még a klaszter előtt."
+      }
+     ]
+    },
+    "explain": "Szomszédos cellák nem használhatják ugyanazt a frekvenciát, ezért a vivő a 8 időrésével együtt egy cellához kerül."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-006",
+  "title": "Hány vivő jut egy cellára $K$ vivőből, $N$ klaszterméretnél?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K084",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hány vivő jut egy cellára $K$ vivőből, $N$ klaszterméretnél?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$K/N$, mert minden vivő egy cellához kerül",
+       "correct": true
+      },
+      {
+       "text": "$8K$, mert vivőnként 8 időrés van",
+       "why": "Ez akkor helyes, ha ennyi beszédcsatorna (egyidejű beszélgetés) van egy klaszterben."
+      },
+      {
+       "text": "$\\sqrt{3N}$, mert ennyiszer messzebb van az azonos vivőjű cella",
+       "why": "Ez akkor helyes, ha ez a $D/R$ arány: a társcsatornás távolság a cellasugárhoz képest."
+      }
+     ]
+    },
+    "explain": "A klaszter egészére jut a $K$ vivő, ezt osztjuk $N$ cella között; a beszédcsatornák száma ennek 8-szorosa.\n\n**Jelölések:** $K$ vivők száma (200 kHz-es frekvenciapárok) [–], $N$ klaszterméret [–], $D$ társcsatornás távolság (két azonos vivőjű cella között) [m], $R$ cellasugár [m]\n\n**Példa:** $K=124$, $N=4$: $124/4=31$ vivő cellánként."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-007",
+  "title": "Mi a nagy $N$ klaszterméret előnye és hátránya?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "kártya K089",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a nagy $N$ klaszterméret előnye és hátránya?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kisebb társcsatornás zavar, de kevesebb vivő jut egy cellára",
+       "correct": true
+      },
+      {
+       "text": "Több vivő jut egy cellára, de nagyobb a társcsatornás zavar",
+       "why": "Ez akkor helyes, ha ez a kis klaszterméret előnye és hátránya."
+      },
+      {
+       "text": "Több bit jut egy szimbólumra, de zajérzékenyebb a döntés",
+       "why": "Ez akkor helyes, ha ez a nagyobb $M$-QAM kompromisszuma (9. téma)."
+      }
+     ]
+    },
+    "explain": "Nagy $N$-nél messzebb van az azonos frekvenciás cella ($D=\\sqrt{3N}\\,R$), de a vivők több cellára oszlanak.\n\n**Jelölések:** $N$ klaszterméret [–], $D$ társcsatornás távolság (két azonos vivőjű cella között) [m], $R$ cellasugár [m], $M$ a QAM-konstelláció pontjainak száma [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-008",
+  "title": "Mekkora a társcsatornás távolság a klaszterméretből és a cellasugárból?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "Kidolgozás 9.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a társcsatornás távolság a klaszterméretből és a cellasugárból?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$D=\\sqrt{3N}\\,R$",
+       "correct": true
+      },
+      {
+       "text": "$n_\\text{cella}=\\dfrac{8K}{N}$",
+       "why": "Ez akkor helyes, ha ennyi beszédcsatorna jut egy cellára."
+      },
+      {
+       "text": "$\\Delta l=c\\,T_{GI}$",
+       "why": "Ez akkor helyes, ha ez a DVB-T egyfrekvenciás hálózat (SFN) adói közti megengedett útkülönbség (11. téma)."
+      }
+     ]
+    },
+    "explain": "Ilyen messze van a legközelebbi, ugyanazt a vivőt használó cella hatszögletes cellarácsban; $N=7$-nél $\\sqrt{21}\\,R\\approx4{,}58R$.\n\n**Jelölések:** $D$ társcsatornás távolság: két azonos vivőjű cella középpontja között [m], $\\Delta l$ SFN-adók közti megengedett útkülönbség [m], $N$ klaszterméret [–], $R$ cellasugár [m], $K$ vivők száma [db], $c$ fénysebesség, $3\\cdot10^8$ [m/s], $T_{GI}$ a DVB-T védőintervalluma [s], $n_\\text{cella}$ egy cellára jutó beszédcsatornák száma [db]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-009",
+  "title": "GSM-ben hívás közben cellát vált a mobil (handover). Mely elemek értesülnek erről?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm",
+   "ik-cellas"
+  ],
+  "origin": "kártya K086",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "GSM-ben hívás közben cellát vált a mobil (handover). Mely elemek értesülnek erről?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A BTS, a BSC és az MSC",
+       "correct": true
+      },
+      {
+       "text": "A VLR és a honos HLR",
+       "why": "Ez akkor helyes, ha ezek helyzetfrissítéskor (LU) értesülnek, a hívás után."
+      },
+      {
+       "text": "Az AuC és a SIM",
+       "why": "Ez akkor helyes, ha ezek hitelesítéskor számolnak: a $K_i$-ből és a RAND-ból SRES-t állítanak elő."
+      }
+     ]
+    },
+    "explain": "A handovert a rádiós rész (BTS, BSC) és a kapcsolóközpont (MSC) intézi; a VLR és a HLR csak a hívás után, helyzetfrissítéskor értesül.\n\n**Jelölések:** $K_i$ a SIM (és az AuC) titkos kulcsa [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-010",
+  "title": "Hívásfelépítéskor melyik elemtől kérdezik meg, hol van a hívott?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K085",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hívásfelépítéskor melyik elemtől kérdezik meg, hol van a hívott?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A hívott fél honos HLR-jétől",
+       "correct": true
+      },
+      {
+       "text": "A küldő fél honos SMSC-jétől",
+       "why": "Ez akkor helyes, ha ide kerül az elküldött SMS, ez tárolja és kézbesíti."
+      },
+      {
+       "text": "A hívott fél honos AuC-jétől",
+       "why": "Ez akkor helyes, ha ez a hitelesítéshez ad RAND-ot és számol SRES-t, $K_c$-t."
+      }
+     ]
+    },
+    "explain": "Csak a honos HLR-ben van meg az MSISDN–IMSI összerendelés és az, hogy a hívott melyik MSC/VLR alatt van; a hívó helye nem számít.\n\n**Jelölések:** $K_c$ titkosító kulcs (az A8 állítja elő) [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-011",
+  "title": "Melyik GSM-elem tárolja és kézbesíti az elküldött SMS-t?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K087",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik GSM-elem tárolja és kézbesíti az elküldött SMS-t?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A küldő honos SMSC-je",
+       "correct": true
+      },
+      {
+       "text": "A címzett honos HLR-je",
+       "why": "Ez akkor helyes, ha ez adja meg, hol a címzett, és itt jegyzik fel, ha üzenet vár rá."
+      },
+      {
+       "text": "A hívott honos GMSC-je",
+       "why": "Ez akkor helyes, ha ez az átjáróközpont fogadja a hívott hálózatába érkező hívást."
+      }
+     ]
+    },
+    "explain": "Az SMSC lekérdezi a címzett HLR-jét; ha a címzett nem elérhető, a HLR feljegyzi, hogy üzenet vár."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-012",
+  "title": "Mit tárol a HLR?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás 9.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit tárol a HLR?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az előfizető törzsadatait és aktuális MSC/VLR-jét",
+       "correct": true
+      },
+      {
+       "text": "A körzetében éppen tartózkodó előfizetők adatait",
+       "why": "Ez akkor helyes, ha ez a VLR (látogatói regiszter), az MSC mellett."
+      },
+      {
+       "text": "A készülékek IMEI-listáit",
+       "why": "Ez akkor helyes, ha ez az EIR (készülékazonosító regiszter)."
+      }
+     ]
+    },
+    "explain": "Home Location Register: a honos hálózat adatbázisa, a hívásirányítás innen tudja, hol a hívott."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-013",
+  "title": "Mi az A3 algoritmus feladata a GSM-ben?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K088",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi az A3 algoritmus feladata a GSM-ben?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Hitelesítés: $K_i$-ből és $\\mathrm{RAND}$-ból $\\mathrm{SRES}$",
+       "correct": true
+      },
+      {
+       "text": "Kulcsképzés: $K_i$-ből és $\\mathrm{RAND}$-ból $K_c$",
+       "why": "Ez akkor helyes, ha ez az A8 algoritmus: a titkosító kulcsot állítja elő."
+      },
+      {
+       "text": "Titkosítás: $K_c$-ből kulcsfolyam, XOR-olva a bitekkel",
+       "why": "Ez akkor helyes, ha ez az A5 algoritmus, a rádiós szakaszon."
+      }
+     ]
+    },
+    "explain": "A SIM és az AuC is kiszámolja az SRES-t, az MSC/VLR összeveti; a $K_i$ sosem megy át a rádión.\n\n**Jelölések:** $K_i$ a SIM titkos kulcsa [bit], $K_c$ titkosító kulcs (az A8 állítja elő) [bit], $\\mathrm{RAND}$ az AuC véletlen száma (128 bit), $\\mathrm{SRES}$ aláírt válasz (32 bit)"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-014",
+  "title": "Mekkora a GSM full-rate beszédkódoló kimenő bitsebessége?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K090",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a GSM full-rate beszédkódoló kimenő bitsebessége?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$13\\,\\mathrm{kbit/s}$",
+       "correct": true
+      },
+      {
+       "text": "$22{,}8\\,\\mathrm{kbit/s}$",
+       "why": "Ez akkor helyes, ha ennyi a hibavédő kódolás után: 456 bit / 20 ms."
+      },
+      {
+       "text": "$104\\,\\mathrm{kbit/s}$",
+       "why": "Ez akkor helyes, ha ennyi a kódoló előtt: 8 kHz × 13 bit/minta."
+      }
+     ]
+    },
+    "explain": "20 ms-onként 260 bit: $260/0{,}02\\,\\mathrm{s}=13\\,\\mathrm{kbit/s}$. A beszéd bitsebessége a láncban: 104 (mintavételezés után) → 13 (beszédkódolás után) → 22,8 kbit/s (hibavédelem után)."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-015",
+  "title": "Mi a 120°-os szektorálás haszna a cellás hálózatban?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "Kidolgozás 9.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a 120°-os szektorálás haszna a cellás hálózatban?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kevesebb társcsatornás zavaró, így kisebb $N$ is elég",
+       "correct": true
+      },
+      {
+       "text": "Messzebb kerül az azonos vivőt használó cella",
+       "why": "Ez akkor helyes, ha ez a nagy klaszterméret haszna ($D=\\sqrt{3N}\\,R$ nő)."
+      },
+      {
+       "text": "A csomós hibából javítható egyedi hibák lesznek",
+       "why": "Ez akkor helyes, ha ez az interleaving (átszövés) haszna a GSM-ben."
+      }
+     ]
+    },
+    "explain": "Az irányított antenna csak a zavarók egy részét látja (6 helyett 2), így szorosabban újrahasznosítható a frekvencia.\n\n**Jelölések:** $N$ klaszterméret [–], $D$ társcsatornás távolság (két azonos vivőjű cella között) [m], $R$ cellasugár [m]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-016",
+  "title": "Mi történik, ha a mobil hívás nélkül új helyterületre (LA) lép?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás 9.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi történik, ha a mobil hívás nélkül új helyterületre (LA) lép?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Helyzetfrissítés (Location Update) a VLR felé",
+       "correct": true
+      },
+      {
+       "text": "Handover: a BSC és az MSC átadja a hívást",
+       "why": "Ez akkor helyes, ha ez hívás közbeni cellaváltáskor történik."
+      },
+      {
+       "text": "Paging: a hálózat a helyterületen keresi",
+       "why": "Ez akkor helyes, ha ez akkor történik, ha a mobilnak hívás vagy SMS érkezik."
+      }
+     ]
+    },
+    "explain": "Hívás nélkül helyzetfrissítés (LU) történik, hívás közben handover. Ha a mobil új VLR alá kerül, a honos HLR is értesül."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-017",
+  "title": "Egy $\\beta$-ban barangoló $\\alpha$-előfizető hívás közben mozog. Mikor tud erről a VLR és ",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K086",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Egy $\\beta$-ban barangoló $\\alpha$-előfizető hívás közben mozog. Mikor tud erről a VLR és a HLR?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csak a hívás után, helyzetfrissítéskor (LU)",
+       "correct": true
+      },
+      {
+       "text": "Hívás közben, minden cellaváltáskor (handover)",
+       "why": "Ez akkor helyes, ha handoverkor a BTS, a BSC és az MSC értesül, a VLR és a HLR nem."
+      },
+      {
+       "text": "Hívásfelépítéskor, az SRI-lekérdezéskor",
+       "why": "Ez akkor helyes, ha ekkor kérdezi le a hívó oldali MSC a hívott honos HLR-jét, hogy hol van a hívott."
+      }
+     ]
+    },
+    "explain": "Hívás közben handover van, ezt a $\\beta$-BTS, -BSC, -MSC intézi; a VLR és a HLR csak a hívás után kap frissítést, ha a mobil közben más helyterületre került.\n\n**Jelölések:** $\\alpha$ a mobil honos (saját) hálózata, $\\beta$ a látogatott hálózat, ahol barangol"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-018",
+  "title": "Mit tárol a VLR?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás 9.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit tárol a VLR?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A körzetében éppen tartózkodó előfizetők adatait",
+       "correct": true
+      },
+      {
+       "text": "Az előfizető törzsadatait és aktuális MSC/VLR-jét",
+       "why": "Ez akkor helyes, ha ez a HLR (honos regiszter)."
+      },
+      {
+       "text": "A készülékek IMEI-listáit",
+       "why": "Ez akkor helyes, ha ez az EIR."
+      }
+     ]
+    },
+    "explain": "Visitor Location Register: az MSC mellett ül, a látogatókról (barangolókról is) helyi másolatot tart."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-019",
+  "title": "Hol van meg a hívószám (MSISDN) és az IMSI összerendelése?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K085",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hol van meg a hívószám (MSISDN) és az IMSI összerendelése?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az előfizető honos HLR-jében",
+       "correct": true
+      },
+      {
+       "text": "Az EIR-ben, az IMEI-listák mellett",
+       "why": "Ez akkor helyes, ha az EIR a készülékek azonosítóit (IMEI) tartja nyilván."
+      },
+      {
+       "text": "Az AuC-ban, a titkos kulcs mellett",
+       "why": "Ez akkor helyes, ha az AuC a $K_i$-t tartja, és ebből RAND-dal SRES-t és $K_c$-t számol."
+      }
+     ]
+    },
+    "explain": "Ezért kell híváskor mindig a hívott honos HLR-jét lekérdezni (SRI), bárhol is van a hívó.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa (SIM és AuC) [bit], $K_c$ titkosító kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-020",
+  "title": "A címzett telefonja lemerült. Hol jegyzik fel, hogy SMS vár rá?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "kártya K087",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "A címzett telefonja lemerült. Hol jegyzik fel, hogy SMS vár rá?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A címzett honos HLR-jében",
+       "correct": true
+      },
+      {
+       "text": "A küldő honos SMSC-jében",
+       "why": "Ez akkor helyes, ha itt várakozik maga az üzenet, amíg kézbesíthető."
+      },
+      {
+       "text": "A látogatott MSC/VLR-ben",
+       "why": "Ez akkor helyes, ha ez kézbesíti az SMS-t a készüléknek (TMSI-vel), ha az elérhető."
+      }
+     ]
+    },
+    "explain": "Az SMS a küldő honos SMSC-jében vár; amikor a címzett bejelentkezik, a HLR szól az SMSC-nek, és az újra kézbesít."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-021",
+  "title": "Hány vivő van a GSM 900-as sávban (a cellás feladatok vivőszáma)?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas",
+   "ik-gsm"
+  ],
+  "origin": "kártya K083",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hány vivő van a GSM 900-as sávban (a cellás feladatok vivőszáma) ($K$)?",
+    "hints": [],
+    "answer": {
+     "kind": "number",
+     "value": 124,
+     "unit": "",
+     "tol": 0.001
+    },
+    "explain": "**Képlet:** $K=\\dfrac{B}{\\Delta f}-1$\n\n**Behelyettesítés:** $B\\mapsto25\\ \\mathrm{MHz}$, $\\Delta f\\mapsto200\\ \\mathrm{kHz}$\n\n**Számolva:** $K=\\dfrac{25\\ \\mathrm{MHz}}{200\\ \\mathrm{kHz}}-1=125-1=124$\n\n$25\\,\\mathrm{MHz}/200\\,\\mathrm{kHz}=125$, ebből egy védősávnak megy, így $K=124$ vivő marad.\n\n**Jelölések:** $K$ vivők (200 kHz-es frekvenciapárok) száma [db]",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 125,
+       "unit": ""
+      },
+      "msg": "Ez a nyers hányados. Egy vivőnyi hely védősáv, így $K=124$."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 25,
+       "unit": ""
+      },
+      "msg": "Ez a sávszélesség MHz-ben, nem a vivők száma. Oszd el a vivőosztással."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "K": "vivők száma",
+   "B": "a GSM 900 sáv szélessége",
+   "\\Delta f": "vivőosztás"
+  }
+ },
+ {
+  "id": "ik-q-kv12-401",
+  "title": "Mit azonosít az IMEI?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet (azonosítók); 2026.06.02. elővizsga, 4.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit azonosít az IMEI?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A mobilkészüléket (a berendezést), nem az előfizetőt",
+       "correct": true
+      },
+      {
+       "text": "Az előfizetőt, a SIM-kártyához kötve",
+       "why": "Ez akkor helyes, ha ez az IMSI: a SIM-en tárolt, 15 jegyű előfizető-azonosító."
+      },
+      {
+       "text": "Az előfizető tárcsázható hívószámát",
+       "why": "Ez akkor helyes, ha ez az MSISDN (+36…), a HLR rendeli az IMSI-hez."
+      }
+     ]
+    },
+    "explain": "International Mobile Equipment Identity: a készülék 15 jegyű gyári azonosítója (*#06#). A kiszolgáló hálózat MSC-je lekéri, és a saját EIR-jénél ellenőrzi."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-402",
+  "title": "Ki adja az IMEI-t?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet (azonosítók)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Ki adja az IMEI-t?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A készülék gyártója, gyárilag",
+       "correct": true
+      },
+      {
+       "text": "A honos szolgáltató, a SIM kiadásakor",
+       "why": "Ez akkor helyes, ha Így kapja az előfizető az IMSI-t (és a $K_i$ kulcsot)."
+      },
+      {
+       "text": "A kiszolgáló VLR, bejelentkezéskor",
+       "why": "Ez akkor helyes, ha Így kapja a mobil a TMSI-t (ideiglenes azonosító)."
+      }
+     ]
+    },
+    "explain": "Az IMEI a készülékhez tartozik, ezért SIM-cserénél nem változik. Az EIR ezt a gyári azonosítót vezeti fehér, fekete vagy szürke listán.\n\n**Jelölések:** $K_i$ az előfizető 128 bites titkos kulcsa (SIM és honos AuC) [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-403",
+  "title": "Melyik GSM-elem tartja nyilván a lopott készülékeket?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "tankönyv 10. fejezet (EIR, FNR, AuC)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik GSM-elem tartja nyilván a lopott készülékeket?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az EIR, a fekete listán (IMEI szerint)",
+       "correct": true
+      },
+      {
+       "text": "A HLR, az előfizető törzsadatai között",
+       "why": "Ez akkor helyes, ha a HLR az előfizetést (IMSI, MSISDN, jogosultságok, aktuális VLR) tartja nyilván, nem a készüléket."
+      },
+      {
+       "text": "Az AuC, a titkos kulcsok mellett",
+       "why": "Ez akkor helyes, ha az AuC a $K_i$ kulcsokat tárolja, és hitelesítési hármasokat (RAND, SRES, $K_c$) készít."
+      }
+     ]
+    },
+    "explain": "Equipment Identity Register: fehér lista = engedélyezett, fekete = tiltott (pl. lopott), szürke = megfigyelt készülék. A lopott telefon új SIM-mel is kiszűrhető, mert az IMEI nem változik.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa [bit], $K_c$ rejtjelező kulcs (A8 állítja elő) [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-404",
+  "title": "Mit jelent, ha egy készülék IMEI-je az EIR szürke listáján van?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "tankönyv 10. fejezet (EIR)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit jelent, ha egy készülék IMEI-je az EIR szürke listáján van?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Használható, de a hálózat megfigyeli",
+       "correct": true
+      },
+      {
+       "text": "Tiltott, nem kapcsolódhat a hálózatra",
+       "why": "Ez akkor helyes, ha ez a fekete lista (pl. lopott készülék)."
+      },
+      {
+       "text": "Engedélyezett típusú, gond nélkül használható",
+       "why": "Ez akkor helyes, ha ez a fehér lista."
+      }
+     ]
+    },
+    "explain": "Az EIR három listája: fehér (engedélyezett), fekete (tiltott), szürke (megfigyelt)."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-405",
+  "title": "Ki osztja ki a TMSI-t?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "gyak10 P.10.1; 2026.06.02. elővizsga, 4.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Ki osztja ki a TMSI-t?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A mobilt kiszolgáló VLR",
+       "correct": true
+      },
+      {
+       "text": "Az előfizető honos HLR-je",
+       "why": "Ez akkor helyes, ha a HLR az MSISDN–IMSI összerendelést és az aktuális MSC/VLR-t tárolja."
+      },
+      {
+       "text": "Az előfizető honos AuC-je",
+       "why": "Ez akkor helyes, ha az AuC a hitelesítési hármasokat (RAND, SRES, $K_c$) állítja elő."
+      }
+     ]
+    },
+    "explain": "A TMSI (Temporary Mobile Subscriber Identity) 32 bites ideiglenes azonosító. A kiszolgáló VLR rejtjelezve adja, időnként (pl. helyterület-váltáskor) újat ad; csak az adott VLR területén értelmes.\n\n**Jelölések:** $K_c$ rejtjelező kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-406",
+  "title": "Mikor küldi el mégis a mobil az IMSI-t a rádiós szakaszon?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Koma-előadás (GSM azonosítók); gyak10 P.10.1",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mikor küldi el mégis a mobil az IMSI-t a rádiós szakaszon?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ha nincs érvényes TMSI-je, pl. első bejelentkezéskor",
+       "correct": true
+      },
+      {
+       "text": "Amikor a hálózat lekéri tőle a készülékazonosítót",
+       "why": "Ez akkor helyes, ha ekkor az IMEI megy, ezt az MSC az EIR-nél ellenőrzi."
+      },
+      {
+       "text": "Amikor a hálózat a helyterületen keresi (paging)",
+       "why": "Ez akkor helyes, ha a paging a TMSI-vel történik, a helyterület összes cellájában."
+      }
+     ]
+    },
+    "explain": "Először átmegy az IMSI, utána a kapcsolatokban már a VLR által adott TMSI szerepel, így az előfizető lehallgatással nem azonosítható."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-407",
+  "title": "Hol tárolják a TMSI-t?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Vizsgak_2024_26 d_mobil (SIM-funkciók, TMSI, IMEI)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hol tárolják a TMSI-t?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A SIM-en és a kiszolgáló VLR-ben",
+       "correct": true
+      },
+      {
+       "text": "A SIM-en, a honos HLR-ben és az AuC-ben",
+       "why": "Ez akkor helyes, ha itt van az IMSI (állandó előfizető-azonosító)."
+      },
+      {
+       "text": "A készülékben és az EIR listáin",
+       "why": "Ez akkor helyes, ha itt van az IMEI (készülékazonosító)."
+      }
+     ]
+    },
+    "explain": "A TMSI-t a kiszolgáló VLR adja az IMSI mellé; a mobil a SIM-en őrzi. A HLR nem ismeri: az csak azt tudja, melyik MSC/VLR alatt van az előfizető."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-408",
+  "title": "Miből áll a 15 jegyű IMSI?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet; Koma-előadás (GSM azonosítók)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Miből áll a 15 jegyű IMSI?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Országkód (MCC) + szolgáltatókód (MNC) + egyedi rész",
+       "correct": true
+      },
+      {
+       "text": "Országhívószám (+36) + körzet- vagy szolgáltatói előhívó + előfizetői szám",
+       "why": "Ez akkor helyes, ha ez a hívószám (MSISDN) felépítése."
+      },
+      {
+       "text": "A helyterület országkódja, szolgáltatókódja és körzetkódja (LAC)",
+       "why": "Ez akkor helyes, ha ez a helyterület-azonosító (LAI) felépítése."
+      }
+     ]
+    },
+    "explain": "Magyarországon az IMSI 216-tal kezdődik (MCC), utána a szolgáltató kódja (01, 30, 70), majd 10 egyedi jegy. A szolgáltató ez alapján számláz."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-409",
+  "title": "Mi a különbség az IMSI és az MSISDN között?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet; Marosi 2016 (mgM_4)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a különbség az IMSI és az MSISDN között?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "IMSI: a SIM belső azonosítója; MSISDN: a tárcsázott hívószám",
+       "correct": true
+      },
+      {
+       "text": "IMEI: a készülék azonosítója; IMSI: az előfizetőé",
+       "why": "Ez akkor helyes, ha ez az IMEI és az IMSI különbsége."
+      },
+      {
+       "text": "TMSI: ideiglenes, a rádión; IMSI: állandó, a SIM-en",
+       "why": "Ez akkor helyes, ha ez a TMSI és az IMSI különbsége."
+      }
+     ]
+    },
+    "explain": "A hívószámot a SIM-től függetlenül rendelik az előfizetőhöz: az MSISDN ↔ IMSI összerendelés csak a honos HLR-ben van meg. A GMSC ezért az MSISDN-nel kérdezi a HLR-t."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-410",
+  "title": "Új SIM-et teszünk a régi telefonba. Melyik azonosító változik meg biztosan?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Vizsgak_2024_26 d_mobil (Csapda: IMEI vs. IMSI)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Új SIM-et teszünk a régi telefonba. Melyik azonosító változik meg biztosan?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az IMSI (és a titkos kulcs)",
+       "correct": true
+      },
+      {
+       "text": "Az IMEI",
+       "why": "Ez akkor helyes, ha ez készülékcserénél változik: a régi SIM új telefonba kerül."
+      },
+      {
+       "text": "Csak a TMSI",
+       "why": "Ez akkor helyes, ha ennyi változik helyterület-váltáskor: a VLR új TMSI-t adhat."
+      }
+     ]
+    },
+    "explain": "Az IMSI és a $K_i$ a SIM-hez tartozik, az IMEI a készülékhez. A hívószám (MSISDN) a HLR-ben az új IMSI-hez is hozzárendelhető, így megmaradhat.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa (a SIM-en) [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-411",
+  "title": "Hol tárolják az előfizető titkos kulcsát ($K_i$)?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet (titkosítás); tankönyv 10. fejezet",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hol tárolják az előfizető titkos kulcsát ($K_i$)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csak a SIM-en és a honos AuC-ben",
+       "correct": true
+      },
+      {
+       "text": "A kiszolgáló VLR-ben, a TMSI mellett",
+       "why": "Ez akkor helyes, ha a VLR a TMSI mellett az AuC-től kapott hármasokat (RAND, SRES, $K_c$) tárolja."
+      },
+      {
+       "text": "A készülékben, a gyári azonosító mellett",
+       "why": "Ez akkor helyes, ha a készülékben az IMEI van; a $K_c$-vel a készülék titkosít (A5)."
+      }
+     ]
+    },
+    "explain": "A 128 bites $K_i$ soha nem hagyja el a SIM-et és nem megy át a rádión; aki megszerezné, más nevében telefonálhatna. Az AuC az IMSI alapján keresi ki.\n\n**Jelölések:** $K_i$ az előfizető 128 bites titkos kulcsa [bit], $K_c$ rejtjelező kulcs (A8 állítja elő) [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-412",
+  "title": "Hogyan bizonyítja a SIM, hogy ismeri a titkos kulcsot, anélkül hogy elküldené?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "tankönyv 10. fejezet (GSM-hitelesítés: A3, A8, A5)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hogyan bizonyítja a SIM, hogy ismeri a titkos kulcsot, anélkül hogy elküldené?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A kapott RAND-ból A3-mal SRES-t számol, és azt küldi vissza",
+       "correct": true
+      },
+      {
+       "text": "A RAND-ból A8-cal rejtjelező kulcsot számol, és azzal titkosít",
+       "why": "Ez akkor helyes, ha ez a kulcsgenerálás ($K_c$) és utána az A5 titkosítás, a hitelesítés után."
+      },
+      {
+       "text": "A felhasználótól PIN-kódot kér bekapcsoláskor",
+       "why": "Ez akkor helyes, ha ez a SIM hozzáférés-védelme a felhasználó felé, nem a hálózat felé."
+      }
+     ]
+    },
+    "explain": "Kihívás–válasz: az AuC sorsolja a 128 bites RAND-ot, és ugyanazzal a $K_i$-vel kiszámolja a várt 32 bites SRES-t. Ha a SIM válasza egyezik, a SIM valódi.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa [bit], $K_c$ rejtjelező kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-413",
+  "title": "Melyik elem veti össze a SIM által küldött SRES-t a várt értékkel?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "tankönyv 10. fejezet; Fenyvesi–Dudás jegyzet (titkosítás)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik elem veti össze a SIM által küldött SRES-t a várt értékkel?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A mobilt kiszolgáló MSC/VLR",
+       "correct": true
+      },
+      {
+       "text": "Az előfizető honos AuC-je",
+       "why": "Ez akkor helyes, ha az AuC sorsolja a RAND-ot, és kiszámolja a várt SRES-t és a $K_c$-t."
+      },
+      {
+       "text": "Az előfizető honos HLR-je",
+       "why": "Ez akkor helyes, ha ezen át kéri a VLR a hármasokat; a HLR az MSISDN–IMSI összerendelést tárolja."
+      }
+     ]
+    },
+    "explain": "Az AuC a hármast (RAND, SRES, $K_c$) a VLR-nek adja; a VLR a RAND-ot elküldi a mobilnak, és a visszakapott SRES-t összeveti a várttal. Barangolásnál is a látogatott MSC/VLR dönt, a honos AuC adataival.\n\n**Jelölések:** $K_c$ rejtjelező kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-414",
+  "title": "Mi a $K_c$ kulcs, és mire használják?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "tankönyv 10. fejezet (GSM-hitelesítés); modul 05 jegyzet",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a $K_c$ kulcs, és mire használják?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Rejtjelező kulcs: az A5 ezzel titkosítja a rádiós szakaszt",
+       "correct": true
+      },
+      {
+       "text": "Várt válasz: a VLR ezzel ellenőrzi a SIM-et",
+       "why": "Ez akkor helyes, ha ez az SRES, az A3 kimenete."
+      },
+      {
+       "text": "Állandó titkos kulcs: csak a SIM és az AuC ismeri",
+       "why": "Ez akkor helyes, ha ez a $K_i$."
+      }
+     ]
+    },
+    "explain": "A $K_c$-t (64 bit) az A8 állítja elő a $K_i$-ből és a RAND-ból, a SIM és az AuC is. A $K_c$ maga nem megy át a levegőben; csak a rádiós szakaszt védi.\n\n**Jelölések:** $K_c$ rejtjelező kulcs, 64 bit [bit], $K_i$ az előfizető titkos kulcsa, 128 bit [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-415",
+  "title": "Mi a SIM három fő GSM-feladata?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2026.06.02. elővizsga, 4. (SIM-funkciók)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a SIM három fő GSM-feladata?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Tárol (IMSI, kulcs), számol (A3, A8), véd (PIN)",
+       "correct": true
+      },
+      {
+       "text": "Kiosztja a TMSI-t és nyilvántartja a helyterületet",
+       "why": "Ez akkor helyes, ha ez a VLR feladata; a SIM csak eltárolja a kapott TMSI-t és LAI-t."
+      },
+      {
+       "text": "Az IMEI-t ellenőrzi fehér, fekete, szürke listán",
+       "why": "Ez akkor helyes, ha ez az EIR feladata, a kiszolgáló MSC kérésére."
+      }
+     ]
+    },
+    "explain": "A SIM tárolja az IMSI-t és a $K_i$-t (meg TMSI-t, LAI-t, SMSC-címet), kiszámolja az SRES-t (A3) és a $K_c$-t (A8), és PIN-kóddal védi magát (3 hiba után PUK kell).\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa [bit], $K_c$ rejtjelező kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-416",
+  "title": "Mire való a PUK-kód?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Vizsgak_2024_26 d_mobil (SIM-funkciók)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mire való a PUK-kód?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A háromszor elrontott PIN miatt zárolt SIM feloldására",
+       "correct": true
+      },
+      {
+       "text": "A SIM bekapcsoláskori védelmére a felhasználó felé",
+       "why": "Ez akkor helyes, ha ez a PIN-kód (3 hibás próbálkozás után zár)."
+      },
+      {
+       "text": "A SIM-en tárolt SMS-központ címe, a feladáshoz",
+       "why": "Ez akkor helyes, ha ez az SMSC-cím: ide, a küldő honos SMSC-jébe kerül az elküldött SMS."
+      }
+     ]
+    },
+    "explain": "PIN: Personal Identification Number; PUK: PIN Unblocking Key. Mindkettő a SIM hozzáférés-védelme, a hálózati hitelesítéstől (A3) független."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-417",
+  "title": "Mi az MSRN, és ki adja?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "gyak10 P.10.1; Elővizsgák f02",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi az MSRN, és ki adja?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ideiglenes barangolási hívószám; a hívottat kiszolgáló VLR adja",
+       "correct": true
+      },
+      {
+       "text": "Az előfizető állandó hívószáma; a honos HLR tárolja",
+       "why": "Ez akkor helyes, ha ez az MSISDN."
+      },
+      {
+       "text": "Ideiglenes azonosító a rádión; a kiszolgáló VLR adja",
+       "why": "Ez akkor helyes, ha ez a TMSI."
+      }
+     ]
+    },
+    "explain": "Bejövő hívásnál a HLR a kiszolgáló VLR-től kér MSRN-t, és visszaadja a GMSC-nek. A gyak10 szerint ez „belső” roaming szám: a saját hálózatban is kell, nem csak külföldi barangolásnál."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-418",
+  "title": "Mire használja a GMSC az MSRN-t?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "gyak10 P.10.1",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mire használja a GMSC az MSRN-t?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ezzel irányítja a hívást a hívottat kiszolgáló MSC-hez",
+       "correct": true
+      },
+      {
+       "text": "Ezzel kérdezi le a hívott honos HLR-jét (SRI)",
+       "why": "Ez akkor helyes, ha a HLR-lekérdezés a hívott MSISDN-jével megy."
+      },
+      {
+       "text": "Ezzel szólítja meg a mobilt a helyterületen (paging)",
+       "why": "Ez akkor helyes, ha a pagingot az MSC indítja, a mobil TMSI-jével."
+      }
+     ]
+    },
+    "explain": "Az MSC/VLR címe nem utazik közvetlenül a válaszban; az MSRN alapján tudja a GMSC a megfelelő MSC/VLR felé irányítani a hívást (gyak10)."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-419",
+  "title": "Milyen azonosítóval szólítják meg (paging) a hívott mobilt a rádión?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "gyak10 P.10.1",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Milyen azonosítóval szólítják meg (paging) a hívott mobilt a rádión?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A TMSI-vel",
+       "correct": true
+      },
+      {
+       "text": "Az MSRN-nel",
+       "why": "Ez akkor helyes, ha ezzel irányítja a GMSC a hívást a kiszolgáló MSC-hez."
+      },
+      {
+       "text": "Az MSISDN-nel",
+       "why": "Ez akkor helyes, ha ezzel kérdezi le a GMSC a hívott honos HLR-jét."
+      }
+     ]
+    },
+    "explain": "A helyterület összes BTS-e a paging-csatornán kiküldi a TMSI-t; a mobil erről ismeri fel magát, és csatornát kér (gyak10, P.10.1, 6. lépés)."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-420",
+  "title": "Mi a LAI?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "gyak10 P.10.6 (CI, LAC); Fenyvesi–Dudás jegyzet (követés)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a LAI?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A helyterület (LA) azonosítója: ahol a mobilt keresik",
+       "correct": true
+      },
+      {
+       "text": "Egy cella azonosítója (CI) a helyterületen belül",
+       "why": "Ez akkor helyes, ha ez a Cell Identifier; a hálózat hívás nélkül nem cellapontosan követi a mobilt."
+      },
+      {
+       "text": "Az előfizető aktuális MSC/VLR-jének címe",
+       "why": "Ez akkor helyes, ha ezt tárolja a honos HLR; VLR-váltáskor frissül."
+      }
+     ]
+    },
+    "explain": "Location Area Identity: MCC + MNC + LAC (Location Area Code). A VLR ezt tartja nyilván, a SIM az utolsót tárolja; LA-váltáskor a mobil helyzetfrissítést (LU) küld."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-421",
+  "title": "Melyik elem tudja, melyik helyterületen van egy bekapcsolt, nem telefonáló mobil?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm",
+   "ik-cellas"
+  ],
+  "origin": "Fenyvesi–Dudás jegyzet (követés és keresés); gyak10 P.10.6",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik elem tudja, melyik helyterületen van egy bekapcsolt, nem telefonáló mobil?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A mobilt kiszolgáló VLR",
+       "correct": true
+      },
+      {
+       "text": "A helyterület összes BTS-e, a paging során",
+       "why": "Ez akkor helyes, ha a BTS-ek kiküldik a TMSI-t, ha hívás vagy SMS érkezik."
+      },
+      {
+       "text": "A honos HLR, az MSC/VLR szintjén",
+       "why": "Ez akkor helyes, ha a HLR csak azt tárolja, melyik MSC/VLR alatt van az előfizető."
+      }
+     ]
+    },
+    "explain": "A cellaváltást hívás nélkül csak a készülék érzékeli; LA-váltáskor helyzetfrissítést küld az MSC/VLR-nek. A gyak10 úgy fogalmaz, hogy az LA-váltásról „utólag a HLR is értesül”."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-422",
+  "title": "Egy $\\alpha$-előfizető $\\beta$-ban barangol. Melyik AuC készíti a hitelesítési adatait?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Elővizsgák f02 (2020/8 d); tankönyv 10. fejezet",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Egy $\\alpha$-előfizető $\\beta$-ban barangol. Melyik AuC készíti a hitelesítési adatait?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A honos hálózat AuC-je",
+       "correct": true
+      },
+      {
+       "text": "A $\\beta$-EIR, a látogatott hálózaté",
+       "why": "Ez akkor helyes, ha ez ellenőrzi a készüléket (IMEI): az EIR a kiszolgáló hálózaté."
+      },
+      {
+       "text": "A $\\beta$-VLR, a látogatott hálózaté",
+       "why": "Ez akkor helyes, ha ez kéri a hármasokat, adja a TMSI-t, és összeveti az SRES-t."
+      }
+     ]
+    },
+    "explain": "A $K_i$-t csak a SIM és a honos AuC ismeri, ezért a hármas mindig a honos hálózatból jön; a kiszolgáló $\\beta$-VLR csak felhasználja.\n\n**Jelölések:** $\\alpha$ az előfizető honos (saját) hálózata, $\\beta$ a látogatott hálózat, ahol barangol, $K_i$ az előfizető titkos kulcsa [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-423",
+  "title": "Hány bites a TMSI?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Koma-előadás; Fenyvesi–Dudás jegyzet (azonosítók)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hány bites a TMSI?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "32 bites",
+       "correct": true
+      },
+      {
+       "text": "128 bites",
+       "why": "Ez akkor helyes, ha ekkora a $K_i$ titkos kulcs és a RAND véletlen szám."
+      },
+      {
+       "text": "64 bites",
+       "why": "Ez akkor helyes, ha ekkora a $K_c$ rejtjelező kulcs."
+      }
+     ]
+    },
+    "explain": "A TMSI rövid, 32 bites ideiglenes azonosító; az IMSI és az IMEI ezzel szemben 15 jegyű szám. A 32 bites az SRES is.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa [bit], $K_c$ rejtjelező kulcs [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-424",
+  "title": "Ki adja az IMSI-t, és hol tárolják?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "2026-12-14. elővizsga (TMSI–IMSI–IMEI); Vizsgak_2024_26 d_mobil",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Ki adja az IMSI-t, és hol tárolják?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A honos szolgáltató; a SIM-en, a HLR-ben és az AuC-ben",
+       "correct": true
+      },
+      {
+       "text": "A gyártó; a készülékben és az EIR listáin",
+       "why": "Ez akkor helyes, ha ez az IMEI."
+      },
+      {
+       "text": "A kiszolgáló VLR; a SIM-en és a VLR-ben",
+       "why": "Ez akkor helyes, ha ez a TMSI."
+      }
+     ]
+    },
+    "explain": "Az IMSI a SIM kiadásakor jön létre. A HLR ehhez rendeli az előfizetést és a hívószámot, az AuC ez alapján keresi ki a $K_i$-t; ideiglenesen a kiszolgáló VLR is ismeri.\n\n**Jelölések:** $K_i$ az előfizető titkos kulcsa [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-301",
+  "title": "Melyik kifejezés adja a GSM beszédkésleltetését az egyik mobiltól a másikig (ms-ban)?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás §9 (GSM beszédlánc, Marosi)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik kifejezés adja a GSM beszédkésleltetését az egyik mobiltól a másikig (ms-ban)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$t_\\text{össz}=2\\,(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
+       "correct": true
+      },
+      {
+       "text": "$t_\\text{rádió}=(20+1+8\\cdot4{,}615)\\,\\mathrm{ms}$",
+       "why": "Ez akkor helyes, ha ez csak az egyik rádiós szakasz (beszédkeret, kódolás, interleaving) késleltetése; a hívott oldal vétele ugyanennyit tesz hozzá."
+      },
+      {
+       "text": "$t_\\text{il}=8\\cdot4{,}615\\,\\mathrm{ms}$",
+       "why": "Ez akkor helyes, ha ez csak az interleaving késleltetése: egy beszédkeret bitjei $8$ TDMA-keretre szétosztva mennek át."
+      }
+     ]
+    },
+    "explain": "Egy irányban: $20\\,\\mathrm{ms}$ beszédkeret (ennyit kell összegyűjteni), $1\\,\\mathrm{ms}$ kódolás, és $8$ keretnyi interleaving, keretenként $4{,}615\\,\\mathrm{ms}$. Ez az adó mobil rádiós szakasza; a vevő mobilnál ugyanez megismétlődik, ezért $\\times2$: kb. $116\\,\\mathrm{ms}$, a $150\\,\\mathrm{ms}$-os határon belül.\n\n**Jelölések:** $t_\\text{össz}$ a GSM beszédkésleltetése mobiltól mobilig [ms], $t_\\text{rádió}$ egy rádiós szakasz késleltetése (beszédkeret, kódolás, interleaving) [ms], $t_\\text{il}$ az interleaving késleltetése [ms]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-302",
+  "title": "Melyik kifejezés adja a csatornakódolás utáni bitsebességet?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás §9 (GSM beszédlánc)",
+  "statement": "A GSM full-rate beszédkódoló $20\\,\\mathrm{ms}$-onként $260$ bitet ad, ehhez a csatornakódoló $196$ bit hibavédelmet tesz.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik kifejezés adja a csatornakódolás utáni bitsebességet?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_\\text{ck}=\\dfrac{456\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
+       "correct": true
+      },
+      {
+       "text": "$R_\\text{bk}=\\dfrac{260\\,\\mathrm{bit}}{20\\,\\mathrm{ms}}$",
+       "why": "Ez akkor helyes, ha ez a beszédkódoló kimenete, $13\\,\\mathrm{kbit/s}$, még hibavédelem nélkül."
+      },
+      {
+       "text": "$R_\\text{be}=8\\,\\mathrm{kHz}\\cdot13\\,\\mathrm{bit}$",
+       "why": "Ez akkor helyes, ha ez a beszédkódoló bemenete: $8\\,\\mathrm{kHz}$-es mintavétel, $13$ bites minták, $104\\,\\mathrm{kbit/s}$."
+      }
+     ]
+    },
+    "explain": "$260+196=456$ bit jön $20\\,\\mathrm{ms}$-onként, ez $22{,}8\\,\\mathrm{kbit/s}$. A $456$ bit $4$ burstben ($4\\times114$ bit) megy át a rádiós szakaszon.\n\n**Jelölések:** $R_\\text{ck}$ a csatornakódolás utáni bitsebesség [bit/s], $R_\\text{bk}$ a beszédkódoló kimeneti bitsebessége [bit/s], $R_\\text{be}$ a beszédkódoló bemeneti bitsebessége [bit/s]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-303",
+  "title": "Ékezetes (16 bites) karakterekkel írt hosszú üzenetet több SMS-re bontanak. Hány karakter ",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "Kidolgozás §9 (SMS-hossz)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Ékezetes (16 bites) karakterekkel írt hosszú üzenetet több SMS-re bontanak. Hány karakter fér egy összefűzött részbe?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$67$ karakter",
+       "correct": true
+      },
+      {
+       "text": "$70$ karakter",
+       "why": "Ez akkor helyes, ha ennyi ékezetes karakter fér egyetlen, nem összefűzött SMS-be ($140$ byte)."
+      },
+      {
+       "text": "$160$ karakter",
+       "why": "Ez akkor helyes, ha ennyi karakter fér egy SMS-be $7$ bites (ékezet nélküli) kódolással."
+      }
+     ]
+    },
+    "explain": "Egy SMS $140$ byte: $7$ bites kódolással $160$, $16$ bitessel $70$ karakter. Összefűzéskor a $6\\,\\mathrm{byte}$-os fejléc elvesz belőle, így részenként $(140-6)/2=67$ marad. $160$ ékezetes karakter: $160/67=2{,}39$, felfelé kerekítve $3$ SMS."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-304",
+  "title": "Mekkora a GSM rádiós bitsebessége egy vivőn (a nyolc időrés együtt)?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás §9 (TDMA-adatok)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a GSM rádiós bitsebessége egy vivőn (a nyolc időrés együtt)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$270{,}833\\,\\mathrm{kbit/s}$",
+       "correct": true
+      },
+      {
+       "text": "$22{,}8\\,\\mathrm{kbit/s}$",
+       "why": "Ez akkor helyes, ha ez egy beszédcsatorna bitsebessége csatornakódolás után ($456$ bit / $20\\,\\mathrm{ms}$)."
+      },
+      {
+       "text": "$13\\,\\mathrm{kbit/s}$",
+       "why": "Ez akkor helyes, ha ez a full-rate beszédkódoló kimenete, hibavédelem nélkül."
+      }
+     ]
+    },
+    "explain": "Egy vivőn $270{,}833\\,\\mathrm{kbit/s}$ megy GMSK-val, ezen osztozik a $8$ időrés. Egy időrés ($577\\,\\mu\\mathrm{s}$) $577\\,\\mu\\mathrm{s}\\cdot270{,}833\\,\\mathrm{kbit/s}\\approx156{,}25$ bitnyi idő; ebből $148$ bitet ad ténylegesen a mobil."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv12-305",
+  "title": "Hogyan kapod egy GSM-időrés hosszát?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Kidolgozás §9 (TDMA-adatok)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hogyan kapod egy GSM-időrés hosszát?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$T_\\text{GSM}=\\dfrac{4{,}615\\,\\mathrm{ms}}{8}$",
+       "correct": true
+      },
+      {
+       "text": "$T_\\text{E1}=\\dfrac{125\\,\\mu\\mathrm{s}}{32}$",
+       "why": "Ez akkor helyes, ha ez az E1-keret egy időrésének hossza ($3{,}9\\,\\mu\\mathrm{s}$): a $125\\,\\mu\\mathrm{s}$-os keretben $32$ időrés van."
+      },
+      {
+       "text": "$t_\\text{adás}=\\dfrac{148\\,\\mathrm{bit}}{270{,}833\\,\\mathrm{kbit/s}}$",
+       "why": "Ez akkor helyes, ha ez az az idő ($546\\,\\mu\\mathrm{s}$), ameddig a mobil egy időrésen belül ténylegesen ad; a maradék védőidő."
+      }
+     ]
+    },
+    "explain": "A GSM TDMA-kerete $4{,}615\\,\\mathrm{ms}$, nyolc egyforma időrésre osztva: $577\\,\\mu\\mathrm{s}$. Egy beszédcsatorna keretenként ennyi ideig használja a vivőt.\n\n**Jelölések:** $T_\\text{GSM}$ egy GSM-időrés hossza [s], $T_\\text{E1}$ egy E1-időrés hossza [s], $t_\\text{adás}$ a tényleges adás ideje egy időrésen belül [s]"
+   }
+  ]
+ }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "id": "emt-szobeli",
+  "course": "VIHVAC03",
+  "name": "Szóbeli tétel",
+  "unit": "u08-tetelek",
+  "syn": [
+   "szobeli",
+   "szobeli tetel",
+   "szobeli tetelek",
+   "tetel",
+   "tetelsor",
+   "szobeli vizsga",
+   "tetelkidolgozas",
+   "oral"
+  ]
+ },
+ {
+  "id": "emt-beiktatott",
+  "course": "VIHVAC03",
+  "name": "Beiktatott térerősség, generátorok",
+  "unit": "u02-maxwell",
+  "syn": [
+   "beiktatott",
+   "beiktatott tererosseg",
+   "beiktatott ter",
+   "beiktatott mezo",
+   "e_b",
+   "generator",
+   "galvanelem",
+   "akkumulator",
+   "termoelem",
+   "seebeck",
+   "napelem",
+   "forrasfeszultseg",
+   "uresjarasi feszultseg"
+  ]
+ },
+ {
+  "id": "emt-dielektromos-polarizacio",
+  "course": "VIHVAC03",
+  "name": "Dielektromos polarizáció",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "dielektromos polarizacio",
+   "polarizacios vektor",
+   "p vektor",
+   "elektromos szuszceptibilitas",
+   "kotott toltes",
+   "polarizacios toltes",
+   "orientacios polarizacio",
+   "deformacios polarizacio",
+   "dielektrikum",
+   "elektromos dipolusnyomatek"
+  ]
+ },
+ {
+  "id": "emt-peremertek",
+  "course": "VIHVAC03",
+  "name": "Peremérték-feladat, egyértelműség",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "peremertek",
+   "peremertek feladat",
+   "peremfeltetel",
+   "dirichlet",
+   "dirichlet peremfeltetel",
+   "egyertelmusegi tetel",
+   "unicitas",
+   "helyettesito toltes",
+   "helyettesito toltesek modszere"
+  ]
+ },
+ {
+  "id": "emt-vezeto-elektrosztatika",
+  "course": "VIHVAC03",
+  "name": "Vezetők elektrosztatikus térben, elektródák",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "vezeto elektrosztatikus terben",
+   "elektroda",
+   "elektrodak",
+   "elektrodarendszer",
+   "lebego elektroda",
+   "foldeles elektrosztatika",
+   "ekvipotencialis vezeto",
+   "vezeto belseje"
+  ]
+ },
+ {
+  "id": "emt-toltesrelaxacio",
+  "course": "VIHVAC03",
+  "name": "Töltésrelaxáció",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "toltesrelaxacio",
+   "toltes relaxacio",
+   "relaxacio",
+   "relaxacios idoallando",
+   "tertoltes lecsengese"
+  ]
+ },
+ {
+  "id": "emt-magneses-anyagok",
+  "course": "VIHVAC03",
+  "name": "Mágneses anyagok osztályozása",
+  "unit": "u05-magneses",
+  "syn": [
+   "magneses anyagok",
+   "diamagneses",
+   "paramagneses",
+   "ferromagneses",
+   "ferrimagneses",
+   "antiferromagneses",
+   "hiszterezis",
+   "ferrit",
+   "magneses szuszceptibilitas"
+  ]
+ },
+ {
+  "id": "emt-antenna",
+  "course": "VIHVAC03",
+  "name": "Antennajellemzők, átviteli egyenlet",
+  "unit": "u07-sikhullam",
+  "syn": [
+   "antenna",
+   "antennak",
+   "antennanyereseg",
+   "nyereseg",
+   "iranyhatas",
+   "iranykarakterisztika",
+   "hatasos felulet",
+   "friis",
+   "atviteli egyenlet",
+   "szabadteri csillapitas"
+  ]
+ }
+]

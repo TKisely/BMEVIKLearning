@@ -1,0 +1,53 @@
+{
+  "id": "januar",
+  "title": "Januárra várható feladatok",
+  "intro": "Melyik régi vizsga, hányadik feladat. Az elején a legfontosabb vizsgák állnak.",
+  "mark": "a 4 szinte biztos típus egyike: szuperhet, QAM, blokk-kód, cellás.",
+  "note": "A decemberi (2026.12.14) elővizsga feladatai nincsenek külön a listán. Ott ugyanezek a típusok jöttek, és ugyanaz a feladat szó szerint nem valószínű, hogy újra jön.",
+  "sheets": [
+    { "id": "2026-2", "title": "2026, 2. vizsga", "items": [
+      { "n": "1.", "ex": "ik-v26-b7", "title": "Kétutas terjedés: zónahatár, kioltások" },
+      { "n": "2.", "ex": "ik-v26-d6", "title": "GSM-barangolás (jelölőnégyzetes)" },
+      { "n": "3.", "ex": "ik-v26-c4", "title": "(7,4) blokk-kód, legnagyobb kódtávolság", "mark": true },
+      { "n": "4.", "ex": "ik-v26-c8", "title": "Huffman: 11 szimbólum, a legvalószínűbb kódszó hossza" },
+      { "n": "5.", "ex": "ik-v26-a4", "title": "Szuperhet: CCIR FM-vevő, 105,3 MHz", "mark": true },
+      { "n": "6.", "ex": "ik-v26-b5", "title": "64-QAM, FEC 3/4, lekerekítés", "mark": true }
+    ] },
+    { "id": "2025-06-06", "title": "2025.06.06", "items": [
+      { "n": "2.", "ex": "ik-v26-a3", "title": "Szuperhet 3,8/5,4 MHz, FM sztereó", "mark": true },
+      { "n": "3.", "ex": "ik-v26-c6", "title": "Huffman, legfeljebb 3 azonos bit" },
+      { "n": "4.", "ex": "ik-v26-d1", "title": "Cellás: GSM-cellák Győrben", "mark": true },
+      { "n": "5.", "ex": "ik-v26-d7", "title": "Erlang: vállalati forgalom" },
+      { "n": "7.", "ex": "ik-v26-e8", "title": "Fekete-fehér kép: melyik szín milyen szürke" }
+    ] },
+    { "id": "2026-06-02", "title": "2026.06.02 (elővizsga)", "items": [
+      { "n": "1.", "ex": "ik-v26-a1", "title": "Szuperhet 4 és 5 MHz között, KF 1500 kHz", "mark": true },
+      { "n": "2.", "ex": "ik-v26-b4", "title": "4-QAM, RS(206,188)", "mark": true },
+      { "n": "5.", "ex": "ik-v26-c3", "title": "Ismétlő kód (000000/111111)", "mark": true }
+    ] },
+    { "id": "2025-06-13", "title": "2025.06.13", "items": [
+      { "n": "2.", "ex": "ik-v26-b2", "title": "32-QAM, kereszt-konstelláció", "mark": true },
+      { "n": "3.", "ex": "ik-v26-c7", "title": "Az összes Huffman-kód" },
+      { "n": "4.", "ex": "ik-v26-d3", "title": "Cellás: 170 km², FRF 7", "mark": true }
+    ] },
+    { "id": "2024-06-14", "title": "2024.06.14", "items": [
+      { "n": "1.", "ex": "ik-v26-a2", "title": "Szuperhet: KF 1,6 MHz, hány FM-adás", "mark": true },
+      { "n": "2.", "ex": "ik-v26-b3", "title": "8-QAM: szimbólumsebesség és sáv", "mark": true },
+      { "n": "5.", "ex": "ik-v26-c1", "title": "(5,3) blokk-kód", "mark": true }
+    ] },
+    { "id": "2024-06-21", "title": "2024.06.21", "items": [
+      { "n": "3.", "ex": "ik-v26-c6", "title": "Huffman, legfeljebb 3 azonos bit" },
+      { "n": "6.", "ex": "ik-v26-d2", "title": "Cellás: három szolgáltató, eltérő FRF", "mark": true }
+    ] },
+    { "id": "pzh-2026-05-26", "title": "PZH 2026.05.26", "items": [
+      { "n": "1.", "ex": "ik-v26-c5", "title": "(8,3) blokk-kód, szindróma-dekódolás", "mark": true },
+      { "n": "5c", "ex": "ik-v26-b9", "title": "PAM: cos²-spektrumú elemi jel" }
+    ] },
+    { "id": "2025-01-09", "title": "2025.01.09", "items": [
+      { "n": "3.", "ex": "ik-v26-c2", "title": "(7,2) blokk-kód, X értéke" }
+    ] },
+    { "id": "pzh-2024-05-03", "title": "PZH 2024.05.03", "items": [
+      { "n": "8.", "ex": "ik-v26-b9", "title": "PAM: cos²-spektrumú elemi jel" }
+    ] }
+  ]
+}

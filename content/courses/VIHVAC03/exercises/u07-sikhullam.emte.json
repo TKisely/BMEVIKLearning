@@ -1,0 +1,329 @@
+[
+ {
+  "id": "emt-beugro-b4-skin",
+  "title": "Skin-mélység négyszeres frekvencián",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-behatolasi-melyseg"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B4",
+  "statement": "Hogyan változik a skin-mélység, ha a frekvenciát 4-szeresére növeljük?",
+  "steps": [
+   {
+    "id": "fugges",
+    "prompt": "Hogyan függ $\\delta$ a frekvenciától?",
+    "hints": [
+     "$\\delta = 1/\\sqrt{\\pi f\\mu\\sigma}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\delta \\propto 1/\\sqrt{f}$",
+       "correct": true
+      },
+      {
+       "text": "$\\propto \\sqrt{f}$",
+       "why": "Így nő a vezető váltóáramú ellenállása erős skin-hatásnál."
+      },
+      {
+       "text": "$\\propto f^2$",
+       "why": "Így nő a Hertz-dipólus sugárzási ellenállása."
+      }
+     ]
+    },
+    "explain": "$\\delta = \\frac{1}{\\sqrt{\\pi f\\mu\\sigma}} \\propto f^{-1/2}$."
+   },
+   {
+    "id": "arany",
+    "prompt": "Hányszorosára változik $\\delta$?",
+    "hints": [
+     "$\\delta(4f)/\\delta(f) = \\sqrt{f/4f}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.25,
+       "unit": ""
+      },
+      "msg": "A függés négyzetgyökös, nem fordítottan arányos."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 2,
+       "unit": ""
+      },
+      "msg": "A frekvencia növelésével a skin-mélység csökken."
+     }
+    ],
+    "explain": "**Képlet:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt{n}}$\n\n**Behelyettesítés:** $n\\mapsto4$\n\n**Számolva:** $\\dfrac{\\delta_2}{\\delta_1}=\\dfrac{1}{\\sqrt4}=\\dfrac12$\n\nMivel $\\delta\\sim1/\\sqrt f$, a frekvencia $n$-szeresére növelésekor a skin-mélység a felére csökken."
+   }
+  ],
+  "jelek": {
+   "\\frac{\\delta_2}{\\delta_1}": "skin-mélységek aránya",
+   "n": "frekvencia szorzója"
+  }
+ },
+ {
+  "id": "emt-beugro-b4-feluleti",
+  "title": "Felületi ellenállás és hullámimpedancia jó vezetőben",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-behatolasi-melyseg"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B4",
+  "statement": "Jó vezető ($\\sigma \\gg \\omega\\varepsilon$).",
+  "steps": [
+   {
+    "id": "rfel",
+    "prompt": "Mekkora a felületi (négyzetes) ellenállás?",
+    "hints": [
+     "Egy $\\delta$ vastag réteg négyzetes ellenállása."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_\\sim = \\frac{1}{\\sigma\\delta} = \\sqrt{\\frac{\\omega\\mu}{2\\sigma}}$",
+       "correct": true
+      },
+      {
+       "text": "$R_{\\mathrm{dc}} = \\frac{l}{\\sigma\\pi r_0^2}$",
+       "why": "Ez egy huzal egyenáramú ellenállása."
+      },
+      {
+       "text": "$\\delta = \\sqrt{\\frac{2}{\\omega\\mu\\sigma}}$",
+       "why": "Ez maga a skin-mélység, hossz dimenziójú."
+      }
+     ]
+    },
+    "explain": "$R_\\sim = 1/(\\sigma\\delta)$ [Ω]."
+   },
+   {
+    "id": "zw",
+    "prompt": "Mekkora a hullámimpedancia jó vezetőben?",
+    "hints": [
+     "Valós és képzetes része egyenlő."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_w = (1+j)R_\\sim = \\frac{1+j}{\\sigma\\delta}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
+       "why": "Ez az ideális szigetelő hullámimpedanciája."
+      },
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "why": "Ez az ideális távvezeték hullámimpedanciája."
+      }
+     ]
+    },
+    "explain": "Kicsi, 45°-os fázisú impedancia."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-b5-cso",
+  "title": "Csőtápvonal határfrekvenciája",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-csotapvonal",
+   "emt-sikhullam"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B5",
+  "statement": "Téglalap keresztmetszetű csőtápvonal, $\\mu_r = 1$ kitöltés, $a$ a szélesebb oldal. A csőtápvonal nem része a 2022/23-as tételsornak, korábbi beugrókban előfordult.",
+  "steps": [
+   {
+    "id": "fh",
+    "prompt": "Mekkora a $TE_{10}$ alapmódus határfrekvenciája?",
+    "hints": [
+     "A határhullámhossz $2a$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f_h = \\frac{c}{2a\\sqrt{\\varepsilon_r}}$",
+       "correct": true
+      },
+      {
+       "text": "$\\lambda_g = \\frac{\\lambda}{\\sqrt{1 - (f_h/f)^2}}$",
+       "why": "Ez a csőhullámhossz."
+      },
+      {
+       "text": "$v_f = \\frac{c}{\\sqrt{\\varepsilon_r\\mu_r}}$",
+       "why": "Ez a síkhullám fázissebessége a kitöltő közegben."
+      }
+     ]
+    },
+    "explain": "$f_h = v/(2a) = c/(2a\\sqrt{\\varepsilon_r})$."
+   },
+   {
+    "id": "lg",
+    "prompt": "Milyen a csőhullámhossz a közegbeli $\\lambda$-hoz képest ($f > f_h$)?",
+    "hints": [
+     "A nevező 1-nél kisebb."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "nagyobb: $\\lambda_g = \\frac{\\lambda}{\\sqrt{1 - (f_h/f)^2}} > \\lambda$",
+       "correct": true
+      },
+      {
+       "text": "kisebb",
+       "why": "A csoportsebesség kisebb $v$-nél, a csőhullámhossz nem."
+      },
+      {
+       "text": "egyenlő",
+       "why": "Csak $f \\gg f_h$ határesetben közelíti $\\lambda$-t."
+      }
+     ]
+    },
+    "explain": "$\\lambda_g > \\lambda$, $v_p > v$, $v_g < v$, és $v_pv_g = v^2$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-zw",
+  "title": "A síkhullám térerősségeinek aránya",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-sikhullam"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 47. és 48. tétel",
+  "statement": "TEM síkhullám ideális szigetelőben, $+z$ irányú terjedés, $E_x$ és $H_y$ komponens.",
+  "steps": [
+   {
+    "id": "arany",
+    "prompt": "Mennyi $E_x/H_y$?",
+    "hints": [
+     "A közeg hullámimpedanciája."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_w = \\sqrt{\\mu/\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "why": "Ez a távvezeték hullámimpedanciája, nem a közegé."
+      },
+      {
+       "text": "$v = 1/\\sqrt{\\mu\\varepsilon}$",
+       "why": "Ez a terjedési sebesség."
+      }
+     ]
+    },
+    "explain": "$E_x/H_y = Z_w = \\sqrt{\\mu/\\varepsilon}$, vákuumban kb. 377 Ω."
+   },
+   {
+    "id": "helmholtz",
+    "prompt": "Melyik a Helmholtz-egyenlet ideális szigetelőben?",
+    "hints": [
+     "$\\gamma = jk$, így $-\\gamma^2 = k^2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\mathbf{E} + k^2\\mathbf{E} = \\mathbf{0}$, $k = \\omega\\sqrt{\\mu\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
+       "why": "Ez a Poisson-egyenlet."
+      },
+      {
+       "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
+       "why": "Ez a vektorpotenciál egyenlete."
+      }
+     ]
+    },
+    "explain": "$\\Delta\\mathbf{E} + k^2\\mathbf{E} = \\mathbf{0}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-hertz-rs",
+  "title": "Hertz-dipólus sugárzási ellenállása és a frekvencia",
+  "unit": "u07-sikhullam",
+  "tipus": "kartya",
+  "tema": [
+   "emt-hertz-dipolus",
+   "emt-antenna"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 53., 54. és 55. tétel",
+  "statement": "A Hertz-dipólus a 2022/23-as tételsorban áthúzott, korábbi években kérdezték. $R_s = 80\\pi^2(l/\\lambda)^2$.",
+  "steps": [
+   {
+    "id": "fugges",
+    "prompt": "Hogyan függ $R_s$ a frekvenciától adott antennahossznál?",
+    "hints": [
+     "$\\lambda = c/f$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_s \\propto f^2$",
+       "correct": true
+      },
+      {
+       "text": "$\\propto \\sqrt{f}$",
+       "why": "Így nő a vezető váltóáramú ellenállása."
+      },
+      {
+       "text": "$\\propto 1/\\sqrt{f}$",
+       "why": "Így csökken a skin-mélység."
+      }
+     ]
+    },
+    "explain": "$R_s \\propto (l/\\lambda)^2 \\propto f^2$, a frekvenciával gyorsan nő, így javul a sugárzási hatásfok."
+   },
+   {
+    "id": "ps",
+    "prompt": "Mennyi a kisugárzott teljesítmény?",
+    "hints": [
+     "Mint egy ellenálláson disszipált teljesítmény."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P_s = \\frac{1}{2}I_0^2R_s$ ($I_0$ csúcsérték)",
+       "correct": true
+      },
+      {
+       "text": "$P = \\frac{|U^+|^2}{2Z_0}(1 - |r_L|^2)$",
+       "why": "Ez a távvezetéken szállított teljesítmény."
+      },
+      {
+       "text": "$P_v = P_aG_aG_v(\\lambda/4\\pi r)^2$",
+       "why": "Ez a vett teljesítmény (Friis)."
+      }
+     ]
+    },
+    "explain": "$P_s = \\frac{1}{2}I_0^2R_s$."
+   }
+  ]
+ }
+]

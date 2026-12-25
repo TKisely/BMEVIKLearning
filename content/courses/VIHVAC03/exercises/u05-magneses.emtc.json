@@ -1,0 +1,2473 @@
+[
+ {
+  "id": "emt-zh17op-a1-henger-belul",
+  "title": "Indukció hengeres vezető belsejében, $R/2$ távolságban",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, A csoport, 1. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy $R$ sugarú hengeres vezetőben $I$ áram folyik homogén eloszlásban. Adja meg a mágneses indukció nagyságát a tengelytől $R/2$ távolságban!",
+  "steps": [
+   {
+    "id": "korulzart",
+    "prompt": "Mekkora áramot zár körül az $R/2$ sugarú kör?",
+    "hints": [
+     "Az áramsűrűség egyenletes, a körülzárt áram a keresztmetszetek arányában."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$I/4$",
+       "correct": true
+      },
+      {
+       "text": "$I/2$",
+       "why": "A sugarak arányával számol, de a területek aránya a sugár négyzetével megy."
+      },
+      {
+       "text": "$I$",
+       "why": "Ez a vezetőn kívüli körre igaz."
+      },
+      {
+       "text": "$0$",
+       "why": "Ez a koax kábelen kívül igaz, ahol az ér és a köpeny árama kioltja egymást."
+      }
+     ]
+    },
+    "explain": "$I\\dfrac{(R/2)^2\\pi}{R^2\\pi}=\\dfrac{I}{4}$."
+   },
+   {
+    "id": "B",
+    "prompt": "Mekkora az indukció?",
+    "hints": [
+     "$H\\cdot2\\pi\\dfrac{R}{2}=\\dfrac{I}{4}$",
+     "$B=\\mu_0H$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{4\\pi R}$",
+       "correct": true
+      },
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{2\\pi R}$",
+       "why": "Ez a vezető felszínén ($r=R$) érvényes érték."
+      },
+      {
+       "text": "$B=\\dfrac{2\\mu_0I}{2\\pi R}$",
+       "why": "Ez a vezetőn kívüli $H=I/(2\\pi r)$ képlet, belül nem használható."
+      },
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{2R}$",
+       "why": "Ez a körvezető középpontjában lévő tér."
+      }
+     ]
+    },
+    "explain": "$H=\\dfrac{I/4}{2\\pi R/2}$, $B=\\mu_0H=B=\\dfrac{\\mu_0I}{4\\pi R}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17op-b1-henger-belul",
+  "title": "Indukció hengeres vezető belsejében, $R/3$ távolságban",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, B csoport, 1. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy $R$ sugarú hengeres vezetőben $I$ áram folyik homogén eloszlásban. Adja meg a mágneses indukció nagyságát a tengelytől $R/3$ távolságban!",
+  "steps": [
+   {
+    "id": "korulzart",
+    "prompt": "Mekkora áramot zár körül az $R/3$ sugarú kör?",
+    "hints": [
+     "Az áramsűrűség egyenletes, a körülzárt áram a keresztmetszetek arányában."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$I/9$",
+       "correct": true
+      },
+      {
+       "text": "$I/3$",
+       "why": "A sugarak arányával számol, de a területek aránya a sugár négyzetével megy."
+      },
+      {
+       "text": "$I$",
+       "why": "Ez a vezetőn kívüli körre igaz."
+      },
+      {
+       "text": "$0$",
+       "why": "Ez a koax kábelen kívül igaz, ahol az ér és a köpeny árama kioltja egymást."
+      }
+     ]
+    },
+    "explain": "$I\\dfrac{(R/3)^2\\pi}{R^2\\pi}=\\dfrac{I}{9}$."
+   },
+   {
+    "id": "B",
+    "prompt": "Mekkora az indukció?",
+    "hints": [
+     "$H\\cdot2\\pi\\dfrac{R}{3}=\\dfrac{I}{9}$",
+     "$B=\\mu_0H$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{6\\pi R}$",
+       "correct": true
+      },
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{2\\pi R}$",
+       "why": "Ez a vezető felszínén ($r=R$) érvényes érték."
+      },
+      {
+       "text": "$B=\\dfrac{3\\mu_0I}{2\\pi R}$",
+       "why": "Ez a vezetőn kívüli $H=I/(2\\pi r)$ képlet, belül nem használható."
+      },
+      {
+       "text": "$B=\\dfrac{\\mu_0I}{2R}$",
+       "why": "Ez a körvezető középpontjában lévő tér."
+      }
+     ]
+    },
+    "explain": "$H=\\dfrac{I/9}{2\\pi R/3}$, $B=\\mu_0H=B=\\dfrac{\\mu_0I}{6\\pi R}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh19-a2-koax-kivul",
+  "title": "Koaxiális kábel tere a köpeny külső felszínén",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2019",
+  "origin": "2019 ZH, A csoport, 2. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy levegőben lévő, hosszú, egyenes koaxiális kábel erében $I_1=3$ A, köpenyében $I_2=5$ A egyenáram folyik, **azonos irányba**. A külső átmérő (a kulcs szerint) $d=18$ mm. Adja meg a mágneses térerősség nagyságát a köpeny külső felszínén!",
+  "steps": [
+   {
+    "id": "theta",
+    "prompt": "Mekkora áramot zár körül a köpeny külső felszínén húzott kör ($\\Theta$)?",
+    "hints": [
+     "Mindkét áram a körön belül van, és azonos irányú."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8,
+     "unit": "A",
+     "tol": 0.001
+    },
+    "explain": "**Képlet:** $\\Theta=I_1+I_2$\n\n**Behelyettesítés:** $I_1\\mapsto3\\ \\mathrm{A}$, $I_2\\mapsto5\\ \\mathrm{A}$\n\n**Számolva:** $\\Theta=3+5=8$ A\n\nAz áramok azonos irányúak, ezért összeadódnak.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2,
+       "unit": "A"
+      },
+      "msg": "Ez ellentétes irányú áramoknál lenne így. Itt az ér és a köpeny árama azonos irányú."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 3,
+       "unit": "A"
+      },
+      "msg": "Ez az ér felszínén húzott kör gerjesztése. A köpeny külső felszínén húzott kör a köpeny áramát is körülzárja."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 0,
+       "unit": "A"
+      },
+      "msg": "Ez a szokásos koaxnál igaz, ahol a köpenyben ugyanannyi áram folyik visszafelé. Itt azonos irányúak."
+     }
+    ]
+   },
+   {
+    "id": "H",
+    "prompt": "Mekkora $H$?",
+    "hints": [
+     "$H\\cdot\\pi d=I_1+I_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 141.5,
+     "unit": "A/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 53.1,
+       "unit": "A/m"
+      },
+      "msg": "Ez az ér felszínén lenne a tér ($I_1/(\\pi d)$), a kérdés a köpeny külső felszínére vonatkozik."
+     }
+    ],
+    "explain": "**Képlet:** $H=\\dfrac{I_1+I_2}{\\pi\\cdot d}$\n\n**Behelyettesítés:** $I_1\\mapsto3\\ \\mathrm{A}$, $I_2\\mapsto5\\ \\mathrm{A}$, $d\\mapsto18\\ \\mathrm{mm}$\n\n**Számolva:** $H=\\dfrac{8}{\\pi\\cdot0{,}018}\\approx141{,}5$ A/m\n\nA gerjesztési törvény szerint $H\\cdot d\\pi=I_1+I_2$, mert a két áram azonos irányú."
+   }
+  ],
+  "summary": "Az eredeti szöveg az ér külső átmérőjét adja meg $18$ mm-nek. A $141{,}5$ A/m csak akkor helyes, ha ez valójában a köpeny külső átmérője (valószínű elírás).",
+  "jelek": {
+   "H": "mágneses térerősség",
+   "I_1": "az ér árama",
+   "I_2": "a köpeny árama",
+   "d": "külső átmérő",
+   "\\Theta": "körülzárt áram"
+  }
+ },
+ {
+  "id": "emt-zh22-a1-parhuzamos-ero",
+  "title": "Erő két párhuzamos vezető között",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-lorentz-ero",
+   "emt-gerjesztesi-torveny"
+  ],
+  "ev": "2022",
+  "origin": "2022 ZH, A csoport, 1. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Igen hosszú, párhuzamos, egymástól $0{,}2$ m-re lévő vékony vezetőkben $5$ A egyenáram folyik ellentétes irányba. A közeg levegő. Mekkora erő hat az egyik vezető $3$ m hosszú szakaszára?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlettel számolunk?",
+    "hints": [
+     "Az egyik vezető helyén a másik tere $B=\\dfrac{\\mu_0I}{2\\pi d}$.",
+     "Erő áramvezetőre: $F=BIl$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$F=\\dfrac{\\mu_0I^2l}{2\\pi d}$",
+       "correct": true
+      },
+      {
+       "text": "$F=\\dfrac{\\mu_0I^2l}{\\pi d}$",
+       "why": "Ez a két vezető közötti felezővonalon mért tér alapján számolna, de a vezető helyén csak a másik vezető tere hat."
+      },
+      {
+       "text": "$F=QvB$",
+       "why": "Ez egyetlen mozgó töltésre ható Lorentz-erő."
+      },
+      {
+       "text": "$F=\\dfrac{\\mu_0I}{2\\pi d}$",
+       "why": "Ez a mágneses indukció, nem erő."
+      }
+     ]
+    },
+    "explain": "$F=BIl=\\dfrac{\\mu_0I}{2\\pi d}Il$."
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő ($F$)?",
+    "hints": [
+     "$\\dfrac{\\mu_0}{2\\pi}=2\\cdot10^{-7}$ H/m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 75,
+     "unit": "µN"
+    },
+    "explain": "**Képlet:** $F=\\dfrac{\\mu_0\\cdot I^2\\cdot l}{2\\pi\\cdot d}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $I\\mapsto5\\ \\mathrm{A}$, $l\\mapsto3\\ \\mathrm{m}$, $d\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $F=2\\cdot10^{-7}\\cdot\\dfrac{25\\cdot3}{0{,}2}=75\\ \\mu$N\n\n$\\mu_0=4\\pi\\cdot10^{-7}$ H/m $\\approx1{,}257\\ \\mu$H/m, így az erő közvetlenül $\\mu$N-ban jön ki. Ellentétes áramoknál taszító."
+   },
+   {
+    "id": "irany",
+    "prompt": "Vonzó vagy taszító az erő?",
+    "hints": [
+     "Azonos irányú áramok vonzzák egymást."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Taszító",
+       "correct": true
+      },
+      {
+       "text": "Vonzó",
+       "why": "Azonos irányú áramoknál lenne vonzó."
+      },
+      {
+       "text": "Nincs erő, mert a terek kioltják egymást",
+       "why": "A vezetőre a másik vezető tere hat, a saját tere nem."
+      }
+     ]
+    },
+    "explain": "Ellentétes irányú áramok taszítják egymást."
+   }
+  ],
+  "jelek": {
+   "F": "vezetők közötti erő",
+   "\\mu_0": "vákuum permeabilitása",
+   "I": "vezetők árama",
+   "l": "szakasz hossza",
+   "d": "vezetők távolsága"
+  }
+ },
+ {
+  "id": "emt-zh21-a3-lecher-ter",
+  "title": "Lecher-vezeték tere a felezővonalon",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-biot-savart"
+  ],
+  "ev": "2021",
+  "origin": "2021 ZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Levegőben két egyforma, $R$ sugarú, igen hosszú vezeték van egymástól $d\\gg R$ távolságban, ellentétes irányú $I$ árammal (Lecher-vezeték). Mekkora a térerősség a vezetékek síkjában, tőlük azonos távolságra lévő egyenesen?",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "Mekkora $H$?",
+    "hints": [
+     "Mindkét vezető $d/2$ távolságra van.",
+     "Ellentétes áramoknál a két tér itt azonos irányú."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H=\\dfrac{2I}{\\pi d}$",
+       "correct": true
+      },
+      {
+       "text": "$H=0$",
+       "why": "Azonos irányú áramoknál oltanák ki egymást a felezővonalon."
+      },
+      {
+       "text": "$H=\\dfrac{I}{\\pi d}$",
+       "why": "Ez csak az egyik vezető járuléka."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi d}$",
+       "why": "Ez egy vezető tere $d$ távolságban."
+      }
+     ]
+    },
+    "explain": "$H=2\\cdot\\dfrac{I}{2\\pi\\,d/2}=\\dfrac{2I}{\\pi d}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh21p-a3-lecher-induktivitas",
+  "title": "Lecher-vezeték önindukciós együtthatója",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-induktivitas",
+   "emt-magneses-fluxus"
+  ],
+  "ev": "2021",
+  "origin": "2021 pótZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Levegőben két egyforma, $R$ sugarú, igen hosszú vezeték van egymástól $d\\gg R$ távolságban, ellentétes irányú $I$ árammal. Adja meg az $l$ hosszú szakasz önindukciós együtthatóját, ésszerű közelítésekkel!",
+  "steps": [
+   {
+    "id": "fluxus",
+    "prompt": "Mekkora egy vezeték hozzájárulása a két vezeték közötti $l$ hosszú sáv fluxusához?",
+    "hints": [
+     "$B=\\dfrac{\\mu_0I}{2\\pi r}$, a sávon $R$-től $d-R$-ig integrálunk."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{\\mu_0Il}{2\\pi}\\ln\\dfrac{d-R}{R}$",
+       "correct": true
+      },
+      {
+       "text": "$\\dfrac{\\mu_0Il}{2\\pi}\\cdot\\dfrac{d}{R}$",
+       "why": "Az $1/r$ integrálja logaritmus, nem hányados."
+      },
+      {
+       "text": "$\\dfrac{\\mu_0Il}{8\\pi}$",
+       "why": "Ez a vezeték belső induktivitásához tartozó tag ($\\mu_0l/(8\\pi)$ szorozva $I$-vel)."
+      },
+      {
+       "text": "$\\dfrac{\\mu_0Il}{\\pi}\\ln\\dfrac{d}{R}$",
+       "why": "Ez már a két vezeték együttes hozzájárulása."
+      }
+     ]
+    },
+    "explain": "$\\int_R^{d-R}\\dfrac{\\mu_0I}{2\\pi r}l\\,\\mathrm{d}r=\\dfrac{\\mu_0Il}{2\\pi}\\ln\\dfrac{d-R}{R}$."
+   },
+   {
+    "id": "L",
+    "prompt": "Mekkora az induktivitás?",
+    "hints": [
+     "A két vezeték tere a sávon azonos irányú, a fluxus kétszeres.",
+     "$d\\gg R$, a belső induktivitás elhanyagolható."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L\\approx\\dfrac{\\mu_0l}{\\pi}\\ln\\dfrac dR$",
+       "correct": true
+      },
+      {
+       "text": "$L\\approx\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac dR$",
+       "why": "Ez a hosszegységre eső induktivitás (H/m), a kulcs is így adta meg. Az $l$ hosszú szakaszé ennek $l$-szerese."
+      },
+      {
+       "text": "$L=\\dfrac{\\mu_0l}{2\\pi}\\ln\\dfrac{r_2}{r_1}$",
+       "why": "Ez a koaxiális kábel külső induktivitása."
+      },
+      {
+       "text": "$L\\approx\\dfrac{2\\pi\\varepsilon_0l}{\\ln(d/R)}$",
+       "why": "Ez kapacitás jellegű kifejezés, nem induktivitás."
+      }
+     ]
+    },
+    "explain": "$L\\approx\\dfrac{\\mu_0l}{\\pi}\\ln\\dfrac{d-R}{R}\\approx\\dfrac{\\mu_0l}{\\pi}\\ln\\dfrac dR$. A belső induktivitással együtt $L=\\dfrac{\\mu_0l}{\\pi}\\left(\\ln\\dfrac dR+\\dfrac14\\right)$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh22-a4-szolenoid",
+  "title": "Légmagos szolenoid öninduktivitása",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-induktivitas",
+   "emt-szolenoid-toroid"
+  ],
+  "ev": "2022",
+  "origin": "2022 ZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Becsülje meg egy sűrűn tekercselt, légmagos szolenoid öninduktivitását, ha hossza $40$ cm, sugara $2$ cm, menetszáma $300$!",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlettel becsülünk?",
+    "hints": [
+     "Hosszú szolenoidban $H\\approx NI/l$.",
+     "$\\Psi=N\\mu_0Ha^2\\pi$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L\\approx\\dfrac{\\mu_0N^2a^2\\pi}{l}$",
+       "correct": true
+      },
+      {
+       "text": "$L=\\dfrac{\\mu N^2A}{2\\pi R}$",
+       "why": "Ez a toroid induktivitása, ott a közepes erővonalhossz $2\\pi R$."
+      },
+      {
+       "text": "$L\\approx\\dfrac{\\mu_0Na^2\\pi}{l}$",
+       "why": "A menetszám a teret és a fluxuskapcsolódást is növeli, ezért négyzetesen szerepel."
+      },
+      {
+       "text": "$L=\\dfrac{\\mu l}{8\\pi}$",
+       "why": "Ez egy hengeres vezető belső induktivitása."
+      }
+     ]
+    },
+    "explain": "$\\Psi=N\\Phi=N\\mu_0\\dfrac{NI}{l}a^2\\pi$, $L=\\Psi/I$."
+   },
+   {
+    "id": "L",
+    "prompt": "Mekkora az induktivitás ($L$)?",
+    "hints": [
+     "$N^2=9\\cdot10^4$, $a^2\\pi=4\\pi\\cdot10^{-4}$ m²"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.355,
+     "unit": "mH"
+    },
+    "explain": "**Képlet:** $L=\\dfrac{\\mu_0\\cdot N^2\\cdot\\pi\\cdot r^2}{l}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $N\\mapsto300$, $r\\mapsto0{,}02\\ \\mathrm{m}$, $l\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $L\\approx\\dfrac{4\\pi\\cdot10^{-7}\\cdot9\\cdot10^4\\cdot\\pi\\cdot4\\cdot10^{-4}}{0{,}4}\\approx0{,}355$ mH"
+   }
+  ],
+  "summary": "A tekercs hossza a sugár tízszerese, ezért a közelítés elfogadható. A végeken a tér kisebb, a valódi érték néhány százalékkal kisebb.",
+  "jelek": {
+   "L": "öninduktivitás",
+   "\\mu_0": "vákuum permeabilitása",
+   "N": "menetszám",
+   "r": "szolenoid sugara",
+   "l": "szolenoid hossza"
+  }
+ },
+ {
+  "id": "emt-zh21-a5-toroid-kolcsonos",
+  "title": "Toroidon két tekercs kölcsönös induktivitása",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kolcsonos-induktivitas",
+   "emt-szolenoid-toroid"
+  ],
+  "ev": "2021",
+  "origin": "2021 ZH, A csoport, 5. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy toroid vasmagra két tekercset csévélünk, menetszámuk $N_1$ és $N_2$, a közepes erővonalhossz $l$, a kör keresztmetszet átmérője $D$, a relatív permeabilitás $\\mu_r$. Számítsa ki a kölcsönös induktivitást, ha a két tekercs külön külön ellentétes irányú teret hoz létre a vasmagban!",
+  "steps": [
+   {
+    "id": "M",
+    "prompt": "Mekkora $M$?",
+    "hints": [
+     "Az 1. tekercs tere $H=N_1I_1/l$.",
+     "$\\Phi=\\mu_0\\mu_rH\\dfrac{D^2\\pi}{4}$, ezt a 2. tekercs $N_2$-szer öleli, ellentétes irányítással."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$M=-\\dfrac{\\mu_0\\mu_rN_1N_2D^2\\pi}{4l}$",
+       "correct": true
+      },
+      {
+       "text": "$M=\\dfrac{\\mu_0\\mu_rN_1N_2D^2\\pi}{4l}$",
+       "why": "Ez azonos irányú terek esetén igaz, itt a feladat ellentétes irányt mond."
+      },
+      {
+       "text": "$M=-\\dfrac{\\mu_0\\mu_rN_1N_2D^2\\pi}{l}$",
+       "why": "A kör keresztmetszet területe $D^2\\pi/4$, nem $D^2\\pi$."
+      },
+      {
+       "text": "$L=\\dfrac{\\mu_0\\mu_rN_1^2D^2\\pi}{4l}$",
+       "why": "Ez az 1. tekercs öninduktivitása."
+      }
+     ]
+    },
+    "explain": "$M=\\dfrac{\\Psi_2}{I_1}=-\\dfrac{N_2\\mu_0\\mu_rN_1D^2\\pi}{4l}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh22-a3-lorentz",
+  "title": "Mozgó ponttöltésre ható erő",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-lorentz-ero",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022 ZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Mekkora erő hat arra a $Q=5$ nC ponttöltésre, amelynek sebessége $\\mathbf{v}=4\\mathbf{e}_x+3\\mathbf{e}_y$ m/s, és olyan homogén térben mozog, ahol $\\mathbf{B}=12\\,\\mathbf{e}_z$ mT?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlettel számolunk?",
+    "hints": [
+     "Mágneses térben mozgó töltésre a Lorentz-erő hat."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{F}=Q\\,\\mathbf{v}\\times\\mathbf{B}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{F}=Q\\mathbf{E}$",
+       "why": "Ez az elektromos tér ereje, itt nincs elektromos tér."
+      },
+      {
+       "text": "$F=BIl$",
+       "why": "Ez áramvezető szakaszra ható erő."
+      },
+      {
+       "text": "$\\mathbf{F}=Q\\,\\mathbf{B}\\cdot\\mathbf{v}$",
+       "why": "Skaláris szorzat nem adhat erővektort, vektoriális szorzat kell."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{F}=Q\\,\\mathbf{v}\\times\\mathbf{B}$, és mivel $\\mathbf{v}\\perp\\mathbf{B}$, $F=QvB$."
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő nagysága ($F$)?",
+    "hints": [
+     "$|\\mathbf{v}|=5$ m/s",
+     "$F=QvB=5\\cdot10^{-9}\\cdot5\\cdot0{,}012$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 300,
+     "unit": "pN"
+    },
+    "explain": "**Képlet:** $F=Q\\cdot v\\cdot B$\n\n**Behelyettesítés:** $Q\\mapsto5\\ \\mathrm{nAs}$, $v\\mapsto5\\ \\mathrm{m/s}$, $B\\mapsto12\\ \\mathrm{mVs/m^2}$\n\n**Számolva:** $F=5\\cdot10^{-9}\\cdot5\\cdot0{,}012=3\\cdot10^{-10}$ N $=300$ pN\n\n$|\\mathbf v|=\\sqrt{4^2+3^2}=5$ m/s, és $\\mathbf v\\perp\\mathbf B$, ezért $|\\mathbf v\\times\\mathbf B|=vB$."
+   }
+  ],
+  "jelek": {
+   "F": "Lorentz-erő nagysága",
+   "Q": "ponttöltés",
+   "v": "sebesség nagysága",
+   "B": "mágneses indukció"
+  }
+ },
+ {
+  "id": "emt-zh17op-a4-eromentes",
+  "title": "Erőmentes mozgás elektromos és mágneses térben (A csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-lorentz-ero",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Szabad térben $Q$ töltésű tömegpont halad $\\mathbf{v}=v_x\\mathbf{e}_x$ sebességgel. A homogén mágneses indukció $\\mathbf{B}=B_y\\mathbf{e}_y$. Adja meg az elektromos térerősség vektorát, ha a tömegpontra ható erők eredője nulla!",
+  "steps": [
+   {
+    "id": "E",
+    "prompt": "Mi az $\\mathbf{E}$ vektor?",
+    "hints": [
+     "$\\mathbf{F}=Q(\\mathbf{E}+\\mathbf{v}\\times\\mathbf{B})=\\mathbf{0}$",
+     "$\\mathbf{e}_x\\times\\mathbf{e}_y=\\mathbf{e}_z$, $\\mathbf{e}_z\\times\\mathbf{e}_y=-\\mathbf{e}_x$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-v_xB_y\\mathbf{e}_z$",
+       "correct": true
+      },
+      {
+       "text": "$v_xB_y\\mathbf{e}_z$",
+       "why": "Ez $\\mathbf{v}\\times\\mathbf{B}$ maga, az elektromos térnek ezt kell kioltania, tehát ellentétes előjelű."
+      },
+      {
+       "text": "$-v_xB_y\\mathbf{e}_x$",
+       "why": "A vektoriális szorzat merőleges $\\mathbf{v}$-re és $\\mathbf{B}$-re is, tehát $z$ irányú."
+      },
+      {
+       "text": "$\\mathbf{0}$",
+       "why": "Elektromos tér nélkül a Lorentz-erő nem nulla, mert $\\mathbf{v}\\perp\\mathbf{B}$."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}=-\\mathbf{v}\\times\\mathbf{B}$, így $\\mathbf{E}=-v_xB_y\\mathbf{e}_z$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17op-b4-eromentes",
+  "title": "Erőmentes mozgás elektromos és mágneses térben (B csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-lorentz-ero",
+   "emt-magneses-alapegyenletek"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, B csoport, 4. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Szabad térben $Q$ töltésű tömegpont halad $\\mathbf{v}=v_z\\mathbf{e}_z$ sebességgel. A homogén mágneses indukció $\\mathbf{B}=B_y\\mathbf{e}_y$. Adja meg az elektromos térerősség vektorát, ha a tömegpontra ható erők eredője nulla!",
+  "steps": [
+   {
+    "id": "E",
+    "prompt": "Mi az $\\mathbf{E}$ vektor?",
+    "hints": [
+     "$\\mathbf{F}=Q(\\mathbf{E}+\\mathbf{v}\\times\\mathbf{B})=\\mathbf{0}$",
+     "$\\mathbf{e}_x\\times\\mathbf{e}_y=\\mathbf{e}_z$, $\\mathbf{e}_z\\times\\mathbf{e}_y=-\\mathbf{e}_x$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$v_zB_y\\mathbf{e}_x$",
+       "correct": true
+      },
+      {
+       "text": "$-v_zB_y\\mathbf{e}_x$",
+       "why": "Ez $\\mathbf{v}\\times\\mathbf{B}$ maga, az elektromos térnek ezt kell kioltania."
+      },
+      {
+       "text": "$-v_zB_y\\mathbf{e}_z$",
+       "why": "A vektoriális szorzat merőleges $\\mathbf{v}$-re, tehát nem lehet $z$ irányú."
+      },
+      {
+       "text": "$\\mathbf{0}$",
+       "why": "Elektromos tér nélkül a Lorentz-erő nem nulla, mert $\\mathbf{v}\\perp\\mathbf{B}$."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}=-\\mathbf{v}\\times\\mathbf{B}$, így $\\mathbf{E}=v_zB_y\\mathbf{e}_x$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17op-a3-magnesezettseg",
+  "title": "Indukció a térerősségből és a mágnesezettségből",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-magneses-alapegyenletek",
+   "emt-gerjesztesi-torveny"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Mágneses anyag egy pontjában a mágneses térerősség abszolút értéke $H$, a mágnesezettség abszolút értéke $M$. Fejezze ki az indukcióvektor abszolút értékét!",
+  "steps": [
+   {
+    "id": "B",
+    "prompt": "Mi a válasz?",
+    "hints": [
+     "$\\mathbf{B}=\\mu_0(\\mathbf{H}+\\mathbf{M})$ vektoriális összeg."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem lehetséges, kevés az adat",
+       "correct": true,
+       "why": "Az irányok nélkül a vektoriális összeg nagysága nem számolható."
+      },
+      {
+       "text": "$B=\\mu_0(H+M)$",
+       "why": "Ez csak akkor igaz, ha $\\mathbf{M}$ és $\\mathbf{H}$ azonos irányú, ezt a feladat nem mondja."
+      },
+      {
+       "text": "$B=\\mu_0\\mu_rH$",
+       "why": "Ez lineáris anyagra igaz, de $\\mu_r$ nincs megadva."
+      },
+      {
+       "text": "$B=\\mu_0\\sqrt{H^2+M^2}$",
+       "why": "Ez csak egymásra merőleges vektorokra igaz."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{B}=\\mu_0(\\mathbf{H}+\\mathbf{M})$ vektoriális összeg, a nagyságokból irányok nélkül nem számolható. Lineáris, izotrop anyagban $\\mathbf{M}\\parallel\\mathbf{H}$, de az előjel még így sem dönthető el."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh22-a5-biot-savart-felirasa",
+  "title": "A Biot-Savart-törvény felírása",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-biot-savart",
+   "emt-gerjesztesi-torveny"
+  ],
+  "ev": "2022",
+  "origin": "2022 ZH, A csoport, 5. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Írja fel a Biot-Savart-törvényt, és nevezze meg a jelöléseket!",
+  "steps": [
+   {
+    "id": "alak",
+    "prompt": "Melyik a Biot-Savart-törvény?",
+    "hints": [
+     "A vezető ívelemének és a vezetőtől a megfigyelési pontba mutató vektornak a vektoriális szorzata szerepel benne."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf{H}(\\mathbf{r})=\\dfrac{I}{4\\pi}\\oint_l\\dfrac{\\mathrm{d}\\mathbf{l}'\\times(\\mathbf{r}-\\mathbf{r}')}{|\\mathbf{r}-\\mathbf{r}'|^3}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf{A}(\\mathbf{r})=\\dfrac{\\mu}{4\\pi}\\int_V\\dfrac{\\mathbf{J}(\\mathbf{r}')\\,\\mathrm{d}V'}{|\\mathbf{r}-\\mathbf{r}'|}$",
+       "why": "Ez a vektorpotenciál integrálja."
+      },
+      {
+       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\int_A\\mathbf{J}\\,\\mathrm{d}\\mathbf{A}$",
+       "why": "Ez a gerjesztési törvény, szimmetrikus elrendezésekre."
+      },
+      {
+       "text": "$\\mathbf{H}(\\mathbf{r})=\\dfrac{I}{4\\pi}\\oint_l\\dfrac{\\mathrm{d}\\mathbf{l}'\\times(\\mathbf{r}-\\mathbf{r}')}{|\\mathbf{r}-\\mathbf{r}'|^2}$",
+       "why": "Ez nem a törvény: a nevezőben a harmadik hatvány kell, mert a számlálóban a nem egységnyi $\\mathbf{r}-\\mathbf{r}'$ vektor áll."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{H}(\\mathbf{r})=\\dfrac{I}{4\\pi}\\oint_l\\dfrac{\\mathrm{d}\\mathbf{l}'\\times(\\mathbf{r}-\\mathbf{r}')}{|\\mathbf{r}-\\mathbf{r}'|^3}$"
+   },
+   {
+    "id": "jelolesek",
+    "prompt": "Mit jelölnek a betűk? Mondd el, aztán nézd meg.",
+    "hints": [
+     "Van egy futó pont a vezetőn és egy megfigyelési pont."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$I$ a vezető árama, $\\mathrm{d}\\mathbf{l}'$ a vezető áramirányú ívelemvektora az $\\mathbf{r}'$ helyen (az integrálás futó pontja), $\\mathbf{r}$ a megfigyelési pont helyvektora. Az ábrán a görbe vezető, rajta $\\mathrm{d}\\mathbf{l}'$, és az $\\mathbf{r}-\\mathbf{r}'$ vektor a vezetőtől a $P$ pontba mutat."
+    },
+    "explain": "A ZH-ban egy ábra is kellett a jelölésekkel."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17-b2-indukalt-fesz",
+  "title": "Indukált feszültség homogén, lineárisan változó térben (B csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-indukcio",
+   "emt-magneses-fluxus"
+  ],
+  "ev": "2017",
+  "origin": "2017 ZH, B csoport, 2. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "A mágneses indukció a térben homogén, időfüggvénye a $[-3, 3]$ s intervallumban $\\mathbf{B}(t)=\\mathbf{e}_x(1{,}2+0{,}5t)$ T ($t$ másodpercben). Mekkora $\\left|\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}\\right|$ a $t=1$ s pillanatban, ha $L$ egy, az $yz$ síkban fekvő $2$ cm sugarú kör?",
+  "steps": [
+   {
+    "id": "torveny",
+    "prompt": "Melyik törvényt használjuk?",
+    "hints": [
+     "A zárt görbe menti térerősség integrálja a fluxus változásából jön."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}=-\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_S\\mathbf{B}\\,\\mathrm{d}\\mathbf{A}$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}=0$",
+       "why": "Ez csak időben állandó (stacionárius) térben igaz."
+      },
+      {
+       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\Theta$",
+       "why": "Ez a gerjesztési törvény, a mágneses tér körintegrálja."
+      },
+      {
+       "text": "$\\oint_A\\mathbf{B}\\,\\mathrm{d}\\mathbf{A}=0$",
+       "why": "Ez a fluxusmegmaradás zárt felületre."
+      }
+     ]
+    },
+    "explain": "Faraday-féle indukciótörvény."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora az integrál abszolút értéke ($U$)?",
+    "hints": [
+     "A kör normálisa a $\\mathbf{B}$ irányába esik, $\\Phi=B\\cdot r^2\\pi$.",
+     "$\\mathrm{d}B/\\mathrm{d}t=0{,}5$ T/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 628,
+     "unit": "µV"
+    },
+    "explain": "**Képlet:** $U=\\dot B\\cdot r^2\\cdot\\pi$\n\n**Behelyettesítés:** $\\dot B\\mapsto0{,}5\\ \\mathrm{T/s}$, $r\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $U=0{,}5\\cdot0{,}02^2\\pi\\approx628\\ \\mu$V\n\n$U=\\left|\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}\\right|$, ahol $\\Phi=B\\cdot r^2\\pi$. Nem függ az időponttól, mert $B$ lineárisan változik."
+   }
+  ],
+  "jelek": {
+   "U": "indukált feszültség",
+   "\\dot B": "indukció változási sebessége",
+   "r": "kör sugara"
+  }
+ },
+ {
+  "id": "emt-zh17-a2-indukalt-fesz",
+  "title": "Indukált feszültség homogén, lineárisan változó térben (A csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-indukcio",
+   "emt-magneses-fluxus"
+  ],
+  "ev": "2017",
+  "origin": "2017 ZH, A csoport, 2. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "A mágneses indukció a térben homogén, időfüggvénye a $[-3, 3]$ s intervallumban $\\mathbf{B}(t)=\\mathbf{e}_z(0{,}5+0{,}5t)$ T ($t$ másodpercben). Mekkora $\\left|\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}\\right|$ a $t=1$ s pillanatban, ha $L$ egy, az $xy$ síkban fekvő $1$ cm sugarú kör?",
+  "steps": [
+   {
+    "id": "torveny",
+    "prompt": "Melyik törvényt használjuk?",
+    "hints": [
+     "A zárt görbe menti térerősség integrálja a fluxus változásából jön."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}=-\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\int_S\\mathbf{B}\\,\\mathrm{d}\\mathbf{A}$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_L\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}=0$",
+       "why": "Ez csak időben állandó (stacionárius) térben igaz."
+      },
+      {
+       "text": "$\\oint_L\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\Theta$",
+       "why": "Ez a gerjesztési törvény, a mágneses tér körintegrálja."
+      },
+      {
+       "text": "$\\oint_A\\mathbf{B}\\,\\mathrm{d}\\mathbf{A}=0$",
+       "why": "Ez a fluxusmegmaradás zárt felületre."
+      }
+     ]
+    },
+    "explain": "Faraday-féle indukciótörvény."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora az integrál abszolút értéke ($U$)?",
+    "hints": [
+     "A kör normálisa a $\\mathbf{B}$ irányába esik, $\\Phi=B\\cdot r^2\\pi$.",
+     "$\\mathrm{d}B/\\mathrm{d}t=0{,}5$ T/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 157,
+     "unit": "µV"
+    },
+    "explain": "**Képlet:** $U=\\dot B\\cdot r^2\\cdot\\pi$\n\n**Behelyettesítés:** $\\dot B\\mapsto0{,}5\\ \\mathrm{T/s}$, $r\\mapsto0{,}01\\ \\mathrm{m}$\n\n**Számolva:** $U=0{,}5\\cdot0{,}01^2\\pi\\approx157\\ \\mu$V\n\n$U=\\left|\\dfrac{\\mathrm{d}\\Phi}{\\mathrm{d}t}\\right|$, ahol $\\Phi=B\\cdot r^2\\pi$. Nem függ az időponttól, mert $B$ lineárisan változik."
+   }
+  ],
+  "jelek": {
+   "U": "indukált feszültség",
+   "\\dot B": "indukció változási sebessége",
+   "r": "kör sugara"
+  }
+ },
+ {
+  "id": "emt-zh23-a3-villam",
+  "title": "Villámáram által indukált feszültség (2023)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-indukcio",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "ev": "2023",
+  "origin": "2023 ZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy villámáram-levezető és egy vezető hurok kölcsönös induktivitása $L_{12}=25$ nH. A villámáram lineáris felfutású, $1\\ \\mu$s alatt 0-ról $10^5$ A-re emelkedik. Mekkora feszültség indukálódik eközben a hurokban?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlet adja az indukált feszültséget?",
+    "hints": [
+     "Csatolt körök: a 2. körben az 1. kör áramváltozása indukál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|u_i|=L_{12}\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$u=L_{12}i$",
+       "why": "Ez a fluxus ($\\Psi=L_{12}i$), nem feszültség."
+      },
+      {
+       "text": "$u=\\tfrac12L_{12}i^2$",
+       "why": "Ez energia jellegű kifejezés."
+      },
+      {
+       "text": "$u=Ri$",
+       "why": "Ez az Ohm-törvény, a hurok ellenállása nincs megadva."
+      }
+     ]
+    },
+    "explain": "$u_2=-L_{12}\\dfrac{\\mathrm{d}i_1}{\\mathrm{d}t}$, nagysága $L_{12}\\,\\mathrm{d}i/\\mathrm{d}t$."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora a feszültség nagysága ($U_i$)?",
+    "hints": [
+     "$\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}=\\dfrac{10^5}{10^{-6}}=10^{11}$ A/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.5,
+     "unit": "kV"
+    },
+    "explain": "**Képlet:** $U_i=L_{12}\\cdot\\dfrac{\\Delta I}{\\Delta t}$\n\n**Behelyettesítés:** $L_{12}\\mapsto25\\ \\mathrm{nH}$, $\\Delta I\\mapsto10^{5}\\ \\mathrm{A}$, $\\Delta t\\mapsto1\\ \\mathrm{\\mu s}$\n\n**Számolva:** $|U_i|=25\\cdot10^{-9}\\cdot10^{11}=2{,}5$ kV\n\nAz áram meredeksége $10^{11}$ A/s."
+   }
+  ],
+  "jelek": {
+   "U_i": "indukált feszültség",
+   "L_{12}": "kölcsönös induktivitás",
+   "\\Delta I": "áram változása",
+   "\\Delta t": "felfutási idő"
+  }
+ },
+ {
+  "id": "emt-zh21p-villam",
+  "title": "Villámáram által indukált feszültség (2021)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-indukcio",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "ev": "2021",
+  "origin": "2021 pótZH (változat) (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy villámáram-levezető és egy vezető hurok kölcsönös induktivitása $L_{12}=5$ mH. A villámáram lineáris felfutású, $1\\ \\mu$s alatt 0-ról $10^5$ A-re emelkedik. Mekkora feszültség indukálódik eközben a hurokban?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlet adja az indukált feszültséget?",
+    "hints": [
+     "Csatolt körök: a 2. körben az 1. kör áramváltozása indukál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|u_i|=L_{12}\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$u=L_{12}i$",
+       "why": "Ez a fluxus ($\\Psi=L_{12}i$), nem feszültség."
+      },
+      {
+       "text": "$u=\\tfrac12L_{12}i^2$",
+       "why": "Ez energia jellegű kifejezés."
+      },
+      {
+       "text": "$u=Ri$",
+       "why": "Ez az Ohm-törvény, a hurok ellenállása nincs megadva."
+      }
+     ]
+    },
+    "explain": "$u_2=-L_{12}\\dfrac{\\mathrm{d}i_1}{\\mathrm{d}t}$, nagysága $L_{12}\\,\\mathrm{d}i/\\mathrm{d}t$."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora a feszültség nagysága ($U_i$)?",
+    "hints": [
+     "$\\dfrac{\\mathrm{d}i}{\\mathrm{d}t}=\\dfrac{10^5}{10^{-6}}=10^{11}$ A/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": "GV"
+    },
+    "explain": "**Képlet:** $U_i=L_{12}\\cdot\\dfrac{\\Delta I}{\\Delta t}$\n\n**Behelyettesítés:** $L_{12}\\mapsto5\\ \\mathrm{mH}$, $\\Delta I\\mapsto10^{5}\\ \\mathrm{A}$, $\\Delta t\\mapsto1\\ \\mathrm{\\mu s}$\n\n**Számolva:** $|U_i|=5\\cdot10^{-3}\\cdot10^{11}=0{,}5$ GV\n\nAz áram meredeksége $10^{11}$ A/s."
+   }
+  ],
+  "summary": "Ez a valóságban irreálisan nagy érték, de a számolás ugyanaz. A kulcs a negatív előjelet is elfogadja.",
+  "jelek": {
+   "U_i": "indukált feszültség",
+   "L_{12}": "kölcsönös induktivitás",
+   "\\Delta I": "áram változása",
+   "\\Delta t": "felfutási idő"
+  }
+ },
+ {
+  "id": "emt-zh23-a4-csatolt-energia",
+  "title": "Csatolt tekercsek energiájának növekedése",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia-magneses",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "ev": "2023",
+  "origin": "2023 ZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Két csatolt tekercs öninduktivitása $L_1=L_2=50$ mH, kölcsönös induktivitásuk $M=12$ mH. Kezdetben $I_1=I_2=2$ A. Mennyivel nő a tárolt mágneses energia, ha az egyik tekercs áramát $3$ A-re növeljük? (A csatolás pozitív.)",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik az energia képlete?",
+    "hints": [
+     "Két öninduktivitás tag és egy kölcsönös tag."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+MI_1I_2$",
+       "correct": true
+      },
+      {
+       "text": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2$",
+       "why": "Ez csatolás nélküli tekercsekre igaz."
+      },
+      {
+       "text": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+\\tfrac12MI_1I_2$",
+       "why": "A kölcsönös tag együtthatója 1, nem 1/2."
+      },
+      {
+       "text": "$W=\\tfrac12(L_1+L_2+2M)I^2$",
+       "why": "Ez soros kapcsolásnál, közös áramnál igaz, itt a két áram különböző."
+      }
+     ]
+    },
+    "explain": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+MI_1I_2$."
+   },
+   {
+    "id": "W0",
+    "prompt": "Mekkora a kezdeti energia ($W_0$)?",
+    "hints": [
+     "$I_1=I_2=2$ A"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.248,
+     "unit": "J"
+    },
+    "explain": "**Képlet:** $W_0=\\dfrac{1}{2}L_1\\cdot I_1^2+\\dfrac{1}{2}L_2\\cdot I_2^2+M\\cdot I_1\\cdot I_2$\n\n**Behelyettesítés:** $L_1\\mapsto50\\ \\mathrm{mH}$, $I_1\\mapsto2\\ \\mathrm{A}$, $L_2\\mapsto50\\ \\mathrm{mH}$, $I_2\\mapsto2\\ \\mathrm{A}$, $M\\mapsto12\\ \\mathrm{mH}$\n\n**Számolva:** $W_0=0{,}1+0{,}1+0{,}048=0{,}248$ J"
+   },
+   {
+    "id": "dW",
+    "prompt": "Mennyivel nő az energia ($\\Delta W$)? Az áram növelése után ($I_1=3\\ \\mathrm{A}$, $I_2=2\\ \\mathrm{A}$) a tárolt energia $W_1=0{,}225+0{,}1+0{,}072=0{,}397\\ \\mathrm{J}$.",
+    "hints": [
+     "Utána $I_1=3$ A, $I_2=2$ A."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 149,
+     "unit": "mJ"
+    },
+    "explain": "**Képlet:** $\\Delta W=W_1-W_0$\n\n**Behelyettesítés:** $W_1\\mapsto0{,}397\\ \\mathrm{J}$, $W_0\\mapsto0{,}248\\ \\mathrm{J}$\n\n**Számolva:** $\\Delta W=0{,}397-0{,}248\\approx149$ mJ\n\nAz új energia $I_1=3$ A mellett $W_1=0{,}225+0{,}1+0{,}072=0{,}397$ J."
+   }
+  ],
+  "jelek": {
+   "W_0": "kezdeti energia",
+   "W_1": "új energia",
+   "\\Delta W": "energia növekedése",
+   "L_1": "első tekercs öninduktivitása",
+   "L_2": "második tekercs öninduktivitása",
+   "M": "kölcsönös induktivitás",
+   "I_1": "első tekercs árama",
+   "I_2": "második tekercs árama"
+  }
+ },
+ {
+  "id": "emt-zh22p-a5-hoenergia",
+  "title": "Rövidre zárt csatolt tekercsekben keletkező hő",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia-magneses",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "ev": "2022",
+  "origin": "2022 pótZH, A csoport, 5. kispélda (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Csatolt tekercspár együtthatói $L_1$, $L_2$ és $M$. A tekercsekben $I_1$ és $I_2$ állandósult áramot hozunk létre, majd $t=0$-kor a gerjesztést leválasztva a kapcsokat rövidre zárjuk. Mekkora hőenergia keletkezik a $0<t<\\infty$ időtartam alatt, ha az egyenáramú ellenállások $R_1$ és $R_2$?",
+  "steps": [
+   {
+    "id": "W",
+    "prompt": "Mekkora a hőenergia?",
+    "hints": [
+     "A végén az áramok nullára csökkennek.",
+     "Az ellenállások csak azt befolyásolják, milyen gyorsan."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+MI_1I_2$",
+       "correct": true
+      },
+      {
+       "text": "$W=R_1I_1^2+R_2I_2^2$",
+       "why": "Ez a pillanatnyi teljesítmény $t=0$-kor, nem a teljes energia."
+      },
+      {
+       "text": "$W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2$",
+       "why": "Kimaradt a kölcsönös energia tag."
+      },
+      {
+       "text": "$W=\\dfrac{L_1}{R_1}I_1^2+\\dfrac{L_2}{R_2}I_2^2$",
+       "why": "Az időállandó nem befolyásolja a teljes hőt."
+      }
+     ]
+    },
+    "explain": "A teljes tárolt mágneses energia hővé alakul: $W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+MI_1I_2$."
+   }
+  ]
+ },
+ {
+  "id": "emt-40-4-keret-fluxus",
+  "title": "Négyzetes keret fluxusa egyenes vezető mellett",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-magneses-fluxus",
+   "emt-gerjesztesi-torveny"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 4. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Négyzet alakú, $1$ m oldalú vezető keret egy hosszú, egyenes, $I=300$ A áramú vezetővel közös síkban van. A keret vezetővel párhuzamos oldalai $1$ m és $2$ m távolságra vannak a vezetőtől. Mekkora a keret fluxusa?",
+  "steps": [
+   {
+    "id": "integral",
+    "prompt": "Hogyan számoljuk a fluxust?",
+    "hints": [
+     "$B(r)=\\dfrac{\\mu_0I}{2\\pi r}$, merőleges a keret síkjára.",
+     "A felületelem $b\\,\\mathrm{d}r$ csík, ezen $B$ állandó."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Phi=\\dfrac{\\mu_0Ib}{2\\pi}\\ln\\dfrac{r_2}{r_1}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Phi=\\dfrac{\\mu_0I}{2\\pi r_1}\\cdot b(r_2-r_1)$",
+       "why": "A tér nem homogén a kereten, $B$ a távolsággal csökken, integrálni kell."
+      },
+      {
+       "text": "$\\Phi=\\dfrac{\\mu_0Ib}{\\pi}\\ln\\dfrac{d}{R}$",
+       "why": "Ez a kettősvezeték két vezetője közötti fluxus."
+      },
+      {
+       "text": "$\\Phi=\\mu_0\\dfrac{NI}{l}A$",
+       "why": "Ez a szolenoid belsejének fluxusa."
+      }
+     ]
+    },
+    "explain": "$\\Phi=\\int_{r_1}^{r_2}\\dfrac{\\mu_0I}{2\\pi r}b\\,\\mathrm{d}r=\\dfrac{\\mu_0Ib}{2\\pi}\\ln\\dfrac{r_2}{r_1}$."
+   },
+   {
+    "id": "Phi",
+    "prompt": "Mekkora a fluxus ($\\Phi$)?",
+    "hints": [
+     "$\\dfrac{\\mu_0}{2\\pi}=2\\cdot10^{-7}$",
+     "$\\ln2\\approx0{,}693$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.16e-05,
+     "unit": "Wb"
+    },
+    "explain": "**Képlet:** $\\Phi=\\dfrac{\\mu_0\\cdot I\\cdot a}{2\\pi}\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $I\\mapsto300\\ \\mathrm{A}$, $a\\mapsto1\\ \\mathrm{m}$, $r_2\\mapsto2\\ \\mathrm{m}$, $r_1\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\Phi=2\\cdot10^{-7}\\cdot300\\cdot1\\cdot\\ln2\\approx4{,}16\\cdot10^{-5}$ Wb"
+   }
+  ],
+  "summary": "A forrás „Gauss-féle gerjesztési törvényt” ír. A gerjesztési törvény Ampère nevéhez fűződik, a Gauss-tétel a fluxusra vonatkozik.",
+  "jelek": {
+   "\\Phi": "keret fluxusa",
+   "\\mu_0": "vákuum permeabilitása",
+   "I": "vezető árama",
+   "a": "keret oldalhossza",
+   "r_1": "közelebbi oldal távolsága",
+   "r_2": "távolabbi oldal távolsága"
+  }
+ },
+ {
+  "id": "emt-40-34-ferde-negyzet-fluxus",
+  "title": "Ferdén álló négyzet fluxusa vonaláram mellett",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-magneses-fluxus",
+   "emt-vektorpotencial"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 34. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy $I=300$ A vonaláram közelében egy $1$ m oldalú négyzet alakú felület ferdén áll, a vezetővel párhuzamos két éle $\\sqrt2$ m és $\\sqrt5$ m távolságra van a vezetőtől. Mekkora a fluxusa?",
+  "steps": [
+   {
+    "id": "elv",
+    "prompt": "Miért forgathatjuk el a felületet?",
+    "hints": [
+     "$\\Phi=l\\,[A_z(r_1)-A_z(r_2)]$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A fluxus csak a két, árammal párhuzamos él távolságától függ",
+       "correct": true,
+       "why": "A vektorpotenciál csak $r$-től függ."
+      },
+      {
+       "text": "Mert a tér homogén",
+       "why": "Egyenes vezető tere $1/r$ szerint csökken, nem homogén."
+      },
+      {
+       "text": "Mert a fluxus mindig a felület területével arányos",
+       "why": "Csak homogén térben igaz."
+      },
+      {
+       "text": "Mert $\\operatorname{div}\\mathbf{B}=0$ miatt minden felület fluxusa nulla",
+       "why": "Ez csak zárt felületre igaz."
+      }
+     ]
+    },
+    "explain": "$\\Phi=\\oint\\mathbf{A}\\,\\mathrm{d}\\mathbf{l}$, és $A_z$ csak $r$-től függ, ezért a felület sugárirányúra forgatható."
+   },
+   {
+    "id": "Phi",
+    "prompt": "Mekkora a fluxus ($\\Phi$)? A két párhuzamos él távolsága $r_1=\\sqrt2\\ \\mathrm{m}\\approx1{,}414\\ \\mathrm{m}$ és $r_2=\\sqrt5\\ \\mathrm{m}\\approx2{,}236\\ \\mathrm{m}$, a négyzet oldala $a=1\\ \\mathrm{m}$.",
+    "hints": [
+     "$\\Phi=\\dfrac{\\mu_0I\\cdot1}{2\\pi}\\ln\\dfrac{\\sqrt5}{\\sqrt2}$",
+     "$\\ln\\sqrt{2{,}5}\\approx0{,}458$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.75e-05,
+     "unit": "Wb"
+    },
+    "explain": "**Képlet:** $\\Phi=\\dfrac{\\mu_0\\cdot I\\cdot a}{2\\pi}\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $I\\mapsto300\\ \\mathrm{A}$, $a\\mapsto1\\ \\mathrm{m}$, $r_2\\mapsto2{,}236\\ \\mathrm{m}$, $r_1\\mapsto1{,}414\\ \\mathrm{m}$\n\n**Számolva:** $\\Phi=6\\cdot10^{-5}\\cdot\\ln\\dfrac{\\sqrt5}{\\sqrt2}=6\\cdot10^{-5}\\cdot0{,}458\\approx2{,}75\\cdot10^{-5}$ Wb\n\nA fluxus csak a két párhuzamos él távolságától függ, a ferde állás nem számít, mert a mágneses tér körökön fut."
+   }
+  ],
+  "jelek": {
+   "\\Phi": "négyzet fluxusa",
+   "\\mu_0": "vákuum permeabilitása",
+   "I": "vonaláram",
+   "a": "négyzet oldalhossza",
+   "r_1": "közelebbi él távolsága",
+   "r_2": "távolabbi él távolsága"
+  }
+ },
+ {
+  "id": "emt-40-7-vasmag-indukcio",
+  "title": "Indukció egy négyszög alakú vasmagban",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-szolenoid-toroid"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 7. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Négyszög alakú, állandó keresztmetszetű vasmag középvonala $4\\cdot8$ cm hosszú, rajta $N=5$ menetes tekercs, $I=5$ A. A vas relatív permeabilitása $\\mu_r=2000$. Mekkora az indukció a vasban?",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "Mekkora a térerősség a vasban ($H$)? A középvonal hossza $l=4\\cdot8\\ \\mathrm{cm}=0{,}32\\ \\mathrm{m}$.",
+    "hints": [
+     "Gerjesztési törvény a középvonalra: $Hl=NI$.",
+     "$l=0{,}32$ m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 78.1,
+     "unit": "A/m"
+    },
+    "explain": "**Képlet:** $H=\\dfrac{N\\cdot I}{l}$\n\n**Behelyettesítés:** $N\\mapsto5$, $I\\mapsto5\\ \\mathrm{A}$, $l\\mapsto0{,}32\\ \\mathrm{m}$\n\n**Számolva:** $H=\\dfrac{5\\cdot5}{0{,}32}\\approx78{,}1$ A/m"
+   },
+   {
+    "id": "B",
+    "prompt": "Mekkora az indukció ($B$)?",
+    "hints": [
+     "$B=\\mu_0\\mu_rH$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.196,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B=\\mu_0\\cdot{\\mu_r}\\cdot H$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto2000$, $H\\mapsto78{,}1\\ \\mathrm{A/m}$\n\n**Számolva:** $B=4\\pi\\cdot10^{-7}\\cdot2000\\cdot78{,}1\\approx0{,}196$ T"
+   }
+  ],
+  "jelek": {
+   "H": "térerősség a vasban",
+   "B": "indukció a vasban",
+   "N": "menetszám",
+   "I": "tekercs árama",
+   "l": "középvonal hossza",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\mu_r": "relatív permeabilitás"
+  }
+ },
+ {
+  "id": "emt-40-26-korvezeto-aram",
+  "title": "Körvezető középpontjának tere",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-biot-savart",
+   "emt-gerjesztesi-torveny"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 26. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Mekkora $I$ áram hozza létre az $R=5$ cm sugarú körvezető középpontjában a $H=10^3$ A/m térerősséget?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Mi a körvezető középpontjában a tér?",
+    "hints": [
+     "Biot-Savart: minden $\\mathrm{d}l$ darab $R$ távolságban van és merőleges a sugárra."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H=\\dfrac{I}{2R}$",
+       "correct": true
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi R}$",
+       "why": "Ez a hosszú egyenes vezető tere $R$ távolságban, nem a körvezető középpontjáé."
+      },
+      {
+       "text": "$H=\\dfrac{IR^2}{2(R^2+h^2)^{3/2}}$",
+       "why": "Ez a tengelyen $h$ magasságban érvényes, $h=0$-ra visszaadja az $I/(2R)$-t."
+      },
+      {
+       "text": "$H=\\dfrac{NI}{l}$",
+       "why": "Ez a hosszú szolenoid belsejében érvényes."
+      }
+     ]
+    },
+    "explain": "$H=\\dfrac{I}{4\\pi R^2}\\cdot2\\pi R=\\dfrac{I}{2R}$."
+   },
+   {
+    "id": "I",
+    "prompt": "Mekkora az áram ($I$)?",
+    "hints": [
+     "$I=2RH$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100,
+     "unit": "A"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 314,
+       "unit": "A"
+      },
+      "msg": "A forrás is ezt számolja a $H\\cdot2\\pi R=I$ összefüggéssel, de az egyenes vezetőre érvényes, nem a körvezető középpontjára."
+     }
+    ],
+    "explain": "**Képlet:** $I=2R\\cdot H$\n\n**Behelyettesítés:** $R\\mapsto0{,}05\\ \\mathrm{m}$, $H\\mapsto10^{3}\\ \\mathrm{A/m}$\n\n**Számolva:** $I=2\\cdot0{,}05\\cdot10^3=100$ A\n\nA körvezető középpontjában $H=\\dfrac{I}{2R}$, ebből fejeztük ki az áramot."
+   }
+  ],
+  "jelek": {
+   "I": "körvezető árama",
+   "R": "körvezető sugara",
+   "H": "középponti térerősség"
+  }
+ },
+ {
+  "id": "emt-40-27-szolenoid-gerjesztes",
+  "title": "A gerjesztési törvény szolenoidra",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-szolenoid-toroid"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 27. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy $N=50$ menetes szolenoidban $0{,}1$ A áram folyik. Mekkora $\\oint_lH\\,\\mathrm{d}l$ arra a zárt görbére, amely a tekercs tengelye mentén megy át a belsején, és kívül záródik?",
+  "steps": [
+   {
+    "id": "theta",
+    "prompt": "Mekkora a vonalintegrál ($\\Theta$)?",
+    "hints": [
+     "A görbe által kifeszített felületet a vezeték $N$-szer döfi át, mindig azonos irányban.",
+     "$\\oint H\\,\\mathrm{d}l=NI$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5,
+     "unit": "A"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.1,
+       "unit": "A"
+      },
+      "msg": "A görbe nem egyszer, hanem $N$-szer öleli körül az áramot."
+     }
+    ],
+    "explain": "**Képlet:** $\\Theta=N\\cdot I$\n\n**Behelyettesítés:** $N\\mapsto50$, $I\\mapsto0{,}1\\ \\mathrm{A}$\n\n**Számolva:** $\\oint_lH\\,\\mathrm{d}l=NI=50\\cdot0{,}1=5$ A\n\nA görbe mind az 50 menetet egyszer metszi, így a körülfogott áram $NI$."
+   }
+  ],
+  "jelek": {
+   "\\Theta": "körülfogott gerjesztés",
+   "N": "menetszám",
+   "I": "tekercs árama"
+  }
+ },
+ {
+  "id": "emt-40-38-ket-vezeto-indukcio",
+  "title": "Két párhuzamos, azonos irányú áram tere a vezetők között",
+  "unit": "u05-magneses",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-magneses-alapegyenletek"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 38. feladat (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Két végtelen hosszú párhuzamos vezető $d=20$ cm távolságra van, bennük azonos irányban $I_1=10$ A és $I_2=15$ A folyik. Mekkora az indukció a két vezető között, az 1. vezetőtől $5$ cm-re, ha a közegre $\\mu_r=10$?",
+  "steps": [
+   {
+    "id": "irany",
+    "prompt": "Hogyan adódik össze a két tér a vezetők között?",
+    "hints": [
+     "Jobbkéz-szabály mindkét vezetőre."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ellentétes irányúak, kivonódnak",
+       "correct": true
+      },
+      {
+       "text": "Azonos irányúak, összeadódnak",
+       "why": "Ellentétes irányú áramoknál lenne így a vezetők között."
+      },
+      {
+       "text": "Merőlegesek egymásra",
+       "why": "A két vezetőt összekötő egyenesen mindkét tér erre az egyenesre merőleges, tehát párhuzamosak egymással."
+      },
+      {
+       "text": "Csak a közelebbi vezető tere számít",
+       "why": "Mindkét vezető tere hat, a távolabbié kisebb."
+      }
+     ]
+    },
+    "explain": "Azonos irányú áramoknál a két vezető között a terek ellentétesek."
+   },
+   {
+    "id": "B",
+    "prompt": "Mekkora az eredő indukció ($B$)? A pont az 1. vezetőtől $r_1=5\\ \\mathrm{cm}$, a 2. vezetőtől $r_2=20-5=15\\ \\mathrm{cm}$ távolságra van. A két vezető tere külön $B_1=\\dfrac{\\mu_0\\mu_rI_1}{2\\pi r_1}$ és $B_2=\\dfrac{\\mu_0\\mu_rI_2}{2\\pi r_2}$.",
+    "hints": [
+     "$B_1=\\mu_0\\mu_r\\dfrac{I_1}{2\\pi\\cdot0{,}05}$, $B_2=\\mu_0\\mu_r\\dfrac{I_2}{2\\pi\\cdot0{,}15}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0002,
+     "unit": "T"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0006,
+       "unit": "T"
+      },
+      "msg": "A két teret összeadtad, de azonos irányú áramoknál a vezetők között kivonódnak."
+     }
+    ],
+    "explain": "**Képlet:** $B=\\dfrac{\\mu_0\\cdot{\\mu_r}}{2\\pi}\\left(\\dfrac{I_1}{r_1}-\\dfrac{I_2}{r_2}\\right)=B_1-B_2$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto10$, $I_1\\mapsto10\\ \\mathrm{A}$, $r_1\\mapsto0{,}05\\ \\mathrm{m}$, $I_2\\mapsto15\\ \\mathrm{A}$, $r_2\\mapsto0{,}15\\ \\mathrm{m}$, $B_1\\mapsto4\\cdot10^{-4}\\ \\mathrm{T}$, $B_2\\mapsto2\\cdot10^{-4}\\ \\mathrm{T}$\n\n**Számolva:** $B_1=4{,}00\\cdot10^{-4}$ T, $B_2=2{,}00\\cdot10^{-4}$ T, $B=B_1-B_2=2{,}0\\cdot10^{-4}$ T\n\nA vezetők között az azonos irányú áramok tere ellentétes irányú, az eredő a $B_1$ irányába mutat. A 2. vezető a ponttól $r_2=20-5=15$ cm-re van."
+   }
+  ],
+  "jelek": {
+   "B": "eredő indukció",
+   "B_1": "első vezető indukciója",
+   "B_2": "második vezető indukciója",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\mu_r": "relatív permeabilitás",
+   "I_1": "első vezető árama",
+   "I_2": "második vezető árama",
+   "r_1": "távolság az első vezetőtől",
+   "r_2": "távolság a második vezetőtől"
+  }
+ },
+ {
+  "id": "emt-zh17op-a-ii-koncentrikus-hurkok",
+  "title": "Két koncentrikus vezetőhurok (A csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kolcsonos-induktivitas",
+   "emt-biot-savart",
+   "emt-indukcio"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, A csoport, II. példa (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Közös síkban két vékony, koncentrikus körhurok van levegőben, sugaruk $r_1=20$ cm és $r_2=1$ cm. A két hurok áramának referenciairánya felülről nézve ellentétes. a) $H$ a közös középpontban, ha $I_1=20$ mA, $I_2=0$. b) $L_{21}$ (a nagy hurok tere a kis hurokban homogénnek vehető). c) $\\psi_1$, ha $I_1=0$ és $I_2=-1{,}5$ A. d) A zárt 2. hurok áramának amplitúdója, ha $i_1(t)=1\\cos(314t)$ A, $R_2=1{,}4$ m$\\Omega$, $L_2=41{,}8$ pH. e) Hogyan változik $|L_{21}|$, ha a kis hurkot a tengely mentén $h=r_1$ magasra emeljük? f) IMSc: $L_{21}$ ebben a helyzetben.",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "a) Mekkora a térerősség a középpontban ($H$)?",
+    "hints": [
+     "Körvezető középpontja: $H=\\dfrac{I_1}{2r_1}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50,
+     "unit": "mA/m"
+    },
+    "explain": "**Képlet:** $H=\\dfrac{I_1}{2r_1}$\n\n**Behelyettesítés:** $I_1\\mapsto20\\ \\mathrm{mA}$, $r_1\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $H=\\dfrac{0{,}02}{2\\cdot0{,}2}=50$ mA/m"
+   },
+   {
+    "id": "L21",
+    "prompt": "b) Mekkora $L_{21}$, előjellel?",
+    "hints": [
+     "A 2. hurok fluxusa $\\mu_0H\\cdot r_2^2\\pi$.",
+     "A referenciairányok ellentétesek, a fluxus negatív.",
+     "$L_{21}=-\\dfrac{\\mu_0r_2^2\\pi}{2r_1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.987,
+     "unit": "nH"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.987,
+       "unit": "nH"
+      },
+      "msg": "Előjel: a két referenciairány ellentétes, ezért $L_{21}$ negatív."
+     }
+    ],
+    "explain": "**Képlet:** $L_{21}=-\\dfrac{\\mu_0\\cdot\\pi\\cdot r_2^2}{2r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $r_2\\mapsto0{,}01\\ \\mathrm{m}$, $r_1\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $L_{21}\\approx-\\dfrac{4\\pi\\cdot10^{-7}\\cdot10^{-4}\\pi}{2\\cdot0{,}2}\\approx-0{,}987$ nH\n\nA nagy hurok középponti tere $\\mu_0I_1/(2r_1)$, ezt szorozzuk a kis hurok $r_2^2\\pi$ területével. Az ellentétes referenciairány miatt negatív."
+   },
+   {
+    "id": "psi1",
+    "prompt": "c) Mekkora $\\psi_1$?",
+    "hints": [
+     "$L_{12}=L_{21}$, nem kell a kis hurok bonyolult terét kiszámolni.",
+     "$\\psi_1=L_{12}I_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.48,
+     "unit": "nWb",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $\\psi_1=L_{12}\\cdot I_2$\n\n**Behelyettesítés:** $L_{12}\\mapsto-0{,}987\\ \\mathrm{nVs/A}$, $I_2\\mapsto-1{,}5\\ \\mathrm{A}$\n\n**Számolva:** $\\psi_1=(-0{,}987\\ \\mathrm{nH})\\cdot(-1{,}5\\ \\mathrm{A})\\approx1{,}48$ nWb\n\n$L_{12}=L_{21}$, és $1$ nVs/A $=1$ nH."
+   },
+   {
+    "id": "I2",
+    "prompt": "d) Mekkora a 2. hurok áramának amplitúdója ($|I_2|$)?",
+    "hints": [
+     "$j\\omega L_{21}I_1=(R_2+j\\omega L_2)I_2$",
+     "$\\omega L_2\\approx10^{-8}\\ \\Omega$, ez $R_2$ mellett elhanyagolható.",
+     "$|I_2|\\approx\\dfrac{\\omega|L_{21}|}{R_2}|I_1|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.221,
+     "unit": "mA",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $|I_2|=\\dfrac{\\omega\\cdot{|L_{21}|}\\cdot\\hat{I}_1}{R_2}$\n\n**Behelyettesítés:** $\\omega\\mapsto314\\ \\mathrm{1/s}$, $|L_{21}|\\mapsto0{,}987\\ \\mathrm{nH}$, $\\hat{I}_1\\mapsto1\\ \\mathrm{A}$, $R_2\\mapsto1{,}4\\ \\mathrm{m\\Omega}$\n\n**Számolva:** $|I_2|\\approx\\dfrac{314\\cdot0{,}987\\cdot10^{-9}}{1{,}4\\cdot10^{-3}}\\cdot1\\approx0{,}221$ mA\n\n$\\omega L_2\\ll R_2$, ezért a hurok impedanciája gyakorlatilag $R_2$."
+   },
+   {
+    "id": "emel",
+    "prompt": "e) Hogyan változik $|L_{21}|$, ha a kis hurkot felemeljük?",
+    "hints": [
+     "A nagy hurok tere a tengelyen a középponttól távolodva csökken."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csökken",
+       "correct": true
+      },
+      {
+       "text": "Nő",
+       "why": "A tér a tengelyen távolodva gyengül, nem erősödik."
+      },
+      {
+       "text": "Változatlan",
+       "why": "A tengelyen a tér függ a magasságtól: $H=\\dfrac{I_1r_1^2}{2(r_1^2+h^2)^{3/2}}$."
+      }
+     ]
+    },
+    "explain": "A kis hurok fluxusa és $|L_{21}|$ csökken."
+   },
+   {
+    "id": "Lh",
+    "prompt": "f) IMSc: mekkora $L_{21}$, ha $h=r_1$ ($L_{21,h}$)?",
+    "hints": [
+     "$H=\\dfrac{I_1r_1^2}{2(r_1^2+h^2)^{3/2}}$, $h=r_1$ esetén $H=\\dfrac{I_1}{4\\sqrt2\\,r_1}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.35,
+     "unit": "nH",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $L_{21,h}=-\\dfrac{\\mu_0\\cdot\\pi\\cdot r_2^2}{4\\sqrt2\\cdot r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $r_2\\mapsto0{,}01\\ \\mathrm{m}$, $r_1\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $L_{21}\\approx-\\dfrac{\\mu_0r_2^2\\pi}{4\\sqrt2\\,r_1}\\approx-0{,}35$ nH\n\nA tengelyen $h=r_1$ magasan a tér a középponti érték $1/(2\\sqrt2)$-szöröse."
+   }
+  ],
+  "jelek": {
+   "H": "középponti térerősség",
+   "I_1": "nagy hurok árama",
+   "r_1": "nagy hurok sugara",
+   "r_2": "kis hurok sugara",
+   "L_{21}": "kölcsönös induktivitás",
+   "L_{12}": "kölcsönös induktivitás",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\psi_1": "nagy hurok fluxusa",
+   "I_2": "kis hurok árama",
+   "|I_2|": "kis hurok áramamplitúdója",
+   "\\omega": "körfrekvencia",
+   "|L_{21}|": "kölcsönös induktivitás nagysága",
+   "\\hat{I}_1": "nagy hurok áramamplitúdója",
+   "R_2": "kis hurok ellenállása",
+   "L_{21,h}": "kölcsönös induktivitás emelve"
+  }
+ },
+ {
+  "id": "emt-zh17op-b-ii-koncentrikus-hurkok",
+  "title": "Két koncentrikus vezetőhurok (B csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kolcsonos-induktivitas",
+   "emt-biot-savart",
+   "emt-indukcio"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, B csoport, II. példa (változat) (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Közös síkban két vékony, koncentrikus körhurok van levegőben, sugaruk $r_1=25$ cm és $r_2=1$ cm. A két hurok áramának referenciairánya felülről nézve ellentétes. a) $H$ a közös középpontban, ha $I_1=50$ mA, $I_2=0$. b) $L_{21}$ (a nagy hurok tere a kis hurokban homogénnek vehető). c) $\\psi_1$, ha $I_1=0$ és $I_2=-2$ A. d) A zárt 2. hurok áramának amplitúdója, ha $i_1(t)=2{,}5\\cos(314t)$ A, $R_2=5{,}6$ m$\\Omega$, $L_2=50{,}5$ pH. e) Hogyan változik $|L_{21}|$, ha a kis hurkot a tengely mentén $h=r_1$ magasra emeljük? f) IMSc: $L_{21}$ ebben a helyzetben.",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "a) Mekkora a térerősség a középpontban ($H$)?",
+    "hints": [
+     "Körvezető középpontja: $H=\\dfrac{I_1}{2r_1}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100,
+     "unit": "mA/m"
+    },
+    "explain": "**Képlet:** $H=\\dfrac{I_1}{2r_1}$\n\n**Behelyettesítés:** $I_1\\mapsto50\\ \\mathrm{mA}$, $r_1\\mapsto0{,}25\\ \\mathrm{m}$\n\n**Számolva:** $H=\\dfrac{0{,}05}{2\\cdot0{,}25}=100$ mA/m"
+   },
+   {
+    "id": "L21",
+    "prompt": "b) Mekkora $L_{21}$, előjellel?",
+    "hints": [
+     "A 2. hurok fluxusa $\\mu_0H\\cdot r_2^2\\pi$.",
+     "A referenciairányok ellentétesek, a fluxus negatív.",
+     "$L_{21}=-\\dfrac{\\mu_0r_2^2\\pi}{2r_1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.79,
+     "unit": "nH"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.79,
+       "unit": "nH"
+      },
+      "msg": "Előjel: a két referenciairány ellentétes, ezért $L_{21}$ negatív."
+     }
+    ],
+    "explain": "**Képlet:** $L_{21}=-\\dfrac{\\mu_0\\cdot\\pi\\cdot r_2^2}{2r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $r_2\\mapsto0{,}01\\ \\mathrm{m}$, $r_1\\mapsto0{,}25\\ \\mathrm{m}$\n\n**Számolva:** $L_{21}\\approx-\\dfrac{4\\pi\\cdot10^{-7}\\cdot10^{-4}\\pi}{2\\cdot0{,}25}\\approx-0{,}79$ nH\n\nA nagy hurok középponti tere $\\mu_0I_1/(2r_1)$, ezt szorozzuk a kis hurok $r_2^2\\pi$ területével. Az ellentétes referenciairány miatt negatív."
+   },
+   {
+    "id": "psi1",
+    "prompt": "c) Mekkora $\\psi_1$?",
+    "hints": [
+     "$L_{12}=L_{21}$, nem kell a kis hurok bonyolult terét kiszámolni.",
+     "$\\psi_1=L_{12}I_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.6,
+     "unit": "nWb",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $\\psi_1=L_{12}\\cdot I_2$\n\n**Behelyettesítés:** $L_{12}\\mapsto-0{,}79\\ \\mathrm{nVs/A}$, $I_2\\mapsto-2\\ \\mathrm{A}$\n\n**Számolva:** $\\psi_1=(-0{,}79\\ \\mathrm{nH})\\cdot(-2\\ \\mathrm{A})\\approx1{,}6$ nWb\n\n$L_{12}=L_{21}$, és $1$ nVs/A $=1$ nH."
+   },
+   {
+    "id": "I2",
+    "prompt": "d) Mekkora a 2. hurok áramának amplitúdója ($|I_2|$)?",
+    "hints": [
+     "$j\\omega L_{21}I_1=(R_2+j\\omega L_2)I_2$",
+     "$\\omega L_2\\approx10^{-8}\\ \\Omega$, ez $R_2$ mellett elhanyagolható.",
+     "$|I_2|\\approx\\dfrac{\\omega|L_{21}|}{R_2}|I_1|$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.11,
+     "unit": "mA",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $|I_2|=\\dfrac{\\omega\\cdot{|L_{21}|}\\cdot\\hat{I}_1}{R_2}$\n\n**Behelyettesítés:** $\\omega\\mapsto314\\ \\mathrm{1/s}$, $|L_{21}|\\mapsto0{,}79\\ \\mathrm{nH}$, $\\hat{I}_1\\mapsto2{,}5\\ \\mathrm{A}$, $R_2\\mapsto5{,}6\\ \\mathrm{m\\Omega}$\n\n**Számolva:** $|I_2|\\approx\\dfrac{314\\cdot0{,}79\\cdot10^{-9}}{5{,}6\\cdot10^{-3}}\\cdot2{,}5\\approx0{,}11$ mA\n\n$\\omega L_2\\ll R_2$, ezért a hurok impedanciája gyakorlatilag $R_2$."
+   },
+   {
+    "id": "emel",
+    "prompt": "e) Hogyan változik $|L_{21}|$, ha a kis hurkot felemeljük?",
+    "hints": [
+     "A nagy hurok tere a tengelyen a középponttól távolodva csökken."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csökken",
+       "correct": true
+      },
+      {
+       "text": "Nő",
+       "why": "A tér a tengelyen távolodva gyengül, nem erősödik."
+      },
+      {
+       "text": "Változatlan",
+       "why": "A tengelyen a tér függ a magasságtól: $H=\\dfrac{I_1r_1^2}{2(r_1^2+h^2)^{3/2}}$."
+      }
+     ]
+    },
+    "explain": "A kis hurok fluxusa és $|L_{21}|$ csökken."
+   },
+   {
+    "id": "Lh",
+    "prompt": "f) IMSc: mekkora $L_{21}$, ha $h=r_1$ ($L_{21,h}$)?",
+    "hints": [
+     "$H=\\dfrac{I_1r_1^2}{2(r_1^2+h^2)^{3/2}}$, $h=r_1$ esetén $H=\\dfrac{I_1}{4\\sqrt2\\,r_1}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.28,
+     "unit": "nH",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $L_{21,h}=-\\dfrac{\\mu_0\\cdot\\pi\\cdot r_2^2}{4\\sqrt2\\cdot r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $r_2\\mapsto0{,}01\\ \\mathrm{m}$, $r_1\\mapsto0{,}25\\ \\mathrm{m}$\n\n**Számolva:** $L_{21}\\approx-\\dfrac{\\mu_0r_2^2\\pi}{4\\sqrt2\\,r_1}\\approx-0{,}28$ nH\n\nA tengelyen $h=r_1$ magasan a tér a középponti érték $1/(2\\sqrt2)$-szöröse."
+   }
+  ],
+  "jelek": {
+   "H": "középponti térerősség",
+   "I_1": "nagy hurok árama",
+   "r_1": "nagy hurok sugara",
+   "r_2": "kis hurok sugara",
+   "L_{21}": "kölcsönös induktivitás",
+   "L_{12}": "kölcsönös induktivitás",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\psi_1": "nagy hurok fluxusa",
+   "I_2": "kis hurok árama",
+   "|I_2|": "kis hurok áramamplitúdója",
+   "\\omega": "körfrekvencia",
+   "|L_{21}|": "kölcsönös induktivitás nagysága",
+   "\\hat{I}_1": "nagy hurok áramamplitúdója",
+   "R_2": "kis hurok ellenállása",
+   "L_{21,h}": "kölcsönös induktivitás emelve"
+  }
+ },
+ {
+  "id": "emt-zh17-b-ii-kettosvezetek",
+  "title": "Két kettősvezeték induktivitásai (B csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-induktivitas",
+   "emt-kolcsonos-induktivitas",
+   "emt-gerjesztesi-torveny"
+  ],
+  "ev": "2017",
+  "origin": "2017. 11. 07. ZH, B csoport, 2. példa (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "A papír síkjára merőleges, igen hosszú, párhuzamos vezetők egy egyenesen sorban: 1, 2, 3, 4. Az 1. és 2., valamint a 3. és 4. távolsága $d=8$ cm, a 2. és 3. távolsága $D=20$ cm, minden vezető sugara $a=4$ mm, a közeg levegő. Az 1. és 3. vezető egy kettősvezeték ($I_1$ befelé az 1.-ben, kifelé a 3.-ban), a 2. és 4. a másik ($I_2$ befelé a 2.-ben, kifelé a 4.-ben). A $P$ pont a vezetők síkjában, a 2. és 3. vezető között félúton van. IMSc: $l=12$ m hosszú elrendezésben a két kettősvezetéket sorba kötjük úgy, hogy a kölcsönös hatás erősítse az öninduktivitást.",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "a) Mekkora $H$ a $P$ pontban, ha $I_1=3$ A és $I_2=0$?",
+    "hints": [
+     "Az 1. vezető $d+D/2$, a 3. vezető $D/2$ távolságra van $P$-től.",
+     "Mindkét tér lefelé mutat, összeadódnak."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.43,
+     "unit": "A/m"
+    },
+    "explain": "**Képlet:** $H=\\dfrac{I_1}{2\\pi}\\left(\\dfrac{1}{D/2}+\\dfrac{1}{d+D/2}\\right)$\n\n**Behelyettesítés:** $I_1\\mapsto3\\ \\mathrm{A}$, $D\\mapsto0{,}2\\ \\mathrm{m}$, $d\\mapsto0{,}08\\ \\mathrm{m}$\n\n**Számolva:** $H=\\dfrac{3}{2\\pi}\\left(\\dfrac{1}{0{,}1}+\\dfrac{1}{0{,}18}\\right)=\\dfrac{3}{2\\pi}(10+5{,}556)\\approx7{,}43$ A/m\n\nA $P$ pont a 3. vezetőtől $D/2$, az 1.-től $d+D/2$ távolságra van, a két tér itt összeadódik."
+   },
+   {
+    "id": "Lp",
+    "prompt": "b) Mekkora az $I_1$ áramú kettősvezeték hosszegységre eső külső öninduktivitása ($L'$)? Az 1. és 3. vezető távolsága $s=d+D=28\\ \\mathrm{cm}$.",
+    "hints": [
+     "Az 1. és 3. vezető távolsága $d+D=0{,}28$ m.",
+     "$L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{d+D-a}{a}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.69,
+     "unit": "µH/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.18,
+       "unit": "µH/m"
+      },
+      "msg": "Ez az A csoport eredménye, ahol a pár vezetői csak $d$ távolságra vannak."
+     }
+    ],
+    "explain": "**Képlet:** $L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{s-a}{a}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $a\\mapsto4\\ \\mathrm{mm}$, $s\\mapsto0{,}28\\ \\mathrm{m}$\n\n**Számolva:** $L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{0{,}276}{0{,}004}\\approx1{,}69\\ \\mu$H/m\n\nAz 1. és 3. vezető távolsága $s=d+D=0{,}28$ m. Az $a$ elhanyagolásával $1{,}70\\ \\mu$H/m, ez is elfogadott."
+   },
+   {
+    "id": "Mp",
+    "prompt": "c) Mekkora a két kettősvezeték közötti hosszegységre eső kölcsönös induktivitás ($M'$)?",
+    "hints": [
+     "A 2. és 4. közötti sáv fluxusát kell számolni.",
+     "Az 1. vezető a 2.-tól $d$, a 4.-től $2d+D$, a 3. a 2.-tól $D$, a 4.-től $d$ távolságra van.",
+     "$M'=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{D(2d+D)}{d^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 484,
+     "unit": "nH/m"
+    },
+    "explain": "**Képlet:** $M'=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{D\\cdot(2d+D)}{d^2}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1257\\ \\mathrm{nH/m}$, $D\\mapsto0{,}2\\ \\mathrm{m}$, $d\\mapsto0{,}08\\ \\mathrm{m}$\n\n**Számolva:** $M'=2\\cdot10^{-7}\\cdot\\ln\\dfrac{0{,}2\\cdot0{,}36}{0{,}0064}=2\\cdot10^{-7}\\ln11{,}25\\approx484$ nH/m\n\nTávolságok: $r_{14}=2d+D$, $r_{32}=D$, $r_{12}=r_{34}=d$."
+   },
+   {
+    "id": "LAB",
+    "prompt": "d) IMSc: mekkora az $AB$ kapcsok közötti eredő induktivitás ($L_{AB}$)?",
+    "hints": [
+     "Mindkét párban ugyanaz az áram folyik.",
+     "$L_{AB}=2l(L'+M')$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 52.3,
+     "unit": "µH"
+    },
+    "explain": "**Képlet:** $L_{AB}=2l\\cdot(L'+M')$\n\n**Behelyettesítés:** $l\\mapsto12\\ \\mathrm{m}$, $L'\\mapsto1{,}694\\ \\mathrm{\\mu H/m}$, $M'\\mapsto0{,}484\\ \\mathrm{\\mu H/m}$\n\n**Számolva:** $L_{AB}=2\\cdot12\\cdot(1{,}694+0{,}484)\\ \\mu\\mathrm{H}\\approx52{,}3\\ \\mu$H\n\nSoros kapcsolás erősítő csatolással: $L_1+L_2+2M$."
+   }
+  ],
+  "jelek": {
+   "H": "térerősség a P pontban",
+   "I_1": "első pár árama",
+   "d": "szomszédos vezetők távolsága",
+   "D": "belső vezetők távolsága",
+   "L'": "fajlagos öninduktivitás",
+   "\\mu_0": "vákuum permeabilitása",
+   "s": "pár vezetőinek távolsága",
+   "a": "vezető sugara",
+   "M'": "fajlagos kölcsönös induktivitás",
+   "L_{AB}": "eredő induktivitás",
+   "l": "vezeték hossza"
+  }
+ },
+ {
+  "id": "emt-zh17-a-ii-kettosvezetek",
+  "title": "Két kettősvezeték induktivitásai (A csoport)",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-induktivitas",
+   "emt-kolcsonos-induktivitas",
+   "emt-gerjesztesi-torveny"
+  ],
+  "ev": "2017",
+  "origin": "2017. 11. 07. ZH, A csoport, 2. példa (változat) (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Négy igen hosszú párhuzamos vezető egy egyenesen sorban: 1, 2, 3, 4. Az 1. és 2., valamint a 3. és 4. távolsága $d=8$ cm, a 2. és 3. távolsága $D=20$ cm, a sugár $a=4$ mm, levegő. Itt az 1. és 2. vezető alkot egy kettősvezetéket ($I_1$), a 3. és 4. a másikat. Az 1. és 3. vezetőben befelé, a 2.-ben és 4.-ben kifelé folyik az áram. $P$ a 2. és 3. vezető között félúton van. IMSc: $l=12$ m hosszú elrendezés, a két pár sorba kötve.",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "a) Mekkora $H$ a $P$ pontban, ha $I_1=3$ A és $I_2=0$?",
+    "hints": [
+     "Az 1. és 2. vezető tere itt ellentétes irányú."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.12,
+     "unit": "A/m"
+    },
+    "explain": "**Képlet:** $H=\\dfrac{I_1}{2\\pi}\\left(\\dfrac{1}{D/2}-\\dfrac{1}{d+D/2}\\right)$\n\n**Behelyettesítés:** $I_1\\mapsto3\\ \\mathrm{A}$, $D\\mapsto0{,}2\\ \\mathrm{m}$, $d\\mapsto0{,}08\\ \\mathrm{m}$\n\n**Számolva:** $H=\\dfrac{3}{2\\pi}(10-5{,}556)\\approx2{,}12$ A/m\n\nA $P$ pont a 2. vezetőtől $D/2$, az 1.-től $d+D/2$ távolságra van, a két tér itt kivonódik."
+   },
+   {
+    "id": "Lp",
+    "prompt": "b) Mekkora az 1. és 2. vezetőből álló pár hosszegységre eső külső öninduktivitása ($L'$)?",
+    "hints": [
+     "$L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{d-a}{a}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.18,
+     "unit": "µH/m"
+    },
+    "explain": "**Képlet:** $L'=\\dfrac{\\mu_0}{\\pi}\\ln\\dfrac{s-a}{a}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $a\\mapsto4\\ \\mathrm{mm}$, $s\\mapsto0{,}08\\ \\mathrm{m}$\n\n**Számolva:** $L'=4\\cdot10^{-7}\\ln\\dfrac{0{,}076}{0{,}004}\\approx1{,}18\\ \\mu$H/m\n\nA pár vezetőinek távolsága $s=d=0{,}08$ m."
+   },
+   {
+    "id": "Mp",
+    "prompt": "c) Mekkora a hosszegységre eső kölcsönös induktivitás, előjellel ($M'$)?",
+    "hints": [
+     "$M'=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{D(2d+D)}{(d+D)^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -17.0,
+     "unit": "nH/m",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $M'=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac{D\\cdot(2d+D)}{(d+D)^2}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1257\\ \\mathrm{nH/m}$, $D\\mapsto0{,}2\\ \\mathrm{m}$, $d\\mapsto0{,}08\\ \\mathrm{m}$\n\n**Számolva:** $M'=2\\cdot10^{-7}\\ln\\dfrac{0{,}2\\cdot0{,}36}{0{,}28^2}\\approx-17{,}0$ nH/m\n\nTávolságok: $r_{14}=2d+D$, $r_{23}=D$, $r_{13}=r_{24}=d+D$. Kicsi és negatív."
+   },
+   {
+    "id": "LAB",
+    "prompt": "d) IMSc: mekkora az eredő induktivitás ($L_{AB}$)?",
+    "hints": [
+     "$L_{AB}=2l(L'+M')$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 27.9,
+     "unit": "µH"
+    },
+    "explain": "**Képlet:** $L_{AB}=2l\\cdot(L'+M')$\n\n**Behelyettesítés:** $l\\mapsto12\\ \\mathrm{m}$, $L'\\mapsto1{,}178\\ \\mathrm{\\mu H/m}$, $M'\\mapsto-0{,}017\\ \\mathrm{\\mu H/m}$\n\n**Számolva:** $L_{AB}=24\\cdot(1{,}178-0{,}017)\\ \\mu\\mathrm{H}\\approx27{,}9\\ \\mu$H"
+   }
+  ],
+  "jelek": {
+   "H": "térerősség a P pontban",
+   "I_1": "első pár árama",
+   "d": "szomszédos vezetők távolsága",
+   "D": "belső vezetők távolsága",
+   "L'": "fajlagos öninduktivitás",
+   "\\mu_0": "vákuum permeabilitása",
+   "s": "pár vezetőinek távolsága",
+   "a": "vezető sugara",
+   "M'": "fajlagos kölcsönös induktivitás",
+   "L_{AB}": "eredő induktivitás",
+   "l": "vezeték hossza"
+  }
+ },
+ {
+  "id": "emt-zh19-a-ii-toroid",
+  "title": "Téglalap keresztmetszetű toroid",
+  "unit": "u05-magneses",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-szolenoid-toroid",
+   "emt-induktivitas",
+   "emt-magneses-fluxus"
+  ],
+  "ev": "2019",
+  "origin": "2019. 11. 19. ZH, A csoport, 2. példa (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Téglalap keresztmetszetű toroid vasmagra $N=120$ menetes tekercset csévélünk. A vasmag belső sugara $a=20$ mm, külső sugara $b=26$ mm, magassága $c=12$ mm, $\\mu_r=500$. A tekercs árama $i=0{,}2$ A.",
+  "steps": [
+   {
+    "id": "l",
+    "prompt": "a) Mekkora a közepes erővonalhossz ($l$)?",
+    "hints": [
+     "A közepes sugár $(a+b)/2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.145,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $l=2\\pi\\cdot\\dfrac{a+b}{2}$\n\n**Behelyettesítés:** $a\\mapsto20\\ \\mathrm{mm}$, $b\\mapsto26\\ \\mathrm{mm}$\n\n**Számolva:** $l=\\pi\\cdot0{,}046\\approx0{,}145$ m"
+   },
+   {
+    "id": "Phiv",
+    "prompt": "b) Mekkora a vasmagfluxus homogén eloszlást feltételezve ($\\Phi_v$)?",
+    "hints": [
+     "$B\\approx\\mu_0\\mu_r\\dfrac{Ni}{l}\\approx104{,}3$ mT",
+     "A keresztmetszet $(b-a)c=72$ mm²."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.51,
+     "unit": "µVs"
+    },
+    "explain": "**Képlet:** $\\Phi_v=\\dfrac{\\mu_0\\cdot{\\mu_r}\\cdot N\\cdot i}{l}\\cdot(b-a)\\cdot c$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}257\\ \\mathrm{\\mu H/m}$, $\\mu_r\\mapsto500$, $N\\mapsto120$, $i\\mapsto0{,}2\\ \\mathrm{A}$, $l\\mapsto0{,}1445\\ \\mathrm{m}$, $b\\mapsto26\\ \\mathrm{mm}$, $a\\mapsto20\\ \\mathrm{mm}$, $c\\mapsto12\\ \\mathrm{mm}$\n\n**Számolva:** $\\Phi_v=B(b-a)c=0{,}1043\\cdot72\\cdot10^{-6}\\approx7{,}51\\ \\mu$Vs\n\nA közepes indukció $B=\\mu_0\\mu_rNi/l\\approx0{,}1043$ T, a keresztmetszet $(b-a)c=72\\ \\mathrm{mm^2}$."
+   },
+   {
+    "id": "Psi",
+    "prompt": "b) Mekkora a tekercsfluxus ($\\Psi$)?",
+    "hints": [
+     "$\\Psi=N\\Phi_v$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 902,
+     "unit": "µVs"
+    },
+    "explain": "**Képlet:** $\\Psi=N\\cdot\\Phi_v$\n\n**Behelyettesítés:** $N\\mapsto120$, $\\Phi_v\\mapsto7{,}51\\ \\mathrm{\\mu Vs}$\n\n**Számolva:** $\\Psi=120\\cdot7{,}51\\approx902\\ \\mu$Vs"
+   },
+   {
+    "id": "L",
+    "prompt": "c) Mekkora az öninduktivitás ($L$)?",
+    "hints": [
+     "$L=\\Psi/i$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.51,
+     "unit": "mH"
+    },
+    "explain": "**Képlet:** $L=\\dfrac{\\Psi}{i}=\\dfrac{\\mu_0\\cdot{\\mu_r}\\cdot N^2\\cdot c}{2\\pi}\\ln\\dfrac{b}{a}$\n\n**Behelyettesítés:** $\\Psi\\mapsto901{,}6\\cdot10^{-6}\\ \\mathrm{Vs}$, $i\\mapsto0{,}2\\ \\mathrm{A}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto500$, $N\\mapsto120$, $c\\mapsto12\\ \\mathrm{mm}$, $b\\mapsto26\\ \\mathrm{mm}$, $a\\mapsto20\\ \\mathrm{mm}$\n\n**Számolva:** $L=\\dfrac{901{,}6\\cdot10^{-6}}{0{,}2}\\approx4{,}51$ mH\n\nPontos integrálással $L=\\dfrac{\\mu_0\\mu_rN^2c}{2\\pi}\\ln\\dfrac ba\\approx4{,}53$ mH, ez is elfogadott."
+   },
+   {
+    "id": "Bmax",
+    "prompt": "d) Mekkora a legnagyobb indukció a vasmagban ($B_{\\max}$)?",
+    "hints": [
+     "$H=\\dfrac{Ni}{2\\pi r}$, a belső szélen a legnagyobb."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 120,
+     "unit": "mT"
+    },
+    "explain": "**Képlet:** $B_{\\max}=\\mu_0\\cdot{\\mu_r}\\cdot\\dfrac{N\\cdot i}{2\\pi\\cdot a}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto500$, $N\\mapsto120$, $i\\mapsto0{,}2\\ \\mathrm{A}$, $a\\mapsto20\\ \\mathrm{mm}$\n\n**Számolva:** $B_{\\max}=4\\pi\\cdot10^{-7}\\cdot500\\cdot\\dfrac{24}{2\\pi\\cdot0{,}02}\\approx120$ mT\n\nA legnagyobb indukció a belső sugáron van."
+   },
+   {
+    "id": "Bmin",
+    "prompt": "d) Mekkora a legkisebb indukció ($B_{\\min}$)?",
+    "hints": [
+     "A külső szélen, $r=b$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 92.3,
+     "unit": "mT"
+    },
+    "explain": "**Képlet:** $B_{\\min}=\\mu_0\\cdot{\\mu_r}\\cdot\\dfrac{N\\cdot i}{2\\pi\\cdot b}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto500$, $N\\mapsto120$, $i\\mapsto0{,}2\\ \\mathrm{A}$, $b\\mapsto26\\ \\mathrm{mm}$\n\n**Számolva:** $B_{\\min}=4\\pi\\cdot10^{-7}\\cdot500\\cdot\\dfrac{24}{2\\pi\\cdot0{,}026}\\approx92{,}3$ mT\n\nA legkisebb indukció a külső sugáron van."
+   }
+  ],
+  "jelek": {
+   "l": "közepes erővonalhossz",
+   "\\Phi_v": "vasmagfluxus",
+   "\\Psi": "tekercsfluxus",
+   "L": "öninduktivitás",
+   "B_{\\max}": "legnagyobb indukció",
+   "B_{\\min}": "legkisebb indukció",
+   "a": "belső sugár",
+   "b": "külső sugár",
+   "c": "vasmag magassága",
+   "N": "menetszám",
+   "i": "tekercs árama",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\mu_r": "relatív permeabilitás"
+  }
+ },
+ {
+  "id": "emt-gy4-6-ket-ellentetes-vezeto",
+  "title": "Két ellentétes áramú egyenes vezető tere három pontban",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-biot-savart"
+  ],
+  "origin": "4. gyakorlat, 6. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Két hosszú, párhuzamos, $d$ távolságra lévő vezetőben ellentétes irányban $I=20$ A folyik (1.: befelé, 2.: kifelé). Határozza meg $\\mathbf{H}$-t a két vezető közötti felezőpontban ($P_1$), a 2. vezetőn túl, attól $d/2$-re ($P_2$), és az 1. vezető felett $d/2$ magasan ($P_3$)! A nagyságot $I/(\\pi d)$ egységben adja meg.",
+  "steps": [
+   {
+    "id": "H1",
+    "prompt": "Mekkora $H_1$, $I/(\\pi d)$ egységben?",
+    "hints": [
+     "Mindkét vezető $d/2$-re van, mindkét tér lefelé mutat.",
+     "$H_1=2\\cdot\\dfrac{I}{2\\pi\\,d/2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": ""
+    },
+    "explain": "$H_1=\\dfrac{2I}{\\pi d}$, tehát $2$ egység, lefelé."
+   },
+   {
+    "id": "H2",
+    "prompt": "Mekkora $H_2$, $I/(\\pi d)$ egységben?",
+    "hints": [
+     "A 2. vezető $d/2$-re van (tere felfelé), az 1. vezető $3d/2$-re (tere lefelé)."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.667,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.333,
+       "unit": ""
+      },
+      "msg": "A két tér itt ellentétes, ki kell vonni, nem összeadni."
+     }
+    ],
+    "explain": "$H_2=\\dfrac{I}{2\\pi}\\left(\\dfrac{1}{d/2}-\\dfrac{1}{3d/2}\\right)=\\dfrac{2I}{3\\pi d}$, tehát $0{,}667$ egység, felfelé."
+   },
+   {
+    "id": "H3",
+    "prompt": "Mekkora $|\\mathbf{H}_3|$, $I/(\\pi d)$ egységben?",
+    "hints": [
+     "Az 1. vezető tere itt vízszintesen jobbra, nagysága $I/(\\pi d)$.",
+     "A 2. vezető $d\\sqrt5/2$ távolságra van, terének komponensei $\\dfrac{I}{\\pi d}\\cdot(-0{,}2)$ és $\\dfrac{I}{\\pi d}\\cdot(-0{,}4)$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.894,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $|\\mathbf{H}_3|=\\sqrt{H_x^2+H_y^2}$\n\n**Behelyettesítés:** $H_x\\mapsto0{,}8$, $H_y\\mapsto-0{,}4$\n\n**Számolva:** $|\\mathbf{H}_3|=\\sqrt{0{,}64+0{,}16}\\approx0{,}894$ egység\n\n$\\mathbf{H}_3=\\dfrac{I}{\\pi d}\\left(0{,}8\\,\\mathbf{e}_x-0{,}4\\,\\mathbf{e}_y\\right)$, jobbra lefelé mutat."
+   }
+  ],
+  "summary": "$I=20$ A mellett $H_1=\\dfrac{40}{\\pi d}$, $H_2=\\dfrac{40}{3\\pi d}$, $|H_3|\\approx\\dfrac{17{,}9}{\\pi d}$ ($d$ méterben, $H$ A/m-ben).",
+  "jelek": {
+   "|\\mathbf{H}_3|": "eredő térerősség nagysága",
+   "H_x": "vízszintes összetevő",
+   "H_y": "függőleges összetevő"
+  }
+ },
+ {
+  "id": "emt-gy4-7-9-koax-ter-induktivitas",
+  "title": "Koaxiális kábel mágneses tere és induktivitása",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-gerjesztesi-torveny",
+   "emt-induktivitas",
+   "emt-energia-magneses"
+  ],
+  "origin": "4. gyakorlat, 7. és 9. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy koaxiális kábel erének sugara $r_1$, a köpeny belső sugara $r_2$, külső sugara $r_3$. Az érben $I$ folyik, a köpenyben ugyanennyi visszafelé, egyenletes áramsűrűséggel. Határozza meg $H(r)$-t és az $l$ hosszú kábel induktivitását!",
+  "steps": [
+   {
+    "id": "er",
+    "prompt": "Mekkora $H$ az érben ($r<r_1$)?",
+    "hints": [
+     "Gerjesztési törvény $r$ sugarú körre, a körülzárt áram a terület arányában."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H=\\dfrac{Ir}{2\\pi r_1^2}$",
+       "correct": true
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi r}$",
+       "why": "Ez az ér és a köpeny között igaz, ahol a teljes éráram körül van zárva."
+      },
+      {
+       "text": "$H=0$",
+       "why": "Ez a kábelen kívül igaz."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi r_1}$",
+       "why": "Ez csak az ér felszínén ($r=r_1$) érvényes érték."
+      }
+     ]
+    },
+    "explain": "$H\\cdot2\\pi r=I\\dfrac{r^2}{r_1^2}\\Rightarrow H=\\dfrac{Ir}{2\\pi r_1^2}$."
+   },
+   {
+    "id": "kopeny",
+    "prompt": "Mekkora $H$ a köpenyben ($r_2<r<r_3$)?",
+    "hints": [
+     "A körülzárt áram: az érből $I$, a köpenyből a $r_2$ és $r$ közötti rész visszafelé."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H=\\dfrac{I}{2\\pi r}\\cdot\\dfrac{r_3^2-r^2}{r_3^2-r_2^2}$",
+       "correct": true
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi}\\cdot\\dfrac{1}{r_3^2-r_2^2}$",
+       "why": "Ez a füzet hibás alakja, hiányzik az $r$-függés. A helyes alak $r=r_2$-nél $I/(2\\pi r_2)$, $r=r_3$-nál nulla."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi r}$",
+       "why": "A köpeny visszafolyó árama részben már körül van zárva."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi r}\\cdot\\dfrac{r^2-r_2^2}{r_3^2-r_2^2}$",
+       "why": "Ez a körülzárt köpenyáram aránya, nem a megmaradó eredő áramé."
+      }
+     ]
+    },
+    "explain": "$H\\cdot2\\pi r=I-I\\dfrac{r^2-r_2^2}{r_3^2-r_2^2}=I\\dfrac{r_3^2-r^2}{r_3^2-r_2^2}$."
+   },
+   {
+    "id": "Lk",
+    "prompt": "Mekkora a külső induktivitás (ér és köpeny között)?",
+    "hints": [
+     "$\\Psi=\\int_{r_1}^{r_2}\\mu\\dfrac{I}{2\\pi r}l\\,\\mathrm{d}r$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L_k=\\dfrac{\\mu l}{2\\pi}\\ln\\dfrac{r_2}{r_1}$",
+       "correct": true
+      },
+      {
+       "text": "$L_k=\\dfrac{\\mu l}{\\pi}\\ln\\dfrac{r_2}{r_1}$",
+       "why": "Ez a kettősvezetékhez hasonló kétszeres alak, a koaxnál csak az ér tere van a köztes térben."
+      },
+      {
+       "text": "$L_k=\\dfrac{2\\pi\\varepsilon l}{\\ln(r_2/r_1)}$",
+       "why": "Ez a koax kapacitása."
+      },
+      {
+       "text": "$L_k=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma l}$",
+       "why": "Ez a koax szivárgási ellenállása."
+      }
+     ]
+    },
+    "explain": "$\\Psi=\\dfrac{\\mu Il}{2\\pi}\\ln\\dfrac{r_2}{r_1}$, $L_k=\\Psi/I$."
+   },
+   {
+    "id": "Lb",
+    "prompt": "Mekkora az ér belső induktivitása?",
+    "hints": [
+     "Energiából: $\\tfrac12L_bI^2=\\int_V\\tfrac12\\mu H^2\\,\\mathrm{d}V$ az ér térfogatára.",
+     "$\\int_0^{r_1}r^3\\,\\mathrm{d}r=r_1^4/4$"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "mu*l/(8*pi)",
+     "vars": {
+      "mu": [
+       1,
+       5
+      ],
+      "l": [
+       1,
+       10
+      ]
+     },
+     "tex": "L_b=\\dfrac{\\mu l}{8\\pi}"
+    },
+    "explain": "$\\tfrac12L_bI^2=\\dfrac{\\mu I^2l}{4\\pi r_1^4}\\cdot\\dfrac{r_1^4}{4}\\Rightarrow L_b=\\dfrac{\\mu l}{8\\pi}$. Nem függ a sugártól."
+   }
+  ]
+ },
+ {
+  "id": "emt-gy4-8-toroid-induktivitas",
+  "title": "A toroid önindukciós együtthatója",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-szolenoid-toroid",
+   "emt-induktivitas"
+  ],
+  "origin": "4. gyakorlat, 8. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "Egy $R$ közepes sugarú, $A$ keresztmetszetű ($d$ átmérőjű) toroidra $N$ menetet tekercselünk, a mag permeabilitása $\\mu$. Mekkora az önindukciós együttható, ha $d\\ll R$?",
+  "steps": [
+   {
+    "id": "H",
+    "prompt": "Mekkora a térerősség a toroidban?",
+    "hints": [
+     "Gerjesztési törvény $r$ sugarú körre: $H\\cdot2\\pi r=NI$.",
+     "$d\\ll R$, ezért a keresztmetszetben $r\\approx R$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H\\approx\\dfrac{NI}{2\\pi R}$",
+       "correct": true
+      },
+      {
+       "text": "$H=\\dfrac{NI}{l}$ a tekercs hosszával",
+       "why": "Ez a hosszú egyenes szolenoidé. A toroidnál a közepes erővonalhossz $2\\pi R$, így végül ugyanez az alak."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi R}$",
+       "why": "Kimaradt a menetszám, a kör $N$ vezetőt zár körül."
+      },
+      {
+       "text": "$H=0$",
+       "why": "A toroidon kívül nulla a tér, belül nem."
+      }
+     ]
+    },
+    "explain": "$H=\\dfrac{NI}{2\\pi r}\\approx\\dfrac{NI}{2\\pi R}$."
+   },
+   {
+    "id": "L",
+    "prompt": "Mekkora az induktivitás?",
+    "hints": [
+     "$\\Psi=N\\mu HA$",
+     "$L=\\Psi/I$"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "mu*N^2*A/(2*pi*R)",
+     "vars": {
+      "mu": [
+       1,
+       5
+      ],
+      "N": [
+       1,
+       10
+      ],
+      "A": [
+       0.1,
+       1
+      ],
+      "R": [
+       1,
+       5
+      ]
+     },
+     "tex": "L=\\dfrac{\\mu N^2A}{2\\pi R}"
+    },
+    "explain": "$\\Psi=N\\mu\\dfrac{NI}{2\\pi R}A$, $L=\\dfrac{\\mu N^2A}{2\\pi R}$. A menetszám a teret és a fluxuskapcsolódást is növeli, ezért négyzetes."
+   }
+  ]
+ },
+ {
+  "id": "emt-konz-korvezeto-henger",
+  "title": "Körvezető középpontja és hengeres vezető tere",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-biot-savart",
+   "emt-gerjesztesi-torveny"
+  ],
+  "origin": "ZH konzultáció, saját füzet (köráram és 4.1 feladat) (EMT gyakorlati tankönyv, 6. fejezet)",
+  "statement": "a) Mekkora $H$ egy $R$ sugarú, $I$ áramú körvezető középpontjában? b) Egy $r$ sugarú, hosszú hengeres vezetőben $I$ áram folyik egyenletesen. Mekkora $H$ a tengelytől $R$ távolságban, ha $R<r$?",
+  "steps": [
+   {
+    "id": "kor",
+    "prompt": "a) Mekkora $H$ a körvezető középpontjában?",
+    "hints": [
+     "Biot-Savart: minden pont $R$-re van, és $\\mathrm{d}\\mathbf{l}\\perp(\\mathbf{r}-\\mathbf{r}')$.",
+     "$H=\\dfrac{I}{4\\pi R^2}\\cdot2\\pi R$"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "I/(2*R)",
+     "vars": {
+      "I": [
+       1,
+       10
+      ],
+      "R": [
+       0.1,
+       2
+      ]
+     },
+     "tex": "H=\\dfrac{I}{2R}"
+    },
+    "explain": "$H=\\int_0^{2\\pi}\\dfrac{I}{4\\pi}\\cdot\\dfrac{R\\cdot R\\,\\mathrm{d}\\varphi}{R^3}=\\dfrac{I}{2R}$."
+   },
+   {
+    "id": "henger",
+    "prompt": "b) Mekkora $H$ a vezető belsejében ($R<r$)?",
+    "hints": [
+     "A gerjesztési törvény $R$ sugarú körre, csak az $R^2\\pi$ keresztmetszetre jutó áram számít."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$H=\\dfrac{IR}{2\\pi r^2}$",
+       "correct": true
+      },
+      {
+       "text": "$H=\\dfrac{I}{2\\pi R}$",
+       "why": "Ez a vezetőn kívül ($R>r$) igaz."
+      },
+      {
+       "text": "$H=\\dfrac{I}{2R}$",
+       "why": "Ez a körvezető középpontjában lévő tér."
+      },
+      {
+       "text": "$H=\\dfrac{Ir}{2\\pi R^2}$",
+       "why": "Felcserélte a két sugarat, ez a tengely felé növekedne."
+      }
+     ]
+    },
+    "explain": "$H\\cdot2\\pi R=I\\dfrac{R^2}{r^2}\\Rightarrow H=\\dfrac{IR}{2\\pi r^2}$. $R=r$ esetén egyezik a külső képlettel, a tengelyen nulla."
+   }
+  ]
+ }
+]

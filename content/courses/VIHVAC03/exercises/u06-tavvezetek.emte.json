@@ -1,0 +1,468 @@
+[
+ {
+  "id": "emt-beugro-b1-z0",
+  "title": "Hullámimpedancia üresjárási és rövidzárási mérésből",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-bemeneti-impedancia",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B1",
+  "statement": "Egy ideális távvezeték bemeneti impedanciáját üresjárásban és rövidzárban is megmértük: $Z_{\\text{ü}} = -j200\\,\\Omega$, $Z_{\\text{rz}} = +j50\\,\\Omega$. Mekkora a hullámimpedancia?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik összefüggésből kapod meg $Z_0$-t a két mérésből?",
+    "hints": [
+     "$Z_{\\text{ü}} = -jZ_0\\cot\\beta l$ és $Z_{\\text{rz}} = jZ_0\\tan\\beta l$.",
+     "A szorzatukból $\\tan\\beta l$ kiesik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_0 = \\sqrt{Z_{\\text{ü}}Z_{\\text{rz}}}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{\\text{be}} = \\frac{Z_0^2}{Z_L}$",
+       "why": "Ez a $\\lambda/4$ szakasz bemeneti impedanciája."
+      },
+      {
+       "text": "$Z_0 = \\sqrt{L'/C'}$",
+       "why": "Ez a hullámimpedancia a vezetékparaméterekből, ezeket most nem ismerjük."
+      },
+      {
+       "text": "$Z_{\\text{be}} = jZ_0\\tan\\beta l$",
+       "why": "Ez csak a rövidzárási mérés, egymagában két ismeretlen van benne."
+      }
+     ]
+    },
+    "explain": "$Z_{\\text{ü}}Z_{\\text{rz}} = Z_0^2$, tehát $Z_0 = \\sqrt{Z_{\\text{ü}}Z_{\\text{rz}}}$."
+   },
+   {
+    "id": "z0",
+    "prompt": "Mekkora a hullámimpedancia ($Z_0$)?",
+    "hints": [
+     "$(-j200)(j50) = -j^2\\cdot 10000$.",
+     "$-j^2 = 1$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100,
+     "unit": "Ω"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 150,
+       "unit": "Ω"
+      },
+      "msg": "A két érték különbsége nem ad semmit, a szorzatukból kell gyököt vonni."
+     }
+    ],
+    "explain": "**Képlet:** $Z_0=\\sqrt{X_u\\,X_r}$\n\n**Behelyettesítés:** $X_u\\mapsto200\\ \\mathrm{\\Omega}$, $X_r\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{200\\cdot50}=\\sqrt{10000}=100\\ \\Omega$\n\nItt $X_u$ és $X_r$ az üresjárási és a rövidzárási reaktancia nagysága, hiszen $Z_0=\\sqrt{(-j200)(j50)}$."
+   },
+   {
+    "id": "tan",
+    "prompt": "Ellenőrzésként mekkora $\\tan\\beta l$ a rövidzárási mérésből?",
+    "hints": [
+     "$j50 = j\\cdot 100\\tan\\beta l$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $\\tan\\beta l=\\dfrac{X_r}{Z_0}$\n\n**Behelyettesítés:** $X_r\\mapsto50\\ \\mathrm{\\Omega}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $\\tan\\beta l=\\dfrac{50}{100}=0{,}5$\n\nAz üresjárásiból $\\cot\\beta l=200/100=2$, a két adat konzisztens."
+   }
+  ],
+  "jelek": {
+   "Z_0": "hullámimpedancia",
+   "X_u": "üresjárási reaktancia",
+   "X_r": "rövidzárási reaktancia",
+   "\\tan\\beta l": "elektromos hossz tangense"
+  }
+ },
+ {
+  "id": "emt-beugro-b2-lezarasok",
+  "title": "Reflexió és állóhullámarány a határesetekben",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-reflexio",
+   "emt-allohullamarany"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B2",
+  "statement": "Döntsd el a három határesetre a reflexiós tényezőt és az állóhullámarányt.",
+  "steps": [
+   {
+    "id": "illesztett",
+    "prompt": "Illesztett lezárás ($Z_L = Z_0$):",
+    "hints": [
+     "$r = (Z_L - Z_0)/(Z_L + Z_0)$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r = 0$, $\\sigma = 1$",
+       "correct": true
+      },
+      {
+       "text": "$r = -1$, $\\sigma = \\infty$",
+       "why": "Ez a rövidzár."
+      },
+      {
+       "text": "$r = +1$, $\\sigma = \\infty$",
+       "why": "Ez a szakadás."
+      }
+     ]
+    },
+    "explain": "Nincs reflexió, csak haladóhullám."
+   },
+   {
+    "id": "rovidzar",
+    "prompt": "Rövidzár ($Z_L = 0$):",
+    "hints": [
+     "$Z_L = 0$ beírva $r = -Z_0/Z_0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r = -1$, $\\sigma = \\infty$, feszültségcsomópont a lezárásnál",
+       "correct": true
+      },
+      {
+       "text": "$r = +1$, $\\sigma = \\infty$, feszültséghas a lezárásnál",
+       "why": "Ez a szakadás."
+      },
+      {
+       "text": "$r = 0$, $\\sigma = 1$",
+       "why": "Ez az illesztett lezárás."
+      }
+     ]
+    },
+    "explain": "Tiszta állóhullám, a végén U = 0."
+   },
+   {
+    "id": "szakadas",
+    "prompt": "Szakadás ($Z_L = \\infty$):",
+    "hints": [
+     "$Z_L \\to \\infty$ esetén $r \\to 1$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$r = +1$, $\\sigma = \\infty$, feszültséghas a lezárásnál",
+       "correct": true
+      },
+      {
+       "text": "$r = -1$, $\\sigma = \\infty$, feszültségcsomópont a lezárásnál",
+       "why": "Ez a rövidzár."
+      },
+      {
+       "text": "$r = 0$, $\\sigma = 1$",
+       "why": "Ez az illesztett lezárás."
+      }
+     ]
+    },
+    "explain": "Tiszta állóhullám, a végén I = 0."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-b2-swr",
+  "title": "Állóhullámarány és reflexiós tényező képletei",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-allohullamarany",
+   "emt-reflexio"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B2",
+  "statement": "Válaszd ki a megfelelő képletet.",
+  "steps": [
+   {
+    "id": "swr",
+    "prompt": "Állóhullámarány a reflexiós tényezőből:",
+    "hints": [
+     "$\\sigma = U_{\\max}/U_{\\min}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sigma = \\frac{1 + |r|}{1 - |r|}$",
+       "correct": true
+      },
+      {
+       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
+       "why": "Ez a fordított irány."
+      },
+      {
+       "text": "$r_L = \\frac{Z_L - Z_0}{Z_L + Z_0}$",
+       "why": "Ez a reflexiós tényező a lezárásból."
+      }
+     ]
+    },
+    "explain": "$\\sigma = \\frac{1 + |r|}{1 - |r|} \\ge 1$."
+   },
+   {
+    "id": "r",
+    "prompt": "Reflexiós tényező nagysága az állóhullámarányból:",
+    "hints": [
+     "Fejezd ki $|r|$-t a $\\sigma$ képletéből."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|r| = \\frac{\\sigma - 1}{\\sigma + 1}$",
+       "correct": true
+      },
+      {
+       "text": "$\\sigma = \\frac{1 + |r|}{1 - |r|}$",
+       "why": "Ez az állóhullámarány a reflexiós tényezőből."
+      },
+      {
+       "text": "$r = \\frac{Z_{w2} - Z_{w1}}{Z_{w2} + Z_{w1}}$",
+       "why": "Ez a síkhullám reflexiója közeghatáron."
+      }
+     ]
+    },
+    "explain": "$|r| = (\\sigma - 1)/(\\sigma + 1)$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-b3-hosszak",
+  "title": "Bemeneti impedancia kiemelt hosszaknál",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-bemeneti-impedancia"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, B3",
+  "statement": "Ideális távvezeték, $Z_{\\text{be}} = Z_0\\frac{Z_L + jZ_0\\tan\\beta l}{Z_0 + jZ_L\\tan\\beta l}$. Mi lesz a bemeneti impedancia a kiemelt esetekben?",
+  "steps": [
+   {
+    "id": "negyed",
+    "prompt": "$l = \\lambda/4$:",
+    "hints": [
+     "$\\beta l = \\pi/2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_{\\text{be}} = Z_0^2/Z_L$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{\\text{be}} = Z_L$",
+       "why": "Ez a $\\lambda/2$ hosszú szakasz."
+      },
+      {
+       "text": "$Z_{\\text{be}} = jZ_0\\tan\\beta l$",
+       "why": "Ez a rövidzárral lezárt vezeték."
+      }
+     ]
+    },
+    "explain": "Negyedhullámos transzformátor."
+   },
+   {
+    "id": "fel",
+    "prompt": "$l = \\lambda/2$:",
+    "hints": [
+     "$\\beta l = \\pi$, $\\tan\\pi = 0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_{\\text{be}} = Z_L$",
+       "correct": true
+      },
+      {
+       "text": "$Z_{\\text{be}} = Z_0^2/Z_L$",
+       "why": "Ez a $\\lambda/4$ szakasz."
+      },
+      {
+       "text": "$Z_{\\text{be}} = Z_0$",
+       "why": "Ez az illesztett lezárás, bármilyen hosszra."
+      }
+     ]
+    },
+    "explain": "A bemenet pontosan leképezi a lezárást."
+   },
+   {
+    "id": "rz",
+    "prompt": "Rövidrezárt vezeték, $0 < l < \\lambda/4$, milyen jellegű?",
+    "hints": [
+     "$Z_{\\text{be}} = jZ_0\\tan\\beta l$, és itt $\\tan\\beta l > 0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "induktív",
+       "correct": true
+      },
+      {
+       "text": "kapacitív",
+       "why": "Rövidzárnál ez $\\lambda/4 < l < \\lambda/2$ esetén igaz."
+      },
+      {
+       "text": "tisztán valós",
+       "why": "Ez az illesztett lezárás."
+      }
+     ]
+    },
+    "explain": "Pozitív képzetes rész, induktív."
+   },
+   {
+    "id": "szakadt",
+    "prompt": "Szakadt vezeték, $0 < l < \\lambda/4$, milyen jellegű?",
+    "hints": [
+     "$Z_{\\text{be}} = -jZ_0\\cot\\beta l$, és itt $\\cot\\beta l > 0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kapacitív",
+       "correct": true
+      },
+      {
+       "text": "induktív",
+       "why": "Szakadt vezetéknél ez $\\lambda/4 < l < \\lambda/2$ esetén igaz."
+      },
+      {
+       "text": "tisztán valós",
+       "why": "Ez az illesztett lezárás."
+      }
+     ]
+    },
+    "explain": "Negatív képzetes rész, kapacitív."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-illesztes",
+  "title": "Miért fontos az illesztés?",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-reflexio"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 39. és 44. tétel keresztkérdés",
+  "statement": "Szóbeli keresztkérdés az illesztésről.",
+  "steps": [
+   {
+    "id": "mikor",
+    "prompt": "Mikor illesztett a lezárás?",
+    "hints": [
+     "Mikor nulla a reflexiós tényező?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Z_L = Z_0$",
+       "correct": true
+      },
+      {
+       "text": "$Z_L = 0$",
+       "why": "Ez a rövidzár, teljes reflexió."
+      },
+      {
+       "text": "$Z_L = \\infty$",
+       "why": "Ez a szakadás, teljes reflexió."
+      }
+     ]
+    },
+    "explain": "$Z_L = Z_0$ esetén $r = 0$, a haladó teljesítmény a lezárásban nyelődik el."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért fontos a gyakorlatban?",
+    "hints": [
+     "Gondolj a feszültségcsúcsokra és a teljesítményre."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Megszünteti a reflexiót és az állóhullámot, így elkerülhetők a feszültségcsúcsok, amelyek átütést okozhatnak a tápvonalban. Ha a generátor is illesztett, maximális a teljesítményátvitel."
+    },
+    "explain": "Csak a lezárás illesztése nem elég a maximális átvitelhez, a generátornak is illesztettnek kell lennie."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-tavirok-komplex",
+  "title": "Távíróegyenletek komplex alakban",
+  "unit": "u06-tavvezetek",
+  "tipus": "kartya",
+  "tema": [
+   "emt-taviro-egyenletek"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 35., 37. és 38. tétel",
+  "statement": "Válaszd ki a megfelelő egyenletet.",
+  "steps": [
+   {
+    "id": "di",
+    "prompt": "Mennyi $\\mathrm{d}I/\\mathrm{d}z$?",
+    "hints": [
+     "Az áram a párhuzamos elemeken folyik el."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-(G' + j\\omega C')U = -Y'U$",
+       "correct": true
+      },
+      {
+       "text": "$-(R' + j\\omega L')I = -Z'I$",
+       "why": "Ez $\\mathrm{d}U/\\mathrm{d}z$."
+      },
+      {
+       "text": "$\\gamma^2U$",
+       "why": "Ez $\\mathrm{d}^2U/\\mathrm{d}z^2$."
+      }
+     ]
+    },
+    "explain": "$\\mathrm{d}I/\\mathrm{d}z = -Y'U$."
+   },
+   {
+    "id": "gamma",
+    "prompt": "Mennyi a terjedési tényező?",
+    "hints": [
+     "Szorzat alatt gyök."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\gamma = \\sqrt{Z'Y'}$",
+       "correct": true
+      },
+      {
+       "text": "$Z_0 = \\sqrt{Z'/Y'}$",
+       "why": "Ez a hullámimpedancia."
+      },
+      {
+       "text": "$\\gamma = \\sqrt{j\\omega\\mu(\\sigma + j\\omega\\varepsilon)}$",
+       "why": "Ez a síkhullám terjedési tényezője."
+      }
+     ]
+    },
+    "explain": "$\\gamma = \\sqrt{Z'Y'} = \\alpha + j\\beta$."
+   }
+  ]
+ }
+]

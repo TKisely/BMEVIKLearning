@@ -1,0 +1,415 @@
+[
+ {
+  "id": "emt-beugro-eltolasi-aram",
+  "title": "Az eltolási áram",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 2. tétel keresztkérdés",
+  "statement": "$\\oint_L \\mathbf{H}\\cdot\\mathrm{d}\\mathbf{r} = I + \\frac{\\mathrm{d}\\Psi_e}{\\mathrm{d}t}$",
+  "steps": [
+   {
+    "id": "mi",
+    "prompt": "Mit jelent a $\\frac{\\mathrm{d}\\Psi_e}{\\mathrm{d}t}$ tag?",
+    "hints": [
+     "$\\Psi_e$ az elektromos fluxus."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "az eltolási áramot",
+       "correct": true
+      },
+      {
+       "text": "az indukált feszültséget",
+       "why": "Az a $-\\mathrm{d}\\Phi/\\mathrm{d}t$ tag a Faraday-törvényben."
+      },
+      {
+       "text": "a vezetési áramot",
+       "why": "Az az $I$ tag."
+      },
+      {
+       "text": "a bezárt töltés csökkenését",
+       "why": "Az a $-\\mathrm{d}Q/\\mathrm{d}t$ a folytonossági egyenletben."
+      }
+     ]
+    },
+    "explain": "Az eltolási áram."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért vezette be Maxwell?",
+    "hints": [
+     "Vedd a gerjesztési törvény divergenciáját."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "Hogy időben változó térben feloldja az ellentmondást a gerjesztési törvény és a töltésmegmaradás (folytonossági egyenlet) között."
+    },
+    "explain": "Eltolási áram nélkül $\\nabla\\cdot\\mathbf{J} = 0$ adódna mindig."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-integralis",
+  "title": "Differenciális alakból integrális alak",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell",
+   "emt-integraltetel"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 2. tétel keresztkérdés",
+  "statement": "Hogyan kapható meg a Maxwell-egyenletek differenciális alakjából az integrális alak?",
+  "steps": [
+   {
+    "id": "rot",
+    "prompt": "Melyik tétel kell a rotációs egyenletekhez?",
+    "hints": [
+     "Felületi integrálból zárt görbe menti integrál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Stokes-tétel",
+       "correct": true
+      },
+      {
+       "text": "Gauss-Osztrogradszkij-tétel",
+       "why": "Ez a divergenciás egyenletekhez kell."
+      },
+      {
+       "text": "Helmholtz-féle felbontási tétel",
+       "why": "Ez a mező örvénymentes és forrásmentes részre bontása."
+      }
+     ]
+    },
+    "explain": "$\\int_A (\\nabla\\times\\mathbf{V})\\cdot\\mathrm{d}\\mathbf{A} = \\oint_L \\mathbf{V}\\cdot\\mathrm{d}\\mathbf{r}$."
+   },
+   {
+    "id": "div",
+    "prompt": "Melyik tétel kell a divergenciás egyenletekhez?",
+    "hints": [
+     "Térfogati integrálból zárt felületi integrál."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Gauss-Osztrogradszkij-tétel",
+       "correct": true
+      },
+      {
+       "text": "Stokes-tétel",
+       "why": "Ez a rotációs egyenletekhez kell."
+      },
+      {
+       "text": "Helmholtz-féle felbontási tétel",
+       "why": "Ez a mező felbontása, nem integráltétel."
+      }
+     ]
+    },
+    "explain": "$\\int_V \\nabla\\cdot\\mathbf{V}\\,\\mathrm{d}V = \\oint_A \\mathbf{V}\\cdot\\mathrm{d}\\mathbf{A}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-anizotrop",
+  "title": "Izotrop, anizotrop és diszperzív közeg",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-anyagjellemzok"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 3. tétel keresztkérdés",
+  "statement": "Mi a különbség az izotrop és az anizotrop közeg között?",
+  "steps": [
+   {
+    "id": "aniz",
+    "prompt": "Mi igaz anizotrop közegben?",
+    "hints": [
+     "Az irányfüggés a kulcs."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\varepsilon$ tenzor, így $\\mathbf{D}$ és $\\mathbf{E}$ iránya eltérhet",
+       "correct": true
+      },
+      {
+       "text": "$\\varepsilon$ skalár, $\\mathbf{D}\\parallel\\mathbf{E}$",
+       "why": "Ez az izotrop közeg."
+      },
+      {
+       "text": "$\\varepsilon$ függ a frekvenciától",
+       "why": "Ez a diszperzív közeg."
+      },
+      {
+       "text": "$\\varepsilon$ függ a helytől",
+       "why": "Ez az inhomogén közeg."
+      }
+     ]
+    },
+    "explain": "Anizotrop: irányfüggő anyagjellemző, másodrendű tenzor."
+   },
+   {
+    "id": "diszperziv",
+    "prompt": "Mikor diszperzív (memóriás) a közeg?",
+    "hints": [
+     "Memória: a válasz a korábbi állapottól is függ."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "ha az anyagjellemző függ a frekvenciától, pl. $\\varepsilon(\\omega)$",
+       "correct": true
+      },
+      {
+       "text": "ha az anyagjellemző függ a helytől",
+       "why": "Ez az inhomogén közeg."
+      },
+      {
+       "text": "ha az anyagjellemző függ a térerősségtől",
+       "why": "Ez a nemlineáris közeg, pl. ferromágnes."
+      }
+     ]
+    },
+    "explain": "Diszperzív: frekvenciafüggő anyagjellemző. A hiszterézis is memóriajelenség."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-folytonossagi",
+  "title": "A folytonossági egyenlet a Maxwell-egyenletekből",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 4. tétel keresztkérdés",
+  "statement": "Hogyan következik a folytonossági egyenlet a Maxwell-egyenletekből?",
+  "steps": [
+   {
+    "id": "azonossag",
+    "prompt": "Melyik vektoranalitikai azonosságot használjuk?",
+    "hints": [
+     "Az I. Maxwell-egyenlet divergenciáját vesszük."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\nabla\\cdot(\\nabla\\times\\mathbf{H}) \\equiv 0$",
+       "correct": true
+      },
+      {
+       "text": "$\\nabla\\times(\\nabla\\times\\mathbf{E}) = \\nabla(\\nabla\\cdot\\mathbf{E}) - \\Delta\\mathbf{E}$",
+       "why": "Ez a hullámegyenlet levezetéséhez kell."
+      },
+      {
+       "text": "$\\oint_L \\mathbf{V}\\cdot\\mathrm{d}\\mathbf{r} = \\int_A \\operatorname{rot}\\mathbf{V}\\cdot\\mathrm{d}\\mathbf{A}$",
+       "why": "Ez a Stokes-tétel."
+      }
+     ]
+    },
+    "explain": "$0 = \\nabla\\cdot\\mathbf{J} + \\partial_t(\\nabla\\cdot\\mathbf{D})$, majd $\\nabla\\cdot\\mathbf{D} = \\rho$."
+   },
+   {
+    "id": "melyik",
+    "prompt": "Melyik másik Maxwell-egyenlet kell még?",
+    "hints": [
+     "A töltéssűrűség kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\nabla\\cdot\\mathbf{D} = \\rho$",
+       "correct": true
+      },
+      {
+       "text": "$\\nabla\\cdot\\mathbf{B} = 0$",
+       "why": "Ebben nincs töltés."
+      },
+      {
+       "text": "$\\nabla\\times\\mathbf{E} = -\\partial\\mathbf{B}/\\partial t$",
+       "why": "Ez az indukciótörvény, itt nem kell."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot\\mathbf{J} + \\partial\\rho/\\partial t = 0$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-je",
+  "title": "Az E·J tag a Poynting-tételben",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-energia",
+   "emt-beiktatott"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 5. tétel keresztkérdés",
+  "statement": "$-\\frac{\\partial w}{\\partial t} = \\nabla\\cdot\\mathbf{S} + \\mathbf{E}\\cdot\\mathbf{J}$",
+  "steps": [
+   {
+    "id": "felbontas",
+    "prompt": "Mivel egyenlő $\\mathbf{E}\\cdot\\mathbf{J}$, ha $\\mathbf{J} = \\sigma(\\mathbf{E} + \\mathbf{E}_b)$?",
+    "hints": [
+     "Fejezd ki $\\mathbf{E}$-t: $\\mathbf{E} = \\mathbf{J}/\\sigma - \\mathbf{E}_b$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\frac{J^2}{\\sigma} - \\mathbf{J}\\cdot\\mathbf{E}_b$",
+       "correct": true
+      },
+      {
+       "text": "$\\frac{J^2}{\\sigma}$",
+       "why": "Ez csak beiktatott tér nélkül igaz."
+      },
+      {
+       "text": "$\\mathbf{J}\\cdot\\mathbf{E}_b$",
+       "why": "Ez a beiktatott források által betáplált teljesítménysűrűség."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}\\cdot\\mathbf{J} = J^2/\\sigma - \\mathbf{J}\\cdot\\mathbf{E}_b$: Joule-hő mínusz a betáplált teljesítménysűrűség."
+   },
+   {
+    "id": "jelentes",
+    "prompt": "Mit jelent fizikailag az $\\mathbf{E}\\cdot\\mathbf{J}$ tag?",
+    "hints": [
+     "Munka egységnyi idő alatt, egységnyi térfogatban."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "A tér által a töltéshordozókon végzett munka teljesítménysűrűségét. Az első tag ($J^2/\\sigma$) a disszipált Joule-hő, a beiktatott források által betáplált teljesítménysűrűség $+\\mathbf{J}\\cdot\\mathbf{E}_b$, a második tag ennek ellentettje."
+    },
+    "explain": "Joule-hő és betáplálás különválik."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-mertekegysegek",
+  "title": "Mértékegységek",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell",
+   "emt-energia"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, vizsga előtti képlettáblázat",
+  "statement": "Válaszd ki a mennyiség mértékegységét.",
+  "steps": [
+   {
+    "id": "d",
+    "prompt": "Elektromos eltolás, $\\mathbf{D}$:",
+    "hints": [
+     "Felületi töltéssűrűség dimenziójú."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{C/m^2}$",
+       "correct": true
+      },
+      {
+       "text": "V/m",
+       "why": "Ez az elektromos térerősség egysége."
+      },
+      {
+       "text": "A/m",
+       "why": "Ez a mágneses térerősség egysége."
+      }
+     ]
+    },
+    "explain": "$[\\mathbf{D}] = \\mathrm{C/m^2}$."
+   },
+   {
+    "id": "h",
+    "prompt": "Mágneses térerősség, $\\mathbf{H}$:",
+    "hints": [
+     "Gerjesztés osztva hosszal."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A/m",
+       "correct": true
+      },
+      {
+       "text": "T",
+       "why": "Ez a mágneses indukció egysége."
+      },
+      {
+       "text": "$\\mathrm{W/m^2}$",
+       "why": "Ez a Poynting-vektor egysége."
+      }
+     ]
+    },
+    "explain": "$[\\mathbf{H}] = \\mathrm{A/m}$."
+   },
+   {
+    "id": "s",
+    "prompt": "Poynting-vektor, $\\mathbf{S}$:",
+    "hints": [
+     "V/m szorozva A/m."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{W/m^2}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{J/m^3}$",
+       "why": "Ez az energiasűrűség egysége."
+      },
+      {
+       "text": "V/m",
+       "why": "Ez az elektromos térerősség egysége."
+      }
+     ]
+    },
+    "explain": "$[\\mathbf{S}] = \\mathrm{V/m}\\cdot\\mathrm{A/m} = \\mathrm{W/m^2}$."
+   },
+   {
+    "id": "b",
+    "prompt": "Mágneses indukció, $\\mathbf{B}$:",
+    "hints": [
+     "$\\mathrm{Vs/m^2}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "T (tesla)",
+       "correct": true
+      },
+      {
+       "text": "A/m",
+       "why": "Ez a mágneses térerősség egysége."
+      },
+      {
+       "text": "$\\mathrm{C/m^2}$",
+       "why": "Ez az elektromos eltolás egysége."
+      }
+     ]
+    },
+    "explain": "$[\\mathbf{B}] = \\mathrm{T} = \\mathrm{Vs/m^2}$."
+   }
+  ]
+ }
+]

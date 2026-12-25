@@ -1,0 +1,1230 @@
+[
+ {
+  "id": "ik-q-lb-11",
+  "title": "Mintavételezés: tétel, előszűrő, képek",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "f09 mintavételezés 8 kHz-cel; kidolgozás 2., f09 mintavételezés 8 kHz-cel, b), f09 mintavételezés 8 kHz-cel, c)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Egy rendszer $8\\,\\mathrm{kHz}$-cel mintavételez, a bemenetén $1{,}5\\,\\mathrm{kHz}$-es, majd $3{,}5\\,\\mathrm{kHz}$-es szinusz van. Mivel kezdesz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ellenőrzöd, hogy a jel $f_s/2$ alatt van-e",
+       "correct": true
+      },
+      {
+       "text": "Kiszámolod a bitszámot: $n\\ge(\\mathrm{SNR}-1{,}76)/6{,}02$",
+       "why": "Ez akkor helyes, ha ez a kvantáló tervezése: az előírt jel-zaj viszonyhoz szükséges bitszám (szinusznál $C=\\sqrt2$, így $10\\lg\\frac32=1{,}76\\,\\mathrm{dB}$)."
+      },
+      {
+       "text": "Felírod a sávszűrős mintavétel $k$ szerinti tartományait",
+       "why": "Ez akkor helyes, ha ez a sáváteresztő mintavétel lépése, ha a jel egy magasabb sávban ($f_L\\ldots f_H$) van."
+      }
+     ]
+    },
+    "explain": "A mintavételi tétel ($f_s\\ge2f_{\\max}$) szerint az $f_s/2=4\\,\\mathrm{kHz}$ alatti összetevők torzítatlanul visszaállíthatók; mindkét szinusz ilyen.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $f_{\\max}$ a jel legnagyobb frekvenciája [Hz], $n$ a kvantáló bitszáma [bit], $k$ a sáváteresztő mintavétel tartományának sorszáma [–], $f_L$ a sávjel alsó határfrekvenciája [Hz], $f_H$ a sávjel felső határfrekvenciája [Hz], $C$ a jel csúcstényezője [–]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Hogyan keresed meg, hova lapolódik egy $f_s/2$ fölötti összetevő (pl. egy felharmonikus)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Felírod a $|kf_s\\pm f|$ képeket, és a $0\\ldots f_s/2$ sávba esőt keresed",
+       "correct": true
+      },
+      {
+       "text": "A $2f_H/k\\le f_s\\le2f_L/(k-1)$ tartományokból számolod",
+       "why": "Ez akkor helyes, ha ez a sáváteresztő mintavétel megengedett $f_s$-tartománya: azt adja, mekkora mintavétel jó, nem a lapolódást."
+      },
+      {
+       "text": "Az $f_v\\pm f_m$ frekvenciákon, a vivő két oldalán keresed",
+       "why": "Ez akkor helyes, ha ott vannak az AM-DSB jel oldalsávjai (7. téma)."
+      }
+     ]
+    },
+    "explain": "A mintavétel a spektrumot $f_s$ egész többszöröseinél megismétli; a visszaállító szűrő a $0\\ldots f_s/2$ sávot engedi át, ide esik a lapolódott kép (pl. a $3{,}5\\,\\mathrm{kHz}$-es szinusz harmadik felharmonikusa, $3\\cdot3{,}5=10{,}5\\,\\mathrm{kHz}\\to|8-10{,}5|=2{,}5\\,\\mathrm{kHz}$).\n\n**Jelölések:** $k$ egész szám, $1,2,\\ldots$ [–], $f_s$ mintavételi frekvencia [Hz], $f$ a vizsgált összetevő frekvenciája [Hz], $f_H$ a sávjel felső határfrekvenciája [Hz], $f_L$ a sávjel alsó határfrekvenciája [Hz], $f_v$ vivőfrekvencia [Hz], $f_m$ moduláló frekvencia [Hz]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Mire való az előszűrő?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mintavétel előtt levágja az $f_s/2$ fölötti összetevőket",
+       "correct": true
+      },
+      {
+       "text": "Visszaállításkor elnyomja a $kf_s\\pm f$ képeket",
+       "why": "Ez akkor helyes, ha ez a kimeneti (visszaállító) szűrő feladata, a D/A után."
+      },
+      {
+       "text": "Kiemeli a magas hangokat a zaj ellen",
+       "why": "Ez akkor helyes, ha ez a pre-emphasis, az FM zajcsökkentése (7. téma)."
+      }
+     ]
+    },
+    "explain": "Az előszűrő (anti-aliasing szűrő) nélkül a felharmonikusok csillapítatlanul lapolódnak a hasznos sávba, és utána már nem választhatók le.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $k$ egész szám, $1,2,\\ldots$ [–], $f$ a bemeneti összetevő frekvenciája [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lb-12",
+  "title": "Kvantáló: előírt SNR-hez bitszám",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "f09 kvantáló √3 csúcstényezőre, b), f09 kvantáló, b); kidolgozás 3., kidolgozás 3. Kvantálás, f09 kvantáló, b); kidolgozás 0. (kerekítés iránya)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Egyenletes kvantálót kell tervezni: adott az előírt jel-zaj viszony (dB) és a jel csúcstényezője. Melyik képlettel számolsz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{SNR}=6{,}02\\,n+4{,}77-20\\lg C$ dB",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta=\\dfrac{U_{\\max}-U_{\\min}}{2^n}$",
+       "why": "Ez akkor helyes, ha ez a kvantálási lépésköz: a kivezérlési tartomány osztva a szintek számával."
+      },
+      {
+       "text": "$R_b=f_s\\,n$",
+       "why": "Ez akkor helyes, ha ez a PCM bitsebessége: mintavételi frekvencia szorozva a bitszámmal (beszédnél $64\\,\\mathrm{kbit/s}$)."
+      }
+     ]
+    },
+    "explain": "Minden bit kb. $6\\,\\mathrm{dB}$-t ad, mert felezi a lépcsőt. A $4{,}77-20\\lg C$ (ahol $4{,}77=10\\lg3$) a csúcstényező korrekciója: nagyobb $C$-nél az effektív érték kisebb a kivezérlési határhoz képest, így rosszabb az SNR.\n\n**Jelölések:** $n$ a kvantáló bitszáma [bit], $C$ a jel csúcstényezője: csúcsérték / effektív érték [–], $\\Delta$ kvantálási lépcső (lépésköz) [V], $U_{\\max}$ a kivezérlési tartomány felső határa [V], $U_{\\min}$ a kivezérlési tartomány alsó határa [V], $R_b$ bitsebesség [bit/s], $f_s$ mintavételi frekvencia [Hz]\n\n**Példa:** $n=8$, $C=4$: $\\mathrm{SNR}=6{,}02\\cdot8+4{,}77-20\\lg4=48{,}16+4{,}77-12{,}04\\approx40{,}89\\,\\mathrm{dB}$."
+   },
+   {
+    "id": "s2",
+    "prompt": "Teljes kivezérlésű szinuszos jelnél mire egyszerűsödik a képlet?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$6{,}02\\,n+1{,}76$ dB, mert $C=\\sqrt2$",
+       "correct": true
+      },
+      {
+       "text": "Kb. $6n$ dB, ha háromszögjel",
+       "why": "Ez akkor helyes, ha ez a $\\sqrt3$ csúcstényezőjű háromszögjelre igaz: ott a korrekciós tag éppen $0$."
+      },
+      {
+       "text": "$\\Delta^2/12$, a kvantálási zaj",
+       "why": "Ez akkor helyes, ha ez a kvantálási zaj teljesítménye egyenletes eloszlású hibánál; ebből vezetik le az SNR-képletet."
+      }
+     ]
+    },
+    "explain": "$4{,}77-20\\lg\\sqrt2=4{,}77-3{,}01=1{,}76$. A legtöbb feladat szinuszos jellel számol.\n\n**Jelölések:** $n$ bitszám [bit], $C$ csúcstényező [–], $\\Delta$ kvantálási lépcső (lépésköz) [V]"
+   },
+   {
+    "id": "s3",
+    "prompt": "Hogyan változik a kvantálási SNR, ha eggyel több bitet használsz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kb. $6\\,\\mathrm{dB}$-lel javul, mert a lépcső feleződik",
+       "correct": true
+      },
+      {
+       "text": "Kb. $3\\,\\mathrm{dB}$-lel javul a mintavételi frekvencia duplázásakor",
+       "why": "Ez akkor helyes, ha ez a túlmintavételezés hatása: a zaj szélesebb sávra oszlik, a visszaállító szűrő csak egy részét engedi át."
+      },
+      {
+       "text": "A bitsebesség arányosan nő: $R_b=f_s\\,n$",
+       "why": "Ez akkor helyes, ha ez a PCM bitsebessége; a bitszám növelésének ára, nem az SNR-re gyakorolt hatása."
+      }
+     ]
+    },
+    "explain": "Fele akkora lépcsőnél a kvantálási zaj ($\\Delta^2/12$) negyedére csökken: $10\\lg4=20\\lg2\\approx6{,}02\\,\\mathrm{dB}$.\n\n**Jelölések:** $\\Delta$ kvantálási lépcső (lépésköz) [V], $R_b$ bitsebesség [bit/s], $f_s$ mintavételi frekvencia [Hz], $n$ a kvantáló bitszáma [bit]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Az $n$-re rendezett képletből tört jön ki (pl. $11{,}63$). Mit teszel?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Felfelé kerekítek: kevesebb bittel az SNR az előírt alá esne",
+       "correct": true
+      },
+      {
+       "text": "Lefelé kerekítek: a $k_{\\max}=\\lfloor f_H/B\\rfloor$-hez egészrész kell",
+       "why": "Ez akkor helyes, ha ez a sáváteresztő mintavétel legnagyobb $k$-ja: a tartományok száma csak egész lehet, ezért lefelé kerekítesz."
+      },
+      {
+       "text": "Lefelé kerekítek: több szegmenssel a késleltetés túllépné a korlátot",
+       "why": "Ez akkor helyes, ha Így kerekítesz a VoIP-késleltetéses feladatban (13. téma): ott a szegmensszámnak felső korlátja van."
+      }
+     ]
+    },
+    "explain": "A bitszám az SNR alsó korlátjából jön: ha lefelé kerekítenél, az SNR az előírt alá esne. Ezért a bitszám mindig felfelé kerekítendő ($11{,}63\\to12$).\n\n**Jelölések:** $n$ a kvantáló bitszáma [bit], $k_{\\max}$ a sáváteresztő mintavétel tartományainak száma [–], $f_H$ a sávjel felső határfrekvenciája [Hz], $B$ a sávjel sávszélessége [Hz], $k$ a tartomány sorszáma [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-18",
+  "title": "2014/4 vizsga · Kvantáló √3 csúcstényezőjű jelre",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel",
+   "ik-kvantalas"
+  ],
+  "origin": "2014.12.15. elővizsga, 4. feladat (app); kártya K006, 2014.12.15. elővizsga, 4. feladat (app); kártya K004, 2014.12.15. elővizsga, 4. feladat (app)",
+  "statement": "Valós, $\\sqrt3$ csúcstényezőjű jel a $60\\ldots108\\,\\mathrm{kHz}$ sávban; egyenletes kvantáló, legalább $70\\,\\mathrm{dB}$ jel-zaj viszony.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Az átlapolódásmentes mintavételi frekvenciák kereséséhez mivel kezdesz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Sávszélesség és $k_{\\max}=\\lfloor f_H/B\\rfloor$",
+       "correct": true
+      },
+      {
+       "text": "Aluláteresztő eset: $f_s\\ge2f_H$",
+       "why": "Ez akkor helyes, ha ez csak a $k=1$-es tartomány; sávjelnél alatta is lehetnek jó mintavételi frekvenciák."
+      },
+      {
+       "text": "Bitszám: $6{,}02n\\ge70$",
+       "why": "Ez akkor helyes, ha ez a feladat másik kérdése: a kvantáló bitszáma ($C=\\sqrt3$ miatt a $4{,}77-20\\lg C$ tag nulla)."
+      }
+     ]
+    },
+    "explain": "Sáváteresztő mintavételnél $B=f_H-f_L=48\\,\\mathrm{kHz}$, és a zónaszám legfeljebb $\\lfloor f_H/B\\rfloor=\\lfloor108/48\\rfloor=\\lfloor2{,}25\\rfloor=2$ lehet; minden $k$ egy mintavételi tartományt ad.\n\n**Jelölések:** $k_{\\max}$ a legnagyobb megengedett zónaszám (egész), $f_H$ a sáv felső határa ($108\\,\\mathrm{kHz}$), $B$ a jel sávszélessége, $f_H-f_L$ [kHz], $f_L$ a sáv alsó határa [kHz], $k$ zónaszám (egész) [–], $f_s$ mintavételi frekvencia [kHz], $n$ a kvantáló bitszáma [bit], $C$ csúcstényező: csúcsérték / effektív érték [–]"
+   },
+   {
+    "id": "s2",
+    "prompt": "Melyik képlet adja egy adott zónához tartozó megengedett mintavételi tartományt?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$",
+       "correct": true
+      },
+      {
+       "text": "$f_s\\ge2f_{\\max}$",
+       "why": "Ez akkor helyes, ha ez az aluláteresztő jel mintavételi tétele; sávjelnél ez csak a $k=1$-es tartomány."
+      },
+      {
+       "text": "$\\mathrm{SNR}=6{,}02n+1{,}76\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ez a szinuszjel kvantálási jel-zaj viszonya: szinusznál $C=\\sqrt2$, így $10\\lg\\frac{3}{2}=1{,}76\\,\\mathrm{dB}$."
+      }
+     ]
+    },
+    "explain": "A mintavételezett spektrum képei ne fedjék egymást: a $k$-adik kép a jel fölött, a $(k-1)$-edik alatta maradjon. Az alsó korlát a $k$-adik, a felső a $(k-1)$-edik zónahatárból jön.\n\n**Jelölések:** $f_H$ a sáv felső határa [kHz], $k$ zónaszám (egész, $1\\ldots k_{\\max}$), $f_s$ mintavételi frekvencia [kHz], $f_L$ a sáv alsó határa [kHz], $f_{\\max}$ a jel legnagyobb frekvenciája [kHz], $n$ a kvantáló bitszáma [bit], $C$ csúcstényező: csúcsérték / effektív érték [–]\n\n**Példa:** $f_L=60\\,\\mathrm{kHz}$, $f_H=108\\,\\mathrm{kHz}$, $k=2$: $\\dfrac{2\\cdot108}{2}=108\\,\\mathrm{kHz}\\le f_s\\le\\dfrac{2\\cdot60}{1}=120\\,\\mathrm{kHz}$."
+   },
+   {
+    "id": "s3",
+    "prompt": "Ha a $k=2$-es, alacsony mintavételi tartományból választunk, milyen visszaállító szűrő kell?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Sávszűrő a $60\\ldots108\\,\\mathrm{kHz}$-es sávra",
+       "correct": true
+      },
+      {
+       "text": "Aluláteresztő $f_s/2$-ig",
+       "why": "Ez akkor helyes, ha ez a $k=1$-es esetben elég ($f_s\\ge2f_H$); $k=2$-nél a jel a második zónába esik."
+      },
+      {
+       "text": "Deriváló és burkolódetektor",
+       "why": "Ez akkor helyes, ha ez az FM-demodulátor magja, a határoló után."
+      }
+     ]
+    },
+    "explain": "Kis mintavételi frekvenciánál a jel a magasabb zónában van, alatta a képei; csak sávszűrő választja ki az eredeti $60\\ldots108\\,\\mathrm{kHz}$-es részt.\n\n**Jelölések:** $k$ zónaszám, $f_s$ mintavételi frekvencia [kHz], $f_H$ a sáv felső határa [kHz]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Melyik képlettel számolod a bitszámot a $\\sqrt3$ csúcstényezőjű jelre?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{SNR}=6{,}02n+4{,}77-20\\lg C\\,\\mathrm{dB}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{SNR}=6{,}02n+1{,}76\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ez a szinuszjel kvantálási SNR-je: szinusznál $C=\\sqrt2$, így $10\\lg\\frac{3}{2}=4{,}77-20\\lg\\sqrt2=1{,}76\\,\\mathrm{dB}$."
+      },
+      {
+       "text": "$N_q=\\Delta^2/12$",
+       "why": "Ez akkor helyes, ha ez a kvantálási zaj teljesítménye egyenletes kvantálónál."
+      }
+     ]
+    },
+    "explain": "A kvantálási zaj $\\Delta^2/12$, a jel teljesítménye a csúcsértékből és a csúcstényezőből jön; ebből adódik a $4{,}77-20\\lg C$ tag. $C=\\sqrt3$-nál ($20\\lg\\sqrt3=4{,}77$, háromszögjel) ez épp $0$, így $6{,}02n\\ge70$ adja a bitszámot: $70/6{,}02=11{,}6$, felfelé kerekítve $12$.\n\n**Jelölések:** $n$ bitszám (bit/minta), $C$ csúcstényező: csúcsérték / effektív érték (itt $\\sqrt3$), $\\Delta$ kvantálási lépcső [V], $N_q$ kvantálási zajteljesítmény [V²]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-lv-19",
+  "title": "2013/1 vizsga · Mintavételezés 8 kHz-cel, 40 dB-es szűrők",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "2013.12.16. elővizsga, 1. feladat (app)",
+  "statement": "Mintavétel $8\\,\\mathrm{kHz}$-cel; az elő- és a visszaállító szűrő $4\\,\\mathrm{kHz}$-es aluláteresztő, a zárótartományban $40\\,\\mathrm{dB}$ csillapítással.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit jelent a $40\\,\\mathrm{dB}$-es csillapítás a feszültségamplitúdóra?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Századára csökkenti: $20\\lg100=40$",
+       "correct": true
+      },
+      {
+       "text": "Tízezredére (teljesítményben): $10\\lg10^4=40$",
+       "why": "Ez akkor helyes, ha ez ugyanennek a $40\\,\\mathrm{dB}$-nek a teljesítményaránya: teljesítményre $10\\lg$ kell."
+      },
+      {
+       "text": "Felére csökkenti: $20\\lg2\\approx6$",
+       "why": "Ez akkor helyes, ha ez a $6\\,\\mathrm{dB}$: a feszültség felezése (pl. a távolság kétszerezése szabadtéri terjedésnél)."
+      }
+     ]
+    },
+    "explain": "Feszültség- (amplitúdó-) arányra $20\\lg$, mert a teljesítmény a feszültség négyzetével arányos: $40\\,\\mathrm{dB}$ $=10^{40/20}=100$-szoros csillapítás."
+   },
+   {
+    "id": "s2",
+    "prompt": "$3{,}5\\,\\mathrm{kHz}$-es szinusz a bemeneten. Mi jelenik meg a kimeneten?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A $3{,}5\\,\\mathrm{kHz}$, és kicsiben a képei ($8\\pm3{,}5\\ldots$)",
+       "correct": true
+      },
+      {
+       "text": "A $4{,}5\\,\\mathrm{kHz}$-es harmonikus, $3{,}5\\,\\mathrm{kHz}$-re lapolódva",
+       "why": "Ez akkor helyes, ha ez a feladat következő esete: a négyszögjel $4{,}5\\,\\mathrm{kHz}$-es harmonikusa lapolódik $8-4{,}5=3{,}5\\,\\mathrm{kHz}$-re."
+      },
+      {
+       "text": "Csak a $3{,}5\\,\\mathrm{kHz}$, képek nélkül",
+       "why": "Ez akkor helyes, ha ez ideális (végtelen meredek, végtelen csillapítású) visszaállító szűrővel lenne így."
+      }
+     ]
+    },
+    "explain": "A $3{,}5\\,\\mathrm{kHz}$ a $4\\,\\mathrm{kHz}$-es határ alatt van, nincs átlapolódás. A visszaállító szűrő a képeit ($8-3{,}5=4{,}5$; $8+3{,}5=11{,}5\\,\\mathrm{kHz}\\ldots$) csak $40\\,\\mathrm{dB}$-lel csillapítja, ezért kicsiben megjelennek."
+   },
+   {
+    "id": "s3",
+    "prompt": "$1{,}5\\,\\mathrm{kHz}$-es négyszögjel a bemeneten. Milyen összetevőkből áll?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Páratlan harmonikusok: $\\dfrac{4U}{\\pi k}$, $k=1,3,5\\ldots$",
+       "correct": true
+      },
+      {
+       "text": "Páratlan harmonikusok, $1/k^2$-tel csökkenő amplitúdóval",
+       "why": "Ez akkor helyes, ha ez a háromszögjel Fourier-sora: ott is csak páratlan harmonikusok vannak, de gyorsabban csökkennek."
+      },
+      {
+       "text": "Vonalak $kf_s\\pm f$-nél, a mintavétel képei",
+       "why": "Ez akkor helyes, ha ez a mintavételezett jel spektruma: minden összetevő képei a mintavételi frekvencia többszörösei körül."
+      }
+     ]
+    },
+    "explain": "A szimmetrikus négyszögjel Fourier-sora csak páratlan harmonikusokat tartalmaz ($1{,}5$; $4{,}5$; $7{,}5\\,\\mathrm{kHz}\\ldots$), amplitúdójuk $1/k$-val csökken.\n\n**Jelölések:** $U$ a négyszögjel amplitúdója [V], $\\pi$ a π szám, $k$ a harmonikus sorszáma, $f_s$ mintavételi frekvencia [kHz], $f$ a jelösszetevő frekvenciája [kHz]"
+   },
+   {
+    "id": "s4",
+    "prompt": "Elhagyjuk az előszűrőt, a bemeneten a $1{,}5\\,\\mathrm{kHz}$-es négyszögjel. Mi változik?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A felső harmonikusok csillapítatlanul a sávba lapolódnak",
+       "correct": true
+      },
+      {
+       "text": "A képek csillapítatlanul megjelennek a kimeneten",
+       "why": "Ez akkor helyes, ha ez a visszaállító szűrő elhagyásának következménye: a $kf_s\\pm f$ képek is kijutnak."
+      },
+      {
+       "text": "Hallható lesz a tükörfrekvenciás adó",
+       "why": "Ez akkor helyes, ha ez a szuperheterodin vevő gondja, ha a keverő elől elmarad a bemeneti szűrő."
+      }
+     ]
+    },
+    "explain": "Az előszűrő $40\\,\\mathrm{dB}$-lel csillapította a $4\\,\\mathrm{kHz}$ fölötti harmonikusokat; nélküle teljes amplitúdóval lapolódnak a $0\\ldots4\\,\\mathrm{kHz}$-es sávba, a kimenet erősen torz.\n\n**Jelölések:** $k$ egész szám (a kép sorszáma) [–], $f_s$ mintavételi frekvencia [kHz], $f$ a jelösszetevő frekvenciája [kHz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-001",
+  "title": "Mi az aluláteresztő jel mintavételi tétele?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kidolgozás 2.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi az aluláteresztő jel mintavételi tétele?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f_s\\ge2f_{\\max}$",
+       "correct": true
+      },
+      {
+       "text": "$\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$",
+       "why": "Ez akkor helyes, ha ez a sáváteresztő (sávszűrős) mintavételezés feltétele a $k$-adik tartományban (2. téma)."
+      },
+      {
+       "text": "$R_b=f_s\\,n$",
+       "why": "Ez akkor helyes, ha ez a PCM-jel bitsebessége: másodpercenként $f_s$ minta, mindegyik $n$ bites (2. téma)."
+      }
+     ]
+    },
+    "explain": "A mintavétel a spektrumot $f_s$ egész többszörösei köré megismétli. Ha $f_s$ legalább a legnagyobb frekvencia kétszerese, a $0\\ldots f_{\\max}$ alapsáv és az $f_s$ körüli első kép (amely $f_s-f_{\\max}$-nál kezdődik) nem lapolódik át, és aluláteresztő szűrővel visszaállítható a jel.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $f_{\\max}$ a jel legnagyobb frekvenciájú összetevője [Hz], $f_H$ a sávjel felső határfrekvenciája [Hz], $k$ a sáváteresztő mintavétel tartományának sorszáma (egész) [–], $f_L$ a sávjel alsó határfrekvenciája [Hz], $R_b$ a PCM-jel bitsebessége [bit/s], $n$ bitszám mintánként [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-002",
+  "title": "Mi a sáváteresztő (sávszűrős) mintavételezés átlapolódásmentességi feltétele?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kártya K004, K007",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a sáváteresztő (sávszűrős) mintavételezés átlapolódásmentességi feltétele?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$",
+       "correct": true
+      },
+      {
+       "text": "$f_s\\ge2f_{\\max}$",
+       "why": "Ez akkor helyes, ha ez az aluláteresztő mintavételi tétel; sávjelre ez a $k=1$ eset $f_{\\max}=f_H$-val (2. téma)."
+      },
+      {
+       "text": "$k_{\\max}=\\left\\lfloor\\dfrac{f_H}{f_H-f_L}\\right\\rfloor$",
+       "why": "Ez akkor helyes, ha ez adja, hány $k$ tartomány létezik: a sávszélességgel osztott felső határ egészrésze (2. téma)."
+      }
+     ]
+    },
+    "explain": "A $k$-adik tartományban a spektrumképek a jel $f_L\\ldots f_H$ sávja mellé esnek, és nem fedik át. Az alsó határ $2f_H/k$, a felső $2f_L/(k-1)$; $k$ egész, $1\\le k\\le\\lfloor f_H/B\\rfloor$, és $k=1$ az aluláteresztő eset ($f_s\\ge2f_H$).\n\n**Jelölések:** $f_H$ a jel sávjának felső határa [Hz], $f_L$ a jel sávjának alsó határa [Hz], $k$ a tartomány sorszáma (egész) [–], $f_s$ mintavételi frekvencia [Hz], $B$ a jel sávszélessége, $f_H-f_L$ [Hz], $f_{\\max}$ az aluláteresztő jel legnagyobb frekvenciája [Hz], $k_{\\max}$ a legnagyobb használható tartomány-sorszám [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-003",
+  "title": "Sáváteresztő mintavételi feladatban mivel kezdesz?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kártya K004, K007",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Sáváteresztő mintavételi feladatban mivel kezdesz?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kiszámolod $B=f_H-f_L$-t és $k_{\\max}=\\lfloor f_H/B\\rfloor$-t",
+       "correct": true
+      },
+      {
+       "text": "táblázatba írod a $2f_H/k$ és a $2f_L/(k-1)$ határokat",
+       "why": "Ez akkor helyes, ha ez a feladat következő lépése: $k=1\\ldots k_{\\max}$-ra kiszámolod a tartományok határait (2. téma)."
+      },
+      {
+       "text": "felírod az összetevők $|f-k\\,f_s|$ képeit",
+       "why": "Ez akkor helyes, ha ez az átlapolódási (aliasing) feladat lépése: mintavétel után ezekre a frekvenciákra kerülnek a képek (2. téma)."
+      }
+     ]
+    },
+    "explain": "A sávszélesség ($B$) adja meg, hány $k$ tartomány létezik: $k_{\\max}$ a felső határ és a sávszélesség hányadosának egészrésze (lefelé kerekítve). Csak utána írod táblázatba a határokat $k=1\\ldots k_{\\max}$-ra.\n\n**Jelölések:** $B$ a jel sávszélessége [Hz], $f_H$ a jel sávjának felső határa [Hz], $f_L$ a jel sávjának alsó határa [Hz], $k_{\\max}$ a legnagyobb használható tartomány-sorszám [–], $k$ a tartomány sorszáma (egész) [–], $f$ a jel egy összetevőjének frekvenciája [Hz], $f_s$ mintavételi frekvencia [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-004",
+  "title": "Mintavétel után mely frekvenciákon jelenik meg egy $f$ frekvenciájú összetevő?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kártya K010",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mintavétel után mely frekvenciákon jelenik meg egy $f$ frekvenciájú összetevő?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$|f-k\\,f_s|$ ($k$ egész)",
+       "correct": true
+      },
+      {
+       "text": "$f_\\text{AM}=f_v\\pm f$",
+       "why": "Ez akkor helyes, ha ezeken a frekvenciákon jelenik meg AM-nél az $f$ frekvenciájú moduláló jel: a vivő két oldalán, oldalsávként (7. téma)."
+      },
+      {
+       "text": "$k\\,f_s$ ($k$ egész)",
+       "why": "Ez akkor helyes, ha ezek a spektrumismétlődés középpontjai: a mintavétel a teljes spektrumot $f_s$ többszörösei köré másolja (2. téma)."
+      }
+     ]
+    },
+    "explain": "A mintavételezett jel spektruma az eredeti spektrum $k\\,f_s$-sel eltolt másolatainak összege, ezért az $f$ összetevő az $|f-k\\,f_s|$ frekvenciákon is megjelenik. Ezek közül a $[0,f_s/2]$ sávba eső kép látszik a kimeneten: ha $f>f_s/2$, ez átlapolódás (aliasing).\n\n**Jelölések:** $f$ a jel egy összetevőjének frekvenciája [Hz], $k$ egész szám (a másolat sorszáma) [–], $f_s$ mintavételi frekvencia [Hz], $f_v$ vivőfrekvencia [Hz], $f_\\text{AM}$ az AM-jel oldalsávjainak frekvenciái [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-005",
+  "title": "Mekkora az egyenletes kvantáló zajteljesítménye?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K008",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora az egyenletes kvantáló zajteljesítménye?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$N_q=\\dfrac{\\Delta^2}{12}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta=\\dfrac{U_{\\max}-U_{\\min}}{2^n}$",
+       "why": "Ez akkor helyes, ha ez az egyenletes kvantáló lépcsője: a kivezérlési tartomány osztva a $2^n$ szintszámmal (2. téma)."
+      },
+      {
+       "text": "$P=\\dfrac{\\hat U^2}{2}$",
+       "why": "Ez akkor helyes, ha ez a teljes kivezérlésű szinusz teljesítménye $1\\,\\mathrm{\\Omega}$-on; a kvantálási SNR számlálója (1. téma)."
+      }
+     ]
+    },
+    "explain": "A kvantálási hiba $-\\Delta/2$ és $+\\Delta/2$ között egyenletes eloszlású, várható értéke $0$. Egy $\\Delta$ szélességű egyenletes eloszlás négyzetes átlaga (varianciája) $\\Delta^2/12$: ez a zaj teljesítménye. A jel nagysága nem szerepel benne.\n\n**Jelölések:** $N_q$ kvantálási zajteljesítmény [V²], 1 Ω-on [W], $\\Delta$ kvantálási lépcső (két szomszédos szint távolsága) [V], $U_{\\max}$ a kivezérlési tartomány felső határa [V], $U_{\\min}$ a kivezérlési tartomány alsó határa [V], $n$ bitszám mintánként [bit], $P$ a szinusz átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on [W], $\\hat U$ a szinusz csúcsértéke [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-006",
+  "title": "Mekkora a teljes kivezérlésű szinusz kvantálási SNR-je $n$ bitnél, túlmintavételezés nélkü",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K005",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a teljes kivezérlésű szinusz kvantálási SNR-je $n$ bitnél, túlmintavételezés nélkül?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{SNR}=6{,}02\\,n+1{,}76\\ \\mathrm{dB}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{SNR}\\big|_{C=\\sqrt3}=20\\,n\\lg2\\ \\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ez a háromszögjel ($C=\\sqrt3$) kvantálási SNR-je: nála a $10\\lg(3/C^2)$ tag nulla, marad $20n\\lg2\\approx6{,}02n$ (2. téma)."
+      },
+      {
+       "text": "$G_\\text{túl}=10\\lg\\dfrac{f_s}{2B_z}\\ \\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ez a túlmintavételezés nyeresége az SNR-képletben: $f_s$ duplázása $+3\\,\\mathrm{dB}$ (2. téma)."
+      }
+     ]
+    },
+    "explain": "Az általános $10\\lg\\frac{3}{C^2}+10\\lg\\frac{f_s}{2B_z}+20n\\lg2$ képletből: szinusznál $C=\\sqrt2$, így $10\\lg(3/2)=1{,}76\\,\\mathrm{dB}$; túlmintavételezés nélkül ($f_s=2B_z$) a középső tag $0$; és bitenként $20\\lg2=6{,}02\\,\\mathrm{dB}$, mert egy bit feleakkora lépcsőt, negyedakkora zajt ad.\n\n**Jelölések:** $n$ bitszám mintánként [bit], $C$ a jel csúcstényezője [–], $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz], $G_\\text{túl}$ a túlmintavételezés SNR-nyeresége [dB]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-007",
+  "title": "Mi a kvantálási SNR általános képlete csúcstényezővel és túlmintavételezéssel?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K005, K006",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a kvantálási SNR általános képlete csúcstényezővel és túlmintavételezéssel?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{SNR}=10\\lg\\dfrac{3}{C^2}+10\\lg\\dfrac{f_s}{2B_z}+6{,}02\\,n$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{SNR}\\big|_{C=\\sqrt2,\\ f_s=2B_z}=6{,}02\\,n+1{,}76$",
+       "why": "Ez akkor helyes, ha ez a speciális eset: teljes kivezérlésű szinusz ($C=\\sqrt2$), túlmintavételezés nélkül ($f_s=2B_z$) (2. téma)."
+      },
+      {
+       "text": "$N_q=\\dfrac{\\Delta^2}{12}$",
+       "why": "Ez akkor helyes, ha ez csak a kvantálási zaj teljesítménye, az SNR nevezője (2. téma)."
+      }
+     ]
+    },
+    "explain": "A képlet három dB-es tag összege. Az első, $10\\lg(3/C^2)$, a jel alakjától (csúcstényezőjétől) függ: szinusznál $C=\\sqrt2$, így $10\\lg\\frac{3}{2}=1{,}76\\,\\mathrm{dB}$; háromszögnél $C=\\sqrt3$, így $10\\lg1=0$. A második, $10\\lg\\frac{f_s}{2B_z}$, a túlmintavételezés nyeresége: a zaj $0\\ldots f_s/2$ között terül szét, és a szűrő csak a $B_z$-be eső részt engedi át; a harmadik, $6{,}02\\,n$, abból jön, hogy minden bit negyedére csökkenti a zajt.\n\n**Jelölések:** $C$ a jel csúcstényezője [–], $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz], $n$ bitszám mintánként [bit], $N_q$ kvantálási zajteljesítmény [W], $\\Delta$ kvantálási lépcső [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-008",
+  "title": "Mit okoz egyenletes kvantálónál egy bittel több minden mintában?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K009",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit okoz egyenletes kvantálónál egy bittel több minden mintában?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kb. $6\\,\\mathrm{dB}$-lel jobb kvantálási SNR-t",
+       "correct": true
+      },
+      {
+       "text": "kb. $3\\,\\mathrm{dB}$-lel jobb kvantálási SNR-t",
+       "why": "Ez akkor helyes, ha ennyit ad az $f_s$ megduplázása, ha a visszaállító szűrő sávja marad (2. téma, túlmintavételezés)."
+      },
+      {
+       "text": "kb. $1{,}76\\,\\mathrm{dB}$-lel jobb kvantálási SNR-t",
+       "why": "Ez akkor helyes, ha ennyivel jobb a szinusz ($C=\\sqrt2$) SNR-je a háromszögjelénél ($C=\\sqrt3$, tagja $0$) azonos bitszámnál: $10\\lg(3/C^2)=10\\lg1{,}5=1{,}76\\,\\mathrm{dB}$ (2. téma)."
+      }
+     ]
+    },
+    "explain": "Egy bittel kétszer annyi szint lesz, a lépcső ($\\Delta$) a felére csökken, a zaj ($\\Delta^2/12$) a negyedére: $10\\lg4=20\\lg2=6{,}02\\,\\mathrm{dB}$.\n\n**Jelölések:** $\\Delta$ kvantálási lépcső (két szomszédos szint távolsága) [V], $f_s$ mintavételi frekvencia [Hz], $C$ a jel csúcstényezője [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-009",
+  "title": "Mitől függ az egyenletes kvantáló zajteljesítménye?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K008",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mitől függ az egyenletes kvantáló zajteljesítménye?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "csak a kvantálási lépcső nagyságától",
+       "correct": true
+      },
+      {
+       "text": "a jel teljesítményétől és a lépcsőtől",
+       "why": "Ez akkor helyes, ha ezektől a jel-zaj viszony függ: $\\mathrm{SNR}=P/N_q$; a jel halkításával az SNR romlik, a zaj nem változik (2. téma)."
+      },
+      {
+       "text": "a mintavételi frekvenciától és a szűrő sávjától",
+       "why": "Ez akkor helyes, ha ezek a túlmintavételezési tag, $10\\lg\\frac{f_s}{2B_z}$ tényezői: a szűrő a zajnak csak ezt a hányadát engedi át (2. téma)."
+      }
+     ]
+    },
+    "explain": "$N_q=\\Delta^2/12$: a hiba $\\pm\\Delta/2$ között egyenletes, a jel nagysága nem szerepel benne. Ha a jel teljesítményét csökkented (pl. harmadára), a zaj ugyanannyi marad, csak az SNR romlik ($10\\lg3=4{,}77\\,\\mathrm{dB}$-lel).\n\n**Jelölések:** $N_q$ kvantálási zajteljesítmény [W], $\\Delta$ kvantálási lépcső (két szomszédos szint távolsága) [V], $P$ a jel teljesítménye [W], $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-010",
+  "title": "Mit nyersz, ha $f_s$-t duplázod, de a visszaállító szűrő sávja marad?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit nyersz, ha $f_s$-t duplázod, de a visszaállító szűrő sávja marad?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kb. $3\\,\\mathrm{dB}$-lel jobb kvantálási SNR-t",
+       "correct": true
+      },
+      {
+       "text": "kb. $6\\,\\mathrm{dB}$-lel jobb kvantálási SNR-t",
+       "why": "Ez akkor helyes, ha ennyit ad egy bittel több mintánként: negyedakkora kvantálási zaj (2. téma)."
+      },
+      {
+       "text": "változatlan kvantálási SNR-t",
+       "why": "Ez akkor helyes, ha ez akkor igaz, ha a szűrő sávját is $f_s/2$-ig emeled: ekkor $\\frac{f_s}{2B_z}=1$ marad, a tag $0\\,\\mathrm{dB}$ (2. téma)."
+      }
+     ]
+    },
+    "explain": "A kvantálási zaj teljesítménye $0\\ldots f_s/2$ között egyenletesen szétterül. A $B_z$ sávú szűrő ennek csak $2B_z/f_s$ részét engedi át, ezért az SNR-ben $+10\\lg\\frac{f_s}{2B_z}$ tag van: $f_s$ duplázása $10\\lg2\\approx3\\,\\mathrm{dB}$.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-011",
+  "title": "Milyen kvantálási karakterisztikát használ az európai PCM-beszédátvitel?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Milyen kvantálási karakterisztikát használ az európai PCM-beszédátvitel?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "az A-törvényt ($A=87{,}6$)",
+       "correct": true
+      },
+      {
+       "text": "a $\\mu$-törvényt ($\\mu=255$)",
+       "why": "Ez akkor helyes, ha ezt a kompandálási szabványt használja az észak-amerikai és a japán PCM (2. téma)."
+      },
+      {
+       "text": "az egyenletes (lineáris) kvantálást",
+       "why": "Ez akkor helyes, ha ez a kompandálás nélküli kvantáló: minden lépcső egyforma, erre érvényes az $N_q=\\Delta^2/12$ (2. téma)."
+      }
+     ]
+    },
+    "explain": "Az A-törvény kompandálás: a halk jeleket finomabb, a hangosakat durvább lépcsővel kvantálja, így a beszéd SNR-je a hangerőtől kevésbé függ. Európában A-law ($A=87{,}6$), Amerikában és Japánban $\\mu$-law ($\\mu=255$).\n\n**Jelölések:** $A$ az A-törvény kompressziós paramétere [–], $\\mu$ a $\\mu$-törvény kompressziós paramétere [–], $N_q$ kvantálási zajteljesítmény [W], $\\Delta$ kvantálási lépcső [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-012",
+  "title": "Mik a hagyományos PCM beszédcsatorna adatai?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel",
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mik a hagyományos PCM beszédcsatorna adatai?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$8\\,\\mathrm{kHz}$ mintavétel, $8$ bit/minta",
+       "correct": true
+      },
+      {
+       "text": "$32$ időrés, $2048\\,\\mathrm{kbit/s}$",
+       "why": "Ez akkor helyes, ha ez az E1 nyaláb: 32 darab 64 kbit/s-os PCM-csatorna időosztással (2. téma, PCM-hierarchia)."
+      },
+      {
+       "text": "$44{,}1\\,\\mathrm{kHz}$ mintavétel, $16$ bit/minta",
+       "why": "Ez akkor helyes, ha ez a CD-hang mintavétele és felbontása (10. téma, hang és kép)."
+      }
+     ]
+    },
+    "explain": "A beszédsáv kb. $0{,}3\\ldots3{,}4\\,\\mathrm{kHz}$, ehhez $8\\,\\mathrm{kHz}$ mintavétel elég ($\\ge2\\cdot3{,}4=6{,}8\\,\\mathrm{kHz}$, tartalékkal a szűrőnek). 8 bit/minta (A-törvénnyel) mellett a bitsebesség $8\\,\\mathrm{kHz}\\cdot8=64\\,\\mathrm{kbit/s}$."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-013",
+  "title": "Előírt SNR-hez hogyan kapod a szükséges bitszámot?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kártya K005, K006",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Előírt SNR-hez hogyan kapod a szükséges bitszámot?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "az SNR-képletet $n$-re rendezed, és felfelé kerekítesz",
+       "correct": true
+      },
+      {
+       "text": "kiszámolod a $10\\lg(3/C^2)$ tagot a csúcstényezőből",
+       "why": "Ez akkor helyes, ha ez a feladat egy korábbi lépése: a csúcstényezőből adódó tagot még az $n$-re rendezés előtt kiszámolod (2. téma)."
+      },
+      {
+       "text": "az $f_H/B$ hányadost lefelé kerekíted egészre",
+       "why": "Ez akkor helyes, ha ez a sáváteresztő mintavétel lépése: így kapod a tartományok $k_{\\max}$ számát (2. téma)."
+      }
+     ]
+    },
+    "explain": "$n\\ge\\dfrac{\\mathrm{SNR}-10\\lg\\frac{3}{C^2}-10\\lg\\frac{f_s}{2B_z}}{6{,}02}$. Felfelé kerekítesz, mert a bitszám egész, és az előírt SNR alsó korlát: lefelé kerekítve nem teljesülne (pl. $10{,}34\\to11$ bit).\n\n**Jelölések:** $n$ bitszám mintánként [bit], $C$ a jel csúcstényezője [–], $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz], $f_H$ a sávjel felső határfrekvenciája [Hz], $B$ a sávjel sávszélessége [Hz], $k_{\\max}$ a sáváteresztő mintavétel tartományainak száma [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-014",
+  "title": "Mekkora az egyenletes kvantáló hibájának legnagyobb abszolút értéke (túlvezérlés nélkül)?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kidolgozás 3.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora az egyenletes kvantáló hibájának legnagyobb abszolút értéke (túlvezérlés nélkül)?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta/2$, a lépcső fele",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta^2/12$, a hiba négyzetének átlaga",
+       "why": "Ez akkor helyes, ha ez a kvantálási zaj teljesítménye: a hiba négyzetes átlaga, nem a legnagyobb értéke (2. téma)."
+      },
+      {
+       "text": "$0$, a hiba várható értéke",
+       "why": "Ez akkor helyes, ha ennyi a kvantálási hiba átlaga: a hiba $\\pm\\Delta/2$ között szimmetrikus, egyenletes eloszlású (2. téma)."
+      }
+     ]
+    },
+    "explain": "A kvantáló a legközelebbi szintre kerekít, és két szint távolsága $\\Delta$. A legrosszabb eset a két szint közti félút, ezért $|\\varepsilon|\\le\\Delta/2$.\n\n**Jelölések:** $\\Delta$ kvantálási lépcső (két szomszédos szint távolsága) [V], $\\varepsilon$ kvantálási hiba: a kvantált és az eredeti minta különbsége [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-015",
+  "title": "Mekkora a PCM-jel bitsebessége?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a PCM-jel bitsebessége?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_b=f_s\\cdot n$",
+       "correct": true
+      },
+      {
+       "text": "$R_b=R_s\\log_2M$",
+       "why": "Ez akkor helyes, ha ez a bitsebesség $M$ szintű digitális átvitelnél a jelzési sebességből (8. téma, PAM)."
+      },
+      {
+       "text": "$N=2^n$",
+       "why": "Ez akkor helyes, ha ennyi kvantálási szintje van egy $n$ bites kvantálónak (2. téma)."
+      }
+     ]
+    },
+    "explain": "Másodpercenként $f_s$ mintát veszünk, és mindegyiket $n$ bittel kódoljuk, így a bitsebesség a kettő szorzata. Beszédnél $8\\,\\mathrm{kHz}\\cdot8\\,\\mathrm{bit}=64\\,\\mathrm{kbit/s}$.\n\n**Jelölések:** $R_b$ bitsebesség [bit/s], $f_s$ mintavételi frekvencia [Hz], $n$ bitszám mintánként [bit], $R_s$ jelzési (szimbólum)sebesség [Bd], $M$ a szintek (szimbólumok) száma [–], $N$ a kvantálási szintek száma [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-016",
+  "title": "Sáváteresztő mintavétel ($k\\ge2$) után milyen szűrővel állítod vissza a jelet?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "kidolgozás 2.",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Sáváteresztő mintavétel ($k\\ge2$) után milyen szűrővel állítod vissza a jelet?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "sáváteresztő szűrővel ($f_L\\ldots f_H$)",
+       "correct": true
+      },
+      {
+       "text": "aluláteresztő szűrővel ($0\\ldots f_s/2$)",
+       "why": "Ez akkor helyes, ha ez a $k=1$, aluláteresztő mintavétel visszaállító szűrője (2. téma)."
+      },
+      {
+       "text": "a mintavétel előtti antialiasing-szűrővel",
+       "why": "Ez akkor helyes, ha ez a mintavétel előtt áll: levágja a sávon kívüli összetevőket, hogy ne legyen átlapolódás (2. téma)."
+      }
+     ]
+    },
+    "explain": "$k\\ge2$ esetén a jel eredeti sávja nem a $0$ körül, hanem az $f_L\\ldots f_H$ tartományban van, és alatta is vannak spektrumképek. Ezért pontosan ezt a sávot kell kiszűrni; aluláteresztő szűrő csak $k=1$-nél jó.\n\n**Jelölések:** $k$ a sáváteresztő mintavétel tartományának sorszáma [–], $f_L$ a jel sávjának alsó határa [Hz], $f_H$ a jel sávjának felső határa [Hz], $f_s$ mintavételi frekvencia [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-301",
+  "title": "Adott a kvantáló kivezérlési tartománya és a bitszám. Melyik képlettel kapod a lépcső nagy",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3. (kvantálás)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Adott a kvantáló kivezérlési tartománya és a bitszám. Melyik képlettel kapod a lépcső nagyságát?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta=\\dfrac{U_{\\max}-U_{\\min}}{2^n}$",
+       "correct": true
+      },
+      {
+       "text": "$e_{\\max}=\\dfrac{\\Delta}{2}$",
+       "why": "Ez akkor helyes, ha ez a kvantálási hiba legnagyobb abszolút értéke túlvezérlés nélkül: a lépcső fele."
+      },
+      {
+       "text": "$N_q=\\dfrac{\\Delta^2}{12}$",
+       "why": "Ez akkor helyes, ha ez a kvantálási zaj teljesítménye: a lépcsőből számolod, ha az már megvan."
+      }
+     ]
+    },
+    "explain": "A tartományt $2^n$ egyforma lépcsőre osztod, mert $n$ bit $2^n$ szintet ad. Pl. $\\pm1\\,\\mathrm{V}$ ($U_{\\max}-U_{\\min}=2\\,\\mathrm{V}$) és $8$ bit ($2^8=256$): $\\Delta=2/256\\approx7{,}8\\,\\mathrm{mV}$. Ebből jön a legnagyobb hiba ($\\Delta/2$) és a zaj ($\\Delta^2/12$).\n\n**Jelölések:** $\\Delta$ kvantálási lépcső [V], $U_{\\max}$ a kivezérlési tartomány felső határa [V], $U_{\\min}$ a kivezérlési tartomány alsó határa [V], $n$ bitszám mintánként [bit], $e_{\\max}$ a kvantálási hiba legnagyobb abszolút értéke [V], $N_q$ a kvantálási zaj teljesítménye [W]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-302",
+  "title": "Melyik tag veszi ezt figyelembe a kvantálási SNR képletében?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas",
+   "ik-mintavetel"
+  ],
+  "origin": "tankönyv 2. fejezet (túlmintavételezés), kártya K005",
+  "statement": "A mintavételi frekvencia nagyobb, mint a hasznos sáv kétszerese, és a visszaállító szűrő csak a hasznos sávot engedi át.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik tag veszi ezt figyelembe a kvantálási SNR képletében?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$10\\lg\\dfrac{f_s}{2B_z}$",
+       "correct": true
+      },
+      {
+       "text": "$10\\lg\\dfrac{3}{C^2}$",
+       "why": "Ez akkor helyes, ha ez a jelalak tagja: a csúcstényezőtől függ, szinusznál $C=\\sqrt2$, így $10\\lg\\frac32=1{,}76\\,\\mathrm{dB}$; háromszögjelnél $C=\\sqrt3$, így $10\\lg1=0$."
+      },
+      {
+       "text": "$6{,}02\\,n$",
+       "why": "Ez akkor helyes, ha ez a bitszám tagja: minden további bit $6{,}02\\,\\mathrm{dB}$-lel javít."
+      }
+     ]
+    },
+    "explain": "A kvantálási zaj a $0\\ldots f_s/2$ sávban egyenletesen oszlik el; a szűrő ebből csak a $B_z$ szélességű részt engedi át, így a zaj az $f_s/(2B_z)$-ed részére csökken. Kétszeres $f_s$ $10\\lg2\\approx+3\\,\\mathrm{dB}$, négyszeres $10\\lg4\\approx+6\\,\\mathrm{dB}$, ez egy bitnyi.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő (hasznos jel) sávszélessége [Hz], $C$ a jel csúcstényezője [–], $n$ bitszám mintánként [bit]\n\n**Példa:** $f_s=48\\,\\mathrm{kHz}$, $B_z=6\\,\\mathrm{kHz}$: $10\\lg\\frac{48}{2\\cdot6}=10\\lg4\\approx6{,}02\\,\\mathrm{dB}$."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-303",
+  "title": "Mennyi a $10\\lg(3/C^2)$ tag értéke háromszögjelre?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "elővizsga f09 (bitszám), kártya K005",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mennyi a $10\\lg(3/C^2)$ tag értéke háromszögjelre?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$0\\,\\mathrm{dB}$",
+       "correct": true
+      },
+      {
+       "text": "$1{,}76\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ennyi szinuszjelre ($C=\\sqrt2$): $10\\lg1{,}5$."
+      },
+      {
+       "text": "$4{,}77\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ennyi négyszögjelre ($C=1$): $10\\lg3$."
+      }
+     ]
+    },
+    "explain": "A háromszögjel csúcstényezője $\\sqrt3$, így $3/C^2=1$ és $10\\lg1=0$. Ilyenkor a kvantálási SNR egyszerűen $6{,}02\\,n$ (és ehhez jön a túlmintavételezési tag, ha van).\n\n**Jelölések:** $C$ a jel csúcstényezője [–], $n$ bitszám mintánként [bit]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-304",
+  "title": "Mit teszel ezzel a hányadossal?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "elővizsga f09, tankönyv 2. fejezet (sáváteresztő mintavétel)",
+  "statement": "Sáváteresztő mintavétel: a sáv felső határának és a sávszélességnek a hányadosa $f_H/B=4{,}17$.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit teszel ezzel a hányadossal?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Lefelé kerekíted egészre: ez $k_{\\max}$",
+       "correct": true
+      },
+      {
+       "text": "Felfelé kerekíted egészre",
+       "why": "Ez akkor helyes, ha Így kerekíted a bitszámot az SNR-képletből: kevesebb bit nem teljesítené az előírást."
+      },
+      {
+       "text": "Törtként számolsz vele tovább",
+       "why": "Ez akkor helyes, ha Így bánsz a mintavételi tartomány határaival ($2f_H/k$, $2f_L/(k-1)$): azoknak nem kell egésznek lenniük."
+      }
+     ]
+    },
+    "explain": "A $k$-adik tartomány csak akkor létezik, ha $k\\le f_H/B$; nagyobb $k$-nál a spektrum képei átlapolódnának. Ezért az egészrészt veszed: itt $k_{\\max}=\\lfloor4{,}17\\rfloor=4$, és a legkisebb mintavételi frekvencia $2f_H/4$.\n\n**Jelölések:** $k_{\\max}$ a legnagyobb használható tartomány-sorszám [–], $k$ a tartomány sorszáma (egész) [–], $f_H$ a jel sávjának felső határa [Hz], $B$ a jel sávszélessége, $f_H-f_L$ [Hz], $f_L$ a jel sávjának alsó határa [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-305",
+  "title": "Melyik SNR-értékre méretezed a bitszámot?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "kidolgozás 3. (dinamikatartomány, M3-T045)",
+  "statement": "A jel szintje egy megadott dinamikatartományon belül változhat, és az előírt jel-zaj viszonynak a leghalkabb jelnél is teljesülnie kell.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik SNR-értékre méretezed a bitszámot?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm{SNR}_{\\min}+D$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{SNR}_{\\min}-1{,}76$",
+       "why": "Ez akkor helyes, ha ezt osztod $6{,}02$-vel teljes kivezérlésű szinusznál ($C=\\sqrt2$, $10\\lg\\frac32=1{,}76\\,\\mathrm{dB}$), ha a jelszint nem változik."
+      },
+      {
+       "text": "$\\mathrm{SNR}_{\\min}-10\\lg\\dfrac{f_s}{2B_z}$",
+       "why": "Ez akkor helyes, ha ennyit kell a bitekből és a jelalakból fedezni túlmintavételezésnél: a szűrő által levágott zaj ennyivel csökkenti a szükséges SNR-t."
+      }
+     ]
+    },
+    "explain": "A képlet teljes kivezérlésre adja az SNR-t. Ha a jel $D$ decibellel halkabb is lehet, a kvantálási zaj ugyanakkora marad, a jel viszont kisebb, ezért teljes kivezérlésnél $D$-vel nagyobb SNR kell: $\\mathrm{SNR}_{\\max}=\\mathrm{SNR}_{\\min}+D$. Ezt helyettesíted az $n$-re rendezett képletbe.\n\n**Jelölések:** $D$ dinamikatartomány: a legnagyobb és a legkisebb jelszint különbsége [dB], $\\mathrm{SNR}_{\\min}$ az előírt (legkisebb) jel-zaj viszony [dB], $n$ bitszám mintánként [bit], $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz], $C$ a jel csúcstényezője [–]\n\n**Példa:** $\\mathrm{SNR}_{\\min}=40\\,\\mathrm{dB}$, $D=30\\,\\mathrm{dB}$, szinusz: $n\\ge\\frac{40+30-1{,}76}{6{,}02}\\approx11{,}34$, tehát $n=12\\,\\mathrm{bit}$."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-306",
+  "title": "Hányszoros túlmintavételezés ér annyit a kvantálási SNR-ben, mint egy további bit?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-kvantalas"
+  ],
+  "origin": "tankönyv 2. fejezet (négyszeres túlmintavételezés)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hányszoros túlmintavételezés ér annyit a kvantálási SNR-ben, mint egy további bit?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Négyszeres",
+       "correct": true
+      },
+      {
+       "text": "Kétszeres",
+       "why": "Ez akkor helyes, ha ez $10\\lg2\\approx+3\\,\\mathrm{dB}$: fél bitnyi javulás."
+      },
+      {
+       "text": "Tizenhatszoros",
+       "why": "Ez akkor helyes, ha ez $10\\lg16\\approx+12\\,\\mathrm{dB}$: két bitnyi javulás."
+      }
+     ]
+    },
+    "explain": "A túlmintavételezési tag $10\\lg\\frac{f_s}{2B_z}$: négyszeres $f_s$-nél $10\\lg4=6{,}02\\,\\mathrm{dB}$, pontosan annyi, amennyit egy bit ad ($20\\lg2$). Feltétel, hogy a visszaállító szűrő sávja ne nőjön.\n\n**Jelölések:** $f_s$ mintavételi frekvencia [Hz], $B_z$ a visszaállító szűrő sávszélessége [Hz]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv02-307",
+  "title": "Melyik képlet adja a sáváteresztő jel legkisebb használható mintavételi frekvenciáját?",
+  "unit": "u02-mintavetel",
+  "tipus": "kartya",
+  "tema": [
+   "ik-mintavetel"
+  ],
+  "origin": "elővizsga f09, kidolgozás 2. (BPF-recept)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik képlet adja a sáváteresztő jel legkisebb használható mintavételi frekvenciáját?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$f_\\text{s,min}=\\dfrac{2f_H}{k_{\\max}}$",
+       "correct": true
+      },
+      {
+       "text": "$f_\\text{s,Nyquist}=2f_H$",
+       "why": "Ez akkor helyes, ha ez a legkisebb mintavételi frekvencia aluláteresztő esetben ($k=1$), amikor a teljes sávot nullától $f_H$-ig átlapolódás nélkül mintavételezed."
+      },
+      {
+       "text": "$f_\\text{s,felső}=\\dfrac{2f_L}{k-1}$",
+       "why": "Ez akkor helyes, ha ez a $k$-adik tartomány felső határa: e fölött a képek már átlapolódnak."
+      }
+     ]
+    },
+    "explain": "A $k$-adik tartomány alsó határa $2f_H/k$, ez $k$ növelésével csökken, ezért a legkisebb érték a legnagyobb használható $k$-nál van. Pl. $60\\ldots80\\,\\mathrm{kHz}$: $B=20\\,\\mathrm{kHz}$, $k_{\\max}=\\lfloor80/20\\rfloor=4$, $f_s=2\\cdot80/4=40\\,\\mathrm{kHz}=2B$ (elvi határ, a gyakorlatban kicsit nagyobbat választasz).\n\n**Jelölések:** $f_\\text{s,min}$ a legkisebb használható mintavételi frekvencia [Hz], $f_\\text{s,Nyquist}$ aluláteresztő jel Nyquist-frekvenciája, $2f_H$ [Hz], $f_\\text{s,felső}$ a $k$-adik tartomány felső határa [Hz], $f_H$ a jel sávjának felső határa [Hz], $k_{\\max}$ a legnagyobb használható tartomány-sorszám [–], $k$ a tartomány sorszáma (egész) [–], $f_s$ mintavételi frekvencia [Hz], $B$ a jel sávszélessége, $f_H-f_L$ [Hz], $f_L$ a jel sávjának alsó határa [Hz]"
+   }
+  ]
+ }
+]

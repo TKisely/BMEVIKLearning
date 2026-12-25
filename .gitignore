@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+dist/
+.astro/
+tools/ingest/.venv/
+sources/raw/
+sources/converted/
+src/generated/
+public/data/
+
+# private share links, never publish
+docs/SOURCES.local.md

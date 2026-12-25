@@ -1,0 +1,659 @@
+[
+ {
+  "id": "ik-q-kv01-001",
+  "title": "Mi a csúcstényező definíciója?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo",
+   "ik-teljesitmeny"
+  ],
+  "origin": "kártya K001",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mi a csúcstényező definíciója?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\hat U/U_\\mathrm{eff}$",
+       "correct": true
+      },
+      {
+       "text": "$P=U_\\mathrm{eff}^2$",
+       "why": "Ez akkor helyes, ha ez a jel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-os ellenálláson: az effektív érték négyzete (1. téma)."
+      },
+      {
+       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
+       "why": "Ez akkor helyes, ha ez a nulla egyenszintű szinuszjel effektív értéke a csúcsértékből (1. téma)."
+      }
+     ]
+    },
+    "explain": "A csúcstényező a csúcsérték ($\\hat U$) és az effektív érték ($U_\\mathrm{eff}$) hányadosa. Azt mutatja meg, hányszor nagyobb a jel legnagyobb kitérése az effektív értéknél, vagyis annál a „négyzetes átlag” értéknél, amely a teljesítményt meghatározza. Dimenzió nélküli szám, legkisebb értéke $1$ (négyszögjel).\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $P$ a jel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on [W]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-002",
+  "title": "Mekkora a nulla egyenszintű szinuszjel csúcstényezője?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo"
+  ],
+  "origin": "kártya K001",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a nulla egyenszintű szinuszjel csúcstényezője?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\sqrt2\\approx1{,}41$",
+       "correct": true
+      },
+      {
+       "text": "$C=\\sqrt3\\approx1{,}73$",
+       "why": "Ez akkor helyes, ha ez a háromszögjel és a fűrészjel csúcstényezője: effektív értékük a csúcsérték √3-ad része (1. téma)."
+      },
+      {
+       "text": "$C=1$",
+       "why": "Ez akkor helyes, ha ez a nulla egyenszintű négyszögjel csúcstényezője: effektív értéke megegyezik a csúcsértékkel (1. téma)."
+      }
+     ]
+    },
+    "explain": "Szinusznál a négyzet átlaga $\\hat U^2/2$, ezért $U_\\mathrm{eff}=\\hat U/\\sqrt2$ és $C=\\hat U/U_\\mathrm{eff}=\\sqrt2$. Fejből tudandó, mert a kvantálási SNR $1{,}76\\,\\mathrm{dB}$-es tagja is ebből jön: $10\\lg(3/C^2)=10\\lg1{,}5$.\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-003",
+  "title": "Melyik jel csúcstényezője pontosan $1$?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo"
+  ],
+  "origin": "kártya K001",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik jel csúcstényezője pontosan $1$?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "a nulla egyenszintű négyszögjelé",
+       "correct": true
+      },
+      {
+       "text": "a nulla egyenszintű szinuszjelé",
+       "why": "Ez akkor helyes, ha a szinuszjel csúcstényezője √2 ≈ 1,41, mert effektív értéke a csúcsérték √2-ed része (1. téma)."
+      },
+      {
+       "text": "a nulla egyenszintű háromszögjelé",
+       "why": "Ez akkor helyes, ha a háromszögjel csúcstényezője √3 ≈ 1,73, mert effektív értéke a csúcsérték √3-ad része (1. téma)."
+      }
+     ]
+    },
+    "explain": "A négyszögjel abszolút értéke végig $\\hat U$, így a négyzete is végig $\\hat U^2$: $U_\\mathrm{eff}=\\hat U$, és $C=\\hat U/U_\\mathrm{eff}=1$. Ennél kisebb csúcstényező nem lehet, mert az effektív érték sosem nagyobb a csúcsértéknél.\n\n**Jelölések:** $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $C$ csúcstényező [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-004",
+  "title": "Mekkora a háromszögjel effektív értéke $\\hat U$ csúcsérték mellett?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo",
+   "ik-teljesitmeny"
+  ],
+  "origin": "kártya K001, K002",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora a háromszögjel effektív értéke $\\hat U$ csúcsérték mellett?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt3$",
+       "correct": true
+      },
+      {
+       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
+       "why": "Ez akkor helyes, ha ez a nulla egyenszintű szinuszjel effektív értéke: a szinusz négyzetének átlaga a csúcsérték négyzetének fele (1. téma)."
+      },
+      {
+       "text": "$U_\\mathrm{eff}=\\hat U$",
+       "why": "Ez akkor helyes, ha ez a nulla egyenszintű négyszögjel effektív értéke: a négyzete végig a csúcsérték négyzete (1. téma)."
+      }
+     ]
+    },
+    "explain": "A háromszög egy-egy lineáris szakaszán a négyzet átlaga $\\frac1T\\int_0^T\\hat U^2\\frac{t^2}{T^2}\\,\\mathrm{d}t=\\hat U^2/3$, ezért $U_\\mathrm{eff}=\\hat U/\\sqrt3$. Ebből a csúcstényező $C=\\sqrt3$; a fűrészjelnél ugyanez jön ki.\n\n**Jelölések:** $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $T$ egy lineáris szakasz hossza (az átlagolás ideje) [s], $t$ idő a szakasz kezdetétől [s], $C$ csúcstényező [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-005",
+  "title": "Melyik jelnek ugyanakkora a csúcstényezője, mint a háromszögjelnek?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo"
+  ],
+  "origin": "kártya K002",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik jelnek ugyanakkora a csúcstényezője, mint a háromszögjelnek?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "a fűrészjelnek",
+       "correct": true
+      },
+      {
+       "text": "a szinuszjelnek",
+       "why": "Ez akkor helyes, ha a nulla egyenszintű szinuszjel csúcstényezője √2, a háromszögé √3 (1. téma)."
+      },
+      {
+       "text": "a négyszögjelnek",
+       "why": "Ez akkor helyes, ha a nulla egyenszintű négyszögjel csúcstényezője 1, mert effektív értéke a csúcsérték (1. téma)."
+      }
+     ]
+    },
+    "explain": "A háromszög két fele egy-egy lineáris szakasz, ugyanolyan, mint a fűrészjel egy periódusa. A négyzet átlaga nem függ attól, hogy a szakasz nő vagy csökken, ezért mindkettőnél $U_\\mathrm{eff}=\\hat U/\\sqrt3$ és $C=\\sqrt3\\approx1{,}73$.\n\n**Jelölések:** $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $C$ csúcstényező [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-006",
+  "title": "Hogyan definiáljuk egy periodikus jel effektív értékét?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny"
+  ],
+  "origin": "kártya K002",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hogyan definiáljuk egy periodikus jel effektív értékét?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U_\\mathrm{eff}^2=\\dfrac1T\\displaystyle\\int_0^T x^2(t)\\,\\mathrm{d}t$",
+       "correct": true
+      },
+      {
+       "text": "$R(\\tau)=E\\big[x(t)\\,x(t+\\tau)\\big]$",
+       "why": "Ez akkor helyes, ha ez az autokorreláció-függvény definíciója: a jel és a $\\tau$-val eltolt önmaga szorzatának várható értéke (1. téma)."
+      },
+      {
+       "text": "$\\hat x=\\sqrt{a^2+b^2}$",
+       "why": "Ez akkor helyes, ha ez az azonos frekvenciájú $a\\sin\\omega t+b\\cos\\omega t$ jel csúcsértéke (1. téma)."
+      }
+     ]
+    },
+    "explain": "Az effektív érték a jel négyzetének egy periódusra vett időátlagából vont gyök („négyzetes középérték”): a jelet négyzetre emeled, integrálod egy $T$ periódusra, osztasz $T$-vel. Ugyanakkora teljesítményt ad, mint az ekkora egyenfeszültség; $1\\,\\mathrm{\\Omega}$-on $P=U_\\mathrm{eff}^2$.\n\n**Jelölések:** $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $T$ periódusidő [s], $x(t)$ a jel pillanatértéke a $t$ időpontban [V], $t$ idő [s], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W], $R(\\tau)$ autokorreláció-függvény [V²], $\\tau$ időeltolás [s], $E$ várható érték (operátor) [–], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-007",
+  "title": "Mekkora egy tetszőleges jel átlagteljesítménye 1 Ω-os ellenálláson?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny",
+   "ik-csucstenyezo"
+  ],
+  "origin": "kártya K001",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora egy tetszőleges jel átlagteljesítménye 1 Ω-os ellenálláson?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P=U_\\mathrm{eff}^2$",
+       "correct": true
+      },
+      {
+       "text": "$P=\\hat U^2/3$",
+       "why": "Ez akkor helyes, ha ez csak a háromszögjel (és a fűrészjel) teljesítménye $1\\,\\mathrm{\\Omega}$-on, mert náluk $U_\\mathrm{eff}=\\hat U/\\sqrt3$ (1. téma)."
+      },
+      {
+       "text": "$P=\\dfrac{a^2}{2}+\\dfrac{b^2}{2}$",
+       "why": "Ez akkor helyes, ha ez az $a\\sin\\omega t+b\\cos\\omega t$ jel teljesítménye $1\\,\\mathrm{\\Omega}$-on: a két ortogonális összetevő teljesítménye összeadódik (1. téma)."
+      }
+     ]
+    },
+    "explain": "Általában $P=U_\\mathrm{eff}^2/R$, és $R=1\\,\\mathrm{\\Omega}$-on ez éppen $U_\\mathrm{eff}^2$. Ezért a csúcstényezős feladatokban a teljesítmény és az effektív érték egymásból azonnal adódik; a konkrét jelalakok képletei ($\\hat U^2$, $\\hat U^2/2$, $\\hat U^2/3$) ennek speciális esetei.\n\n**Jelölések:** $P$ átlagteljesítmény [W], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $R$ a terhelő ellenállás [Ω], $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s], $t$ idő [s]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-008",
+  "title": "Mekkora az $a\\sin\\omega t+b\\cos\\omega t$ jel csúcsértéke?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo"
+  ],
+  "origin": "kártya K003",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora az $a\\sin\\omega t+b\\cos\\omega t$ jel csúcsértéke?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\hat x=\\sqrt{a^2+b^2}$",
+       "correct": true
+      },
+      {
+       "text": "$P=\\dfrac{a^2}{2}+\\dfrac{b^2}{2}$",
+       "why": "Ez akkor helyes, ha ez ugyanennek a jelnek az átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on, nem a csúcsértéke (1. téma)."
+      },
+      {
+       "text": "$U_\\mathrm{eff}=\\hat U/\\sqrt2$",
+       "why": "Ez akkor helyes, ha ez egy szinuszjel effektív értéke a csúcsértékből; az összevont szinusznál a csúcsérték után ez a következő lépés (1. téma)."
+      }
+     ]
+    },
+    "explain": "Azonos frekvenciájú szinusz és koszinusz egyetlen $A\\sin(\\omega t+\\varphi)$ szinusszá vonható össze. Mivel $90^\\circ$-kal el vannak tolva, a két amplitúdó „derékszögben” adódik össze (Pitagorasz): $A=\\sqrt{a^2+b^2}$. Nem $a+b$, mert a két tag nem egyszerre éri el a csúcsát.\n\n**Jelölések:** $\\hat x$ a jel csúcsértéke [V], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s], $t$ idő [s], $A$ az összevont szinusz amplitúdója (= $\\hat x$) [V], $\\varphi$ az összevont szinusz kezdőfázisa [rad], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W], $U_\\mathrm{eff}$ effektív érték [V], $\\hat U$ egy szinuszjel csúcsértéke [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-009",
+  "title": "Mennyi a $\\sin\\omega t\\cdot\\cos\\omega t$ szorzat periódusra vett átlaga?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny"
+  ],
+  "origin": "kártya K003",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mennyi a $\\sin\\omega t\\cdot\\cos\\omega t$ szorzat periódusra vett átlaga?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$0$",
+       "correct": true
+      },
+      {
+       "text": "$\\tfrac12$",
+       "why": "Ez akkor helyes, ha ennyi a $\\sin^2\\omega t$ (és a $\\cos^2\\omega t$) periódusátlaga; ebből jön a szinusz teljesítménye, $P=\\hat U^2/2$ (1. téma)."
+      },
+      {
+       "text": "$\\tfrac1{\\sqrt2}$",
+       "why": "Ez akkor helyes, ha ennyi az egységnyi amplitúdójú szinusz effektív értéke: $\\sqrt{1/2}$ (1. téma)."
+      }
+     ]
+    },
+    "explain": "A $\\sin$ és a $\\cos$ ortogonális: szorzatuk $\\tfrac12\\sin2\\omega t$, aminek az átlaga egy periódusra nulla. Ezért az $a\\sin\\omega t+b\\cos\\omega t$ négyzetében a $2ab\\sin\\omega t\\cos\\omega t$ kereszttag kiesik, és a teljesítmények egyszerűen összeadódnak: $P=\\dfrac{a^2}2+\\dfrac{b^2}2$.\n\n**Jelölések:** $\\omega$ körfrekvencia [rad/s], $t$ idő [s], $a$ a szinuszos összetevő amplitúdója [V], $b$ a koszinuszos összetevő amplitúdója [V], $P$ átlagteljesítmény $1\\,\\mathrm{\\Omega}$-on [W], $\\hat U$ a szinusz csúcsértéke [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-010",
+  "title": "Hogyan fejezed ki decibelben, hányszorosa az egyik teljesítmény a másiknak?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny",
+   "ik-decibel"
+  ],
+  "origin": "saját",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hogyan fejezed ki decibelben, hányszorosa az egyik teljesítmény a másiknak?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$a=10\\lg\\dfrac{P_2}{P_1}\\ \\mathrm{dB}$",
+       "correct": true
+      },
+      {
+       "text": "$a=20\\lg\\dfrac{U_2}{U_1}\\ \\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ez két feszültség (amplitúdó) arányának decibeles alakja: mivel $P\\sim U^2$, itt $20\\lg$ kell (1. téma)."
+      },
+      {
+       "text": "$P_\\text{dBm}=10\\lg\\dfrac{P}{1\\,\\mathrm{mW}}\\ \\mathrm{dBm}$",
+       "why": "Ez akkor helyes, ha ez a dBm-ben megadott abszolút teljesítményszint: a teljesítmény az $1\\,\\mathrm{mW}$-hoz viszonyítva (5. téma, teljesítménymérleg)."
+      }
+     ]
+    },
+    "explain": "A decibel egy teljesítményarány tízes alapú logaritmusának tízszerese: $10\\lg(P_2/P_1)$. A kétszeres teljesítmény $10\\lg2\\approx3\\,\\mathrm{dB}$, a tízszeres $10\\lg10=10\\,\\mathrm{dB}$. Feszültségaránynál $20\\lg$ kell, mert a teljesítmény a feszültség négyzetével arányos.\n\n**Jelölések:** $P_2$ az összehasonlított teljesítmény [W], $P_1$ a viszonyítási (alap) teljesítmény [W], $U_2$ az összehasonlított feszültség (amplitúdó) [V], $U_1$ a viszonyítási feszültség (amplitúdó) [V], $P$ teljesítmény (a dBm-nél az abszolút érték) [W], $U$ feszültség [V], $a$ két teljesítmény (feszültség) arányának decibeles értéke [dB], $P_\\text{dBm}$ abszolút teljesítményszint [dBm]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-011",
+  "title": "Mit jelent, hogy egy véletlen jel gyengén stacionárius?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny"
+  ],
+  "origin": "kidolgozás 3. (Jelleírás)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit jelent, hogy egy véletlen jel gyengén stacionárius?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "várható értéke állandó, autokorrelációja csak $\\tau$-tól függ",
+       "correct": true
+      },
+      {
+       "text": "egyetlen realizáció időátlagaiból megkapjuk a folyamat jellemzőit",
+       "why": "Ez akkor helyes, ha ez az ergodikusság: az időátlag megegyezik a sokaságátlaggal (1. téma, jelleírás)."
+      },
+      {
+       "text": "teljesítménysűrűség-spektruma minden frekvencián állandó",
+       "why": "Ez akkor helyes, ha ez a fehér zaj definíciója: minden frekvencián ugyanakkora a teljesítménysűrűség (1. téma, jelleírás)."
+      }
+     ]
+    },
+    "explain": "A gyenge (tág értelmű) stacionaritás csak az első két momentumot köti: a várható érték nem függ az időtől, és az $R(t_1,t_2)$ autokorreláció csak a két időpont különbségétől, $\\tau=t_2-t_1$-től függ, attól nem, hogy hol vagyunk az időtengelyen.\n\n**Jelölések:** $R$ autokorreláció-függvény [V²], $\\tau$ a két időpont különbsége (időeltolás) [s], $t_1$ az első időpont [s], $t_2$ a második időpont [s]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-012",
+  "title": "Mit jelent, hogy egy véletlen folyamat ergodikus?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny"
+  ],
+  "origin": "kidolgozás 3. (Jelleírás)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit jelent, hogy egy véletlen folyamat ergodikus?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "egyetlen realizáció időátlagaiból megkapjuk a folyamat jellemzőit",
+       "correct": true
+      },
+      {
+       "text": "várható értéke állandó, autokorrelációja csak $\\tau$-tól függ",
+       "why": "Ez akkor helyes, ha ez a gyenge stacionaritás: az első két momentum nem függ az időtől (1. téma, jelleírás)."
+      },
+      {
+       "text": "teljesítménysűrűség-spektruma minden frekvencián állandó",
+       "why": "Ez akkor helyes, ha ez a fehér zaj definíciója (1. téma, jelleírás)."
+      }
+     ]
+    },
+    "explain": "Ergodikus folyamatnál az időátlag (egy realizáció hosszú megfigyelése) és a sokaságátlag (sok realizáció ugyanabban a pillanatban) megegyezik. Ezért elég egyetlen hosszú mérés a várható érték, az autokorreláció és a teljesítmény meghatározásához.\n\n**Jelölések:** $\\tau$ időeltolás: a két vizsgált időpont különbsége [s]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-013",
+  "title": "Mit ad meg az autokorreláció-függvény $R(0)$ értéke?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny"
+  ],
+  "origin": "saját",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mit ad meg az autokorreláció-függvény $R(0)$ értéke?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "a jel átlagteljesítményét",
+       "correct": true
+      },
+      {
+       "text": "a jel effektív értékét",
+       "why": "Ez akkor helyes, ha az effektív érték ennek a gyöke: $U_\\mathrm{eff}=\\sqrt{R(0)}$ (1. téma)."
+      },
+      {
+       "text": "a jel egyenszintjét",
+       "why": "Ez akkor helyes, ha az egyenszint a jel várható értéke (időátlaga); a gyenge stacionaritás ennek állandóságát kéri (1. téma)."
+      }
+     ]
+    },
+    "explain": "$R(\\tau)=E[x(t)\\,x(t+\\tau)]$, így $\\tau=0$-nál $R(0)=E[x^2(t)]$: a jel négyzetének várható értéke. Ez éppen az átlagteljesítmény ($1\\,\\mathrm{\\Omega}$-on), és egyben $U_\\mathrm{eff}^2$.\n\n**Jelölések:** $R(0)$ az autokorreláció-függvény értéke nulla eltolásnál [V²], $\\tau$ időeltolás [s], $E$ várható érték (operátor) [–], $x(t)$ a jel pillanatértéke a $t$ időpontban [V], $t$ idő [s], $U_\\mathrm{eff}$ effektív érték [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-014",
+  "title": "Csúcstényező-feladatban mi az első érdemi lépés?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo",
+   "ik-teljesitmeny"
+  ],
+  "origin": "kártya K001, K002",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Csúcstényező-feladatban mi az első érdemi lépés?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "kiszámolod az effektív értéket a négyzet átlagából",
+       "correct": true
+      },
+      {
+       "text": "elosztod a csúcsértéket az effektív értékkel",
+       "why": "Ez akkor helyes, ha ez a feladat utolsó lépése, $C=\\hat U/U_\\mathrm{eff}$; ehhez előbb kell az effektív érték (1. téma)."
+      },
+      {
+       "text": "összevonod a szinuszt és a koszinuszt egy szinusszá",
+       "why": "Ez akkor helyes, ha ez az $a\\sin\\omega t+b\\cos\\omega t$ alakú jel feladatának első lépése: így kapod a jel csúcsértékét (1. téma)."
+      }
+     ]
+    },
+    "explain": "A csúcsérték ($\\hat U$) általában adott vagy leolvasható a jelalakról; a nehezebb rész az effektív érték: $U_\\mathrm{eff}^2=\\frac1T\\int_0^T x^2(t)\\,\\mathrm{d}t$. Utána $C=\\hat U/U_\\mathrm{eff}$ már egy osztás.\n\n**Jelölések:** $\\hat U$ csúcsérték: a jel legnagyobb abszolút értéke [V], $U_\\mathrm{eff}$ effektív érték: a négyzet időátlagának gyöke [V], $T$ periódusidő [s], $x(t)$ a jel pillanatértéke [V], $t$ idő [s], $C$ csúcstényező [–], $a$ a szinuszos összetevő amplitúdója [V], $\\omega$ körfrekvencia [rad/s], $b$ a koszinuszos összetevő amplitúdója [V]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-301",
+  "title": "Hány decibelnek felel meg, ha a feszültség (azonos ellenálláson) a kétszeresére nő?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-decibel",
+   "ik-teljesitmeny"
+  ],
+  "origin": "kidolgozás 0. (dB-ökölszabályok)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Hány decibelnek felel meg, ha a feszültség (azonos ellenálláson) a kétszeresére nő?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$6\\,\\mathrm{dB}$",
+       "correct": true
+      },
+      {
+       "text": "$3\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ennyi a kétszeres teljesítmény: $10\\lg2\\approx3\\,\\mathrm{dB}$."
+      },
+      {
+       "text": "$20\\,\\mathrm{dB}$",
+       "why": "Ez akkor helyes, ha ennyi a tízszeres feszültség (vagy a százszoros teljesítmény): $20\\lg10=20\\,\\mathrm{dB}$."
+      }
+     ]
+    },
+    "explain": "Feszültségaránynál $20\\lg$ kell, mert a teljesítmény a feszültség négyzetével arányos: $20\\lg2\\approx6\\,\\mathrm{dB}$, ugyanannyi, mint a négyszeres teljesítmény $10\\lg4$-e. Ezekkel az ökölszabályokkal ($\\times2$ teljesítmény $3\\,\\mathrm{dB}$, $\\times2$ feszültség $6\\,\\mathrm{dB}$, $\\times10$ teljesítmény $10\\,\\mathrm{dB}$) fejben váltasz."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-302",
+  "title": "Melyik kifejezéssel váltod át?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-decibel",
+   "ik-teljesitmeny"
+  ],
+  "origin": "tankönyv 2. fejezet (szivárgás), kidolgozás 0.",
+  "statement": "A feladat egy jel-zaj viszonyt decibelben ad meg ($x\\,\\mathrm{dB}$), a további számoláshoz a lineáris teljesítményarány kell.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik kifejezéssel váltod át?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{P_1}{P_2}=10^{x/10}$",
+       "correct": true
+      },
+      {
+       "text": "$\\dfrac{U_1}{U_2}=10^{x/20}$",
+       "why": "Ez akkor helyes, ha Így kapod a feszültség-, amplitúdó- vagy térerősségarányt egy decibeles értékből, mert ott $20\\lg$ volt a definíció."
+      },
+      {
+       "text": "$\\mathrm{SNR}=\\dfrac32\\cdot2^{2n}$",
+       "why": "Ez akkor helyes, ha ez a teljes kivezérlésű szinusz kvantálási jel-zaj viszonya lineárisan, $n$ bitnél; decibelben $6{,}02n+1{,}76$ (a $\\frac32=3/C^2$ szinusznál, $C=\\sqrt2$)."
+      }
+     ]
+    },
+    "explain": "Teljesítményarányra a decibel $10\\lg$, ezért visszafelé $10^{x/10}$: pl. $26\\,\\mathrm{dB}\\to10^{2{,}6}\\approx400$-szoros. A dB-t mindig lineárisra váltod, mielőtt teljesítményeket összeadsz.\n\n**Jelölések:** $P_1/P_2$ két teljesítmény aránya [–], $U_1/U_2$ két feszültség aránya [–], $\\mathrm{SNR}$ jel-zaj viszony, lineárisan [–], $x$ a decibelben adott érték [dB], $n$ bitszám mintánként [bit], $C$ a jel csúcstényezője [–]"
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-303",
+  "title": "Mekkora két különböző frekvenciájú szinusz összegének átlagteljesítménye 1 Ω-on?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-teljesitmeny",
+   "ik-csucstenyezo"
+  ],
+  "origin": "tankönyv 1. fejezet (két koszinusz)",
+  "statement": "",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Mekkora két különböző frekvenciájú szinusz összegének átlagteljesítménye 1 Ω-on?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P=\\dfrac{A_1^2}{2}+\\dfrac{A_2^2}{2}$",
+       "correct": true
+      },
+      {
+       "text": "$P=\\dfrac{(A_1+A_2)^2}{2}$",
+       "why": "Ez akkor helyes, ha ez két azonos frekvenciájú és azonos fázisú szinusz összegének teljesítménye: ekkor egyetlen $A_1+A_2$ amplitúdójú szinusz keletkezik."
+      },
+      {
+       "text": "$\\hat x=\\sqrt{A_1^2+A_2^2}$",
+       "why": "Ez akkor helyes, ha ez két azonos frekvenciájú, $90^\\circ$-kal eltolt összetevő (szinusz és koszinusz) összegének csúcsértéke."
+      }
+     ]
+    },
+    "explain": "Különböző frekvenciájú összetevők szorzatának időátlaga nulla, ezért a négyzetre emeléskor a kereszttag kiesik, és a teljesítmények egyszerűen összeadódnak. Ezt a teljesítményt használod a csúcstényezőhöz: $C=\\hat x/\\sqrt P$.\n\n**Jelölések:** $P$ átlagteljesítmény 1 Ω-on [W], $A_1$ az egyik szinusz amplitúdója [V], $A_2$ a másik szinusz amplitúdója [V], $C$ csúcstényező [–], $\\hat x$ a jel csúcsértéke [V]\n\n**Példa:** $A_1=2\\,\\mathrm{V}$, $A_2=1\\,\\mathrm{V}$: $P=\\frac{2^2}{2}+\\frac{1^2}{2}=2+0{,}5=2{,}5\\,\\mathrm{W}$."
+   }
+  ]
+ },
+ {
+  "id": "ik-q-kv01-304",
+  "title": "Melyik képlettel kapod ezekből a csúcstényezőt?",
+  "unit": "u01-jelek",
+  "tipus": "kartya",
+  "tema": [
+   "ik-csucstenyezo",
+   "ik-teljesitmeny"
+  ],
+  "origin": "tankönyv 1. fejezet, kártya K001",
+  "statement": "Egy jel csúcsértékét és $1\\,\\mathrm{\\Omega}$-on vett átlagteljesítményét már kiszámoltad.",
+  "steps": [
+   {
+    "id": "s1",
+    "prompt": "Melyik képlettel kapod ezekből a csúcstényezőt?",
+    "hints": [],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\dfrac{\\hat x}{\\sqrt P}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm{PAPR}=\\dfrac{P_{\\max}}{P}$",
+       "why": "Ez akkor helyes, ha ez a csúcs- és az átlagteljesítmény aránya (PAPR), pl. egy QAM-konstellációnál; a csúcstényező ennek a gyöke."
+      },
+      {
+       "text": "$P=\\dfrac{\\hat x^2}{2}$",
+       "why": "Ez akkor helyes, ha ez a szinuszjel átlagteljesítménye $1\\,\\mathrm{\\Omega}$-on a csúcsértékből; csak tiszta szinusznál igaz."
+      }
+     ]
+    },
+    "explain": "A csúcstényező a csúcsérték és az effektív érték hányadosa, és $1\\,\\mathrm{\\Omega}$-on $U_\\mathrm{eff}=\\sqrt P$. Ezért a teljesítményből gyököt vonsz, és ezzel osztod a csúcsértéket. Szinusznál $\\sqrt2$ jön ki, két különböző frekvenciájú szinusz összegénél nagyobb érték.\n\n**Jelölések:** $C$ csúcstényező [–], $\\hat x$ a jel csúcsértéke [V], $P$ átlagteljesítmény 1 Ω-on [W], $U_\\mathrm{eff}$ effektív érték [V], $P_{\\max}$ csúcsteljesítmény [W]"
+   }
+  ]
+ }
+]

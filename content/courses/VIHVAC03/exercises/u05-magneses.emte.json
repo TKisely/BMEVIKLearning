@@ -1,0 +1,192 @@
+[
+ {
+  "id": "emt-beugro-belso-l",
+  "title": "Belső induktivitás",
+  "unit": "u05-magneses",
+  "tipus": "kartya",
+  "tema": [
+   "emt-induktivitas",
+   "emt-energia-magneses"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 32. és 33. tétel keresztkérdés",
+  "statement": "Miből adódik a hengeres vezető belső induktivitása?",
+  "steps": [
+   {
+    "id": "mibol",
+    "prompt": "Miből származik?",
+    "hints": [
+     "$W_m = \\frac{1}{2}L_bI^2$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "a vezető belsejében kialakuló mágneses térben tárolt energiából",
+       "correct": true
+      },
+      {
+       "text": "a vezetők közötti térben tárolt mágneses energiából",
+       "why": "Ez a külső induktivitás, pl. a koax $L' = \\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$."
+      },
+      {
+       "text": "a skin-hatás okozta veszteségből",
+       "why": "Az a hosszegységre eső ellenállás ($R'$) frekvenciafüggését okozza."
+      }
+     ]
+    },
+    "explain": "$W_{m,\\text{belső}} = \\frac{1}{2}L_bI^2$."
+   },
+   {
+    "id": "ertek",
+    "prompt": "Mennyi egyenáramon, homogén áramsűrűségű hengeres vezetőre, hosszegységenként?",
+    "hints": [
+     "Nemmágneses huzalra $\\mu_0/(8\\pi) = 50\\,\\mathrm{nH/m}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$L_b' = \\frac{\\mu}{8\\pi}$, a sugártól függetlenül",
+       "correct": true
+      },
+      {
+       "text": "$L' = \\frac{\\mu}{2\\pi}\\ln(r_2/r_1)$",
+       "why": "Ez a koax külső induktivitása."
+      },
+      {
+       "text": "$L' \\approx \\frac{\\mu}{\\pi}\\ln(d/r_0)$",
+       "why": "Ez a kéteres vezeték induktivitása."
+      }
+     ]
+    },
+    "explain": "$L_b' = \\mu/(8\\pi)$, nemmágneses huzalra 50 nH/m."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-vektorpotencial",
+  "title": "A mágneses vektorpotenciál egyenlete",
+  "unit": "u05-magneses",
+  "tipus": "kartya",
+  "tema": [
+   "emt-vektorpotencial"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 28. és 31. tétel",
+  "statement": "$\\mathbf{B} = \\nabla\\times\\mathbf{A}$, Coulomb-mérték: $\\nabla\\cdot\\mathbf{A} = 0$, homogén közeg.",
+  "steps": [
+   {
+    "id": "poisson",
+    "prompt": "Melyik egyenlet érvényes $\\mathbf{A}$-ra?",
+    "hints": [
+     "Írd be $\\mathbf{B} = \\nabla\\times\\mathbf{A}$-t a $\\nabla\\times\\mathbf{H} = \\mathbf{J}$ egyenletbe."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\Phi = -\\rho/\\varepsilon$",
+       "why": "Ez az elektrosztatikai Poisson-egyenlet."
+      },
+      {
+       "text": "$\\Delta\\Phi = \\nabla\\cdot\\mathbf{E}_b$",
+       "why": "Ez az áramlási tér Poisson-egyenlete."
+      }
+     ]
+    },
+    "explain": "$\\Delta\\mathbf{A} = -\\mu\\mathbf{J}$, megoldása $\\mathbf{A} = \\frac{\\mu}{4\\pi}\\int\\frac{\\mathbf{J}}{|\\mathbf{r} - \\mathbf{r}'|}\\mathrm{d}V'$, ebből vezethető le a Biot-Savart-törvény."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért vezethető be a vektorpotenciál?",
+    "hints": [
+     "Forrásmentes mező rotációként írható."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "mert $\\nabla\\cdot\\mathbf{B} = 0$",
+       "correct": true
+      },
+      {
+       "text": "mert $\\nabla\\times\\mathbf{E} = \\mathbf{0}$",
+       "why": "Ez az elektrosztatikai skalárpotenciál feltétele."
+      },
+      {
+       "text": "mert árammentes térben $\\nabla\\times\\mathbf{H} = \\mathbf{0}$",
+       "why": "Ez a mágneses skalárpotenciál feltétele."
+      }
+     ]
+    },
+    "explain": "$\\nabla\\cdot\\mathbf{B} = 0$, így $\\mathbf{B} = \\nabla\\times\\mathbf{A}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-beugro-indukcio",
+  "title": "Nyugalmi és mozgási indukció",
+  "unit": "u05-magneses",
+  "tipus": "kartya",
+  "tema": [
+   "emt-indukcio"
+  ],
+  "origin": "EMTA vizsga beugró gyorsfelkészítő, 32. és 33. tétel",
+  "statement": "$U_i = \\oint_L (\\mathbf{E} + \\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r} = -\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t}$",
+  "steps": [
+   {
+    "id": "nyugalmi",
+    "prompt": "Mi okozza a nyugalmi indukciót?",
+    "hints": [
+     "Nyugvó hurokra $\\mathbf{v} = \\mathbf{0}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "az időben változó mágneses tér, a hurok áll",
+       "correct": true
+      },
+      {
+       "text": "a mágneses térben mozgó vezető, a tér állandó",
+       "why": "Ez a mozgási indukció, a Lorentz-erő választja szét a töltéseket."
+      },
+      {
+       "text": "a vezetőben folyó egyenáram",
+       "why": "Egyenáram időben állandó teret kelt, az nem indukál."
+      }
+     ]
+    },
+    "explain": "Nyugalmi indukció: $-\\int_A \\partial_t\\mathbf{B}\\cdot\\mathrm{d}\\mathbf{A}$, mozgási: $\\oint(\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$."
+   },
+   {
+    "id": "mozgasi",
+    "prompt": "Melyik képlet adja a mozgási indukciót?",
+    "hints": [
+     "A Lorentz-erő egységnyi töltésre."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U = \\oint_L (\\mathbf{v}\\times\\mathbf{B})\\cdot\\mathrm{d}\\mathbf{r}$",
+       "correct": true
+      },
+      {
+       "text": "$U = -\\int_A \\frac{\\partial\\mathbf{B}}{\\partial t}\\cdot\\mathrm{d}\\mathbf{A}$",
+       "why": "Ez a nyugalmi indukció."
+      },
+      {
+       "text": "$L = \\Psi/I$",
+       "why": "Ez az öninduktivitás."
+      }
+     ]
+    },
+    "explain": "$\\mathbf{E}_b = \\mathbf{v}\\times\\mathbf{B}$, ennek vonalintegrálja."
+   }
+  ]
+ }
+]

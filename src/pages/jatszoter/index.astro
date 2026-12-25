@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'
+import Lab from '../../components/Lab'
+---
+<Base title="Játszótér">
+  <h1>Játszótér</h1>
+  <p class="muted lab-intro">Kísérleti válaszadási módok, főleg telefonra. Próbáld ki mindet, és mondd el, melyik gyors és melyik szórakoztató. A legjobbak kerülnek be a feladatokba.</p>
+  <Lab client:only="react" />
+</Base>

@@ -1,0 +1,313 @@
+[
+ {
+  "id": "emt-aramlasi-alapegyenletek",
+  "course": "VIHVAC03",
+  "name": "A stacionárius áramlási tér egyenletei, határfeltételek",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "stacionárius áramlási tér",
+   "áramlási tér",
+   "stacionárius áramlás",
+   "div j",
+   "div j = 0",
+   "differenciális ohm-törvény",
+   "j = szigma e",
+   "fajlagos vezetőképesség",
+   "vezetőképesség",
+   "neumann peremfeltétel",
+   "vezető szigetelő határ",
+   "inhomogén vezetőképesség",
+   "áramlási határfeltétel"
+  ]
+ },
+ {
+  "id": "emt-aramsuruseg",
+  "course": "VIHVAC03",
+  "name": "Áramsűrűség, pont- és vonalforrás",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "áramsűrűség",
+   "j vektor",
+   "pontforrás",
+   "vonalforrás",
+   "áramforrás végtelen közegben",
+   "átfolyó áram",
+   "áram felületen át",
+   "körlap áram"
+  ]
+ },
+ {
+  "id": "emt-ellenallas-aramlasi",
+  "course": "VIHVAC03",
+  "name": "Ellenállás és vezetés áramlási térben",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "ellenállás",
+   "konduktancia",
+   "szivárgási ellenállás",
+   "szivárgás",
+   "átmeneti ellenállás",
+   "r = u / i",
+   "koax szivárgás",
+   "körgyűrű ellenállás",
+   "nyomtatott áramkör ellenállás",
+   "furatok közötti ellenállás"
+  ]
+ },
+ {
+  "id": "emt-joule-teljesitmeny",
+  "course": "VIHVAC03",
+  "name": "Disszipált (Joule-) teljesítmény",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "joule",
+   "joule-veszteség",
+   "joule veszteség",
+   "disszipált teljesítmény",
+   "hőteljesítmény",
+   "teljesítménysűrűség",
+   "p = j^2 / szigma",
+   "ri^2"
+  ]
+ },
+ {
+  "id": "emt-aramlasi-analogia",
+  "course": "VIHVAC03",
+  "name": "Elektrosztatikai analógia, G = σC/ε",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "elektrosztatikai analógia",
+   "elektrosztatikus analógia",
+   "g = szigma / epszilon c",
+   "kisülési időállandó",
+   "tau = epszilon / szigma",
+   "relaxációs idő",
+   "kapacitás és szivárgás"
+  ]
+ },
+ {
+  "id": "emt-retegzett-aramlas",
+  "course": "VIHVAC03",
+  "name": "Rétegzett vezető közeg, határfelületi töltés",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "rétegzett vezető",
+   "két réteg",
+   "kétrétegű",
+   "nem ideális dielektrikum",
+   "réteghatár",
+   "határfelületi töltés áramlás",
+   "rétegzett síkkondenzátor szivárgás",
+   "veszteséges dielektrikum"
+  ]
+ },
+ {
+  "id": "emt-foldelo",
+  "course": "VIHVAC03",
+  "name": "Földelő, földelési ellenállás, tükörforrás",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "földelő",
+   "földelés",
+   "földelési ellenállás",
+   "földelő gömb",
+   "földelő félgömb",
+   "elásott gömb",
+   "tükörforrás",
+   "azonos előjelű tükörforrás",
+   "szétterjedési ellenállás"
+  ]
+ },
+ {
+  "id": "emt-lepesfeszultseg",
+  "course": "VIHVAC03",
+  "name": "Lépésfeszültség",
+  "unit": "u04-aramlasi",
+  "syn": [
+   "lépésfeszültség",
+   "lépés feszültség",
+   "érintési feszültség",
+   "felszíni potenciál",
+   "step voltage"
+  ]
+ },
+ {
+  "id": "emt-magneses-alapegyenletek",
+  "course": "VIHVAC03",
+  "name": "A stacionárius mágneses tér egyenletei, anyagjellemzők",
+  "unit": "u05-magneses",
+  "syn": [
+   "stacionárius mágneses tér",
+   "magnetosztatika",
+   "rot h = j",
+   "div b = 0",
+   "mágnesezettség",
+   "relatív permeabilitás",
+   "b = mű h",
+   "mágneses térerősség",
+   "mágneses indukció vektor"
+  ]
+ },
+ {
+  "id": "emt-gerjesztesi-torveny",
+  "course": "VIHVAC03",
+  "name": "Gerjesztési (Ampère-) törvény",
+  "unit": "u05-magneses",
+  "syn": [
+   "gerjesztési törvény",
+   "ampère",
+   "ampère-törvény",
+   "ampere torveny",
+   "gerjesztés",
+   "hengeres vezető tere",
+   "egyenes vezető tere",
+   "koax mágneses tere",
+   "h = i / 2 pi r"
+  ]
+ },
+ {
+  "id": "emt-biot-savart",
+  "course": "VIHVAC03",
+  "name": "Biot-Savart-törvény",
+  "unit": "u05-magneses",
+  "syn": [
+   "biot-savart",
+   "biot savart",
+   "biot",
+   "savart",
+   "körvezető",
+   "köráram",
+   "körvezető középpontja",
+   "hurok tengelyén",
+   "áramhurok tere"
+  ]
+ },
+ {
+  "id": "emt-magneses-fluxus",
+  "course": "VIHVAC03",
+  "name": "Mágneses fluxus, tekercsfluxus",
+  "unit": "u05-magneses",
+  "syn": [
+   "mágneses fluxus",
+   "fluxus",
+   "tekercsfluxus",
+   "fluxuskapcsolódás",
+   "psi fluxus",
+   "weber",
+   "vasmagfluxus"
+  ]
+ },
+ {
+  "id": "emt-induktivitas",
+  "course": "VIHVAC03",
+  "name": "Öninduktivitás",
+  "unit": "u05-magneses",
+  "syn": [
+   "induktivitás",
+   "öninduktivitás",
+   "önindukciós együttható",
+   "l = psi / i",
+   "külső induktivitás",
+   "belső induktivitás",
+   "lecher-vezeték",
+   "lecher",
+   "kettősvezeték",
+   "koax induktivitás"
+  ]
+ },
+ {
+  "id": "emt-kolcsonos-induktivitas",
+  "course": "VIHVAC03",
+  "name": "Kölcsönös induktivitás",
+  "unit": "u05-magneses",
+  "syn": [
+   "kölcsönös induktivitás",
+   "kölcsönös indukciós együttható",
+   "l12",
+   "l21",
+   "csatolt tekercsek",
+   "csatolás",
+   "mutual inductance"
+  ]
+ },
+ {
+  "id": "emt-szolenoid-toroid",
+  "course": "VIHVAC03",
+  "name": "Szolenoid és toroid",
+  "unit": "u05-magneses",
+  "syn": [
+   "szolenoid",
+   "tekercs tere",
+   "hosszú tekercs",
+   "toroid",
+   "gyűrűtekercs",
+   "vasmag",
+   "közepes erővonalhossz",
+   "mágneses kör"
+  ]
+ },
+ {
+  "id": "emt-indukcio",
+  "course": "VIHVAC03",
+  "name": "Indukciótörvény, indukált feszültség",
+  "unit": "u05-magneses",
+  "syn": [
+   "indukció",
+   "indukciótörvény",
+   "faraday",
+   "faraday-törvény",
+   "indukált feszültség",
+   "lenz",
+   "lenz-törvény",
+   "nyugalmi indukció",
+   "mozgási indukció",
+   "u = -dpsi/dt"
+  ]
+ },
+ {
+  "id": "emt-energia-magneses",
+  "course": "VIHVAC03",
+  "name": "Mágneses energia",
+  "unit": "u05-magneses",
+  "syn": [
+   "mágneses energia",
+   "mágneses energiasűrűség",
+   "tárolt energia tekercs",
+   "1/2 l i^2",
+   "w_m",
+   "csatolt tekercsek energiája"
+  ]
+ },
+ {
+  "id": "emt-lorentz-ero",
+  "course": "VIHVAC03",
+  "name": "Lorentz-erő, erő áramvezetőre",
+  "unit": "u05-magneses",
+  "syn": [
+   "lorentz",
+   "lorentz-erő",
+   "lorentz ero",
+   "v x b",
+   "erő vezetőre",
+   "párhuzamos vezetők ereje",
+   "f = b i l",
+   "erőmentes mozgás"
+  ]
+ },
+ {
+  "id": "emt-vektorpotencial",
+  "course": "VIHVAC03",
+  "name": "Vektorpotenciál, mágneses dipólus",
+  "unit": "u05-magneses",
+  "syn": [
+   "vektorpotenciál",
+   "mágneses vektorpotenciál",
+   "a vektor",
+   "coulomb-mérték",
+   "mágneses dipólus",
+   "dipólusmomentum",
+   "mágneses momentum",
+   "forgatónyomaték hurok"
+  ]
+ }
+]

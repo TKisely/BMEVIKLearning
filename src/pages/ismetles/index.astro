@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'
+import { ReviewEntry, HomeStats } from '../../components/Widgets'
+import { MissEntry } from '../../components/Rontott'
+---
+<Base title="Napi ismétlés">
+  <h1>Napi ismétlés</h1>
+  <p class="muted">Amit már gyakoroltál, az egyre ritkábban, de visszajön: 1, 2, 5, majd 12 nap múlva. Ha elrontod, hamarabb jön újra.</p>
+  <HomeStats client:only="react" />
+  <ReviewEntry client:only="react" />
+  <MissEntry client:only="react" />
+</Base>

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "ik-crc",
+  "course": "VITMAB05",
+  "name": "Ciklikus kód, CRC",
+  "unit": "u03-kodolas",
+  "syn": [
+   "crc",
+   "ciklikus kod",
+   "ciklikus",
+   "fcs",
+   "generatorpolinom",
+   "polinomosztas",
+   "mod 2 osztas",
+   "keretellenorzo"
+  ]
+ },
+ {
+  "id": "ik-duobinaris",
+  "course": "VITMAB05",
+  "name": "Duobináris átvitel, prekódolás",
+  "unit": "u06-pam",
+  "syn": [
+   "duobinaris",
+   "duobinary",
+   "prekodolas",
+   "differencialis kodolas",
+   "kontrollalt athallas",
+   "nyquist ii",
+   "partial response"
+  ]
+ },
+ {
+  "id": "ik-doppler",
+  "course": "VITMAB05",
+  "name": "Doppler-eltolódás, konstellációforgás",
+  "unit": "u07-digmod",
+  "syn": [
+   "doppler",
+   "doppler eltolodas",
+   "doppler-effektus",
+   "konstellacio forgas",
+   "fazisforgas",
+   "fazistures"
+  ]
+ },
+ {
+  "id": "ik-e1",
+  "course": "VITMAB05",
+  "name": "E1, PCM-keret, telefónia",
+  "unit": "u11-forgalom",
+  "syn": [
+   "e1",
+   "pcm keret",
+   "pcm30",
+   "pcm-30",
+   "idores",
+   "keretcsuszas",
+   "ts0",
+   "ts16",
+   "multikeret",
+   "telefonkozpont",
+   "telefonia",
+   "2048 kbit/s",
+   "jelzescsatorna"
+  ]
+ }
+]

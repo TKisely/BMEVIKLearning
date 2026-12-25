@@ -1,0 +1,3089 @@
+[
+ {
+  "unit": "u01-jelek",
+  "title": "Összevont szinusz amplitúdója",
+  "tex": "A=\\sqrt{a^2+b^2},\\quad \\mathrm{tg}\\,\\varphi=\\dfrac{b}{a}",
+  "use": "Azonos frekvenciájú $a\\sin\\omega t+b\\cos\\omega t$ összevonása egyetlen $A\\sin(\\omega t+\\varphi)$ szinusszá: ez adja a csúcsértéket. **Tipp:** Csak azonos frekvenciánál szabad így összevonni, különböző frekvenciáknál a csúcsértéket külön kell keresni.",
+  "symbols": [
+   [
+    "A",
+    "az összevont szinusz amplitúdója (csúcsértéke) [V]"
+   ],
+   [
+    "a",
+    "a szinuszos összetevő amplitúdója [V]"
+   ],
+   [
+    "b",
+    "a koszinuszos összetevő amplitúdója [V]"
+   ],
+   [
+    "\\varphi",
+    "az összevont szinusz kezdőfázisa [rad]"
+   ],
+   [
+    "\\omega",
+    "körfrekvencia [rad/s]"
+   ],
+   [
+    "t",
+    "idő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Átlagteljesítmény összegzése",
+  "tex": "P=\\dfrac{A_1^2}{2}+\\dfrac{A_2^2}{2}+\\ldots",
+  "use": "Különböző frekvenciájú szinuszok összegének átlagteljesítménye $1\\ \\mathrm{\\Omega}$-on: az összetevők teljesítményei összeadódnak. **Tipp:** Azonos frekvenciájú összetevőknél előbb vond össze őket ($A^2/2$), mert ott a kereszttag nem esik ki.",
+  "symbols": [
+   [
+    "P",
+    "átlagteljesítmény $1\\ \\mathrm{\\Omega}$-on [W]"
+   ],
+   [
+    "A_1",
+    "az első szinusz amplitúdója [V]"
+   ],
+   [
+    "A_2",
+    "a második szinusz amplitúdója [V]"
+   ],
+   [
+    "A",
+    "az összevont szinusz amplitúdója [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Effektív érték",
+  "tex": "U_\\mathrm{eff}=\\sqrt{P}=\\sqrt{\\dfrac1T\\displaystyle\\int_0^T x^2(t)\\,\\mathrm{d}t}",
+  "use": "Effektív érték a teljesítményből ($1\\ \\mathrm{\\Omega}$-on), vagy a négyzet időátlagából, ha a jel alakja adott (négyszög, fűrész). **Tipp:** Szinusznál $U_\\mathrm{eff}=A/\\sqrt2$, integrálni nem kell.",
+  "symbols": [
+   [
+    "U_\\mathrm{eff}",
+    "effektív érték [V]"
+   ],
+   [
+    "P",
+    "átlagteljesítmény $1\\ \\mathrm{\\Omega}$-on [W]"
+   ],
+   [
+    "T",
+    "a jel periódusideje [s]"
+   ],
+   [
+    "x",
+    "a jel pillanatértéke [V]"
+   ],
+   [
+    "t",
+    "idő [s]"
+   ],
+   [
+    "A",
+    "a szinusz amplitúdója [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Csúcstényező",
+  "tex": "C=\\dfrac{\\hat x}{U_\\mathrm{eff}}=\\dfrac{\\hat x}{\\sqrt P}",
+  "use": "A csúcstényező: a csúcsérték és az effektív érték hányadosa. **Tipp:** Decibelben $20\\lg C$ (szinusz: $3{,}01\\ \\mathrm{dB}$).",
+  "symbols": [
+   [
+    "C",
+    "csúcstényező [1]"
+   ],
+   [
+    "\\hat x",
+    "a jel csúcsértéke (legnagyobb abszolút értéke) [V]"
+   ],
+   [
+    "U_\\mathrm{eff}",
+    "effektív érték [V]"
+   ],
+   [
+    "P",
+    "átlagteljesítmény $1\\ \\mathrm{\\Omega}$-on [W]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Alapjelek csúcstényezői",
+  "tex": "C_\\text{szinusz}=\\sqrt2,\\quad C_\\text{négyszög}=1,\\quad C_\\text{háromszög}=C_\\text{fűrész}=\\sqrt3",
+  "use": "Fejből tudandó csúcstényezők: ezekkel indul a kvantálási SNR számolása is.",
+  "symbols": [
+   [
+    "C_\\text{szinusz}",
+    "szinusz csúcstényezője [1]"
+   ],
+   [
+    "C_\\text{négyszög}",
+    "szimmetrikus négyszögjel csúcstényezője [1]"
+   ],
+   [
+    "C_\\text{háromszög}",
+    "háromszögjel csúcstényezője [1]"
+   ],
+   [
+    "C_\\text{fűrész}",
+    "fűrészjel csúcstényezője [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Legnagyobb csúcstényező",
+  "tex": "C_{\\max}=\\sqrt{2N}",
+  "use": "$N$ darab egyforma amplitúdójú, különböző frekvenciájú szinusz összegének legnagyobb lehetséges csúcstényezője (ha a csúcsok egyszerre jönnek): csúcs $N A$, effektív érték $A\\sqrt{N/2}$.",
+  "symbols": [
+   [
+    "C_{\\max}",
+    "a csúcstényező felső korlátja [1]"
+   ],
+   [
+    "N",
+    "a szinuszok száma [1]"
+   ],
+   [
+    "A",
+    "egy szinusz amplitúdója [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u01-jelek",
+  "title": "Decibel-átváltás",
+  "tex": "a_\\text{dB}=10\\lg\\dfrac{P_2}{P_1}=20\\lg\\dfrac{U_2}{U_1}",
+  "use": "Teljesítményarány és feszültség- (amplitúdó-) arány decibelben, visszafelé $10^{a_\\text{dB}/10}$, illetve $10^{a_\\text{dB}/20}$. **Tipp:** Kétszeres teljesítmény $3\\ \\mathrm{dB}$, kétszeres feszültség $6\\ \\mathrm{dB}$.",
+  "symbols": [
+   [
+    "a_\\text{dB}",
+    "az arány decibelben [dB]"
+   ],
+   [
+    "P_1",
+    "viszonyítási teljesítmény [W]"
+   ],
+   [
+    "P_2",
+    "a vizsgált teljesítmény [W]"
+   ],
+   [
+    "U_1",
+    "viszonyítási feszültség [V]"
+   ],
+   [
+    "U_2",
+    "a vizsgált feszültség [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Mintavételi frekvencia",
+  "tex": "f_s\\ge2f_{\\max}",
+  "use": "Aluláteresztő (0-tól induló) jel mintavételi frekvenciája, visszaállításhoz aluláteresztő szűrő kell.",
+  "symbols": [
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "f_{\\max}",
+    "a jel legnagyobb frekvenciája [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Sávszélesség és sávszám",
+  "tex": "B=f_H-f_L,\\qquad k_{\\max}=\\left\\lfloor\\dfrac{f_H}{B}\\right\\rfloor",
+  "use": "Sáváteresztő jelnél először a sávszélesség és a legnagyobb használható $k$. **Tipp:** Lefelé kerekítesz egészre.",
+  "symbols": [
+   [
+    "B",
+    "a jel sávszélessége [Hz]"
+   ],
+   [
+    "f_H",
+    "a sáv felső határa [Hz]"
+   ],
+   [
+    "f_L",
+    "a sáv alsó határa [Hz]"
+   ],
+   [
+    "k_{\\max}",
+    "a legnagyobb megengedett sorszám [1]"
+   ],
+   [
+    "k",
+    "a tartomány sorszáma (egész) [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Sávközepes mintavételi sáv",
+  "tex": "\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1},\\qquad k=1,2,\\ldots,k_{\\max}",
+  "use": "Sáváteresztő mintavétel: $k$-nként egy megengedett $f_s$-tartomány, a legkisebb $f_s$ a $k_{\\max}$-hoz tartozó $2f_H/k_{\\max}$. **Tipp:** $k=1$-nél a felső korlát végtelen (ez az aluláteresztő eset), a $k_{\\max}$-os tartomány gyakran egyetlen pontra szűkül.",
+  "symbols": [
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "f_H",
+    "a sáv felső határa [Hz]"
+   ],
+   [
+    "f_L",
+    "a sáv alsó határa [Hz]"
+   ],
+   [
+    "k",
+    "a tartomány sorszáma (egész) [1]"
+   ],
+   [
+    "k_{\\max}",
+    "a legnagyobb megengedett sorszám [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Tükörfrekvencia",
+  "tex": "f_\\text{kép}=\\lvert f-m f_s\\rvert,\\qquad m=0,1,2,\\ldots",
+  "use": "Hová kerül egy $f$ frekvenciájú komponens mintavétel után (spektrumképek, átlapolódás): a $0\\ldots f_s/2$ sávba eső kép hallatszik. **Tipp:** A kimeneti szűrő csillapítását ($10^{-a/20}$-szoros amplitúdó) a képre kell alkalmazni.",
+  "symbols": [
+   [
+    "f_\\text{kép}",
+    "a komponens képének frekvenciája [Hz]"
+   ],
+   [
+    "f",
+    "a bemeneti komponens frekvenciája [Hz]"
+   ],
+   [
+    "m",
+    "egész szám [1]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "a",
+    "a kimeneti szűrő csillapítása a kép frekvenciáján [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Kvantálási lépcső és zaj",
+  "tex": "\\Delta=\\dfrac{U_{\\max}-U_{\\min}}{2^n},\\qquad N_q=\\dfrac{\\Delta^2}{12}",
+  "use": "Kvantálási lépcső a kivezérlési tartományból, és az egyenletes eloszlású kvantálási zaj teljesítménye. **Tipp:** A legnagyobb kvantálási hiba $\\Delta/2$.",
+  "symbols": [
+   [
+    "\\Delta",
+    "kvantálási lépcső [V]"
+   ],
+   [
+    "U_{\\max}",
+    "a kivezérlési tartomány felső határa [V]"
+   ],
+   [
+    "U_{\\min}",
+    "a kivezérlési tartomány alsó határa [V]"
+   ],
+   [
+    "n",
+    "bitszám mintánként [bit]"
+   ],
+   [
+    "N_q",
+    "kvantálási zajteljesítmény $1\\ \\mathrm{\\Omega}$-on [W]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Kvantálási SNR",
+  "tex": "\\mathrm{SNR}=6{,}02\\,n+10\\lg\\dfrac{3}{C^2}+10\\lg\\dfrac{f_s}{2B_z}\\ [\\mathrm{dB}]",
+  "use": "Teljes kivezérlésű jel kvantálási jel-zaj viszonya, szinusznál ($C=\\sqrt2$) és $f_s=2B_z$-nél $6{,}02\\,n+1{,}76$, háromszögjelnél $6{,}02\\,n$. **Tipp:** Egy bit $6{,}02\\ \\mathrm{dB}$, egy $f_s$-duplázás csak $3\\ \\mathrm{dB}$, $10\\lg\\frac{3}{C^2}=4{,}77-20\\lg C$.",
+  "symbols": [
+   [
+    "n",
+    "bitszám mintánként [bit]"
+   ],
+   [
+    "C",
+    "a jel csúcstényezője [1]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "B_z",
+    "a visszaállító szűrő sávszélessége [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Szükséges bitszám",
+  "tex": "n\\ge\\dfrac{\\mathrm{SNR}_{\\min}-10\\lg\\dfrac{3}{C^2}-10\\lg\\dfrac{f_s}{2B_z}}{6{,}02}",
+  "use": "Szükséges bitszám az előírt jel-zaj viszonyhoz, ha dinamikatartomány is van, $\\mathrm{SNR}_{\\min}+D$-re méretezel. **Tipp:** Mindig felfelé kerekíts egészre (pl. $10{,}34\\to11$ bit).",
+  "symbols": [
+   [
+    "n",
+    "bitszám mintánként [bit]"
+   ],
+   [
+    "\\mathrm{SNR}_{\\min}",
+    "az előírt legkisebb jel-zaj viszony [dB]"
+   ],
+   [
+    "C",
+    "a jel csúcstényezője [1]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "B_z",
+    "a visszaállító szűrő sávszélessége [Hz]"
+   ],
+   [
+    "D",
+    "dinamikatartomány [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-mintavetel",
+  "title": "Bitsebesség",
+  "tex": "R_b=f_s\\,n",
+  "use": "A PCM-jel bitsebessége (beszéd: $8\\ \\mathrm{kHz}\\cdot8\\ \\mathrm{bit}=64\\ \\mathrm{kbit/s}$).",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "n",
+    "bitszám mintánként [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Entrópia",
+  "tex": "H=-\\sum_i p_i\\log_2p_i",
+  "use": "A forrás entrópiája (átlagos információtartalma szimbólumonként) a valószínűségekből. **Tipp:** Számológépen $\\log_2$ helyett $\\lg$, osztva $\\lg2$-vel, a $p_i=0$ tag 0-t ad.",
+  "symbols": [
+   [
+    "H",
+    "entrópia [bit/szimbólum]"
+   ],
+   [
+    "p_i",
+    "az $i$-edik szimbólum valószínűsége [1]"
+   ],
+   [
+    "i",
+    "a szimbólum sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Egyenletes eloszlású entrópia",
+  "tex": "H=\\log_2M",
+  "use": "$M$ egyformán valószínű kimenet entrópiája (ez a legnagyobb lehetséges entrópia). **Tipp:** Fix hosszú kódhoz $\\lceil\\log_2M\\rceil$ bit kell (32 szimbólum: 5, 33 szimbólum: 6 bit).",
+  "symbols": [
+   [
+    "H",
+    "entrópia [bit/szimbólum]"
+   ],
+   [
+    "M",
+    "a lehetséges kimenetek száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Átlagos szóhossz",
+  "tex": "\\bar L=\\sum_i p_i\\,l_i",
+  "use": "Átlagos kódszóhossz a Huffman- (Shannon-, Shannon-Fano-) kód elkészítése után.",
+  "symbols": [
+   [
+    "\\bar L",
+    "átlagos kódszóhossz [bit/szimbólum]"
+   ],
+   [
+    "p_i",
+    "az $i$-edik szimbólum valószínűsége [1]"
+   ],
+   [
+    "l_i",
+    "az $i$-edik kódszó hossza [bit]"
+   ],
+   [
+    "i",
+    "a szimbólum sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Kódolás hatásfoka",
+  "tex": "\\eta=\\dfrac{H}{\\bar L}",
+  "use": "A kód hatásfoka: mennyire közelíti meg az átlagos hossz az entrópiát. **Tipp:** $\\bar L\\ge H$ mindig, egyenlőség csak $p_i=2^{-l_i}$ esetén.",
+  "symbols": [
+   [
+    "\\eta",
+    "hatásfok [1]"
+   ],
+   [
+    "H",
+    "entrópia [bit/szimbólum]"
+   ],
+   [
+    "\\bar L",
+    "átlagos kódszóhossz [bit/szimbólum]"
+   ],
+   [
+    "p_i",
+    "az $i$-edik szimbólum valószínűsége [1]"
+   ],
+   [
+    "l_i",
+    "az $i$-edik kódszó hossza [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Kraft-egyenlőtlenség",
+  "tex": "\\sum_i2^{-l_i}\\le1",
+  "use": "Kraft-McMillan: létezik-e prefix (egyértelműen megfejthető) kód a megadott kódszóhosszakkal. **Tipp:** Teljesülése csak azt mondja, hogy létezik ilyen kód, azt nem, hogy egy adott kód jó.",
+  "symbols": [
+   [
+    "l_i",
+    "az $i$-edik kódszó hossza [bit]"
+   ],
+   [
+    "i",
+    "a kódszó sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Shannon-kódhossz",
+  "tex": "l_i=\\left\\lceil\\log_2\\dfrac{1}{p_i}\\right\\rceil",
+  "use": "Shannon-kód kódszóhosszai, a kódszó a $\\sum_{j<i}p_j$ kumulált valószínűség bináris törtjének első $l_i$ bitje.",
+  "symbols": [
+   [
+    "l_i",
+    "az $i$-edik kódszó hossza [bit]"
+   ],
+   [
+    "p_i",
+    "az $i$-edik szimbólum valószínűsége (csökkenő sorrendben) [1]"
+   ],
+   [
+    "p_j",
+    "a $j$-edik szimbólum valószínűsége [1]"
+   ],
+   [
+    "i",
+    "a szimbólum sorszáma [1]"
+   ],
+   [
+    "j",
+    "az előző szimbólumok sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Blokkos kódolás",
+  "tex": "p(xy)=p(x)\\,p(y),\\qquad \\bar L=\\dfrac{\\bar L_{\\text{pár}}}{2}",
+  "use": "Szimbólumpárok kódolásakor: a párok valószínűsége (független szimbólumok), majd a páronkénti átlagos hossz felezése. **Tipp:** Így juthatsz 1 bit/szimbólum alá kétszimbólumos forrásnál.",
+  "symbols": [
+   [
+    "p",
+    "valószínűség [1]"
+   ],
+   [
+    "x",
+    "a pár első szimbóluma [1]"
+   ],
+   [
+    "y",
+    "a pár második szimbóluma [1]"
+   ],
+   [
+    "\\bar L",
+    "átlagos kódszóhossz szimbólumonként [bit/szimbólum]"
+   ],
+   [
+    "\\bar L_{\\text{pár}}",
+    "átlagos kódszóhossz páronként [bit/pár]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Forrás bitsebessége",
+  "tex": "R_b=R_s\\,\\bar L",
+  "use": "A kódolt jel bitsebessége a szimbólumsebességből, $N$ szimbólum tárolásához $N\\bar L$ bit kell.",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "R_s",
+    "szimbólumsebesség [szimbólum/s]"
+   ],
+   [
+    "\\bar L",
+    "átlagos kódszóhossz [bit/szimbólum]"
+   ],
+   [
+    "N",
+    "a szimbólumok száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Minimális távolság",
+  "tex": "d_{\\min}=\\min_{c\\ne0}w(c)",
+  "use": "Lineáris kód kódtávolsága: a legkisebb súlyú (legkevesebb 1-est tartalmazó) nem nulla kódszó súlya.",
+  "symbols": [
+   [
+    "d_{\\min}",
+    "kódtávolság [1]"
+   ],
+   [
+    "c",
+    "kódszó [1]"
+   ],
+   [
+    "w",
+    "súly: az 1-esek száma a kódszóban [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Hibajelzés és javítás",
+  "tex": "e_\\text{jelez}=d_{\\min}-1,\\qquad t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor",
+  "use": "Hány hibát jelez, illetve javít biztosan a kód. **Tipp:** Fordítva: $t$ hiba jelzéséhez $d_{\\min}\\ge t+1$, javításához $d_{\\min}\\ge2t+1$.",
+  "symbols": [
+   [
+    "e_\\text{jelez}",
+    "jelezhető hibák száma [1]"
+   ],
+   [
+    "t",
+    "javítható hibák száma [1]"
+   ],
+   [
+    "d_{\\min}",
+    "kódtávolság [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Ellenőrző mátrix",
+  "tex": "G=[\\,I_k\\mid B\\,]\\ \\Rightarrow\\ H^{\\mathrm{T}}=\\begin{bmatrix}B\\\\ I_{n-k}\\end{bmatrix}",
+  "use": "Szisztematikus generátormátrixból a paritásellenőrző mátrix transzponáltja: $B$ alá egységmátrix. **Tipp:** Ha csak a kódszavak adottak: $k=\\log_2(\\text{kódszavak száma})$, és $k$ lineárisan független kódszó a $G$ sorai.",
+  "symbols": [
+   [
+    "G",
+    "generátormátrix ($k\\times n$) [1]"
+   ],
+   [
+    "I_k",
+    "$k\\times k$-s egységmátrix [1]"
+   ],
+   [
+    "B",
+    "a paritásbitekhez tartozó rész ($k\\times(n-k)$) [1]"
+   ],
+   [
+    "H",
+    "paritásellenőrző mátrix [1]"
+   ],
+   [
+    "I_{n-k}",
+    "$(n-k)\\times(n-k)$-s egységmátrix [1]"
+   ],
+   [
+    "n",
+    "kódszóhossz [bit]"
+   ],
+   [
+    "k",
+    "üzenethossz [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Szindróma számítása",
+  "tex": "s=v\\cdot H^{\\mathrm{T}}",
+  "use": "A vett szó szindrómája, $s=0$: kódszó, különben a szindróma $H^{\\mathrm{T}}$ annyiadik sora, ahányadik bit hibás (egyhiba). **Tipp:** Mod 2 számolj, ha $H^{\\mathrm{T}}$-ban két egyforma sor van, az a két egyhiba nem különböztethető meg.",
+  "symbols": [
+   [
+    "s",
+    "szindróma ($n-k$ bites) [1]"
+   ],
+   [
+    "v",
+    "vett szó [1]"
+   ],
+   [
+    "H",
+    "paritásellenőrző mátrix [1]"
+   ],
+   [
+    "n",
+    "kódszóhossz [bit]"
+   ],
+   [
+    "k",
+    "üzenethossz [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Javított kódszó",
+  "tex": "c=v\\oplus e",
+  "use": "Javítás: a vett szóhoz hozzáadod (XOR) a szindrómához tartozó hibamintát.",
+  "symbols": [
+   [
+    "c",
+    "a javított kódszó [1]"
+   ],
+   [
+    "v",
+    "vett szó [1]"
+   ],
+   [
+    "e",
+    "hibaminta (az egyhibánál egyetlen 1-es) [1]"
+   ],
+   [
+    "\\oplus",
+    "modulo-2 összeadás (XOR) [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Hamming-korlát",
+  "tex": "\\sum_{i=0}^{t}\\binom{n}{i}\\le2^{n-k}",
+  "use": "Hamming-korlát: elég-e a $2^{n-k}$ szindróma $t$ hiba javításához, egyhibára $1+n\\le2^{n-k}$. **Tipp:** Egyenlőségnél a kód perfekt (pl. Hamming (7,4): $1+7=2^3$).",
+  "symbols": [
+   [
+    "t",
+    "javítható hibák száma [1]"
+   ],
+   [
+    "n",
+    "kódszóhossz [bit]"
+   ],
+   [
+    "i",
+    "a hibák száma az összegben [1]"
+   ],
+   [
+    "k",
+    "üzenethossz [bit]"
+   ],
+   [
+    "\\binom{n}{i}",
+    "binomiális együttható: $i$ hibás hely kiválasztásainak száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Singleton-korlát",
+  "tex": "n\\ge d_{\\min}+k-1",
+  "use": "Singleton-korlát: legalább milyen hosszú kódszó kell adott üzenethosszhoz és kódtávolsághoz. **Tipp:** Csak alsó korlát: ellenőrizd, hogy a kapott $n$-nel tényleg összeáll-e a kód.",
+  "symbols": [
+   [
+    "n",
+    "kódszóhossz [bit]"
+   ],
+   [
+    "d_{\\min}",
+    "kódtávolság [1]"
+   ],
+   [
+    "k",
+    "üzenethossz [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-kodolas",
+  "title": "Ciklikus kód kódszava",
+  "tex": "c(x)=x^r u(x)+\\big[x^r u(x)\\bmod g(x)\\big]",
+  "use": "CRC-kódszó: az üzenet után $r$ darab 0, mod 2 osztás $g(x)$-szel, a maradék ($r$ bit) kerül a végére. **Tipp:** Ellenőrzéskor a vett szót osztva 0 maradéknak kell kijönnie.",
+  "symbols": [
+   [
+    "c",
+    "kódszó polinomja [1]"
+   ],
+   [
+    "x",
+    "a polinom változója [1]"
+   ],
+   [
+    "r",
+    "a generátorpolinom fokszáma [1]"
+   ],
+   [
+    "u",
+    "üzenetpolinom [1]"
+   ],
+   [
+    "g",
+    "generátorpolinom [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Hullámhossz",
+  "tex": "\\lambda=\\dfrac{c}{f}",
+  "use": "Hullámhossz a frekvenciából, minden terjedési és antennaképlet ezzel indul.",
+  "symbols": [
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "c",
+    "fénysebesség, $3\\cdot10^8$ [m/s]"
+   ],
+   [
+    "f",
+    "frekvencia [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Szabadtéri csillapítás",
+  "tex": "a_0=20\\lg\\dfrac{4\\pi r}{\\lambda}",
+  "use": "Szabadtéri csillapítás izotróp antennák között. **Tipp:** Visszafelé a legnagyobb távolság: $r=\\frac{\\lambda}{4\\pi}10^{a_0/20}$, kétszeres $r$ vagy $f$: $+6\\ \\mathrm{dB}$.",
+  "symbols": [
+   [
+    "a_0",
+    "szabadtéri csillapítás [dB]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "f",
+    "frekvencia [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Vett teljesítmény",
+  "tex": "P_R=P_T+G_T+G_R-a_0-L_k\\ [\\mathrm{dBW}]",
+  "use": "Teljesítménymérleg: vett teljesítmény decibelben (vagy ugyanebből a szükséges adóteljesítmény, illetve a megengedhető $a_0$). **Tipp:** Mindig dBW-ben vagy dBm-ben számolj, a végén váltsd vissza wattra.",
+  "symbols": [
+   [
+    "P_R",
+    "vett teljesítmény [dBW]"
+   ],
+   [
+    "P_T",
+    "adóteljesítmény [dBW]"
+   ],
+   [
+    "G_T",
+    "adóantenna nyeresége [dB]"
+   ],
+   [
+    "G_R",
+    "vevőantenna nyeresége [dB]"
+   ],
+   [
+    "a_0",
+    "szabadtéri csillapítás [dB]"
+   ],
+   [
+    "L_k",
+    "kábel- és csatlakozóveszteség [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "dBW és dBm",
+  "tex": "P_\\text{dBW}=10\\lg\\dfrac{P}{1\\ \\mathrm{W}},\\qquad P_\\text{dBm}=P_\\text{dBW}+30",
+  "use": "Teljesítmény átváltása decibelre, visszafelé $P=10^{P_\\text{dBW}/10}\\ \\mathrm{W}$.",
+  "symbols": [
+   [
+    "P_\\text{dBW}",
+    "teljesítményszint 1 W-hoz képest [dBW]"
+   ],
+   [
+    "P",
+    "teljesítmény [W]"
+   ],
+   [
+    "P_\\text{dBm}",
+    "teljesítményszint 1 mW-hoz képest [dBm]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Linkmargó",
+  "tex": "M_t=P_R-P_{R,\\min}",
+  "use": "Tartalék (fading margin): mennyivel van a vett szint az érzékenység fölött.",
+  "symbols": [
+   [
+    "M_t",
+    "tartalék [dB]"
+   ],
+   [
+    "P_R",
+    "vett teljesítmény [dBW]"
+   ],
+   [
+    "P_{R,\\min}",
+    "a vevő érzékenysége, legkisebb szükséges vett teljesítmény [dBW]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Antennanyereség",
+  "tex": "G=\\dfrac{4\\pi A_h}{\\lambda^2}",
+  "use": "Antenna nyeresége és hatásos felülete közti kapcsolat (bármelyik irányba rendezve: $A_h=G\\lambda^2/(4\\pi)$). **Tipp:** Decibelben $10\\lg G$, az izotróp antennánál $G=1$.",
+  "symbols": [
+   [
+    "G",
+    "antennanyereség (lineáris) [1]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ],
+   [
+    "A_h",
+    "hatásos felület [m²]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Antennafelület",
+  "tex": "A_h=R^2\\pi",
+  "use": "Parabolaantenna hatásos felülete a tükör sugarából (ideális esetben a geometriai felület). **Tipp:** Átmérővel: $G=(\\pi d/\\lambda)^2$, ne keverd össze a sugarat és az átmérőt.",
+  "symbols": [
+   [
+    "A_h",
+    "hatásos felület [m²]"
+   ],
+   [
+    "R",
+    "a parabolatükör sugara [m]"
+   ],
+   [
+    "d",
+    "a parabolatükör átmérője [m]"
+   ],
+   [
+    "G",
+    "antennanyereség (lineáris) [1]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Bemeneti feszültség",
+  "tex": "U=\\sqrt{P_R\\,R_\\text{be}}",
+  "use": "A vett feszültség illesztett vevőbemeneten, ha a vett teljesítmény wattban megvan.",
+  "symbols": [
+   [
+    "U",
+    "a vevő bemeneti feszültsége (effektív érték) [V]"
+   ],
+   [
+    "P_R",
+    "vett teljesítmény [W]"
+   ],
+   [
+    "R_\\text{be}",
+    "a vevő bemeneti ellenállása [Ω]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Hullámhossz",
+  "tex": "\\lambda=\\dfrac{c}{f}",
+  "use": "Hullámhossz: a zónahatárhoz és az antennamagassághoz kell.",
+  "symbols": [
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "c",
+    "fénysebesség, $3\\cdot10^8$ [m/s]"
+   ],
+   [
+    "f",
+    "frekvencia [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Zónahatár távolsága",
+  "tex": "r_h=\\dfrac{4h_Th_R}{\\lambda}",
+  "use": "Az interferenciazóna határa (a legtávolabbi térerősség-maximum): ezen túl a térerősség már monoton csökken. **Tipp:** A legtávolabbi minimum (kioltás) $2h_Th_R/\\lambda$-nál van: olvasd el, melyiket kérdezik.",
+  "symbols": [
+   [
+    "r_h",
+    "a zónahatár távolsága [m]"
+   ],
+   [
+    "h_T",
+    "adóantenna magassága [m]"
+   ],
+   [
+    "h_R",
+    "vevőantenna magassága [m]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Szükséges antennamagasság",
+  "tex": "h_R=\\dfrac{\\lambda r}{4h_T}",
+  "use": "Milyen magasra tedd a vevőantennát, hogy adott távolságban a legalsó térerősség-maximumban legyen. **Tipp:** A maximumban a csillapítás $6\\ \\mathrm{dB}$-lel kisebb a szabadtérinél.",
+  "symbols": [
+   [
+    "h_R",
+    "vevőantenna magassága [m]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "h_T",
+    "adóantenna magassága [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Síkföldi csillapítás, zónahatáron túl",
+  "tex": "a_\\mathrm{sz}=20\\lg\\dfrac{r^2}{h_Th_R}-G_T-G_R",
+  "use": "**Közelítő képlet, távoli vevőre.** Ha a vevő már a zónahatáron túl van ($r>4h_Th_R/\\lambda$), a $\\sin$ helyettesíthető az argumentumával, és ez az egyszerű alak marad. Tökéletes reflexiót feltételez. **Tipp:** Előbb ellenőrizd, hogy $r>4h_Th_R/\\lambda$, ha nem, a pontos képlet kell. Nincs benne frekvencia és nincs 2-es szorzó, felezett antennamagasság $+6\\ \\mathrm{dB}$.",
+  "symbols": [
+   [
+    "a_\\mathrm{sz}",
+    "szakaszcsillapítás [dB]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "h_T",
+    "adóantenna magassága [m]"
+   ],
+   [
+    "h_R",
+    "vevőantenna magassága [m]"
+   ],
+   [
+    "G_T",
+    "adóantenna nyeresége [dB]"
+   ],
+   [
+    "G_R",
+    "vevőantenna nyeresége [dB]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Síkföldi csillapítás, zónán belül (pontos)",
+  "tex": "a_\\mathrm{sz}=20\\lg\\dfrac{4\\pi r}{\\lambda}-20\\lg\\left(2\\left\\lvert\\sin\\dfrac{2\\pi h_Th_R}{\\lambda r}\\right\\rvert\\right)-G_T-G_R",
+  "use": "**Általános képlet, bármilyen távolságra jó.** Szabadtéri csillapítás mínusz a kétutas tényező (a direkt és a visszavert hullám összegződése). Az interferenciazónán belül ($r<4h_Th_R/\\lambda$) csak ez használható: ott a vett szint maximumok és minimumok között ingadozik. **Tipp:** A szinusz argumentuma radiánban van.",
+  "symbols": [
+   [
+    "a_\\mathrm{sz}",
+    "szakaszcsillapítás [dB]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "h_T",
+    "adóantenna magassága [m]"
+   ],
+   [
+    "h_R",
+    "vevőantenna magassága [m]"
+   ],
+   [
+    "G_T",
+    "adóantenna nyeresége [dB]"
+   ],
+   [
+    "G_R",
+    "vevőantenna nyeresége [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Állóhullám-arány",
+  "tex": "\\dfrac{E_{\\max}}{E_{\\min}}=\\dfrac{1+\\lvert\\Gamma\\rvert}{1-\\lvert\\Gamma\\rvert}=\\sqrt{\\dfrac{P_{\\max}}{P_{\\min}}}",
+  "use": "Nem teljes reflexiónál a térerősség (és a vett teljesítmény) ingadozása a reflexiós tényezőből. **Tipp:** Teljesítményarányban négyzetre emelsz, decibelben $20\\lg(E_{\\max}/E_{\\min})=10\\lg(P_{\\max}/P_{\\min})$.",
+  "symbols": [
+   [
+    "E_{\\max}",
+    "legnagyobb térerősség [V/m]"
+   ],
+   [
+    "E_{\\min}",
+    "legkisebb térerősség [V/m]"
+   ],
+   [
+    "\\Gamma",
+    "reflexiós tényező [1]"
+   ],
+   [
+    "P_{\\max}",
+    "legnagyobb vett teljesítmény [W]"
+   ],
+   [
+    "P_{\\min}",
+    "legkisebb vett teljesítmény [W]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-radio",
+  "title": "Reflexiós tényező",
+  "tex": "\\lvert\\Gamma\\rvert=\\dfrac{q-1}{q+1},\\qquad q=\\dfrac{E_{\\max}}{E_{\\min}}",
+  "use": "Visszafelé: a mért ingadozásból a reflexiós tényező abszolút értéke. **Tipp:** Teljesítményekből előbb gyököt vonsz: $q=\\sqrt{P_{\\max}/P_{\\min}}$.",
+  "symbols": [
+   [
+    "\\Gamma",
+    "reflexiós tényező [1]"
+   ],
+   [
+    "q",
+    "a térerősségek aránya [1]"
+   ],
+   [
+    "P_{\\max}",
+    "legnagyobb vett teljesítmény [W]"
+   ],
+   [
+    "P_{\\min}",
+    "legkisebb vett teljesítmény [W]"
+   ],
+   [
+    "E_{\\max}",
+    "legnagyobb térerősség [V/m]"
+   ],
+   [
+    "E_{\\min}",
+    "legkisebb térerősség [V/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "Vivő amplitúdója és modulációs fok",
+  "tex": "U_v=\\dfrac{\\hat s}{1+m}=\\dfrac{u_{\\max}+u_{\\min}}{2},\\qquad m=\\dfrac{u_{\\max}-u_{\\min}}{u_{\\max}+u_{\\min}}",
+  "use": "AM-DSB: vivőamplitúdó a csúcsértékből, illetve oszcilloszkópon a burkoló legnagyobb és legkisebb értékéből. **Tipp:** Csúcstól csúcsig mért értéket előbb felezz.",
+  "symbols": [
+   [
+    "U_v",
+    "vivőamplitúdó [V]"
+   ],
+   [
+    "\\hat s",
+    "a modulált jel csúcsértéke [V]"
+   ],
+   [
+    "m",
+    "modulációs mélység [1]"
+   ],
+   [
+    "u_{\\max}",
+    "a burkoló legnagyobb értéke [V]"
+   ],
+   [
+    "u_{\\min}",
+    "a burkoló legkisebb értéke [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "AM spektrum",
+  "tex": "f_v:\\ U_v,\\qquad f_v\\pm f_m:\\ \\dfrac{m\\,U_v}{2}",
+  "use": "AM-DSB spektruma: a vivő és a két oldalsáv frekvenciája és amplitúdója, sávszélesség $2f_m$. **Tipp:** SSB-nél a sávszélesség csak $f_{\\max}$.",
+  "symbols": [
+   [
+    "f_v",
+    "vivőfrekvencia [Hz]"
+   ],
+   [
+    "U_v",
+    "vivőamplitúdó [V]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ],
+   [
+    "m",
+    "modulációs mélység [1]"
+   ],
+   [
+    "f_{\\max}",
+    "a moduláló jel legnagyobb frekvenciája [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "AM jel teljesítménye",
+  "tex": "P=\\dfrac{U_v^2}{2R}\\left(1+\\dfrac{m^2}{2}\\right)",
+  "use": "AM-DSB jel átlagteljesítménye (vivő + két oldalsáv). **Tipp:** Ha nincs megadva ellenállás, $R=1\\ \\mathrm{\\Omega}$.",
+  "symbols": [
+   [
+    "P",
+    "átlagteljesítmény [W]"
+   ],
+   [
+    "U_v",
+    "vivőamplitúdó [V]"
+   ],
+   [
+    "R",
+    "terhelő ellenállás [Ω]"
+   ],
+   [
+    "m",
+    "modulációs mélység [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "Oldalsáv-teljesítmény aránya",
+  "tex": "\\dfrac{P_\\text{oldal}}{P}=\\dfrac{m^2}{2+m^2}",
+  "use": "Az oldalsávok (a hasznos információ) részaránya a teljes AM-teljesítményből. **Tipp:** $m=1$-nél is csak $1/3$.",
+  "symbols": [
+   [
+    "P_\\text{oldal}",
+    "a két oldalsáv együttes teljesítménye [W]"
+   ],
+   [
+    "P",
+    "az AM-jel teljes átlagteljesítménye [W]"
+   ],
+   [
+    "m",
+    "modulációs mélység [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "FM-jel leolvasása: melyik tag mi",
+  "tex": "u(t)=\\textcolor{#c0392b}{U_v}\\cos\\!\\big(\\textcolor{#1f6fd1}{\\omega_v}t+\\textcolor{#1a8f3c}{\\Phi_D}\\sin(\\textcolor{#d9730d}{\\omega_m}t)\\big)",
+  "use": "**Példa:**\n\n$$u(t)=\\textcolor{#c0392b}{10}\\cos\\!\\big(\\textcolor{#1f6fd1}{2\\pi\\cdot10^8}t+\\textcolor{#1a8f3c}{5}\\sin(\\textcolor{#d9730d}{2\\pi\\cdot10^3}t)\\big)\\ \\mathrm{V}$$\n\n**Leolvasható:**\n\n| a jelben | mi ez | példában |\n|---|---|---|\n| $\\textcolor{#c0392b}{U_v}$, a $\\cos$ előtti szorzó | vivőamplitúdó (FM-nél állandó) | $\\textcolor{#c0392b}{10\\ \\mathrm{V}}$ |\n| $\\textcolor{#1f6fd1}{\\omega_v}$, a $t$ szorzója kint | vivő: $\\textcolor{#1f6fd1}{f_v}=\\textcolor{#1f6fd1}{\\omega_v}/2\\pi$ | $\\textcolor{#1f6fd1}{f_v=100\\ \\mathrm{MHz}}$ |\n| $\\textcolor{#1a8f3c}{\\Phi_D}$, a $\\sin$ előtti szorzó | fázislöket (radián) | $\\textcolor{#1a8f3c}{\\Phi_D=5\\ \\mathrm{rad}}$ |\n| $\\textcolor{#d9730d}{\\omega_m}$, a $t$ szorzója a $\\sin$-ban | moduláló: $\\textcolor{#d9730d}{f_m}=\\textcolor{#d9730d}{\\omega_m}/2\\pi$ | $\\textcolor{#d9730d}{f_m=1\\ \\mathrm{kHz}}$ |\n\n**Ebből számolod:**\n\n| mennyiség | képlet | példában |\n|---|---|---|\n| frekvencialöket | $f_D=\\textcolor{#1a8f3c}{\\Phi_D}\\textcolor{#d9730d}{f_m}$ | $5\\cdot1=5\\ \\mathrm{kHz}$ |\n| frekvencia-tartomány | $\\textcolor{#1f6fd1}{f_v}\\pm f_D$ | $99{,}995\\ldots100{,}005\\ \\mathrm{MHz}$ |\n| Carson-sávszélesség | $B=2(f_D+\\textcolor{#d9730d}{f_m})=2\\textcolor{#d9730d}{f_m}(\\textcolor{#1a8f3c}{\\Phi_D}+1)$ | $12\\ \\mathrm{kHz}$ |\n| oldalvonalak helye | $\\textcolor{#1f6fd1}{f_v}\\pm k\\,\\textcolor{#d9730d}{f_m}$ | 1 kHz-enként |\n| jelentős oldalvonal-párok | $\\approx\\textcolor{#1a8f3c}{\\Phi_D}+1$ | kb. 6 pár |\n| teljesítmény | $P=\\dfrac{\\textcolor{#c0392b}{U_v}^2}{2R}$ (modulációtól független) | $R=50\\ \\mathrm{\\Omega}$: $1\\ \\mathrm{W}$ |\n\n**Tipp:** Amit a $\\sin$ elé írnak, az mindig fázis (radián), hertz csak $f_m$-mel szorozva lesz belőle.",
+  "symbols": [
+   [
+    "u",
+    "az FM-jel pillanatértéke [V]"
+   ],
+   [
+    "t",
+    "idő [s]"
+   ],
+   [
+    "U_v",
+    "vivőamplitúdó [V]"
+   ],
+   [
+    "\\omega_v",
+    "a vivő körfrekvenciája [rad/s]"
+   ],
+   [
+    "f_v",
+    "vivőfrekvencia [Hz]"
+   ],
+   [
+    "\\Phi_D",
+    "fázislöket, modulációs index [rad]"
+   ],
+   [
+    "\\omega_m",
+    "a moduláló jel körfrekvenciája [rad/s]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ],
+   [
+    "f_D",
+    "frekvencialöket [Hz]"
+   ],
+   [
+    "B",
+    "Carson-sávszélesség [Hz]"
+   ],
+   [
+    "k",
+    "az oldalvonal sorszáma: 1, 2, 3, … [1]"
+   ],
+   [
+    "P",
+    "átlagteljesítmény [W]"
+   ],
+   [
+    "R",
+    "terhelő ellenállás [Ω]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "FM vagy PM: fázistag vs. moduláló jel",
+  "tex": "\\begin{aligned}\\text{PM: }&\\varphi(t)=\\omega_vt+\\textcolor{#1a8f3c}{k_p\\,\\textcolor{#d9730d}{u_m(t)}}\\\\ \\text{FM: }&\\varphi(t)=\\omega_vt+\\textcolor{#1a8f3c}{2\\pi k_f\\!\\int \\textcolor{#d9730d}{u_m(t)}\\,\\mathrm{d}t}\\end{aligned}",
+  "use": "Hasonlítsd össze a **fázistag** ($\\textcolor{#1a8f3c}{\\text{zöld}}$, a $\\cos$ argumentumában a $\\omega_vt$ utáni rész) alakját a **moduláló jel** ($\\textcolor{#d9730d}{\\text{narancs}}$) alakjával:\n\n| ha a fázistag… | akkor | mert |\n|---|---|---|\n| ugyanolyan alakú, mint a moduláló jel ($\\cos\\to\\cos$) | **PM** | a fázis magával a jellel arányos |\n| a moduláló jel integrálja ($\\cos\\to\\sin$, $\\sin\\to-\\cos$) | **FM** | a frekvencia arányos a jellel, a fázis ennek integrálja |\n\n**Példa (2013/6):** moduláló jel $\\textcolor{#d9730d}{3\\cos(3\\pi t+2)}$, modulált jel\n\n$$5\\cos\\!\\big(1000\\pi t+9+\\textcolor{#1a8f3c}{5\\sin(3\\pi t+2)}\\big)$$\n\nA moduláló jel $\\textcolor{#d9730d}{\\cos}$, a fázistag $\\textcolor{#1a8f3c}{\\sin}$: a $\\sin$ a $\\cos$ integrálja, tehát **FM**.\n\n**Ha PM lenne,** a fázistag ugyanúgy $\\cos$ volna, mint a moduláló jel:\n\n$$5\\cos\\!\\big(1000\\pi t+9+\\textcolor{#1a8f3c}{5\\cos(3\\pi t+2)}\\big)$$\n\n**Tipp:** Miért számít? PM-nél $\\Phi_D=k_pU_m$, nem függ $f_m$-től, FM-nél $\\Phi_D=f_D/f_m$, kisebb moduláló frekvenciánál nagyobb.",
+  "symbols": [
+   [
+    "\\varphi",
+    "pillanatnyi fázis [rad]"
+   ],
+   [
+    "t",
+    "idő [s]"
+   ],
+   [
+    "\\omega_v",
+    "a vivő körfrekvenciája [rad/s]"
+   ],
+   [
+    "k_p",
+    "a fázismodulátor meredeksége [rad/V]"
+   ],
+   [
+    "u_m",
+    "a moduláló jel [V]"
+   ],
+   [
+    "k_f",
+    "a frekvenciamodulátor meredeksége [Hz/V]"
+   ],
+   [
+    "f_D",
+    "frekvencialöket [Hz]"
+   ],
+   [
+    "\\Phi_D",
+    "fázislöket [rad]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ],
+   [
+    "U_m",
+    "a moduláló jel amplitúdója [V]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "Frekvencialöket és fázislöket",
+  "tex": "f_D=k_f\\,U_m,\\qquad \\Phi_D=\\dfrac{f_D}{f_m}",
+  "use": "FM: a frekvencialöket a moduláló amplitúdóval arányos, a fázislöket ebből a moduláló frekvenciával osztva. **Tipp:** Képletből olvasva: $\\Phi_D$ a szinusz előtti szorzó, a frekvencia a $t$ szorzója osztva $2\\pi$-vel.",
+  "symbols": [
+   [
+    "f_D",
+    "frekvencialöket ($\\Delta f$) [Hz]"
+   ],
+   [
+    "k_f",
+    "a modulátor meredeksége [Hz/V]"
+   ],
+   [
+    "U_m",
+    "a moduláló jel amplitúdója [V]"
+   ],
+   [
+    "\\Phi_D",
+    "fázislöket, modulációs index ($\\Delta\\varphi$) [rad]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ],
+   [
+    "t",
+    "idő [s]"
+   ],
+   [
+    "\\pi",
+    "a kör kerületének és átmérőjének aránya, $\\approx3{,}14$ [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "Carson-sávszélesség",
+  "tex": "B\\approx2\\,(f_D+f_m)",
+  "use": "Carson-szabály: az FM-jel sávszélessége (visszafelé: $f_D=B/2-f_m$).",
+  "symbols": [
+   [
+    "B",
+    "sávszélesség [Hz]"
+   ],
+   [
+    "f_D",
+    "frekvencialöket [Hz]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-analog",
+  "title": "Szinuszos FM sávszélesség",
+  "tex": "B\\approx2f_m\\left(1+\\Phi_D+\\sqrt{\\Phi_D}\\right)",
+  "use": "Pontosabb (Bessel-függvényes) sávszélesség-becslés FM-re, ha külön kérik. **Tipp:** Nagyobb értéket ad, mint a Carson-szabály.",
+  "symbols": [
+   [
+    "B",
+    "sávszélesség [Hz]"
+   ],
+   [
+    "f_m",
+    "moduláló frekvencia [Hz]"
+   ],
+   [
+    "\\Phi_D",
+    "fázislöket [rad]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Bitsebesség és szimbólumsebesség",
+  "tex": "R_b=R_s\\log_2M,\\qquad R_s=\\dfrac1T",
+  "use": "Bitsebesség a jelzési sebességből és a szintszámból.",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "R_s",
+    "jelzési (szimbólum)sebesség [Bd]"
+   ],
+   [
+    "M",
+    "szintszám [1]"
+   ],
+   [
+    "T",
+    "szimbólumidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Szimbólumsebesség sávban",
+  "tex": "R_s=2f_\\text{fél}",
+  "use": "Áthallásmentes jelzési sebesség: a spektrum annál a frekvenciánál szimmetrikus, ahol a 0-beli érték felére esik ($1/(2T)$). **Tipp:** Háromszög spektrumnál $f_\\text{fél}=B/2$, tehát $R_s=B$.",
+  "symbols": [
+   [
+    "R_s",
+    "jelzési sebesség [Bd]"
+   ],
+   [
+    "f_\\text{fél}",
+    "ahol az elemi jel spektruma a 0-beli érték felére esik [Hz]"
+   ],
+   [
+    "T",
+    "szimbólumidő [s]"
+   ],
+   [
+    "B",
+    "a háromszög spektrum szélessége [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Sávszélesség szinuszos átvitelnél",
+  "tex": "B=\\dfrac{1+\\alpha}{2T},\\qquad \\alpha=\\dfrac{f_2-f_1}{f_2+f_1}",
+  "use": "Emelt koszinuszos spektrum: alapsávi sávszélesség, illetve a lekerekítési tényező a lecsengő szakasz határaiból. **Tipp:** Ekkor $R_s=1/T=f_1+f_2$, modulált (sávátviteli) jelnél a sávszélesség $R_s(1+\\alpha)$.",
+  "symbols": [
+   [
+    "B",
+    "alapsávi sávszélesség [Hz]"
+   ],
+   [
+    "\\alpha",
+    "lekerekítési tényező [1]"
+   ],
+   [
+    "T",
+    "szimbólumidő [s]"
+   ],
+   [
+    "f_1",
+    "a lecsengő szakasz kezdete [Hz]"
+   ],
+   [
+    "f_2",
+    "a lecsengő szakasz vége [Hz]"
+   ],
+   [
+    "R_s",
+    "jelzési sebesség [Bd]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "ISI mintavételkor",
+  "tex": "y_k=h_0\\,d_k+h_1\\,d_{k-1}",
+  "use": "A mintavételi pillanatban vett érték ISI-vel: a saját szimbólum és az előző szimbólum utóhatása. **Tipp:** Döntési küszöbök a szintek felénél: $0$ és $\\pm2h_0$ (négyszintű PAM).",
+  "symbols": [
+   [
+    "y_k",
+    "a $k$-adik minta [V]"
+   ],
+   [
+    "h_0",
+    "az elemi jel értéke a saját mintavételi pillanatában [V]"
+   ],
+   [
+    "h_1",
+    "az elemi jel értéke egy szimbólumidővel később [V]"
+   ],
+   [
+    "d_k",
+    "a $k$-adik adatszimbólum ($\\pm1$, $\\pm3$, …) [1]"
+   ],
+   [
+    "d_{k-1}",
+    "az előző adatszimbólum [1]"
+   ],
+   [
+    "k",
+    "a szimbólum sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Legrosszabb szemnyílás",
+  "tex": "y_\\text{legrosszabb}=h_0-(M-1)\\big(\\lvert h_{-1}\\rvert+\\lvert h_1\\rvert\\big)",
+  "use": "A legkisebb szinthez tartozó minta legrosszabb esetben: ha $>0$, a szem nyitva van, nincs ISI miatti döntési hiba. **Tipp:** A teljes szemnyílás ennek kétszerese: $2\\big(h_0-(M-1)h_1\\big)$, ha csak $h_1$ van.",
+  "symbols": [
+   [
+    "y_\\text{legrosszabb}",
+    "a legkisebb szint mintája a legrosszabb szomszédokkal [V]"
+   ],
+   [
+    "h_0",
+    "az elemi jel értéke a saját mintavételi pillanatában [V]"
+   ],
+   [
+    "M",
+    "szintszám [1]"
+   ],
+   [
+    "h_{-1}",
+    "az elemi jel értéke egy szimbólumidővel korábban [V]"
+   ],
+   [
+    "h_1",
+    "az elemi jel értéke egy szimbólumidővel később [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Hibavalószínűség",
+  "tex": "P_e=2\\,\\dfrac{M-1}{M}\\,\\Phi\\!\\left(-\\dfrac{h_0}{\\sigma}\\right)",
+  "use": "Szimbólumhiba-valószínűség $M$ szintű PAM-nál Gauss-zajban (binárisnál $\\Phi(-h_0/\\sigma)$). **Tipp:** Előbb $h_0/\\sigma$-t számold ki, ha a táblázat a komplementer $\\Phi$-t adja, az előjel nélkül kell beírni.",
+  "symbols": [
+   [
+    "P_e",
+    "hibavalószínűség [1]"
+   ],
+   [
+    "M",
+    "szintszám [1]"
+   ],
+   [
+    "\\Phi",
+    "a standard normális eloszlásfüggvény [1]"
+   ],
+   [
+    "h_0",
+    "a jelszint távolsága a döntési küszöbtől [V]"
+   ],
+   [
+    "\\sigma",
+    "a zaj szórása (effektív értéke) [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Átlagos jelteljesítmény",
+  "tex": "P=h_0^2\\,\\dfrac{M^2-1}{3}",
+  "use": "$\\pm h_0,\\pm3h_0,\\ldots$ szintű, egyformán valószínű PAM-jel átlagteljesítménye ($1\\ \\mathrm{\\Omega}$-on): azonos teljesítménynél ebből jön ki a $h_0$.",
+  "symbols": [
+   [
+    "P",
+    "átlagteljesítmény [W]"
+   ],
+   [
+    "h_0",
+    "a legkisebb jelszint [V]"
+   ],
+   [
+    "M",
+    "szintszám [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-pam",
+  "title": "Differenciális kódolás",
+  "tex": "b_k=a_k\\oplus b_{k-1},\\qquad c_k=b_k+b_{k-1},\\qquad a_k=c_k\\bmod2",
+  "use": "Duobináris átvitel prekódolással: prekódolás, a vonali jel (0, 1, 2) és a dekódolás. **Tipp:** $c_k=1\\to1$, $c_k=0$ vagy $2\\to0$.",
+  "symbols": [
+   [
+    "b_k",
+    "a prekódolt bit [1]"
+   ],
+   [
+    "a_k",
+    "az adatbit [1]"
+   ],
+   [
+    "\\oplus",
+    "modulo-2 összeadás (XOR) [1]"
+   ],
+   [
+    "b_{k-1}",
+    "az előző prekódolt bit (kezdetben $b_0=0$) [1]"
+   ],
+   [
+    "c_k",
+    "a vonali (vett) szimbólum, $0$, $1$ vagy $2$ [1]"
+   ],
+   [
+    "k",
+    "a bit sorszáma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "Szimbólumsebesség",
+  "tex": "R_s=\\dfrac{R_b}{\\log_2M}",
+  "use": "Szimbólumsebesség a bitsebességből és a konstelláció méretéből (QPSK: 2, 16-QAM: 4 bit/szimbólum).",
+  "symbols": [
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ],
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "M",
+    "a konstelláció pontjainak száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "Modulált jel sávszélessége",
+  "tex": "B=(1+\\alpha)\\,R_s",
+  "use": "A modulált (sávátviteli) jel sávszélessége emelt koszinuszos szűrésnél, fordítva $R_s=B/(1+\\alpha)$ a megadott sávból. **Tipp:** Sávátvitelnél nincs 1/2-es szorzó, az csak az alapsávi Nyquist-sávban van.",
+  "symbols": [
+   [
+    "B",
+    "a modulált jel sávszélessége [Hz]"
+   ],
+   [
+    "\\alpha",
+    "lekerekítési tényező (roll-off) [1]"
+   ],
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "Nettó bitsebesség",
+  "tex": "R_{b,\\text{nettó}}=R_s\\log_2M\\cdot\\dfrac{k}{n}",
+  "use": "Hasznos bitsebesség, ha a jelet $[n,k]$ hibavédő kóddal kódolják (pl. 16-QAM + [160,100] kód).",
+  "symbols": [
+   [
+    "R_{b,\\text{nettó}}",
+    "hasznos (nettó) bitsebesség [bit/s]"
+   ],
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ],
+   [
+    "M",
+    "a konstelláció pontjainak száma [1]"
+   ],
+   [
+    "k",
+    "üzenetbitek száma kódszavanként [1]"
+   ],
+   [
+    "n",
+    "a kódszó hossza [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "PSK fázistűrése",
+  "tex": "\\Delta\\varphi_{\\max}=\\pm\\dfrac{180^\\circ}{M}",
+  "use": "M-PSK fázistűrése: ekkora elfordulásig marad a pont a saját döntési szektorában (QPSK: ±45°, 8-PSK: ±22,5°).",
+  "symbols": [
+   [
+    "\\Delta\\varphi_{\\max}",
+    "megengedett fázishiba [°]"
+   ],
+   [
+    "M",
+    "a PSK-pontok száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "QAM fázistűrése",
+  "tex": "\\Delta\\varphi_{\\max}=45^\\circ-\\operatorname{arcsin}\\dfrac{K}{r_\\text{sarok}},\\quad r_\\text{sarok}=\\sqrt{I^2+Q^2}",
+  "use": "Négyzetes QAM fázistűrése: a sarokpont elfordulását a legkülső döntési küszöb korlátozza. **Tipp:** 16-QAM ≈ 16,9°, 36-QAM ≈ 10,6°, 64-QAM ≈ 7,7°, nem a szomszédos pontig mért szög kell.",
+  "symbols": [
+   [
+    "\\Delta\\varphi_{\\max}",
+    "megengedett fázishiba [°]"
+   ],
+   [
+    "K",
+    "a legkülső döntési küszöb (36-QAM: 4) [1]"
+   ],
+   [
+    "r_\\text{sarok}",
+    "a sarokpont távolsága az origótól [1]"
+   ],
+   [
+    "I",
+    "a sarokpont fázisban lévő koordinátája [1]"
+   ],
+   [
+    "Q",
+    "a sarokpont kvadratúra koordinátája [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "QAM erősítéstűrése",
+  "tex": "\\dfrac{L-2}{L-1}<g<\\dfrac{L-2}{L-3}",
+  "use": "Négyzetes QAM erősítés- és csillapítástűrése zajmentesen (minden pont $g$-szeresére változik): alul a legkülső, felül a második legkülső pont dönt. **Tipp:** Százalékban $(g-1)\\cdot100\\,\\%$, 36-QAM: 4/5 és 4/3, azaz −20 % és +33 %.",
+  "symbols": [
+   [
+    "L",
+    "szintek száma tengelyenként, $L=\\sqrt M$ [1]"
+   ],
+   [
+    "g",
+    "a pontok közös erősítése [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "Csúcstényező (PAPR)",
+  "tex": "P=\\dfrac{2(M-1)}{3},\\quad \\mathrm{PAPR}=\\dfrac{P_\\text{csúcs}}{P}",
+  "use": "Négyzetes M-QAM átlagteljesítménye ±1, ±3, … koordinátáknál, és a csúcs/átlag arány, a csúcs a sarokpont $I^2+Q^2$-e. **Tipp:** dB-ben $10\\lg$ (36-QAM: 50/23,33 = 2,14 ≈ 3,3 dB), nem négyzetes konstellációnál pontonként átlagolj.",
+  "symbols": [
+   [
+    "P",
+    "átlagteljesítmény (egységnyi ellenálláson) [1]"
+   ],
+   [
+    "M",
+    "a konstelláció pontjainak száma [1]"
+   ],
+   [
+    "P_\\text{csúcs}",
+    "a legkülső pont teljesítménye [1]"
+   ],
+   [
+    "I",
+    "a sarokpont fázisban lévő koordinátája [1]"
+   ],
+   [
+    "Q",
+    "a sarokpont kvadratúra koordinátája [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "FSK frekvenciaeltérés és bitsebesség",
+  "tex": "f_D=\\dfrac{|f_2-f_1|}{2},\\quad R_b=4f_D",
+  "use": "FSK/MSK frekvencialöket a két jelzőfrekvenciából, MSK-nál ($f_D\\,T=1/4$) ebből a bitsebesség. **Tipp:** A vivő a kettő közepe, $(f_1+f_2)/2$, 22,2 és 24,2 kHz → 1 kHz → 4 kbit/s.",
+  "symbols": [
+   [
+    "f_D",
+    "frekvencialöket [Hz]"
+   ],
+   [
+    "f_1",
+    "az egyik jelzőfrekvencia [Hz]"
+   ],
+   [
+    "f_2",
+    "a másik jelzőfrekvencia [Hz]"
+   ],
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "T",
+    "bitidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-digmod",
+  "title": "Doppler-fázisforgás",
+  "tex": "\\Delta\\varphi=360^\\circ\\cdot\\Delta f\\cdot T,\\quad \\Delta f=\\dfrac{u}{\\lambda}",
+  "use": "Doppler-eltolódás miatti konstellációforgás szimbólumonként, hiba, ha eléri a fázistűrést. **Tipp:** A sebességet m/s-ba váltsd (km/h ÷ 3,6).",
+  "symbols": [
+   [
+    "\\Delta\\varphi",
+    "elfordulás szimbólumonként [°]"
+   ],
+   [
+    "\\Delta f",
+    "Doppler-eltolódás [Hz]"
+   ],
+   [
+    "T",
+    "szimbólumidő [s]"
+   ],
+   [
+    "u",
+    "a vevő sebessége [m/s]"
+   ],
+   [
+    "\\lambda",
+    "a vivő hullámhossza [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Hangnyomásszint",
+  "tex": "L=20\\lg\\dfrac{p}{p_0}=10\\lg\\dfrac{I}{I_0}",
+  "use": "Hangnyomásszint a hangnyomásból vagy az intenzitásból. **Tipp:** A hangnyomás 100-szorosa +40 dB, az intenzitásé csak +20 dB: nézd meg, melyik adott.",
+  "symbols": [
+   [
+    "L",
+    "hangnyomásszint [dB]"
+   ],
+   [
+    "p",
+    "hangnyomás (effektív) [Pa]"
+   ],
+   [
+    "p_0",
+    "vonatkoztatási hangnyomás, 20 µPa [Pa]"
+   ],
+   [
+    "I",
+    "hangintenzitás [W/m²]"
+   ],
+   [
+    "I_0",
+    "vonatkoztatási intenzitás, $10^{-12}$ W/m² [W/m²]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Szint változása távolsággal",
+  "tex": "L_2=L_1-20\\lg\\dfrac{r_2}{r_1}",
+  "use": "Pontforrás szintje más távolságban, szabad térben (dupla távolság −6 dB, tízszeres −20 dB).",
+  "symbols": [
+   [
+    "L_1",
+    "szint az $r_1$ távolságban [dB]"
+   ],
+   [
+    "L_2",
+    "szint az $r_2$ távolságban [dB]"
+   ],
+   [
+    "r_1",
+    "eredeti távolság [m]"
+   ],
+   [
+    "r_2",
+    "új távolság [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Teljesítmény szintkülönbségből",
+  "tex": "P_2=P_1\\cdot10^{(L_2-L_1)/10}",
+  "use": "Hangsugárzó szükséges teljesítménye egy másik szinthez (pl. 1 W → 93 dB, 120 dB-hez ×501).",
+  "symbols": [
+   [
+    "P_1",
+    "ismert teljesítmény [W]"
+   ],
+   [
+    "P_2",
+    "keresett teljesítmény [W]"
+   ],
+   [
+    "L_1",
+    "a $P_1$-hez tartozó szint [dB]"
+   ],
+   [
+    "L_2",
+    "az elérendő szint [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Hangszintek összegzése",
+  "tex": "L=10\\lg\\sum_i10^{L_i/10}",
+  "use": "Független (inkoherens) források eredő szintje (két egyforma: +3 dB, 82, 85, 85 dB → 89 dB).",
+  "symbols": [
+   [
+    "L",
+    "eredő szint [dB]"
+   ],
+   [
+    "L_i",
+    "az $i$-edik forrás szintje [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Hangosságszint (phon)",
+  "tex": "L_\\text{phon}=L\\quad\\text{(1 kHz-en)}",
+  "use": "Hangosságszint: 1 kHz-en a phon számértéke a dB-es hangnyomásszint, más frekvencián az izofongörbéről olvasod. **Tipp:** Az éppen hallható hang bármely frekvencián 0 phon.",
+  "symbols": [
+   [
+    "L_\\text{phon}",
+    "hangosságszint [phon]"
+   ],
+   [
+    "L",
+    "hangnyomásszint [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Luminancia számítása",
+  "tex": "Y=0{,}3R+0{,}59G+0{,}11B",
+  "use": "Világosságjel a három színjelből.",
+  "symbols": [
+   [
+    "Y",
+    "világosságjel [1]"
+   ],
+   [
+    "R",
+    "vörös színjel [1]"
+   ],
+   [
+    "G",
+    "zöld színjel [1]"
+   ],
+   [
+    "B",
+    "kék színjel [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Színkülönbségi jelek",
+  "tex": "R=Y+C_r,\\quad B=Y+C_b",
+  "use": "A vörös és a kék színjel visszaállítása a színkülönbségi jelekből.",
+  "symbols": [
+   [
+    "R",
+    "vörös színjel [1]"
+   ],
+   [
+    "B",
+    "kék színjel [1]"
+   ],
+   [
+    "Y",
+    "világosságjel [1]"
+   ],
+   [
+    "C_r",
+    "színkülönbségi jel, $R-Y$ [1]"
+   ],
+   [
+    "C_b",
+    "színkülönbségi jel, $B-Y$ [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Zöld komponens visszaszámítása",
+  "tex": "G=\\dfrac{Y-0{,}3R-0{,}11B}{0{,}59}",
+  "use": "A zöld színjel az $Y$-ból, ha $R$ és $B$ már megvan. **Tipp:** Ellenőrzés: szürkénél (R = G = B) mindkét színkülönbségi jel 0.",
+  "symbols": [
+   [
+    "G",
+    "zöld színjel [1]"
+   ],
+   [
+    "Y",
+    "világosságjel [1]"
+   ],
+   [
+    "R",
+    "vörös színjel [1]"
+   ],
+   [
+    "B",
+    "kék színjel [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "Oszcillátor- és tükörfrekvencia",
+  "tex": "f_\\mathrm{LO}=f_\\mathrm{be}\\pm f_\\mathrm{KF},\\quad f_t=f_\\mathrm{be}\\pm2f_\\mathrm{KF}",
+  "use": "Szuperheterodin vevő oszcillátor- és tükörfrekvenciája, + felső, − alsó keverésnél. **Tipp:** A tükör mindig $2f_\\mathrm{KF}$-re van a vett jeltől, az oszcillátor túloldalán (ábra: lásd „FM-sztereó multiplex jel”, B rész), az LNB alsó keverésű (9,7 GHz).",
+  "symbols": [
+   [
+    "f_\\mathrm{LO}",
+    "helyi oszcillátor frekvenciája [Hz]"
+   ],
+   [
+    "f_\\mathrm{be}",
+    "a vett jel (vivő) frekvenciája [Hz]"
+   ],
+   [
+    "f_\\mathrm{KF}",
+    "középfrekvencia (FM: 10,7 MHz) [Hz]"
+   ],
+   [
+    "f_t",
+    "tükörfrekvencia [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "DVB-C szimbólumsebesség",
+  "tex": "R_s=\\dfrac{B}{1+\\alpha}",
+  "use": "DVB-C csatorna szimbólumsebessége a csatorna sávszélességéből (8 MHz, α = 0,15 → 6,957 MBd).",
+  "symbols": [
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ],
+   [
+    "B",
+    "a csatorna sávszélessége [Hz]"
+   ],
+   [
+    "\\alpha",
+    "lekerekítési tényező [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "Műsorok száma csatornában",
+  "tex": "N_\\text{műsor}=\\left\\lfloor\\dfrac{R_s\\log_2M\\cdot\\frac{188}{204}}{R_\\text{műsor}}\\right\\rfloor",
+  "use": "Hány műsor fér egy DVB-C csatornába: bruttó bitsebesség, Reed-Solomon (204,188) levonva, osztva a műsoronkénti sebességgel. **Tipp:** Lefelé kerekíts: töredék műsor nem fér el.",
+  "symbols": [
+   [
+    "N_\\text{műsor}",
+    "műsorok száma [1]"
+   ],
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ],
+   [
+    "M",
+    "a QAM pontjainak száma [1]"
+   ],
+   [
+    "R_\\text{műsor}",
+    "egy műsor bitsebessége [bit/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "DVB-T szimbólumsebesség",
+  "tex": "R_s=\\dfrac{k}{(1+g)\\,T_0}",
+  "use": "DVB-T (OFDM) szimbólumsebessége az adatvivők számából és a védőintervallummal megnyújtott szimbólumidőből.",
+  "symbols": [
+   [
+    "R_s",
+    "szimbólumsebesség (összes adatvivőn) [Bd]"
+   ],
+   [
+    "k",
+    "adatvivők száma (pl. 6048) [1]"
+   ],
+   [
+    "g",
+    "a védőintervallum aránya (pl. 1/4) [1]"
+   ],
+   [
+    "T_0",
+    "hasznos szimbólumidő (pl. 896 µs) [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "DVB bitsebesség",
+  "tex": "R_b=R_s\\log_2M\\cdot r_\\text{FEC}\\cdot\\dfrac{188}{204}",
+  "use": "DVB-T multiplex nettó bitsebessége (64-QAM, FEC 3/4, GI 1/4 → 22,4 Mbit/s).",
+  "symbols": [
+   [
+    "R_b",
+    "nettó bitsebesség [bit/s]"
+   ],
+   [
+    "R_s",
+    "szimbólumsebesség [Bd]"
+   ],
+   [
+    "M",
+    "a QAM pontjainak száma [1]"
+   ],
+   [
+    "r_\\text{FEC}",
+    "a belső hibavédő kód aránya [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "OFDM sávszélesség",
+  "tex": "B=\\dfrac{n+1}{T_0}",
+  "use": "Az OFDM-jel sávszélessége az összes (pilot + adat) vivő számából (6817 vivő, 896 µs → 7,61 MHz).",
+  "symbols": [
+   [
+    "B",
+    "sávszélesség [Hz]"
+   ],
+   [
+    "n",
+    "az összes vivő száma [1]"
+   ],
+   [
+    "T_0",
+    "hasznos szimbólumidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "Védőintervallum és úthossz",
+  "tex": "\\Delta l=c\\,T_{GI}",
+  "use": "Egyfrekvenciás hálózat (SFN): legfeljebb ekkora útkülönbséget visel el a védőintervallum (DVB-T 224 µs → 67,2 km).",
+  "symbols": [
+   [
+    "\\Delta l",
+    "megengedett útkülönbség [m]"
+   ],
+   [
+    "c",
+    "fénysebesség, $3\\cdot10^8$ m/s [m/s]"
+   ],
+   [
+    "T_{GI}",
+    "a védőintervallum hossza, $g\\,T_0$ [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "FM-sztereó multiplex jel",
+  "tex": "M=L+R:\\ 0\\ldots15\\ \\mathrm{kHz},\\quad \\text{pilot}: 19\\ \\mathrm{kHz},\\quad S=L-R:\\ 23\\ldots53\\ \\mathrm{kHz},\\quad \\text{RDS}: 57\\ \\mathrm{kHz}",
+  "use": "Az FM-sztereó multiplex jel felépítése, az $S$ DSB-SC-vel a 38 kHz-es (2 × pilot) segédvivőn ül. **Tipp:** A pilot 19 kHz, nem 38: a vevő kétszerezi, így kapja a szinkron demodulációhoz kellő 38 kHz-es segédvivőt. A mono vevő csak 15 kHz-ig szűr, ezért $L+R$-t, vagyis mindkét csatornát hallja.",
+  "symbols": [
+   [
+    "M",
+    "összegjel (mono) [V]"
+   ],
+   [
+    "S",
+    "különbségi jel [V]"
+   ],
+   [
+    "L",
+    "bal csatorna [V]"
+   ],
+   [
+    "R",
+    "jobb csatorna [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u09-musorszoras",
+  "title": "Csatornaszeparáció",
+  "tex": "a=20\\lg\\dfrac{U_\\text{saját}}{U_\\text{áthallott}}",
+  "use": "Csatornaszeparáció, ha az $S$ jel csillapodik (6 dB-nél $L'=0{,}75L+0{,}25R$ → 9,5 dB).",
+  "symbols": [
+   [
+    "a",
+    "csatornaszeparáció [dB]"
+   ],
+   [
+    "U_\\text{saját}",
+    "a saját csatorna amplitúdója [V]"
+   ],
+   [
+    "U_\\text{áthallott}",
+    "a másik csatornából áthallott amplitúdó [V]"
+   ],
+   [
+    "S",
+    "különbségi jel [V]"
+   ],
+   [
+    "L'",
+    "vett bal csatorna [V]"
+   ],
+   [
+    "L",
+    "bal csatorna [V]"
+   ],
+   [
+    "R",
+    "jobb csatorna [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Vivők száma",
+  "tex": "K=\\dfrac{B_\\text{sáv}}{\\Delta f}-1",
+  "use": "Vivők száma a sávból, GSM 900: 25 MHz / 200 kHz − 1 védősáv = 124. **Tipp:** A 124 már duplex pár, nem kell felezni, több szolgáltatónál előbb oszd szét ($K/3$).",
+  "symbols": [
+   [
+    "K",
+    "vivők (frekvenciapárok) száma [1]"
+   ],
+   [
+    "B_\\text{sáv}",
+    "egy irány sávja [Hz]"
+   ],
+   [
+    "\\Delta f",
+    "vivőosztás, 200 kHz [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Klaszterek száma",
+  "tex": "\\text{klaszterek}=\\left\\lceil\\dfrac{\\text{cellák}}{N}\\right\\rceil",
+  "use": "Hány klaszter fed le egy területet adott cellaszámmal. **Tipp:** Lefedéshez felfelé kerekíts (43,75 → 44), kapacitásnál írd le, melyiket veszed.",
+  "symbols": [
+   [
+    "N",
+    "klaszterméret (cella/klaszter) [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Csatornák száma klaszterben",
+  "tex": "n_\\text{klaszter}=8K",
+  "use": "Egyidejű beszélgetések egy klaszterben: minden vivő pontosan egyszer szerepel, vivőnként 8 időrés.",
+  "symbols": [
+   [
+    "n_\\text{klaszter}",
+    "egyidejű beszélgetések klaszterenként [1]"
+   ],
+   [
+    "K",
+    "vivők száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Csatornák száma cellánként",
+  "tex": "n_\\text{cella}=\\left\\lfloor\\dfrac{8K}{N}\\right\\rfloor",
+  "use": "Beszédcsatornák (időrések) egy cellában, átlagosan (124 vivő, N = 12 → 82). **Tipp:** Egy cella csak egész vivőt kap (pl. 10 vagy 11), a 82 ezek átlaga.",
+  "symbols": [
+   [
+    "n_\\text{cella}",
+    "beszédcsatornák cellánként [1]"
+   ],
+   [
+    "K",
+    "vivők száma [1]"
+   ],
+   [
+    "N",
+    "klaszterméret [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Újrahasznosítási távolság",
+  "tex": "D=R\\sqrt{3N}",
+  "use": "Társcsatornás (azonos vivőt használó) cellák távolsága, nagyobb $N$ kisebb interferencia, de kevesebb vivő cellánként.",
+  "symbols": [
+   [
+    "D",
+    "társcsatornás távolság [m]"
+   ],
+   [
+    "R",
+    "cellasugár [m]"
+   ],
+   [
+    "N",
+    "klaszterméret [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Klasztermérethez tartozó N",
+  "tex": "N=i^2+ij+j^2",
+  "use": "Hatszögrácsban hézag nélkül ismételhető klaszterméret ($N=1,3,4,7,9,12,\\ldots$, $N=7$: $i=2$, $j=1$).",
+  "symbols": [
+   [
+    "N",
+    "klaszterméret [1]"
+   ],
+   [
+    "i",
+    "lépésszám az egyik irányban [1]"
+   ],
+   [
+    "j",
+    "lépésszám a 60°-kal elfordított irányban [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Bitsebesség keretből",
+  "tex": "R_b=\\dfrac{b_\\text{keret}}{t_\\text{keret}}",
+  "use": "GSM beszédlánc bitsebességei: 260 bit/20 ms = 13 kbit/s (beszédkódoló), 456 bit/20 ms = 22,8 kbit/s (hibavédelem után). **Tipp:** A 456 bit 4 burstbe kerül, burstönként 114 bit.",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "b_\\text{keret}",
+    "bitek száma beszédkeretenként [bit]"
+   ],
+   [
+    "t_\\text{keret}",
+    "beszédkeret hossza, 20 ms [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "Időrés hossza",
+  "tex": "T_\\text{időrés}=\\dfrac{T_\\text{TDMA}}{8}=\\dfrac{4{,}615\\ \\mathrm{ms}}{8}\\approx577\\ \\mu\\mathrm{s}",
+  "use": "GSM időrés hossza a TDMA-keretből, a vivő rádiós bitsebessége 270,833 kbit/s.",
+  "symbols": [
+   [
+    "T_\\text{időrés}",
+    "egy időrés hossza [s]"
+   ],
+   [
+    "T_\\text{TDMA}",
+    "TDMA-keret hossza [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u10-mobil",
+  "title": "SMS részek száma",
+  "tex": "n_\\text{rész}=\\left\\lceil\\dfrac{n_\\text{kar}}{67}\\right\\rceil",
+  "use": "Hosszú ékezetes SMS részeinek száma: 140 byte = 160 hétbites vagy 70 tizenhat bites karakter, összefűzve 67/rész. **Tipp:** Felfelé kerekíts: 160 ékezetes karakter → 3 SMS.",
+  "symbols": [
+   [
+    "n_\\text{rész}",
+    "SMS-részek száma [1]"
+   ],
+   [
+    "n_\\text{kar}",
+    "karakterek száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Kodek bitsebessége",
+  "tex": "R_\\text{kodek}=\\dfrac{8\\,L_{sz}}{t_{sz}}",
+  "use": "A kodek bitsebessége egy szegmens méretéből és idejéből (10 byte / 5 ms = 16 kbit/s). **Tipp:** Rögzített csomagból: $L_{sz}=L_{cs}/8-L_\\text{fej}$ (a fejrészt vond le).",
+  "symbols": [
+   [
+    "R_\\text{kodek}",
+    "a kodek bitsebessége [bit/s]"
+   ],
+   [
+    "L_{sz}",
+    "egy szegmens mérete [byte]"
+   ],
+   [
+    "t_{sz}",
+    "szegmensidő [s]"
+   ],
+   [
+    "L_{cs}",
+    "csomagméret [bit]"
+   ],
+   [
+    "L_\\text{fej}",
+    "fejrész mérete [byte]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Csomagküldési sebesség",
+  "tex": "r_{cs}=\\dfrac{1}{n\\,t_{sz}}",
+  "use": "Csomagsebesség, ha egy csomagba $n$ szegmens kerül.",
+  "symbols": [
+   [
+    "r_{cs}",
+    "csomagsebesség [csomag/s]"
+   ],
+   [
+    "n",
+    "szegmensek száma csomagonként [1]"
+   ],
+   [
+    "t_{sz}",
+    "szegmensidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Csomaghossz bitben",
+  "tex": "L_{cs}=(n\\,L_{sz}+L_\\text{fej})\\cdot8",
+  "use": "Egy csomag mérete bitben: $n$ szegmens és egyetlen fejrész. **Tipp:** A fejrészt nem szorozd $n$-nel.",
+  "symbols": [
+   [
+    "L_{cs}",
+    "csomagméret [bit]"
+   ],
+   [
+    "n",
+    "szegmensek száma csomagonként [1]"
+   ],
+   [
+    "L_{sz}",
+    "szegmensméret [byte]"
+   ],
+   [
+    "L_\\text{fej}",
+    "fejrész mérete [byte]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Sávszélesség csatornánként",
+  "tex": "B_c=L_{cs}\\cdot r_{cs}",
+  "use": "Egy hívásirány sávigénye a fejrészekkel együtt. **Tipp:** Jelzési többlettel $1{,}05\\,B_c$, több egyidejű hívásra szorozd a hívások számával.",
+  "symbols": [
+   [
+    "B_c",
+    "sávigény [bit/s]"
+   ],
+   [
+    "L_{cs}",
+    "csomagméret [bit]"
+   ],
+   [
+    "r_{cs}",
+    "csomagsebesség [csomag/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Fejléc hossza",
+  "tex": "L_\\text{fej}=20+8+12=40\\ \\mathrm{byte}\\quad(\\text{Ethernettel }58\\ \\mathrm{byte})",
+  "use": "IP + UDP + RTP fejrész, ha a feladat nem ad meg mást (G.711, 20 ms, 58 byte → 87,2 kbit/s). **Tipp:** Ha a feladat megadja (pl. 47 byte), azzal számolj.",
+  "symbols": [
+   [
+    "L_\\text{fej}",
+    "fejrész mérete [byte]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Késleltetési költségvetés",
+  "tex": "t_\\text{össz}=n\\,t_{sz}+t_\\text{kódolás}+t_\\text{továbbítás}+t_\\text{terjedés}+t_\\text{sor}+t_\\text{dekódolás}<150\\ \\mathrm{ms}",
+  "use": "Késleltetési költségvetés: ebből adódik, legfeljebb hány szegmens kerülhet egy csomagba. Koma jelölésével: $\\delta=n\\,t_{sz}+p_d+T+\\tau+t_r+p_d$.\n\n| tag | Koma | jelentés |\n|---|---|---|\n| $n\\,t_{sz}$ | $n\\,t_{sz}$ | **összevárás**: $n$ szegmens összegyűjtése |\n| $t_\\text{kódolás}$ | $p_d$ (1.) | **kódolás + csomagolás**, adóoldal |\n| $t_\\text{továbbítás}$ | $T$ | **kiküldés** a vonalra: $L_{cs}/R_\\text{vonal}$ |\n| $t_\\text{terjedés}$ | $\\tau$ | terjedés: $d/v$ |\n| $t_\\text{sor}$ | $t_r$ | sorban állás (routerek, vevőoldali puffer) |\n| $t_\\text{dekódolás}$ | $p_d$ (2.) | **kicsomagolás + dekódolás**, vevőoldal |\n| $t_\\text{össz}$ | $\\delta$ | a teljes egyirányú késleltetés |\n\n**Tipp:** Az $n$-t lefelé kerekítsd (2,96 → 2).",
+  "symbols": [
+   [
+    "t_\\text{össz}",
+    "végpontok közti egyirányú késleltetés [s]"
+   ],
+   [
+    "n",
+    "szegmensek száma csomagonként [1]"
+   ],
+   [
+    "t_{sz}",
+    "szegmensidő [s]"
+   ],
+   [
+    "t_\\text{kódolás}",
+    "kódolás + csomagolás ideje, adóoldal [s]"
+   ],
+   [
+    "t_\\text{továbbítás}",
+    "továbbítási (kiküldési) idő [s]"
+   ],
+   [
+    "t_\\text{terjedés}",
+    "terjedési idő [s]"
+   ],
+   [
+    "t_\\text{sor}",
+    "sorban állási idő [s]"
+   ],
+   [
+    "t_\\text{dekódolás}",
+    "kicsomagolás + dekódolás ideje, vevőoldal [s]"
+   ],
+   [
+    "\\delta",
+    "Koma: teljes egyirányú késleltetés [s]"
+   ],
+   [
+    "p_d",
+    "Koma: csomagolási, ill. kicsomagolási (+kódolási/dekódolási) idő [s]"
+   ],
+   [
+    "T",
+    "Koma: kiküldési idő [s]"
+   ],
+   [
+    "\\tau",
+    "Koma: terjedési idő [s]"
+   ],
+   [
+    "t_r",
+    "Koma: sorban állási idő [s]"
+   ],
+   [
+    "L_{cs}",
+    "csomagméret [bit]"
+   ],
+   [
+    "R_\\text{vonal}",
+    "a vonal bitsebessége [bit/s]"
+   ],
+   [
+    "d",
+    "távolság [m]"
+   ],
+   [
+    "v",
+    "terjedési sebesség [m/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Továbbítási és terjedési idő",
+  "tex": "t_\\text{továbbítás}=\\dfrac{L_{cs}}{R_\\text{vonal}},\\quad t_\\text{terjedés}=\\dfrac{d}{v}",
+  "use": "A költségvetés két tagja: a csomag kiküldése a vonalra és a jel terjedése. **Tipp:** 20 000 km → 100 ms.",
+  "symbols": [
+   [
+    "t_\\text{továbbítás}",
+    "továbbítási idő [s]"
+   ],
+   [
+    "L_{cs}",
+    "csomagméret [bit]"
+   ],
+   [
+    "R_\\text{vonal}",
+    "a vonal bitsebessége [bit/s]"
+   ],
+   [
+    "t_\\text{terjedés}",
+    "terjedési idő [s]"
+   ],
+   [
+    "d",
+    "távolság [m]"
+   ],
+   [
+    "v",
+    "terjedési sebesség, kb. $2\\cdot10^8$ m/s [m/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Kodek bitsebességek",
+  "tex": "\\text{G.711}: 64\\ \\mathrm{kbit/s},\\quad \\text{G.729}: 8\\ \\mathrm{kbit/s}",
+  "use": "Fejből tudandó kodekadatok: G.711 = PCM (8 kHz × 8 bit), G.729 = 10 byte / 10 ms.",
+  "symbols": []
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Forgalom (Erlang)",
+  "tex": "A=\\lambda\\,h",
+  "use": "Felajánlott forgalom a hívásintenzitásból és az átlagos tartási időből. **Tipp:** A két mennyiséget azonos időegységben add meg (hívás/óra × óra vagy hívás/perc × perc).",
+  "symbols": [
+   [
+    "A",
+    "felajánlott forgalom [Erl]"
+   ],
+   [
+    "\\lambda",
+    "hívásintenzitás [hívás/s]"
+   ],
+   [
+    "h",
+    "átlagos tartási idő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Összes hívásintenzitás",
+  "tex": "\\lambda=M\\,\\lambda_1",
+  "use": "Az összes hívásintenzitás sok előfizetőből (500 előfizető × 2 hívás/óra).",
+  "symbols": [
+   [
+    "\\lambda",
+    "összes hívásintenzitás [hívás/óra]"
+   ],
+   [
+    "M",
+    "előfizetők száma [1]"
+   ],
+   [
+    "\\lambda_1",
+    "egy előfizető hívásintenzitása [hívás/óra]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Erlang-B méretezés",
+  "tex": "P_B(A;N)\\le P_{B,\\max}",
+  "use": "Erlang-B táblázatból: a legkisebb $N$, amelyre a blokkolás még a megengedett alatt van (vagy adott $N$-hez a legnagyobb $A$). **Tipp:** Táblázat nélkül rekurzióval: $P_B(k)=\\dfrac{A\\,P_B(k-1)}{k+A\\,P_B(k-1)}$, $P_B(0)=1$.",
+  "symbols": [
+   [
+    "P_B",
+    "blokkolási valószínűség [1]"
+   ],
+   [
+    "A",
+    "felajánlott forgalom [Erl]"
+   ],
+   [
+    "N",
+    "kiszolgálók (csatornák) száma [1]"
+   ],
+   [
+    "P_{B,\\max}",
+    "megengedett blokkolás [1]"
+   ],
+   [
+    "k",
+    "a rekurzió lépése (kiszolgálók száma) [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Erlang-B blokkolási valószínűség",
+  "tex": "P_B=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}",
+  "use": "Erlang-B zárt alakban, kis $N$-re kézzel (N = 2, A = 6 → 18/25). **Tipp:** Egy kiszolgálóra $P_B=A/(1+A)$.",
+  "symbols": [
+   [
+    "P_B",
+    "blokkolási valószínűség [1]"
+   ],
+   [
+    "A",
+    "felajánlott forgalom [Erl]"
+   ],
+   [
+    "N",
+    "kiszolgálók száma [1]"
+   ],
+   [
+    "k",
+    "összegzési index [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Kihasználtság és átvitt forgalom",
+  "tex": "Y=A\\,(1-P_B),\\quad a=\\dfrac{Y}{N}",
+  "use": "Lebonyolított forgalom (átlagosan foglalt kiszolgálók) és egy kiszolgáló kihasználtsága. **Tipp:** Visszafelé: $A=Y/(1-P_B)$.",
+  "symbols": [
+   [
+    "Y",
+    "lebonyolított forgalom [Erl]"
+   ],
+   [
+    "A",
+    "felajánlott forgalom [Erl]"
+   ],
+   [
+    "P_B",
+    "blokkolási valószínűség [1]"
+   ],
+   [
+    "a",
+    "egy kiszolgáló kihasználtsága [1]"
+   ],
+   [
+    "N",
+    "kiszolgálók száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Hívás tartási idejének eloszlása",
+  "tex": "P(\\tau>t)=e^{-t/h}=e^{-\\mu t}",
+  "use": "Exponenciális tartási időnél annak valószínűsége, hogy egy hívás $t$-nél tovább tart. **Tipp:** Ha a valószínűség adott: $\\mu=-\\ln P/t$.",
+  "symbols": [
+   [
+    "P",
+    "valószínűség [1]"
+   ],
+   [
+    "\\tau",
+    "egy hívás tartási ideje [s]"
+   ],
+   [
+    "t",
+    "a vizsgált időtartam [s]"
+   ],
+   [
+    "h",
+    "átlagos tartási idő [s]"
+   ],
+   [
+    "\\mu",
+    "a tartási idő paramétere, $1/h$ [1/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Átlagos számlázott percek",
+  "tex": "E=\\dfrac{1}{1-e^{-\\mu}}",
+  "use": "Megkezdett perces számlázásnál a kifizetett percek átlagos száma (átlag 2 perc, $\\mu=0{,}5$ → 2,54 perc).",
+  "symbols": [
+   [
+    "E",
+    "kifizetett percek várható száma [perc]"
+   ],
+   [
+    "\\mu",
+    "a tartási idő paramétere [1/perc]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Keretcsúszás időköze",
+  "tex": "T=\\dfrac{1}{2\\,\\delta\\,f_0}",
+  "use": "Két ±δ pontosságú óra között a keretcsúszások legrövidebb időköze (1 ppm, 8 kHz → 62,5 s).",
+  "symbols": [
+   [
+    "T",
+    "keretcsúszások időköze [s]"
+   ],
+   [
+    "\\delta",
+    "az órák relatív pontossága [1]"
+   ],
+   [
+    "f_0",
+    "keretfrekvencia, 8 kHz [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Hangosság phonban",
+  "tex": "L_\\text{phon}=L\\quad\\text{(1 kHz-en)}",
+  "use": "A phon definíciója: annyi phon, ahány dB-es az egyformán hangosnak hallott 1 kHz-es szinusz. **Tipp:** A fül 2…4 kHz körül a legérzékenyebb, a hallásküszöb a 0 phonos izofon.",
+  "symbols": [
+   [
+    "L_\\text{phon}",
+    "hangosságszint [phon]"
+   ],
+   [
+    "L",
+    "hangnyomásszint [dB]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Képfrekvencia",
+  "tex": "f_\\text{kép}=\\dfrac{f_\\text{félkép}}{2}",
+  "use": "Váltott soros letapogatásnál a teljes képek száma (50 félkép/s → 25 kép/s). **Tipp:** Mozgásérzet 16…20 kép/s-tól, villogásmentes kép 50…60 Hz-től.",
+  "symbols": [
+   [
+    "f_\\text{kép}",
+    "teljes kép/s [1/s]"
+   ],
+   [
+    "f_\\text{félkép}",
+    "félkép/s [1/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Zöld színkülönbségi jel",
+  "tex": "G-Y=-\\dfrac{0{,}3}{0{,}59}(R-Y)-\\dfrac{0{,}11}{0{,}59}(B-Y)",
+  "use": "Miért elég két színkülönbségi jel: a harmadik a másik kettőből számolható.",
+  "symbols": [
+   [
+    "G",
+    "zöld színjel [1]"
+   ],
+   [
+    "R",
+    "vörös színjel [1]"
+   ],
+   [
+    "B",
+    "kék színjel [1]"
+   ],
+   [
+    "Y",
+    "világosságjel [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Mintavételi feltétel",
+  "tex": "f_s\\ge2B",
+  "use": "Telefonos beszéd mintavételi frekvenciája: a 300…3400 Hz-es sávot $B=4\\ \\mathrm{kHz}$-re kerekítve 8 kHz.",
+  "symbols": [
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "B",
+    "a beszédsáv felső határa [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Bitsebesség mintavételből",
+  "tex": "R_b=f_s\\cdot b",
+  "use": "PCM bitsebessége: 8 kHz × 8 bit = 64 kbit/s (GSM-ben 13 bites mintákkal 104 kbit/s).",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia [Hz]"
+   ],
+   [
+    "b",
+    "bitek száma mintánként [bit]"
+   ]
+  ]
+ },
+ {
+  "unit": "u08-hang-kep",
+  "title": "Bitsebesség keretből",
+  "tex": "R_b=\\dfrac{b_\\text{keret}}{t_\\text{keret}}",
+  "use": "Beszédkódoló bitsebessége keretenkénti bitszámból (GSM: 260 bit / 20 ms = 13 kbit/s).",
+  "symbols": [
+   [
+    "R_b",
+    "bitsebesség [bit/s]"
+   ],
+   [
+    "b_\\text{keret}",
+    "bitek száma keretenként [bit]"
+   ],
+   [
+    "t_\\text{keret}",
+    "keretidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "GSM beszédkésleltetés",
+  "tex": "t_\\text{össz}=2\\,\\bigl(t_\\text{keret}+t_\\text{kód}+8\\,T_\\text{TDMA}\\bigr)",
+  "use": "GSM beszédkésleltetés mobiltól mobilig átlapolással: két rádiós szakasz (20 + 1 + 8 · 4,615 ms) → 115,8 ms. **Tipp:** A 150 ms-os határon belül van, tehát elfogadható.",
+  "symbols": [
+   [
+    "t_\\text{össz}",
+    "végpontok közti késleltetés [s]"
+   ],
+   [
+    "t_\\text{keret}",
+    "beszédkeret, 20 ms [s]"
+   ],
+   [
+    "t_\\text{kód}",
+    "beszédkódolás, 1 ms [s]"
+   ],
+   [
+    "T_\\text{TDMA}",
+    "TDMA-keret, 4,615 ms [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "GSM rádiós felület",
+  "tex": "B_\\text{vivő}=200\\ \\mathrm{kHz},\\quad 8\\ \\text{időrés/vivő}",
+  "use": "GSM rádiós felület: FDM (200 kHz-es vivők) és rajtuk TDM (8 időrés). **Tipp:** A 32 időrés az E1-é, nem a GSM-é.",
+  "symbols": [
+   [
+    "B_\\text{vivő}",
+    "egy GSM-vivő sávszélessége [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Beszédcsatornák száma E1-ben",
+  "tex": "n_\\text{beszéd}=32-2=30",
+  "use": "Beszédcsatornák száma E1-ben: a TS0 (szinkron) és a TS16 (jelzés) nem visz beszédet.",
+  "symbols": [
+   [
+    "n_\\text{beszéd}",
+    "beszédcsatornák száma [1]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "PCM keretidő",
+  "tex": "T_\\text{keret}=\\dfrac{1}{f_s}=125\\ \\mu\\mathrm{s}",
+  "use": "Az E1-keret ideje: minden csatornából egy minta, 8 kHz-es mintavétellel.",
+  "symbols": [
+   [
+    "T_\\text{keret}",
+    "E1-keretidő [s]"
+   ],
+   [
+    "f_s",
+    "mintavételi frekvencia, 8 kHz [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Időrés hossza E1-ben",
+  "tex": "T_\\text{időrés}=\\dfrac{T_\\text{keret}}{32}\\approx3{,}9\\ \\mu\\mathrm{s}",
+  "use": "Egy E1-időrés hossza, mind a 32 időrés helyet foglal a keretben.",
+  "symbols": [
+   [
+    "T_\\text{időrés}",
+    "egy időrés hossza [s]"
+   ],
+   [
+    "T_\\text{keret}",
+    "E1-keretidő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "E1 bitsebessége",
+  "tex": "R_\\text{E1}=32\\cdot8\\ \\mathrm{bit}\\cdot f_0=2{,}048\\ \\mathrm{Mbit/s}",
+  "use": "Az E1 vonali bitsebessége.",
+  "symbols": [
+   [
+    "R_\\text{E1}",
+    "az E1 bitsebessége [bit/s]"
+   ],
+   [
+    "f_0",
+    "keretfrekvencia, 8 kHz [Hz]"
+   ]
+  ]
+ },
+ {
+  "unit": "u11-forgalom",
+  "title": "Jelzéscsatorna bitsebessége",
+  "tex": "r_\\text{jelzés}=\\dfrac{4\\ \\mathrm{bit}}{16\\,T_\\text{keret}}=2\\ \\mathrm{kbit/s}",
+  "use": "Egy beszédcsatorna jelzéssebessége a TS16-ban: 16 keretes multikeretenként 4 bit.",
+  "symbols": [
+   [
+    "r_\\text{jelzés}",
+    "csatornánkénti jelzéssebesség [bit/s]"
+   ],
+   [
+    "T_\\text{keret}",
+    "E1-keretidő, 125 µs [s]"
+   ]
+  ]
+ }
+]

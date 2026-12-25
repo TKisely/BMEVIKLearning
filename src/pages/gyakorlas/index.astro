@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro'
+import Session from '../../components/Session'
+import site from '../../generated/site.json'
+---
+<Base title="Gyakorlás">
+  <Session client:only="react" site={{ labels: site.labels }} />
+</Base>

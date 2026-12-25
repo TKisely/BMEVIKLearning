@@ -1,0 +1,344 @@
+[
+ {
+  "id": "emt-komplex",
+  "course": "VIHVAC03",
+  "name": "Komplex számok, fazorok",
+  "unit": "u01-matek",
+  "syn": [
+   "komplex szam",
+   "komplex szamok",
+   "euler",
+   "euler formula",
+   "polaris alak",
+   "algebrai alak",
+   "exponencialis alak",
+   "konjugalt",
+   "komplex osztas"
+  ]
+ },
+ {
+  "id": "emt-fazor",
+  "course": "VIHVAC03",
+  "name": "Fazor, szinuszos mennyiségek",
+  "unit": "u01-matek",
+  "syn": [
+   "fazor",
+   "phasor",
+   "komplex amplitudo",
+   "szinuszos",
+   "hatasos teljesitmeny",
+   "komplex teljesitmeny",
+   "fazis",
+   "fazisszog"
+  ]
+ },
+ {
+  "id": "emt-trigonometria",
+  "course": "VIHVAC03",
+  "name": "Trigonometria, hiperbolikus függvények",
+  "unit": "u01-matek",
+  "syn": [
+   "trigonometria",
+   "szogfuggvenyek",
+   "addicios tetel",
+   "hiperbolikus fuggveny",
+   "sh",
+   "ch",
+   "th",
+   "sinh",
+   "cosh"
+  ]
+ },
+ {
+  "id": "emt-vektoranalizis",
+  "course": "VIHVAC03",
+  "name": "Vektoranalízis: gradiens, divergencia, rotáció",
+  "unit": "u01-matek",
+  "syn": [
+   "vektoranalizis",
+   "gradiens",
+   "grad",
+   "divergencia",
+   "div",
+   "rotacio",
+   "rot",
+   "nabla",
+   "laplace operator"
+  ]
+ },
+ {
+  "id": "emt-vektoralgebra",
+  "course": "VIHVAC03",
+  "name": "Vektoralgebra: skaláris és vektoriális szorzat",
+  "unit": "u01-matek",
+  "syn": [
+   "vektorszorzat",
+   "vektorialis szorzat",
+   "skalarszorzat",
+   "skalaris szorzat",
+   "kereszt szorzat",
+   "jobbkez szabaly"
+  ]
+ },
+ {
+  "id": "emt-decibel",
+  "course": "VIHVAC03",
+  "name": "Logaritmus, decibel, neper",
+  "unit": "u01-matek",
+  "syn": [
+   "neper",
+   "logaritmus",
+   "db atvaltas",
+   "np"
+  ]
+ },
+ {
+  "id": "emt-koordinatarendszer",
+  "course": "VIHVAC03",
+  "name": "Koordináta-rendszerek",
+  "unit": "u01-matek",
+  "syn": [
+   "koordinata rendszer",
+   "descartes",
+   "henger koordinata",
+   "hengerkoordinatak",
+   "gomb koordinata",
+   "gombkoordinatak",
+   "polarkoordinata",
+   "lame egyutthato",
+   "ivelem",
+   "feluletelem",
+   "terfogatelem"
+  ]
+ },
+ {
+  "id": "emt-integraltetel",
+  "course": "VIHVAC03",
+  "name": "Integráltételek: Gauss-Osztrogradszkij és Stokes",
+  "unit": "u01-matek",
+  "syn": [
+   "integraltetel",
+   "integraltetelek",
+   "gauss osztrogradszkij",
+   "osztrogradszkij",
+   "divergencia tetel",
+   "stokes",
+   "stokes tetel",
+   "vonalintegral",
+   "feluleti integral"
+  ]
+ },
+ {
+  "id": "emt-maxwell",
+  "course": "VIHVAC03",
+  "name": "Maxwell-egyenletek",
+  "unit": "u02-maxwell",
+  "syn": [
+   "maxwell",
+   "maxwell egyenletek",
+   "alapegyenletek",
+   "indukcios torveny",
+   "eltolasi aram",
+   "folytonossagi egyenlet",
+   "toltesmegmaradas",
+   "differencialis alak",
+   "integralis alak"
+  ]
+ },
+ {
+  "id": "emt-anyagjellemzok",
+  "course": "VIHVAC03",
+  "name": "Anyagjellemzők, anyagegyenletek",
+  "unit": "u02-maxwell",
+  "syn": [
+   "anyagjellemzok",
+   "anyagegyenletek",
+   "permittivitas",
+   "permeabilitas",
+   "dielektromos allando",
+   "relativ permittivitas",
+   "epsilon",
+   "mu",
+   "szigma",
+   "linearis izotrop"
+  ]
+ },
+ {
+  "id": "emt-hatarfeltetel",
+  "course": "VIHVAC03",
+  "name": "Határfeltételek",
+  "unit": "u02-maxwell",
+  "syn": [
+   "hatarfeltetel",
+   "hatarfeltetelek",
+   "hatarfelulet",
+   "tangencialis komponens",
+   "normalis komponens",
+   "feluleti toltes",
+   "feluleti aram",
+   "toreskor"
+  ]
+ },
+ {
+  "id": "emt-modell",
+  "course": "VIHVAC03",
+  "name": "Statikus, kvázistacionárius és hullámtani modell",
+  "unit": "u02-maxwell",
+  "syn": [
+   "elektrosztatikus modell",
+   "kvazistacionarius",
+   "eqs",
+   "mqs",
+   "hullamhossz",
+   "l/lambda",
+   "modellvalasztas",
+   "elektrodinamika felosztasa"
+  ]
+ },
+ {
+  "id": "emt-energia",
+  "course": "VIHVAC03",
+  "name": "Elektromágneses energia, Poynting-tétel",
+  "unit": "u02-maxwell",
+  "syn": [
+   "energia",
+   "energiasuruseg",
+   "poynting",
+   "poynting tetel",
+   "poynting vektor",
+   "vesztesegi teljesitmeny"
+  ]
+ },
+ {
+  "id": "emt-gauss",
+  "course": "VIHVAC03",
+  "name": "Gauss-törvény, eltolási vektor",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "gauss",
+   "gauss torveny",
+   "gauss tetel",
+   "eltolasi vektor",
+   "d vektor",
+   "elektromos fluxus",
+   "gauss felulet"
+  ]
+ },
+ {
+  "id": "emt-potencial",
+  "course": "VIHVAC03",
+  "name": "Potenciál, feszültség",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "potencial",
+   "feszultseg",
+   "skalarpotencial",
+   "ekvipotencialis",
+   "poisson",
+   "poisson egyenlet",
+   "laplace egyenlet",
+   "vonalintegral elektrosztatika",
+   "konzervativ ter"
+  ]
+ },
+ {
+  "id": "emt-ponttoltes",
+  "course": "VIHVAC03",
+  "name": "Ponttöltés, gömbszimmetrikus tér",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "ponttoltes",
+   "pont toltes",
+   "coulomb",
+   "coulomb torveny",
+   "gomb",
+   "toltott gomb",
+   "gombszimmetria",
+   "gombkondenzator",
+   "dipolus"
+  ]
+ },
+ {
+  "id": "emt-vonaltoltes",
+  "course": "VIHVAC03",
+  "name": "Vonaltöltés, hengerszimmetrikus tér",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "vonaltoltes",
+   "vonal toltes",
+   "toltott vonal",
+   "henger",
+   "hengerszimmetria",
+   "koaxialis",
+   "koax",
+   "ketvezetekes",
+   "vezetek",
+   "toltott gyuru",
+   "gyuru"
+  ]
+ },
+ {
+  "id": "emt-feluleti-toltes",
+  "course": "VIHVAC03",
+  "name": "Felületi töltés, töltött sík",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "felulettoltes",
+   "toltott sik",
+   "sik toltes",
+   "toltott lemez",
+   "feluleti toltessuruseg",
+   "sikkondenzator ter"
+  ]
+ },
+ {
+  "id": "emt-tukrozes",
+  "course": "VIHVAC03",
+  "name": "Tükrözés",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "tukrozes",
+   "tukortoltes",
+   "tukorkep",
+   "foldelt sik",
+   "vezeto sik",
+   "tukrozes gombre",
+   "tukrozes sikra",
+   "tukrozesi elv"
+  ]
+ },
+ {
+  "id": "emt-kapacitas",
+  "course": "VIHVAC03",
+  "name": "Kapacitás, kondenzátorok",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "kapacitas",
+   "kondenzator",
+   "sikkondenzator",
+   "hengerkondenzator",
+   "reteges dielektrikum",
+   "reszkapacitas",
+   "fajlagos kapacitas",
+   "kapacitas egysegnyi hosszra"
+  ]
+ },
+ {
+  "id": "emt-energia-elektrosztatika",
+  "course": "VIHVAC03",
+  "name": "Elektrosztatikus energia és erő",
+  "unit": "u03-elektrosztatika",
+  "syn": [
+   "elektrosztatikus energia",
+   "kondenzator energia",
+   "energia elektrosztatika",
+   "ero",
+   "coulomb ero",
+   "virtualis elmozdulas",
+   "energiasuruseg elektrosztatika",
+   "atuteses tererosseg",
+   "atutes",
+   "villamos szilardsag"
+  ]
+ }
+]

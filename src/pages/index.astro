@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro'
+import { SearchBox } from '../components/Search'
+import { HomeStats, CourseMastery } from '../components/Widgets'
+import site from '../generated/site.json'
+const bySem = new Map<number, any[]>()
+for (const c of site.courses) bySem.set(c.semester, [...(bySem.get(c.semester) ?? []), c])
+const sems = [...bySem.keys()].sort((a, b) => a - b)
+const color: Record<string, string> = { VITMAB05: '#0b8a5f', VIHVAC03: '#7b3fe4' }
+const short: Record<string, string> = { VITMAB05: 'IK', VIHVAC03: 'EMT' }
+---
+<Base title="Kezdőlap" noSearch>
+  <section class="hero">
+    <h1>Tanulj, gyakorolj, vizsgázz.</h1>
+    <p>A BME VIK BSc tárgyai egy helyen: leckék, régi vizsga- és ZH-feladatok lépésenként, gyors válaszadással. Ha tudod a választ, pár másodperc alatt megadhatod.</p>
+    <SearchBox big client:load />
+    <div class="examples">Próbáld:
+      <a href="/kereses/?q=heterodin">heterodin</a>
+      <a href="/kereses/?q=t%C3%BCk%C3%B6rfrekvencia">tükörfrekvencia</a>
+      <a href="/kereses/?q=l%C3%A9p%C3%A9sfesz%C3%BClts%C3%A9g">lépésfeszültség</a>
+      <a href="/kereses/?q=erlang%20tipus%3Avizsga">erlang tipus:vizsga</a>
+      <a href="/kereses/?q=kurzus%3Aemt%20tipus%3Azh">kurzus:emt tipus:zh</a>
+    </div>
+  </section>
+  <HomeStats client:only="react" />
+  {sems.map((s) => (
+    <section class="semester-group">
+      <h2>{s}. félév</h2>
+      <div class="course-grid">
+        {bySem.get(s)!.map((c) => (
+          <a class="course-card" href={`/kurzus/${c.code}/`}>
+            <div class="thumb" style={`background:${color[c.code] ?? '#1865f2'}`}>{short[c.code] ?? c.code.slice(0, 3)}</div>
+            <CourseMastery client:only="react" skills={c.units.flatMap((u: any) => u.skills.map((k: any) => k.id))} />
+            <h3>{c.name}</h3>
+            <div class="meta">{c.code} · {c.credits} kredit · {c.department}</div>
+            <p class="small muted">{c.summary}</p>
+            <div class="counts">{c.units.length} egység · {c.units.reduce((a: number, u: any) => a + u.lessons.length, 0)} lecke · {c.units.reduce((a: number, u: any) => a + u.exercises.length, 0)} feladat</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <section class="semester-group soon">
+    <h2>A többi tárgy</h2>
+    <p class="muted">A többi BSc tárgy fokozatosan kerül fel, a KOMA és a Tárhely kidolgozásaiból.</p>
+  </section>
+</Base>

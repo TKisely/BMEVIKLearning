@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro'
+import Exam from '../../components/Exam'
+import site from '../../generated/site.json'
+const courses = site.courses.map((c) => ({ code: c.code, name: c.name, units: c.units.map((u) => ({ id: u.id })) }))
+---
+<Base title="Próbavizsga">
+  <h1>Próbavizsga</h1>
+  <Exam client:only="react" courses={courses} />
+</Base>

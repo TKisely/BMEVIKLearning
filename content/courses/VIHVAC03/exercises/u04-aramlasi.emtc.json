@@ -1,0 +1,2049 @@
+[
+ {
+  "id": "emt-zh18t-a4-foldelesi-kozelites",
+  "title": "Mélyen elásott földelő gömb ellenállása",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz ZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "A $\\sigma$ fajlagos vezetőképességű talajban igen nagy mélységben egy kicsiny $r_0$ sugarú földelő gömb van. Adjon közelítő formulát a földelési ellenállására! A második lépésben a gömb középpontja csak $h=5r_0$ mélyen van (2018 tavasz pótZH).",
+  "steps": [
+   {
+    "id": "melyen",
+    "prompt": "Mi a mélyen elásott gömb földelési ellenállása?",
+    "hints": [
+     "Nagy mélységben a felszín hatása elhanyagolható, a gömb végtelen közegben lévő pontforrás.",
+     "Pontforrás potenciálja a gömb felszínén $\\varphi=\\dfrac{I}{4\\pi\\sigma r_0}$, és $R=\\varphi/I$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R\\approx\\dfrac{1}{4\\pi\\sigma r_0}$",
+       "correct": true
+      },
+      {
+       "text": "$R\\approx\\dfrac{1}{2\\pi\\sigma r_0}$",
+       "why": "Ez a felszínre helyezett félgömb földelési ellenállása, ott csak a félteret tölti ki az áram."
+      },
+      {
+       "text": "$R=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma l}$",
+       "why": "Ez a koaxiális kábel szivárgási ellenállása."
+      },
+      {
+       "text": "$R=\\dfrac{l}{\\sigma A}$",
+       "why": "Ez az állandó keresztmetszetű egyenes vezető ellenállása."
+      }
+     ]
+    },
+    "explain": "$\\varphi\\approx\\dfrac{I}{4\\pi\\sigma r_0}$, ezért $R=\\dfrac{\\varphi}{I}\\approx\\dfrac{1}{4\\pi\\sigma r_0}$."
+   },
+   {
+    "id": "h5r0",
+    "prompt": "Ha a gömb közepe csak $h=5r_0$ mélyen van, mennyi a földelési ellenállás?",
+    "hints": [
+     "A felszín közelében tükörforrás kell, azonos előjellel.",
+     "$R=\\dfrac{1}{4\\pi\\sigma}\\left(\\dfrac1{r_0}+\\dfrac1{2h}\\right)$",
+     "$2h=10r_0$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R=\\dfrac{1{,}1}{4\\pi\\sigma r_0}$",
+       "correct": true
+      },
+      {
+       "text": "$R=\\dfrac{0{,}9}{4\\pi\\sigma r_0}$",
+       "why": "Ez ellentétes előjelű tükörforrással jönne ki, az a fémsík (ekvipotenciális felület) esete, nem a talaj és levegő határáé."
+      },
+      {
+       "text": "$R=\\dfrac{1}{4\\pi\\sigma r_0}$",
+       "why": "Ez a nagyon mélyen elásott gömbé, ahol a tükörforrás hatása elhanyagolható."
+      },
+      {
+       "text": "$R=\\dfrac{1}{2\\pi\\sigma r_0}$",
+       "why": "Ez a felszínre helyezett félgömbé."
+      }
+     ]
+    },
+    "explain": "$R=\\dfrac{1}{4\\pi\\sigma}\\left(\\dfrac1{r_0}+\\dfrac1{10r_0}\\right)=\\dfrac{1{,}1}{4\\pi\\sigma r_0}$."
+   }
+  ],
+  "summary": "A 2021-es kulcsban $R=\\frac{I}{4\\pi\\sigma}\\left(\\frac1R+\\frac1{2h}\\right)$ áll, ez hibás: az $I$ szorzó miatt feszültség lenne, és a sugarat is $R$ jelöli. Helyesen $R=\\frac{1}{4\\pi\\sigma}\\left(\\frac1r+\\frac1{2h}\\right)$."
+ },
+ {
+  "id": "emt-zh17-b3-foldelo-gomb",
+  "title": "Földelő gömb feszültsége, 2017 B csoport",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-aramsuruseg"
+  ],
+  "ev": "2017",
+  "origin": "2017 ZH, B csoport, 3. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy 8 cm sugarú gömb alakú földelő elektróda középpontja 60 cm mélyen van a földfelszín alatt. A föld fajlagos vezetőképessége $0{,}6$ S/m. Adja meg az elektróda és a végtelen távoli pont közötti feszültséget, ha az elektródába $6$ A egyenáramot vezetünk.",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlettel számolunk?",
+    "hints": [
+     "A gömb közel van a felszínhez, kell a tükörforrás.",
+     "A tükörforrás azonos előjelű, $2h$ távolságra van a gömbtől."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1{r_0}+\\dfrac1{2h}\\right)$",
+       "correct": true
+      },
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1{r_0}-\\dfrac1{2h}\\right)$",
+       "why": "Ellentétes előjelű tükörforrással számolna, ez a fémsík esete."
+      },
+      {
+       "text": "$U=\\dfrac{2I}{4\\pi\\sigma h}$",
+       "why": "Ez a felszín potenciálja közvetlenül a gömb felett (A pont)."
+      },
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma r_0}$",
+       "why": "Ez csak nagyon mély gömbre igaz, itt $2h=1{,}2$ m nem elég nagy."
+      }
+     ]
+    },
+    "explain": "A gömb felszíne a saját forrástól $r_0$, a tükörforrástól $2h$ távolságra van."
+   },
+   {
+    "id": "ertek",
+    "prompt": "Mekkora a feszültség ($U$)?",
+    "hints": [
+     "$r_0=0{,}08$ m, $2h=1{,}2$ m",
+     "$\\dfrac{I}{4\\pi\\sigma}=\\dfrac{6}{4\\pi\\cdot0{,}6}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 10.6,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U=\\dfrac{I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{r_0}+\\dfrac{1}{2h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto6\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}6\\ \\mathrm{S/m}$, $r_0\\mapsto0{,}08\\ \\mathrm{m}$, $h\\mapsto0{,}6\\ \\mathrm{m}$\n\n**Számolva:** $U=\\dfrac{6}{4\\pi\\cdot0{,}6}\\left(12{,}5+0{,}833\\right)=0{,}7958\\cdot13{,}33\\approx10{,}6$ V\n\nA gömb felszíne a saját forrástól $r_0=8$ cm, a tükörforrástól $2h=1{,}2$ m távolságra van."
+   }
+  ],
+  "jelek": {
+   "U": "elektróda feszültsége",
+   "I": "elektróda árama",
+   "\\sigma": "föld vezetőképessége",
+   "r_0": "gömb sugara",
+   "h": "középpont mélysége"
+  }
+ },
+ {
+  "id": "emt-zh17-a3-foldelo-gomb",
+  "title": "Földelő gömb feszültsége, 2017 A csoport",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-aramsuruseg"
+  ],
+  "ev": "2017",
+  "origin": "2017 ZH, A csoport, 3. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy 8 cm sugarú gömb alakú földelő elektróda középpontja 60 cm mélyen van a földfelszín alatt. A föld fajlagos vezetőképessége $0{,}3$ S/m. Adja meg az elektróda és a végtelen távoli pont közötti feszültséget, ha az elektródába $5$ A egyenáramot vezetünk.",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlettel számolunk?",
+    "hints": [
+     "A gömb közel van a felszínhez, kell a tükörforrás.",
+     "A tükörforrás azonos előjelű, $2h$ távolságra van a gömbtől."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1{r_0}+\\dfrac1{2h}\\right)$",
+       "correct": true
+      },
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1{r_0}-\\dfrac1{2h}\\right)$",
+       "why": "Ellentétes előjelű tükörforrással számolna, ez a fémsík esete."
+      },
+      {
+       "text": "$U=\\dfrac{2I}{4\\pi\\sigma h}$",
+       "why": "Ez a felszín potenciálja közvetlenül a gömb felett (A pont)."
+      },
+      {
+       "text": "$U=\\dfrac{I}{4\\pi\\sigma r_0}$",
+       "why": "Ez csak nagyon mély gömbre igaz, itt $2h=1{,}2$ m nem elég nagy."
+      }
+     ]
+    },
+    "explain": "A gömb felszíne a saját forrástól $r_0$, a tükörforrástól $2h$ távolságra van."
+   },
+   {
+    "id": "ertek",
+    "prompt": "Mekkora a feszültség ($U$)?",
+    "hints": [
+     "$r_0=0{,}08$ m, $2h=1{,}2$ m",
+     "$\\dfrac{I}{4\\pi\\sigma}=\\dfrac{5}{4\\pi\\cdot0{,}3}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.7,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U=\\dfrac{I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{r_0}+\\dfrac{1}{2h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto5\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}3\\ \\mathrm{S/m}$, $r_0\\mapsto0{,}08\\ \\mathrm{m}$, $h\\mapsto0{,}6\\ \\mathrm{m}$\n\n**Számolva:** $U=\\dfrac{5}{4\\pi\\cdot0{,}3}\\left(12{,}5+0{,}833\\right)=1{,}326\\cdot13{,}33\\approx17{,}7$ V\n\nA gömb felszíne a saját forrástól $r_0=8$ cm, a tükörforrástól $2h=1{,}2$ m távolságra van."
+   }
+  ],
+  "jelek": {
+   "U": "elektróda feszültsége",
+   "I": "elektróda árama",
+   "\\sigma": "föld vezetőképessége",
+   "r_0": "gömb sugara",
+   "h": "középpont mélysége"
+  }
+ },
+ {
+  "id": "emt-zh18t-a5-huzal-teljesitmeny",
+  "title": "Huzalon disszipált teljesítmény",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-joule-teljesitmeny",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz ZH, A csoport, 5. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $r_0$ sugarú, $\\sigma$ fajlagos vezetőképességű, kör keresztmetszetű huzalban $I$ egyenáram folyik. Fejezze ki a huzal $l$ hosszúságú szakaszán disszipált teljesítményt!",
+  "steps": [
+   {
+    "id": "R",
+    "prompt": "Mekkora a szakasz ellenállása?",
+    "hints": [
+     "Állandó keresztmetszetű vezető: $R=\\dfrac{l}{\\sigma A}$.",
+     "A keresztmetszet $r_0^2\\pi$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R=\\dfrac{l}{\\sigma r_0^2\\pi}$",
+       "correct": true
+      },
+      {
+       "text": "$R=\\dfrac{l}{2\\pi\\sigma r_0}$",
+       "why": "Itt a palástfelülettel osztana, az áram viszont a keresztmetszeten folyik át."
+      },
+      {
+       "text": "$R=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma l}$",
+       "why": "Ez a koaxiális kábel sugárirányú szivárgási ellenállása."
+      },
+      {
+       "text": "$R=\\dfrac{1}{4\\pi\\sigma r_0}$",
+       "why": "Ez a mélyen elásott gömb földelési ellenállása."
+      }
+     ]
+    },
+    "explain": "$R=\\dfrac{l}{\\sigma A}=\\dfrac{l}{\\sigma r_0^2\\pi}$."
+   },
+   {
+    "id": "P",
+    "prompt": "Mekkora a disszipált teljesítmény?",
+    "hints": [
+     "$P=RI^2$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P=\\dfrac{I^2l}{\\sigma r_0^2\\pi}$",
+       "correct": true
+      },
+      {
+       "text": "$P=\\dfrac{\\sigma I^2 r_0^2\\pi}{l}$",
+       "why": "Ez $I^2/R$ lenne, annak nincs teljesítmény dimenziója. $U^2/R$ vagy $RI^2$ a helyes."
+      },
+      {
+       "text": "$P=\\dfrac{J^2}{\\sigma}$",
+       "why": "Ez a teljesítménysűrűség (W/m³), még a térfogattal szorozni kell."
+      },
+      {
+       "text": "$P=\\sqrt{\\dfrac{\\sigma P}{V}}$",
+       "why": "Ez a legkisebb lehetséges maximális áramsűrűség egy másik feladatból."
+      }
+     ]
+    },
+    "explain": "$P=RI^2=\\dfrac{I^2l}{\\sigma r_0^2\\pi}$. Ugyanez jön ki a térfogati integrálból: $P=\\dfrac{J^2}{\\sigma}r_0^2\\pi l$ a $J=I/(r_0^2\\pi)$ állandó áramsűrűséggel."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh18tp-5-jmax",
+  "title": "A legkisebb lehetséges maximális áramsűrűség",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-joule-teljesitmeny",
+   "emt-aramsuruseg"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz pótZH, 5. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $\\Omega$ térrészben folyó stacionárius áram hatására disszipált hőteljesítmény $P$. A térrész térfogata $V$, a közeg fajlagos vezetőképessége $\\sigma$. $J_{\\max}$ az áramsűrűség legnagyobb nagysága a térrészben. Fejezze ki $J_{\\max}$ legkisebb lehetséges értékét!",
+  "steps": [
+   {
+    "id": "becsles",
+    "prompt": "Melyik becslésből indulunk?",
+    "hints": [
+     "$P=\\int_\\Omega \\dfrac{J^2}{\\sigma}\\,\\mathrm{d}V$",
+     "Mindenütt $J\\le J_{\\max}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$P\\le\\dfrac{J_{\\max}^2}{\\sigma}V$",
+       "correct": true
+      },
+      {
+       "text": "$P=RI^2$",
+       "why": "Ez két elektróda közötti ellenállásra igaz, itt nincs megadva sem $R$, sem $I$."
+      },
+      {
+       "text": "$P\\ge\\dfrac{J_{\\max}^2}{\\sigma}V$",
+       "why": "Fordított irányú, a térrész minden pontjában legfeljebb $J_{\\max}$ az áramsűrűség."
+      },
+      {
+       "text": "$\\oint_A\\mathbf{J}\\,\\mathrm{d}\\mathbf{A}=0$",
+       "why": "Ez a töltésmegmaradás, a teljesítményről nem mond semmit."
+      }
+     ]
+    },
+    "explain": "$P=\\int_\\Omega\\dfrac{J^2}{\\sigma}\\,\\mathrm{d}V\\le\\dfrac{J_{\\max}^2}{\\sigma}V$."
+   },
+   {
+    "id": "eredmeny",
+    "prompt": "Mi $J_{\\max}$ legkisebb lehetséges értéke?",
+    "hints": [
+     "Az egyenlőség akkor áll fenn, ha az áramsűrűség mindenütt ugyanakkora."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J_{\\max}=\\sqrt{\\dfrac{\\sigma P}{V}}$",
+       "correct": true
+      },
+      {
+       "text": "$J_{\\max}=\\sqrt{\\dfrac{P}{\\sigma V}}$",
+       "why": "A $\\sigma$ rossz helyen van: $J^2/\\sigma$ szorozva $V$-vel adja $P$-t."
+      },
+      {
+       "text": "$J_{\\max}=\\dfrac{\\sigma P}{V}$",
+       "why": "Kimaradt a gyökvonás, $P$ a $J^2$-tel arányos."
+      },
+      {
+       "text": "$J_{\\max}=\\dfrac{P}{U A}$",
+       "why": "Ez $I/A$ lenne egy egyszerű vezetőre, itt sem $U$, sem $A$ nincs megadva."
+      }
+     ]
+    },
+    "explain": "$P\\le\\dfrac{J_{\\max}^2}{\\sigma}V\\Rightarrow J_{\\max}\\ge\\sqrt{\\dfrac{\\sigma P}{V}}$, egyenletes eloszlásnál egyenlőség."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh18o-a5-perem-szigetelo",
+  "title": "Potenciál normális deriváltja vezető és szigetelő határán",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramlasi-alapegyenletek",
+   "emt-hatarfeltetel"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz ZH, A csoport, 5. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "A $\\Gamma$ felület vezető és szigetelő közeget választ el, az $\\mathbf{n}$ normális a szigetelő felé mutat. A vezetőben stacionárius áramlási tér alakult ki. Mit állíthat $\\partial\\varphi/\\partial n$-ről a vezető oldalon, a $\\Gamma$ mentén?",
+  "steps": [
+   {
+    "id": "perem",
+    "prompt": "Mennyi $\\partial\\varphi/\\partial n$ a vezető oldalon?",
+    "hints": [
+     "A szigetelőbe nem folyik áram.",
+     "$J_n$ folytonos, és $J_n=\\sigma E_n=-\\sigma\\,\\partial\\varphi/\\partial n$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\dfrac{\\partial\\varphi}{\\partial n}=0$",
+       "correct": true
+      },
+      {
+       "text": "$\\varphi=0$ a felületen",
+       "why": "Ez Dirichlet peremfeltétel, földelt fémfelületre igaz, nem szigetelő határra."
+      },
+      {
+       "text": "$E_t=0$ a felületen",
+       "why": "Ez fémfelületen igaz elektrosztatikában. Itt az áramvonalak éppen a felülettel párhuzamosan haladnak."
+      },
+      {
+       "text": "$\\sigma_1\\dfrac{\\partial\\varphi_1}{\\partial n}=\\sigma_2\\dfrac{\\partial\\varphi_2}{\\partial n}$, mindkettő nullától különböző",
+       "why": "Ez két vezető közeg határán igaz, ahol mindkét oldalon folyik áram."
+      }
+     ]
+    },
+    "explain": "$J_n=-\\sigma\\dfrac{\\partial\\varphi}{\\partial n}=0$, tehát $\\dfrac{\\partial\\varphi}{\\partial n}=0$ (Neumann peremfeltétel)."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh18op-a2-inhomogen",
+  "title": "Mi nem teljesül inhomogén vezető közegben?",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramlasi-alapegyenletek",
+   "emt-aramsuruseg"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH, A csoport, 2. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Melyik összefüggés **nem** teljesül stacionárius áramlási térben, ha a közeg inhomogén vezetőképességű?",
+  "steps": [
+   {
+    "id": "melyik",
+    "prompt": "Melyik nem teljesül?",
+    "hints": [
+     "A töltésmegmaradás és az örvénymentesség mindig igaz.",
+     "$\\operatorname{div}(\\sigma\\mathbf{E})=\\sigma\\operatorname{div}\\mathbf{E}+\\mathbf{E}\\operatorname{grad}\\sigma$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{div}\\mathbf{E}=0$",
+       "correct": true,
+       "why": "Ahol $\\operatorname{grad}\\sigma\\neq0$, ott töltés halmozódik fel, így ott a térerősségnek forrása van."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf{J}=0$",
+       "why": "Ez a töltésmegmaradásból jön, stacionárius esetben mindig teljesül."
+      },
+      {
+       "text": "$\\oint_l\\mathbf{E}\\cdot\\mathrm{d}\\mathbf{l}=0$",
+       "why": "A stacionárius tér örvénymentes, ez mindig igaz."
+      },
+      {
+       "text": "$\\oint_A\\mathbf{J}\\cdot\\mathrm{d}\\mathbf{A}=0$",
+       "why": "Ez a $\\operatorname{div}\\mathbf{J}=0$ integrális alakja, mindig igaz."
+      }
+     ]
+    },
+    "explain": "$0=\\operatorname{div}\\mathbf{J}=\\sigma\\operatorname{div}\\mathbf{E}+\\mathbf{E}\\operatorname{grad}\\sigma$, ezért ahol $\\operatorname{grad}\\sigma\\neq0$, ott $\\operatorname{div}\\mathbf{E}\\neq0$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17op-a2-szivargas-kapacitas",
+  "title": "Kapacitás a szivárgási ellenállásból",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramlasi-analogia",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH, A csoport, 2. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Két elektróda közötti teret homogén, nem ideális szigetelő tölti ki, permittivitása $\\varepsilon$, fajlagos vezetőképessége $\\sigma$. A szivárgási ellenállás $R$. Adja meg az elektródapár kapacitását!",
+  "steps": [
+   {
+    "id": "C",
+    "prompt": "Mekkora a kapacitás?",
+    "hints": [
+     "Elektrosztatikai analógia: azonos geometriánál $G=\\dfrac{\\sigma}{\\varepsilon}C$.",
+     "$G=1/R$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\dfrac{\\varepsilon}{\\sigma R}$",
+       "correct": true
+      },
+      {
+       "text": "$C=\\dfrac{\\sigma}{\\varepsilon R}$",
+       "why": "Fordított arány, ez $G$ és $C$ szerepének felcserélése."
+      },
+      {
+       "text": "$C=\\dfrac{\\varepsilon R}{\\sigma}$",
+       "why": "Ez dimenzióban sem kapacitás, $R$ helyett $G=1/R$ kell."
+      },
+      {
+       "text": "$R=\\dfrac{\\varepsilon}{\\sigma C}$",
+       "why": "Ez a B csoport kérdésére (az ellenállás a kapacitásból) a válasz."
+      }
+     ]
+    },
+    "explain": "$G=\\dfrac{\\sigma}{\\varepsilon}C\\Rightarrow C=\\dfrac{\\varepsilon}{\\sigma}G=\\dfrac{\\varepsilon}{\\sigma R}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh19-a4-koax-idoallando",
+  "title": "Szigetelő vezetőképessége a kisülési időállandóból",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramlasi-analogia",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2019",
+  "origin": "2019 ZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy nyitott végű koaxiális kábel hosszegységre eső kapacitása $4{,}5$ pF/m, a dielektrikum relatív permittivitása $\\varepsilon_r=2{,}3$. A kábelt hosszú ideig egyenfeszültségre kapcsolva, majd leválasztva az ér és köpeny közötti feszültség $\\tau=3$ s időállandóval exponenciálisan csökken. Határozza meg a dielektrikum fajlagos vezetőképességét!",
+  "steps": [
+   {
+    "id": "tau",
+    "prompt": "Mitől függ a kisülés időállandója?",
+    "hints": [
+     "A kábel önmagán át sül ki: $\\tau=C'/G'$.",
+     "Analógia: $G'/C'=\\sigma/\\varepsilon$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\tau=\\dfrac{\\varepsilon_0\\varepsilon_r}{\\sigma}$, a geometriától független",
+       "correct": true
+      },
+      {
+       "text": "$\\tau=\\dfrac{C'}{\\sigma}$",
+       "why": "Dimenzióban sem stimmel, $\\sigma$ helyett $G'$ kellene."
+      },
+      {
+       "text": "$\\tau=RC$ a kábel hosszától függ",
+       "why": "A hossz $R$-ben és $C$-ben ellentétesen szerepel, kiesik."
+      },
+      {
+       "text": "$\\tau=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}$",
+       "why": "Ez $1/\\tau$, nem időállandó."
+      }
+     ]
+    },
+    "explain": "$\\tau=\\dfrac{C'}{G'}=\\dfrac{\\varepsilon_0\\varepsilon_r}{\\sigma}$. A $4{,}5$ pF/m adatra nincs szükség."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora $\\sigma$?",
+    "hints": [
+     "$\\sigma=\\dfrac{\\varepsilon_0\\varepsilon_r}{\\tau}$",
+     "$\\varepsilon_0=8{,}854\\cdot10^{-12}$ As/(Vm)"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.79,
+     "unit": "pS/m"
+    },
+    "explain": "**Képlet:** $\\sigma=\\dfrac{\\varepsilon_0\\cdot\\varepsilon_r}{\\tau}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $\\varepsilon_r\\mapsto2{,}3$, $\\tau\\mapsto3\\ \\mathrm{s}$\n\n**Számolva:** $\\sigma=\\dfrac{8{,}854\\cdot10^{-12}\\cdot2{,}3}{3}\\approx6{,}79$ pS/m\n\nAz időállandó $\\tau=RC=\\varepsilon/\\sigma$, a geometria kiesik, a kapacitás nem kell."
+   }
+  ],
+  "jelek": {
+   "\\sigma": "dielektrikum vezetőképessége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "\\tau": "kisülési időállandó"
+  }
+ },
+ {
+  "id": "emt-zh21p-a1-vezetek-femsik",
+  "title": "Vezeték és fémsík közötti vezetés",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramlasi-analogia",
+   "emt-ellenallas-aramlasi",
+   "emt-tukrozes"
+  ],
+  "ev": "2021",
+  "origin": "2021 pótZH, A csoport, 1. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "A $\\sigma$ vezetőképességű közegben egy nagy kiterjedésű fémsík fölött $h$ magasságban egy $R\\ll h$ sugarú vezeték van. Határozza meg a vezeték és a sík közötti hosszegységre eső vezetést!",
+  "steps": [
+   {
+    "id": "tukor",
+    "prompt": "Milyen tükörforrás kell a fémsíkhoz?",
+    "hints": [
+     "A fémsík ekvipotenciális, a potenciálja nulla.",
+     "Az elektrosztatikus vonaltöltés és földelt sík esetéhez hasonló."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ellentétes előjelű, $-i$ a sík alatt $h$ mélyen",
+       "correct": true
+      },
+      {
+       "text": "Azonos előjelű, $+i$ a sík alatt $h$ mélyen",
+       "why": "Ez szigetelő határra (talaj és levegő) kell, ahol $J_n=0$."
+      },
+      {
+       "text": "Nem kell tükörforrás, mert $R\\ll h$",
+       "why": "A sík közel van, a hatása nem hanyagolható el, csak a vezeték sugara kicsi."
+      },
+      {
+       "text": "Két tükörforrás, mindkettő $+i$",
+       "why": "Ez két szigetelő határnál (pl. sarok) lenne szükséges."
+      }
+     ]
+    },
+    "explain": "A fémsík ekvipotenciális, ezért $-i$ tükörforrás kell, mint az elektrosztatikában."
+   },
+   {
+    "id": "G",
+    "prompt": "Mekkora a hosszegységre eső vezetés?",
+    "hints": [
+     "$\\varphi=\\dfrac{i}{2\\pi\\sigma}\\ln\\dfrac{2h}{R}$ a vezeték felszínén.",
+     "$G'=i/U$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$G'=\\dfrac{2\\pi\\sigma}{\\ln(2h/R)}$",
+       "correct": true
+      },
+      {
+       "text": "$G'=\\dfrac{2\\pi\\varepsilon}{\\ln(2h/R)}$",
+       "why": "Ez a vezeték és fémsík közötti kapacitás, az analóg feladat."
+      },
+      {
+       "text": "$G'=\\dfrac{2\\pi\\sigma}{\\ln(h/R)}$",
+       "why": "A tükörforrás $2h$ távolságra van, nem $h$-ra."
+      },
+      {
+       "text": "$G'=\\dfrac{\\pi\\sigma}{\\ln(d/R)}$",
+       "why": "Ez két párhuzamos vezeték (kettősvezeték) között lenne."
+      }
+     ]
+    },
+    "explain": "$\\varphi=\\dfrac{i}{2\\pi\\sigma}\\left(\\ln\\dfrac1R-\\ln\\dfrac1{2h}\\right)=\\dfrac{i}{2\\pi\\sigma}\\ln\\dfrac{2h}{R}$, a sík potenciálja nulla, így $G'=\\dfrac{2\\pi\\sigma}{\\ln(2h/R)}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh22p-a4-gomb-toltes-csokken",
+  "title": "Áramsűrűség a gömb felszínén csökkenő töltésnél",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramsuruseg",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "ev": "2022",
+  "origin": "2022 pótZH, A csoport, 4. kispélda (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $R$ sugarú gömbben a töltéssűrűség kezdetben állandó $\\rho_0$. A töltéssűrűség $\\Delta t$ idő alatt egyenletesen nullára csökken. Mekkora eközben a normális irányú áramsűrűség a gömb felszínén, ha az mindenütt azonos?",
+  "steps": [
+   {
+    "id": "megmaradas",
+    "prompt": "Melyik egyenletből indulunk?",
+    "hints": [
+     "A gömbből kifolyó áram a töltés csökkenéséből jön."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\oint_A\\mathbf{J}\\,\\mathrm{d}\\mathbf{A}=-\\dfrac{\\mathrm{d}Q}{\\mathrm{d}t}$",
+       "correct": true
+      },
+      {
+       "text": "$\\oint_A\\mathbf{J}\\,\\mathrm{d}\\mathbf{A}=0$",
+       "why": "Ez csak stacionárius esetben igaz, itt a töltés változik."
+      },
+      {
+       "text": "$\\oint_A\\mathbf{D}\\,\\mathrm{d}\\mathbf{A}=Q$",
+       "why": "Ez a Gauss-tétel, a teret adja meg, nem az áramot."
+      },
+      {
+       "text": "$\\mathbf{J}=\\sigma\\mathbf{E}$",
+       "why": "A vezetőképesség nincs megadva, és nem is kell."
+      }
+     ]
+    },
+    "explain": "$\\oint\\mathbf{J}\\,\\mathrm{d}\\mathbf{A}=-\\dfrac{\\mathrm{d}Q}{\\mathrm{d}t}$, ahol $Q=\\rho\\cdot\\tfrac43R^3\\pi$."
+   },
+   {
+    "id": "J",
+    "prompt": "Mekkora $J$?",
+    "hints": [
+     "$\\left|\\dfrac{\\mathrm{d}Q}{\\mathrm{d}t}\\right|=\\dfrac{\\rho_0\\frac43R^3\\pi}{\\Delta t}$",
+     "A felszín $4R^2\\pi$."
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "rho0*R/(3*dt)",
+     "vars": {
+      "rho0": [
+       1,
+       10
+      ],
+      "R": [
+       0.1,
+       2
+      ],
+      "dt": [
+       0.5,
+       5
+      ]
+     },
+     "tex": "J=\\dfrac{\\rho_0R}{3\\Delta t}"
+    },
+    "explain": "$J\\cdot4R^2\\pi=\\dfrac{\\rho_0\\frac43R^3\\pi}{\\Delta t}\\Rightarrow J=\\dfrac{\\rho_0R}{3\\Delta t}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-zh17-b-gomb-toltes-felere",
+  "title": "Áramsűrűség, ha a töltés a felére csökken",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-aramsuruseg",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "ev": "2017",
+  "origin": "2017 ZH, B csoport (változat) (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $a$ sugarú gömbben a töltéssűrűség kezdetben állandó $\\rho_0$, és $\\Delta t$ idő alatt egyenletesen a **felére** csökken. Mekkora a felszínen a normális irányú áramsűrűség, ha mindenütt azonos?",
+  "steps": [
+   {
+    "id": "J",
+    "prompt": "Mekkora $J$?",
+    "hints": [
+     "A kifolyó töltés a teljes kezdeti töltés fele.",
+     "$J\\cdot4a^2\\pi=\\dfrac{\\rho_0\\frac43a^3\\pi}{2\\Delta t}$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J=\\dfrac{\\rho_0a}{6\\Delta t}$",
+       "correct": true
+      },
+      {
+       "text": "$J=\\dfrac{\\rho_0a}{3\\Delta t}$",
+       "why": "Ez akkor igaz, ha a töltés nullára csökken."
+      },
+      {
+       "text": "$J=\\dfrac{\\rho_0a}{2\\Delta t}$",
+       "why": "Kimaradt a térfogat és a felület arányából jövő $a/3$ tényező helyett csak a felezés."
+      },
+      {
+       "text": "$J=\\dfrac{\\rho_0a^2}{6\\Delta t}$",
+       "why": "Dimenzióban sem áramsűrűség."
+      }
+     ]
+    },
+    "explain": "$J=\\dfrac{1}{4a^2\\pi}\\cdot\\dfrac{\\rho_0\\frac43a^3\\pi}{2\\Delta t}=\\dfrac{\\rho_0a}{6\\Delta t}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-40-5-gomb-potencial",
+  "title": "Mélyen elásott fémgömb potenciálja",
+  "unit": "u04-aramlasi",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-aramsuruseg"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 5. feladat (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Mélyen a földbe helyezett, $r=10$ cm sugarú fémgömbbe $I=600$ A áramot vezetünk. Mekkora a fémgömb potenciálja? ($\\sigma_f=0{,}2$ S/m)",
+  "steps": [
+   {
+    "id": "U",
+    "prompt": "Mekkora a potenciál a végtelen távoli ponthoz képest ($U$)?",
+    "hints": [
+     "Mélyen elásott gömb: pontforrás végtelen közegben.",
+     "$U=\\dfrac{I}{4\\pi\\sigma_f r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2387,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U=\\dfrac{I}{4\\pi\\cdot{\\sigma_f}\\cdot r}$\n\n**Behelyettesítés:** $I\\mapsto600\\ \\mathrm{A}$, $\\sigma_f\\mapsto0{,}2\\ \\mathrm{S/m}$, $r\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $U=\\dfrac{600}{4\\pi\\cdot0{,}2\\cdot0{,}1}\\approx2387$ V\n\nEhhez $R\\approx3{,}98\\ \\Omega$ földelési ellenállás tartozik."
+   }
+  ],
+  "jelek": {
+   "U": "gömb potenciálja",
+   "I": "gömb árama",
+   "\\sigma_f": "föld vezetőképessége",
+   "r": "gömb sugara"
+  }
+ },
+ {
+  "id": "emt-40-33-foldelesi-ellenallas",
+  "title": "Mélyen elásott gömb földelési ellenállása",
+  "unit": "u04-aramlasi",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-ellenallas-aramlasi"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 33. feladat (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Mekkora a mélyen a földbe helyezett, $r_0=10$ cm sugarú fémgömb földelési ellenállása, ha a föld vezetőképessége $\\sigma_f=0{,}015$ S/m?",
+  "steps": [
+   {
+    "id": "R",
+    "prompt": "Mekkora a földelési ellenállás ($R_f$)?",
+    "hints": [
+     "$R_f=\\dfrac{1}{4\\pi\\sigma_f r_0}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 53.1,
+     "unit": "Ω"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 106.1,
+       "unit": "Ω"
+      },
+      "msg": "Ez a felszínre helyezett félgömb ellenállása (kétszeres). A gömb itt mélyen van."
+     }
+    ],
+    "explain": "**Képlet:** $R_f=\\dfrac{1}{4\\pi\\cdot{\\sigma_f}\\cdot r_0}$\n\n**Behelyettesítés:** $\\sigma_f\\mapsto0{,}015\\ \\mathrm{S/m}$, $r_0\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $R_f=\\dfrac{1}{4\\pi\\cdot0{,}015\\cdot0{,}1}\\approx53{,}1\\ \\Omega$"
+   }
+  ],
+  "summary": "Felszín közelében a tükörforrás miatt az ellenállás nagyobb, a felszínre helyezett félgömbnél pontosan kétszeres.",
+  "jelek": {
+   "R_f": "földelési ellenállás",
+   "\\sigma_f": "föld vezetőképessége",
+   "r_0": "gömb sugara"
+  }
+ },
+ {
+  "id": "emt-40-39-korgyuru",
+  "title": "Felvágott körgyűrű ellenállása",
+  "unit": "u04-aramlasi",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-ellenallas-aramlasi",
+   "emt-aramsuruseg"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 39. feladat (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy körgyűrű belső sugara $r_1$, külső sugara $r_2$, vastagsága $m$, fajlagos vezetése $\\sigma$. A gyűrű egy helyen fel van vágva, a résnél $U_0$ feszültséget kapcsolunk rá, így az áram körbefolyik. A rés mérete elhanyagolható. Mekkora a gyűrű ellenállása?",
+  "steps": [
+   {
+    "id": "E",
+    "prompt": "Hogyan változik a térerősség a sugárral?",
+    "hints": [
+     "A potenciál a szöggel arányosan változik, egy teljes kör alatt $U_0$-val."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$E_\\varphi=\\dfrac{U_0}{2\\pi r}$, belül nagyobb",
+       "correct": true
+      },
+      {
+       "text": "$E_\\varphi=\\dfrac{U_0}{2\\pi}$, állandó",
+       "why": "Ez szög szerinti derivált, nem térerősség, hiányzik az $1/r$ az ívhossz miatt."
+      },
+      {
+       "text": "$E_r=\\dfrac{U_0}{r_2-r_1}$, sugárirányú",
+       "why": "Ez akkor lenne, ha a belső és külső peremre kapcsolnánk a feszültséget."
+      },
+      {
+       "text": "$E_\\varphi=\\dfrac{U_0}{\\pi(r_1+r_2)}$ mindenütt",
+       "why": "Ez a közelítő (keskeny gyűrű) megoldás átlagos térerőssége, nem a pontos eloszlás."
+      }
+     ]
+    },
+    "explain": "Az ívhossz $2\\pi r$, ezért $E_\\varphi=\\dfrac{U_0}{2\\pi r}$."
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a pontos ellenállás?",
+    "hints": [
+     "$I=\\int_{r_1}^{r_2}\\sigma\\dfrac{U_0}{2\\pi r}m\\,\\mathrm{d}r$",
+     "$R=U_0/I$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R=\\dfrac{2\\pi}{\\sigma m\\ln(r_2/r_1)}$",
+       "correct": true
+      },
+      {
+       "text": "$R=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma m}$",
+       "why": "Ez akkor igaz, ha az áram sugárirányban folyik a belső peremről a külsőre."
+      },
+      {
+       "text": "$R=\\dfrac{\\pi}{\\sigma m}\\cdot\\dfrac{r_2+r_1}{r_2-r_1}$",
+       "why": "Ez a keskeny gyűrűre érvényes közelítés, nem a pontos eredmény."
+      },
+      {
+       "text": "$R=\\dfrac{2\\pi r_2}{\\sigma m(r_2-r_1)}$",
+       "why": "A külső kerülettel számol, az áram útja belül rövidebb."
+      }
+     ]
+    },
+    "explain": "$I=\\dfrac{\\sigma mU_0}{2\\pi}\\ln\\dfrac{r_2}{r_1}$, ezért $R=\\dfrac{2\\pi}{\\sigma m\\ln(r_2/r_1)}$. Keskeny gyűrűnél $\\ln(r_2/r_1)\\approx2(r_2-r_1)/(r_2+r_1)$, ebből a közelítő $R\\approx\\dfrac{\\pi}{\\sigma m}\\cdot\\dfrac{r_2+r_1}{r_2-r_1}$ adódik."
+   }
+  ],
+  "summary": "Az $U_0$ adat az ellenálláshoz nem kell, csak az áramhoz vagy a teljesítményhez."
+ },
+ {
+  "id": "emt-zh18op-a-ii-foldelo-lepes",
+  "title": "Földelő gömb a felszín közelében, lépésfeszültség (A csoport)",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-lepesfeszultseg",
+   "emt-ellenallas-aramlasi",
+   "emt-tukrozes"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH, A csoport, II. példa (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $a=10$ cm sugarú gömb alakú elektróda középpontja $h=2$ m mélyen van a földfelszín alatt. A levegő és föld határa síknak tekinthető, a föld vezetőképessége $\\sigma=50$ mS/m. Az elektródába $I=150$ A egyenáramot vezetünk, $\\varphi(\\infty)=0$. Az $A$ pont a felszínnek a gömbhöz legközelebbi pontja, a $B$ pont a felszínen $A$-tól vízszintesen $h$ távolságra van.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen tükörforrással modellezzük a talaj és levegő határát?",
+    "hints": [
+     "A levegőbe nem folyik áram, a felszínen $J_n=0$.",
+     "A gömb kicsi a mélységhez képest, pontforrás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Azonos előjelű $I$ tükörforrás a felszín felett $h$ magasan",
+       "correct": true
+      },
+      {
+       "text": "Ellentétes előjelű $-I$ tükörforrás a felszín felett $h$ magasan",
+       "why": "Ez fémfelületre (ekvipotenciális sík) kell, ott a potenciál nulla."
+      },
+      {
+       "text": "Nem kell tükörforrás",
+       "why": "A gömb csak néhány méter mélyen van, a felszín hatása nem hanyagolható el."
+      },
+      {
+       "text": "Azonos előjelű tükörforrás $2h$ magasan",
+       "why": "A tükörkép a felszíntől ugyanolyan messze van, mint a forrás, tehát $h$ magasan."
+      }
+     ]
+    },
+    "explain": "A tükörforrás azonos előjelű, így a felszínen az áramsűrűség normális komponense nulla. Pontforrás potenciálja $\\dfrac{I}{4\\pi\\sigma r}$."
+   },
+   {
+    "id": "phiA",
+    "prompt": "Mekkora az $A$ pont (a gömb feletti felszíni pont) potenciálja ($\\varphi_A$)?",
+    "hints": [
+     "$A$ mindkét forrástól $h$ távolságra van.",
+     "$\\varphi_A=\\dfrac{2I}{4\\pi\\sigma h}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 239,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_A=\\dfrac{2I}{4\\pi\\cdot{\\sigma}\\cdot h}$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_A=\\dfrac{2\\cdot150}{4\\pi\\cdot0{,}05\\cdot2}\\approx239$ V\n\nA felszíni pont a forrástól és a tükörforrástól is $h$ távolságra van, ezért a kétszeres."
+   },
+   {
+    "id": "phig",
+    "prompt": "Mekkora a gömb potenciálja ($\\varphi_g$)?",
+    "hints": [
+     "A gömb felszíne a saját forrástól $a$, a tükörforrástól $2h$ távolságra van.",
+     "$\\varphi_g=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1a+\\dfrac1{2h}\\right)$",
+     "$a=0{,}1$ m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2447,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2387,
+       "unit": "V"
+      },
+      "msg": "Kimaradt a tükörforrás járuléka, az $1/(2h)$ tag."
+     }
+    ],
+    "explain": "**Képlet:** $\\varphi_g=\\dfrac{I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{a}+\\dfrac{1}{2h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $a\\mapsto0{,}1\\ \\mathrm{m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_g=\\dfrac{150}{4\\pi\\cdot0{,}05}\\left(10+0{,}250\\right)=238{,}7\\cdot10{,}25\\approx2447$ V"
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a földelési ellenállás ($R$)?",
+    "hints": [
+     "$R=\\varphi_g/I$, a végtelen távoli pont potenciálja nulla."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 16.3,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{\\varphi_g}{I}$\n\n**Behelyettesítés:** $\\varphi_g\\mapsto2447\\ \\mathrm{V}$, $I\\mapsto150\\ \\mathrm{A}$\n\n**Számolva:** $R=\\dfrac{2447}{150}\\approx16{,}3\\ \\Omega$"
+   },
+   {
+    "id": "UAB",
+    "prompt": "Mekkora az $U_{AB}$ feszültség? ($B$ a felszínen, $A$-tól vízszintesen $h$ távolságra van.)",
+    "hints": [
+     "$B$ mindkét forrástól $\\sqrt2\\,h$ távolságra van.",
+     "$U_{AB}=\\dfrac{2I}{4\\pi\\sigma}\\left(\\dfrac1h-\\dfrac1{\\sqrt2\\,h}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 69.9,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{AB}=\\dfrac{2I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{h}-\\dfrac{1}{\\sqrt2\\,h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $U_{AB}=\\dfrac{2\\cdot150}{4\\pi\\cdot0{,}05}\\left(\\dfrac12-\\dfrac1{2\\sqrt2}\\right)\\approx69{,}9$ V\n\nA $B$ pont a forrástól és a tükörforrástól is $\\sqrt2\\,h$ távolságra van."
+   },
+   {
+    "id": "Ul",
+    "prompt": "IMSc: mekkora a lépésfeszültség legnagyobb értéke $l=0{,}7$ m lépéshosszal, deriválttal közelítve ($U_{l,\\max}$)?",
+    "hints": [
+     "$U_l\\approx-\\dfrac{\\mathrm{d}\\varphi}{\\mathrm{d}x}l=\\dfrac{2Il}{4\\pi\\sigma}\\cdot\\dfrac{x}{(x^2+h^2)^{3/2}}$",
+     "A maximum helye $x=h/\\sqrt2$.",
+     "$U_{l,\\max}\\approx\\dfrac{lI}{3\\sqrt3\\,\\pi\\sigma h^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 32.2,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{l,\\max}=\\dfrac{l\\cdot I}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $l\\mapsto0{,}7\\ \\mathrm{m}$, $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $x_{\\max}=h/\\sqrt2\\approx1{,}41$ m, $U_{l,\\max}\\approx\\dfrac{0{,}7\\cdot150}{3\\sqrt3\\,\\pi\\cdot0{,}05\\cdot2^2}\\approx32{,}2$ V"
+   }
+  ],
+  "summary": "A deriválttal közelített lépésfeszültség csak becslés. A 2018 ősz A adataival pontosan számolva a maximum $31{,}7$ V, és akkor van, ha a lépés $x\\approx1{,}10$ m-nél kezdődik. A ZH-ban a közelítő megoldás a várt.",
+  "jelek": {
+   "\\varphi_A": "felszíni pont potenciálja",
+   "\\varphi_g": "gömb potenciálja",
+   "R": "földelési ellenállás",
+   "U_{AB}": "két felszíni pont feszültsége",
+   "U_{l,\\max}": "legnagyobb lépésfeszültség",
+   "I": "elektróda árama",
+   "\\sigma": "föld vezetőképessége",
+   "h": "középpont mélysége",
+   "a": "gömb sugara",
+   "l": "lépéshossz"
+  }
+ },
+ {
+  "id": "emt-zh18op-b-ii-foldelo-lepes",
+  "title": "Földelő gömb a felszín közelében, lépésfeszültség (B csoport)",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-lepesfeszultseg",
+   "emt-ellenallas-aramlasi",
+   "emt-tukrozes"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH, B csoport, II. példa (változat) (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $a=10$ cm sugarú gömb alakú elektróda középpontja $h=2{,}5$ m mélyen van a földfelszín alatt. A levegő és föld határa síknak tekinthető, a föld vezetőképessége $\\sigma=30$ mS/m. Az elektródába $I=150$ A egyenáramot vezetünk, $\\varphi(\\infty)=0$. Az $A$ pont a felszínnek a gömbhöz legközelebbi pontja, a $B$ pont a felszínen $A$-tól vízszintesen $h$ távolságra van.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen tükörforrással modellezzük a talaj és levegő határát?",
+    "hints": [
+     "A levegőbe nem folyik áram, a felszínen $J_n=0$.",
+     "A gömb kicsi a mélységhez képest, pontforrás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Azonos előjelű $I$ tükörforrás a felszín felett $h$ magasan",
+       "correct": true
+      },
+      {
+       "text": "Ellentétes előjelű $-I$ tükörforrás a felszín felett $h$ magasan",
+       "why": "Ez fémfelületre (ekvipotenciális sík) kell, ott a potenciál nulla."
+      },
+      {
+       "text": "Nem kell tükörforrás",
+       "why": "A gömb csak néhány méter mélyen van, a felszín hatása nem hanyagolható el."
+      },
+      {
+       "text": "Azonos előjelű tükörforrás $2h$ magasan",
+       "why": "A tükörkép a felszíntől ugyanolyan messze van, mint a forrás, tehát $h$ magasan."
+      }
+     ]
+    },
+    "explain": "A tükörforrás azonos előjelű, így a felszínen az áramsűrűség normális komponense nulla. Pontforrás potenciálja $\\dfrac{I}{4\\pi\\sigma r}$."
+   },
+   {
+    "id": "phiA",
+    "prompt": "Mekkora az $A$ pont (a gömb feletti felszíni pont) potenciálja ($\\varphi_A$)?",
+    "hints": [
+     "$A$ mindkét forrástól $h$ távolságra van.",
+     "$\\varphi_A=\\dfrac{2I}{4\\pi\\sigma h}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 318,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_A=\\dfrac{2I}{4\\pi\\cdot{\\sigma}\\cdot h}$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}03\\ \\mathrm{S/m}$, $h\\mapsto2{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_A=\\dfrac{2\\cdot150}{4\\pi\\cdot0{,}03\\cdot2{,}5}\\approx318$ V\n\nA felszíni pont a forrástól és a tükörforrástól is $h$ távolságra van, ezért a kétszeres."
+   },
+   {
+    "id": "phig",
+    "prompt": "Mekkora a gömb potenciálja ($\\varphi_g$)?",
+    "hints": [
+     "A gömb felszíne a saját forrástól $a$, a tükörforrástól $2h$ távolságra van.",
+     "$\\varphi_g=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1a+\\dfrac1{2h}\\right)$",
+     "$a=0{,}1$ m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4058,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3979,
+       "unit": "V"
+      },
+      "msg": "Kimaradt a tükörforrás járuléka, az $1/(2h)$ tag."
+     }
+    ],
+    "explain": "**Képlet:** $\\varphi_g=\\dfrac{I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{a}+\\dfrac{1}{2h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}03\\ \\mathrm{S/m}$, $a\\mapsto0{,}1\\ \\mathrm{m}$, $h\\mapsto2{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_g=\\dfrac{150}{4\\pi\\cdot0{,}03}\\left(10+0{,}200\\right)=397{,}9\\cdot10{,}2\\approx4058$ V"
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a földelési ellenállás ($R$)?",
+    "hints": [
+     "$R=\\varphi_g/I$, a végtelen távoli pont potenciálja nulla."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 27.1,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{\\varphi_g}{I}$\n\n**Behelyettesítés:** $\\varphi_g\\mapsto4058\\ \\mathrm{V}$, $I\\mapsto150\\ \\mathrm{A}$\n\n**Számolva:** $R=\\dfrac{4058}{150}\\approx27{,}1\\ \\Omega$"
+   },
+   {
+    "id": "UAB",
+    "prompt": "Mekkora az $U_{AB}$ feszültség? ($B$ a felszínen, $A$-tól vízszintesen $h$ távolságra van.)",
+    "hints": [
+     "$B$ mindkét forrástól $\\sqrt2\\,h$ távolságra van.",
+     "$U_{AB}=\\dfrac{2I}{4\\pi\\sigma}\\left(\\dfrac1h-\\dfrac1{\\sqrt2\\,h}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 93.2,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{AB}=\\dfrac{2I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{h}-\\dfrac{1}{\\sqrt2\\,h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}03\\ \\mathrm{S/m}$, $h\\mapsto2{,}5\\ \\mathrm{m}$\n\n**Számolva:** $U_{AB}=\\dfrac{2\\cdot150}{4\\pi\\cdot0{,}03}\\left(\\dfrac1{2{,}5}-\\dfrac1{2{,}5\\sqrt2}\\right)\\approx93{,}2$ V\n\nA $B$ pont a forrástól és a tükörforrástól is $\\sqrt2\\,h$ távolságra van."
+   },
+   {
+    "id": "Ul",
+    "prompt": "IMSc: mekkora a lépésfeszültség legnagyobb értéke $l=0{,}7$ m lépéshosszal, deriválttal közelítve ($U_{l,\\max}$)?",
+    "hints": [
+     "$U_l\\approx-\\dfrac{\\mathrm{d}\\varphi}{\\mathrm{d}x}l=\\dfrac{2Il}{4\\pi\\sigma}\\cdot\\dfrac{x}{(x^2+h^2)^{3/2}}$",
+     "A maximum helye $x=h/\\sqrt2$.",
+     "$U_{l,\\max}\\approx\\dfrac{lI}{3\\sqrt3\\,\\pi\\sigma h^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 34.3,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{l,\\max}=\\dfrac{l\\cdot I}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $l\\mapsto0{,}7\\ \\mathrm{m}$, $I\\mapsto150\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}03\\ \\mathrm{S/m}$, $h\\mapsto2{,}5\\ \\mathrm{m}$\n\n**Számolva:** $x_{\\max}=h/\\sqrt2\\approx1{,}77$ m, $U_{l,\\max}\\approx\\dfrac{0{,}7\\cdot150}{3\\sqrt3\\,\\pi\\cdot0{,}03\\cdot2{,}5^2}\\approx34{,}3$ V"
+   }
+  ],
+  "summary": "A deriválttal közelített lépésfeszültség csak becslés. A 2018 ősz A adataival pontosan számolva a maximum $31{,}7$ V, és akkor van, ha a lépés $x\\approx1{,}10$ m-nél kezdődik. A ZH-ban a közelítő megoldás a várt.",
+  "jelek": {
+   "\\varphi_A": "felszíni pont potenciálja",
+   "\\varphi_g": "gömb potenciálja",
+   "R": "földelési ellenállás",
+   "U_{AB}": "két felszíni pont feszültsége",
+   "U_{l,\\max}": "legnagyobb lépésfeszültség",
+   "I": "elektróda árama",
+   "\\sigma": "föld vezetőképessége",
+   "h": "középpont mélysége",
+   "a": "gömb sugara",
+   "l": "lépéshossz"
+  }
+ },
+ {
+  "id": "emt-zh22p-a-foldelo",
+  "title": "Földelő gömb a felszín közelében (2022 pótZH)",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-foldelo",
+   "emt-lepesfeszultseg",
+   "emt-ellenallas-aramlasi",
+   "emt-tukrozes"
+  ],
+  "ev": "2022",
+  "origin": "2022 pótZH, A csoport (változat) (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $a=10$ cm sugarú gömb alakú elektróda középpontja $h=1{,}5$ m mélyen van a földfelszín alatt. A levegő és föld határa síknak tekinthető, a föld vezetőképessége $\\sigma=50$ mS/m. Az elektródába $I=120$ A egyenáramot vezetünk, $\\varphi(\\infty)=0$. Az $A$ pont a felszínnek a gömbhöz legközelebbi pontja, a $B$ pont a felszínen $A$-tól vízszintesen $h$ távolságra van.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen tükörforrással modellezzük a talaj és levegő határát?",
+    "hints": [
+     "A levegőbe nem folyik áram, a felszínen $J_n=0$.",
+     "A gömb kicsi a mélységhez képest, pontforrás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Azonos előjelű $I$ tükörforrás a felszín felett $h$ magasan",
+       "correct": true
+      },
+      {
+       "text": "Ellentétes előjelű $-I$ tükörforrás a felszín felett $h$ magasan",
+       "why": "Ez fémfelületre (ekvipotenciális sík) kell, ott a potenciál nulla."
+      },
+      {
+       "text": "Nem kell tükörforrás",
+       "why": "A gömb csak néhány méter mélyen van, a felszín hatása nem hanyagolható el."
+      },
+      {
+       "text": "Azonos előjelű tükörforrás $2h$ magasan",
+       "why": "A tükörkép a felszíntől ugyanolyan messze van, mint a forrás, tehát $h$ magasan."
+      }
+     ]
+    },
+    "explain": "A tükörforrás azonos előjelű, így a felszínen az áramsűrűség normális komponense nulla. Pontforrás potenciálja $\\dfrac{I}{4\\pi\\sigma r}$."
+   },
+   {
+    "id": "phiA",
+    "prompt": "Mekkora az $A$ pont (a gömb feletti felszíni pont) potenciálja ($\\varphi_A$)?",
+    "hints": [
+     "$A$ mindkét forrástól $h$ távolságra van.",
+     "$\\varphi_A=\\dfrac{2I}{4\\pi\\sigma h}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 255,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_A=\\dfrac{2I}{4\\pi\\cdot{\\sigma}\\cdot h}$\n\n**Behelyettesítés:** $I\\mapsto120\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $h\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_A=\\dfrac{2\\cdot120}{4\\pi\\cdot0{,}05\\cdot1{,}5}\\approx255$ V\n\nA felszíni pont a forrástól és a tükörforrástól is $h$ távolságra van, ezért a kétszeres."
+   },
+   {
+    "id": "phig",
+    "prompt": "Mekkora a gömb potenciálja ($\\varphi_g$)?",
+    "hints": [
+     "A gömb felszíne a saját forrástól $a$, a tükörforrástól $2h$ távolságra van.",
+     "$\\varphi_g=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1a+\\dfrac1{2h}\\right)$",
+     "$a=0{,}1$ m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1974,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1910,
+       "unit": "V"
+      },
+      "msg": "Kimaradt a tükörforrás járuléka, az $1/(2h)$ tag."
+     }
+    ],
+    "explain": "**Képlet:** $\\varphi_g=\\dfrac{I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{a}+\\dfrac{1}{2h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto120\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $a\\mapsto0{,}1\\ \\mathrm{m}$, $h\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_g=\\dfrac{120}{4\\pi\\cdot0{,}05}\\left(10+0{,}333\\right)=191{,}0\\cdot10{,}33\\approx1974$ V"
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a földelési ellenállás ($R$)?",
+    "hints": [
+     "$R=\\varphi_g/I$, a végtelen távoli pont potenciálja nulla."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 16.4,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{\\varphi_g}{I}$\n\n**Behelyettesítés:** $\\varphi_g\\mapsto1974\\ \\mathrm{V}$, $I\\mapsto120\\ \\mathrm{A}$\n\n**Számolva:** $R=\\dfrac{1974}{120}\\approx16{,}4\\ \\Omega$"
+   },
+   {
+    "id": "UAB",
+    "prompt": "Mekkora az $U_{AB}$ feszültség? ($B$ a felszínen, $A$-tól vízszintesen $h$ távolságra van.)",
+    "hints": [
+     "$B$ mindkét forrástól $\\sqrt2\\,h$ távolságra van.",
+     "$U_{AB}=\\dfrac{2I}{4\\pi\\sigma}\\left(\\dfrac1h-\\dfrac1{\\sqrt2\\,h}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 74.6,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{AB}=\\dfrac{2I}{4\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{h}-\\dfrac{1}{\\sqrt2\\,h}\\right)$\n\n**Behelyettesítés:** $I\\mapsto120\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}05\\ \\mathrm{S/m}$, $h\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $U_{AB}=\\dfrac{2\\cdot120}{4\\pi\\cdot0{,}05}\\left(\\dfrac1{1{,}5}-\\dfrac1{1{,}5\\sqrt2}\\right)\\approx74{,}6$ V\n\nA $B$ pont a forrástól és a tükörforrástól is $\\sqrt2\\,h$ távolságra van."
+   }
+  ],
+  "jelek": {
+   "\\varphi_A": "felszíni pont potenciálja",
+   "\\varphi_g": "gömb potenciálja",
+   "R": "földelési ellenállás",
+   "U_{AB}": "két felszíni pont feszültsége",
+   "I": "elektróda árama",
+   "\\sigma": "föld vezetőképessége",
+   "h": "középpont mélysége",
+   "a": "gömb sugara"
+  }
+ },
+ {
+  "id": "emt-zh18o-a-ii-ketretegu",
+  "title": "Kétrétegű vezető síkelektródák között (A csoport)",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-retegzett-aramlas",
+   "emt-ellenallas-aramlasi",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz ZH, A csoport, II. példa (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Síkelektródák közé két vezető réteget teszünk, a réteghatár párhuzamos az elektródákkal. Az első réteg $d_1=3$ mm vastag, $\\sigma_1=0{,}2$ S/m, a második $d_2=5$ mm vastag, $\\sigma_2=0{,}1$ S/m. Az elektródák felülete $A=4$ cm². Az elektródákra $U_0=20$ V egyenfeszültséget kapcsolunk, a bal (az 1. réteg felőli) lemez potenciálja 0 V, a jobbé $U_0$. IMSc: a permittivitások $\\varepsilon_1=2\\varepsilon_0$ és $\\varepsilon_2=3\\varepsilon_0$.",
+  "steps": [
+   {
+    "id": "R",
+    "prompt": "Mekkora az elektródák közötti ellenállás ($R$)?",
+    "hints": [
+     "Az áram a két rétegen egymás után halad át, soros kapcsolás.",
+     "$R=\\dfrac{d_1}{\\sigma_1A}+\\dfrac{d_2}{\\sigma_2A}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 162.5,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{d_1}{\\sigma_1\\cdot A}+\\dfrac{d_2}{\\sigma_2\\cdot A}$\n\n**Behelyettesítés:** $d_1\\mapsto3\\ \\mathrm{mm}$, $\\sigma_1\\mapsto0{,}2\\ \\mathrm{S/m}$, $A\\mapsto4\\cdot10^{-4}\\ \\mathrm{m^2}$, $d_2\\mapsto5\\ \\mathrm{mm}$, $\\sigma_2\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $R=\\dfrac{0{,}003}{0{,}2\\cdot4\\cdot10^{-4}}+\\dfrac{0{,}005}{0{,}1\\cdot4\\cdot10^{-4}}=37{,}5+125\\approx162{,}5\\ \\Omega$\n\nA két réteg sorba kapcsolt ellenállás."
+   },
+   {
+    "id": "J",
+    "prompt": "Mekkora az áramsűrűség ($J$)?",
+    "hints": [
+     "A határon $J_n$ folytonos, ezért a két rétegben ugyanakkora.",
+     "$I=U_0/R$, $J=I/A$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 308,
+     "unit": "A/m²"
+    },
+    "explain": "**Képlet:** $J=\\dfrac{U_0}{R\\cdot A}$\n\n**Behelyettesítés:** $U_0\\mapsto20\\ \\mathrm{V}$, $R\\mapsto162{,}5\\ \\mathrm{\\Omega}$, $A\\mapsto4\\cdot10^{-4}\\ \\mathrm{m^2}$\n\n**Számolva:** $J=\\dfrac{20}{162{,}5\\cdot4\\cdot10^{-4}}\\approx308$ A/m²\n\n$I=U_0/R$, és $J_1=J_2=I/A$, mert a normális áramsűrűség folytonos."
+   },
+   {
+    "id": "E1",
+    "prompt": "Mekkora a térerősség az 1. rétegben ($E_1$)?",
+    "hints": [
+     "$E_1=J/\\sigma_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1538,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E_1=\\dfrac{J}{\\sigma_1}$\n\n**Behelyettesítés:** $J\\mapsto307{,}7\\ \\mathrm{A/m^2}$, $\\sigma_1\\mapsto0{,}2\\ \\mathrm{S/m}$\n\n**Számolva:** $E_1=\\dfrac{307{,}7}{0{,}2}\\approx1538$ V/m"
+   },
+   {
+    "id": "E2",
+    "prompt": "Mekkora a térerősség a 2. rétegben ($E_2$)?",
+    "hints": [
+     "$E_2=J/\\sigma_2$",
+     "A rosszabbul vezető rétegben nagyobb a térerősség."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3077,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E_2=\\dfrac{J}{\\sigma_2}$\n\n**Behelyettesítés:** $J\\mapsto307{,}7\\ \\mathrm{A/m^2}$, $\\sigma_2\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $E_2=\\dfrac{307{,}7}{0{,}1}\\approx3077$ V/m"
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora a réteghatár potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "A bal lemeztől indulunk, ott 0 V a potenciál.",
+     "$\\varphi_1=E_1d_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.62,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_1=E_1\\cdot d_1=U_0-E_2\\cdot d_2$\n\n**Behelyettesítés:** $E_1\\mapsto1538\\ \\mathrm{V/m}$, $d_1\\mapsto3\\ \\mathrm{mm}$, $U_0\\mapsto20\\ \\mathrm{V}$, $E_2\\mapsto3077\\ \\mathrm{V/m}$, $d_2\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=1538\\cdot0{,}003\\approx4{,}62$ V, illetve $20-3077\\cdot0{,}005\\approx4{,}62$ V\n\nBalról az 1. réteg feszültsége, jobbról $U_0$-ból levonva a 2. rétegé, mindkettő jó."
+   },
+   {
+    "id": "rhos",
+    "prompt": "IMSc: mekkora a felületi töltéssűrűség a határon, előjellel ($\\rho_s$)? A normális az 1. rétegből a 2. felé mutat.",
+    "hints": [
+     "A határon $D_n$ ugrása adja a felületi töltést.",
+     "A térerősség a jobb lemeztől balra mutat, ezért $D_n=-\\varepsilon E$ mindkét rétegben.",
+     "$\\rho_s=\\varepsilon_1E_1-\\varepsilon_2E_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -54.5,
+     "unit": "nAs/m²"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 54.5,
+       "unit": "nAs/m²"
+      },
+      "msg": "Előjelhiba: a térerősség a magasabb potenciálú jobb lemeztől balra mutat, így $D_n=-\\varepsilon E$."
+     }
+    ],
+    "explain": "**Képlet:** $\\rho_s=\\varepsilon_0\\cdot(\\varepsilon_{r1}\\cdot E_1-\\varepsilon_{r2}\\cdot E_2)$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-3}\\ \\mathrm{nF/m}$, $\\varepsilon_{r1}\\mapsto2$, $E_1\\mapsto1538\\ \\mathrm{V/m}$, $\\varepsilon_{r2}\\mapsto3$, $E_2\\mapsto3077\\ \\mathrm{V/m}$\n\n**Számolva:** $\\rho_s=\\varepsilon_0(2E_1-3E_2)=8{,}854\\cdot10^{-12}\\cdot(3076-9231)\\approx-54{,}5$ nAs/m²\n\n$\\rho_s=D_{2n}-D_{1n}$. A térerősség a jobb (nagyobb potenciálú) lemeztől balra, a normálissal szemben mutat, ezért $D_{2n}=-\\varepsilon_2E_2$ és $D_{1n}=-\\varepsilon_1E_1$."
+   }
+  ],
+  "summary": "Stacionárius áramlásnál a határon akkor halmozódik fel töltés, ha az $\\varepsilon/\\sigma$ hányados a két rétegben különböző.",
+  "jelek": {
+   "R": "elektródák közötti ellenállás",
+   "J": "áramsűrűség",
+   "E_1": "térerősség az 1. rétegben",
+   "E_2": "térerősség a 2. rétegben",
+   "\\varphi_1": "réteghatár potenciálja",
+   "\\rho_s": "felületi töltéssűrűség",
+   "d_1": "első réteg vastagsága",
+   "d_2": "második réteg vastagsága",
+   "\\sigma_1": "első réteg vezetőképessége",
+   "\\sigma_2": "második réteg vezetőképessége",
+   "A": "elektróda felülete",
+   "U_0": "kapocsfeszültség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_{r1}": "első réteg relatív permittivitása",
+   "\\varepsilon_{r2}": "második réteg relatív permittivitása"
+  }
+ },
+ {
+  "id": "emt-zh18o-b-ii-ketretegu",
+  "title": "Kétrétegű vezető síkelektródák között (B csoport)",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-retegzett-aramlas",
+   "emt-ellenallas-aramlasi",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz ZH, B csoport, II. példa (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Síkelektródák közé két vezető réteget teszünk, a réteghatár párhuzamos az elektródákkal. Az első réteg $d_1=3$ mm vastag, $\\sigma_1=0{,}1$ S/m, a második $d_2=5$ mm vastag, $\\sigma_2=0{,}3$ S/m. Az elektródák felülete $A=6$ cm². Az elektródákra $U_0=20$ V egyenfeszültséget kapcsolunk, a bal (az 1. réteg felőli) lemez potenciálja 0 V, a jobbé $U_0$. IMSc: a permittivitások $\\varepsilon_1=2\\varepsilon_0$ és $\\varepsilon_2=3\\varepsilon_0$.",
+  "steps": [
+   {
+    "id": "R",
+    "prompt": "Mekkora az elektródák közötti ellenállás ($R$)?",
+    "hints": [
+     "Az áram a két rétegen egymás után halad át, soros kapcsolás.",
+     "$R=\\dfrac{d_1}{\\sigma_1A}+\\dfrac{d_2}{\\sigma_2A}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 77.8,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{d_1}{\\sigma_1\\cdot A}+\\dfrac{d_2}{\\sigma_2\\cdot A}$\n\n**Behelyettesítés:** $d_1\\mapsto3\\ \\mathrm{mm}$, $\\sigma_1\\mapsto0{,}1\\ \\mathrm{S/m}$, $A\\mapsto6\\cdot10^{-4}\\ \\mathrm{m^2}$, $d_2\\mapsto5\\ \\mathrm{mm}$, $\\sigma_2\\mapsto0{,}3\\ \\mathrm{S/m}$\n\n**Számolva:** $R=\\dfrac{0{,}003}{0{,}1\\cdot6\\cdot10^{-4}}+\\dfrac{0{,}005}{0{,}3\\cdot6\\cdot10^{-4}}=50+27{,}8\\approx77{,}8\\ \\Omega$\n\nA két réteg sorba kapcsolt ellenállás."
+   },
+   {
+    "id": "J",
+    "prompt": "Mekkora az áramsűrűség ($J$)?",
+    "hints": [
+     "A határon $J_n$ folytonos, ezért a két rétegben ugyanakkora.",
+     "$I=U_0/R$, $J=I/A$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 429,
+     "unit": "A/m²"
+    },
+    "explain": "**Képlet:** $J=\\dfrac{U_0}{R\\cdot A}$\n\n**Behelyettesítés:** $U_0\\mapsto20\\ \\mathrm{V}$, $R\\mapsto77{,}78\\ \\mathrm{\\Omega}$, $A\\mapsto6\\cdot10^{-4}\\ \\mathrm{m^2}$\n\n**Számolva:** $J=\\dfrac{20}{77{,}78\\cdot6\\cdot10^{-4}}\\approx429$ A/m²\n\n$I=U_0/R$, és $J_1=J_2=I/A$, mert a normális áramsűrűség folytonos."
+   },
+   {
+    "id": "E1",
+    "prompt": "Mekkora a térerősség az 1. rétegben ($E_1$)?",
+    "hints": [
+     "$E_1=J/\\sigma_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4286,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E_1=\\dfrac{J}{\\sigma_1}$\n\n**Behelyettesítés:** $J\\mapsto428{,}6\\ \\mathrm{A/m^2}$, $\\sigma_1\\mapsto0{,}1\\ \\mathrm{S/m}$\n\n**Számolva:** $E_1=\\dfrac{428{,}6}{0{,}1}\\approx4286$ V/m"
+   },
+   {
+    "id": "E2",
+    "prompt": "Mekkora a térerősség a 2. rétegben ($E_2$)?",
+    "hints": [
+     "$E_2=J/\\sigma_2$",
+     "A rosszabbul vezető rétegben nagyobb a térerősség."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1429,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E_2=\\dfrac{J}{\\sigma_2}$\n\n**Behelyettesítés:** $J\\mapsto428{,}6\\ \\mathrm{A/m^2}$, $\\sigma_2\\mapsto0{,}3\\ \\mathrm{S/m}$\n\n**Számolva:** $E_2=\\dfrac{428{,}6}{0{,}3}\\approx1429$ V/m"
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora a réteghatár potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "A bal lemeztől indulunk, ott 0 V a potenciál.",
+     "$\\varphi_1=E_1d_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 12.9,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_1=E_1\\cdot d_1=U_0-E_2\\cdot d_2$\n\n**Behelyettesítés:** $E_1\\mapsto4286\\ \\mathrm{V/m}$, $d_1\\mapsto3\\ \\mathrm{mm}$, $U_0\\mapsto20\\ \\mathrm{V}$, $E_2\\mapsto1429\\ \\mathrm{V/m}$, $d_2\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=4286\\cdot0{,}003\\approx12{,}9$ V, illetve $20-1429\\cdot0{,}005\\approx12{,}9$ V\n\nBalról az 1. réteg feszültsége, jobbról $U_0$-ból levonva a 2. rétegé, mindkettő jó."
+   },
+   {
+    "id": "rhos",
+    "prompt": "IMSc: mekkora a felületi töltéssűrűség a határon, előjellel ($\\rho_s$)? A normális az 1. rétegből a 2. felé mutat.",
+    "hints": [
+     "A határon $D_n$ ugrása adja a felületi töltést.",
+     "A térerősség a jobb lemeztől balra mutat, ezért $D_n=-\\varepsilon E$ mindkét rétegben.",
+     "$\\rho_s=\\varepsilon_1E_1-\\varepsilon_2E_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 37.9,
+     "unit": "nAs/m²"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -37.9,
+       "unit": "nAs/m²"
+      },
+      "msg": "Előjelhiba: a térerősség a magasabb potenciálú jobb lemeztől balra mutat, így $D_n=-\\varepsilon E$."
+     }
+    ],
+    "explain": "**Képlet:** $\\rho_s=\\varepsilon_0\\cdot(\\varepsilon_{r1}\\cdot E_1-\\varepsilon_{r2}\\cdot E_2)$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-3}\\ \\mathrm{nF/m}$, $\\varepsilon_{r1}\\mapsto2$, $E_1\\mapsto4286\\ \\mathrm{V/m}$, $\\varepsilon_{r2}\\mapsto3$, $E_2\\mapsto1429\\ \\mathrm{V/m}$\n\n**Számolva:** $\\rho_s=\\varepsilon_0(2E_1-3E_2)=8{,}854\\cdot10^{-12}\\cdot(8572-4287)\\approx37{,}9$ nAs/m²\n\n$\\rho_s=D_{2n}-D_{1n}$. A térerősség a jobb (nagyobb potenciálú) lemeztől balra, a normálissal szemben mutat, ezért $D_{2n}=-\\varepsilon_2E_2$ és $D_{1n}=-\\varepsilon_1E_1$."
+   }
+  ],
+  "summary": "Stacionárius áramlásnál a határon akkor halmozódik fel töltés, ha az $\\varepsilon/\\sigma$ hányados a két rétegben különböző.",
+  "jelek": {
+   "R": "elektródák közötti ellenállás",
+   "J": "áramsűrűség",
+   "E_1": "térerősség az 1. rétegben",
+   "E_2": "térerősség a 2. rétegben",
+   "\\varphi_1": "réteghatár potenciálja",
+   "\\rho_s": "felületi töltéssűrűség",
+   "d_1": "első réteg vastagsága",
+   "d_2": "második réteg vastagsága",
+   "\\sigma_1": "első réteg vezetőképessége",
+   "\\sigma_2": "második réteg vezetőképessége",
+   "A": "elektróda felülete",
+   "U_0": "kapocsfeszültség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_{r1}": "első réteg relatív permittivitása",
+   "\\varepsilon_{r2}": "második réteg relatív permittivitása"
+  }
+ },
+ {
+  "id": "emt-zh22-a2-retegzett-kondenzator",
+  "title": "Rétegzett síkkondenzátor nem ideális dielektrikummal",
+  "unit": "u04-aramlasi",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-retegzett-aramlas",
+   "emt-joule-teljesitmeny",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2022",
+  "origin": "2022. 11. 11. ZH, A csoport, 2. példa (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy keresztirányban rétegzett síkkondenzátor dielektrikumának vezetőképessége $\\sigma_1=3$ pS/m és $\\sigma_2=5$ pS/m, relatív permittivitása $\\varepsilon_{r1}=4{,}5$ és $\\varepsilon_{r2}=2{,}5$. A lemezekre $U=10$ kV egyenfeszültséget kapcsolunk. Méretek: $d_1=8$ mm, $d_2=5$ mm, a lemezfelület $A=0{,}2$ m².",
+  "steps": [
+   {
+    "id": "arany",
+    "prompt": "Mi szabja meg hosszú idő után a két térerősség arányát?",
+    "hints": [
+     "Stacionárius állapotban mindkét rétegen ugyanaz az áram folyik át."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vezetőképességek: $\\sigma_1E_1=\\sigma_2E_2$",
+       "correct": true
+      },
+      {
+       "text": "A permittivitások: $\\varepsilon_1E_1=\\varepsilon_2E_2$",
+       "why": "Ez közvetlenül a bekapcsolás után igaz, amikor még a $D_n$ folytonossága dönt."
+      },
+      {
+       "text": "$E_1=E_2$",
+       "why": "Ez csak azonos anyagú rétegeknél lenne így."
+      },
+      {
+       "text": "$E_1d_1=E_2d_2$",
+       "why": "A két réteg feszültsége nem egyenlő, hanem összeadódik: $E_1d_1+E_2d_2=U$."
+      }
+     ]
+    },
+    "explain": "$J=\\sigma_1E_1=\\sigma_2E_2$ és $E_1d_1+E_2d_2=U$."
+   },
+   {
+    "id": "E1",
+    "prompt": "Mekkora $E_1$?",
+    "hints": [
+     "$E_2=E_1\\sigma_1/\\sigma_2=0{,}6E_1$",
+     "$E_1=\\dfrac{U}{d_1+d_2\\sigma_1/\\sigma_2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 909,
+     "unit": "kV/m"
+    },
+    "explain": "**Képlet:** $E_1=\\dfrac{U}{d_1+d_2\\cdot\\dfrac{\\sigma_1}{\\sigma_2}}$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{kV}$, $d_1\\mapsto8\\ \\mathrm{mm}$, $d_2\\mapsto5\\ \\mathrm{mm}$, $\\sigma_1\\mapsto3\\ \\mathrm{pS/m}$, $\\sigma_2\\mapsto5\\ \\mathrm{pS/m}$\n\n**Számolva:** $E_1=\\dfrac{10^4}{0{,}008+0{,}005\\cdot0{,}6}\\approx909$ kV/m\n\nA normális áramsűrűség folytonos: $\\sigma_1E_1=\\sigma_2E_2$, így $E_2=0{,}6E_1\\approx545$ kV/m, és $E_1d_1+E_2d_2=U$."
+   },
+   {
+    "id": "J",
+    "prompt": "Mekkora az áramsűrűség ($J$)?",
+    "hints": [
+     "$J=\\sigma_1E_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.73,
+     "unit": "µA/m²"
+    },
+    "explain": "**Képlet:** $J=\\sigma_1\\cdot E_1$\n\n**Behelyettesítés:** $\\sigma_1\\mapsto3\\ \\mathrm{pS/m}$, $E_1\\mapsto0{,}909\\ \\mathrm{kV/mm}$\n\n**Számolva:** $J=3\\cdot10^{-12}\\cdot9{,}09\\cdot10^5\\approx2{,}73\\ \\mu$A/m²\n\n$909$ kV/m $=0{,}909$ kV/mm, és pS/m szorozva kV/mm-rel éppen $\\mu$A/m²."
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a lemezek közötti ellenállás ($R$)?",
+    "hints": [
+     "$I=AJ$",
+     "$R=U/I$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 18.3,
+     "unit": "GΩ"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{U}{J\\cdot A}$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{kV}$, $J\\mapsto2{,}727\\cdot10^{-6}\\ \\mathrm{A/m^2}$, $A\\mapsto0{,}2\\ \\mathrm{m^2}$\n\n**Számolva:** $R=\\dfrac{10^4}{545\\cdot10^{-9}}\\approx18{,}3$ GΩ\n\nAz áram $I=J\\cdot A=0{,}2\\cdot2{,}727\\cdot10^{-6}\\approx545$ nA."
+   },
+   {
+    "id": "P1",
+    "prompt": "Mekkora az 1. réteg Joule-vesztesége ($P_1$)?",
+    "hints": [
+     "A rétegen eső feszültség $E_1d_1$.",
+     "$P_1=E_1d_1I$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.97,
+     "unit": "mW"
+    },
+    "explain": "**Képlet:** $P_1=E_1\\cdot d_1\\cdot I$\n\n**Behelyettesítés:** $E_1\\mapsto909{,}1\\ \\mathrm{kV/m}$, $d_1\\mapsto8\\ \\mathrm{mm}$, $I\\mapsto545{,}4\\ \\mathrm{nA}$\n\n**Számolva:** $P_1=7273\\ \\mathrm{V}\\cdot545\\ \\mathrm{nA}\\approx3{,}97$ mW"
+   },
+   {
+    "id": "sigmas",
+    "prompt": "Mekkora a felületi töltéssűrűség a határon ($\\sigma_s$)? A normális az 1. rétegből a 2. felé mutat.",
+    "hints": [
+     "$D_1=\\varepsilon_0\\varepsilon_{r1}E_1$, $D_2=\\varepsilon_0\\varepsilon_{r2}E_2$",
+     "$\\sigma_s=D_2-D_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -24.1,
+     "unit": "µC/m²"
+    },
+    "explain": "**Képlet:** $\\sigma_s=\\varepsilon_0\\cdot(\\varepsilon_{r2}\\cdot E_2-\\varepsilon_{r1}\\cdot E_1)$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-6}\\ \\mathrm{\\mu F/m}$, $\\varepsilon_{r2}\\mapsto2{,}5$, $E_2\\mapsto545{,}5\\ \\mathrm{kV/m}$, $\\varepsilon_{r1}\\mapsto4{,}5$, $E_1\\mapsto909{,}1\\ \\mathrm{kV/m}$\n\n**Számolva:** $D_1\\approx36{,}2\\ \\mu$C/m², $D_2\\approx12{,}1\\ \\mu$C/m², $\\sigma_s=D_2-D_1\\approx-24{,}1\\ \\mu$C/m²"
+   }
+  ],
+  "summary": "A $\\sigma$ betű itt kétféle jelentésű: $\\sigma_1$, $\\sigma_2$ vezetőképesség, a d) részben pedig felületi töltéssűrűség. Egyenáramnál a térerősségek arányát a vezetőképességek szabják meg.",
+  "jelek": {
+   "E_1": "térerősség az 1. rétegben",
+   "E_2": "térerősség a 2. rétegben",
+   "J": "áramsűrűség",
+   "R": "lemezek közötti ellenállás",
+   "P_1": "első réteg vesztesége",
+   "\\sigma_s": "felületi töltéssűrűség",
+   "U": "kapocsfeszültség",
+   "d_1": "első réteg vastagsága",
+   "d_2": "második réteg vastagsága",
+   "\\sigma_1": "első réteg vezetőképessége",
+   "\\sigma_2": "második réteg vezetőképessége",
+   "A": "lemezfelület",
+   "I": "szivárgási áram",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_{r1}": "első réteg relatív permittivitása",
+   "\\varepsilon_{r2}": "második réteg relatív permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy4-3-lepesfeszultseg",
+  "title": "Legnagyobb lépésfeszültség földelő körül",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-lepesfeszultseg",
+   "emt-foldelo"
+  ],
+  "origin": "4. gyakorlat (2021. 11. 10.), 3. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $r_0=0{,}5$ cm sugarú gömb alakú földelő $h=2$ m mélyen van a talajban ($\\sigma=10^{-2}$ S/m). A földelőbe $I=100$ A áram folyik. Mekkora a lépésfeszültség ($L=80$ cm) a felszínen ott, ahol a legnagyobb?",
+  "steps": [
+   {
+    "id": "phi",
+    "prompt": "Mi a felszíni potenciál a földelő feletti ponttól $x$ távolságra?",
+    "hints": [
+     "Azonos előjelű tükörforrás a felszín felett $h$ magasan.",
+     "A felszínen $r_1=r_2=\\sqrt{x^2+h^2}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\varphi(x)=\\dfrac{I}{2\\pi\\sigma\\sqrt{x^2+h^2}}$",
+       "correct": true
+      },
+      {
+       "text": "$\\varphi(x)=\\dfrac{I}{4\\pi\\sigma\\sqrt{x^2+h^2}}$",
+       "why": "Kimaradt a tükörforrás, a felszínen két egyforma járulék adódik össze."
+      },
+      {
+       "text": "$\\varphi(x)=0$",
+       "why": "Ez ellentétes előjelű tükörforrással jönne ki, az a fémsík esete."
+      },
+      {
+       "text": "$\\varphi(x)=\\dfrac{1}{2\\pi\\sigma\\sqrt{x^2+h^2}}$",
+       "why": "Ez a füzet hibás alakja, lemaradt az $I$ szorzó."
+      }
+     ]
+    },
+    "explain": "$\\varphi(x)=\\dfrac{I}{4\\pi\\sigma}\\left(\\dfrac1{r_1}+\\dfrac1{r_2}\\right)=\\dfrac{I}{2\\pi\\sigma\\sqrt{x^2+h^2}}$."
+   },
+   {
+    "id": "x",
+    "prompt": "Hol van a deriválttal közelített lépésfeszültség maximuma ($x$)?",
+    "hints": [
+     "$U\\approx-\\dfrac{\\mathrm{d}\\varphi}{\\mathrm{d}x}L=\\dfrac{IL}{2\\pi\\sigma}\\cdot\\dfrac{x}{(x^2+h^2)^{3/2}}$",
+     "A derivált számlálója $h^2-2x^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.41,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $x=\\dfrac{h}{\\sqrt2}$\n\n**Behelyettesítés:** $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $x=2/\\sqrt2\\approx1{,}41$ m"
+   },
+   {
+    "id": "Umax",
+    "prompt": "Mekkora a közelítő maximum ($U_{\\max}$)?",
+    "hints": [
+     "$U_{\\max}\\approx\\dfrac{IL}{\\sqrt{27}\\,\\pi\\sigma h^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 122,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{I\\cdot L}{3\\sqrt3\\,\\pi\\cdot{\\sigma}\\cdot h^2}$\n\n**Behelyettesítés:** $I\\mapsto100\\ \\mathrm{A}$, $L\\mapsto0{,}8\\ \\mathrm{m}$, $\\sigma\\mapsto0{,}01\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $U_{\\max}\\approx0{,}0613\\cdot\\dfrac{100\\cdot0{,}8}{0{,}01\\cdot4}\\approx122$ V\n\nItt $\\dfrac{1}{3\\sqrt3\\,\\pi}\\approx0{,}0613$."
+   },
+   {
+    "id": "pontos",
+    "prompt": "Mennyi a pontos lépésfeszültség, ha a lépés az $x=1{,}41$ m helyen kezdődik ($U$)?",
+    "hints": [
+     "$U=\\varphi(1{,}41)-\\varphi(2{,}21)$",
+     "$\\dfrac{I}{2\\pi\\sigma}=1591{,}5$ V·m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 116,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 115,
+       "unit": "V"
+      },
+      "msg": "A füzet $115$ V-ot ír, újraszámolva $116$ V jön ki."
+     }
+    ],
+    "explain": "**Képlet:** $U=\\dfrac{I}{2\\pi\\cdot{\\sigma}}\\left(\\dfrac{1}{\\sqrt{h^2+x^2}}-\\dfrac{1}{\\sqrt{h^2+(x+L)^2}}\\right)$\n\n**Behelyettesítés:** $I\\mapsto100\\ \\mathrm{A}$, $\\sigma\\mapsto0{,}01\\ \\mathrm{S/m}$, $h\\mapsto2\\ \\mathrm{m}$, $x\\mapsto1{,}41\\ \\mathrm{m}$, $L\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $U=1591{,}5\\cdot(0{,}4087-0{,}3355)\\approx116$ V\n\nA felszíni potenciál a forrás és a tükörforrás miatt $\\varphi=\\dfrac{I}{2\\pi\\sigma\\sqrt{h^2+x^2}}$, a lépésfeszültség két ilyen érték különbsége."
+   }
+  ],
+  "summary": "A pontos maximum numerikusan keresve $120$ V, ha a lépés $x\\approx1{,}06$ m-nél kezdődik. A $80$ cm-es lépés nem elhanyagolható a $2$ m-es mélységhez képest, ezért tér el a közelítés helyétől.",
+  "jelek": {
+   "x": "maximum helye",
+   "U_{\\max}": "közelítő legnagyobb lépésfeszültség",
+   "U": "pontos lépésfeszültség",
+   "I": "földelő árama",
+   "L": "lépéshossz",
+   "\\sigma": "talaj vezetőképessége",
+   "h": "földelő mélysége"
+  }
+ },
+ {
+  "id": "emt-gy4-4-koax-szivargas",
+  "title": "Koaxiális kábel szivárgási ellenállása",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-ellenallas-aramlasi",
+   "emt-aramlasi-analogia"
+  ],
+  "origin": "4. gyakorlat, 4. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy $l$ hosszú koaxiális kábel erének sugara $r_1$, a köpeny belső sugara $r_2$. A szigetelés vezetőképessége $\\sigma$. Mekkora a szivárgási ellenállás?",
+  "steps": [
+   {
+    "id": "J",
+    "prompt": "Mekkora az áramsűrűség a tengelytől $r$ távolságban?",
+    "hints": [
+     "A szivárgó áram sugárirányú, minden $r$ sugarú hengerpaláston ugyanaz az áram folyik át."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J(r)=\\dfrac{I}{2\\pi rl}$",
+       "correct": true
+      },
+      {
+       "text": "$J(r)=\\dfrac{I}{r^2\\pi}$",
+       "why": "Ez a keresztmetszeten átfolyó, tengelyirányú áramé lenne."
+      },
+      {
+       "text": "$J(r)=\\dfrac{I}{4\\pi r^2}$",
+       "why": "Ez a pontforrás gömbszimmetrikus árama."
+      },
+      {
+       "text": "$J(r)=\\dfrac{I}{2\\pi r}$",
+       "why": "Ez hosszegységre eső áramnál lenne igaz, itt az $l$ hosszal is osztani kell."
+      }
+     ]
+    },
+    "explain": "$J(r)=\\dfrac{I}{2\\pi rl}=\\sigma E(r)$."
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora a szivárgási ellenállás?",
+    "hints": [
+     "$U=\\int_{r_1}^{r_2}\\dfrac{I}{2\\pi\\sigma lr}\\,\\mathrm{d}r$",
+     "$R=U/I$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma l}$",
+       "correct": true
+      },
+      {
+       "text": "$R=\\dfrac{2\\pi\\sigma l}{\\ln(r_2/r_1)}$",
+       "why": "Ez a vezetés $G$, nem az ellenállás."
+      },
+      {
+       "text": "$R=\\dfrac{2\\pi}{\\sigma l\\ln(r_2/r_1)}$",
+       "why": "Ez a felvágott körgyűrű ellenállása, ott körbe folyik az áram."
+      },
+      {
+       "text": "$R=\\dfrac{l}{\\sigma(r_2^2-r_1^2)\\pi}$",
+       "why": "Ez a köpeny tengelyirányú ellenállása lenne."
+      }
+     ]
+    },
+    "explain": "$U=\\dfrac{I}{2\\pi\\sigma l}\\ln\\dfrac{r_2}{r_1}$, ezért $R=\\dfrac{\\ln(r_2/r_1)}{2\\pi\\sigma l}$. Ez a hengerkondenzátor kapacitásának analógja ($G=\\frac{\\sigma}{\\varepsilon}C$)."
+   }
+  ],
+  "summary": "Hosszabb kábel szivárgási ellenállása kisebb, mert több párhuzamos út van."
+ },
+ {
+  "id": "emt-gy4-5-furatok-ellenallas",
+  "title": "Furatok közötti ellenállás vezető lemezen",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-ellenallas-aramlasi",
+   "emt-aramsuruseg",
+   "emt-tukrozes"
+  ],
+  "origin": "4. gyakorlat, 5. feladat, saját füzet, rekonstruált szöveg (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Egy nagy kiterjedésű, $w=1$ mm vastag vezető lemezen ($\\sigma=2\\cdot10^3$ S/m) két $r=2$ mm sugarú furat van, egymástól $b=30$ mm-re. A furatokat összekötő egyenes a lemez szélétől $a=10$ mm-re fut. A furatokban hézagmentes rézrudak vannak. Mekkora a két furat közötti ellenállás, és mennyi, ha a lemez széle nagyon messze van?",
+  "steps": [
+   {
+    "id": "tukor",
+    "prompt": "Milyen tükörforrások kellenek a lemez széléhez?",
+    "hints": [
+     "A szél szigetelő, ott $J_n=0$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Azonos előjelűek, mindkét furatot tükrözzük",
+       "correct": true
+      },
+      {
+       "text": "Ellentétes előjelűek",
+       "why": "Ez ekvipotenciális (fém) peremhez kellene."
+      },
+      {
+       "text": "Csak a közelebbi furatot tükrözzük",
+       "why": "Mindkét furat a szél közelében van, mindkettőt tükrözni kell."
+      },
+      {
+       "text": "Nem kell tükrözni",
+       "why": "A szél csak $10$ mm-re van, a furatok távolsága $30$ mm, a hatása nem elhanyagolható."
+      }
+     ]
+    },
+    "explain": "A furatok vonalforrások $i=I/w$ árammal. A szél szigetelő, ezért azonos előjelű tükörforrások kellenek."
+   },
+   {
+    "id": "R",
+    "prompt": "Mekkora az ellenállás a lemez szélével együtt ($R$)?",
+    "hints": [
+     "$U\\approx2\\varphi_1$ a szimmetria miatt.",
+     "$R=\\dfrac{1}{\\pi\\sigma w}\\ln\\dfrac{b\\sqrt{4a^2+b^2}}{2ar}$",
+     "$\\sigma w=2$ S"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.525,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R=\\dfrac{1}{\\pi\\cdot{\\sigma}\\cdot w}\\ln\\dfrac{b\\cdot\\sqrt{4a^2+b^2}}{2a\\cdot r}$\n\n**Behelyettesítés:** $\\sigma\\mapsto2\\cdot10^3\\ \\mathrm{S/m}$, $w\\mapsto1\\ \\mathrm{mm}$, $b\\mapsto30\\ \\mathrm{mm}$, $a\\mapsto10\\ \\mathrm{mm}$, $r\\mapsto2\\ \\mathrm{mm}$\n\n**Számolva:** $R=\\dfrac{1}{2\\pi}\\ln\\dfrac{30\\cdot\\sqrt{400+900}}{2\\cdot10\\cdot2}=\\dfrac{\\ln27{,}04}{6{,}283}\\approx0{,}525\\ \\Omega$\n\nA szigetelő szél miatt mindkét furatnak van azonos előjelű tükörképe $2a$ távolságra, $\\sigma w=2$ S."
+   },
+   {
+    "id": "R0",
+    "prompt": "Mekkora az ellenállás, ha a szél nagyon messze van ($R_0$)?",
+    "hints": [
+     "$a\\gg b$ esetén a logaritmus argumentuma $b/r$-hez tart.",
+     "$R_0=\\dfrac{1}{\\pi\\sigma w}\\ln\\dfrac{b}{r}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.431,
+     "unit": "Ω"
+    },
+    "explain": "**Képlet:** $R_0=\\dfrac{1}{\\pi\\cdot{\\sigma}\\cdot w}\\ln\\dfrac{b}{r}$\n\n**Behelyettesítés:** $\\sigma\\mapsto2\\cdot10^3\\ \\mathrm{S/m}$, $w\\mapsto1\\ \\mathrm{mm}$, $b\\mapsto30\\ \\mathrm{mm}$, $r\\mapsto2\\ \\mathrm{mm}$\n\n**Számolva:** $R_0=\\dfrac{\\ln15}{6{,}283}\\approx0{,}431\\ \\Omega$"
+   },
+   {
+    "id": "szazalek",
+    "prompt": "Hány százalékkal növeli a szél az ellenállást ($p$)?",
+    "hints": [
+     "$(R-R_0)/R_0$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 22,
+     "unit": "%",
+     "tol": 0.03
+    },
+    "explain": "**Képlet:** $p=\\dfrac{R-R_0}{R_0}\\cdot100$\n\n**Behelyettesítés:** $R\\mapsto0{,}525\\ \\mathrm{\\Omega}$, $R_0\\mapsto0{,}431\\ \\mathrm{\\Omega}$\n\n**Számolva:** $p=\\dfrac{0{,}525-0{,}431}{0{,}431}\\cdot100\\approx22\\,\\%$\n\nA szigetelő szél elzárja az áram egy részének útját."
+   }
+  ],
+  "jelek": {
+   "R": "ellenállás széllel",
+   "R_0": "ellenállás szél nélkül",
+   "p": "relatív növekedés",
+   "\\sigma": "lemez vezetőképessége",
+   "w": "lemez vastagsága",
+   "b": "furatok távolsága",
+   "a": "széltől mért távolság",
+   "r": "furat sugara"
+  }
+ },
+ {
+  "id": "emt-konz-3-2-korlap-aram",
+  "title": "Pontforrás árama egy körlapon át",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-aramsuruseg",
+   "emt-aramlasi-alapegyenletek"
+  ],
+  "origin": "ZH konzultáció, 3.2 feladat, saját füzet, kiegészített megoldás (EMT gyakorlati tankönyv, 5. fejezet)",
+  "statement": "Homogén, $\\sigma$ vezetőképességű végtelen közegben egy $I_0$ áramú pontforrás van. A forrástól $h$ távolságra, a forrás és a lap középpontját összekötő egyenesre merőlegesen egy $R$ sugarú körlap helyezkedik el. Mekkora áram folyik át a körlapon?",
+  "steps": [
+   {
+    "id": "Jn",
+    "prompt": "Mekkora az áramsűrűség lapra merőleges komponense a középponttól $\\rho$ távolságban?",
+    "hints": [
+     "$J=\\dfrac{I_0}{4\\pi r^2}$ sugárirányú, $r=\\sqrt{h^2+\\rho^2}$.",
+     "Csak a normális komponens halad át a lapon, a szög koszinusza $h/r$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J_n=\\dfrac{I_0h}{4\\pi(h^2+\\rho^2)^{3/2}}$",
+       "correct": true
+      },
+      {
+       "text": "$J_n=\\dfrac{I_0}{4\\pi(h^2+\\rho^2)}$",
+       "why": "Ez a teljes áramsűrűség nagysága, a lap síkjával párhuzamos rész nem halad át rajta."
+      },
+      {
+       "text": "$J_n=\\dfrac{I_0}{4\\pi h^2}$",
+       "why": "Ez csak a lap középpontjában igaz."
+      },
+      {
+       "text": "$J_n=\\dfrac{I_0}{2\\pi\\rho h}$",
+       "why": "Ez hengerszimmetrikus, sugárirányú áramlásra lenne jellemző."
+      }
+     ]
+    },
+    "explain": "$J_n=\\dfrac{I_0}{4\\pi(h^2+\\rho^2)}\\cdot\\dfrac{h}{\\sqrt{h^2+\\rho^2}}$."
+   },
+   {
+    "id": "I",
+    "prompt": "Mekkora a körlapon átfolyó áram?",
+    "hints": [
+     "A lapot $2\\pi\\rho\\,\\mathrm{d}\\rho$ területű gyűrűkre bontjuk.",
+     "$\\int\\dfrac{\\rho\\,\\mathrm{d}\\rho}{(h^2+\\rho^2)^{3/2}}=-\\dfrac{1}{\\sqrt{h^2+\\rho^2}}$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$I=\\dfrac{I_0}{2}\\left(1-\\dfrac{h}{\\sqrt{h^2+R^2}}\\right)$",
+       "correct": true
+      },
+      {
+       "text": "$I=I_0\\dfrac{R^2}{4h^2}$",
+       "why": "Ez csak közelítés $R\\ll h$ esetén."
+      },
+      {
+       "text": "$I=\\dfrac{I_0}{2}$",
+       "why": "Ez a végtelen sík ($R\\to\\infty$) határesete."
+      },
+      {
+       "text": "$I=\\dfrac{I_0}{4\\pi}\\left(1-\\dfrac{h}{\\sqrt{h^2+R^2}}\\right)$",
+       "why": "A $2\\pi$ szorzó a gyűrűk területéből kimaradt."
+      }
+     ]
+    },
+    "explain": "$I=\\int_0^R\\dfrac{I_0h}{4\\pi(h^2+\\rho^2)^{3/2}}2\\pi\\rho\\,\\mathrm{d}\\rho=\\dfrac{I_0}{2}\\left(1-\\dfrac{h}{\\sqrt{h^2+R^2}}\\right)$."
+   }
+  ],
+  "summary": "Ellenőrzés: $R\\to\\infty$ esetén a végtelen sík a teljes áram felét kapja. Az áram fluxusszerű mennyiség, mindig csak a felület normálisával párhuzamos komponens számít."
+ }
+]

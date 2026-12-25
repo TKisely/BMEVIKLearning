@@ -1,0 +1,1726 @@
+[
+ {
+  "unit": "u02-maxwell",
+  "title": "Állandók",
+  "tex": "\\varepsilon_0\\approx8{,}854\\cdot10^{-12}\\,\\mathrm{F/m},\\quad\\mu_0=4\\pi\\cdot10^{-7}\\,\\mathrm{H/m},\\quad c=\\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\approx3\\cdot10^8\\,\\mathrm{m/s}",
+  "use": "A vákuum anyagjellemzői és a fénysebesség, minden számolós feladat alapja.",
+  "symbols": [
+   [
+    "\\varepsilon_0",
+    "vákuum permittivitása [F/m]"
+   ],
+   [
+    "\\mu_0",
+    "vákuum permeabilitása [H/m]"
+   ],
+   [
+    "c",
+    "fénysebesség [m/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Coulomb-állandó és a vákuum hullámimpedanciája",
+  "tex": "\\frac{1}{4\\pi\\varepsilon_0}\\approx8{,}988\\cdot10^9\\,\\mathrm{m/F},\\quad Z_0=\\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}\\approx120\\pi\\ \\Omega",
+  "use": "Ponttöltés terénél és síkhullámnál gyakran előforduló kerek állandók.",
+  "symbols": [
+   [
+    "\\varepsilon_0",
+    "vákuum permittivitása [F/m]"
+   ],
+   [
+    "\\mu_0",
+    "vákuum permeabilitása [H/m]"
+   ],
+   [
+    "Z_0",
+    "a vákuum hullámimpedanciája [Ω]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Maxwell-egyenletek",
+  "tex": "\\operatorname{rot}\\mathbf{H}=\\mathbf{J}+\\frac{\\partial\\mathbf{D}}{\\partial t},\\quad\\operatorname{rot}\\mathbf{E}=-\\frac{\\partial\\mathbf{B}}{\\partial t},\\quad\\operatorname{div}\\mathbf{B}=0,\\quad\\operatorname{div}\\mathbf{D}=\\rho",
+  "use": "Az elektromágneses tér alapegyenletei differenciális alakban, minden további összefüggés ezekből következik.",
+  "symbols": [
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{D}",
+    "eltolási vektor [As/m²]"
+   ],
+   [
+    "\\mathbf{B}",
+    "mágneses indukció [T]"
+   ],
+   [
+    "\\mathbf{J}",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\rho",
+    "térfogati töltéssűrűség [As/m³]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Anyagi összefüggések",
+  "tex": "\\mathbf{D}=\\varepsilon_0\\mathbf{E}+\\mathbf{P}=\\varepsilon\\mathbf{E},\\quad\\mathbf{B}=\\mu_0(\\mathbf{H}+\\mathbf{M})=\\mu\\mathbf{H},\\quad\\mathbf{J}=\\sigma(\\mathbf{E}+\\mathbf{E}_{be})+\\mathbf{J}_{be}",
+  "use": "A térjellemzők kapcsolata lineáris, izotróp anyagban, a beiktatott térerősséggel és áramsűrűséggel.",
+  "symbols": [
+   [
+    "\\mathbf{D}",
+    "eltolási vektor [As/m²]"
+   ],
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{P}",
+    "polarizáció [As/m²]"
+   ],
+   [
+    "\\mathbf{B}",
+    "mágneses indukció [T]"
+   ],
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "\\mathbf{M}",
+    "mágnesezettség [A/m]"
+   ],
+   [
+    "\\mathbf{J}",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Folytonossági egyenlet",
+  "tex": "\\operatorname{div}\\mathbf{J}+\\frac{\\partial\\rho}{\\partial t}=0",
+  "use": "A töltésmegmaradás differenciális alakja.",
+  "symbols": [
+   [
+    "\\mathbf{J}",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\rho",
+    "térfogati töltéssűrűség [As/m³]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Határfeltételek",
+  "tex": "E_{1t}=E_{2t},\\quad D_{2n}-D_{1n}=\\sigma,\\quad B_{1n}=B_{2n},\\quad H_{2t}-H_{1t}=K,\\quad J_{2n}-J_{1n}=-\\frac{\\partial\\sigma}{\\partial t}",
+  "use": "Két közeg határán a tangenciális és normális komponensek kapcsolata, itt $\\sigma$ a felületi töltéssűrűség.",
+  "symbols": [
+   [
+    "\\sigma",
+    "felületi töltéssűrűség [As/m²]"
+   ],
+   [
+    "K",
+    "felületi áramsűrűség [A/m]"
+   ],
+   [
+    "t,\\ n",
+    "tangenciális és normális komponens"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Lorentz-erő",
+  "tex": "\\mathbf{F}=Q(\\mathbf{E}+\\mathbf{v}\\times\\mathbf{B})",
+  "use": "Mozgó ponttöltésre ható erő elektromos és mágneses térben.",
+  "symbols": [
+   [
+    "\\mathbf{F}",
+    "erő [N]"
+   ],
+   [
+    "Q",
+    "töltés [As]"
+   ],
+   [
+    "\\mathbf{v}",
+    "sebesség [m/s]"
+   ],
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{B}",
+    "mágneses indukció [T]"
+   ]
+  ]
+ },
+ {
+  "unit": "u02-maxwell",
+  "title": "Energiasűrűség és Poynting-vektor",
+  "tex": "w=\\tfrac12\\varepsilon E^2+\\tfrac12\\mu H^2,\\quad\\mathbf{S}=\\mathbf{E}\\times\\mathbf{H}",
+  "use": "A térben tárolt energia sűrűsége és a teljesítményáramlás sűrűsége (pillanatértékek).",
+  "symbols": [
+   [
+    "w",
+    "energiasűrűség [J/m³]"
+   ],
+   [
+    "\\mathbf{S}",
+    "Poynting-vektor [W/m²]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Az elektrosztatika alapegyenletei",
+  "tex": "\\operatorname{rot}\\mathbf{E}=\\mathbf{0},\\quad\\operatorname{div}\\mathbf{D}=\\rho,\\quad\\mathbf{E}=-\\operatorname{grad}\\varphi,\\quad\\Delta\\varphi=-\\frac{\\rho}{\\varepsilon}",
+  "use": "Időben állandó töltéselrendezés terének és potenciáljának számításához.",
+  "symbols": [
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{D}",
+    "eltolási vektor [As/m²]"
+   ],
+   [
+    "\\rho",
+    "térfogati töltéssűrűség [As/m³]"
+   ],
+   [
+    "\\varphi",
+    "potenciál [V]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Ponttöltés tere és potenciálja",
+  "tex": "E=\\frac{Q}{4\\pi\\varepsilon r^2},\\quad\\varphi=\\frac{Q}{4\\pi\\varepsilon r}",
+  "use": "Ponttöltés vagy gömbszimmetrikus töltéseloszlás külső tere.",
+  "symbols": [
+   [
+    "Q",
+    "töltés [As]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "\\varphi",
+    "potenciál [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Vonaltöltés tere és potenciálja",
+  "tex": "E=\\frac{q}{2\\pi\\varepsilon r},\\quad\\varphi=\\frac{q}{2\\pi\\varepsilon}\\ln\\frac{r_0}{r}",
+  "use": "Végtelen hosszú egyenes vonaltöltés vagy hengerszimmetrikus elrendezés tere.",
+  "symbols": [
+   [
+    "q",
+    "vonalmenti töltéssűrűség [As/m]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "r_0",
+    "a nulla potenciálú pont távolsága [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Töltött sík tere",
+  "tex": "E=\\frac{\\sigma}{2\\varepsilon},\\quad\\text{fém felületén }E=\\frac{\\sigma}{\\varepsilon}",
+  "use": "Végtelen töltött sík, illetve vezető felülete melletti tér.",
+  "symbols": [
+   [
+    "\\sigma",
+    "felületi töltéssűrűség [As/m²]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Töltött gyűrű a tengelyen",
+  "tex": "E_z=\\frac{qR}{2\\varepsilon_0}\\frac{z}{(R^2+z^2)^{3/2}},\\quad\\varphi_{\\text{középpont}}=\\frac{q}{2\\varepsilon_0}",
+  "use": "Egyenletesen töltött kör alakú gyűrű tere a szimmetriatengelyen.",
+  "symbols": [
+   [
+    "q",
+    "vonalmenti töltéssűrűség [As/m]"
+   ],
+   [
+    "R",
+    "a gyűrű sugara [m]"
+   ],
+   [
+    "z",
+    "távolság a gyűrű síkjától [m]"
+   ],
+   [
+    "\\varepsilon_0",
+    "vákuum permittivitása [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Kapacitás és energia",
+  "tex": "C=\\frac{Q}{U},\\quad W=\\tfrac12CU^2=\\tfrac12QU=\\frac{Q^2}{2C}",
+  "use": "Kondenzátor kapacitásának definíciója és tárolt energiája.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "Q",
+    "töltés [As]"
+   ],
+   [
+    "U",
+    "feszültség [V]"
+   ],
+   [
+    "W",
+    "energia [J]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Síkkondenzátor",
+  "tex": "C=\\frac{\\varepsilon A}{d}",
+  "use": "Két párhuzamos, $d$ távolságú lemez kapacitása, a széleket elhanyagolva.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "A",
+    "lemezfelület [m²]"
+   ],
+   [
+    "d",
+    "lemeztávolság [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Hengerkondenzátor",
+  "tex": "C=\\frac{2\\pi\\varepsilon l}{\\ln(r_2/r_1)},\\quad U_{\\max}=E_{\\max}r_1\\ln\\frac{r_2}{r_1}",
+  "use": "Koaxiális elrendezés kapacitása és az átütés nélkül megengedett legnagyobb feszültség.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "l",
+    "hossz [m]"
+   ],
+   [
+    "r_1,\\ r_2",
+    "belső és külső sugár [m]"
+   ],
+   [
+    "E_{\\max}",
+    "megengedett legnagyobb térerősség [V/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Gömbkondenzátor",
+  "tex": "C=\\frac{4\\pi\\varepsilon}{1/r_1-1/r_2},\\quad U_{\\max}=E_{\\max}r_1^2\\left(\\frac{1}{r_1}-\\frac{1}{r_2}\\right)",
+  "use": "Koncentrikus gömbök kapacitása és legnagyobb feszültsége.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "r_1,\\ r_2",
+    "belső és külső sugár [m]"
+   ],
+   [
+    "E_{\\max}",
+    "megengedett legnagyobb térerősség [V/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Rétegzett (soros) kondenzátor",
+  "tex": "\\frac{1}{C}=\\frac{1}{C_1}+\\frac{1}{C_2}",
+  "use": "Rétegzett dielektrikumnál a rétegek sorba kapcsolt kondenzátorok, $D$ folytonos, $E$ ugrik.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "C_1,\\ C_2",
+    "az egyes rétegek kapacitása [F]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Két ellentétes vonaltöltés feszültsége",
+  "tex": "U=\\frac{q}{\\pi\\varepsilon}\\ln\\frac{d}{a}",
+  "use": "Kéthuzalos vezeték két ere közötti feszültség, ha $d\\gg a$.",
+  "symbols": [
+   [
+    "U",
+    "feszültség [V]"
+   ],
+   [
+    "q",
+    "vonalmenti töltéssűrűség [As/m]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "d",
+    "a vezetők távolsága [m]"
+   ],
+   [
+    "a",
+    "a vezető sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Részkapacitások",
+  "tex": "Q_k=C_{k0}\\varphi_k+\\sum_iC_{ki}(\\varphi_k-\\varphi_i),\\quad W=\\tfrac12\\sum_k\\varphi_kQ_k",
+  "use": "Több vezetőből álló rendszer töltései és energiája a részkapacitásokkal.",
+  "symbols": [
+   [
+    "Q_k",
+    "a k-adik vezető töltése [As]"
+   ],
+   [
+    "C_{k0}",
+    "részkapacitás a földhöz [F]"
+   ],
+   [
+    "C_{ki}",
+    "részkapacitás két vezető között [F]"
+   ],
+   [
+    "\\varphi_k",
+    "a k-adik vezető potenciálja [V]"
+   ],
+   [
+    "W",
+    "energia [J]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Tükrözés síkra",
+  "tex": "Q\\to-Q,\\quad F=\\frac{Q^2}{4\\pi\\varepsilon_0(2h)^2}",
+  "use": "Földelt vezető sík felett levő ponttöltés: a tükörtöltés a sík túloldalán van, ellentétes előjellel.",
+  "symbols": [
+   [
+    "Q",
+    "töltés [As]"
+   ],
+   [
+    "h",
+    "a töltés magassága a sík felett [m]"
+   ],
+   [
+    "F",
+    "a síkra ható erő [N]"
+   ],
+   [
+    "\\varepsilon_0",
+    "vákuum permittivitása [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Tükrözés sarokra",
+  "tex": "-Q,\\ -Q,\\ +Q",
+  "use": "Derékszögű vezető sarok mellett levő töltéshez három tükörtöltés tartozik.",
+  "symbols": [
+   [
+    "Q",
+    "töltés [As]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Gömb a sík felett",
+  "tex": "C=\\frac{4\\pi\\varepsilon_0}{1/a-1/(2h)}",
+  "use": "Földelt sík felett levő vezető gömb kapacitása.",
+  "symbols": [
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "\\varepsilon_0",
+    "vákuum permittivitása [F/m]"
+   ],
+   [
+    "a",
+    "a gömb sugara [m]"
+   ],
+   [
+    "h",
+    "a gömb középpontjának magassága [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u03-elektrosztatika",
+  "title": "Tükrözés dielektrikumra",
+  "tex": "Q'=\\frac{1-\\varepsilon_r}{1+\\varepsilon_r}Q",
+  "use": "Dielektrikum félteret közelítő töltés tükörtöltése.",
+  "symbols": [
+   [
+    "Q",
+    "töltés [As]"
+   ],
+   [
+    "Q'",
+    "tükörtöltés [As]"
+   ],
+   [
+    "\\varepsilon_r",
+    "a dielektrikum relatív permittivitása"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Az áramlási tér alapegyenletei",
+  "tex": "\\operatorname{rot}\\mathbf{E}=\\mathbf{0},\\quad\\operatorname{div}\\mathbf{J}=0,\\quad\\mathbf{J}=\\sigma\\mathbf{E},\\quad J_{1n}=J_{2n}",
+  "use": "Stacionárius áramlási tér számításához, a határfeltétellel együtt.",
+  "symbols": [
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{J}",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Pontforrás",
+  "tex": "J=\\frac{I}{4\\pi r^2},\\quad\\varphi=\\frac{I}{4\\pi\\sigma r}",
+  "use": "Végtelen vezető közegbe pontszerű elektródán belépő áram tere.",
+  "symbols": [
+   [
+    "J",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "\\varphi",
+    "potenciál [V]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Ellenállás és teljesítmény",
+  "tex": "R=\\frac{U}{I},\\quad P=\\int\\frac{J^2}{\\sigma}\\,\\mathrm{d}V=RI^2,\\quad R=\\frac{l}{\\sigma A}",
+  "use": "Ellenállás definíciója, a disszipált teljesítmény és az egyenes vezető ellenállása.",
+  "symbols": [
+   [
+    "R",
+    "ellenállás [Ω]"
+   ],
+   [
+    "U",
+    "feszültség [V]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "P",
+    "teljesítmény [W]"
+   ],
+   [
+    "J",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "l",
+    "hossz [m]"
+   ],
+   [
+    "A",
+    "keresztmetszet [m²]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Elektrosztatikai analógia",
+  "tex": "G=\\frac{\\sigma}{\\varepsilon}C,\\quad\\tau=\\frac{\\varepsilon}{\\sigma}",
+  "use": "Azonos geometriánál a vezetés a kapacitásból számolható, $\\tau$ a töltésrelaxáció időállandója.",
+  "symbols": [
+   [
+    "G",
+    "vezetés [S]"
+   ],
+   [
+    "C",
+    "kapacitás [F]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ],
+   [
+    "\\tau",
+    "időállandó [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Mélyen elásott földelő gömb",
+  "tex": "R=\\frac{1}{4\\pi\\sigma}\\left(\\frac{1}{r_0}+\\frac{1}{2h}\\right)",
+  "use": "Elásott gömbföldelő ellenállása, a tükörforrás azonos előjelű.",
+  "symbols": [
+   [
+    "R",
+    "földelési ellenállás [Ω]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "r_0",
+    "a gömb sugara [m]"
+   ],
+   [
+    "h",
+    "a gömb mélysége [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Felszíni potenciál",
+  "tex": "\\varphi(x)=\\frac{2I}{4\\pi\\sigma\\sqrt{x^2+h^2}}",
+  "use": "Mélyen elásott földelő fölött a talaj felszínén a potenciál.",
+  "symbols": [
+   [
+    "\\varphi",
+    "potenciál [V]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "x",
+    "vízszintes távolság a földelő fölötti ponttól [m]"
+   ],
+   [
+    "h",
+    "a földelő mélysége [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Lépésfeszültség maximuma",
+  "tex": "x=\\frac{h}{\\sqrt2},\\quad U_l\\approx\\frac{lI}{3\\sqrt3\\,\\pi\\sigma h^2}",
+  "use": "A legnagyobb lépésfeszültség helye és értéke elásott földelő fölött.",
+  "symbols": [
+   [
+    "x",
+    "a maximum helye [m]"
+   ],
+   [
+    "h",
+    "a földelő mélysége [m]"
+   ],
+   [
+    "U_l",
+    "lépésfeszültség [V]"
+   ],
+   [
+    "l",
+    "lépéshossz [m]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Koaxiális kábel szivárgási ellenállása",
+  "tex": "R=\\frac{\\ln(r_2/r_1)}{2\\pi\\sigma l}",
+  "use": "A szigetelés szivárgási ellenállása koaxiális elrendezésben.",
+  "symbols": [
+   [
+    "R",
+    "szivárgási ellenállás [Ω]"
+   ],
+   [
+    "r_1,\\ r_2",
+    "belső és külső sugár [m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "l",
+    "hossz [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Vezeték fémsík felett",
+  "tex": "G'=\\frac{2\\pi\\sigma}{\\ln(2h/R)}",
+  "use": "Vezető közegben fémsík felett húzódó vezeték hosszegységre eső szivárgási vezetése.",
+  "symbols": [
+   [
+    "G'",
+    "hosszegységre eső vezetés [S/m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "h",
+    "a vezeték magassága [m]"
+   ],
+   [
+    "R",
+    "a vezeték sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u04-aramlasi",
+  "title": "Töltésrelaxáció gömbben",
+  "tex": "J=\\frac{\\rho_0R}{3\\Delta t}",
+  "use": "Gömbben egyenletesen eloszló töltés $\\Delta t$ alatti kiáramlásakor a felszíni áramsűrűség.",
+  "symbols": [
+   [
+    "J",
+    "áramsűrűség [A/m²]"
+   ],
+   [
+    "\\rho_0",
+    "kezdeti töltéssűrűség [As/m³]"
+   ],
+   [
+    "R",
+    "a gömb sugara [m]"
+   ],
+   [
+    "\\Delta t",
+    "idő [s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "A mágneses tér alapegyenletei",
+  "tex": "\\oint\\mathbf{H}\\,\\mathrm{d}\\mathbf{l}=\\Theta,\\quad\\operatorname{div}\\mathbf{B}=0,\\quad\\mathbf{B}=\\mu\\mathbf{H}",
+  "use": "Gerjesztési törvény és a fluxusmegmaradás stacionárius mágneses térben.",
+  "symbols": [
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "\\Theta",
+    "gerjesztés [A]"
+   ],
+   [
+    "\\mathbf{B}",
+    "mágneses indukció [T]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Biot és Savart törvénye",
+  "tex": "\\mathbf{H}=\\frac{I}{4\\pi}\\oint\\frac{\\mathrm{d}\\mathbf{l}'\\times(\\mathbf{r}-\\mathbf{r}')}{|\\mathbf{r}-\\mathbf{r}'|^3}",
+  "use": "Vonalas áram mágneses tere tetszőleges pontban, ha a gerjesztési törvény nem elég.",
+  "symbols": [
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "\\mathrm{d}\\mathbf{l}'",
+    "a vezető ívelemvektora [m]"
+   ],
+   [
+    "\\mathbf{r},\\ \\mathbf{r}'",
+    "a vizsgált pont és a forráspont helyvektora [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Egyenes vezető tere",
+  "tex": "H=\\frac{I}{2\\pi r},\\quad\\text{belül }H=\\frac{Ir}{2\\pi R^2}",
+  "use": "Hosszú egyenes vezető mágneses tere kívül és belül.",
+  "symbols": [
+   [
+    "H",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "R",
+    "a vezető sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Körvezető tere",
+  "tex": "H_{\\text{középpont}}=\\frac{I}{2R},\\quad H_{\\text{tengely}}=\\frac{IR^2}{2(R^2+h^2)^{3/2}}",
+  "use": "Köráram tere a középpontban és a tengelyen.",
+  "symbols": [
+   [
+    "H",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "R",
+    "a kör sugara [m]"
+   ],
+   [
+    "h",
+    "távolság a kör síkjától [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Szolenoid és toroid",
+  "tex": "H=\\frac{NI}{l},\\quad H=\\frac{NI}{2\\pi r},\\quad L=\\frac{\\mu N^2A}{l},\\quad L=\\frac{\\mu N^2A}{2\\pi R}",
+  "use": "Hosszú tekercs és gyűrűtekercs tere és induktivitása.",
+  "symbols": [
+   [
+    "H",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "N",
+    "menetszám"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "l",
+    "a tekercs hossza [m]"
+   ],
+   [
+    "L",
+    "induktivitás [H]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "A",
+    "keresztmetszet [m²]"
+   ],
+   [
+    "R",
+    "a toroid közepes sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Koaxiális kábel induktivitása",
+  "tex": "L'=\\frac{\\mu}{2\\pi}\\ln\\frac{r_2}{r_1},\\quad L'_b=\\frac{\\mu}{8\\pi}",
+  "use": "Koaxiális kábel külső és a belső ér belső induktivitása hosszegységre.",
+  "symbols": [
+   [
+    "L'",
+    "hosszegységre eső induktivitás [H/m]"
+   ],
+   [
+    "L'_b",
+    "belső induktivitás hosszegységre [H/m]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "r_1,\\ r_2",
+    "belső és külső sugár [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Kettősvezeték induktivitása",
+  "tex": "L'=\\frac{\\mu_0}{\\pi}\\ln\\frac{d-a}{a}\\approx\\frac{\\mu_0}{\\pi}\\ln\\frac{d}{a}",
+  "use": "Két párhuzamos vezetőből álló vezetékpár külső induktivitása hosszegységre.",
+  "symbols": [
+   [
+    "L'",
+    "hosszegységre eső induktivitás [H/m]"
+   ],
+   [
+    "\\mu_0",
+    "vákuum permeabilitása [H/m]"
+   ],
+   [
+    "d",
+    "a vezetők távolsága [m]"
+   ],
+   [
+    "a",
+    "a vezető sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Párhuzamos vezetők ereje",
+  "tex": "F=\\frac{\\mu_0I_1I_2l}{2\\pi d}",
+  "use": "Két párhuzamos áramjárta vezető között ható erő.",
+  "symbols": [
+   [
+    "F",
+    "erő [N]"
+   ],
+   [
+    "\\mu_0",
+    "vákuum permeabilitása [H/m]"
+   ],
+   [
+    "I_1,\\ I_2",
+    "a vezetők áramai [A]"
+   ],
+   [
+    "l",
+    "hossz [m]"
+   ],
+   [
+    "d",
+    "távolság [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Induktivitás és mágneses energia",
+  "tex": "L=\\frac{\\Psi}{I},\\quad M=\\frac{\\Psi_2}{I_1},\\quad W=\\tfrac12L_1I_1^2+\\tfrac12L_2I_2^2+MI_1I_2",
+  "use": "Ön- és kölcsönös induktivitás definíciója, csatolt tekercsek energiája.",
+  "symbols": [
+   [
+    "L",
+    "önindukció [H]"
+   ],
+   [
+    "M",
+    "kölcsönös induktivitás [H]"
+   ],
+   [
+    "\\Psi",
+    "fluxuskapcsolódás [Vs]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "W",
+    "energia [J]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Indukciótörvény",
+  "tex": "\\oint\\mathbf{E}\\,\\mathrm{d}\\mathbf{l}=-\\frac{\\mathrm{d}\\Phi}{\\mathrm{d}t},\\quad u_2=-M\\frac{\\mathrm{d}i_1}{\\mathrm{d}t}",
+  "use": "Változó fluxus által indukált feszültség, csatolt tekercsekre is.",
+  "symbols": [
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\Phi",
+    "mágneses fluxus [Vs]"
+   ],
+   [
+    "u_2",
+    "indukált feszültség [V]"
+   ],
+   [
+    "M",
+    "kölcsönös induktivitás [H]"
+   ],
+   [
+    "i_1",
+    "a gerjesztő áram [A]"
+   ]
+  ]
+ },
+ {
+  "unit": "u05-magneses",
+  "title": "Mágneses dipólus",
+  "tex": "\\mathbf{m}=I\\mathbf{S},\\quad\\mathbf{T}=\\mathbf{m}\\times\\mathbf{B}",
+  "use": "Áramhurok mágneses momentuma és a rá ható forgatónyomaték.",
+  "symbols": [
+   [
+    "\\mathbf{m}",
+    "mágneses momentum [Am²]"
+   ],
+   [
+    "I",
+    "áram [A]"
+   ],
+   [
+    "\\mathbf{S}",
+    "felületvektor [m²]"
+   ],
+   [
+    "\\mathbf{T}",
+    "forgatónyomaték [Nm]"
+   ],
+   [
+    "\\mathbf{B}",
+    "mágneses indukció [T]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Távíró-egyenletek",
+  "tex": "-\\frac{\\partial u}{\\partial z}=R'i+L'\\frac{\\partial i}{\\partial t},\\quad-\\frac{\\partial i}{\\partial z}=G'u+C'\\frac{\\partial u}{\\partial t}",
+  "use": "A távvezeték feszültségének és áramának időtartománybeli egyenletei, ebből jön a hullámegyenlet.",
+  "symbols": [
+   [
+    "u,\\ i",
+    "feszültség és áram időfüggvénye [V], [A]"
+   ],
+   [
+    "z",
+    "hely a vezeték mentén [m]"
+   ],
+   [
+    "R',\\ L',\\ G',\\ C'",
+    "hosszegységre eső ellenállás, induktivitás, vezetés, kapacitás"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Hullámparaméterek",
+  "tex": "\\gamma=\\sqrt{(R'+j\\omega L')(G'+j\\omega C')},\\quad Z_0=\\sqrt{\\frac{R'+j\\omega L'}{G'+j\\omega C'}},\\quad\\gamma Z_0=R'+j\\omega L'",
+  "use": "Veszteséges vezeték terjedési együtthatója és hullámimpedanciája, a szorzatukból a soros impedancia kapható.",
+  "symbols": [
+   [
+    "\\gamma",
+    "terjedési együttható [1/m]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "R',\\ L',\\ G',\\ C'",
+    "hosszegységre eső ellenállás, induktivitás, vezetés, kapacitás"
+   ],
+   [
+    "\\omega",
+    "körfrekvencia [rad/s]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Ideális vezeték",
+  "tex": "\\gamma=j\\beta,\\quad\\beta=\\omega\\sqrt{L'C'},\\quad Z_0=\\sqrt{L'/C'},\\quad v=\\frac{c}{\\sqrt{\\varepsilon_r}},\\quad\\lambda=\\frac{2\\pi}{\\beta}",
+  "use": "Veszteségmentes vezeték fázistényezője, hullámimpedanciája, terjedési sebessége és hullámhossza.",
+  "symbols": [
+   [
+    "\\gamma",
+    "terjedési együttható [1/m]"
+   ],
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "L',\\ C'",
+    "hosszegységre eső induktivitás és kapacitás"
+   ],
+   [
+    "v",
+    "terjedési sebesség [m/s]"
+   ],
+   [
+    "\\varepsilon_r",
+    "a szigetelés relatív permittivitása"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz a vezetéken [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Feszültség és áram a vezeték mentén",
+  "tex": "U(z)=U^+\\mathrm{e}^{-\\gamma z}+U^-\\mathrm{e}^{\\gamma z},\\quad I(z)=\\frac{U^+\\mathrm{e}^{-\\gamma z}-U^-\\mathrm{e}^{\\gamma z}}{Z_0}",
+  "use": "Szinuszos állandósult állapotban a két irányba haladó hullám összege, peremfeltételekből kapjuk $U^+$-t és $U^-$-t.",
+  "symbols": [
+   [
+    "U^+,\\ U^-",
+    "a pozitív és negatív irányú hullám komplex amplitúdója [V]"
+   ],
+   [
+    "\\gamma",
+    "terjedési együttható [1/m]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "z",
+    "hely a vezeték mentén [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Lánckarakterisztika",
+  "tex": "U_1=U_2\\cos\\beta l+jZ_0I_2\\sin\\beta l,\\quad I_1=\\frac{jU_2}{Z_0}\\sin\\beta l+I_2\\cos\\beta l",
+  "use": "Ideális vezeték bemenete és kimenete közötti kapcsolat, a lezárás és a bemenet összekötésére.",
+  "symbols": [
+   [
+    "U_1,\\ I_1",
+    "bemeneti feszültség és áram"
+   ],
+   [
+    "U_2,\\ I_2",
+    "a lezárás feszültsége és árama"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "l",
+    "a vezeték hossza [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Reflexiós tényező",
+  "tex": "r=\\frac{Z_2-Z_0}{Z_2+Z_0},\\quad r(x)=r_2\\mathrm{e}^{-j2\\beta x}",
+  "use": "A lezárás reflexiós tényezője és annak változása a lezárástól mért $x$ távolságban.",
+  "symbols": [
+   [
+    "r",
+    "reflexiós tényező"
+   ],
+   [
+    "Z_2",
+    "lezáró impedancia [Ω]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "x",
+    "távolság a lezárástól [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Állóhullám",
+  "tex": "U_{\\max,\\min}=|U^+|(1\\pm|r|),\\quad\\sigma=\\frac{1+|r|}{1-|r|}",
+  "use": "A feszültségamplitúdó szélső értékei és az állóhullámarány.",
+  "symbols": [
+   [
+    "U_{\\max},\\ U_{\\min}",
+    "legnagyobb és legkisebb feszültségamplitúdó [V]"
+   ],
+   [
+    "U^+",
+    "beeső hullám amplitúdója [V]"
+   ],
+   [
+    "r",
+    "reflexiós tényező"
+   ],
+   [
+    "\\sigma",
+    "állóhullámarány"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Bemeneti impedancia",
+  "tex": "Z_{be}=Z_0\\frac{Z_2+jZ_0\\operatorname{tg}\\beta l}{Z_0+jZ_2\\operatorname{tg}\\beta l}",
+  "use": "Ideális vezeték bemenetén mérhető impedancia adott lezárásnál.",
+  "symbols": [
+   [
+    "Z_{be}",
+    "bemeneti impedancia [Ω]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "Z_2",
+    "lezáró impedancia [Ω]"
+   ],
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "l",
+    "a vezeték hossza [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Bemeneti impedancia, speciális esetek",
+  "tex": "Z_{rz}=jZ_0\\operatorname{tg}\\beta l,\\quad Z_{sz}=-jZ_0\\operatorname{ctg}\\beta l,\\quad Z_{be,\\lambda/4}=\\frac{Z_0^2}{Z_2},\\quad Z_0=\\sqrt{Z_{sz}Z_{rz}}",
+  "use": "Rövidzár, szakadás, negyedhullámú vezeték, és a hullámimpedancia üresjárási és rövidzárási mérésből.",
+  "symbols": [
+   [
+    "Z_{rz},\\ Z_{sz}",
+    "bemeneti impedancia rövidzárnál és szakadásnál [Ω]"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "Z_2",
+    "lezáró impedancia [Ω]"
+   ],
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "l",
+    "a vezeték hossza [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Szállított teljesítmény",
+  "tex": "P=\\frac{|U^+|^2(1-|r|^2)}{2Z_0}=\\frac{U_{\\max}^2}{2Z_0\\sigma}",
+  "use": "Ideális vezetéken szállított hatásos teljesítmény a beeső hullámból vagy a feszültség maximumából.",
+  "symbols": [
+   [
+    "P",
+    "hatásos teljesítmény [W]"
+   ],
+   [
+    "U^+",
+    "beeső hullám amplitúdója [V]"
+   ],
+   [
+    "r",
+    "reflexiós tényező"
+   ],
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "U_{\\max}",
+    "legnagyobb feszültségamplitúdó [V]"
+   ],
+   [
+    "\\sigma",
+    "állóhullámarány"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Rezonanciafrekvenciák",
+  "tex": "f_k=k\\frac{v}{2l}\\ \\text{(két egyforma vég)},\\quad f_k=(2k-1)\\frac{v}{4l}\\ \\text{(rövidzár és szakadás)}",
+  "use": "Véges hosszú vezeték rezonanciafrekvenciái a végek lezárásától függően.",
+  "symbols": [
+   [
+    "f_k",
+    "a k-adik rezonanciafrekvencia [Hz]"
+   ],
+   [
+    "v",
+    "terjedési sebesség [m/s]"
+   ],
+   [
+    "l",
+    "a vezeték hossza [m]"
+   ],
+   [
+    "k",
+    "pozitív egész"
+   ]
+  ]
+ },
+ {
+  "unit": "u06-tavvezetek",
+  "title": "Koaxiális kábel és Lecher-vezeték hullámimpedanciája",
+  "tex": "Z_0\\approx\\frac{60}{\\sqrt{\\varepsilon_r}}\\ln\\frac{r_2}{r_1}\\ \\Omega,\\quad Z_0\\approx\\frac{120}{\\sqrt{\\varepsilon_r}}\\ln\\frac{d}{r_0}\\ \\Omega",
+  "use": "Gyakori vezetékek hullámimpedanciája a geometriából, méretezéshez.",
+  "symbols": [
+   [
+    "Z_0",
+    "hullámimpedancia [Ω]"
+   ],
+   [
+    "\\varepsilon_r",
+    "a szigetelés relatív permittivitása"
+   ],
+   [
+    "r_1,\\ r_2",
+    "a koaxiális kábel belső és külső sugara [m]"
+   ],
+   [
+    "d",
+    "a Lecher-vezeték huzaljainak távolsága [m]"
+   ],
+   [
+    "r_0",
+    "a huzal sugara [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Terjedési együttható és hullámimpedancia",
+  "tex": "\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\varepsilon)},\\quad Z=\\sqrt{\\frac{j\\omega\\mu}{\\sigma+j\\omega\\varepsilon}}",
+  "use": "Síkhullám terjedési együtthatója és hullámimpedanciája tetszőleges lineáris közegben.",
+  "symbols": [
+   [
+    "\\gamma",
+    "terjedési együttható [1/m]"
+   ],
+   [
+    "Z",
+    "a közeg hullámimpedanciája [Ω]"
+   ],
+   [
+    "\\omega",
+    "körfrekvencia [rad/s]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Síkhullám szigetelőben",
+  "tex": "\\beta=\\omega\\sqrt{\\mu\\varepsilon},\\quad Z=\\sqrt{\\mu/\\varepsilon},\\quad E=ZH,\\quad n=\\sqrt{\\varepsilon_r\\mu_r}",
+  "use": "Veszteségmentes közegben a fázistényező, a hullámimpedancia, a térerősségek aránya és a törésmutató.",
+  "symbols": [
+   [
+    "\\beta",
+    "fázistényező [rad/m]"
+   ],
+   [
+    "Z",
+    "a közeg hullámimpedanciája [Ω]"
+   ],
+   [
+    "E,\\ H",
+    "térerősségek amplitúdója [V/m], [A/m]"
+   ],
+   [
+    "n",
+    "törésmutató"
+   ],
+   [
+    "\\omega",
+    "körfrekvencia [rad/s]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "\\varepsilon",
+    "permittivitás [F/m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Jó vezető, behatolási mélység",
+  "tex": "\\gamma=\\frac{1+j}{\\delta},\\quad\\delta=\\sqrt{\\frac{2}{\\omega\\mu\\sigma}},\\quad Z=\\frac{1+j}{\\sigma\\delta},\\quad J=J_0\\mathrm{e}^{-z/\\delta}",
+  "use": "Ha $\\sigma\\gg\\omega\\varepsilon$, a tér és az áram a felszíntől befelé exponenciálisan csökken.",
+  "symbols": [
+   [
+    "\\gamma",
+    "terjedési együttható [1/m]"
+   ],
+   [
+    "\\delta",
+    "behatolási mélység [m]"
+   ],
+   [
+    "Z",
+    "a közeg hullámimpedanciája [Ω]"
+   ],
+   [
+    "\\omega",
+    "körfrekvencia [rad/s]"
+   ],
+   [
+    "\\mu",
+    "permeabilitás [H/m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "J_0",
+    "áramsűrűség a felszínen [A/m²]"
+   ],
+   [
+    "z",
+    "mélység a felszíntől [m]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Áramkiszorítás",
+  "tex": "R'\\approx\\frac{1}{\\sigma2\\pi R\\delta},\\quad|J(0)|=\\frac{\\sqrt2\\,I_m}{2\\pi R\\delta}",
+  "use": "Kör keresztmetszetű vezető váltakozó áramú ellenállása és legnagyobb áramsűrűsége, ha $\\delta\\ll R$.",
+  "symbols": [
+   [
+    "R'",
+    "hosszegységre eső ellenállás [Ω/m]"
+   ],
+   [
+    "\\sigma",
+    "fajlagos vezetőképesség [S/m]"
+   ],
+   [
+    "R",
+    "a vezető sugara [m]"
+   ],
+   [
+    "\\delta",
+    "behatolási mélység [m]"
+   ],
+   [
+    "I_m",
+    "az áram amplitúdója [A]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Poynting-vektor szinuszos esetben",
+  "tex": "\\mathbf{S}=\\tfrac12\\mathbf{E}\\times\\mathbf{H}^*,\\quad S=\\frac{|E|^2}{2Z}",
+  "use": "A komplex Poynting-vektor, valós része az átlagos teljesítménysűrűség, síkhullámra egyszerű alakban.",
+  "symbols": [
+   [
+    "\\mathbf{S}",
+    "komplex Poynting-vektor [W/m²]"
+   ],
+   [
+    "\\mathbf{E}",
+    "elektromos térerősség [V/m]"
+   ],
+   [
+    "\\mathbf{H}",
+    "mágneses térerősség [A/m]"
+   ],
+   [
+    "Z",
+    "a közeg hullámimpedanciája [Ω]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Merőleges beesés",
+  "tex": "r=\\frac{Z_2-Z_1}{Z_2+Z_1},\\quad t=1+r",
+  "use": "Két közeg határára merőlegesen érkező síkhullám reflexiós és transzmissziós tényezője.",
+  "symbols": [
+   [
+    "r",
+    "reflexiós tényező"
+   ],
+   [
+    "t",
+    "transzmissziós tényező"
+   ],
+   [
+    "Z_1,\\ Z_2",
+    "a két közeg hullámimpedanciája [Ω]"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Hertz-dipólus",
+  "tex": "R_s=80\\pi^2\\left(\\frac{l}{\\lambda}\\right)^2\\ \\Omega,\\quad P=\\tfrac12R_sI^2,\\quad|E_\\vartheta|=Z_0\\frac{Il}{2\\lambda r}\\sin\\vartheta",
+  "use": "Rövid ($l\\ll\\lambda$) dipólus sugárzási ellenállása, kisugárzott teljesítménye és távoltéri térerőssége.",
+  "symbols": [
+   [
+    "R_s",
+    "sugárzási ellenállás [Ω]"
+   ],
+   [
+    "l",
+    "a dipólus hossza [m]"
+   ],
+   [
+    "\\lambda",
+    "hullámhossz [m]"
+   ],
+   [
+    "P",
+    "kisugárzott teljesítmény [W]"
+   ],
+   [
+    "I",
+    "az áram amplitúdója [A]"
+   ],
+   [
+    "Z_0",
+    "a vákuum hullámimpedanciája [Ω]"
+   ],
+   [
+    "r",
+    "távolság [m]"
+   ],
+   [
+    "\\vartheta",
+    "a tengellyel bezárt szög"
+   ]
+  ]
+ },
+ {
+  "unit": "u07-sikhullam",
+  "title": "Csőtápvonal határfrekvenciája",
+  "tex": "\\lambda_h=\\frac{2\\sqrt{\\varepsilon_r}}{\\sqrt{(m/a)^2+(n/b)^2}},\\quad f_h=\\frac{c}{\\lambda_h}",
+  "use": "Téglalap keresztmetszetű csőtápvonal $mn$ módusának határhullámhossza és határfrekvenciája (kiegészítő anyag).",
+  "symbols": [
+   [
+    "\\lambda_h",
+    "határhullámhossz [m]"
+   ],
+   [
+    "f_h",
+    "határfrekvencia [Hz]"
+   ],
+   [
+    "a,\\ b",
+    "a keresztmetszet oldalai [m]"
+   ],
+   [
+    "m,\\ n",
+    "módusindexek"
+   ],
+   [
+    "\\varepsilon_r",
+    "a kitöltés relatív permittivitása"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "code": "VIHVAC03",
+  "aliases": ["VIHVA201", "VIHVAC07"],
+  "nick": ["emt", "emta", "terek", "elektromagneses terek"],
+  "name": "Elektromágneses terek alapjai",
+  "track": ["ee"],
+  "semester": 5,
+  "credits": 5,
+  "department": "HVT",
+  "summary": "Maxwell-egyenletek, elektrosztatika, stacionárius áramlási tér, mágneses tér és indukció, távvezetékek, síkhullámok. Két nagyZH, szóbeli vizsga írásbeli beugróval.",
+  "exam": "Szóbeli vizsga írásbeli beugróval, két nagyZH a félév közben.",
+  "units": [
+    { "id": "u01-matek", "title": "Matematikai alapok", "summary": "Komplex számok, vektoranalízis, koordináta-rendszerek, integráltételek." },
+    { "id": "u02-maxwell", "title": "A Maxwell-egyenletek", "summary": "Az alapegyenletek, anyagjellemzők, határfeltételek, energia." },
+    { "id": "u03-elektrosztatika", "title": "Elektrosztatika", "summary": "Töltéselrendezések tere, potenciál, tükrözés, kapacitás, energia." },
+    { "id": "u04-aramlasi", "title": "Stacionárius áramlási tér", "summary": "Áramsűrűség, vezetőképesség, földelők, lépésfeszültség, ellenállás." },
+    { "id": "u05-magneses", "title": "Mágneses tér és indukció", "summary": "Gerjesztési törvény, Biot–Savart, induktivitás, indukált feszültség." },
+    { "id": "u06-tavvezetek", "title": "Távvezetékek", "summary": "Távíró-egyenletek, hullámimpedancia, reflexió, állóhullámarány, bemeneti impedancia." },
+    { "id": "u07-sikhullam", "title": "Síkhullámok és sugárzás", "summary": "Síkhullám, behatolási mélység, Poynting-vektor, Hertz-dipólus." },
+    { "id": "u08-tetelek", "title": "Szóbeli tételek", "summary": "A szóbeli vizsga tételei röviden, önellenőrzéssel." }
+  ]
+}

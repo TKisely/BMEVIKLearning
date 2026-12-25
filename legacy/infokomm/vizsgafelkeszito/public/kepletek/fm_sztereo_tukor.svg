@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="nyil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="nyilz" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a8f3c"/></marker>
+  </defs>
+  <rect width="760" height="470" fill="#fff"/>
+
+  <!-- ===== A) FM-sztereó multiplex alapsáv ===== x = 40 + 11*f[kHz] -->
+  <text x="20" y="22" font-weight="bold" font-size="15">A) FM-sztereó multiplex jel (az FM-modulátor bemenete, alapsáv)</text>
+  <!-- tengely -->
+  <line x1="40" y1="200" x2="735" y2="200" stroke="#333" stroke-width="1.5" marker-end="url(#nyil)"/>
+  <line x1="40" y1="205" x2="40" y2="45" stroke="#333" stroke-width="1.5" marker-end="url(#nyil)"/>
+  <text x="722" y="222">f [kHz]</text>
+  <!-- osztások: 0 15 19 23 38 53 57 -->
+  <g font-size="12" text-anchor="middle" fill="#333">
+    <line x1="40" y1="200" x2="40" y2="206" stroke="#333"/><text x="40" y="220">0</text>
+    <line x1="205" y1="200" x2="205" y2="206" stroke="#333"/><text x="205" y="220">15</text>
+    <line x1="249" y1="200" x2="249" y2="206" stroke="#333"/><text x="249" y="220">19</text>
+    <line x1="293" y1="200" x2="293" y2="206" stroke="#333"/><text x="293" y="220">23</text>
+    <line x1="458" y1="200" x2="458" y2="206" stroke="#333"/><text x="458" y="220">38</text>
+    <line x1="623" y1="200" x2="623" y2="206" stroke="#333"/><text x="623" y="220">53</text>
+    <line x1="667" y1="200" x2="667" y2="206" stroke="#333"/><text x="667" y="220">57</text>
+  </g>
+  <!-- M = L+R -->
+  <path d="M41,200 L41,95 L205,125 L205,200 z" fill="#1f6fd1" fill-opacity="0.25" stroke="#1f6fd1" stroke-width="1.5"/>
+  <text x="123" y="160" text-anchor="middle" fill="#1f6fd1" font-weight="bold" font-size="15">M = L+R</text>
+  <text x="123" y="178" text-anchor="middle" fill="#1f6fd1" font-size="11">0,05…15 kHz (mono)</text>
+  <!-- pilot -->
+  <line x1="249" y1="200" x2="249" y2="150" stroke="#1a8f3c" stroke-width="2.5" marker-end="url(#nyilz)"/>
+  <text x="249" y="140" text-anchor="middle" fill="#1a8f3c" font-weight="bold">pilot</text>
+  <text x="249" y="125" text-anchor="middle" fill="#1a8f3c" font-size="11">19 kHz</text>
+  <!-- S = L-R DSB-SC 23..53, elnyomott 38 kHz -->
+  <path d="M293,200 L293,125 L457,95 L457,200 z" fill="#d9730d" fill-opacity="0.22" stroke="#d9730d" stroke-width="1.5"/>
+  <path d="M459,200 L459,95 L623,125 L623,200 z" fill="#d9730d" fill-opacity="0.22" stroke="#d9730d" stroke-width="1.5"/>
+  <line x1="458" y1="95" x2="458" y2="60" stroke="#d9730d" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="458" y="54" text-anchor="middle" fill="#d9730d" font-size="11">38 kHz = 2·19 segédvivő — ELNYOMVA (DSB-SC)</text>
+  <text x="375" y="160" text-anchor="middle" fill="#d9730d" font-size="12">alsó oldalsáv</text>
+  <text x="541" y="160" text-anchor="middle" fill="#d9730d" font-size="12">felső oldalsáv</text>
+  <rect x="378" y="172" width="160" height="22" fill="#fbe3cf"/><text x="458" y="188" text-anchor="middle" fill="#d9730d" font-weight="bold" font-size="15">S = L−R: 23…53 kHz</text>
+  <!-- RDS -->
+  <rect x="660" y="168" width="14" height="32" fill="#8e44ad" fill-opacity="0.3" stroke="#8e44ad"/>
+  <text x="667" y="160" text-anchor="middle" fill="#8e44ad" font-size="11">RDS</text>
+  <!-- mono szűrő -->
+  <path d="M40,82 L205,82 L230,200" fill="none" stroke="#555" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="44" y="76" font-size="11" fill="#555">mono vevő: 15 kHz-es aluláteresztő → csak L+R (mindkét csatorna) szól</text>
+  <!-- magyarázó sorok -->
+  <g font-size="12" fill="#222">
+    <text x="20" y="246">• A pilot (19 kHz) a sztereó vevőben: frekvenciakétszerezéssel ebből lesz a <tspan fill="#d9730d">38 kHz-es segédvivő</tspan> a szinkron demodulációhoz,</text>
+    <text x="32" y="262">és jelzi, hogy az adás sztereó. A 15…23 kHz üres rés miatt szűrővel könnyen kiválasztható.</text>
+    <text x="20" y="280">• Visszaállítás: L = (M+S)/2, R = (M−S)/2.  A teljes multiplex jel ezután modulálja FM-mel a ~100 MHz-es vivőt.</text>
+  </g>
+
+  <!-- ===== B) tükörfrekvencia ===== -->
+  <line x1="20" y1="300" x2="740" y2="300" stroke="#ccc"/>
+  <text x="20" y="326" font-weight="bold" font-size="15">B) Szuperheterodin vevő: oszcillátor és tükör (felső keverés, FM-példa)</text>
+  <line x1="40" y1="420" x2="735" y2="420" stroke="#333" stroke-width="1.5" marker-end="url(#nyil)"/>
+  <text x="712" y="442">f [MHz]</text>
+  <!-- fv 97,6 at x=180, fo 108,3 at x=390, ft 119 at x=600 -->
+  <line x1="180" y1="420" x2="180" y2="360" stroke="#1f6fd1" stroke-width="3"/>
+  <text x="180" y="352" text-anchor="middle" fill="#1f6fd1" font-weight="bold">f<tspan baseline-shift="sub" font-size="70%">v</tspan> = 97,6</text>
+  <text x="180" y="438" text-anchor="middle" fill="#1f6fd1" font-size="11">vett adó</text>
+  <line x1="390" y1="420" x2="390" y2="350" stroke="#1a8f3c" stroke-width="3"/>
+  <text x="390" y="342" text-anchor="middle" fill="#1a8f3c" font-weight="bold">f<tspan baseline-shift="sub" font-size="70%">o</tspan> = 108,3</text>
+  <text x="390" y="438" text-anchor="middle" fill="#1a8f3c" font-size="11">helyi oszcillátor</text>
+  <line x1="600" y1="420" x2="600" y2="375" stroke="#c0392b" stroke-width="3"/>
+  <text x="600" y="367" text-anchor="middle" fill="#c0392b" font-weight="bold">f<tspan baseline-shift="sub" font-size="70%">t</tspan> = 119</text>
+  <text x="600" y="438" text-anchor="middle" fill="#c0392b" font-size="11">tükör (zavaró adó)</text>
+  <!-- f<tspan baseline-shift="sub" font-size="70%">KF</tspan> nyilak -->
+  <line x1="184" y1="395" x2="386" y2="395" stroke="#333" marker-start="url(#nyil)" marker-end="url(#nyil)"/>
+  <text x="285" y="389" text-anchor="middle">f<tspan baseline-shift="sub" font-size="70%">KF</tspan> = 10,7</text>
+  <line x1="394" y1="395" x2="596" y2="395" stroke="#333" marker-start="url(#nyil)" marker-end="url(#nyil)"/>
+  <text x="495" y="389" text-anchor="middle">f<tspan baseline-shift="sub" font-size="70%">KF</tspan> = 10,7</text>
+  <line x1="184" y1="455" x2="596" y2="455" stroke="#c0392b" marker-start="url(#nyil)" marker-end="url(#nyil)"/>
+  <text x="390" y="466" text-anchor="middle" fill="#c0392b" font-size="12">tükör távolsága a vett jeltől: 2·f<tspan baseline-shift="sub" font-size="70%">KF</tspan> = 21,4 MHz (az oszcillátor túloldalán)</text>
+</svg>

@@ -1,0 +1,414 @@
+[
+ {
+  "id": "ik-teljesitmeny",
+  "course": "VITMAB05",
+  "name": "Jelteljesítmény, effektív érték",
+  "unit": "u01-jelek",
+  "syn": [
+   "teljesitmeny",
+   "effektiv ertek",
+   "rms",
+   "atlagteljesitmeny"
+  ]
+ },
+ {
+  "id": "ik-csucstenyezo",
+  "course": "VITMAB05",
+  "name": "Csúcstényező",
+  "unit": "u01-jelek",
+  "syn": [
+   "crest factor",
+   "csucstenyezo",
+   "csucsertek"
+  ]
+ },
+ {
+  "id": "ik-decibel",
+  "course": "VITMAB05",
+  "name": "Decibel, dBm",
+  "unit": "u01-jelek",
+  "syn": [
+   "db",
+   "dbm",
+   "dbw",
+   "decibel",
+   "szint",
+   "csillapitas db"
+  ]
+ },
+ {
+  "id": "ik-mintavetel",
+  "course": "VITMAB05",
+  "name": "Mintavételezés",
+  "unit": "u02-mintavetel",
+  "syn": [
+   "mintavetelezes",
+   "mintaveteli tetel",
+   "nyquist frekvencia",
+   "shannon",
+   "aliasing",
+   "atlapolodas",
+   "mintavetel"
+  ]
+ },
+ {
+  "id": "ik-kvantalas",
+  "course": "VITMAB05",
+  "name": "Kvantálás, kvantálási zaj",
+  "unit": "u02-mintavetel",
+  "syn": [
+   "kvantalas",
+   "kvantalasi zaj",
+   "kvantalasi lepcso",
+   "snr kvantalas",
+   "bitszam",
+   "pcm"
+  ]
+ },
+ {
+  "id": "ik-forraskodolas",
+  "course": "VITMAB05",
+  "name": "Forráskódolás, entrópia",
+  "unit": "u03-kodolas",
+  "syn": [
+   "entropia",
+   "forraskodolas",
+   "informacio",
+   "atlagos kodszohossz",
+   "redundancia"
+  ]
+ },
+ {
+  "id": "ik-huffman",
+  "course": "VITMAB05",
+  "name": "Huffman-kód",
+  "unit": "u03-kodolas",
+  "syn": [
+   "huffman",
+   "prefix kod",
+   "valtozo hosszusagu kod"
+  ]
+ },
+ {
+  "id": "ik-blokkkod",
+  "course": "VITMAB05",
+  "name": "Blokk-kód, hibavédő kódolás",
+  "unit": "u03-kodolas",
+  "syn": [
+   "blokk kod",
+   "blokkkod",
+   "hibavedo kodolas",
+   "hibajavitas",
+   "hibajelzes",
+   "kodtavolsag",
+   "hamming tavolsag",
+   "dmin",
+   "szindroma",
+   "paritas",
+   "generatormatrix"
+  ]
+ },
+ {
+  "id": "ik-szabadter",
+  "course": "VITMAB05",
+  "name": "Szabadtéri csillapítás, teljesítménymérleg",
+  "unit": "u04-radio",
+  "syn": [
+   "szabadteri csillapitas",
+   "fspl",
+   "link budget",
+   "teljesitmenymerleg",
+   "osszekottetes"
+  ]
+ },
+ {
+  "id": "ik-antenna",
+  "course": "VITMAB05",
+  "name": "Antenna, nyereség, EIRP",
+  "unit": "u04-radio",
+  "syn": [
+   "antenna",
+   "antennanyereseg",
+   "eirp",
+   "iranykarakterisztika",
+   "dbi"
+  ]
+ },
+ {
+  "id": "ik-ketutas",
+  "course": "VITMAB05",
+  "name": "Kétutas terjedés",
+  "unit": "u04-radio",
+  "syn": [
+   "ketutas terjedes",
+   "ket utas",
+   "foldvisszaverodes",
+   "interferencia",
+   "fresnel"
+  ]
+ },
+ {
+  "id": "ik-zaj",
+  "course": "VITMAB05",
+  "name": "Zaj, jel-zaj viszony",
+  "unit": "u04-radio",
+  "syn": [
+   "zaj",
+   "snr",
+   "jel zaj viszony",
+   "zajteljesitmeny",
+   "ktb",
+   "zajtenyezo",
+   "eb/n0"
+  ]
+ },
+ {
+  "id": "ik-am",
+  "course": "VITMAB05",
+  "name": "Amplitúdómoduláció",
+  "unit": "u05-analog",
+  "syn": [
+   "am",
+   "amplitudomodulacio",
+   "dsb",
+   "ssb",
+   "modulacios index am",
+   "oldalsav"
+  ]
+ },
+ {
+  "id": "ik-fm-pm",
+  "course": "VITMAB05",
+  "name": "Frekvencia- és fázismoduláció",
+  "unit": "u05-analog",
+  "syn": [
+   "fm",
+   "pm",
+   "szogmodulacio",
+   "frekvenciamodulacio",
+   "fazismodulacio",
+   "carson",
+   "lokethuzam",
+   "frekvencialoket",
+   "modulacios index"
+  ]
+ },
+ {
+  "id": "ik-szuperheterodin",
+  "course": "VITMAB05",
+  "name": "Szuperheterodin vevő",
+  "unit": "u05-analog",
+  "syn": [
+   "szuperheterodin",
+   "heterodin",
+   "szuperhet",
+   "kevero",
+   "keveres",
+   "felso keveres",
+   "also keveres",
+   "kozepfrekvencia",
+   "kf",
+   "helyi oszcillator",
+   "lo"
+  ]
+ },
+ {
+  "id": "ik-tukorfrekvencia",
+  "course": "VITMAB05",
+  "name": "Tükörfrekvencia",
+  "unit": "u05-analog",
+  "syn": [
+   "tukorfrekvencia",
+   "tukor",
+   "ft",
+   "f_t",
+   "tukorfrekvencia elnyomas"
+  ]
+ },
+ {
+  "id": "ik-pam",
+  "course": "VITMAB05",
+  "name": "PAM, alapsávi átvitel",
+  "unit": "u06-pam",
+  "syn": [
+   "pam",
+   "alapsavi atvitel",
+   "impulzus amplitudo modulacio",
+   "szimbolumsebesseg",
+   "bitsebesseg",
+   "baud"
+  ]
+ },
+ {
+  "id": "ik-isi",
+  "course": "VITMAB05",
+  "name": "Szimbólumközti áthallás, Nyquist-szűrő",
+  "unit": "u06-pam",
+  "syn": [
+   "isi",
+   "szimbolumkozti athallas",
+   "athallas",
+   "nyquist szuro",
+   "raised cosine",
+   "emelt koszinusz",
+   "roll off",
+   "szemabra"
+  ]
+ },
+ {
+  "id": "ik-psk",
+  "course": "VITMAB05",
+  "name": "PSK, FSK, ASK",
+  "unit": "u07-digmod",
+  "syn": [
+   "psk",
+   "bpsk",
+   "qpsk",
+   "fsk",
+   "msk",
+   "ask",
+   "fazisbillentyuzes"
+  ]
+ },
+ {
+  "id": "ik-qam",
+  "course": "VITMAB05",
+  "name": "QAM, konstelláció",
+  "unit": "u07-digmod",
+  "syn": [
+   "qam",
+   "konstellacio",
+   "16qam",
+   "64qam",
+   "kvadratura amplitudomodulacio",
+   "spektralis hatekonysag"
+  ]
+ },
+ {
+  "id": "ik-hang",
+  "course": "VITMAB05",
+  "name": "Hang, hallás",
+  "unit": "u08-hang-kep",
+  "syn": [
+   "hang",
+   "hallas",
+   "phon",
+   "hangossag",
+   "hangnyomas",
+   "hangnyomasszint",
+   "spl",
+   "beszed"
+  ]
+ },
+ {
+  "id": "ik-kep",
+  "course": "VITMAB05",
+  "name": "Kép, látás, színek",
+  "unit": "u08-hang-kep",
+  "syn": [
+   "kep",
+   "latas",
+   "szin",
+   "szinek",
+   "rgb",
+   "felbontas",
+   "kepadat",
+   "yuv",
+   "fenyesseg",
+   "luminancia"
+  ]
+ },
+ {
+  "id": "ik-fm-sztereo",
+  "course": "VITMAB05",
+  "name": "FM sztereó",
+  "unit": "u09-musorszoras",
+  "syn": [
+   "fm sztereo",
+   "sztereo",
+   "pilot",
+   "multiplex jel"
+  ]
+ },
+ {
+  "id": "ik-dvb",
+  "course": "VITMAB05",
+  "name": "Digitális TV, DVB-T, OFDM",
+  "unit": "u09-musorszoras",
+  "syn": [
+   "dvb",
+   "dvb-t",
+   "digitalis tv",
+   "ofdm",
+   "vedointervallum"
+  ]
+ },
+ {
+  "id": "ik-cellas",
+  "course": "VITMAB05",
+  "name": "Cellás tervezés, frekvencia-újrafelhasználás",
+  "unit": "u10-mobil",
+  "syn": [
+   "cellas",
+   "cella",
+   "klaszter",
+   "frekvencia ujrafelhasznalas",
+   "ujrafelhasznalasi tavolsag",
+   "n=7",
+   "c/i",
+   "cellameret"
+  ]
+ },
+ {
+  "id": "ik-gsm",
+  "course": "VITMAB05",
+  "name": "GSM",
+  "unit": "u10-mobil",
+  "syn": [
+   "gsm",
+   "imsi",
+   "tmsi",
+   "imei",
+   "msc",
+   "bsc",
+   "bts",
+   "hlr",
+   "vlr",
+   "auc",
+   "barangolas",
+   "roaming",
+   "handover",
+   "sim"
+  ]
+ },
+ {
+  "id": "ik-erlang",
+  "course": "VITMAB05",
+  "name": "Forgalom, Erlang B",
+  "unit": "u11-forgalom",
+  "syn": [
+   "erlang",
+   "forgalom",
+   "forgalmi meretezes",
+   "torlodas",
+   "blokkolas",
+   "erlang b",
+   "tartasido"
+  ]
+ },
+ {
+  "id": "ik-voip",
+  "course": "VITMAB05",
+  "name": "VoIP",
+  "unit": "u11-forgalom",
+  "syn": [
+   "voip",
+   "csomagolas",
+   "kodek",
+   "kesleltetes",
+   "jitter",
+   "fejlec",
+   "rtp"
+  ]
+ }
+]

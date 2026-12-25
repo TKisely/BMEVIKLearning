@@ -1,0 +1,784 @@
+[
+ {
+  "id": "emt-a-es-modell-2019",
+  "title": "Alkalmazható-e elektrosztatikus modell? (2019)",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-modell"
+  ],
+  "ev": "2019",
+  "origin": "2019 A csoport, 1. kispélda",
+  "statement": "Egy $50$ Hz-es frekvencián üzemelő porcelán szigetelő legnagyobb lineáris mérete $0{,}5$ m. Alkalmazható-e elektrosztatikus modell az elektromos térerősség számítására a szigetelőben és annak közelében?",
+  "steps": [
+   {
+    "id": "lam",
+    "prompt": "Mekkora a hullámhossz ($\\lambda$)?",
+    "hints": [
+     "$\\lambda=c/f$, $c=3\\cdot10^8$ m/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6000,
+     "unit": "km"
+    },
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^5\\ \\mathrm{km/s}$, $f\\mapsto50\\ \\mathrm{Hz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^5}{50}=6000\\ \\mathrm{km}$\n\nA fénysebességet km/s-ban írva a hullámhossz egyből km-ben adódik. Ez $6\\cdot10^6$ m, sokszorosa a szigetelő $0{,}5$ m-es méretének."
+   },
+   {
+    "id": "dont",
+    "prompt": "Alkalmazható-e az elektrosztatikus modell?",
+    "hints": [
+     "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
+     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Igen, alkalmazható",
+       "correct": true,
+       "why": "$l/\\lambda\\approx10^{-7}$, a hullámhossz sok nagyságrenddel nagyobb a méretnél, a tér minden pillanatban a sztatikus térnek felel meg."
+      },
+      {
+       "text": "Nem alkalmazható",
+       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+      },
+      {
+       "text": "A döntéshez a szigetelő permittivitása is kell",
+       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+      }
+     ]
+    },
+    "explain": "$l/\\lambda\\approx10^{-7}$, a hullámhossz sok nagyságrenddel nagyobb a méretnél, a tér minden pillanatban a sztatikus térnek felel meg."
+   }
+  ],
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "c": "fénysebesség",
+   "f": "frekvencia"
+  }
+ },
+ {
+  "id": "emt-a-es-modell-2021",
+  "title": "Alkalmazható-e elektrosztatikus modell? (2021)",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-modell"
+  ],
+  "ev": "2021",
+  "origin": "2021 A és B csoport, 2. kispélda",
+  "statement": "Egy $0{,}25$ m-es szigetelő $1$ GHz-en üzemel. Alkalmazható-e elektrosztatikus modell a térerősség számítására?",
+  "steps": [
+   {
+    "id": "lam",
+    "prompt": "Mekkora a hullámhossz ($\\lambda$)?",
+    "hints": [
+     "$\\lambda=c/f$, $c=3\\cdot10^8$ m/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$"
+   },
+   {
+    "id": "dont",
+    "prompt": "Alkalmazható-e az elektrosztatikus modell?",
+    "hints": [
+     "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
+     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem alkalmazható",
+       "correct": true,
+       "why": "$l/\\lambda\\approx0{,}8$, a méret összemérhető a hullámhosszal, ezért nem alkalmazható."
+      },
+      {
+       "text": "Igen, alkalmazható",
+       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+      },
+      {
+       "text": "A döntéshez a szigetelő permittivitása is kell",
+       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+      }
+     ]
+    },
+    "explain": "$l/\\lambda\\approx0{,}8$, a méret összemérhető a hullámhosszal, ezért nem alkalmazható."
+   }
+  ],
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "c": "fénysebesség",
+   "f": "frekvencia"
+  }
+ },
+ {
+  "id": "emt-a-es-modell-2021pot",
+  "title": "Alkalmazható-e elektrosztatikus modell? (2021)",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-modell"
+  ],
+  "ev": "2021",
+  "origin": "2021 pótZH A és B csoport, 2. kispélda",
+  "statement": "Egy $0{,}25$ m hosszú koaxiális kábel $1$ GHz-en üzemel, az ér és a köpeny távolsága $1$ cm. Alkalmazható-e elektrosztatikus modell a hosszegységre eső kapacitás számítására?",
+  "steps": [
+   {
+    "id": "lam",
+    "prompt": "Mekkora a hullámhossz ($\\lambda$)?",
+    "hints": [
+     "$\\lambda=c/f$, $c=3\\cdot10^8$ m/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$"
+   },
+   {
+    "id": "dont",
+    "prompt": "Alkalmazható-e az elektrosztatikus modell?",
+    "hints": [
+     "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
+     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Igen, alkalmazható",
+       "correct": true,
+       "why": "A kapacitást keresztmetszetben, hosszegységre számoljuk, ott a mérvadó méret $1\\ \\text{cm}\\ll30$ cm. A kábel hossza nem számít, a keresztmetszetben a tér elektrosztatikus jellegű (TEM hullám)."
+      },
+      {
+       "text": "Nem alkalmazható",
+       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+      },
+      {
+       "text": "A döntéshez a szigetelő permittivitása is kell",
+       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+      }
+     ]
+    },
+    "explain": "A kapacitást keresztmetszetben, hosszegységre számoljuk, ott a mérvadó méret $1\\ \\text{cm}\\ll30$ cm. A kábel hossza nem számít, a keresztmetszetben a tér elektrosztatikus jellegű (TEM hullám)."
+   }
+  ],
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "c": "fénysebesség",
+   "f": "frekvencia"
+  }
+ },
+ {
+  "id": "emt-a-es-modell-2023",
+  "title": "Alkalmazható-e elektrosztatikus modell? (2023)",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-modell"
+  ],
+  "ev": "2023",
+  "origin": "2023 A és B csoport, 5. kispélda",
+  "statement": "Egy $1$ m hosszú kábelben az ér és a köpeny távolsága $d=1$ cm, a frekvencia $2{,}4$ GHz. Alkalmazható-e elektrosztatikus modell a hosszegységre eső kapacitás számítására?",
+  "steps": [
+   {
+    "id": "lam",
+    "prompt": "Mekkora a hullámhossz ($\\lambda$)?",
+    "hints": [
+     "$\\lambda=c/f$, $c=3\\cdot10^8$ m/s"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 12.5,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto2{,}4\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{2{,}4\\cdot10^9}=0{,}125\\ \\mathrm{m}=12{,}5\\ \\mathrm{cm}$"
+   },
+   {
+    "id": "dont",
+    "prompt": "Alkalmazható-e az elektrosztatikus modell?",
+    "hints": [
+     "Hasonlítsd össze a mérvadó méretet a hullámhosszal.",
+     "Ökölszabály: $\\lg(l/\\lambda)\\lesssim-3$ esetén statikus modell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Igen, alkalmazható",
+       "correct": true,
+       "why": "A keresztmetszet mérete számít: $d=1\\ \\text{cm}\\ll\\lambda=12{,}5$ cm, ezért igen."
+      },
+      {
+       "text": "Nem alkalmazható",
+       "why": "A mérvadó méret és a hullámhossz aránya ezt nem támasztja alá."
+      },
+      {
+       "text": "A döntéshez a szigetelő permittivitása is kell",
+       "why": "A modell választását a jellemző méret és a hullámhossz aránya dönti el, az anyagjellemző nem."
+      }
+     ]
+    },
+    "explain": "A keresztmetszet mérete számít: $d=1\\ \\text{cm}\\ll\\lambda=12{,}5$ cm, ezért igen."
+   }
+  ],
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "c": "fénysebesség",
+   "f": "frekvencia"
+  }
+ },
+ {
+  "id": "emt-a-eltolasi-aram-2022",
+  "title": "Eltolási áram síkkondenzátorban",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-kapacitas"
+  ],
+  "ev": "2022",
+  "origin": "2022 A csoport, 2. kispélda",
+  "statement": "Légszigetelésű síkkondenzátor fegyverzeteinek felszíne $0{,}25$ m$^2$. A lemezek között az elektromos térerősség lineárisan nő zérusról $15$ kV/m értékre, $2$ s idő alatt. Mekkora áram folyik eközben a fegyverzetek hozzávezetésein?",
+  "steps": [
+   {
+    "id": "elv",
+    "prompt": "Mi határozza meg a hozzávezetés áramát?",
+    "hints": [
+     "A fegyverzetek között nincs vezetési áram, de a tér változik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az eltolási áram, $I=\\int_A\\frac{\\partial D}{\\partial t}\\mathrm dA$",
+       "correct": true
+      },
+      {
+       "text": "A vezetési áram, $I=\\int_A\\mathbf J\\,\\mathrm d\\mathbf A$ a lemezek között",
+       "why": "Légszigetelésnél a lemezek között nincs vezetési áram."
+      },
+      {
+       "text": "Az indukciótörvény, $\\oint\\mathbf E\\,\\mathrm d\\mathbf l=-\\frac{\\mathrm d}{\\mathrm dt}\\int\\mathbf B\\,\\mathrm d\\mathbf A$",
+       "why": "Ez a változó mágneses tér által keltett elektromos teret adja."
+      }
+     ]
+    },
+    "explain": "A gerjesztési törvény miatt a hozzávezetés vezetési árama egyenlő a lemezek közti eltolási árammal."
+   },
+   {
+    "id": "I",
+    "prompt": "Mekkora az áram ($I$)?",
+    "hints": [
+     "$I=\\varepsilon_0\\frac{\\Delta E}{\\Delta t}A$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 16.6,
+     "unit": "nA"
+    },
+    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}25\\ \\mathrm{m^2}$, $\\Delta E\\mapsto15\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}25\\cdot\\dfrac{15\\cdot10^3}{2}\\approx16{,}6\\ \\mathrm{nA}$"
+   }
+  ],
+  "summary": "2023-as változat: a tér $5$ kV/m-ről $15$ kV/m-re nő $2{,}5$ s alatt, $0{,}5$ m$^2$ felületen, $I\\approx17{,}7$ nA.",
+  "jelek": {
+   "I": "eltolási áram",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "A": "fegyverzet felülete",
+   "\\Delta E": "térerősség változása",
+   "\\Delta t": "változás ideje"
+  }
+ },
+ {
+  "id": "emt-a-eltolasi-aram-2023",
+  "title": "Eltolási áram síkkondenzátorban (2023)",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-maxwell",
+   "emt-kapacitas"
+  ],
+  "ev": "2023",
+  "origin": "2023 A és B csoport, kispélda",
+  "statement": "Légszigetelésű síkkondenzátor fegyverzeteinek felszíne $0{,}5$ m$^2$. A lemezek között a térerősség lineárisan nő $5$ kV/m-ről $15$ kV/m-re $2{,}5$ s alatt. Mekkora áram folyik a hozzávezetéseken?",
+  "steps": [
+   {
+    "id": "dEdt",
+    "prompt": "Mekkora a térerősség változási sebessége?",
+    "hints": [
+     "$\\Delta E/\\Delta t$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4000,
+     "unit": "V/(m·s)"
+    },
+    "explain": "**Képlet:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{E_2-E_1}{\\Delta t}$\n\n**Behelyettesítés:** $E_2\\mapsto15\\ \\mathrm{kV/m}$, $E_1\\mapsto5\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{10\\,000}{2{,}5}=4000\\ \\mathrm{V/(m\\cdot s)}$"
+   },
+   {
+    "id": "I",
+    "prompt": "Mekkora az áram ($I$)?",
+    "hints": [
+     "$I=\\varepsilon_0\\frac{\\Delta E}{\\Delta t}A$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.7,
+     "unit": "nA"
+    },
+    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}5\\ \\mathrm{m^2}$, $\\Delta E\\mapsto10\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}5\\cdot4000\\approx17{,}7\\ \\mathrm{nA}$"
+   }
+  ],
+  "jelek": {
+   "I": "eltolási áram",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "A": "fegyverzet felülete",
+   "\\Delta E": "térerősség változása",
+   "\\Delta t": "változás ideje",
+   "\\frac{\\Delta E}{\\Delta t}": "térerősség változási sebessége",
+   "E_2": "végső térerősség",
+   "E_1": "kezdeti térerősség"
+  }
+ },
+ {
+  "id": "emt-a-energiamerleg-2018",
+  "title": "Energiamérleg szigetelőben",
+  "unit": "u02-maxwell",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia",
+   "emt-maxwell"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz A és B csoport, 1. kispélda",
+  "statement": "A $V$ térfogatot az $A$ zárt felület határolja, irányítása kifelé mutat. Írd fel az energiamérleg integrális alakját, ha $V$-ben a vezetőképesség zérus és beiktatott térerősség nincs!",
+  "steps": [
+   {
+    "id": "kiesik",
+    "prompt": "Melyik tagok esnek ki a Poynting-tételből?",
+    "hints": [
+     "$\\sigma=0$ és $\\mathbf E_{be}=\\mathbf 0$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A Joule-hő és a beiktatott erők munkája",
+       "correct": true
+      },
+      {
+       "text": "A Poynting-vektor fluxusa",
+       "why": "Ez a kisugárzott teljesítmény, szigetelőben is megmarad."
+      },
+      {
+       "text": "A tárolt energia változása",
+       "why": "Ez a mérleg bal oldala, mindig szerepel."
+      }
+     ]
+    },
+    "explain": "$\\int J^2/\\sigma\\,\\mathrm dV$ (Joule) és $\\int\\mathbf E_{be}\\mathbf J\\,\\mathrm dV$ eltűnik."
+   },
+   {
+    "id": "alak",
+    "prompt": "Add meg a mérleget és a mennyiségeket!",
+    "hints": [
+     "A maradék: tárolt energia csökkenése és a felületen kiáramló teljesítmény."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$-\\dfrac{\\mathrm d}{\\mathrm dt}\\displaystyle\\int_Vw\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$, ahol $w=\\frac12\\varepsilon E^2+\\frac12\\mu H^2$ az energiasűrűség, $\\mathbf S=\\mathbf E\\times\\mathbf H$ a Poynting-vektor. A tárolt energia csak úgy csökkenhet, hogy kiáramlik a felületen."
+    },
+    "explain": "$-\\frac{\\mathrm d}{\\mathrm dt}\\int_Vw\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$"
+   }
+  ]
+ },
+ {
+  "id": "emt-a-40-8",
+  "title": "Energiasűrűség levegőben",
+  "unit": "u02-maxwell",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-energia",
+   "emt-anyagjellemzok"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 8. feladat (EMT gyakorlati tankönyv 3. fejezet)",
+  "statement": "Határozd meg az energiasűrűséget levegőben, ha $E=500$ V/cm és $H=1000$ A/m!",
+  "steps": [
+   {
+    "id": "E",
+    "prompt": "Mennyi $E$ V/m-ben?",
+    "hints": [
+     "$1$ V/cm $=100$ V/m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50000,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E=\\dfrac{U}{d}$\n\n**Behelyettesítés:** $U\\mapsto500\\ \\mathrm{V}$, $d\\mapsto1\\ \\mathrm{cm}$\n\n**Számolva:** $E=\\dfrac{500}{0{,}01}=5\\cdot10^4\\ \\mathrm{V/m}$\n\nAz 500 V/cm azt jelenti, hogy 1 cm-en 500 V esik, egy méter pedig 100 cm, ezért 1 V/cm ugyanaz, mint 100 V/m.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 500,
+       "unit": "V/m"
+      },
+      "msg": "A V/cm egységet át kell váltani V/m-re."
+     }
+    ]
+   },
+   {
+    "id": "kepl",
+    "prompt": "Melyik képlet adja az energiasűrűséget?",
+    "hints": [
+     "Lineáris közegben az elektromos és mágneses rész összeadódik."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$w=\\frac12\\varepsilon_0E^2+\\frac12\\mu_0H^2$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf S=\\mathbf E\\times\\mathbf H$",
+       "why": "Ez a Poynting-vektor, teljesítménysűrűség W/m$^2$-ben."
+      },
+      {
+       "text": "$W=\\frac12CU^2$",
+       "why": "Ez egy kondenzátor teljes energiája, nem a tér energiasűrűsége."
+      }
+     ]
+    },
+    "explain": "$w=\\frac12\\varepsilon_0E^2+\\frac12\\mu_0H^2$"
+   },
+   {
+    "id": "w",
+    "prompt": "Mennyi az energiasűrűség ($w$)?",
+    "hints": [
+     "Elektromos tag: $\\frac12\\cdot8{,}854\\cdot10^{-12}\\cdot(5\\cdot10^4)^2$",
+     "Mágneses tag: $\\frac12\\cdot4\\pi\\cdot10^{-7}\\cdot10^6$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.639,
+     "unit": "J/m³"
+    },
+    "explain": "**Képlet:** $w=\\dfrac{\\varepsilon_0E^2}{2}+\\dfrac{\\mu_0H^2}{2}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $E\\mapsto5\\cdot10^4\\ \\mathrm{V/m}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $H\\mapsto1000\\ \\mathrm{A/m}$\n\n**Számolva:** $w\\approx0{,}011+0{,}628\\approx0{,}639\\ \\mathrm{J/m^3}$\n\nA mágneses tag sokkal nagyobb."
+   }
+  ],
+  "jelek": {
+   "E": "elektromos térerősség",
+   "U": "feszültség egy centiméteren",
+   "d": "távolság",
+   "w": "energiasűrűség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\mu_0": "vákuum permeabilitása",
+   "H": "mágneses térerősség"
+  }
+ },
+ {
+  "id": "emt-a-k-maxwell-nev",
+  "title": "Melyik Maxwell-egyenlet?",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell",
+   "emt-vektoranalizis"
+  ],
+  "origin": "EMT gyakorlati tankönyv 3. fejezet, Elméleti összefoglaló",
+  "statement": "Párosítsd a Maxwell-egyenleteket a jelentésükkel!",
+  "steps": [
+   {
+    "id": "magn",
+    "prompt": "Melyik egyenlet mondja ki, hogy nincs mágneses töltés?",
+    "hints": [
+     "A forrásosságot a divergencia méri."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{div}\\mathbf B=0$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf D=\\rho$",
+       "why": "Ez a Gauss-törvény: az elektromos tér forrásai a töltések."
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf E=-\\frac{\\partial\\mathbf B}{\\partial t}$",
+       "why": "Ez az indukciótörvény."
+      }
+     ]
+    },
+    "explain": "III. mágneses Gauss-törvény: $\\oint\\mathbf B\\,\\mathrm d\\mathbf A=0$."
+   },
+   {
+    "id": "ind",
+    "prompt": "Melyik egyenlet szerint kelt a változó mágneses tér örvényes elektromos teret?",
+    "hints": [
+     "Az örvényességet a rotáció méri."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{rot}\\mathbf E=-\\frac{\\partial\\mathbf B}{\\partial t}$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{rot}\\mathbf H=\\mathbf J+\\frac{\\partial\\mathbf D}{\\partial t}$",
+       "why": "Ez a gerjesztési törvény: áram és változó elektromos tér kelt mágneses teret."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf J+\\frac{\\partial\\rho}{\\partial t}=0$",
+       "why": "Ez a folytonossági egyenlet, a töltésmegmaradás."
+      }
+     ]
+    },
+    "explain": "II. indukciótörvény (Faraday)."
+   },
+   {
+    "id": "elt",
+    "prompt": "Hogy hívjuk a $\\partial\\mathbf D/\\partial t$ tagot?",
+    "hints": [
+     "Az I. egyenletben áll a $\\mathbf J$ mellett."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Eltolási áramsűrűség",
+       "correct": true
+      },
+      {
+       "text": "Konduktív áramsűrűség",
+       "why": "Az a $\\mathbf J=\\sigma\\mathbf E$."
+      },
+      {
+       "text": "Konvektív áramsűrűség",
+       "why": "Az a mozgó töltés árama, $\\mathbf J=\\rho\\mathbf v$."
+      }
+     ]
+    },
+    "explain": "$\\partial\\mathbf D/\\partial t$ az eltolási áramsűrűség."
+   }
+  ]
+ },
+ {
+  "id": "emt-a-k-folytonossag",
+  "title": "Töltésmegmaradás a gerjesztési törvényből",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-maxwell",
+   "emt-vektoranalizis"
+  ],
+  "origin": "EMT gyakorlati tankönyv 3. fejezet, Elméleti összefoglaló, Töltésmegmaradás",
+  "statement": "Vezesd le a folytonossági egyenletet az I. Maxwell-egyenletből!",
+  "steps": [
+   {
+    "id": "azon",
+    "prompt": "Melyik azonosságot használod?",
+    "hints": [
+     "Vedd az I. egyenlet divergenciáját."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{div}\\operatorname{rot}\\mathbf v=0$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{rot}\\operatorname{grad}f=\\mathbf 0$",
+       "why": "Ez a skalárpotenciál létezését adja örvénymentes térben."
+      },
+      {
+       "text": "Stokes-tétel",
+       "why": "Az az integrális és differenciális alak közti átváltáshoz kell."
+      }
+     ]
+    },
+    "explain": "$0=\\operatorname{div}\\mathbf J+\\frac{\\partial}{\\partial t}\\operatorname{div}\\mathbf D$"
+   },
+   {
+    "id": "ered",
+    "prompt": "Mi a folytonossági egyenlet?",
+    "hints": [
+     "Használd a $\\operatorname{div}\\mathbf D=\\rho$ egyenletet."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\operatorname{div}\\mathbf J+\\dfrac{\\partial\\rho}{\\partial t}=0$, integrálisan $\\oint_A\\mathbf J\\,\\mathrm d\\mathbf A=-\\dfrac{\\mathrm dQ_V}{\\mathrm dt}$: a zárt felületen kifolyó áram a bezárt töltés csökkenése."
+    },
+    "explain": "$\\operatorname{div}\\operatorname{rot}\\mathbf H=0=\\operatorname{div}\\mathbf J+\\frac{\\partial\\rho}{\\partial t}$"
+   }
+  ]
+ },
+ {
+  "id": "emt-a-k-hatarfeltetel",
+  "title": "Határfeltételek közeghatáron",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-hatarfeltetel",
+   "emt-maxwell"
+  ],
+  "origin": "EMT gyakorlati tankönyv 3. fejezet, Elméleti összefoglaló, Határfeltételek közeghatáron",
+  "statement": "Melyik térkomponens folytonos két közeg határán?",
+  "steps": [
+   {
+    "id": "mindig",
+    "prompt": "Melyik két komponens folytonos mindig?",
+    "hints": [
+     "Ezekhez nincs felületi forrás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A tangenciális $E$ és a normális $B$",
+       "correct": true
+      },
+      {
+       "text": "A normális $D$ és a tangenciális $H$",
+       "why": "Ezek felületi töltésnél, illetve felületi áramnál ugranak."
+      },
+      {
+       "text": "A normális $E$ és a tangenciális $D$",
+       "why": "Eltérő permittivitásnál ezek ugranak, töltés nélkül is."
+      }
+     ]
+    },
+    "explain": "$\\mathbf n\\times(\\mathbf E_2-\\mathbf E_1)=\\mathbf 0$, $\\mathbf n(\\mathbf B_2-\\mathbf B_1)=0$."
+   },
+   {
+    "id": "D",
+    "prompt": "Mivel egyenlő $\\mathbf n(\\mathbf D_2-\\mathbf D_1)$?",
+    "hints": [
+     "A Gauss-tételt egy lapos dobozra alkalmazzuk."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\sigma$, a felületi töltéssűrűség",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf K$, a felületi áramsűrűség",
+       "why": "Az a tangenciális $H$ ugrása."
+      },
+      {
+       "text": "$0$ mindig",
+       "why": "Csak ha a határon nincs felületi töltés."
+      }
+     ]
+    },
+    "explain": "$\\mathbf n(\\mathbf D_2-\\mathbf D_1)=\\sigma$, az $\\mathbf n$ az 1. közegből a 2. felé mutat."
+   },
+   {
+    "id": "lev",
+    "prompt": "Hogyan vezetjük le a tangenciális $E$ feltételét?",
+    "hints": [
+     "Melyik egyenlet tartalmazza $\\oint\\mathbf E\\,\\mathrm d\\mathbf l$-t?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Indukciótörvény egy keskeny hurokra, a magasság nullához tart",
+       "correct": true
+      },
+      {
+       "text": "Gauss-tétel egy lapos dobozra",
+       "why": "Az a normális $D$ és $B$ feltételét adja."
+      },
+      {
+       "text": "Folytonossági egyenlet egy lapos dobozra",
+       "why": "Az a normális $J$ feltételét adja."
+      }
+     ]
+    },
+    "explain": "A hurok területe nullához tart, így a fluxusváltozás eltűnik."
+   }
+  ]
+ },
+ {
+  "id": "emt-a-k-anyag",
+  "title": "Polarizáció és eltolás",
+  "unit": "u02-maxwell",
+  "tipus": "kartya",
+  "tema": [
+   "emt-anyagjellemzok",
+   "emt-maxwell"
+  ],
+  "origin": "EMT gyakorlati tankönyv 3. fejezet, Elméleti összefoglaló, Anyagi összefüggések",
+  "statement": "Hogyan függ össze $\\mathbf D$, $\\mathbf E$ és $\\mathbf P$?",
+  "steps": [
+   {
+    "id": "D",
+    "prompt": "Mi a definíció?",
+    "hints": [
+     "Mindig igaz, a közeg fajtájától függetlenül."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\varepsilon_r\\mathbf E$",
+       "why": "Ez csak lineáris, izotrop közegben igaz."
+      },
+      {
+       "text": "$\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)$",
+       "why": "Ez a mágneses megfelelője."
+      }
+     ]
+    },
+    "explain": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$"
+   },
+   {
+    "id": "chi",
+    "prompt": "Lineáris közegben $\\mathbf P=\\varepsilon_0\\chi\\mathbf E$. Mi $\\varepsilon_r$?",
+    "hints": [
+     "Írd be $\\mathbf P$-t a definícióba."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\varepsilon_r=1+\\chi$",
+       "correct": true
+      },
+      {
+       "text": "$\\varepsilon_r=\\chi$",
+       "why": "A vákuum $\\varepsilon_0\\mathbf E$ tagja is hozzáad."
+      },
+      {
+       "text": "$\\mu_r=1+\\chi_m$",
+       "why": "Ez a relatív permeabilitás."
+      }
+     ]
+    },
+    "explain": "$\\mathbf D=\\varepsilon_0(1+\\chi)\\mathbf E=\\varepsilon_0\\varepsilon_r\\mathbf E$."
+   }
+  ]
+ }
+]

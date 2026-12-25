@@ -1,0 +1,2051 @@
+[
+ {
+  "id": "emt-es-grad-2018",
+  "title": "Térerősség a potenciálból: $\\phi=5\\cos(\\pi x)$",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vektoranalizis"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz A csoport, 1. kispélda",
+  "statement": "Elektrosztatikus térben a skalárpotenciál koherens egységekben $\\phi=5\\cos(\\pi x)$. Fejezd ki az elektromos térerősség vektorát a hely függvényében!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggést használod?",
+    "hints": [
+     "Elektrosztatikában $\\mathbf E$ örvénymentes."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf E=-\\operatorname{grad}\\phi$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
+       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+      },
+      {
+       "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
+       "why": "Ez visszafelé visz: a térerősségből adja a potenciált."
+      }
+     ]
+    },
+    "explain": "$\\mathbf E=-\\operatorname{grad}\\phi$, itt csak a $x$ szerinti derivált nem nulla."
+   },
+   {
+    "id": "E",
+    "prompt": "Add meg a nem nulla komponenst, $E_x$-t!",
+    "hints": [
+     "Láncszabály: $\\frac{\\mathrm d}{\\mathrm dx}\\cos(ax)=-a\\sin(ax)$, $\\frac{\\mathrm d}{\\mathrm dx}\\sin(ax)=a\\cos(ax)$",
+     "Ne felejtsd a negatív előjelet!"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "5*pi*sin(pi*x)",
+     "vars": {
+      "x": [
+       0.1,
+       0.9
+      ]
+     },
+     "tex": "E_x=5\\pi\\sin(\\pi x)"
+    },
+    "explain": "$\\mathbf E=-\\mathbf e_x\\frac{\\mathrm d}{\\mathrm dx}(5\\cos\\pi x)=5\\pi\\sin(\\pi x)\\,\\mathbf e_x$, az $y$ és $z$ komponens nulla."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-grad-2022pot",
+  "title": "Térerősség a potenciálból: $\\phi=3\\cos(2\\pi y)$",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vektoranalizis"
+  ],
+  "ev": "2022",
+  "origin": "2022 pótZH A csoport, kispélda",
+  "statement": "Elektrosztatikus térben a skalárpotenciál koherens egységekben $\\phi=3\\cos(2\\pi y)$. Fejezd ki az elektromos térerősség vektorát a hely függvényében!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggést használod?",
+    "hints": [
+     "Elektrosztatikában $\\mathbf E$ örvénymentes."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf E=-\\operatorname{grad}\\phi$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
+       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+      },
+      {
+       "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
+       "why": "Ez visszafelé visz: a térerősségből adja a potenciált."
+      }
+     ]
+    },
+    "explain": "$\\mathbf E=-\\operatorname{grad}\\phi$, itt csak a $y$ szerinti derivált nem nulla."
+   },
+   {
+    "id": "E",
+    "prompt": "Add meg a nem nulla komponenst, $E_y$-t!",
+    "hints": [
+     "Láncszabály: $\\frac{\\mathrm d}{\\mathrm dy}\\cos(ay)=-a\\sin(ay)$, $\\frac{\\mathrm d}{\\mathrm dy}\\sin(ay)=a\\cos(ay)$",
+     "Ne felejtsd a negatív előjelet!"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "6*pi*sin(2*pi*y)",
+     "vars": {
+      "y": [
+       0.05,
+       0.45
+      ]
+     },
+     "tex": "E_y=6\\pi\\sin(2\\pi y)"
+    },
+    "explain": "$\\mathbf E=-\\mathbf e_y\\frac{\\mathrm d}{\\mathrm dy}(3\\cos2\\pi y)=6\\pi\\sin(2\\pi y)\\,\\mathbf e_y$."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-grad-2018opot",
+  "title": "Térerősség a potenciálból: $\\phi=2\\sin(\\pi z)$",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vektoranalizis"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH A és B csoport, kispélda",
+  "statement": "Elektrosztatikus térben a skalárpotenciál koherens egységekben $\\phi=2\\sin(\\pi z)$. Fejezd ki az elektromos térerősség vektorát a hely függvényében!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggést használod?",
+    "hints": [
+     "Elektrosztatikában $\\mathbf E$ örvénymentes."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf E=-\\operatorname{grad}\\phi$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\phi=-\\rho/\\varepsilon$",
+       "why": "Ez a Poisson egyenlet, a töltéssűrűséget adja a potenciálból."
+      },
+      {
+       "text": "$\\phi=\\int_P^O\\mathbf E\\,\\mathrm d\\mathbf l$",
+       "why": "Ez visszafelé visz: a térerősségből adja a potenciált."
+      }
+     ]
+    },
+    "explain": "$\\mathbf E=-\\operatorname{grad}\\phi$, itt csak a $z$ szerinti derivált nem nulla."
+   },
+   {
+    "id": "E",
+    "prompt": "Add meg a nem nulla komponenst, $E_z$-t!",
+    "hints": [
+     "Láncszabály: $\\frac{\\mathrm d}{\\mathrm dz}\\cos(az)=-a\\sin(az)$, $\\frac{\\mathrm d}{\\mathrm dz}\\sin(az)=a\\cos(az)$",
+     "Ne felejtsd a negatív előjelet!"
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "-2*pi*cos(pi*z)",
+     "vars": {
+      "z": [
+       0.1,
+       0.9
+      ]
+     },
+     "tex": "E_z=-2\\pi\\cos(\\pi z)"
+    },
+    "explain": "$\\mathbf E=-\\mathbf e_z\\frac{\\mathrm d}{\\mathrm dz}(2\\sin\\pi z)=-2\\pi\\cos(\\pi z)\\,\\mathbf e_z$."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-grad-2021",
+  "title": "Térerősség két változótól függő potenciálból",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vektoranalizis"
+  ],
+  "ev": "2021",
+  "origin": "2021 A és B csoport, kispélda",
+  "statement": "A skalárpotenciál $\\phi=2\\sin(\\pi x)\\cos(\\pi y)$. Fejezd ki $\\mathbf E$-t a hely függvényében!",
+  "steps": [
+   {
+    "id": "hany",
+    "prompt": "Hány parciális deriváltat kell kiszámolni (nem nullát)?",
+    "hints": [
+     "Mely változóktól függ $\\phi$?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": ""
+    },
+    "explain": "$\\phi$ $x$-től és $y$-tól függ, a $z$ szerinti derivált nulla."
+   },
+   {
+    "id": "E",
+    "prompt": "Add meg $\\mathbf E$-t!",
+    "hints": [
+     "Az $y$ szerinti deriválásnál $\\sin(\\pi x)$ állandó.",
+     "$\\cos(\\pi y)$ deriváltja $-\\pi\\sin(\\pi y)$."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf E=-2\\pi\\bigl[\\cos(\\pi x)\\cos(\\pi y)\\,\\mathbf e_x-\\sin(\\pi x)\\sin(\\pi y)\\,\\mathbf e_y\\bigr]$"
+    },
+    "explain": "$E_x=-\\partial_x\\phi=-2\\pi\\cos\\pi x\\cos\\pi y$, $E_y=-\\partial_y\\phi=2\\pi\\sin\\pi x\\sin\\pi y$."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-poisson-2021pot",
+  "title": "Töltéssűrűség a potenciálból: $\\phi=-2x^2$",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-gauss"
+  ],
+  "ev": "2021",
+  "origin": "2021 pótZH A csoport, 4. kispélda",
+  "statement": "Homogén térfogati töltéssűrűséggel ellátott, $\\varepsilon_r=1$ permittivitású közegben a potenciál $\\phi(x)=-2x^2$ (V, m). Határozd meg a térfogati töltéssűrűséget!",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik egyenletet használod?",
+    "hints": [
+     "A potenciál és a töltéssűrűség kapcsolata homogén közegben."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\phi=-\\dfrac{\\rho}{\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\phi=\\dfrac{\\rho}{\\varepsilon}$",
+       "why": "Előjelhiba (az 5. előadás jegyzetében így szerepel). Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
+      },
+      {
+       "text": "$\\Delta\\phi=0$",
+       "why": "Ez a Laplace egyenlet, töltésmentes térrészben igaz."
+      }
+     ]
+    },
+    "explain": "$\\Delta\\phi=-\\rho/\\varepsilon\\Rightarrow\\rho=-\\varepsilon\\Delta\\phi$"
+   },
+   {
+    "id": "lap",
+    "prompt": "Mennyi $\\Delta\\phi$?",
+    "hints": [
+     "A potenciál csak $x$-től függ, kell a második derivált."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -4,
+     "unit": "V/m²"
+    },
+    "explain": "**Képlet:** $\\Delta\\phi=2a$\n\n**Behelyettesítés:** $a\\mapsto-2\\ \\mathrm{V/m^2}$\n\n**Számolva:** $\\Delta\\phi=2\\cdot(-2)=-4\\ \\mathrm{V/m^2}$\n\n$\\frac{\\mathrm d^2}{\\mathrm dx^2}(-2x^2)=-4$ V/m$^2$."
+   },
+   {
+    "id": "rho",
+    "prompt": "Mennyi $\\rho$?",
+    "hints": [
+     "$\\rho=-\\varepsilon_0\\Delta\\phi$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 35.4,
+     "unit": "pC/m³"
+    },
+    "explain": "**Képlet:** $\\rho=-\\varepsilon_0\\,\\varepsilon_r\\,\\Delta\\phi$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $\\varepsilon_r\\mapsto1$, $\\Delta\\phi\\mapsto-4\\ \\mathrm{V/m^2}$\n\n**Számolva:** $\\rho=-8{,}854\\cdot1\\cdot(-4)\\approx35{,}4\\ \\mathrm{pC/m^3}$\n\n$\\rho=-8{,}854\\cdot10^{-12}\\cdot(-4)\\approx35{,}4$ pC/m$^3$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 35.9,
+       "unit": "pC/m³"
+      },
+      "msg": "A kulcsban ez szerepel, de számolási hiba: $4\\cdot8{,}854=35{,}4$."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": -35.4,
+       "unit": "pC/m³"
+      },
+      "msg": "Előjelhiba: $\\Delta\\phi=-\\rho/\\varepsilon$, a negatív második derivált pozitív töltést jelent."
+     }
+    ]
+   }
+  ],
+  "summary": "Pozitív töltés környezetében a potenciálnak maximuma van, ott a második derivált negatív.",
+  "jelek": {
+   "\\Delta\\phi": "potenciál Laplace-a",
+   "a": "potenciál másodfokú együtthatója",
+   "\\rho": "térfogati töltéssűrűség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-es-poisson-2023",
+  "title": "Töltéssűrűség a potenciálból: $\\phi=-6x^2$, $\\varepsilon_r=2{,}25$",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-gauss"
+  ],
+  "ev": "2023",
+  "origin": "2023 A és B csoport, kispélda",
+  "statement": "Homogén töltéssűrűségű, $\\varepsilon_r=2{,}25$ relatív permittivitású közegben a potenciál $\\phi(x)=-6x^2$ (V, m). Mekkora a térfogati töltéssűrűség?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik egyenletet használod?",
+    "hints": [
+     "Poisson egyenlet."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\phi=-\\dfrac{\\rho}{\\varepsilon}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\phi=\\dfrac{\\rho}{\\varepsilon}$",
+       "why": "Előjelhiba (az 5. előadás jegyzetében így szerepel). Mivel $\\operatorname{div}\\mathbf E=\\rho/\\varepsilon$ és $\\mathbf E=-\\operatorname{grad}\\phi$, a helyes alak negatív."
+      },
+      {
+       "text": "$\\Delta\\phi=0$",
+       "why": "Ez a Laplace egyenlet, töltésmentes térrészben igaz."
+      }
+     ]
+    },
+    "explain": "$\\rho=-\\varepsilon\\Delta\\phi$"
+   },
+   {
+    "id": "lap",
+    "prompt": "Mennyi $\\Delta\\phi$?",
+    "hints": [
+     "Második derivált $x$ szerint."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -12,
+     "unit": "V/m²"
+    },
+    "explain": "**Képlet:** $\\Delta\\phi=2a$\n\n**Behelyettesítés:** $a\\mapsto-6\\ \\mathrm{V/m^2}$\n\n**Számolva:** $\\Delta\\phi=2\\cdot(-6)=-12\\ \\mathrm{V/m^2}$\n\n$\\frac{\\mathrm d^2}{\\mathrm dx^2}(-6x^2)=-12$ V/m$^2$."
+   },
+   {
+    "id": "rho",
+    "prompt": "Mennyi $\\rho$?",
+    "hints": [
+     "$\\varepsilon=\\varepsilon_0\\varepsilon_r$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 239,
+     "unit": "pC/m³"
+    },
+    "explain": "**Képlet:** $\\rho=-\\varepsilon_0\\,\\varepsilon_r\\,\\Delta\\phi$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $\\varepsilon_r\\mapsto2{,}25$, $\\Delta\\phi\\mapsto-12\\ \\mathrm{V/m^2}$\n\n**Számolva:** $\\rho=-8{,}854\\cdot2{,}25\\cdot(-12)\\approx239\\ \\mathrm{pC/m^3}$\n\n$\\rho=8{,}854\\cdot10^{-12}\\cdot2{,}25\\cdot12\\approx239$ pC/m$^3$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 106,
+       "unit": "pC/m³"
+      },
+      "msg": "Ez $\\varepsilon_0$-lal számolva jön ki, a relatív permittivitást is be kell szorozni."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "\\Delta\\phi": "potenciál Laplace-a",
+   "a": "potenciál másodfokú együtthatója",
+   "\\rho": "térfogati töltéssűrűség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-es-potencial-feszultseg",
+  "title": "Potenciál és feszültség kapcsolata",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-maxwell"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz pótZH, 1. kispélda",
+  "statement": "Elektrosztatikus térben az A és B pontok között (tetszőleges úton) $\\int_A^B\\mathbf E\\cdot\\mathrm d\\mathbf l=U$. Fejezd ki a B pont $\\phi_B$ potenciálját $\\phi_A$-val!",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mivel egyenlő $\\int_A^B\\mathbf E\\,\\mathrm d\\mathbf l$?",
+    "hints": [
+     "A feszültség két pont potenciáljának különbsége."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\phi_A-\\phi_B$",
+       "correct": true
+      },
+      {
+       "text": "$\\phi_B-\\phi_A$",
+       "why": "Fordított sorrend, ez $\\int_B^A\\mathbf E\\,\\mathrm d\\mathbf l$ lenne."
+      },
+      {
+       "text": "$0$",
+       "why": "Ez zárt görbére igaz: $\\oint\\mathbf E\\,\\mathrm d\\mathbf l=0$."
+      }
+     ]
+    },
+    "explain": "$U_{AB}=\\int_A^B\\mathbf E\\,\\mathrm d\\mathbf l=\\phi_A-\\phi_B$."
+   },
+   {
+    "id": "phiB",
+    "prompt": "Mennyi $\\phi_B$?",
+    "hints": [
+     "Rendezd át: $U=\\phi_A-\\phi_B$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\phi_B=\\phi_A-U$",
+       "correct": true
+      },
+      {
+       "text": "$\\phi_B=\\phi_A+U$",
+       "why": "Akkor lenne igaz, ha $\\int_B^A\\mathbf E\\,\\mathrm d\\mathbf l=U$ volna."
+      },
+      {
+       "text": "$\\phi_B=U$",
+       "why": "Csak ha $\\phi_A=0$ és az előjel is fordított lenne."
+      }
+     ]
+    },
+    "explain": "$\\phi_B=\\phi_A-U$. A tér irányában a potenciál csökken."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-hengerkond-potencial",
+  "title": "Hengerkondenzátor potenciálja általános helyen",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vonaltoltes",
+   "emt-kapacitas"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz A csoport, 2. kispélda",
+  "statement": "Hengerkondenzátor elektródáinak sugara $r_1<r_2$, potenciáljuk $\\phi_1$, illetve $\\phi_2=0$. Fejezd ki a potenciált a tengelytől $r$ távolságban ($r_1<r<r_2$)!",
+  "steps": [
+   {
+    "id": "alak",
+    "prompt": "Hogyan változik a potenciál a sugárral hengeres elrendezésben?",
+    "hints": [
+     "A belső elektróda tere a vonaltöltésé: $E=\\frac{q}{2\\pi\\varepsilon r}$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Logaritmikusan, $\\ln(r_0/r)$ szerint",
+       "correct": true
+      },
+      {
+       "text": "$1/r$ szerint",
+       "why": "Ez gömbszimmetrikus elrendezésben, ponttöltésnél igaz."
+      },
+      {
+       "text": "Lineárisan",
+       "why": "Ez töltött síknál, síkkondenzátorban igaz."
+      }
+     ]
+    },
+    "explain": "Vonaltöltésnél $\\phi=\\frac{q}{2\\pi\\varepsilon}\\ln\\frac{r_0}{r}$, itt az alappont a külső elektródán van: $r_0=r_2$."
+   },
+   {
+    "id": "phi",
+    "prompt": "Add meg $\\phi(r)$-t!",
+    "hints": [
+     "Az $r=r_1$ helyen a potenciál $\\phi_1$, ebből fejezd ki $q/(2\\pi\\varepsilon)$-t."
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\phi(r)=\\phi_1\\dfrac{\\ln(r_2/r)}{\\ln(r_2/r_1)}$. Ellenőrzés: $r=r_1$-nél $\\phi_1$, $r=r_2$-nél $0$."
+    },
+    "explain": "$\\frac{q}{2\\pi\\varepsilon}=\\frac{\\phi_1}{\\ln(r_2/r_1)}$, így $\\phi(r)=\\phi_1\\frac{\\ln(r_2/r)}{\\ln(r_2/r_1)}$."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-polarizacio-nagysag",
+  "title": "Polarizáció nagysága $E$-ből és $D$-ből",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-anyagjellemzok",
+   "emt-gauss"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz A csoport, 2. kispélda",
+  "statement": "Dielektrikum adott pontjában a térerősség abszolút értéke $E$, az eltolásvektoré $D$. Fejezd ki a polarizációvektor abszolút értékét!",
+  "steps": [
+   {
+    "id": "osz",
+    "prompt": "Mi a három vektor kapcsolata?",
+    "hints": [
+     "Ez mindig igaz, a közegtől függetlenül."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf P=\\mathbf D-\\varepsilon_0\\mathbf E$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf P=\\varepsilon_0\\chi\\mathbf E$",
+       "why": "Ez csak lineáris közegben igaz."
+      },
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\varepsilon_r\\mathbf E$",
+       "why": "Lineáris, izotrop közeg anyagegyenlete."
+      }
+     ]
+    },
+    "explain": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$, tehát $\\mathbf P=\\mathbf D-\\varepsilon_0\\mathbf E$, ez vektoriális különbség."
+   },
+   {
+    "id": "val",
+    "prompt": "Kiszámítható-e $|\\mathbf P|$ csak a nagyságokból?",
+    "hints": [
+     "Mit tudunk a vektorok irányáról?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem, kevés az adat, mert az irányok ismeretlenek",
+       "correct": true
+      },
+      {
+       "text": "Igen, $|\\mathbf P|=D-\\varepsilon_0E$",
+       "why": "Ez csak lineáris, izotrop közegben igaz, ahol $\\mathbf D\\parallel\\mathbf E$. A feladat ezt nem mondja ki."
+      },
+      {
+       "text": "Igen, $|\\mathbf P|=\\sqrt{D^2-\\varepsilon_0^2E^2}$",
+       "why": "Ez akkor lenne igaz, ha $\\mathbf P\\perp\\varepsilon_0\\mathbf E$, amit szintén nem tudunk."
+      }
+     ]
+    },
+    "explain": "A kulcs válasza: nem lehetséges, kevés az adat."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-eltolas-2017b",
+  "title": "Eltolás nagysága $\\mathbf E$-ből és $\\mathbf P$-ből (2017 B)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-anyagjellemzok",
+   "emt-vektoralgebra"
+  ],
+  "ev": "2017",
+  "origin": "2017 B csoport, 4. kispélda",
+  "statement": "Egy pontban $\\mathbf E=(4\\mathbf e_y+3\\mathbf e_z)$ V/m, a polarizáció $\\mathbf P=6\\,\\mathbf e_z$ pC/m$^2$. Mekkora itt az eltolásvektor nagysága?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggést használod?",
+    "hints": [
+     "A közeg anizotrop lehet, $\\mathbf P$ és $\\mathbf E$ nem párhuzamos."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$, komponensenként",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\varepsilon_r\\mathbf E$",
+       "why": "Csak lineáris, izotrop közegben igaz, itt $\\varepsilon_r$ nincs is megadva."
+      },
+      {
+       "text": "$|\\mathbf D|=\\varepsilon_0|\\mathbf E|+|\\mathbf P|$",
+       "why": "A nagyságok csak párhuzamos vektoroknál adódnak össze."
+      }
+     ]
+    },
+    "explain": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$"
+   },
+   {
+    "id": "Dz",
+    "prompt": "Mekkora $D_z$ pC/m$^2$-ben?",
+    "hints": [
+     "$\\varepsilon_0\\cdot3$ V/m $=26{,}56$ pC/m$^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 32.56,
+     "unit": "pC/m²"
+    },
+    "explain": "**Képlet:** $D_z=\\varepsilon_0\\,E_z+P_z$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $E_z\\mapsto3\\ \\mathrm{V/m}$, $P_z\\mapsto6\\ \\mathrm{pC/m^2}$\n\n**Számolva:** $D_z=8{,}854\\cdot3+6=32{,}56\\ \\mathrm{pC/m^2}$\n\n$D_z=26{,}56+6=32{,}56$ pC/m$^2$."
+   },
+   {
+    "id": "D",
+    "prompt": "Mekkora $|\\mathbf D|$? Az $y$ irányban nincs polarizáció, ezért $D_y=\\varepsilon_0E_y=8{,}854\\cdot4=35{,}42\\ \\mathrm{pC/m^2}$.",
+    "hints": [
+     "A másik komponens $\\varepsilon_0\\cdot4=35{,}42$ pC/m$^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 48.1,
+     "unit": "pC/m²"
+    },
+    "explain": "**Képlet:** $D=\\sqrt{D_y^2+D_z^2}$\n\n**Behelyettesítés:** $D_y\\mapsto35{,}42\\ \\mathrm{pC/m^2}$, $D_z\\mapsto32{,}56\\ \\mathrm{pC/m^2}$\n\n**Számolva:** $D=\\sqrt{35{,}42^2+32{,}56^2}\\approx48{,}1\\ \\mathrm{pC/m^2}$\n\n$|\\mathbf D|=\\sqrt{35{,}42^2+32{,}56^2}\\approx48{,}1$ pC/m$^2$."
+   }
+  ],
+  "jelek": {
+   "D_z": "eltolás z komponense",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "E_z": "térerősség z komponense",
+   "P_z": "polarizáció z komponense",
+   "D": "eltolásvektor nagysága",
+   "D_y": "eltolás y komponense"
+  }
+ },
+ {
+  "id": "emt-es-eltolas-2017a",
+  "title": "Eltolás nagysága $\\mathbf E$-ből és $\\mathbf P$-ből (2017 A)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-anyagjellemzok",
+   "emt-vektoralgebra"
+  ],
+  "ev": "2017",
+  "origin": "2017 A csoport, 4. kispélda",
+  "statement": "Egy pontban $\\mathbf E=(4\\mathbf e_x+3\\mathbf e_z)$ V/m, a polarizáció $\\mathbf P=20\\,\\mathbf e_z$ pC/m$^2$. Mekkora itt az eltolásvektor nagysága?",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik összefüggést használod?",
+    "hints": [
+     "A közeg anizotrop lehet, $\\mathbf P$ és $\\mathbf E$ nem párhuzamos."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$, komponensenként",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf D=\\varepsilon_0\\varepsilon_r\\mathbf E$",
+       "why": "Csak lineáris, izotrop közegben igaz, itt $\\varepsilon_r$ nincs is megadva."
+      },
+      {
+       "text": "$|\\mathbf D|=\\varepsilon_0|\\mathbf E|+|\\mathbf P|$",
+       "why": "A nagyságok csak párhuzamos vektoroknál adódnak össze."
+      }
+     ]
+    },
+    "explain": "$\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$"
+   },
+   {
+    "id": "Dz",
+    "prompt": "Mekkora $D_z$ pC/m$^2$-ben?",
+    "hints": [
+     "$\\varepsilon_0\\cdot3$ V/m $=26{,}56$ pC/m$^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 46.56,
+     "unit": "pC/m²"
+    },
+    "explain": "**Képlet:** $D_z=\\varepsilon_0\\,E_z+P_z$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $E_z\\mapsto3\\ \\mathrm{V/m}$, $P_z\\mapsto20\\ \\mathrm{pC/m^2}$\n\n**Számolva:** $D_z=8{,}854\\cdot3+20=46{,}56\\ \\mathrm{pC/m^2}$\n\n$D_z=26{,}56+20=46{,}56$ pC/m$^2$."
+   },
+   {
+    "id": "D",
+    "prompt": "Mekkora $|\\mathbf D|$? Az $x$ irányban nincs polarizáció, ezért $D_x=\\varepsilon_0E_x=8{,}854\\cdot4=35{,}42\\ \\mathrm{pC/m^2}$.",
+    "hints": [
+     "A másik komponens $\\varepsilon_0\\cdot4=35{,}42$ pC/m$^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 58.5,
+     "unit": "pC/m²"
+    },
+    "explain": "**Képlet:** $D=\\sqrt{D_x^2+D_z^2}$\n\n**Behelyettesítés:** $D_x\\mapsto35{,}42\\ \\mathrm{pC/m^2}$, $D_z\\mapsto46{,}56\\ \\mathrm{pC/m^2}$\n\n**Számolva:** $D=\\sqrt{35{,}42^2+46{,}56^2}\\approx58{,}5\\ \\mathrm{pC/m^2}$\n\n$|\\mathbf D|=\\sqrt{35{,}42^2+46{,}56^2}\\approx58{,}5$ pC/m$^2$."
+   }
+  ],
+  "jelek": {
+   "D_z": "eltolás z komponense",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "E_z": "térerősség z komponense",
+   "P_z": "polarizáció z komponense",
+   "D": "eltolásvektor nagysága",
+   "D_x": "eltolás x komponense"
+  }
+ },
+ {
+  "id": "emt-es-reszkap-2017b",
+  "title": "Elektróda potenciálja részkapacitásokból (2017 B)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial"
+  ],
+  "ev": "2017",
+  "origin": "2017 B csoport, 5. kispélda",
+  "statement": "Két elektróda és a föld: $C_{10}=C_{20}=90$ pF, $C_{12}=20$ pF. A töltések $Q_1=2$ nC és $Q_2=4$ nC. Mekkora a 2. elektróda potenciálja (a föld potenciálja 0)?",
+  "steps": [
+   {
+    "id": "egy",
+    "prompt": "Melyik egyenlet írja le az 1. elektróda töltését?",
+    "hints": [
+     "A töltés a földkapacitáson és a főkapacitáson ülő töltések összege."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}(\\phi_1-\\phi_2)$",
+       "correct": true
+      },
+      {
+       "text": "$Q_1=C_{12}\\phi_1$",
+       "why": "Ez csak akkor igaz, ha a 2. elektróda földelt és nincs földkapacitás."
+      },
+      {
+       "text": "$Q_1=\\gamma_{11}\\phi_1$",
+       "why": "A kapacitásegyütthatós alakban a $\\gamma_{12}\\phi_2$ tag is kell, és $\\gamma_{11}\\ne C_{10}$."
+      }
+     ]
+    },
+    "explain": "$Q_1=C_{10}\\phi_1+C_{12}(\\phi_1-\\phi_2)$ és $Q_2=C_{20}\\phi_2+C_{12}(\\phi_2-\\phi_1)$"
+   },
+   {
+    "id": "phi2",
+    "prompt": "Mennyi $\\phi_2$?",
+    "hints": [
+     "pC és pF egységben: $2000=110\\phi_1-20\\phi_2$ és $4000=-20\\phi_1+110\\phi_2$.",
+     "Az elsőt 20-szal, a másodikat 110-zel szorozva és összeadva $\\phi_1$ kiesik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 41.0,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\phi_2=\\dfrac{C_{12}Q_1+(C_{10}+C_{12})Q_2}{(C_{10}+C_{12})(C_{20}+C_{12})-C_{12}^2}$\n\n**Behelyettesítés:** $C_{10}\\mapsto90\\ \\mathrm{pF}$, $C_{20}\\mapsto90\\ \\mathrm{pF}$, $C_{12}\\mapsto20\\ \\mathrm{pF}$, $Q_1\\mapsto2\\ \\mathrm{nC}$, $Q_2\\mapsto4\\ \\mathrm{nC}$\n\n**Számolva:** $\\phi_2=\\dfrac{40\\,000+440\\,000}{12\\,100-400}\\approx41{,}0\\ \\mathrm{V}$\n\n$40\\,000+440\\,000=(12\\,100-400)\\phi_2$, $\\phi_2=480\\,000/11\\,700\\approx41{,}0$ V."
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mennyi $\\phi_1$?",
+    "hints": [
+     "Írd vissza $\\phi_2$-t az első egyenletbe."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 25.6,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\phi_1=\\dfrac{Q_1+C_{12}\\phi_2}{C_{10}+C_{12}}$\n\n**Behelyettesítés:** $Q_1\\mapsto2\\ \\mathrm{nC}$, $C_{12}\\mapsto20\\ \\mathrm{pF}$, $\\phi_2\\mapsto41{,}0\\ \\mathrm{V}$, $C_{10}\\mapsto90\\ \\mathrm{pF}$\n\n**Számolva:** $\\phi_1=\\dfrac{2000+20\\cdot41{,}0}{110}\\approx25{,}6\\ \\mathrm{V}$\n\n$\\phi_1=(2000+20\\cdot41{,}0)/110\\approx25{,}6$ V."
+   }
+  ],
+  "jelek": {
+   "\\phi_1": "első elektróda potenciálja",
+   "\\phi_2": "második elektróda potenciálja",
+   "Q_1": "első elektróda töltése",
+   "Q_2": "második elektróda töltése",
+   "C_{10}": "első elektróda és föld kapacitása",
+   "C_{20}": "második elektróda és föld kapacitása",
+   "C_{12}": "elektródák közötti kapacitás"
+  }
+ },
+ {
+  "id": "emt-es-reszkap-2017a",
+  "title": "Elektróda potenciálja részkapacitásokból (2017 A)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial"
+  ],
+  "ev": "2017",
+  "origin": "2017 A csoport, 5. kispélda",
+  "statement": "Két elektróda és a föld: $C_{10}=C_{20}=150$ pF, $C_{12}=20$ pF. A töltések $Q_1=2$ nC és $Q_2=4$ nC. Mekkora az 1. elektróda potenciálja?",
+  "steps": [
+   {
+    "id": "egy",
+    "prompt": "Melyik egyenlet írja le az 1. elektróda töltését?",
+    "hints": [
+     "Földkapacitás és főkapacitás."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Q_1=C_{10}\\phi_1+C_{12}(\\phi_1-\\phi_2)$",
+       "correct": true
+      },
+      {
+       "text": "$Q_1=C_{12}\\phi_1$",
+       "why": "Ez csak akkor igaz, ha a 2. elektróda földelt és nincs földkapacitás."
+      },
+      {
+       "text": "$Q_1=\\gamma_{11}\\phi_1$",
+       "why": "A kapacitásegyütthatós alakban a $\\gamma_{12}\\phi_2$ tag is kell, és $\\gamma_{11}\\ne C_{10}$."
+      }
+     ]
+    },
+    "explain": "$2000=170\\phi_1-20\\phi_2$, $4000=-20\\phi_1+170\\phi_2$ (pC, pF)"
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mennyi $\\phi_1$?",
+    "hints": [
+     "Az elsőt 170-nel, a másodikat 20-szal szorozva és összeadva $\\phi_2$ kiesik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 14.7,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\phi_1=\\dfrac{C_{12}Q_2+(C_{20}+C_{12})Q_1}{(C_{10}+C_{12})(C_{20}+C_{12})-C_{12}^2}$\n\n**Behelyettesítés:** $C_{10}\\mapsto150\\ \\mathrm{pF}$, $C_{20}\\mapsto150\\ \\mathrm{pF}$, $C_{12}\\mapsto20\\ \\mathrm{pF}$, $Q_1\\mapsto2\\ \\mathrm{nC}$, $Q_2\\mapsto4\\ \\mathrm{nC}$\n\n**Számolva:** $\\phi_1=\\dfrac{80\\,000+340\\,000}{28\\,900-400}\\approx14{,}7\\ \\mathrm{V}$\n\n$\\phi_1=420\\,000/28\\,500\\approx14{,}7$ V."
+   }
+  ],
+  "jelek": {
+   "\\phi_1": "első elektróda potenciálja",
+   "\\phi_2": "második elektróda potenciálja",
+   "Q_1": "első elektróda töltése",
+   "Q_2": "második elektróda töltése",
+   "C_{10}": "első elektróda és föld kapacitása",
+   "C_{20}": "második elektróda és föld kapacitása",
+   "C_{12}": "elektródák közötti kapacitás"
+  }
+ },
+ {
+  "id": "emt-es-reszkap-foldeles",
+  "title": "Részkapacitások: földelés a forrás leválasztása után",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz A csoport, 4. kispélda",
+  "statement": "Két elektróda és a föld részkapacitásai $C_{10}$, $C_{20}$, $C_{12}$. Az elektródák és a föld között $U_1$, illetve $U_2$ feszültséget létesítünk, majd a források leválasztása után a 2. elektródát leföldeljük. Mekkora lesz az 1. elektróda feszültsége?",
+  "steps": [
+   {
+    "id": "megm",
+    "prompt": "Mi marad változatlan a leválasztás után?",
+    "hints": [
+     "Az 1. elektróda el van szigetelve."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az 1. elektróda töltése",
+       "correct": true
+      },
+      {
+       "text": "Az 1. elektróda feszültsége",
+       "why": "A 2. elektróda földelése megváltoztatja, ezt kérdezik."
+      },
+      {
+       "text": "A $C_{12}$ kapacitáson ülő töltés",
+       "why": "Az átrendeződhet a $C_{10}$ és $C_{12}$ között."
+      }
+     ]
+    },
+    "explain": "$Q_1=C_{10}U_1+C_{12}(U_1-U_2)$ nem változik."
+   },
+   {
+    "id": "kapcs",
+    "prompt": "Földelés után hogyan kapcsolódik $C_{10}$ és $C_{12}$ az 1. elektróda és a föld közé?",
+    "hints": [
+     "A 2. elektróda most a föld potenciálján van."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Párhuzamosan",
+       "correct": true
+      },
+      {
+       "text": "Sorosan",
+       "why": "Soros kapcsolás akkor lenne, ha a 2. elektróda szabadon lebegne, és a föld felé csak $C_{20}$ vezetne."
+      },
+      {
+       "text": "$C_{12}$ rövidre záródik",
+       "why": "$C_{12}$ két vége most az 1. elektróda és a föld, nem azonos potenciálon."
+      }
+     ]
+    },
+    "explain": "$C_{10}\\parallel C_{12}$"
+   },
+   {
+    "id": "ered",
+    "prompt": "Add meg $U_1'$-t!",
+    "hints": [
+     "$U_1'=Q_1/(C_{10}+C_{12})$"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$U_1'=\\dfrac{C_{10}U_1+C_{12}(U_1-U_2)}{C_{10}+C_{12}}$"
+    },
+    "explain": "$U_1'=\\frac{Q_1}{C_{10}+C_{12}}=\\frac{C_{10}U_1+C_{12}(U_1-U_2)}{C_{10}+C_{12}}$"
+   }
+  ],
+  "summary": "A B csoport kulcsában a számlálóban hibásan $C_{20}U_1$ áll, helyesen $U_2'=\\frac{C_{20}U_2+C_{12}(U_2-U_1)}{C_{20}+C_{12}}$."
+ },
+ {
+  "id": "emt-es-munka-kondenzator",
+  "title": "Munka a kondenzátor feltöltésekor",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia-elektrosztatika",
+   "emt-kapacitas"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz A csoport, 3. kispélda",
+  "statement": "Egy $C$ kapacitású, kezdetben töltetlen kondenzátor egyik fegyverzetéről $Q$ töltést juttatunk a másikra. Mekkora munkát végzünk?",
+  "steps": [
+   {
+    "id": "dw",
+    "prompt": "Mennyi munka kell a $\\mathrm dq$ töltés átviteléhez, ha már $q$ töltés van a fegyverzeten?",
+    "hints": [
+     "A pillanatnyi feszültség $u=q/C$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathrm dW=\\dfrac{q}{C}\\mathrm dq$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathrm dW=\\dfrac{Q}{C}\\mathrm dq$",
+       "why": "Ez állandó, végső feszültséggel számol, így $Q^2/C$ jönne ki, ami a kétszerese."
+      },
+      {
+       "text": "$\\mathrm dW=C\\,\\mathrm du$",
+       "why": "Ez a töltés megváltozása, nem munka."
+      }
+     ]
+    },
+    "explain": "$\\mathrm dW=u\\,\\mathrm dq=\\frac{q}{C}\\mathrm dq$"
+   },
+   {
+    "id": "W",
+    "prompt": "Mennyi a teljes munka?",
+    "hints": [
+     "Integráld $0$-tól $Q$-ig."
+    ],
+    "answer": {
+     "kind": "formula",
+     "expr": "Q^2/(2*C)",
+     "vars": {
+      "Q": [
+       1,
+       5
+      ],
+      "C": [
+       1,
+       5
+      ]
+     },
+     "tex": "W=\\dfrac{Q^2}{2C}"
+    },
+    "explain": "$W=\\int_0^Q\\frac{q}{C}\\mathrm dq=\\frac{Q^2}{2C}$"
+   }
+  ]
+ },
+ {
+  "id": "emt-es-energia-harom-elektroda",
+  "title": "Három elektróda energiája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia-elektrosztatika",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz pótZH, 3. kispélda",
+  "statement": "Homogén közegben három véges elektróda van, töltésük $Q_1,Q_2,Q_3$, potenciáljuk $\\phi_1,\\phi_2,\\phi_3$ (alappont a végtelenben). Fejezd ki a tér energiáját!",
+  "steps": [
+   {
+    "id": "alap",
+    "prompt": "Melyik általános képletből indulsz?",
+    "hints": [
+     "A töltés az elektródák felületén ül."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W_e=\\frac12\\int_V\\phi\\rho\\,\\mathrm dV$",
+       "correct": true
+      },
+      {
+       "text": "$W_e=\\frac12CU^2$",
+       "why": "Két elektródás kondenzátorra igaz, itt három elektróda van."
+      },
+      {
+       "text": "$w_e=\\frac12\\varepsilon E^2$",
+       "why": "Ez az energiasűrűség, a tér ismerete kellene hozzá."
+      }
+     ]
+    },
+    "explain": "$W_e=\\frac12\\int\\phi\\rho\\,\\mathrm dV$, a felületeken $\\phi$ állandó."
+   },
+   {
+    "id": "ered",
+    "prompt": "Mi az energia?",
+    "hints": [
+     "Minden elektródára $\\phi_k Q_k$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W_e=\\frac12(Q_1\\phi_1+Q_2\\phi_2+Q_3\\phi_3)$",
+       "correct": true
+      },
+      {
+       "text": "$W_e=Q_1\\phi_1+Q_2\\phi_2+Q_3\\phi_3$",
+       "why": "Hiányzik az $\\frac12$, ez a töltések felhozásakor számolt munka kétszerese."
+      },
+      {
+       "text": "$W_e=\\sum_k\\frac{Q_k^2}{2C_{k0}}$",
+       "why": "A földkapacitások önmagukban nem írják le a csatolást."
+      }
+     ]
+    },
+    "explain": "$W_e=\\frac12\\sum_k\\phi_kQ_k$"
+   }
+  ]
+ },
+ {
+  "id": "emt-es-sikkond-energia-korong",
+  "title": "Korong alakú síkkondenzátor energiája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-energia-elektrosztatika",
+   "emt-kapacitas"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH A csoport, 1. kispélda",
+  "statement": "Síkkondenzátor korong alakú lemezeinek sugara $R$, távolságuk $d$, a szigetelő relatív permittivitása $\\varepsilon_r$. A lemezek között homogén $E$ térerősség van. Fejezd ki az energiát!",
+  "steps": [
+   {
+    "id": "w",
+    "prompt": "Mekkora az energiasűrűség?",
+    "hints": [
+     "Lineáris közegben $w_e=\\frac12\\mathbf D\\mathbf E$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$w_e=\\frac12\\varepsilon_0\\varepsilon_rE^2$",
+       "correct": true
+      },
+      {
+       "text": "$w_e=\\frac12\\varepsilon_0E^2$",
+       "why": "Ez levegőre igaz, itt dielektrikum van."
+      },
+      {
+       "text": "$w=\\frac12\\varepsilon E^2+\\frac12\\mu H^2$",
+       "why": "Ez a teljes elektromágneses energiasűrűség, itt nincs mágneses tér."
+      }
+     ]
+    },
+    "explain": "$w_e=\\frac12\\varepsilon_0\\varepsilon_rE^2$, a lemezek között állandó."
+   },
+   {
+    "id": "W",
+    "prompt": "Mivel kell megszorozni?",
+    "hints": [
+     "A tér csak a lemezek között van."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A lemezek közti térfogattal, $R^2\\pi d$",
+       "correct": true
+      },
+      {
+       "text": "A lemez felületével, $R^2\\pi$",
+       "why": "Így energia per hossz jönne ki, nem energia."
+      },
+      {
+       "text": "$\\frac43R^3\\pi$-vel",
+       "why": "Ez gömb térfogata."
+      }
+     ]
+    },
+    "explain": "$W=\\frac12\\varepsilon_0\\varepsilon_rE^2\\cdot R^2\\pi d$"
+   }
+  ]
+ },
+ {
+  "id": "emt-es-tukor-sik-ero",
+  "title": "Ponttöltés földelt fémsík felett: erő",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes"
+  ],
+  "ev": "2022",
+  "origin": "2022 pótZH A csoport, 1. kispélda",
+  "statement": "Végtelen, földelt fémsík felett $h$ magasságban, levegőben pontszerű $Q$ töltés van. Mekkora erő hat a töltésre?",
+  "steps": [
+   {
+    "id": "tukor",
+    "prompt": "Mivel helyettesítjük a fémsíkot?",
+    "hints": [
+     "A síkon $\\varphi=0$ kell legyen."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-Q$ töltéssel $h$ mélyen a sík alatt",
+       "correct": true
+      },
+      {
+       "text": "$+Q$ töltéssel $h$ mélyen",
+       "why": "Így a síkon nem lenne nulla a potenciál."
+      },
+      {
+       "text": "$-Q$ töltéssel a síkon",
+       "why": "A tükörtöltés a sík túloldalán, a tükörpontban van."
+      }
+     ]
+    },
+    "explain": "A tükörtöltés $-Q$, a valóditól $2h$ távolságra."
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő?",
+    "hints": [
+     "Coulomb-törvény $2h$ távolsággal."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$F=\\dfrac{Q^2}{16\\pi\\varepsilon_0h^2}$",
+       "correct": true
+      },
+      {
+       "text": "$F=\\dfrac{Q^2}{4\\pi\\varepsilon_0h^2}$",
+       "why": "Ez két töltés ereje $h$ távolságban, de a tükörtöltés $2h$-ra van."
+      },
+      {
+       "text": "$F=\\dfrac{Q^2}{8\\pi\\varepsilon_0h}$",
+       "why": "Ez nem erő, hanem energia jellegű kifejezés ($1/h$ szerint változik)."
+      }
+     ]
+    },
+    "explain": "$F=\\frac{Q^2}{4\\pi\\varepsilon_0(2h)^2}=\\frac{Q^2}{16\\pi\\varepsilon_0h^2}$, a sík felé (vonzás)."
+   }
+  ]
+ },
+ {
+  "id": "emt-es-gyuru-huzal",
+  "title": "Töltött gyűrű tere a huzal közvetlen közelében",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-gauss"
+  ],
+  "ev": "2019",
+  "origin": "2019 A csoport, 3. kispélda",
+  "statement": "Egy $a=0{,}75$ mm sugarú rézhuzalból $R=15$ cm sugarú körgyűrűt hajlítunk, és $Q=50$ pC töltéssel feltöltjük. Becsüld meg a térerősséget a huzal felszínétől $h=1$ mm távolságban, levegőben!",
+  "steps": [
+   {
+    "id": "kozel",
+    "prompt": "Milyen közelítést használsz?",
+    "hints": [
+     "A vizsgált pont $1{,}75$ mm-re van a huzal tengelyétől, ez sokkal kisebb $R$-nél."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Végtelen egyenes vonaltöltés",
+       "correct": true
+      },
+      {
+       "text": "Ponttöltés a gyűrű középpontjában",
+       "why": "Ez nagy távolságból nézve igaz, nem a huzal mellett."
+      },
+      {
+       "text": "Töltött sík",
+       "why": "A huzal nem sík, sugárirányban hengeres a tér."
+      }
+     ]
+    },
+    "explain": "Innen nézve a huzal egyenes, végtelen hosszú vonaltöltésnek látszik."
+   },
+   {
+    "id": "q",
+    "prompt": "Mekkora a vonalmenti töltéssűrűség ($q$)?",
+    "hints": [
+     "$q=Q/(2\\pi R)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 53.1,
+     "unit": "pC/m"
+    },
+    "explain": "**Képlet:** $q=\\dfrac{Q}{2\\pi R}$\n\n**Behelyettesítés:** $Q\\mapsto50\\ \\mathrm{pC}$, $R\\mapsto15\\ \\mathrm{cm}$\n\n**Számolva:** $q=\\frac{50\\cdot10^{-12}}{2\\pi\\cdot0{,}15}\\approx5{,}31\\cdot10^{-11}$ C/m."
+   },
+   {
+    "id": "E",
+    "prompt": "Mekkora a térerősség? A pont a huzal tengelyétől $r=a+h=0{,}75+1=1{,}75\\ \\mathrm{mm}$ távolságra van.",
+    "hints": [
+     "$E=\\frac{q}{2\\pi\\varepsilon_0(a+h)}$",
+     "$a+h=1{,}75$ mm"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 545,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E=\\dfrac{q}{2\\pi\\,\\varepsilon_0\\,r}$\n\n**Behelyettesítés:** $q\\mapsto5{,}31\\cdot10^{-11}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto1{,}75\\cdot10^{-3}\\ \\mathrm{m}$\n\n**Számolva:** $E=\\dfrac{5{,}31\\cdot10^{-11}}{5{,}563\\cdot10^{-11}\\cdot1{,}75\\cdot10^{-3}}\\approx545\\ \\mathrm{V/m}$\n\n$E=\\frac{5{,}31\\cdot10^{-11}}{5{,}563\\cdot10^{-11}\\cdot1{,}75\\cdot10^{-3}}\\approx545$ V/m.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 954,
+       "unit": "V/m"
+      },
+      "msg": "Ez a huzal felszínétől mért $1$ mm-rel számolva jön ki, de a vonaltöltés távolságát a tengelytől kell mérni: $a+h$."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "Q": "gyűrű töltése",
+   "R": "gyűrű sugara",
+   "E": "térerősség",
+   "q": "vonalmenti töltéssűrűség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "r": "távolság a huzal tengelyétől"
+  }
+ },
+ {
+  "id": "emt-es-imsc-dipolus",
+  "title": "IMSc: dipólusmomentum töltött rúdon",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-ponttoltes",
+   "emt-vonaltoltes"
+  ],
+  "ev": "2017",
+  "origin": "2017 B csoport, 6. IMSc kispélda",
+  "statement": "Egy $l$ hosszú vékony rúdon $q(x)=q_0(x/l)^3$, $x=0$ a rúd közepe. Homogén térben a rúdra ható forgatónyomaték egy $\\mathbf p$ dipólusra hatóval egyezik meg. Add meg $\\mathbf p$-t!",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mi a folytonos eloszlás dipólusmomentuma?",
+    "hints": [
+     "A töltéselemeket a helyvektorukkal súlyozzuk."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf p=\\int\\mathbf r\\,\\mathrm dQ$",
+       "correct": true
+      },
+      {
+       "text": "$Q=\\int q(x)\\,\\mathrm dx$",
+       "why": "Ez az össztöltés, itt nulla, mert $q(x)$ páratlan."
+      },
+      {
+       "text": "$\\mathbf p=Q\\mathbf d$",
+       "why": "Ez két pontszerű töltés dipólusmomentuma."
+      }
+     ]
+    },
+    "explain": "$\\mathbf p=\\int\\mathbf r\\,\\mathrm dQ$, $\\mathrm dQ=q(x)\\mathrm dx$, $\\mathbf r=x\\mathbf e_x$. Az össztöltés nulla, ezért $\\mathbf p$ nem függ a vonatkoztatási ponttól."
+   },
+   {
+    "id": "p",
+    "prompt": "Add meg $\\mathbf p$-t!",
+    "hints": [
+     "$\\int_{-l/2}^{l/2}x^4\\mathrm dx=\\frac25\\left(\\frac l2\\right)^5$"
+    ],
+    "answer": {
+     "kind": "self",
+     "answer": "$\\mathbf p=\\dfrac{q_0l^2}{80}\\,\\mathbf e_x$"
+    },
+    "explain": "$\\mathbf p=\\mathbf e_x\\frac{q_0}{l^3}\\cdot\\frac25\\left(\\frac l2\\right)^5=\\frac{q_0l^2}{80}\\mathbf e_x$"
+   }
+  ],
+  "summary": "Az A csoportban $q(z)=q_0z/l$ volt, ott $\\mathbf p=\\frac{q_0l^2}{12}\\mathbf e_z$."
+ },
+ {
+  "id": "emt-es-konz-hengerkond",
+  "title": "Hengerkondenzátor potenciálja egy belső pontban",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-potencial",
+   "emt-vonaltoltes",
+   "emt-kapacitas"
+  ],
+  "origin": "ZH konzultáció (2021 ősz), 2. feladat, a megoldásból rekonstruált szöveg (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Levegővel kitöltött hengerkondenzátor belső elektródájának sugara $R_1=10$ cm, a külsőé $R_2=15$ cm. A belső elektróda potenciálja $\\Phi_1=3$ kV, a külsőé $\\Phi_2=-2$ kV. Mekkora a potenciál a tengelytől $r=12$ cm távolságban?",
+  "steps": [
+   {
+    "id": "U",
+    "prompt": "Mekkora a két elektróda közötti feszültség?",
+    "hints": [
+     "$U=\\Phi_1-\\Phi_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5000,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U=\\Phi_1-\\Phi_2$\n\n**Behelyettesítés:** $\\Phi_1\\mapsto3\\ \\mathrm{kV}$, $\\Phi_2\\mapsto-2\\ \\mathrm{kV}$\n\n**Számolva:** $U=3000-(-2000)=5000\\ \\mathrm{V}$\n\n$U=3000-(-2000)=5000$ V."
+   },
+   {
+    "id": "kepl",
+    "prompt": "Melyik kifejezés adja $\\varphi(r)$-t?",
+    "hints": [
+     "A belső elektródától $r$-ig a potenciál logaritmikusan csökken.",
+     "$\\frac{q}{2\\pi\\varepsilon_0}=\\frac{U}{\\ln(R_2/R_1)}$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\varphi(r)=\\Phi_1-U\\dfrac{\\ln(r/R_1)}{\\ln(R_2/R_1)}$",
+       "correct": true
+      },
+      {
+       "text": "$\\varphi(r)=\\Phi_1-U\\dfrac{r-R_1}{R_2-R_1}$",
+       "why": "Lineáris változás síkkondenzátorban van, hengeresben nem."
+      },
+      {
+       "text": "$\\varphi(r)=\\dfrac{Q}{4\\pi\\varepsilon_0r}$",
+       "why": "Ez a ponttöltés potenciálja, gömbszimmetrikus esetre."
+      }
+     ]
+    },
+    "explain": "$\\varphi(r)=\\Phi_1-\\frac{q}{2\\pi\\varepsilon_0}\\ln\\frac{r}{R_1}=\\Phi_1-U\\frac{\\ln(r/R_1)}{\\ln(R_2/R_1)}$"
+   },
+   {
+    "id": "phi",
+    "prompt": "Mennyi $\\varphi(12\\text{ cm})$?",
+    "hints": [
+     "$\\ln1{,}2=0{,}1823$, $\\ln1{,}5=0{,}4055$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 752,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi=\\Phi_1-U\\cdot\\dfrac{\\ln(r/R_1)}{\\ln(R_2/R_1)}$\n\n**Behelyettesítés:** $\\Phi_1\\mapsto3\\ \\mathrm{kV}$, $U\\mapsto5\\ \\mathrm{kV}$, $r\\mapsto0{,}12\\ \\mathrm{m}$, $R_1\\mapsto0{,}1\\ \\mathrm{m}$, $R_2\\mapsto0{,}15\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=3000-5000\\cdot\\dfrac{0{,}1823}{0{,}4055}\\approx752\\ \\mathrm{V}$\n\n$\\varphi=3000-5000\\cdot\\frac{0{,}1823}{0{,}4055}=3000-2248\\approx752$ V.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2752,
+       "unit": "V"
+      },
+      "msg": "Ez az a részeredmény, amikor a külső elektródát $0$-nak vettük. Vond le a $2$ kV eltolást."
+     }
+    ]
+   }
+  ],
+  "summary": "A permittivitás kiesett, az eredmény csak a sugarak arányától függ. A potenciálhoz bármilyen állandó hozzáadható, a térerősség nem változik.",
+  "jelek": {
+   "U": "elektródák közötti feszültség",
+   "\\Phi_1": "belső elektróda potenciálja",
+   "\\Phi_2": "külső elektróda potenciálja",
+   "\\varphi": "potenciál a vizsgált pontban",
+   "r": "távolság a tengelytől",
+   "R_1": "belső elektróda sugara",
+   "R_2": "külső elektróda sugara"
+  }
+ },
+ {
+  "id": "emt-es-40-1",
+  "title": "Ponttöltés fémlap közelében (1. feladat)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 1. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "A nagy kiterjedésű fémlaptól $2$ cm távolságra $Q=0{,}2$ nC pontszerű töltést helyezünk. Mekkora a töltésre ható erő?",
+  "steps": [
+   {
+    "id": "tav",
+    "prompt": "Milyen messze van a töltés a tükörképétől?",
+    "hints": [
+     "A tükörtöltés a lap túloldalán ugyanolyan távolságra van."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $d=2h$\n\n**Behelyettesítés:** $h\\mapsto2\\ \\mathrm{cm}$\n\n**Számolva:** $d=2\\cdot2=4\\ \\mathrm{cm}$\n\nA tükörtöltés $-Q$, a távolság $2h$."
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő?",
+    "hints": [
+     "$F=\\frac{Q^2}{4\\pi\\varepsilon_0(2h)^2}$",
+     "$\\frac1{4\\pi\\varepsilon_0}=8{,}988\\cdot10^9$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.25e-07,
+     "unit": "N"
+    },
+    "explain": "**Képlet:** $F=k\\cdot\\dfrac{Q^2}{d^2}$\n\n**Behelyettesítés:** $k\\mapsto8{,}988\\cdot10^{9}\\ \\mathrm{Nm^2/C^2}$, $Q\\mapsto0{,}2\\ \\mathrm{nC}$, $d\\mapsto4\\cdot10^{-2}\\ \\mathrm{m}$\n\n**Számolva:** $F=8{,}988\\cdot10^{9}\\cdot\\dfrac{(0{,}2\\cdot10^{-9})^2}{(4\\cdot10^{-2})^2}\\approx2{,}25\\cdot10^{-7}\\ \\mathrm{N}$\n\n$F=8{,}988\\cdot10^9\\cdot\\frac{(0{,}2\\cdot10^{-9})^2}{(2\\cdot2\\cdot10^{-2})^2}$, a lap felé mutat.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 9e-07,
+       "unit": "N"
+      },
+      "msg": "Ez $h$ távolsággal számolva jön ki, de a tükörtöltés $2h$-ra van."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "d": "töltés és tükörkép távolsága",
+   "h": "töltés távolsága a laptól",
+   "F": "töltésre ható erő",
+   "k": "arányossági tényező",
+   "Q": "ponttöltés"
+  }
+ },
+ {
+  "id": "emt-es-40-2",
+  "title": "Ponttöltés fémlap közelében (2. feladat)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 2. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "A nagy kiterjedésű fémlaptól $4$ cm távolságra $Q=1$ nC pontszerű töltést helyezünk. Mekkora a töltésre ható erő?",
+  "steps": [
+   {
+    "id": "tav",
+    "prompt": "Milyen messze van a töltés a tükörképétől?",
+    "hints": [
+     "A tükörtöltés a lap túloldalán ugyanolyan távolságra van."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.0,
+     "unit": "cm"
+    },
+    "explain": "**Képlet:** $d=2h$\n\n**Behelyettesítés:** $h\\mapsto4\\ \\mathrm{cm}$\n\n**Számolva:** $d=2\\cdot4=8\\ \\mathrm{cm}$\n\nA tükörtöltés $-Q$, a távolság $2h$."
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő?",
+    "hints": [
+     "$F=\\frac{Q^2}{4\\pi\\varepsilon_0(2h)^2}$",
+     "$\\frac1{4\\pi\\varepsilon_0}=8{,}988\\cdot10^9$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.4e-06,
+     "unit": "N"
+    },
+    "explain": "**Képlet:** $F=k\\cdot\\dfrac{Q^2}{d^2}$\n\n**Behelyettesítés:** $k\\mapsto8{,}988\\cdot10^{9}\\ \\mathrm{Nm^2/C^2}$, $Q\\mapsto1\\ \\mathrm{nC}$, $d\\mapsto8\\cdot10^{-2}\\ \\mathrm{m}$\n\n**Számolva:** $F=8{,}988\\cdot10^{9}\\cdot\\dfrac{(10^{-9})^2}{(8\\cdot10^{-2})^2}\\approx1{,}4\\cdot10^{-6}\\ \\mathrm{N}$\n\n$F=8{,}988\\cdot10^9\\cdot\\frac{(1\\cdot10^{-9})^2}{(2\\cdot4\\cdot10^{-2})^2}$, a lap felé mutat.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 5.6e-06,
+       "unit": "N"
+      },
+      "msg": "Ez $h$ távolsággal számolva jön ki, de a tükörtöltés $2h$-ra van."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "d": "töltés és tükörkép távolsága",
+   "h": "töltés távolsága a laptól",
+   "F": "töltésre ható erő",
+   "k": "arányossági tényező",
+   "Q": "ponttöltés"
+  }
+ },
+ {
+  "id": "emt-es-40-3",
+  "title": "Gömbkondenzátor átütési feszültsége",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 3. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Mekkora a gömbkondenzátorra kapcsolható maximális feszültség, ha a dielektrikum átütési szilárdsága $E_{\\max}=120$ kV/cm? ($r_1=2$ cm, $r_2=5$ cm, $\\varepsilon_r=2$)",
+  "steps": [
+   {
+    "id": "hol",
+    "prompt": "Hol a legnagyobb a térerősség?",
+    "hints": [
+     "$E\\sim1/r^2$"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A belső fegyverzeten, $r=r_1$-nél",
+       "correct": true
+      },
+      {
+       "text": "A külső fegyverzeten",
+       "why": "Ott a legkisebb, mert $E$ $1/r^2$ szerint csökken."
+      },
+      {
+       "text": "A két fegyverzet között középen",
+       "why": "Gömbkondenzátorban a tér sugárirányban monoton csökken."
+      }
+     ]
+    },
+    "explain": "$E(r_1)=E_{\\max}$ az átütés határa."
+   },
+   {
+    "id": "Q",
+    "prompt": "Mekkora a belső fegyverzet töltése az átütés határán?",
+    "hints": [
+     "$Q=4\\pi\\varepsilon_0\\varepsilon_rr_1^2E_{\\max}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.068,
+     "unit": "µC"
+    },
+    "explain": "**Képlet:** $Q=4\\pi\\,\\varepsilon_0\\,\\varepsilon_r\\,r_1^2\\,E_{\\max}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2$, $r_1\\mapsto0{,}02\\ \\mathrm{m}$, $E_{\\max}\\mapsto1{,}2\\cdot10^{7}\\ \\mathrm{V/m}$\n\n**Számolva:** $Q=4\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2\\cdot4\\cdot10^{-4}\\cdot1{,}2\\cdot10^{7}\\approx1{,}068\\cdot10^{-6}\\ \\mathrm{C}$\n\n$Q=4\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2\\cdot4\\cdot10^{-4}\\cdot1{,}2\\cdot10^7\\approx1{,}068\\ \\mu$C."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora $U_{\\max}$?",
+    "hints": [
+     "$U_{\\max}=E_{\\max}r_1^2\\left(\\frac1{r_1}-\\frac1{r_2}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 144,
+     "unit": "kV"
+    },
+    "explain": "**Képlet:** $U_{\\max}=E_{\\max}\\,r_1^2\\left(\\dfrac{1}{r_1}-\\dfrac{1}{r_2}\\right)$\n\n**Behelyettesítés:** $E_{\\max}\\mapsto1{,}2\\cdot10^{7}\\ \\mathrm{V/m}$, $r_1\\mapsto0{,}02\\ \\mathrm{m}$, $r_2\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $U_{\\max}=1{,}2\\cdot10^{7}\\cdot4\\cdot10^{-4}\\cdot(50-20)=144\\cdot10^{3}\\ \\mathrm{V}$\n\n$U_{\\max}=1{,}2\\cdot10^7\\cdot4\\cdot10^{-4}\\cdot(50-20)=144$ kV. A permittivitás kiesik."
+   }
+  ],
+  "jelek": {
+   "Q": "belső fegyverzet töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "r_1": "belső fegyverzet sugara",
+   "r_2": "külső fegyverzet sugara",
+   "E_{\\max}": "átütési szilárdság",
+   "U_{\\max}": "maximális feszültség"
+  }
+ },
+ {
+  "id": "emt-es-40-6",
+  "title": "Eltolási fluxus egy kockalapon",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-gauss",
+   "emt-ponttoltes"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 6. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Egy $1$ m élhosszúságú kocka középpontjába $Q=2$ nC ponttöltést helyezünk. Mennyi az eltolásvektor integrálja a kocka egy lapjára?",
+  "steps": [
+   {
+    "id": "gauss",
+    "prompt": "Mennyi $\\oint\\mathbf D\\,\\mathrm d\\mathbf A$ a teljes kockára?",
+    "hints": [
+     "Gauss-tétel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "nC"
+    },
+    "explain": "$\\oint_A\\mathbf D\\,\\mathrm d\\mathbf A=Q=2$ nC."
+   },
+   {
+    "id": "lap",
+    "prompt": "Mennyi egy lapra?",
+    "hints": [
+     "A hat lap a szimmetria miatt egyenrangú."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.333,
+     "unit": "nC"
+    },
+    "explain": "**Képlet:** $\\Psi_1=\\dfrac{Q}{6}$\n\n**Behelyettesítés:** $Q\\mapsto2\\ \\mathrm{nC}$\n\n**Számolva:** $\\Psi_1=\\dfrac{2}{6}\\approx0{,}333\\ \\mathrm{nC}$\n\n$Q/6\\approx0{,}333$ nC. Az élhossz nem kell."
+   }
+  ],
+  "summary": "A forrás egységként nC/m$^2$-t ír, de az eltolás felületi integrálja töltés, tehát nC a helyes.",
+  "jelek": {
+   "\\Psi_1": "egy lap eltolásfluxusa",
+   "Q": "ponttöltés"
+  }
+ },
+ {
+  "id": "emt-es-40-23",
+  "title": "Töltött sík tere",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-feluleti-toltes",
+   "emt-gauss"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 23. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Végtelennek tekinthető vezető sík felületi töltéssűrűsége $\\sigma=10^{-10}$ C/m$^2$. Mekkora a térerősség a síktól $3$ m távolságban? ($\\varepsilon=\\varepsilon_0$, vékony lemez, a tér mindkét oldalon kialakul.)",
+  "steps": [
+   {
+    "id": "gauss",
+    "prompt": "Mit ad a Gauss-tétel egy mindkét oldalon kilógó, egységnyi alapú dobozra?",
+    "hints": [
+     "A fluxus két alaplapon lép ki."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$2\\varepsilon_0E=\\sigma$",
+       "correct": true
+      },
+      {
+       "text": "$\\varepsilon_0E=\\sigma$",
+       "why": "Ez vastag fémtest felületére igaz, ahol bent $E=0$, és a fluxus csak egy oldalon lép ki."
+      },
+      {
+       "text": "$E=\\frac{q}{2\\pi\\varepsilon_0r}$",
+       "why": "Ez a vonaltöltés tere."
+      }
+     ]
+    },
+    "explain": "$2\\varepsilon_0E=\\sigma$"
+   },
+   {
+    "id": "E",
+    "prompt": "Mekkora $E$?",
+    "hints": [
+     "$E=\\sigma/(2\\varepsilon_0)$, a távolság nem számít."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.65,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E=\\dfrac{\\sigma}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-10}\\ \\mathrm{C/m^2}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $E=\\dfrac{10^{-10}}{2\\cdot8{,}854\\cdot10^{-12}}\\approx5{,}65\\ \\mathrm{V/m}$\n\n$E=\\frac{10^{-10}}{2\\cdot8{,}854\\cdot10^{-12}}\\approx5{,}65$ V/m.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 11.3,
+       "unit": "V/m"
+      },
+      "msg": "Ez $\\sigma/\\varepsilon_0$, vastag fémtest felületére igaz. Itt vékony lemezről van szó, a tér mindkét oldalon kialakul."
+     }
+    ]
+   }
+  ],
+  "summary": "A forrás szövege nem dönti el egyértelműen, vékony lemezről vagy vastag fémtest felületéről van szó. Vastag fémnél $E=\\sigma/\\varepsilon_0\\approx11{,}3$ V/m.",
+  "jelek": {
+   "E": "térerősség",
+   "\\sigma": "felületi töltéssűrűség",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-es-40-24",
+  "title": "Elektróda potenciálja részkapacitásokkal: kapacitív osztó",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 24. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Határozd meg az 1. elektróda potenciálját, ha $Q_1=0$, $U_2=10$ kV, $C_{10}=2$ nF, $C_{20}=2$ nF és $C_{12}=10$ nF!",
+  "steps": [
+   {
+    "id": "egy",
+    "prompt": "Melyik egyenletből indulsz?",
+    "hints": [
+     "Az 1. elektróda töltése nulla."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Q_1=C_{12}(U_1-U_2)+C_{10}U_1=0$",
+       "correct": true
+      },
+      {
+       "text": "$Q_2=C_{20}U_2+C_{12}(U_2-U_1)$",
+       "why": "Ez a 2. elektróda töltése, amit a forrás szolgáltat, nem ismert."
+      },
+      {
+       "text": "$U_1=U_2$",
+       "why": "Csak ha $C_{10}=0$ lenne."
+      }
+     ]
+    },
+    "explain": "$U_1=\\frac{C_{12}U_2}{C_{12}+C_{10}}$, kapacitív feszültségosztó."
+   },
+   {
+    "id": "U1",
+    "prompt": "Mennyi $U_1$?",
+    "hints": [
+     "$C_{20}$ nem számít, mert $U_2$-t a forrás rögzíti."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.33,
+     "unit": "kV"
+    },
+    "explain": "**Képlet:** $U_1=\\dfrac{C_{12}U_2}{C_{10}+C_{12}}$\n\n**Behelyettesítés:** $C_{12}\\mapsto10\\ \\mathrm{nF}$, $U_2\\mapsto10\\ \\mathrm{kV}$, $C_{10}\\mapsto2\\ \\mathrm{nF}$\n\n**Számolva:** $U_1=\\dfrac{10\\cdot10}{12}\\approx8{,}33\\ \\mathrm{kV}$\n\n$U_1=\\frac{10\\cdot10}{12}\\approx8{,}33$ kV."
+   }
+  ],
+  "jelek": {
+   "U_1": "első elektróda potenciálja",
+   "U_2": "második elektróda potenciálja",
+   "C_{10}": "első elektróda és föld kapacitása",
+   "C_{12}": "elektródák közötti kapacitás"
+  }
+ },
+ {
+  "id": "emt-es-40-25",
+  "title": "Két töltött gömb energiája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-energia-elektrosztatika",
+   "emt-ponttoltes",
+   "emt-potencial"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 25. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Két $r_0=1$ cm sugarú, $Q_1=3$ nC és $Q_2=-3$ nC töltésű gömbelektróda egymástól $d=20$ cm-re van levegőben. Mekkora a rendszer elektrosztatikus energiája?",
+  "steps": [
+   {
+    "id": "kozel",
+    "prompt": "Milyen közelítéssel számolsz?",
+    "hints": [
+     "Hasonlítsd össze $r_0$-t és $d$-t."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kissugarú közelítés: a gömbök ponttöltéssel helyettesíthetők",
+       "correct": true
+      },
+      {
+       "text": "Tükrözés síkra",
+       "why": "Nincs fémsík az elrendezésben."
+      },
+      {
+       "text": "Vonaltöltés közelítés",
+       "why": "Hengeres vezetőknél használjuk."
+      }
+     ]
+    },
+    "explain": "$r_0=d/20\\le0{,}1d$, ezért a másik gömb hatását a középpontjába tett ponttöltéssel vesszük."
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora $\\varphi_1$?",
+    "hints": [
+     "$\\varphi_1=\\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{Q_1}{r_0}+\\frac{Q_2}{d}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2561.5,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_1=k\\,Q_1\\left(\\dfrac{1}{r_0}-\\dfrac{1}{d}\\right)$\n\n**Behelyettesítés:** $k\\mapsto8{,}988\\cdot10^{9}\\ \\mathrm{Nm^2/C^2}$, $Q_1\\mapsto3\\ \\mathrm{nC}$, $r_0\\mapsto0{,}01\\ \\mathrm{m}$, $d\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_1=8{,}988\\cdot10^{9}\\cdot3\\cdot10^{-9}\\cdot(100-5)\\approx2561{,}5\\ \\mathrm{V}$\n\n$8{,}988\\cdot10^9\\cdot3\\cdot10^{-9}(100-5)\\approx2561{,}5$ V, és $\\varphi_2=-2561{,}5$ V."
+   },
+   {
+    "id": "W",
+    "prompt": "Mekkora az energia?",
+    "hints": [
+     "$W=\\frac12(\\varphi_1Q_1+\\varphi_2Q_2)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.68,
+     "unit": "µJ"
+    },
+    "explain": "**Képlet:** $W=\\dfrac12\\left(Q_1\\varphi_1+Q_2\\varphi_2\\right)$\n\n**Behelyettesítés:** $Q_1\\mapsto3\\ \\mathrm{nC}$, $\\varphi_1\\mapsto2561{,}5\\ \\mathrm{V}$, $Q_2\\mapsto-3\\ \\mathrm{nC}$, $\\varphi_2\\mapsto-2561{,}5\\ \\mathrm{V}$\n\n**Számolva:** $W=\\dfrac12\\cdot2\\cdot2561{,}5\\cdot3\\cdot10^{-9}\\approx7{,}68\\cdot10^{-6}\\ \\mathrm{J}$\n\n$W=\\frac12\\cdot2\\cdot2561{,}5\\cdot3\\cdot10^{-9}\\approx7{,}68\\ \\mu$J."
+   }
+  ],
+  "summary": "A forrás $7684{,}4$ J-t ír, mert a töltés nC-ban maradt. A helyes érték $7{,}68\\cdot10^{-6}$ J.",
+  "jelek": {
+   "\\varphi_1": "első gömb potenciálja",
+   "\\varphi_2": "második gömb potenciálja",
+   "k": "arányossági tényező",
+   "Q_1": "első gömb töltése",
+   "Q_2": "második gömb töltése",
+   "r_0": "gömbök sugara",
+   "d": "gömbök távolsága",
+   "W": "elektrosztatikus energia"
+  }
+ },
+ {
+  "id": "emt-es-40-32",
+  "title": "Térerősség becslése rácspontokból",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vektoranalizis"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 32. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Rácspontok potenciálja: $\\varphi_1=3$ kV, $\\varphi_2=1$ kV (az 1. ponttól $+x$ irányban), $\\varphi_3=5$ kV (az 1. ponttól $+y$ irányban). A rácstávolság $h=2$ cm. Mekkora közelítőleg a térerősség az 1. pontban?",
+  "steps": [
+   {
+    "id": "dx",
+    "prompt": "Mennyi $\\partial\\varphi/\\partial x$ becslése?",
+    "hints": [
+     "$(\\varphi_2-\\varphi_1)/h$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1,
+     "unit": "kV/cm"
+    },
+    "explain": "**Képlet:** $\\dfrac{\\partial\\varphi}{\\partial x}=\\dfrac{\\varphi_2-\\varphi_1}{h}$\n\n**Behelyettesítés:** $\\varphi_2\\mapsto1\\ \\mathrm{kV}$, $\\varphi_1\\mapsto3\\ \\mathrm{kV}$, $h\\mapsto2\\ \\mathrm{cm}$\n\n**Számolva:** $\\frac{1-3}{2}=-1$ kV/cm."
+   },
+   {
+    "id": "dy",
+    "prompt": "Mennyi $\\partial\\varphi/\\partial y$ becslése?",
+    "hints": [
+     "$(\\varphi_3-\\varphi_1)/h$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1,
+     "unit": "kV/cm"
+    },
+    "explain": "**Képlet:** $\\dfrac{\\partial\\varphi}{\\partial y}=\\dfrac{\\varphi_3-\\varphi_1}{h}$\n\n**Behelyettesítés:** $\\varphi_3\\mapsto5\\ \\mathrm{kV}$, $\\varphi_1\\mapsto3\\ \\mathrm{kV}$, $h\\mapsto2\\ \\mathrm{cm}$\n\n**Számolva:** $\\frac{5-3}{2}=+1$ kV/cm."
+   },
+   {
+    "id": "E",
+    "prompt": "Mekkora $|\\mathbf E|$?",
+    "hints": [
+     "$\\mathbf E=-\\operatorname{grad}\\varphi$: $E_x=+1$, $E_y=-1$ kV/cm."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.41,
+     "unit": "kV/cm"
+    },
+    "explain": "**Képlet:** $E=\\sqrt{E_x^2+E_y^2}$\n\n**Behelyettesítés:** $E_x\\mapsto1\\ \\mathrm{kV/cm}$, $E_y\\mapsto1\\ \\mathrm{kV/cm}$\n\n**Számolva:** $E=\\sqrt{1^2+1^2}\\approx1{,}41\\ \\mathrm{kV/cm}$\n\n$E\\approx\\sqrt{1^2+1^2}\\approx1{,}41$ kV/cm, $45^\\circ$-ban jobbra lefelé, a csökkenő potenciál felé."
+   }
+  ],
+  "jelek": {
+   "\\frac{\\partial\\varphi}{\\partial x}": "potenciál x irányú változása",
+   "\\frac{\\partial\\varphi}{\\partial y}": "potenciál y irányú változása",
+   "\\varphi_1": "első pont potenciálja",
+   "\\varphi_2": "második pont potenciálja",
+   "\\varphi_3": "harmadik pont potenciálja",
+   "h": "rácstávolság",
+   "E": "térerősség nagysága",
+   "E_x": "térerősség x komponense",
+   "E_y": "térerősség y komponense"
+  }
+ },
+ {
+  "id": "emt-es-40-36",
+  "title": "Hengerkondenzátor feszültsége közbülső nullaszinttel",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-potencial",
+   "emt-vonaltoltes",
+   "emt-kapacitas"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 36. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Végtelen hosszú hengerkondenzátor külső elektródájának átmérője $16$ cm, a belsőé $4$ cm. A belső vezető potenciálja $1$ kV, ha a köztük lévő $8$ cm átmérőjű hengerfelület a nullaszint. Mekkora a két vezető közötti feszültség?",
+  "steps": [
+   {
+    "id": "alak",
+    "prompt": "Melyik potenciálfüggvényt használod?",
+    "hints": [
+     "Vonaltöltés tere, az alappont a nullaszint: $r_0=4$ cm."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\varphi(r)=\\dfrac{q}{2\\pi\\varepsilon}\\ln\\dfrac{r_0}{r}$",
+       "correct": true
+      },
+      {
+       "text": "$\\varphi(r)=\\dfrac{q}{2\\pi\\varepsilon}\\ln\\dfrac1r$",
+       "why": "A forrás így írja, de ebből ellentmondó egyenletek jönnek: a vonaltöltés potenciáljához mindig kell alappont."
+      },
+      {
+       "text": "$\\varphi(r)=\\dfrac{Q}{4\\pi\\varepsilon r}$",
+       "why": "Ponttöltés potenciálja, gömbszimmetrikus esetre."
+      }
+     ]
+    },
+    "explain": "$\\frac{q}{2\\pi\\varepsilon}\\ln\\frac42=1$ kV, így $\\frac{q}{2\\pi\\varepsilon}=\\frac{1\\ \\text{kV}}{\\ln2}$."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora a feszültség?",
+    "hints": [
+     "$U=\\varphi(2\\text{ cm})-\\varphi(8\\text{ cm})=\\frac{q}{2\\pi\\varepsilon}\\ln\\frac82$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2,
+     "unit": "kV"
+    },
+    "explain": "**Képlet:** $U=\\varphi_1\\cdot\\dfrac{\\ln(R_2/R_1)}{\\ln(R_0/R_1)}$\n\n**Behelyettesítés:** $\\varphi_1\\mapsto1\\ \\mathrm{kV}$, $R_2\\mapsto8\\ \\mathrm{cm}$, $R_1\\mapsto2\\ \\mathrm{cm}$, $R_0\\mapsto4\\ \\mathrm{cm}$\n\n**Számolva:** $U=1\\cdot\\dfrac{\\ln4}{\\ln2}=2\\ \\mathrm{kV}$\n\n$U=1\\ \\text{kV}\\cdot\\frac{\\ln4}{\\ln2}=2$ kV, független a permittivitástól."
+   }
+  ],
+  "summary": "A forrás $2001$ V-ot ad, ez csak a $q$ kerekítéséből adódik, pontosan $2000$ V.",
+  "jelek": {
+   "U": "vezetők közötti feszültség",
+   "\\varphi_1": "belső vezető potenciálja",
+   "R_0": "nullaszint sugara",
+   "R_1": "belső vezető sugara",
+   "R_2": "külső vezető sugara"
+  }
+ },
+ {
+  "id": "emt-es-40-37",
+  "title": "Síkkondenzátor energiája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "vizsgafeladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "origin": "Szilágyi Tamás: 40 megoldott vizsgafeladat, 37. feladat (EMT gyakorlati tankönyv 4. fejezet)",
+  "statement": "Légszigetelésű, kör alakú síkkondenzátor lemezei $A=100$ cm$^2$ felületűek, egymástól $d=10$ mm-re vannak. Mekkora a tér energiája, ha a feszültség $U=1$ kV?",
+  "steps": [
+   {
+    "id": "C",
+    "prompt": "Mekkora a kapacitás?",
+    "hints": [
+     "$C=\\varepsilon_0A/d$",
+     "$A=0{,}01$ m$^2$, $d=0{,}01$ m"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.854,
+     "unit": "pF"
+    },
+    "explain": "**Képlet:** $C=\\dfrac{\\varepsilon_0 A}{d}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}01\\ \\mathrm{m^2}$, $d\\mapsto0{,}01\\ \\mathrm{m}$\n\n**Számolva:** $C=\\dfrac{8{,}854\\cdot10^{-12}\\cdot0{,}01}{0{,}01}=8{,}854\\cdot10^{-12}\\ \\mathrm{F}$\n\n$C=\\frac{8{,}854\\cdot10^{-12}\\cdot0{,}01}{0{,}01}=8{,}854$ pF."
+   },
+   {
+    "id": "W",
+    "prompt": "Mekkora az energia?",
+    "hints": [
+     "$W=\\frac12CU^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.43,
+     "unit": "µJ"
+    },
+    "explain": "**Képlet:** $W=\\dfrac12 C U^2$\n\n**Behelyettesítés:** $C\\mapsto8{,}854\\ \\mathrm{pF}$, $U\\mapsto1\\ \\mathrm{kV}$\n\n**Számolva:** $W=\\dfrac12\\cdot8{,}854\\cdot10^{-12}\\cdot10^{6}\\approx4{,}43\\cdot10^{-6}\\ \\mathrm{J}$\n\n$W=\\frac12\\cdot8{,}854\\cdot10^{-12}\\cdot10^6\\approx4{,}43\\ \\mu$J, a szórt tér elhanyagolásával.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 8.854,
+       "unit": "µJ"
+      },
+      "msg": "Hiányzik az $\\frac12$ szorzó."
+     }
+    ]
+   }
+  ],
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "A": "lemezfelület",
+   "d": "lemeztávolság",
+   "W": "tér energiája",
+   "U": "feszültség"
+  }
+ }
+]

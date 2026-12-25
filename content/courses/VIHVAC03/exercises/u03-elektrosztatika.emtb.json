@@ -1,0 +1,3272 @@
+[
+ {
+  "id": "emt-zh2023a-gomb-sik",
+  "title": "Fémgömb földelt fémsík felett, Q = 3 nC",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2023",
+  "origin": "2023 ősz ZH A, 1. feladat",
+  "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1$ m távolságra van, a gömb töltése $Q=3$ nC.\n\n- a) Mekkora a gömb és a fémsík közötti kapacitás?\n- b) Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában?\n- c) Egy $l$ görbe a gömb felszínén indul, és olyan pontban végződik, amely a gömb középpontjától és a fémsíktól is $h$ távolságra van. Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
+  "start": "Mivel $a/h=0{,}05$, a gömb ponttöltésnek vehető. A földelt síkot tükrözéssel helyettesítjük, ezután minden kérdés ponttöltések szuperpozíciója.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen helyettesítő töltéselrendezéssel számolunk?",
+    "hints": [
+     "Melyik módszer pótolja a földelt fémsík hatását?",
+     "A helyettesítő töltéseknek a sík minden pontjában nulla potenciált kell adniuk."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A gömb helyett $Q$ ponttöltés a középpontban, a sík helyett $-Q$ tükörtöltés a sík alatt $h$ mélyen",
+       "correct": true,
+       "why": "A két töltés a sík minden pontjában nulla potenciált ad, és $a\\ll h$ miatt a gömb ponttöltésnek vehető."
+      },
+      {
+       "text": "$Q$ ponttöltés és $\\alpha Q$ tükörtöltés, ahol $\\alpha=\\frac{1-\\varepsilon_r}{1+\\varepsilon_r}$",
+       "why": "Ez akkor kell, ha a sík alatt szigetelő dielektrikum van, nem földelt fém."
+      },
+      {
+       "text": "$Q$ és három tükörtöltés egy téglalap csúcsain",
+       "why": "Ez két merőleges földelt fémsík által alkotott sarokra vonatkozik."
+      }
+     ]
+    },
+    "explain": "Kissugarú közelítés: a gömb töltése a középpontba tett ponttöltés. A földelt sík hatását a sík alatt $h$ mélyen ülő $-Q$ tükörtöltés adja, a két töltés a sík minden pontjától egyforma távol van, ezért ott $\\varphi=0$."
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora a gömb potenciálja, ha a sík potenciálja nulla ($\\varphi_1$)?",
+    "hints": [
+     "A gömb felszínének potenciálja a két ponttöltés potenciáljának összege.",
+     "$\\varphi_1=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1a-\\dfrac1{2h}\\right)$, mert a felszín a tükörtöltéstől $2h$ távolságra van.",
+     "$3\\cdot10^{-9}\\cdot8{,}988\\cdot10^{9}\\,(20-0{,}5)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 526,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1a-\\dfrac1{2h}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto3\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_1\\approx26{,}96\\cdot(20-0{,}5)\\approx525{,}8\\ \\mathrm{V}$",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 512.316,
+       "unit": "V",
+       "tol": 0.005
+      },
+      "msg": "A tükörtöltés a gömb felszínétől $2h$ távolságra van, nem $h$ távolságra."
+     }
+    ]
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a gömb és a sík közötti kapacitás ($C$)?",
+    "hints": [
+     "A sík potenciálja nulla, így a feszültség maga a gömb potenciálja.",
+     "$C=\\dfrac{Q}{\\varphi_1}=\\dfrac{4\\pi\\varepsilon_0}{\\frac1a-\\frac1{2h}}$",
+     "$\\dfrac{4\\pi\\cdot8{,}854\\cdot10^{-12}}{20-0{,}5}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.71,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{4\\pi\\,\\varepsilon_0}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $C=\\dfrac{1{,}1127\\cdot10^{-10}}{20-0{,}5}\\approx5{,}71\\ \\mathrm{pF}$\n\nA töltés kiesik, a kapacitás csak a geometriától függ."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában, előjellel ($\\sigma$)?",
+    "hints": [
+     "Fém felületén $\\sigma=D_n$, a normális a fémből kifelé (felfelé) mutat.",
+     "Ebben a pontban mindkét töltés tere lefelé mutat és $h$ távolságból hat: $\\sigma=-2\\dfrac{Q}{4\\pi h^2}$.",
+     "$-2\\cdot\\dfrac{3\\cdot10^{-9}}{4\\pi\\cdot1^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -477,
+     "unit": "pC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma=-\\dfrac{2Q}{4\\pi h^2}$\n\n**Behelyettesítés:** $Q\\mapsto3\\ \\mathrm{nC}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma=-2\\cdot\\dfrac{3\\cdot10^{-9}}{4\\pi\\cdot1^2}\\approx-477\\ \\mathrm{pC/m^2}$\n\nItt $\\sigma=D_n$: a gömb és a tükörképe a sík pontjában azonos irányú, egyenként $Q/(4\\pi h^2)$ nagyságú eltolást ad. Negatív, mert a pozitív gömb negatív töltést vonz a fémsík felületére."
+   },
+   {
+    "id": "u",
+    "prompt": "Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$ a görbe mentén ($U$)?",
+    "hints": [
+     "Elektrosztatikában a vonalintegrál csak a végpontoktól függ: $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l=\\varphi_1-\\varphi_2$.",
+     "A végpont a gömb középpontjától $h$, a tükörtöltéstől $\\sqrt5\\,h$ távolságra van: $\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1h-\\dfrac1{\\sqrt5\\,h}\\right)$.",
+     "$\\varphi_2\\approx14{,}9\\,\\mathrm{V}$, ezt vonjuk ki $\\varphi_1\\approx525{,}8\\,\\mathrm{V}$-ból."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 511,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1a-\\dfrac1{2h}-\\dfrac1h+\\dfrac1{\\sqrt5\\,h}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto3\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx26{,}96\\cdot(20-0{,}5-1+0{,}447)\\approx511\\ \\mathrm{V}$\n\nEz $U=\\varphi_1-\\varphi_2$, ahol a végpont potenciálja $\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1h-\\dfrac1{\\sqrt5\\,h}\\right)$, mert a végpont a gömbtől $h$, a tükörképtől $\\sqrt5\\,h$ távolságra van."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a gömbre ($F$)?",
+    "hints": [
+     "A sík töltésének hatását a tükörtöltés helyettesíti.",
+     "Coulomb-törvény $2h$ távolságra: $F=\\dfrac{Q^2}{4\\pi\\varepsilon_0(2h)^2}$.",
+     "$8{,}988\\cdot10^{9}\\cdot\\dfrac{(3\\cdot10^{-9})^2}{(2\\cdot1)^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 20.2,
+     "unit": "nN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0\\,(2h)^2}$\n\n**Behelyettesítés:** $Q\\mapsto3\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $F=8{,}988\\cdot10^{9}\\cdot\\dfrac{(3\\cdot10^{-9})^2}{(2\\cdot1)^2}\\approx20{,}2\\ \\mathrm{nN}$\n\nVonzóerő a sík felé."
+   }
+  ],
+  "summary": "Tipikus hiba, hogy a tükörtöltés potenciálját $h$ távolságból számoljuk. A gömb felszíne a tükörtöltéstől $2h$ távolságra van. A megoldókulcs $5{,}70$ pF értéke kerekítési különbség, pontosan $5{,}706$ pF.",
+  "jelek": {
+   "\\varphi_1": "gömb potenciálja",
+   "Q": "gömb töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "gömb sugara",
+   "h": "középpont magassága",
+   "C": "kapacitás",
+   "\\sigma": "felületi töltéssűrűség",
+   "U": "feszültség a görbe mentén",
+   "F": "gömbre ható erő"
+  }
+ },
+ {
+  "id": "emt-zh2023b-gomb-sik",
+  "title": "Fémgömb földelt fémsík felett, Q = 6 nC",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2023",
+  "origin": "2023 ősz ZH B, 1. feladat",
+  "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1$ m távolságra van, a gömb töltése $Q=6$ nC.\n\n- a) Mekkora a gömb és a fémsík közötti kapacitás?\n- b) Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában?\n- c) Egy $l$ görbe a gömb felszínén indul, és olyan pontban végződik, amely a gömb középpontjától és a fémsíktól is $h$ távolságra van. Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
+  "start": "Ugyanaz a modell, mint az A csoportban: ponttöltés és $-Q$ tükörtöltés a sík alatt $h$ mélyen.",
+  "steps": [
+   {
+    "id": "c",
+    "prompt": "Mekkora a gömb és a sík közötti kapacitás ($C$)?",
+    "hints": [
+     "A sík potenciálja nulla, így a feszültség maga a gömb potenciálja.",
+     "$C=\\dfrac{Q}{\\varphi_1}=\\dfrac{4\\pi\\varepsilon_0}{\\frac1a-\\frac1{2h}}$",
+     "$\\dfrac{4\\pi\\cdot8{,}854\\cdot10^{-12}}{20-0{,}5}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.71,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{4\\pi\\,\\varepsilon_0}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $C=\\dfrac{1{,}1127\\cdot10^{-10}}{20-0{,}5}\\approx5{,}71\\ \\mathrm{pF}$\n\nA töltés kiesik, a kapacitás csak a geometriától függ."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a fémsík gömbhöz legközelebbi pontjában, előjellel ($\\sigma$)?",
+    "hints": [
+     "Fém felületén $\\sigma=D_n$, a normális a fémből kifelé (felfelé) mutat.",
+     "Ebben a pontban mindkét töltés tere lefelé mutat és $h$ távolságból hat: $\\sigma=-2\\dfrac{Q}{4\\pi h^2}$.",
+     "$-2\\cdot\\dfrac{6\\cdot10^{-9}}{4\\pi\\cdot1^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -955,
+     "unit": "pC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma=-\\dfrac{2Q}{4\\pi h^2}$\n\n**Behelyettesítés:** $Q\\mapsto6\\ \\mathrm{nC}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma=-2\\cdot\\dfrac{6\\cdot10^{-9}}{4\\pi\\cdot1^2}\\approx-955\\ \\mathrm{pC/m^2}$\n\nItt $\\sigma=D_n$: a gömb és a tükörképe a sík pontjában azonos irányú, egyenként $Q/(4\\pi h^2)$ nagyságú eltolást ad. Negatív, mert a pozitív gömb negatív töltést vonz a fémsík felületére."
+   },
+   {
+    "id": "u",
+    "prompt": "Mennyi $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l$ a görbe mentén ($U$)?",
+    "hints": [
+     "Elektrosztatikában a vonalintegrál csak a végpontoktól függ: $\\int_l\\mathbf E\\,\\mathrm d\\mathbf l=\\varphi_1-\\varphi_2$.",
+     "A végpont a gömb középpontjától $h$, a tükörtöltéstől $\\sqrt5\\,h$ távolságra van: $\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1h-\\dfrac1{\\sqrt5\\,h}\\right)$.",
+     "$\\varphi_2\\approx29{,}8\\,\\mathrm{V}$, ezt vonjuk ki $\\varphi_1\\approx1052\\,\\mathrm{V}$-ból."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1022,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1a-\\dfrac1{2h}-\\dfrac1h+\\dfrac1{\\sqrt5\\,h}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto6\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx53{,}93\\cdot(20-0{,}5-1+0{,}447)\\approx1022\\ \\mathrm{V}$\n\nEz $U=\\varphi_1-\\varphi_2$, ahol a végpont potenciálja $\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1h-\\dfrac1{\\sqrt5\\,h}\\right)$, mert a végpont a gömbtől $h$, a tükörképtől $\\sqrt5\\,h$ távolságra van."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a gömbre ($F$)?",
+    "hints": [
+     "A sík töltésének hatását a tükörtöltés helyettesíti.",
+     "Coulomb-törvény $2h$ távolságra: $F=\\dfrac{Q^2}{4\\pi\\varepsilon_0(2h)^2}$.",
+     "$8{,}988\\cdot10^{9}\\cdot\\dfrac{(6\\cdot10^{-9})^2}{(2\\cdot1)^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 80.9,
+     "unit": "nN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0\\,(2h)^2}$\n\n**Behelyettesítés:** $Q\\mapsto6\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto1\\ \\mathrm{m}$\n\n**Számolva:** $F=8{,}988\\cdot10^{9}\\cdot\\dfrac{(6\\cdot10^{-9})^2}{(2\\cdot1)^2}\\approx80{,}9\\ \\mathrm{nN}$\n\nVonzóerő a sík felé."
+   }
+  ],
+  "summary": "A kapacitás nem függ a töltéstől. A töltéssűrűség és a feszültség a töltéssel arányosan kétszeresére nő, az erő négyszeresére.",
+  "jelek": {
+   "\\varphi_1": "gömb potenciálja",
+   "Q": "gömb töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "gömb sugara",
+   "h": "középpont magassága",
+   "C": "kapacitás",
+   "\\sigma": "felületi töltéssűrűség",
+   "U": "feszültség a görbe mentén",
+   "F": "gömbre ható erő"
+  }
+ },
+ {
+  "id": "emt-zh2022a-gomb-sik-feszultseg",
+  "title": "Feszültség alá helyezett fémgömb földelt sík felett",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2022",
+  "origin": "2022 ősz ZH A, 1. feladat",
+  "statement": "Egy igen nagy kiterjedésű, földelt fémsík felett egy $a=5$ cm sugarú fémgömb van levegőben. A gömb középpontja a síktól $h=1{,}2$ m távolságra van. A gömb és a fémsík közé $U=3$ kV egyenfeszültséget kapcsolunk.\n\n- a) Mekkora töltés halmozódik fel a fémgömbön?\n- b) Mekkora a gömb és a fémsík közötti kapacitás?\n\nA továbbiakban a gömb töltése legyen $Q=50$ pC (ez nem a fenti feszültséghez tartozik).\n\n- c) Mekkora a térerősség abban a pontban, amely a fémsíktól és a gömb középpontjától egyaránt $h/2$ távolságra van?\n- d) Mekkora elektrosztatikus erő hat a gömbre?",
+  "start": "Ugyanaz a modell, mint a töltött gömbnél: ponttöltés a középpontban és $-Q$ tükörtöltés. Most a potenciál adott, abból jön a töltés.",
+  "steps": [
+   {
+    "id": "qu",
+    "prompt": "Mekkora töltés halmozódik fel a gömbön ($Q_U$)?",
+    "hints": [
+     "Kissugarú közelítés és tükörtöltés, most a potenciál adott, ebből fejezzük ki a töltést.",
+     "$U=\\dfrac{Q_U}{4\\pi\\varepsilon_0}\\left(\\dfrac1a-\\dfrac1{2h}\\right)\\Rightarrow Q_U=\\dfrac{4\\pi\\varepsilon_0U}{\\frac1a-\\frac1{2h}}$",
+     "$\\dfrac{1{,}1127\\cdot10^{-10}\\cdot3000}{20-0{,}4167}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.0,
+     "unit": "nC",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $Q_U=\\dfrac{4\\pi\\,\\varepsilon_0\\,U}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $U\\mapsto3\\ \\mathrm{kV}$, $a\\mapsto0{,}05\\ \\mathrm{m}$, $h\\mapsto1{,}2\\ \\mathrm{m}$\n\n**Számolva:** $Q_U=\\dfrac{1{,}1127\\cdot10^{-10}\\cdot3000}{20-0{,}4167}\\approx17{,}0\\ \\mathrm{nC}$"
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a gömb és a sík közötti kapacitás ($C$)?",
+    "hints": [
+     "A kapacitás a töltés és a feszültség hányadosa.",
+     "$C=Q_U/U$",
+     "$\\dfrac{17{,}04\\cdot10^{-9}}{3000}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.68,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{Q_U}{U}=\\dfrac{4\\pi\\,\\varepsilon_0}{\\dfrac1a-\\dfrac1{2h}}$\n\n**Behelyettesítés:** $Q_U\\mapsto17{,}04\\ \\mathrm{nC}$, $U\\mapsto3\\ \\mathrm{kV}$\n\n**Számolva:** $C=\\dfrac{17{,}04\\cdot10^{-9}}{3000}\\approx5{,}68\\ \\mathrm{pF}$\n\nKicsit kisebb, mint $h=1$ m esetén, mert a távolabbi tükörtöltés hatása gyengébb."
+   },
+   {
+    "id": "e",
+    "prompt": "Mekkora a térerősség a gömb és a sík közötti felezőpontban, ha $Q=50$ pC ($E$)?",
+    "hints": [
+     "A pont a valódi töltéstől $h/2$, a tükörtöltéstől $3h/2$ távolságra van, és mindkét tér lefelé mutat.",
+     "$E=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{(h/2)^2}+\\dfrac{1}{(3h/2)^2}\\right)$",
+     "$8{,}988\\cdot10^9\\cdot50\\cdot10^{-12}\\left(\\dfrac{1}{0{,}36}+\\dfrac{1}{3{,}24}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.39,
+     "unit": "V/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $E=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac{1}{(h/2)^2}+\\dfrac{1}{(3h/2)^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto50\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto1{,}2\\ \\mathrm{m}$\n\n**Számolva:** $E=0{,}4494\\cdot3{,}086\\approx1{,}39\\ \\mathrm{V/m}$\n\nA pont a gömbtől $h/2$, a tükörképtől $3h/2$ távolságra van, a két tér egy irányba, lefelé mutat."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a gömbre, ha $Q=50$ pC ($F$)?",
+    "hints": [
+     "A tükörtöltés $2h$ távolságból vonzza a gömböt.",
+     "$F=\\dfrac{Q^2}{4\\pi\\varepsilon_0(2h)^2}$",
+     "$8{,}988\\cdot10^9\\cdot\\dfrac{(50\\cdot10^{-12})^2}{2{,}4^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.9,
+     "unit": "pN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0\\,(2h)^2}$\n\n**Behelyettesítés:** $Q\\mapsto50\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto1{,}2\\ \\mathrm{m}$\n\n**Számolva:** $F=8{,}988\\cdot10^9\\cdot\\dfrac{(50\\cdot10^{-12})^2}{2{,}4^2}\\approx3{,}90\\ \\mathrm{pN}$\n\nAz erő a sík felé mutat."
+   }
+  ],
+  "jelek": {
+   "Q_U": "gömb töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "U": "gömb és sík feszültsége",
+   "a": "gömb sugara",
+   "h": "középpont magassága",
+   "C": "kapacitás",
+   "E": "térerősség a felezőpontban",
+   "Q": "gömb töltése",
+   "F": "gömbre ható erő"
+  }
+ },
+ {
+  "id": "emt-potzh2018t-vonaltoltes-sik",
+  "title": "Vonaltöltés földelt fémsík felett",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-vonaltoltes",
+   "emt-feluleti-toltes",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz pótZH, I. feladat",
+  "statement": "Egy nagy kiterjedésű, földelt fémsík felett levegőben $h=12$ cm magasságban igen hosszú, egyenes vonaltöltés van, hosszegységre eső töltése $q=-5$ nAs/m. Az A pont a síkon van, a vonaltöltés talppontjától $h$ távolságra. A B pont a vonaltöltéssel egy magasságban van, attól $h$ távolságra (A fölött).\n\n- a) Vegyen fel helyettesítő töltéselrendezést, amelynek tere a sík feletti térrészben megegyezik az eredetivel!\n- b) Mekkora és milyen irányú erő hat a vonaltöltés $l=2$ m hosszú szakaszára?\n- c) Mekkora a felületi töltéssűrűség az A pontban?\n- d) Mekkora a B pont potenciálja, ha a fémsík potenciálja nulla?",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Mi helyettesíti a földelt fémsíkot?",
+    "hints": [
+     "Milyen alakú a töltés, és milyen alakú lesz a tükörképe?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-q$ vonaltöltés a sík alatt $h$ mélyen",
+       "correct": true,
+       "why": "A sík minden pontja egyforma távol van a két vonaltöltéstől, ezért ott a logaritmikus tagok kioltják egymást."
+      },
+      {
+       "text": "$-Q$ ponttöltés a sík alatt $h$ mélyen",
+       "why": "Ponttöltés tükörképe lenne, itt végtelen hosszú vonaltöltés van."
+      },
+      {
+       "text": "Két $-q$ és egy $+q$ vonaltöltés",
+       "why": "Ez két merőleges földelt sík alkotta sarokban kell."
+      }
+     ]
+    },
+    "explain": "A sík alatt $h$ mélyen elhelyezett $-q$ vonaltöltés a sík minden pontjában nulla potenciált ad a valódi töltéssel együtt."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat az $l=2$ m hosszú szakaszra ($F$)?",
+    "hints": [
+     "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 r}$ erő hat, itt $r=2h$.",
+     "$F=\\dfrac{q^2\\,l}{2\\pi\\varepsilon_0\\cdot2h}$",
+     "$\\dfrac{(5\\cdot10^{-9})^2\\cdot2}{5{,}563\\cdot10^{-11}\\cdot0{,}24}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.74,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\dfrac{q^2\\,l}{2\\pi\\,\\varepsilon_0\\cdot2h}$\n\n**Behelyettesítés:** $q\\mapsto-5\\cdot10^{-9}\\ \\mathrm{As/m}$, $l\\mapsto2\\ \\mathrm{m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto0{,}12\\ \\mathrm{m}$\n\n**Számolva:** $F=\\dfrac{(5\\cdot10^{-9})^2\\cdot2}{5{,}563\\cdot10^{-11}\\cdot0{,}24}\\approx3{,}74\\ \\mathrm{\\mu N}$\n\nFüggőlegesen lefelé, a sík felé mutat (vonzás)."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség az A pontban, előjellel ($\\sigma_A$)?",
+    "hints": [
+     "A sík felületén $\\sigma=D_y$, ahol $y$ felfelé mutat. Az A pont mindkét vonaltöltéstől $\\sqrt2\\,h$ távolságra van.",
+     "Mindkét tér függőleges komponense a teljes tér $1/\\sqrt2$-szerese, összegük: $\\sigma_A=-\\dfrac{q}{2\\pi h}$.",
+     "$\\dfrac{5\\cdot10^{-9}}{2\\pi\\cdot0{,}12}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.63,
+     "unit": "nAs/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_A=-\\dfrac{q}{2\\pi h}$\n\n**Behelyettesítés:** $q\\mapsto-5\\ \\mathrm{nAs/m}$, $h\\mapsto0{,}12\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_A=\\dfrac{5}{2\\pi\\cdot0{,}12}\\approx+6{,}63\\ \\mathrm{nAs/m^2}$\n\nA vonaltöltés és a tükörképe egyenként $\\dfrac{q}{2\\pi\\sqrt2\\,h}$ eltolást ad, ennek normális komponense $1/\\sqrt2$ része, a kettő összeadódik: $\\sigma_A=-2\\cdot\\dfrac{q}{2\\pi\\sqrt2\\,h}\\cdot\\dfrac1{\\sqrt2}$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -6.63,
+       "unit": "nAs/m²",
+       "tol": 0.02
+      },
+      "msg": "Előjelhiba: a negatív vonaltöltés pozitív töltést gyűjt a fémfelületre. A megoldókulcs ezért pontot von le."
+     }
+    ]
+   },
+   {
+    "id": "phib",
+    "prompt": "Mekkora a B pont potenciálja ($\\varphi_B$)?",
+    "hints": [
+     "A B pont a valódi töltéstől $h$, a tükörtöltéstől $\\sqrt5\\,h$ távolságra van.",
+     "Vonaltöltés potenciálja $\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{r_0}{r}$, az $r_0$ kiesik: $\\varphi_B=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\sqrt5$.",
+     "$-89{,}88\\,\\mathrm{V}\\cdot\\ln\\sqrt5$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -72.3,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_B=\\dfrac{q}{2\\pi\\,\\varepsilon_0}\\ln\\sqrt5$\n\n**Behelyettesítés:** $q\\mapsto-5\\cdot10^{-9}\\ \\mathrm{As/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $\\varphi_B=-89{,}88\\cdot0{,}8047\\approx-72{,}3\\ \\mathrm{V}$\n\nA B pont a vonaltöltéstől $h$, a tükörképtől $\\sqrt5\\,h$ távolságra van: $\\varphi_B=\\dfrac{q}{2\\pi\\varepsilon_0}\\left(\\ln\\dfrac{r_0}{h}-\\ln\\dfrac{r_0}{\\sqrt5\\,h}\\right)$."
+   }
+  ],
+  "summary": "A kulcs $-72{,}4$ V értéke az $\\frac1{2\\pi\\varepsilon_0}\\approx18\\cdot10^9$ kerekítésből jön. Előjelhibáért pont jár le: a negatív vonaltöltés alatt a fémen pozitív a töltéssűrűség.",
+  "jelek": {
+   "F": "szakaszra ható erő",
+   "q": "vonaltöltés sűrűsége",
+   "l": "szakasz hossza",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "h": "vonaltöltés magassága",
+   "\\sigma_A": "töltéssűrűség az A pontban",
+   "\\varphi_B": "B pont potenciálja"
+  }
+ },
+ {
+  "id": "emt-potzh2018o-a-gyuru",
+  "title": "Körgyűrű alakú vonaltöltés tere, R = 25 cm, q = 8 nC/m",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-ponttoltes"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH A, I. feladat",
+  "statement": "A hengerkoordináta-rendszer $z=0$ síkjában origó középpontú, $R=25$ cm sugarú körgyűrű alakú vonaltöltés van, állandó töltéssűrűsége $q=8$ nC/m. A közeg levegő, a potenciál a végtelenben nulla.\n\n- a) Mekkora a potenciál és a térerősség nagysága az origóban?\n- b) Mekkora a térerősség vektora a tengely $z=0{,}4$ m pontjában?\n- c) Becsülje meg a potenciált és a térerősség nagyságát az $r=10$ m, $\\varphi=\\pi/6$, $z=8$ m pontban!\n- d) (IMSc) A $z$ tengely mely pontjában maximális a térerősség, és mekkora ott?",
+  "steps": [
+   {
+    "id": "phi0",
+    "prompt": "Mekkora a potenciál az origóban ($\\varphi_0$)?",
+    "hints": [
+     "A gyűrű minden darabja $R$ távolságra van az origótól.",
+     "$\\varphi(0)=\\displaystyle\\int_0^{2\\pi}\\frac{qR\\,\\mathrm d\\varphi'}{4\\pi\\varepsilon_0R}=\\frac{q}{2\\varepsilon_0}$",
+     "$\\dfrac{8\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 452,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_0=\\dfrac{q}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $\\varphi_0=\\dfrac{8\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}\\approx452\\ \\mathrm{V}$\n\nA sugár kiesik. A térerősség az origóban nulla, mert az átellenes darabok tere kioltja egymást."
+   },
+   {
+    "id": "ezkeplet",
+    "prompt": "Melyik képlet adja a térerősséget a gyűrű tengelyén?",
+    "hints": [
+     "A sugárirányú összetevők páronként kiesnek, csak a $z$ irányú marad."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$",
+       "correct": true,
+       "why": "Minden darab $\\sqrt{R^2+z^2}$ távolságban van, és terének $z$ komponense $\\cos\\alpha=z/\\sqrt{R^2+z^2}$-szerese a teljes nagyságnak."
+      },
+      {
+       "text": "$E=\\dfrac{q}{2\\pi\\varepsilon_0 r}$",
+       "why": "Ez egyenes, végtelen hosszú vonaltöltés tere."
+      },
+      {
+       "text": "$E=\\dfrac{Q}{4\\pi\\varepsilon_0 z^2}$",
+       "why": "Ez ponttöltés tere, a gyűrűre csak nagy távolságban jó közelítés."
+      }
+     ]
+    },
+    "explain": "A sugárirányú összetevők kiesnek, a $z$ komponens integrálja $E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$."
+   },
+   {
+    "id": "ez",
+    "prompt": "Mekkora az $E_z$ térerősség a tengely $z=0{,}4$ m pontjában (előjellel)?",
+    "hints": [
+     "Szimmetria miatt a tengelyen csak $z$ irányú komponens marad.",
+     "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$",
+     "$112{,}9\\cdot3{,}811$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 431,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_z=\\dfrac{q\\,R}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$, $z\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $E_z=112{,}9\\cdot3{,}811\\approx431\\ \\mathrm{V/m}$\n\nTehát a tengely mentén a gyűrűtől elfelé mutat."
+   },
+   {
+    "id": "phif",
+    "prompt": "Becsülje meg a potenciált az $r=10$ m, $z=8$ m pontban ($\\varphi$)! Messziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx12{,}57\\ \\mathrm{nC}$.",
+    "hints": [
+     "A pont távolsága sokszorosa a gyűrű sugarának, innen a gyűrű pontszerű töltésnek látszik.",
+     "$Q=2\\pi Rq$, és $\\varphi\\approx\\dfrac{Q}{4\\pi\\varepsilon_0\\sqrt{r^2+z^2}}$",
+     "$Q\\approx12{,}57\\,\\mathrm{nC}$, a távolság $12{,}81\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.82,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\sqrt{r^2+z^2}}$\n\n**Behelyettesítés:** $Q\\mapsto12{,}57\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=\\dfrac{8{,}988\\cdot10^9\\cdot12{,}57\\cdot10^{-9}}{12{,}81}\\approx8{,}82\\ \\mathrm{V}$\n\nMessziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx12{,}57$ nC."
+   },
+   {
+    "id": "ef",
+    "prompt": "Mekkora ugyanott a térerősség nagysága ($E$)?",
+    "hints": [
+     "Ugyanaz a pontszerű közelítés.",
+     "$E\\approx\\dfrac{|Q|}{4\\pi\\varepsilon_0(r^2+z^2)}$",
+     "$\\dfrac{8{,}988\\cdot10^9\\cdot12{,}57\\cdot10^{-9}}{12{,}81^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.689,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E=\\dfrac{|Q|}{4\\pi\\,\\varepsilon_0\\,(r^2+z^2)}$\n\n**Behelyettesítés:** $Q\\mapsto12{,}57\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $E\\approx\\dfrac{8{,}988\\cdot10^9\\cdot12{,}57\\cdot10^{-9}}{164}\\approx0{,}689\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "emax",
+    "prompt": "(IMSc) Mekkora a tengelyi térerősség legnagyobb értéke ($E_{\\max}$)?",
+    "hints": [
+     "Az $E_z(z)$ függvény deriváltjának zérushelyét keressük.",
+     "A maximum $z=\\pm R/\\sqrt2$ helyen van, ott $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 696,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$\n\n**Számolva:** $E_{\\max}\\approx696\\ \\mathrm{V/m}$\n\nA hely a deriválásból jön: $\\dfrac{\\mathrm d}{\\mathrm dz}\\dfrac{z}{(R^2+z^2)^{3/2}}=0$, ebből $z=\\pm\\dfrac{R}{\\sqrt2}\\approx\\pm17{,}7$ cm."
+   }
+  ],
+  "summary": "A potenciál az origóban nem függ a sugártól, csak a vonalmenti töltéssűrűségtől. Messziről a gyűrű ponttöltésnek látszik, a távoli pontban a pontszerű közelítés négy jegyig pontos.",
+  "jelek": {
+   "\\varphi_0": "potenciál az origóban",
+   "q": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "E_z": "tengelyirányú térerősség",
+   "R": "gyűrű sugara",
+   "z": "tengelyi koordináta",
+   "\\varphi": "potenciál a távoli pontban",
+   "Q": "gyűrű teljes töltése",
+   "r": "radiális távolság",
+   "E": "térerősség a távoli pontban",
+   "E_{\\max}": "legnagyobb tengelyi térerősség"
+  }
+ },
+ {
+  "id": "emt-potzh2018o-b-gyuru",
+  "title": "Körgyűrű alakú vonaltöltés tere, R = 25 cm, q = −6 nC/m",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-ponttoltes"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz pótZH B, I. feladat",
+  "statement": "A hengerkoordináta-rendszer $z=0$ síkjában origó középpontú, $R=25$ cm sugarú körgyűrű alakú vonaltöltés van, állandó töltéssűrűsége $q=-6$ nC/m. A közeg levegő, a potenciál a végtelenben nulla.\n\n- a) Mekkora a potenciál és a térerősség nagysága az origóban?\n- b) Mekkora a térerősség vektora a tengely $z=0{,}4$ m pontjában?\n- c) Becsülje meg a potenciált és a térerősség nagyságát az $r=10$ m, $\\varphi=\\pi/6$, $z=8$ m pontban!\n- d) (IMSc) A $z$ tengely mely pontjában maximális a térerősség, és mekkora ott?",
+  "steps": [
+   {
+    "id": "phi0",
+    "prompt": "Mekkora a potenciál az origóban ($\\varphi_0$)?",
+    "hints": [
+     "A gyűrű minden darabja $R$ távolságra van az origótól.",
+     "$\\varphi(0)=\\displaystyle\\int_0^{2\\pi}\\frac{qR\\,\\mathrm d\\varphi'}{4\\pi\\varepsilon_0R}=\\frac{q}{2\\varepsilon_0}$",
+     "$\\dfrac{-6\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -339,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_0=\\dfrac{q}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $q\\mapsto-6\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $\\varphi_0=\\dfrac{-6\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}\\approx-339\\ \\mathrm{V}$\n\nA sugár kiesik. A térerősség az origóban nulla, mert az átellenes darabok tere kioltja egymást."
+   },
+   {
+    "id": "ez",
+    "prompt": "Mekkora az $E_z$ térerősség a tengely $z=0{,}4$ m pontjában (előjellel)?",
+    "hints": [
+     "Szimmetria miatt a tengelyen csak $z$ irányú komponens marad.",
+     "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$",
+     "$-84{,}71\\cdot3{,}811$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -323,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_z=\\dfrac{q\\,R}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto-6\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$, $z\\mapsto0{,}4\\ \\mathrm{m}$\n\n**Számolva:** $E_z=-84{,}71\\cdot3{,}811\\approx-323\\ \\mathrm{V/m}$\n\nA negatív töltés miatt a tér a gyűrű felé mutat."
+   },
+   {
+    "id": "phif",
+    "prompt": "Becsülje meg a potenciált az $r=10$ m, $z=8$ m pontban ($\\varphi$)! Messziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx-9{,}425\\ \\mathrm{nC}$.",
+    "hints": [
+     "A pont távolsága sokszorosa a gyűrű sugarának, innen a gyűrű pontszerű töltésnek látszik.",
+     "$Q=2\\pi Rq$, és $\\varphi\\approx\\dfrac{Q}{4\\pi\\varepsilon_0\\sqrt{r^2+z^2}}$",
+     "$Q\\approx-9{,}425\\,\\mathrm{nC}$, a távolság $12{,}81\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -6.61,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\sqrt{r^2+z^2}}$\n\n**Behelyettesítés:** $Q\\mapsto-9{,}425\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=\\dfrac{8{,}988\\cdot10^9\\cdot-9{,}425\\cdot10^{-9}}{12{,}81}\\approx-6{,}61\\ \\mathrm{V}$\n\nMessziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx-9{,}425$ nC."
+   },
+   {
+    "id": "ef",
+    "prompt": "Mekkora ugyanott a térerősség nagysága ($E$)?",
+    "hints": [
+     "Ugyanaz a pontszerű közelítés.",
+     "$E\\approx\\dfrac{|Q|}{4\\pi\\varepsilon_0(r^2+z^2)}$",
+     "$\\dfrac{8{,}988\\cdot10^9\\cdot-9{,}425\\cdot10^{-9}}{12{,}81^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.517,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E=\\dfrac{|Q|}{4\\pi\\,\\varepsilon_0\\,(r^2+z^2)}$\n\n**Behelyettesítés:** $Q\\mapsto-9{,}425\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto8\\ \\mathrm{m}$\n\n**Számolva:** $E\\approx\\dfrac{8{,}988\\cdot10^9\\cdot9{,}425\\cdot10^{-9}}{164}\\approx0{,}517\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "emax",
+    "prompt": "(IMSc) Mekkora a tengelyi térerősség legnagyobb értéke ($E_{\\max}$)?",
+    "hints": [
+     "Az $E_z(z)$ függvény deriváltjának zérushelyét keressük.",
+     "A maximum $z=\\pm R/\\sqrt2$ helyen van, ott $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 522,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$\n\n**Behelyettesítés:** $q\\mapsto-6\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}25\\ \\mathrm{m}$\n\n**Számolva:** $E_{\\max}\\approx522\\ \\mathrm{V/m}$\n\nA hely a deriválásból jön: $\\dfrac{\\mathrm d}{\\mathrm dz}\\dfrac{z}{(R^2+z^2)^{3/2}}=0$, ebből $z=\\pm\\dfrac{R}{\\sqrt2}\\approx\\pm17{,}7$ cm."
+   }
+  ],
+  "summary": "A negatív töltés miatt a tengelyi térerősség a gyűrű felé mutat, a potenciál negatív.",
+  "jelek": {
+   "\\varphi_0": "potenciál az origóban",
+   "q": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "E_z": "tengelyirányú térerősség",
+   "R": "gyűrű sugara",
+   "z": "tengelyi koordináta",
+   "\\varphi": "potenciál a távoli pontban",
+   "Q": "gyűrű teljes töltése",
+   "r": "radiális távolság",
+   "E": "térerősség a távoli pontban",
+   "E_{\\max}": "legnagyobb tengelyi térerősség"
+  }
+ },
+ {
+  "id": "emt-potzh2022a-gyuru",
+  "title": "Körgyűrű alakú vonaltöltés tere, R = 20 cm, q = 8 nC/m",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-ponttoltes"
+  ],
+  "ev": "2022",
+  "origin": "2022 ősz pótZH A, I. feladat",
+  "statement": "A hengerkoordináta-rendszer $z=0$ síkjában origó középpontú, $R=20$ cm sugarú körgyűrű alakú vonaltöltés van, állandó töltéssűrűsége $q=8$ nC/m. A közeg levegő, a potenciál a végtelenben nulla.\n\n- a) Mekkora a potenciál és a térerősség nagysága az origóban?\n- b) Mekkora a térerősség vektora a tengely $z=0{,}5$ m pontjában?\n- c) Becsülje meg a potenciált és a térerősség nagyságát az $r=10$ m, $\\varphi=\\pi/6$, $z=10$ m pontban!\n- d) (IMSc) A $z$ tengely mely pontjában maximális a térerősség, és mekkora ott?",
+  "steps": [
+   {
+    "id": "phi0",
+    "prompt": "Mekkora a potenciál az origóban ($\\varphi_0$)?",
+    "hints": [
+     "A gyűrű minden darabja $R$ távolságra van az origótól.",
+     "$\\varphi(0)=\\displaystyle\\int_0^{2\\pi}\\frac{qR\\,\\mathrm d\\varphi'}{4\\pi\\varepsilon_0R}=\\frac{q}{2\\varepsilon_0}$",
+     "$\\dfrac{8\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 452,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_0=\\dfrac{q}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $\\varphi_0=\\dfrac{8\\cdot10^{-9}}{2\\cdot8{,}854\\cdot10^{-12}}\\approx452\\ \\mathrm{V}$\n\nA sugár kiesik. A térerősség az origóban nulla, mert az átellenes darabok tere kioltja egymást."
+   },
+   {
+    "id": "ez",
+    "prompt": "Mekkora az $E_z$ térerősség a tengely $z=0{,}5$ m pontjában (előjellel)?",
+    "hints": [
+     "Szimmetria miatt a tengelyen csak $z$ irányú komponens marad.",
+     "$E_z=\\dfrac{qR}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$",
+     "$90{,}35\\cdot3{,}202$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 289,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_z=\\dfrac{q\\,R}{2\\varepsilon_0}\\cdot\\dfrac{z}{(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}2\\ \\mathrm{m}$, $z\\mapsto0{,}5\\ \\mathrm{m}$\n\n**Számolva:** $E_z=90{,}35\\cdot3{,}202\\approx289\\ \\mathrm{V/m}$\n\nTehát a tengely mentén a gyűrűtől elfelé mutat."
+   },
+   {
+    "id": "phif",
+    "prompt": "Becsülje meg a potenciált az $r=10$ m, $z=10$ m pontban ($\\varphi$)!",
+    "hints": [
+     "A pont távolsága sokszorosa a gyűrű sugarának, innen a gyűrű pontszerű töltésnek látszik.",
+     "$Q=2\\pi Rq$, és $\\varphi\\approx\\dfrac{Q}{4\\pi\\varepsilon_0\\sqrt{r^2+z^2}}$",
+     "$Q\\approx10{,}05\\,\\mathrm{nC}$, a távolság $14{,}14\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.39,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\sqrt{r^2+z^2}}$\n\n**Behelyettesítés:** $Q\\mapsto10{,}05\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto10\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=\\dfrac{8{,}988\\cdot10^9\\cdot10{,}05\\cdot10^{-9}}{14{,}14}\\approx6{,}39\\ \\mathrm{V}$\n\nMessziről a gyűrű ponttöltésnek látszik, teljes töltése $Q=2\\pi Rq\\approx10{,}05$ nC."
+   },
+   {
+    "id": "ef",
+    "prompt": "Mekkora ugyanott a térerősség nagysága ($E$)?",
+    "hints": [
+     "Ugyanaz a pontszerű közelítés.",
+     "$E\\approx\\dfrac{|Q|}{4\\pi\\varepsilon_0(r^2+z^2)}$",
+     "$\\dfrac{8{,}988\\cdot10^9\\cdot10{,}05\\cdot10^{-9}}{14{,}14^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.452,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E=\\dfrac{|Q|}{4\\pi\\,\\varepsilon_0\\,(r^2+z^2)}$\n\n**Behelyettesítés:** $Q\\mapsto10{,}05\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto10\\ \\mathrm{m}$, $z\\mapsto10\\ \\mathrm{m}$\n\n**Számolva:** $E\\approx\\dfrac{8{,}988\\cdot10^9\\cdot10{,}05\\cdot10^{-9}}{200}\\approx0{,}452\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "emax",
+    "prompt": "(IMSc) Mekkora a tengelyi térerősség legnagyobb értéke ($E_{\\max}$)?",
+    "hints": [
+     "Az $E_z(z)$ függvény deriváltjának zérushelyét keressük.",
+     "A maximum $z=\\pm R/\\sqrt2$ helyen van, ott $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 869,
+     "unit": "V/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{|q|}{3\\sqrt3\\,\\varepsilon_0R}$\n\n**Behelyettesítés:** $q\\mapsto8\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $E_{\\max}\\approx869\\ \\mathrm{V/m}$\n\nA hely a deriválásból jön: $\\dfrac{\\mathrm d}{\\mathrm dz}\\dfrac{z}{(R^2+z^2)^{3/2}}=0$, ebből $z=\\pm\\dfrac{R}{\\sqrt2}\\approx\\pm14{,}1$ cm."
+   }
+  ],
+  "summary": "Az origó potenciálja ugyanannyi, mint $R=25$ cm esetén, mert csak a vonalmenti töltéssűrűségtől függ.",
+  "jelek": {
+   "\\varphi_0": "potenciál az origóban",
+   "q": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "E_z": "tengelyirányú térerősség",
+   "R": "gyűrű sugara",
+   "z": "tengelyi koordináta",
+   "\\varphi": "potenciál a távoli pontban",
+   "Q": "gyűrű teljes töltése",
+   "r": "radiális távolság",
+   "E": "térerősség a távoli pontban",
+   "E_{\\max}": "legnagyobb tengelyi térerősség"
+  }
+ },
+ {
+  "id": "emt-zh2018t-sarok-ponttoltes",
+  "title": "Ponttöltés földelt derékszögű sarokban, Q = 2 µAs",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-feluleti-toltes",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz ZH A és B, I. feladat",
+  "statement": "Két merőlegesen metsződő, végtelen kiterjedésű földelt fémsík által határolt, levegővel kitöltött térnegyedben $Q=2$ µAs pontszerű töltés van, mindkét síktól $a=80$ cm távolságra.\n\n- a) Vegyen fel helyettesítő töltéselrendezést, amelynek tere a térnegyedben megegyezik az eredetivel!\n- b) Mekkora és milyen irányú erő hat a $Q$ töltésre?\n- c) Mekkora a felületi töltéssűrűség a vízszintes fémsíkon a töltéshez legközelebbi A pontban?\n- d) Mekkora a potenciál a két fémsíktól egyaránt $a/2$ távolságra lévő B pontban?",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen helyettesítő töltéselrendezés adja a teret a sarokban?",
+    "hints": [
+     "Tükrözze a töltést mindkét síkra, majd nézze meg, mi hiányzik még.",
+     "Az egyik tükörképet a másik síkra is tükrözni kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Három tükörtöltés: mindkét síkra tükrözött $-Q$, és a sarokponthoz képest átellenben $+Q$",
+       "correct": true,
+       "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
+      },
+      {
+       "text": "Csak a két síkra tükrözött $-Q$",
+       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+      },
+      {
+       "text": "Egyetlen $-Q$ tükörkép a vízszintes sík alatt",
+       "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
+      }
+     ]
+    },
+    "explain": "A valódi $Q$ töltést mindkét síkra tükrözzük $-Q$ előjellel, majd az egyik tükörképet a másik síkra is tükrözzük, így a sarokponthoz képest átellenben $+Q$ adódik. A négy töltés egy téglalap (szimmetrikus esetben négyzet) csúcsain ül, és mindkét síkon $\\varphi=0$."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora a $Q$ töltésre ható erő nagysága ($F$)?",
+    "hints": [
+     "A $Q$-ra a három tükörtöltés hat: két $-Q$ $2a$ távolságból vonz, a $+Q$ $2\\sqrt2\\,a$ távolságból taszít.",
+     "Szimmetria miatt $F_x=F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left[-\\dfrac{1}{(2a)^2}+\\dfrac{1}{\\sqrt2}\\cdot\\dfrac{1}{(2\\sqrt2\\,a)^2}\\right]$, és $F=\\sqrt2\\,|F_x|$.",
+     "$F_x=0{,}03595\\cdot(-0{,}2525)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 12.8,
+     "unit": "mN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt2\\,\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac{1}{(2a)^2}-\\dfrac{1}{\\sqrt2\\,(2\\sqrt2\\,a)^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $F=\\sqrt2\\cdot0{,}03595\\cdot0{,}2525\\approx12{,}8\\ \\mathrm{mN}$\n\nA két szomszédos negatív tükörkép $2a$ távolságból vonz, az átlós pozitív tükörkép $2\\sqrt2\\,a$ távolságból taszít. Egy komponens $F_x=F_y$, az eredő ennek $\\sqrt2$-szerese, az átló mentén a sarok felé mutat."
+   },
+   {
+    "id": "irany",
+    "prompt": "Merre mutat a $Q$ töltésre ható erő?",
+    "hints": [
+     "Szimmetria miatt $F_x=F_y$. Mi az előjelük?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az átló mentén a sarok (a két sík metszésvonala) felé",
+       "correct": true,
+       "why": "A két vonzó $-Q$ erő egyforma, az átellenes $+Q$ taszítása gyengébb, az eredő a sarok felé mutat."
+      },
+      {
+       "text": "Függőlegesen lefelé, a vízszintes sík felé",
+       "why": "Ez egyetlen vízszintes földelt sík esetén lenne így."
+      },
+      {
+       "text": "Az átló mentén a saroktól elfelé",
+       "why": "Ez taszítás lenne, de a fémen indukált töltés ellentétes előjelű, tehát vonz."
+      }
+     ]
+    },
+    "explain": "Szimmetria miatt $F_x=F_y<0$, az erő az átló mentén a sarok felé mutat. A pozitív töltés a fémfelületeken negatív töltést indukál, és az vonzza."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a vízszintes sík A pontjában, közvetlenül a töltés alatt, előjellel ($\\sigma_A$)?",
+    "hints": [
+     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a bal oldali kettő $\\sqrt5\\,a$ távolságra.",
+     "$\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+2\\cdot\\dfrac{1}{5a^2}\\cdot\\dfrac{1}{\\sqrt5}\\right)$",
+     "$2{,}487\\cdot10^{-7}\\cdot(-2+0{,}1789)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.453,
+     "unit": "µAs/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+\\dfrac{2}{5\\sqrt5\\,a^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto2\\ \\mathrm{\\mu As}$, $a\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_A=0{,}1592\\cdot(-3{,}125+0{,}2795)\\approx-0{,}453\\ \\mathrm{\\mu As/m^2}$\n\nAz $\\varepsilon_0$ kiesik, mert $D=\\varepsilon_0E$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.453,
+       "unit": "µAs/m²",
+       "tol": 0.02
+      },
+      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze. A megoldókulcs ezért pontot von le."
+     }
+    ]
+   },
+   {
+    "id": "phib",
+    "prompt": "Mekkora a potenciál a két síktól egyaránt $a/2$ távolságra lévő B pontban ($\\varphi_B$)?",
+    "hints": [
+     "B távolságai: a valódi töltéstől $a/\\sqrt2$, az átellenes $+Q$-tól $3a/\\sqrt2$, a két $-Q$-tól $a\\sqrt{10}/2$.",
+     "$\\varphi_B=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{\\sqrt2}{a}+\\dfrac{\\sqrt2}{3a}-2\\cdot\\dfrac{2}{\\sqrt{10}\\,a}\\right)$",
+     "$\\dfrac{Q}{4\\pi\\varepsilon_0 a}=2{,}247\\cdot10^{4}\\,\\mathrm{V}$, a zárójel $\\sqrt2+\\dfrac{\\sqrt2}{3}-\\dfrac{4}{\\sqrt{10}}\\approx0{,}6207$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 13.9,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_B=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,a}\\left(\\sqrt2+\\dfrac{\\sqrt2}{3}-\\dfrac{4}{\\sqrt{10}}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}8\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_B=2{,}247\\cdot10^{4}\\cdot0{,}6207\\approx13{,}9\\ \\mathrm{kV}$"
+   }
+  ],
+  "summary": "A sarokba tett töltésnél három tükörtöltés kell, nem kettő. A $\\sigma_A$ negatív, előjelhibáért a kulcs pontot von le.",
+  "jelek": {
+   "F": "töltésre ható erő",
+   "Q": "ponttöltés",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a síkoktól",
+   "\\sigma_A": "töltéssűrűség az A pontban",
+   "\\varphi_B": "B pont potenciálja"
+  }
+ },
+ {
+  "id": "emt-zh2022-potpot-sarok-ponttoltes",
+  "title": "Ponttöltés földelt derékszögű sarokban, Q = 3 µAs",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-feluleti-toltes",
+   "emt-potencial"
+  ],
+  "ev": "2022",
+  "origin": "2022 ősz pót pótZH, I. feladat",
+  "statement": "Két merőlegesen metsződő, végtelen kiterjedésű földelt fémsík által határolt, levegővel kitöltött térnegyedben $Q=3$ µAs pontszerű töltés van, mindkét síktól $a=70$ cm távolságra.\n\n- a) Vegyen fel helyettesítő töltéselrendezést, amelynek tere a térnegyedben megegyezik az eredetivel!\n- b) Mekkora és milyen irányú erő hat a $Q$ töltésre?\n- c) Mekkora a felületi töltéssűrűség a vízszintes fémsíkon a töltéshez legközelebbi A pontban?\n- d) Mekkora a potenciál a két fémsíktól egyaránt $a/2$ távolságra lévő B pontban?",
+  "start": "Ugyanaz a helyettesítő elrendezés: négy töltés egy $2a$ oldalú négyzet csúcsain.",
+  "steps": [
+   {
+    "id": "f",
+    "prompt": "Mekkora a $Q$ töltésre ható erő nagysága ($F$)?",
+    "hints": [
+     "A $Q$-ra a három tükörtöltés hat: két $-Q$ $2a$ távolságból vonz, a $+Q$ $2\\sqrt2\\,a$ távolságból taszít.",
+     "Szimmetria miatt $F_x=F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left[-\\dfrac{1}{(2a)^2}+\\dfrac{1}{\\sqrt2}\\cdot\\dfrac{1}{(2\\sqrt2\\,a)^2}\\right]$, és $F=\\sqrt2\\,|F_x|$.",
+     "$F_x=0{,}08089\\cdot(-0{,}3298)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 37.7,
+     "unit": "mN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt2\\,\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac{1}{(2a)^2}-\\dfrac{1}{\\sqrt2\\,(2\\sqrt2\\,a)^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto3\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}7\\ \\mathrm{m}$\n\n**Számolva:** $F=\\sqrt2\\cdot0{,}08089\\cdot0{,}3298\\approx37{,}7\\ \\mathrm{mN}$\n\nA két szomszédos negatív tükörkép $2a$ távolságból vonz, az átlós pozitív tükörkép $2\\sqrt2\\,a$ távolságból taszít. Egy komponens $F_x=F_y$, az eredő ennek $\\sqrt2$-szerese, az átló mentén a sarok felé mutat."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a vízszintes sík A pontjában, közvetlenül a töltés alatt, előjellel ($\\sigma_A$)?",
+    "hints": [
+     "$\\sigma=D_y$, a normális felfelé mutat. A $Q$ és az alatta lévő $-Q$ $a$ távolságra van, a bal oldali kettő $\\sqrt5\\,a$ távolságra.",
+     "$\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+2\\cdot\\dfrac{1}{5a^2}\\cdot\\dfrac{1}{\\sqrt5}\\right)$",
+     "$4{,}872\\cdot10^{-7}\\cdot(-2+0{,}1789)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.887,
+     "unit": "µAs/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_A=\\dfrac{Q}{4\\pi}\\left(-\\dfrac{2}{a^2}+\\dfrac{2}{5\\sqrt5\\,a^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto3\\ \\mathrm{\\mu As}$, $a\\mapsto0{,}7\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_A=0{,}2387\\cdot(-4{,}082+0{,}3651)\\approx-0{,}887\\ \\mathrm{\\mu As/m^2}$\n\nAz $\\varepsilon_0$ kiesik, mert $D=\\varepsilon_0E$.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.887,
+       "unit": "µAs/m²",
+       "tol": 0.02
+      },
+      "msg": "Előjelhiba: a pozitív töltés alatt a fémen negatív töltés gyűlik össze. A megoldókulcs ezért pontot von le."
+     }
+    ]
+   },
+   {
+    "id": "phib",
+    "prompt": "Mekkora a potenciál a két síktól egyaránt $a/2$ távolságra lévő B pontban ($\\varphi_B$)?",
+    "hints": [
+     "B távolságai: a valódi töltéstől $a/\\sqrt2$, az átellenes $+Q$-tól $3a/\\sqrt2$, a két $-Q$-tól $a\\sqrt{10}/2$.",
+     "$\\varphi_B=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac{\\sqrt2}{a}+\\dfrac{\\sqrt2}{3a}-2\\cdot\\dfrac{2}{\\sqrt{10}\\,a}\\right)$",
+     "$\\dfrac{Q}{4\\pi\\varepsilon_0 a}=3{,}852\\cdot10^{4}\\,\\mathrm{V}$, a zárójel $\\sqrt2+\\dfrac{\\sqrt2}{3}-\\dfrac{4}{\\sqrt{10}}\\approx0{,}6207$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 23.9,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_B=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,a}\\left(\\sqrt2+\\dfrac{\\sqrt2}{3}-\\dfrac{4}{\\sqrt{10}}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto3\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}7\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_B=3{,}852\\cdot10^{4}\\cdot0{,}6207\\approx23{,}9\\ \\mathrm{kV}$"
+   }
+  ],
+  "jelek": {
+   "F": "töltésre ható erő",
+   "Q": "ponttöltés",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a síkoktól",
+   "\\sigma_A": "töltéssűrűség az A pontban",
+   "\\varphi_B": "B pont potenciálja"
+  }
+ },
+ {
+  "id": "emt-zh2021a-sarok-gomb",
+  "title": "Töltött fémgömb földelt sarokban, Q = 10 nC",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-feluleti-toltes",
+   "emt-potencial"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz ZH A, 1. feladat",
+  "statement": "Két merőlegesen metsződő földelt fémsík alkotta sarokban $R=5$ cm sugarú, $Q=10$ nC töltésű fémgömb van. A gömb középpontja a vízszintes síktól $a=1$ m, a függőleges síktól $b=1{,}5$ m távolságra van. A közeg levegő. A P pont a függőleges síkon van, a gömb középpontjával egy magasságban.\n\n- a) Vegyen fel ekvivalens töltéselrendezést!\n- b) Mekkora és milyen irányú erő hat a gömbre?\n- c) Mekkora a gömb potenciálja?\n- d) Mekkora a felületi töltéssűrűség a P pontban?",
+  "start": "A gömb sugara a távolságok huszad része, ezért ponttöltésnek vehető. A tükörtöltések egy $2b$ széles, $2a$ magas téglalap csúcsain ülnek.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen helyettesítő töltéselrendezés adja a teret a sarokban?",
+    "hints": [
+     "Tükrözze a töltést mindkét síkra, majd nézze meg, mi hiányzik még.",
+     "Az egyik tükörképet a másik síkra is tükrözni kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Három tükörtöltés: mindkét síkra tükrözött $-Q$, és a sarokponthoz képest átellenben $+Q$",
+       "correct": true,
+       "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
+      },
+      {
+       "text": "Csak a két síkra tükrözött $-Q$",
+       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+      },
+      {
+       "text": "Egyetlen $-Q$ tükörkép a vízszintes sík alatt",
+       "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
+      }
+     ]
+    },
+    "explain": "A valódi $Q$ töltést mindkét síkra tükrözzük $-Q$ előjellel, majd az egyik tükörképet a másik síkra is tükrözzük, így a sarokponthoz képest átellenben $+Q$ adódik. A négy töltés egy téglalap (szimmetrikus esetben négyzet) csúcsain ül, és mindkét síkon $\\varphi=0$."
+   },
+   {
+    "id": "fy",
+    "prompt": "Mekkora a gömbre ható erő függőleges komponense, előjellel ($F_y$)?",
+    "hints": [
+     "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
+     "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
+     "$d=3{,}606\\,\\mathrm{m}$, $\\dfrac{Q^2}{4\\pi\\varepsilon_0}=8{,}988\\cdot10^{-7}\\,\\mathrm{N\\,m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.186,
+     "unit": "µN",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{Q^2}{4\\pi\\,\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{\\left(2\\sqrt{a^2+b^2}\\right)^3}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto10\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $F_y=8{,}988\\cdot10^{-7}\\cdot(-0{,}207)\\approx-0{,}186\\ \\mathrm{\\mu N}$\n\nLefelé mutat. Főleg a közelebbi vízszintes sík tükörképe vonzza a gömböt, az átlós pozitív tükörkép kicsit taszítja."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora a gömbre ható erő nagysága ($F$)? A vízszintes komponens a tükörtöltésekből $F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)\\approx-0{,}0423\\ \\mu\\mathrm{N}$, ahol $d=2\\sqrt{a^2+b^2}$, a függőleges $F_y$ az előző lépésből jön.",
+    "hints": [
+     "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
+     "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
+     "$d=3{,}606\\,\\mathrm{m}$, $\\dfrac{Q^2}{4\\pi\\varepsilon_0}=8{,}988\\cdot10^{-7}\\,\\mathrm{N\\,m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.191,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt{F_x^2+F_y^2}$\n\n**Behelyettesítés:** $F_x\\mapsto-0{,}0423\\ \\mathrm{\\mu N}$, $F_y\\mapsto-0{,}186\\ \\mathrm{\\mu N}$\n\n**Számolva:** $F=\\sqrt{(-0{,}0423)^2+(-0{,}186)^2}\\approx0{,}191\\ \\mathrm{\\mu N}$\n\nBalra lefelé mutat. A komponensek: $F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$ és $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$, ahol $d=2\\sqrt{a^2+b^2}$."
+   },
+   {
+    "id": "phi",
+    "prompt": "Mekkora a gömb potenciálja ($\\varphi$)? Az átlós tükörtöltés távolsága $d=2\\sqrt{a^2+b^2}\\approx3{,}606\\ \\mathrm{m}$.",
+    "hints": [
+     "A saját töltés a gömb felszínén $R$ távolságból, a tükörtöltések a középponttól mért távolságukból hatnak.",
+     "$\\varphi=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1R+\\dfrac1d-\\dfrac1{2a}-\\dfrac1{2b}\\right)$",
+     "$89{,}88\\cdot(20+0{,}2774-0{,}5-0{,}3333)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.75,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1R+\\dfrac1d-\\dfrac1{2a}-\\dfrac1{2b}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto10\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}05\\ \\mathrm{m}$, $d\\mapsto3{,}606\\ \\mathrm{m}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=89{,}88\\cdot19{,}44\\approx1{,}75\\ \\mathrm{kV}$\n\nItt $d=2\\sqrt{a^2+b^2}$ az átlós tükörkép távolsága."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a függőleges sík P pontjában, a gömbbel egy magasságban, előjellel ($\\sigma_P$)?",
+    "hints": [
+     "A normális itt $+x$ irányú, tehát $\\sigma_P=\\varepsilon_0E_x$. A felső két töltés $b$ távolságra van, mindkettő tere balra mutat.",
+     "Az alsó kettő $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
+     "$7{,}958\\cdot10^{-10}\\cdot2\\cdot(0{,}096-0{,}4444)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -555,
+     "unit": "pC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto10\\ \\mathrm{nC}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_P=7{,}958\\cdot10^{-10}\\cdot2\\cdot(0{,}096-0{,}4444)\\approx-555\\ \\mathrm{pC/m^2}$"
+   }
+  ],
+  "summary": "Az erő a vízszintessel kb. $77^\\circ$-os szöget zár be, főleg a közelebbi vízszintes sík vonzza a gömböt.",
+  "jelek": {
+   "F_y": "függőleges erőkomponens",
+   "F_x": "vízszintes erőkomponens",
+   "F": "gömbre ható erő",
+   "Q": "gömb töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a vízszintes síktól",
+   "b": "távolság a függőleges síktól",
+   "\\varphi": "gömb potenciálja",
+   "R": "gömb sugara",
+   "d": "átlós tükörkép távolsága",
+   "\\sigma_P": "töltéssűrűség a P pontban"
+  }
+ },
+ {
+  "id": "emt-zh2021b-sarok-gomb",
+  "title": "Töltött fémgömb földelt sarokban, Q = 15 nC",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-feluleti-toltes",
+   "emt-potencial"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz ZH B, 1. feladat",
+  "statement": "Két merőlegesen metsződő földelt fémsík alkotta sarokban $R=3$ cm sugarú, $Q=15$ nC töltésű fémgömb van. A gömb középpontja a vízszintes síktól $a=1{,}5$ m, a függőleges síktól $b=2$ m távolságra van. A közeg levegő. A P pont a függőleges síkon van, a gömb középpontjával egy magasságban.\n\n- a) Vegyen fel ekvivalens töltéselrendezést!\n- b) Mekkora és milyen irányú erő hat a gömbre?\n- c) Mekkora a gömb potenciálja?\n- d) Mekkora a felületi töltéssűrűség a P pontban?",
+  "start": "Ponttöltés és három tükörtöltés egy $2b$ széles, $2a$ magas téglalap csúcsain.",
+  "steps": [
+   {
+    "id": "f",
+    "prompt": "Mekkora a gömbre ható erő nagysága ($F$)? A tükörtöltésekből számolt komponensek $F_x\\approx-0{,}0617\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-0{,}176\\ \\mu\\mathrm{N}$ (függőleges).",
+    "hints": [
+     "A vízszintes síkra tükrözött $-Q$ $2a$ távolságból lefelé, a függőleges síkra tükrözött $-Q$ $2b$ távolságból balra húz, az átellenes $+Q$ $d=\\sqrt{(2a)^2+(2b)^2}$ távolságból taszít.",
+     "$F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$, $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$",
+     "$d=5\\,\\mathrm{m}$, $\\dfrac{Q^2}{4\\pi\\varepsilon_0}=2{,}022\\cdot10^{-6}\\,\\mathrm{N\\,m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.187,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt{F_x^2+F_y^2}$\n\n**Behelyettesítés:** $F_x\\mapsto-0{,}0617\\ \\mathrm{\\mu N}$, $F_y\\mapsto-0{,}176\\ \\mathrm{\\mu N}$\n\n**Számolva:** $F=\\sqrt{(-0{,}0617)^2+(-0{,}176)^2}\\approx0{,}187\\ \\mathrm{\\mu N}$\n\nBalra lefelé mutat. A komponensek: $F_x=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2b)^2}+\\dfrac{2b}{d^3}\\right)$ és $F_y=\\dfrac{Q^2}{4\\pi\\varepsilon_0}\\left(-\\dfrac{1}{(2a)^2}+\\dfrac{2a}{d^3}\\right)$, ahol $d=2\\sqrt{a^2+b^2}$."
+   },
+   {
+    "id": "phi",
+    "prompt": "Mekkora a gömb potenciálja ($\\varphi$)? Az átlós tükörtöltés távolsága $d=2\\sqrt{a^2+b^2}=5\\ \\mathrm{m}$.",
+    "hints": [
+     "A saját töltés a gömb felszínén $R$ távolságból, a tükörtöltések a középponttól mért távolságukból hatnak.",
+     "$\\varphi=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left(\\dfrac1R+\\dfrac1d-\\dfrac1{2a}-\\dfrac1{2b}\\right)$",
+     "$134{,}8\\cdot(33{,}33+0{,}2-0{,}3333-0{,}25)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.44,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1R+\\dfrac1d-\\dfrac1{2a}-\\dfrac1{2b}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto15\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R\\mapsto0{,}03\\ \\mathrm{m}$, $d\\mapsto5\\ \\mathrm{m}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=134{,}8\\cdot32{,}95\\approx4{,}44\\ \\mathrm{kV}$\n\nItt $d=2\\sqrt{a^2+b^2}$ az átlós tükörkép távolsága."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a felületi töltéssűrűség a függőleges sík P pontjában, a gömbbel egy magasságban, előjellel ($\\sigma_P$)?",
+    "hints": [
+     "A normális itt $+x$ irányú, tehát $\\sigma_P=\\varepsilon_0E_x$. A felső két töltés $b$ távolságra van, mindkettő tere balra mutat.",
+     "Az alsó kettő $\\sqrt{b^2+(2a)^2}$ távolságra van: $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$",
+     "$1{,}194\\cdot10^{-9}\\cdot2\\cdot(0{,}0427-0{,}25)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -495,
+     "unit": "pC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_P=\\dfrac{Q}{4\\pi}\\cdot2\\left(\\dfrac{b}{(b^2+4a^2)^{3/2}}-\\dfrac1{b^2}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto15\\ \\mathrm{nC}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_P=1{,}194\\cdot10^{-9}\\cdot2\\cdot(0{,}0427-0{,}25)\\approx-495\\ \\mathrm{pC/m^2}$"
+   }
+  ],
+  "jelek": {
+   "F_y": "függőleges erőkomponens",
+   "F_x": "vízszintes erőkomponens",
+   "F": "gömbre ható erő",
+   "Q": "gömb töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a vízszintes síktól",
+   "b": "távolság a függőleges síktól",
+   "\\varphi": "gömb potenciálja",
+   "R": "gömb sugara",
+   "d": "átlós tükörkép távolsága",
+   "\\sigma_P": "töltéssűrűség a P pontban"
+  }
+ },
+ {
+  "id": "emt-potzh2021a-sarok-henger",
+  "title": "Töltött fémhenger földelt sarokban, q = −10 nC/m",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz pótZH A, 1. feladat",
+  "statement": "Két merőlegesen metsződő földelt fémsík alkotta sarokban $R=5$ cm sugarú, igen hosszú fémhenger van, hosszegységre eső töltése $q=-10$ nC/m. A henger tengelye a vízszintes síktól $a=1$ m, a függőleges síktól $b=1{,}5$ m távolságra van. A közeg levegő. A P pont a henger tengelye alatt, attól $a/2$ távolságra van.\n\n- a) Vegyen fel ekvivalens töltéselrendezést!\n- b) Mekkora és milyen irányú erő hat a henger $l=10$ m hosszú szakaszára?\n- c) Mekkora a potenciál a P pontban?\n- d) Mekkora a feszültség a henger és a fémsíkok között?",
+  "start": "A vékony, hosszú hengert a tengelyébe tett vonaltöltéssel helyettesítjük, majd a sarokra tükrözünk.",
+  "steps": [
+   {
+    "id": "modell",
+    "prompt": "Milyen helyettesítő töltéselrendezés adja a teret a sarokban?",
+    "hints": [
+     "Tükrözze a töltést mindkét síkra, majd nézze meg, mi hiányzik még.",
+     "Az egyik tükörképet a másik síkra is tükrözni kell."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Három tükörtöltés: mindkét síkra tükrözött $-q$, és a sarokponthoz képest átellenben $+q$",
+       "correct": true,
+       "why": "Így mindkét síkon nulla a potenciál, mert minden síkponthoz egy pozitív és egy negatív töltés van egyforma távol."
+      },
+      {
+       "text": "Csak a két síkra tükrözött $-q$",
+       "why": "Ez tipikus hiba: két tükörképpel a síkokon nem lesz nulla a potenciál, a harmadik, átellenes tükörkép is kell."
+      },
+      {
+       "text": "Egyetlen $-q$ tükörkép a vízszintes sík alatt",
+       "why": "Ez egyetlen földelt fémsík esetén elég, sarokban nem."
+      }
+     ]
+    },
+    "explain": "A valódi $q$ töltést mindkét síkra tükrözzük $-q$ előjellel, majd az egyik tükörképet a másik síkra is tükrözzük, így a sarokponthoz képest átellenben $+q$ adódik. A négy töltés egy téglalap (szimmetrikus esetben négyzet) csúcsain ül, és mindkét síkon $\\varphi=0$."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A három tükörkép teréből számolt komponensek $F_x\\approx-1{,}84\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-6{,}22\\ \\mu\\mathrm{N}$ (függőleges).",
+    "hints": [
+     "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
+     "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
+     "$\\dfrac{q^2l}{2\\pi\\varepsilon_0}=17{,}98\\,\\mathrm{\\mu N\\,m}$, $d=3{,}606\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.49,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt{F_x^2+F_y^2}$\n\n**Behelyettesítés:** $F_x\\mapsto-1{,}84\\ \\mathrm{\\mu N}$, $F_y\\mapsto-6{,}22\\ \\mathrm{\\mu N}$\n\n**Számolva:** $F=\\sqrt{(-1{,}84)^2+(-6{,}22)^2}\\approx6{,}49\\ \\mathrm{\\mu N}$\n\nBalra lefelé mutat. A komponensek a három tükörkép teréből jönnek, közös szorzójuk $\\dfrac{q^2l}{2\\pi\\varepsilon_0}=17{,}98\\ \\mathrm{\\mu N\\,m}$. A $q^2$ miatt a töltés előjele nem számít."
+   },
+   {
+    "id": "phip",
+    "prompt": "Mekkora a potenciál a henger tengelye alatt $a/2$ távolságra lévő P pontban ($\\varphi_P$)?",
+    "hints": [
+     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a bal felső $-q$, $d_3$ a bal alsó $+q$.",
+     "$\\varphi_P=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{d_1d_2}{d_3d_4}$",
+     "$d_1=1{,}5$, $d_2=3{,}041$, $d_3=3{,}354$, $d_4=0{,}5\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -180,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_P=\\dfrac{q}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{3\\sqrt{16b^2+a^2}}{\\sqrt{16b^2+9a^2}}$\n\n**Behelyettesítés:** $q\\mapsto-10\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_P\\approx-179{,}8\\cdot\\ln2{,}72\\approx-180\\ \\mathrm{V}$\n\nA P pont a hengertől $a/2$, a vízszintes tükörképtől $3a/2$, a függőleges tükörképtől $\\sqrt{4b^2+a^2/4}$, az átlós tükörképtől $\\sqrt{4b^2+9a^2/4}$ távolságra van. A negatív tükörképek távolságainak szorzatát osztjuk a pozitív töltésekéével."
+   },
+   {
+    "id": "ukeplet",
+    "prompt": "Melyik képlet adja a henger és a síkok közötti feszültséget?",
+    "hints": [
+     "Írja fel a henger felszínének potenciálját a négy vonaltöltésből."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\sqrt{4a^2+4b^2}}$",
+       "correct": true,
+       "why": "A saját töltés $R$, a két $-q$ tükörkép $2a$ és $2b$, az átellenes $+q$ $d$ távolságból hat."
+      },
+      {
+       "text": "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{2h}{R}$",
+       "why": "Ez egyetlen földelt sík felett $h$ magasan lévő henger feszültsége."
+      },
+      {
+       "text": "$U=\\dfrac{q}{2\\pi\\varepsilon_0\\varepsilon_r}\\ln\\dfrac{r_2}{r_1}$",
+       "why": "Ez hengerkondenzátor (koaxiális elrendezés) feszültsége."
+      }
+     ]
+    },
+    "explain": "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\left(\\ln\\dfrac1R-\\ln\\dfrac1{2b}-\\ln\\dfrac1{2a}+\\ln\\dfrac1d\\right)=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\,d}$. A kulcs végső képletében egy zárójel elírás van, ez a helyes alak."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a feszültség a henger és a földelt síkok között ($U$)? Az átlós tükörtöltés távolsága $d=2\\sqrt{a^2+b^2}\\approx3{,}606\\ \\mathrm{m}$.",
+    "hints": [
+     "A henger felszínén a saját vonaltöltés $R$, a tükörképek $2b$, $2a$ és $d$ távolságra vannak. A síkok potenciálja nulla.",
+     "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\,d}$",
+     "$-179{,}8\\,\\mathrm{V}\\cdot\\ln33{,}28$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -630,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{q}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{4a\\,b}{R\\,d}$\n\n**Behelyettesítés:** $q\\mapsto-10\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1\\ \\mathrm{m}$, $b\\mapsto1{,}5\\ \\mathrm{m}$, $R\\mapsto0{,}05\\ \\mathrm{m}$, $d\\mapsto3{,}606\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx-179{,}8\\cdot\\ln33{,}28\\approx-630\\ \\mathrm{V}$\n\nItt $d=2\\sqrt{a^2+b^2}$ az átlós tükörkép távolsága."
+   }
+  ],
+  "summary": "A kulcs $\\varepsilon_0=8{,}85\\cdot10^{-12}$ értékkel számolt, ezért ott $-179{,}97$ V és $-630{,}33$ V áll. Ez csak kerekítési eltérés.",
+  "jelek": {
+   "F": "szakaszra ható erő",
+   "F_x": "vízszintes erőkomponens",
+   "F_y": "függőleges erőkomponens",
+   "\\varphi_P": "P pont potenciálja",
+   "q": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a vízszintes síktól",
+   "b": "távolság a függőleges síktól",
+   "U": "henger és síkok feszültsége",
+   "R": "henger sugara",
+   "d": "átlós tükörkép távolsága"
+  }
+ },
+ {
+  "id": "emt-potzh2021b-sarok-henger",
+  "title": "Töltött fémhenger földelt sarokban, q = −15 nC/m",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz pótZH B, 1. feladat",
+  "statement": "Két merőlegesen metsződő földelt fémsík alkotta sarokban $R=5$ cm sugarú, igen hosszú fémhenger van, hosszegységre eső töltése $q=-15$ nC/m. A henger tengelye a vízszintes síktól $a=1{,}5$ m, a függőleges síktól $b=2$ m távolságra van. A közeg levegő. A P pont a henger tengelye alatt, attól $a/2$ távolságra van.\n\n- a) Vegyen fel ekvivalens töltéselrendezést!\n- b) Mekkora és milyen irányú erő hat a henger $l=15$ m hosszú szakaszára?\n- c) Mekkora a potenciál a P pontban?\n- d) Mekkora a feszültség a henger és a fémsíkok között?",
+  "start": "Vonaltöltés a henger tengelyében, és három tükörkép a sarok miatt.",
+  "steps": [
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a henger $l$ hosszú szakaszára ($F$)? A három tükörkép teréből számolt komponensek $F_x\\approx-5{,}46\\ \\mu\\mathrm{N}$ (vízszintes) és $F_y\\approx-12{,}9\\ \\mu\\mathrm{N}$ (függőleges).",
+    "hints": [
+     "Két párhuzamos vonaltöltés között egységnyi hosszra $\\dfrac{q_1q_2}{2\\pi\\varepsilon_0 d}$ erő hat. A tükörképek $2a$, $2b$ és $d=\\sqrt{(2a)^2+(2b)^2}$ távolságban vannak.",
+     "$F_x=-F_2+F_3\\dfrac{2b}{d}$, $F_y=-F_1+F_3\\dfrac{2a}{d}$, ahol $F_1=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2a}$, $F_2=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,2b}$, $F_3=\\dfrac{q^2l}{2\\pi\\varepsilon_0\\,d}$.",
+     "$\\dfrac{q^2l}{2\\pi\\varepsilon_0}=60{,}67\\,\\mathrm{\\mu N\\,m}$, $d=5\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 14.0,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\sqrt{F_x^2+F_y^2}$\n\n**Behelyettesítés:** $F_x\\mapsto-5{,}46\\ \\mathrm{\\mu N}$, $F_y\\mapsto-12{,}9\\ \\mathrm{\\mu N}$\n\n**Számolva:** $F=\\sqrt{(-5{,}46)^2+(-12{,}9)^2}\\approx14{,}0\\ \\mathrm{\\mu N}$\n\nBalra lefelé mutat. A komponensek a három tükörkép teréből jönnek, közös szorzójuk $\\dfrac{q^2l}{2\\pi\\varepsilon_0}=60{,}67\\ \\mathrm{\\mu N\\,m}$. A $q^2$ miatt a töltés előjele nem számít."
+   },
+   {
+    "id": "phip",
+    "prompt": "Mekkora a potenciál a henger tengelye alatt $a/2$ távolságra lévő P pontban ($\\varphi_P$)?",
+    "hints": [
+     "Négy vonaltöltés összege nulla, ezért az $r_0$ kiesik. Távolságok: $d_4=a/2$ (henger), $d_1=3a/2$ (alatta lévő $-q$), $d_2$ a bal felső $-q$, $d_3$ a bal alsó $+q$.",
+     "$\\varphi_P=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{d_1d_2}{d_3d_4}$",
+     "$d_1=2{,}25$, $d_2=4{,}07$, $d_3=4{,}589$, $d_4=0{,}75\\,\\mathrm{m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -264,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_P=\\dfrac{q}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{3\\sqrt{16b^2+a^2}}{\\sqrt{16b^2+9a^2}}$\n\n**Behelyettesítés:** $q\\mapsto-15\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_P\\approx-269{,}6\\cdot\\ln2{,}66\\approx-264\\ \\mathrm{V}$\n\nA P pont a hengertől $a/2$, a vízszintes tükörképtől $3a/2$, a függőleges tükörképtől $\\sqrt{4b^2+a^2/4}$, az átlós tükörképtől $\\sqrt{4b^2+9a^2/4}$ távolságra van. A negatív tükörképek távolságainak szorzatát osztjuk a pozitív töltésekéével."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a feszültség a henger és a földelt síkok között ($U$)?",
+    "hints": [
+     "A henger felszínén a saját vonaltöltés $R$, a tükörképek $2b$, $2a$ és $d$ távolságra vannak. A síkok potenciálja nulla.",
+     "$U=\\dfrac{q}{2\\pi\\varepsilon_0}\\ln\\dfrac{4ab}{R\\,d}$",
+     "$-269{,}6\\,\\mathrm{V}\\cdot\\ln48$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1040,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{q}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{4a\\,b}{R\\,d}$\n\n**Behelyettesítés:** $q\\mapsto-15\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto1{,}5\\ \\mathrm{m}$, $b\\mapsto2\\ \\mathrm{m}$, $R\\mapsto0{,}05\\ \\mathrm{m}$, $d\\mapsto5\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx-269{,}6\\cdot\\ln48\\approx-1040\\ \\mathrm{V}$\n\nItt $d=2\\sqrt{a^2+b^2}$ az átlós tükörkép távolsága."
+   }
+  ],
+  "jelek": {
+   "F": "szakaszra ható erő",
+   "F_x": "vízszintes erőkomponens",
+   "F_y": "függőleges erőkomponens",
+   "\\varphi_P": "P pont potenciálja",
+   "q": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "a": "távolság a vízszintes síktól",
+   "b": "távolság a függőleges síktól",
+   "U": "henger és síkok feszültsége",
+   "R": "henger sugara",
+   "d": "átlós tükörkép távolsága"
+  }
+ },
+ {
+  "id": "emt-zh2017b-ket-gomb",
+  "title": "Két töltött fémgömb, kapacitás és erő",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika",
+   "emt-feluleti-toltes"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz ZH B, 1. feladat",
+  "statement": "Levegőben áll egy $a=8$ cm sugarú, $Q_a=10$ nC töltésű és egy $b=12$ cm sugarú, $Q_b=-10$ nC töltésű fémgömb. A középpontok távolsága $h=110$ cm.\n\n- a) Hol a legnagyobb a felületi töltéssűrűség nagysága, és mekkora?\n- b) Mekkora a gömbök közötti feszültség?\n- c) Mekkora a gömbök közötti kapacitás?\n- d) Mekkora erő hat a középpontokat összekötő szakasz felezőpontjába tett $Q_0=20$ pC ponttöltésre?\n- e) (IMSc) Mekkora munka árán lehet a gömbök közötti feszültséget kétszeresére növelni?",
+  "start": "A sugarak a távolság tizedénél kisebbek, ezért mindkét gömb tere a középpontjába tett ponttöltés tere.",
+  "steps": [
+   {
+    "id": "hely",
+    "prompt": "Hol a legnagyobb a felületi töltéssűrűség nagysága?",
+    "hints": [
+     "Fém felületén $\\sigma=D_n$. Melyik gömbön nagyobb a saját tér, és merre erősíti a másik?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A kisebb gömbnek a nagyobb gömb felé néző pontján",
+       "correct": true,
+       "why": "A saját tér a sugár négyzetével fordítottan arányos, és a másik gömb tere ezen az oldalon erősíti."
+      },
+      {
+       "text": "A nagyobb gömbnek a kisebb felé néző pontján",
+       "why": "Ott a nagyobb sugár miatt kisebb a saját tér, itt csak kb. $56$ nC/m$^2$."
+      },
+      {
+       "text": "A kisebb gömbnek a másiktól elfordított pontján",
+       "why": "Ott a másik gömb tere gyengíti a saját teret."
+      }
+     ]
+    },
+    "explain": "A saját tér $Q/(4\\pi\\varepsilon_0 r^2)$, ez a kisebb gömbön nagyobb. Az ellentétes töltésű másik gömb tere a felé néző oldalon erősíti."
+   },
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a legnagyobb felületi töltéssűrűség nagysága ($\\sigma_{\\max}$)?",
+    "hints": [
+     "Fém felületén $\\sigma=D_n$. A kisebb gömbön nagyobb a saját tér, és a másik gömb tere a felé néző oldalon erősíti.",
+     "$\\sigma_{\\max}=\\dfrac{1}{4\\pi}\\left(\\dfrac{Q_a}{a^2}-\\dfrac{Q_b}{h^2}\\right)$",
+     "$\\dfrac{1}{4\\pi}\\,(1562{,}5+8{,}26)\\,\\mathrm{nC/m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 125,
+     "unit": "nC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_{\\max}=\\dfrac{1}{4\\pi}\\left(\\dfrac{Q_a}{a^2}-\\dfrac{Q_b}{h^2}\\right)$\n\n**Behelyettesítés:** $Q_a\\mapsto10\\ \\mathrm{nC}$, $a\\mapsto0{,}08\\ \\mathrm{m}$, $Q_b\\mapsto-10\\ \\mathrm{nC}$, $h\\mapsto1{,}1\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_{\\max}\\approx125\\ \\mathrm{nC/m^2}$\n\nA kisebb gömbnek a másik felé néző pontján a legnagyobb, ott a saját töltés és a másik gömb tere összeadódik."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a gömbök közötti feszültség ($U$)?",
+    "hints": [
+     "Mindkét gömb potenciálja a két ponttöltés potenciáljának összege: a saját töltés a sugár, a másik a középponttávolság távolságából hat.",
+     "$U=\\dfrac{1}{4\\pi\\varepsilon_0}\\left[Q_a\\left(\\dfrac1{a}-\\dfrac1{h}\\right)+Q_b\\left(\\dfrac1{h}-\\dfrac1{b}\\right)\\right]$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.71,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{1}{4\\pi\\,\\varepsilon_0}\\left[Q_a\\left(\\dfrac1{a}-\\dfrac1{h}\\right)+Q_b\\left(\\dfrac1{h}-\\dfrac1{b}\\right)\\right]$\n\n**Behelyettesítés:** $Q_a\\mapsto10\\ \\mathrm{nC}$, $Q_b\\mapsto-10\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto0{,}08\\ \\mathrm{m}$, $b\\mapsto0{,}12\\ \\mathrm{m}$, $h\\mapsto1{,}1\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx1709\\ \\mathrm{V}$\n\nMindkét gömb potenciálját a saját töltése és a másik gömb ponttöltésnek vett töltése adja."
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a gömbök közötti kapacitás ($C$)?",
+    "hints": [
+     "A kapacitás a töltés és a feszültség hányadosa.",
+     "$C=Q_a/U$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.85,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{Q_a}{U}$\n\n**Behelyettesítés:** $Q_a\\mapsto10\\ \\mathrm{nC}$, $U\\mapsto1709\\ \\mathrm{V}$\n\n**Számolva:** $C=\\dfrac{10\\cdot10^{-9}}{1709}\\approx5{,}85\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a középpontokat összekötő szakasz felezőpontjába tett $Q_0=20$ pC töltésre ($F$)?",
+    "hints": [
+     "A felezőpontban mindkét gömb tere a negatív gömb felé mutat, tehát összeadódnak.",
+     "$E=\\dfrac{1}{4\\pi\\varepsilon_0}\\cdot\\dfrac{Q_a+|Q_b|}{(h/2)^2}$, $F=Q_0E$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 11.9,
+     "unit": "nN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=Q_0\\,\\dfrac{Q_a-Q_b}{4\\pi\\,\\varepsilon_0\\,(h/2)^2}$\n\n**Behelyettesítés:** $Q_0\\mapsto20\\ \\mathrm{pC}$, $Q_a\\mapsto10\\ \\mathrm{nC}$, $Q_b\\mapsto-10\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto1{,}1\\ \\mathrm{m}$\n\n**Számolva:** $F\\approx20\\cdot10^{-12}\\cdot594\\approx11{,}9\\ \\mathrm{nN}$\n\nA felezőpontban a két gömb tere egy irányba mutat, összesen $E\\approx594$ V/m."
+   },
+   {
+    "id": "dw",
+    "prompt": "(IMSc) Mekkora munka árán lehet a gömbök közötti feszültséget kétszeresére növelni ($\\Delta W$)?",
+    "hints": [
+     "A munka a két állapot energiájának különbsége, a kondenzátor energiája $\\frac12CU^2$.",
+     "$\\Delta W=\\dfrac{C}{2}\\left[(2U)^2-U^2\\right]=\\dfrac32CU^2$",
+     "$1{,}5\\cdot5{,}85\\cdot10^{-12}\\cdot1709^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 25.6,
+     "unit": "µJ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\Delta W=\\dfrac32\\,C\\,U^2$\n\n**Behelyettesítés:** $C\\mapsto5{,}85\\ \\mathrm{pF}$, $U\\mapsto1709\\ \\mathrm{V}$\n\n**Számolva:** $\\Delta W=1{,}5\\cdot5{,}85\\cdot10^{-12}\\cdot1709^2\\approx25{,}6\\ \\mathrm{\\mu J}$\n\nA tárolt energia $\\frac12CU^2$, kétszeres feszültségen négyszeres, a különbség $\\frac32CU^2$."
+   }
+  ],
+  "summary": "A megoldókulcs $124$ nC/m$^2$-t ad meg, de a saját képletébe helyettesítve $125{,}0$ nC/m$^2$ jön ki. A ZH-ban volt még egy IMSc rész a gömb felszínéhez nagyon közel tett ponttöltésről, ezt itt nem gyakoroljuk.",
+  "jelek": {
+   "\\sigma_{\\max}": "legnagyobb töltéssűrűség",
+   "Q_a": "első gömb töltése",
+   "Q_b": "második gömb töltése",
+   "a": "első gömb sugara",
+   "b": "második gömb sugara",
+   "h": "középpontok távolsága",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "U": "gömbök közötti feszültség",
+   "C": "kapacitás",
+   "F": "ponttöltésre ható erő",
+   "Q_0": "próbatöltés",
+   "\\Delta W": "befektetett munka"
+  }
+ },
+ {
+  "id": "emt-zh2017a-ket-gomb",
+  "title": "Két töltött fémgömb, töltés átvitelének munkája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-ponttoltes",
+   "emt-kapacitas",
+   "emt-energia-elektrosztatika",
+   "emt-feluleti-toltes"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz ZH A, 1. feladat",
+  "statement": "Levegőben áll egy $R_1=5$ cm sugarú, $Q_1=5$ nC töltésű és egy $R_2=10$ cm sugarú, $Q_2=-5$ nC töltésű fémgömb. A középpontok távolsága $d=75$ cm.\n\n- a) Hol a legnagyobb a felületi töltéssűrűség nagysága, és mekkora?\n- b) Mekkora a gömbök közötti feszültség?\n- c) Mekkora a gömbök közötti kapacitás?\n- d) Mekkora erő hat a felezőpontba tett $Q_0=10$ pC ponttöltésre?\n- e) (IMSc) Mekkora munkával vihető át további $\\Delta Q=2$ nC a 2. gömbről az 1.-re?",
+  "start": "Ugyanaz a modell, mint a B csoportban: két ponttöltés a gömbök középpontjában.",
+  "steps": [
+   {
+    "id": "sigma",
+    "prompt": "Mekkora a legnagyobb felületi töltéssűrűség nagysága ($\\sigma_{\\max}$)?",
+    "hints": [
+     "Fém felületén $\\sigma=D_n$. A kisebb gömbön nagyobb a saját tér, és a másik gömb tere a felé néző oldalon erősíti.",
+     "$\\sigma_{\\max}=\\dfrac{1}{4\\pi}\\left(\\dfrac{Q_1}{R_1^2}-\\dfrac{Q_2}{d^2}\\right)$",
+     "$\\dfrac{1}{4\\pi}\\,(2000+8{,}89)\\,\\mathrm{nC/m^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 160,
+     "unit": "nC/m²",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\sigma_{\\max}=\\dfrac{1}{4\\pi}\\left(\\dfrac{Q_1}{R_1^2}-\\dfrac{Q_2}{d^2}\\right)$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\ \\mathrm{nC}$, $R_1\\mapsto0{,}05\\ \\mathrm{m}$, $Q_2\\mapsto-5\\ \\mathrm{nC}$, $d\\mapsto0{,}75\\ \\mathrm{m}$\n\n**Számolva:** $\\sigma_{\\max}\\approx160\\ \\mathrm{nC/m^2}$\n\nA kisebb gömbnek a másik felé néző pontján a legnagyobb, ott a saját töltés és a másik gömb tere összeadódik."
+   },
+   {
+    "id": "u",
+    "prompt": "Mekkora a gömbök közötti feszültség ($U$)?",
+    "hints": [
+     "Mindkét gömb potenciálja a két ponttöltés potenciáljának összege: a saját töltés a sugár, a másik a középponttávolság távolságából hat.",
+     "$U=\\dfrac{1}{4\\pi\\varepsilon_0}\\left[Q_1\\left(\\dfrac1{R_1}-\\dfrac1{d}\\right)+Q_2\\left(\\dfrac1{d}-\\dfrac1{R_2}\\right)\\right]$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.23,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U=\\dfrac{1}{4\\pi\\,\\varepsilon_0}\\left[Q_1\\left(\\dfrac1{R_1}-\\dfrac1{d}\\right)+Q_2\\left(\\dfrac1{d}-\\dfrac1{R_2}\\right)\\right]$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\ \\mathrm{nC}$, $Q_2\\mapsto-5\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $R_1\\mapsto0{,}05\\ \\mathrm{m}$, $R_2\\mapsto0{,}1\\ \\mathrm{m}$, $d\\mapsto0{,}75\\ \\mathrm{m}$\n\n**Számolva:** $U\\approx1228\\ \\mathrm{V}$\n\nMindkét gömb potenciálját a saját töltése és a másik gömb ponttöltésnek vett töltése adja."
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a gömbök közötti kapacitás ($C$)?",
+    "hints": [
+     "A kapacitás a töltés és a feszültség hányadosa.",
+     "$C=Q_1/U$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.07,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{Q_1}{U}$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\ \\mathrm{nC}$, $U\\mapsto1228\\ \\mathrm{V}$\n\n**Számolva:** $C=\\dfrac{5\\cdot10^{-9}}{1228}\\approx4{,}07\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora erő hat a középpontokat összekötő szakasz felezőpontjába tett $Q_0=10$ pC töltésre ($F$)?",
+    "hints": [
+     "A felezőpontban mindkét gömb tere a negatív gömb felé mutat, tehát összeadódnak.",
+     "$E=\\dfrac{1}{4\\pi\\varepsilon_0}\\cdot\\dfrac{Q_1+|Q_2|}{(d/2)^2}$, $F=Q_0E$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.39,
+     "unit": "nN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=Q_0\\,\\dfrac{Q_1-Q_2}{4\\pi\\,\\varepsilon_0\\,(d/2)^2}$\n\n**Behelyettesítés:** $Q_0\\mapsto10\\ \\mathrm{pC}$, $Q_1\\mapsto5\\ \\mathrm{nC}$, $Q_2\\mapsto-5\\ \\mathrm{nC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto0{,}75\\ \\mathrm{m}$\n\n**Számolva:** $F\\approx10\\cdot10^{-12}\\cdot639\\approx6{,}39\\ \\mathrm{nN}$\n\nA felezőpontban a két gömb tere egy irányba mutat, összesen $E\\approx639$ V/m."
+   },
+   {
+    "id": "dw",
+    "prompt": "(IMSc) Mekkora munkával vihető át további $\\Delta Q=2$ nC a 2. gömbről az 1.-re ($\\Delta W$)?",
+    "hints": [
+     "A munka a kondenzátor energiájának megváltozása, $W=\\dfrac{Q^2}{2C}$.",
+     "$\\Delta W=\\dfrac{(Q_1+\\Delta Q)^2-Q_1^2}{2C_{12}}$",
+     "$\\dfrac{(49-25)\\cdot10^{-18}}{2\\cdot4{,}07\\cdot10^{-12}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.95,
+     "unit": "µJ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\Delta W=\\dfrac{(Q_1+\\Delta Q)^2-Q_1^2}{2C}$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\ \\mathrm{nC}$, $\\Delta Q\\mapsto2\\ \\mathrm{nC}$, $C\\mapsto4{,}07\\ \\mathrm{pF}$\n\n**Számolva:** $\\Delta W=\\dfrac{(49-25)\\cdot10^{-18}}{2\\cdot4{,}07\\cdot10^{-12}}\\approx2{,}95\\ \\mathrm{\\mu J}$\n\nA munka a tárolt energia $\\dfrac{Q^2}{2C}$ megváltozása."
+   }
+  ],
+  "jelek": {
+   "\\sigma_{\\max}": "legnagyobb töltéssűrűség",
+   "Q_1": "első gömb töltése",
+   "Q_2": "második gömb töltése",
+   "R_1": "első gömb sugara",
+   "R_2": "második gömb sugara",
+   "d": "középpontok távolsága",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "U": "gömbök közötti feszültség",
+   "C": "kapacitás",
+   "F": "ponttöltésre ható erő",
+   "Q_0": "próbatöltés",
+   "\\Delta W": "befektetett munka",
+   "\\Delta Q": "átvitt töltés"
+  }
+ },
+ {
+  "id": "emt-zh2018o-a-ket-toltes-hatar",
+  "title": "Két ponttöltés két közeg határa mellett",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-energia-elektrosztatika",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz ZH A, I. feladat",
+  "statement": "Az A és B közeget az $xz$ sík választja el, a B közeg az $y<0$ félteret tölti ki, az A közeg levegő. Az $xy$ síkban $Q_1=2$ µAs töltés van a $(d,\\,d/2)$ pontban és $Q_2=-3$ µAs a $(2d,\\,3d/2)$ pontban, $d=10$ cm.\n\n- a) Ha a B közeg is levegő, mekkora a $Q_2$-re ható erő vektora?\n- b) Ha a B közeg fém, mekkora a $Q_2$-re ható erő vektora?\n- c) Ha a B közeg fém, mekkora a $P=(d,\\,\\frac32d,\\,0)$ pont potenciálja, ha a fém potenciálja nulla?\n- d) (IMSc) Ha a B közeg $\\varepsilon_r=3$ szigetelő, mekkora a $Q_2$-re ható erő vektora?",
+  "steps": [
+   {
+    "id": "afx",
+    "prompt": "a) A B közeg levegő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)?",
+    "hints": [
+     "A két töltés távolsága $\\sqrt2\\,d$, ellentétes előjelűek, vonzzák egymást.",
+     "$F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0}\\cdot\\dfrac{1}{2d^2}$, az erő $45^\\circ$-ban balra lefelé mutat, $F_x=F_y=-F_{21}/\\sqrt2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.91,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=-\\dfrac{|Q_1Q_2|}{\\sqrt2\\cdot4\\pi\\,\\varepsilon_0\\cdot2d^2}$\n\n**Behelyettesítés:** $Q_1\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $Q_2\\mapsto-3\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $F_x=-\\dfrac{2{,}696}{\\sqrt2}\\approx-1{,}91\\ \\mathrm{N}$\n\nA két töltés távolsága $\\sqrt2\\,d$, az erő az összekötő egyenes mentén $45°$-os, így $F_x=F_y$."
+   },
+   {
+    "id": "bfx",
+    "prompt": "b) A B közeg földelt fém. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? Jelölje $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx2{,}696\\ \\mathrm{N}$ a $Q_1$ vonzását és $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx1{,}079\\ \\mathrm{N}$ a $Q_1$ tükörképének taszítását.",
+    "hints": [
+     "Tükörképek: $Q_1'=-Q_1$ a $(d,\\,-d/2)$, $Q_2'=-Q_2$ a $(2d,\\,-3d/2)$ pontban.",
+     "$Q_1'$ $\\sqrt5\\,d$ távolságból hat, iránya $(1,2)/\\sqrt5$. $Q_2'$ $3d$ távolságból függőlegesen hat.",
+     "$F_x=\\dfrac{F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$, ahol $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.42,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=\\dfrac{F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $F_{21'}\\mapsto1{,}079\\ \\mathrm{N}$, $F_{21}\\mapsto2{,}696\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-1{,}42\\ \\mathrm{N}$\n\nItt $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx2{,}696$ N a $Q_1$ vonzása, $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx1{,}079$ N a $Q_1$ tükörképének taszítása, $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}\\approx0{,}899$ N a $Q_2$ tükörképének vonzása."
+   },
+   {
+    "id": "bfy",
+    "prompt": "b) Mekkora ugyanekkor az erő $y$ komponense ($F_y$)?",
+    "hints": [
+     "A saját tükörkép $3d$ távolságból függőlegesen lefelé vonz: $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}$.",
+     "$F_y=\\dfrac{2F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-F_{22'}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.84,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{2F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-F_{22'}$\n\n**Behelyettesítés:** $F_{21'}\\mapsto1{,}079\\ \\mathrm{N}$, $F_{21}\\mapsto2{,}696\\ \\mathrm{N}$, $F_{22'}\\mapsto0{,}899\\ \\mathrm{N}$\n\n**Számolva:** $F_y\\approx-1{,}84\\ \\mathrm{N}$\n\nItt $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx2{,}696$ N a $Q_1$ vonzása, $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx1{,}079$ N a $Q_1$ tükörképének taszítása, $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}\\approx0{,}899$ N a $Q_2$ tükörképének vonzása."
+   },
+   {
+    "id": "phip",
+    "prompt": "c) A B közeg földelt fém. Mekkora a $P=(d,\\,\\frac32d,\\,0)$ pont potenciálja ($\\varphi_P$)?",
+    "hints": [
+     "P távolságai: $Q_1$-től $d$, $Q_1'$-től $2d$, $Q_2$-től $d$, $Q_2'$-től $\\sqrt{10}\\,d$.",
+     "$\\varphi_P=\\dfrac{Q_1}{4\\pi\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{2d}\\right)+\\dfrac{Q_2}{4\\pi\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{\\sqrt{10}\\,d}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -94.5,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_P=\\dfrac{Q_1}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{2d}\\right)+\\dfrac{Q_2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{\\sqrt{10}\\,d}\\right)$\n\n**Behelyettesítés:** $Q_1\\mapsto2\\cdot10^{-6}\\ \\mathrm{As}$, $Q_2\\mapsto-3\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_P\\approx-94{,}5\\ \\mathrm{kV}$\n\nA P pont $Q_1$-től és $Q_2$-től $d$, a $Q_1$ tükörképétől $2d$, a $Q_2$ tükörképétől $\\sqrt{10}\\,d$ távolságra van."
+   },
+   {
+    "id": "alfa",
+    "prompt": "Mekkora szorzóval vesszük fel a tükörtöltéseket, ha a B közeg $\\varepsilon_r$ szigetelő?",
+    "hints": [
+     "Mi a tükörtöltés szorzója dielektrikum határán, és mi lesz belőle fémnél?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}$, itt $-0{,}5$",
+       "correct": true,
+       "why": "Dielektrikum határán az A oldali teret a valódi töltések és $\\alpha$-szoros tükörképeik adják."
+      },
+      {
+       "text": "$\\alpha=-1$",
+       "why": "Ez a fém határeset ($\\varepsilon_r\\to\\infty$), a b) részben ezzel számoltunk."
+      },
+      {
+       "text": "$\\alpha=0$",
+       "why": "Ez akkor igaz, ha a B közeg is levegő, ahogy az a) részben."
+      }
+     ]
+    },
+    "explain": "$\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=\\dfrac{1-3}{1+3}=-0{,}5$. Fémnél $\\alpha=-1$, levegőnél $\\alpha=0$."
+   },
+   {
+    "id": "dfx",
+    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A b) részhez képest a tükörtöltések most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szörösek, ezért a tükörképektől jövő erők is a felükre csökkennek.",
+    "hints": [
+     "A tükörtöltések szorzója $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, ezért minden tükörerő a felére csökken.",
+     "$F_x=\\dfrac{0{,}5\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.67,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $F_{21'}\\mapsto1{,}079\\ \\mathrm{N}$, $F_{21}\\mapsto2{,}696\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-1{,}67\\ \\mathrm{N}$\n\nA tükörtöltés most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szerese a fémes esetének, ugyanígy $F_y=\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-\\alpha F_{22'}$."
+   }
+  ],
+  "summary": "Fém B közegnél $\\mathbf F_2\\approx(-1{,}42,\\,-1{,}84)$ N, $\\varepsilon_r=3$ esetén $(-1{,}67,\\,-1{,}87)$ N. A dielektrikum esete a fém és a levegő között van.",
+  "jelek": {
+   "F_x": "erő x komponense",
+   "F_y": "erő y komponense",
+   "Q_1": "első ponttöltés",
+   "Q_2": "második ponttöltés",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "d": "hosszegység a rajzon",
+   "F_{21'}": "tükörkép taszítóereje",
+   "F_{21}": "első töltés vonzóereje",
+   "F_{22'}": "saját tükörkép vonzóereje",
+   "\\varphi_P": "P pont potenciálja",
+   "\\alpha": "tükörtöltés aránya"
+  }
+ },
+ {
+  "id": "emt-zh2018o-b-ket-toltes-hatar",
+  "title": "Két ponttöltés két közeg határa mellett, B csoport",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-tukrozes",
+   "emt-ponttoltes",
+   "emt-energia-elektrosztatika",
+   "emt-potencial"
+  ],
+  "ev": "2018",
+  "origin": "2018 ősz ZH B, I. feladat",
+  "statement": "Az A és B közeget az $xz$ sík választja el, a B közeg az $y<0$ félteret tölti ki, az A közeg levegő. Az $xy$ síkban $Q_1=5$ µAs töltés van a $(d,\\,d/2)$ pontban és $Q_2=-2$ µAs a $(2d,\\,3d/2)$ pontban, $d=5$ cm.\n\n- a) Ha a B közeg is levegő, mekkora a $Q_2$-re ható erő vektora?\n- b) Ha a B közeg fém, mekkora a $Q_2$-re ható erő vektora?\n- c) Ha a B közeg fém, mekkora a $P=(d,\\,\\frac32d,\\,0)$ pont potenciálja, ha a fém potenciálja nulla?\n- d) (IMSc) Ha a B közeg $\\varepsilon_r=3$ szigetelő, mekkora a $Q_2$-re ható erő vektora?",
+  "start": "A geometria azonos az A csoportéval: fémnél $\\alpha=-1$, szigetelőnél $\\alpha=(1-\\varepsilon_r)/(1+\\varepsilon_r)$ szorzójú tükörtöltések.",
+  "steps": [
+   {
+    "id": "afx",
+    "prompt": "a) A B közeg levegő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)?",
+    "hints": [
+     "A két töltés távolsága $\\sqrt2\\,d$, ellentétes előjelűek, vonzzák egymást.",
+     "$F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0}\\cdot\\dfrac{1}{2d^2}$, az erő $45^\\circ$-ban balra lefelé mutat, $F_x=F_y=-F_{21}/\\sqrt2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -12.7,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=-\\dfrac{|Q_1Q_2|}{\\sqrt2\\cdot4\\pi\\,\\varepsilon_0\\cdot2d^2}$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\cdot10^{-6}\\ \\mathrm{As}$, $Q_2\\mapsto-2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $F_x=-\\dfrac{17{,}98}{\\sqrt2}\\approx-12{,}7\\ \\mathrm{N}$\n\nA két töltés távolsága $\\sqrt2\\,d$, az erő az összekötő egyenes mentén $45°$-os, így $F_x=F_y$."
+   },
+   {
+    "id": "bfx",
+    "prompt": "b) A B közeg földelt fém. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? Jelölje $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx17{,}98\\ \\mathrm{N}$ a $Q_1$ vonzását és $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx7{,}190\\ \\mathrm{N}$ a $Q_1$ tükörképének taszítását.",
+    "hints": [
+     "Tükörképek: $Q_1'=-Q_1$ a $(d,\\,-d/2)$, $Q_2'=-Q_2$ a $(2d,\\,-3d/2)$ pontban.",
+     "$Q_1'$ $\\sqrt5\\,d$ távolságból hat, iránya $(1,2)/\\sqrt5$. $Q_2'$ $3d$ távolságból függőlegesen hat.",
+     "$F_x=\\dfrac{F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$, ahol $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -9.5,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=\\dfrac{F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $F_{21'}\\mapsto7{,}190\\ \\mathrm{N}$, $F_{21}\\mapsto17{,}98\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-9{,}50\\ \\mathrm{N}$\n\nItt $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx17{,}98$ N a $Q_1$ vonzása, $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx7{,}190$ N a $Q_1$ tükörképének taszítása, $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}\\approx1{,}598$ N a $Q_2$ tükörképének vonzása."
+   },
+   {
+    "id": "bfy",
+    "prompt": "b) Mekkora ugyanekkor az erő $y$ komponense ($F_y$)?",
+    "hints": [
+     "A saját tükörkép $3d$ távolságból függőlegesen lefelé vonz: $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}$.",
+     "$F_y=\\dfrac{2F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-F_{22'}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -7.88,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_y=\\dfrac{2F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-F_{22'}$\n\n**Behelyettesítés:** $F_{21'}\\mapsto7{,}190\\ \\mathrm{N}$, $F_{21}\\mapsto17{,}98\\ \\mathrm{N}$, $F_{22'}\\mapsto1{,}598\\ \\mathrm{N}$\n\n**Számolva:** $F_y\\approx-7{,}88\\ \\mathrm{N}$\n\nItt $F_{21}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot2d^2}\\approx17{,}98$ N a $Q_1$ vonzása, $F_{21'}=\\dfrac{|Q_1Q_2|}{4\\pi\\varepsilon_0\\cdot5d^2}\\approx7{,}190$ N a $Q_1$ tükörképének taszítása, $F_{22'}=\\dfrac{Q_2^2}{4\\pi\\varepsilon_0\\cdot9d^2}\\approx1{,}598$ N a $Q_2$ tükörképének vonzása."
+   },
+   {
+    "id": "phip",
+    "prompt": "c) A B közeg földelt fém. Mekkora a $P=(d,\\,\\frac32d,\\,0)$ pont potenciálja ($\\varphi_P$)?",
+    "hints": [
+     "P távolságai: $Q_1$-től $d$, $Q_1'$-től $2d$, $Q_2$-től $d$, $Q_2'$-től $\\sqrt{10}\\,d$.",
+     "$\\varphi_P=\\dfrac{Q_1}{4\\pi\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{2d}\\right)+\\dfrac{Q_2}{4\\pi\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{\\sqrt{10}\\,d}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 204,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_P=\\dfrac{Q_1}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{2d}\\right)+\\dfrac{Q_2}{4\\pi\\,\\varepsilon_0}\\left(\\dfrac1d-\\dfrac1{\\sqrt{10}\\,d}\\right)$\n\n**Behelyettesítés:** $Q_1\\mapsto5\\cdot10^{-6}\\ \\mathrm{As}$, $Q_2\\mapsto-2\\cdot10^{-6}\\ \\mathrm{As}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi_P\\approx204\\ \\mathrm{kV}$\n\nA P pont $Q_1$-től és $Q_2$-től $d$, a $Q_1$ tükörképétől $2d$, a $Q_2$ tükörképétől $\\sqrt{10}\\,d$ távolságra van."
+   },
+   {
+    "id": "dfx",
+    "prompt": "d) (IMSc) A B közeg $\\varepsilon_r=3$ szigetelő. Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)? A b) részhez képest a tükörtöltések most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szörösek, ezért a tükörképektől jövő erők is a felükre csökkennek.",
+    "hints": [
+     "A tükörtöltések szorzója $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}=-0{,}5$, ezért minden tükörerő a felére csökken.",
+     "$F_x=\\dfrac{0{,}5\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -11.1,
+     "unit": "N",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F_x=\\dfrac{\\alpha\\,F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $F_{21'}\\mapsto7{,}190\\ \\mathrm{N}$, $F_{21}\\mapsto17{,}98\\ \\mathrm{N}$\n\n**Számolva:** $F_x\\approx-11{,}1\\ \\mathrm{N}$\n\nA tükörtöltés most csak $\\alpha=\\dfrac{\\varepsilon_r-1}{\\varepsilon_r+1}=0{,}5$-szerese a fémes esetének, ugyanígy $F_y=\\dfrac{2\\alpha F_{21'}}{\\sqrt5}-\\dfrac{F_{21}}{\\sqrt2}-\\alpha F_{22'}$."
+   }
+  ],
+  "jelek": {
+   "F_x": "erő x komponense",
+   "F_y": "erő y komponense",
+   "Q_1": "első ponttöltés",
+   "Q_2": "második ponttöltés",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "d": "hosszegység a rajzon",
+   "F_{21'}": "tükörkép taszítóereje",
+   "F_{21}": "első töltés vonzóereje",
+   "F_{22'}": "saját tükörkép vonzóereje",
+   "\\varphi_P": "P pont potenciálja",
+   "\\alpha": "tükörtöltés aránya"
+  }
+ },
+ {
+  "id": "emt-zh2019a-ket-henger",
+  "title": "Két párhuzamos töltött henger",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-potencial",
+   "emt-energia-elektrosztatika"
+  ],
+  "ev": "2019",
+  "origin": "2019 ősz ZH A, 1. feladat",
+  "statement": "Két párhuzamos, igen hosszú, $a=2$ mm sugarú hengeres vezető tengelye egymástól $d=30$ mm távolságra van levegőben. A hosszegységre eső töltések $q_1=-q_2=5$ nC/m. Az 1. henger tengelye az origóban, a 2. hengeré az $x=d$ helyen van, a P pont koordinátái $(d,\\,h)$.\n\n- a) Mekkora a hengerek közötti $U_{12}$ feszültség?\n- b) Mekkora a térerősség legnagyobb értéke a vezetők felszínén?\n- c) Mekkora a térerősség $y$ komponense a P pontban, ha $h=12$ mm?\n- d) Mekkora vonzóerő hat az egyik vezető $l=5$ m hosszú szakaszára?",
+  "start": "A sugár a távolság tizenötöd része, ezért a hengereket a tengelyükbe tett vonaltöltésekkel helyettesítjük.",
+  "steps": [
+   {
+    "id": "u",
+    "prompt": "Mekkora a hengerek közötti feszültség ($U_{12}$)?",
+    "hints": [
+     "A hengereket a tengelyükbe tett vonaltöltéssel helyettesítjük. Az 1. henger felszínén a saját töltés $a$, a másik $d$ távolságból hat.",
+     "$\\varphi_1=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac{d}{a}$, $\\varphi_2=-\\varphi_1$, így $U_{12}=2\\cdot\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac da$",
+     "$2\\cdot89{,}88\\cdot\\ln15$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 487,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{12}=2\\cdot\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{d}{a}$\n\n**Behelyettesítés:** $q_1\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto30\\ \\mathrm{mm}$, $a\\mapsto2\\ \\mathrm{mm}$\n\n**Számolva:** $U_{12}=2\\cdot89{,}88\\cdot2{,}708\\approx487\\ \\mathrm{V}$"
+   },
+   {
+    "id": "hely",
+    "prompt": "Hol a legnagyobb a térerősség a vezetők felszínén?",
+    "hints": [
+     "Merre mutat a két henger tere a két henger között?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A hengerek egymás felé néző pontjaiban",
+       "correct": true,
+       "why": "Ott a két henger tere azonos irányú, tehát összeadódik."
+      },
+      {
+       "text": "A hengerek egymástól elforduló pontjaiban",
+       "why": "Ott a másik henger tere ellentétes irányú, gyengíti a saját teret."
+      },
+      {
+       "text": "A felszín minden pontján ugyanakkora",
+       "why": "Ez egyetlen, magában álló henger esetén igaz."
+      }
+     ]
+    },
+    "explain": "A hengerek között a pozitív hengertől a negatív felé mutat mindkét tér, ezért az egymás felé néző pontokban adódnak össze."
+   },
+   {
+    "id": "emax",
+    "prompt": "Mekkora a legnagyobb felszíni térerősség ($E_{\\max}$)?",
+    "hints": [
+     "Az 1. henger felszínén a saját töltés $a$, a másik henger $d-a$ távolságból hat.",
+     "$E_{\\max}=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\left(\\dfrac1a+\\dfrac1{d-a}\\right)$",
+     "$89{,}88\\cdot(500+35{,}7)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 48.1,
+     "unit": "kV/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\left(\\dfrac1a+\\dfrac1{d-a}\\right)$\n\n**Behelyettesítés:** $q_1\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $a\\mapsto2\\ \\mathrm{mm}$, $d\\mapsto30\\ \\mathrm{mm}$\n\n**Számolva:** $E_{\\max}=89{,}88\\cdot(500+35{,}7)\\approx48{,}1\\ \\mathrm{kV/m}$\n\nA hengerek egymás felé néző pontjain a legnagyobb, ott a két töltés tere összeadódik."
+   },
+   {
+    "id": "ey",
+    "prompt": "Mekkora az $E_y$ komponens a P pontban, előjellel ($E_y$)?",
+    "hints": [
+     "A 2. henger tere a P pontban tisztán függőleges, és $q_2<0$ miatt lefelé mutat. Az 1. henger terének $y$ komponense a teljes tér $h/\\sqrt{d^2+h^2}$-szerese.",
+     "$E_{1y}=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\cdot\\dfrac{h}{d^2+h^2}$, $E_{2y}=-\\dfrac{q_1}{2\\pi\\varepsilon_0h}$",
+     "$E_{1y}\\approx1{,}033\\,\\mathrm{kV/m}$, $E_{2y}\\approx-7{,}490\\,\\mathrm{kV/m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -6.46,
+     "unit": "kV/m",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_y=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\left(\\dfrac{h}{d^2+h^2}-\\dfrac1h\\right)$\n\n**Behelyettesítés:** $q_1\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto12\\ \\mathrm{mm}$, $d\\mapsto30\\ \\mathrm{mm}$\n\n**Számolva:** $E_y\\approx1{,}033-7{,}490\\approx-6{,}46\\ \\mathrm{kV/m}$\n\nAz első tag az origóbeli $q_1$ terének $y$ komponense, a második a P pont alatti $-q_1$ tere, amely lefelé mutat."
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora vonzóerő hat az $l=5$ m hosszú szakaszra ($F$)?",
+    "hints": [
+     "A 2. henger szakaszára az 1. henger tere hat, amely a 2. henger helyén $\\dfrac{q_1}{2\\pi\\varepsilon_0d}$.",
+     "$F_{12}=\\dfrac{l\\,q_1^2}{2\\pi\\varepsilon_0d}$",
+     "$\\dfrac{5\\cdot25\\cdot10^{-18}}{5{,}563\\cdot10^{-11}\\cdot0{,}03}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 74.9,
+     "unit": "µN",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $F=\\dfrac{l\\,q_1^2}{2\\pi\\,\\varepsilon_0\\,d}$\n\n**Behelyettesítés:** $l\\mapsto5\\ \\mathrm{m}$, $q_1\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $d\\mapsto30\\ \\mathrm{mm}$\n\n**Számolva:** $F=\\dfrac{5\\cdot25\\cdot10^{-18}}{5{,}563\\cdot10^{-11}\\cdot0{,}03}\\approx74{,}9\\ \\mathrm{\\mu N}$"
+   }
+  ],
+  "jelek": {
+   "U_{12}": "hengerek közötti feszültség",
+   "q_1": "vonaltöltés sűrűsége",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "d": "tengelyek távolsága",
+   "a": "henger sugara",
+   "E_{\\max}": "legnagyobb felszíni térerősség",
+   "E_y": "térerősség y komponense",
+   "h": "P pont magassága",
+   "F": "szakaszra ható erő",
+   "l": "szakasz hossza"
+  }
+ },
+ {
+  "id": "emt-potzh2017o-a-reszkapacitas",
+  "title": "Kétvezetékes vonal a föld felett, részkapacitások",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-tukrozes",
+   "emt-vonaltoltes"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH A, I. feladat",
+  "statement": "A föld síkja felett $h=5$ cm magasságban levegőben két hosszú, párhuzamos, $r_0=10$ mm sugarú vezeték van egymástól $d=2h$ távolságra. A föld vezető, potenciálja nulla.\n\n- a) Mekkora a vezetékek potenciálja, ha $q_1=q_2=100$ pC/m?\n- b) Mekkora a hosszegységre eső $C'_{10}$ földkapacitás?\n- c) Mekkora a vezetékek potenciálja, ha $q_1=-q_2=50$ pC/m?\n- d) Mekkora a hosszegységre eső $C'_{12}$ főkapacitás?\n- e) Az 1. vezetéket földeljük, a 2. potenciálja $2$ V. Mekkora töltés van a 2. vezeték $l=30$ cm hosszú szakaszán?\n- f) (IMSc) Mekkora a vezetékpár hosszegységre eső kapacitása, ha a föld $\\varepsilon_r=2{,}5$ szigetelő?",
+  "start": "A földet tükrözéssel, a vezetékeket vonaltöltéssel helyettesítjük. Itt $r_0/h=0{,}2$, a közelítés a határon van, de a feladat ezt várja.",
+  "steps": [
+   {
+    "id": "phi1a",
+    "prompt": "a) $q_1=q_2=100$ pC/m. Mekkora a vezetékek potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "Az 1. vezeték felszínén a négy vonaltöltés távolsága: saját $r_0$, a 2. vezeték $2h$, a saját tükörkép $2h$, a 2. vezeték tükörképe $2\\sqrt2\\,h$.",
+     "$\\varphi_1=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac{2\\sqrt2\\,h}{r_0}$",
+     "$1{,}798\\,\\mathrm{V}\\cdot\\ln14{,}14$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.76,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{2\\sqrt2\\,h}{r_0}$\n\n**Behelyettesítés:** $q_1\\mapsto100\\cdot10^{-12}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto0{,}05\\ \\mathrm{m}$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=1{,}798\\cdot\\ln14{,}14\\approx4{,}76\\ \\mathrm{V}$\n\nA saját tükörkép $2h$, a másik vezeték $2h$, annak tükörképe $2\\sqrt2\\,h$ távolságra van. Szimmetria miatt $\\varphi_2=\\varphi_1$."
+   },
+   {
+    "id": "c10",
+    "prompt": "b) Mekkora a hosszegységre eső földkapacitás ($C'_{10}$)?",
+    "hints": [
+     "Részkapacitásos egyenlet: $q_1=C'_{10}\\varphi_1+C'_{12}(\\varphi_1-\\varphi_2)$.",
+     "Az a) állapotban $\\varphi_1=\\varphi_2$, ezért $C'_{10}=q_1/\\varphi_1$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 21.0,
+     "unit": "pF/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $C'_{10}=\\dfrac{q_1}{\\varphi_1}$\n\n**Behelyettesítés:** $q_1\\mapsto100\\ \\mathrm{pC/m}$, $\\varphi_1\\mapsto4{,}76\\ \\mathrm{V}$\n\n**Számolva:** $C'_{10}=\\dfrac{100}{4{,}76}\\approx21{,}0\\ \\mathrm{pF/m}$\n\nAzonos potenciálnál a két vezeték között nincs feszültség, ezért minden töltés a földkapacitáson ül."
+   },
+   {
+    "id": "phi1c",
+    "prompt": "c) $q_1=-q_2=50$ pC/m. Mekkora az 1. vezeték potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "Most a 2. vezeték és a saját tükörkép tagja azonos előjelű, a 2. vezeték tükörképéé ellentétes.",
+     "$\\varphi_1=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac{\\sqrt2\\,h}{r_0}$",
+     "$0{,}8988\\,\\mathrm{V}\\cdot\\ln7{,}071$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.76,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{\\sqrt2\\,h}{r_0}$\n\n**Behelyettesítés:** $q_1\\mapsto50\\cdot10^{-12}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto0{,}05\\ \\mathrm{m}$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=0{,}8988\\cdot\\ln7{,}071\\approx1{,}76\\ \\mathrm{V}$\n\nMost a másik vezeték és a tükörképe ellentétes előjelű, ezért a $\\sqrt2$ a nevezőbe kerül. És $\\varphi_2=-\\varphi_1$."
+   },
+   {
+    "id": "c12",
+    "prompt": "d) Mekkora a hosszegységre eső főkapacitás ($C'_{12}$)?",
+    "hints": [
+     "Most $\\varphi_1-\\varphi_2=2\\varphi_1$, így $q_1=C'_{10}\\varphi_1+2C'_{12}\\varphi_1$.",
+     "$C'_{12}=\\dfrac12\\left(\\dfrac{q_1}{\\varphi_1}-C'_{10}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.7,
+     "unit": "pF/m",
+     "tol": 0.03
+    },
+    "explain": "**Képlet:** $C'_{12}=\\dfrac12\\left(\\dfrac{q_1}{\\varphi_1}-C'_{10}\\right)$\n\n**Behelyettesítés:** $q_1\\mapsto50\\ \\mathrm{pC/m}$, $\\varphi_1\\mapsto1{,}76\\ \\mathrm{V}$, $C'_{10}\\mapsto21{,}0\\ \\mathrm{pF/m}$\n\n**Számolva:** $C'_{12}=\\dfrac12\\,(28{,}41-21{,}0)\\approx3{,}70\\ \\mathrm{pF/m}$\n\nEllentétes töltéseknél $q_1=C'_{10}\\varphi_1+C'_{12}(\\varphi_1-\\varphi_2)=(C'_{10}+2C'_{12})\\varphi_1$."
+   },
+   {
+    "id": "q",
+    "prompt": "e) Az 1. vezeték földelt, a 2. potenciálja $2$ V. Mekkora töltés van a 2. vezeték $l=0{,}3$ m hosszú szakaszán ($Q$)?",
+    "hints": [
+     "A 2. vezeték egyenlete $q_2=C'_{20}\\varphi_2+C'_{12}(\\varphi_2-0)$, és szimmetria miatt $C'_{20}=C'_{10}$.",
+     "$Q=l\\,(C'_{10}+C'_{12})\\,\\varphi_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 14.8,
+     "unit": "pC",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $Q=l\\,(C'_{10}+C'_{12})\\,\\varphi_2$\n\n**Behelyettesítés:** $l\\mapsto0{,}3\\ \\mathrm{m}$, $C'_{10}\\mapsto21{,}0\\ \\mathrm{pF/m}$, $C'_{12}\\mapsto3{,}70\\ \\mathrm{pF/m}$, $\\varphi_2\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $Q=0{,}3\\cdot(21{,}0+3{,}70)\\cdot2\\approx14{,}8\\ \\mathrm{pC}$\n\nA 2. vezeték töltését a földkapacitás és a földelt 1. vezeték felé eső főkapacitás együtt köti meg."
+   },
+   {
+    "id": "cp",
+    "prompt": "f) (IMSc) A föld $\\varepsilon_r=2{,}5$ szigetelő. Mekkora a vezetékpár hosszegységre eső kapacitása ($C'$)? A tükörtöltés aránya $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}\\approx-0{,}429$.",
+    "hints": [
+     "A tükörtöltés a valódi $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}$-szorosa. A $q_2=-q_1$ állapotot nézzük, a feszültség $2\\varphi_1$.",
+     "$C'=\\dfrac{\\pi\\varepsilon_0}{\\ln\\dfrac{2h(\\sqrt2)^{\\alpha}}{r_0}}$",
+     "$\\alpha\\approx-0{,}429$, a logaritmus argumentuma $8{,}62$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 12.9,
+     "unit": "pF/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $C'=\\dfrac{\\pi\\,\\varepsilon_0}{\\ln\\dfrac{2h\\,(\\sqrt2)^{\\alpha}}{r_0}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $h\\mapsto0{,}05\\ \\mathrm{m}$, $\\alpha\\mapsto-0{,}429$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $C'=\\dfrac{\\pi\\cdot8{,}854}{\\ln8{,}62}\\approx12{,}9\\ \\mathrm{pF/m}$\n\nItt $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}\\approx-0{,}429$ a tükörtöltés aránya, és ellentétes töltéseknél $C'=\\dfrac{q_1}{2\\varphi_1}$."
+   }
+  ],
+  "jelek": {
+   "\\varphi_1": "1. vezeték potenciálja",
+   "q_1": "1. vezeték vonaltöltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "h": "vezetékek magassága",
+   "r_0": "vezeték sugara",
+   "C'_{10}": "földkapacitás hosszegységre",
+   "C'_{12}": "főkapacitás hosszegységre",
+   "Q": "2. vezeték töltése",
+   "l": "szakasz hossza",
+   "\\varphi_2": "2. vezeték potenciálja",
+   "C'": "vezetékpár kapacitása hosszegységre",
+   "\\alpha": "tükörtöltés aránya"
+  }
+ },
+ {
+  "id": "emt-potzh2017o-b-reszkapacitas",
+  "title": "Kétvezetékes vonal a föld felett, részkapacitások, B csoport",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-tukrozes",
+   "emt-vonaltoltes"
+  ],
+  "ev": "2017",
+  "origin": "2017 ősz pótZH B, I. feladat",
+  "statement": "A föld síkja felett $h=6$ cm magasságban levegőben két hosszú, párhuzamos, $r_0=10$ mm sugarú vezeték van egymástól $d=2h$ távolságra. A föld vezető, potenciálja nulla.\n\n- a) Mekkora a vezetékek potenciálja, ha $q_1=q_2=80$ pC/m?\n- b) Mekkora a hosszegységre eső $C'_{10}$ földkapacitás?\n- c) Mekkora a vezetékek potenciálja, ha $q_1=-q_2=150$ pC/m?\n- d) Mekkora a hosszegységre eső $C'_{12}$ főkapacitás?\n- e) Az 1. vezetéket földeljük, a 2. potenciálja $5$ V. Mekkora töltés van a 2. vezeték $l=50$ cm hosszú szakaszán?\n- f) (IMSc) Mekkora a vezetékpár hosszegységre eső kapacitása, ha a föld $\\varepsilon_r=2{,}5$ szigetelő?",
+  "steps": [
+   {
+    "id": "phi1a",
+    "prompt": "a) $q_1=q_2=80$ pC/m. Mekkora a vezetékek potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "Az 1. vezeték felszínén a négy vonaltöltés távolsága: saját $r_0$, a 2. vezeték $2h$, a saját tükörkép $2h$, a 2. vezeték tükörképe $2\\sqrt2\\,h$.",
+     "$\\varphi_1=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac{2\\sqrt2\\,h}{r_0}$",
+     "$1{,}438\\,\\mathrm{V}\\cdot\\ln16{,}97$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.07,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{2\\sqrt2\\,h}{r_0}$\n\n**Behelyettesítés:** $q_1\\mapsto80\\cdot10^{-12}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto0{,}06\\ \\mathrm{m}$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=1{,}438\\cdot\\ln16{,}97\\approx4{,}07\\ \\mathrm{V}$\n\nA saját tükörkép $2h$, a másik vezeték $2h$, annak tükörképe $2\\sqrt2\\,h$ távolságra van. Szimmetria miatt $\\varphi_2=\\varphi_1$."
+   },
+   {
+    "id": "c10",
+    "prompt": "b) Mekkora a hosszegységre eső földkapacitás ($C'_{10}$)?",
+    "hints": [
+     "Részkapacitásos egyenlet: $q_1=C'_{10}\\varphi_1+C'_{12}(\\varphi_1-\\varphi_2)$.",
+     "Az a) állapotban $\\varphi_1=\\varphi_2$, ezért $C'_{10}=q_1/\\varphi_1$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 19.6,
+     "unit": "pF/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $C'_{10}=\\dfrac{q_1}{\\varphi_1}$\n\n**Behelyettesítés:** $q_1\\mapsto80\\ \\mathrm{pC/m}$, $\\varphi_1\\mapsto4{,}07\\ \\mathrm{V}$\n\n**Számolva:** $C'_{10}=\\dfrac{80}{4{,}07}\\approx19{,}6\\ \\mathrm{pF/m}$\n\nAzonos potenciálnál a két vezeték között nincs feszültség, ezért minden töltés a földkapacitáson ül."
+   },
+   {
+    "id": "phi1c",
+    "prompt": "c) $q_1=-q_2=150$ pC/m. Mekkora az 1. vezeték potenciálja ($\\varphi_1$)?",
+    "hints": [
+     "Most a 2. vezeték és a saját tükörkép tagja azonos előjelű, a 2. vezeték tükörképéé ellentétes.",
+     "$\\varphi_1=\\dfrac{q_1}{2\\pi\\varepsilon_0}\\ln\\dfrac{\\sqrt2\\,h}{r_0}$",
+     "$2{,}696\\,\\mathrm{V}\\cdot\\ln8{,}485$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.77,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{q_1}{2\\pi\\,\\varepsilon_0}\\ln\\dfrac{\\sqrt2\\,h}{r_0}$\n\n**Behelyettesítés:** $q_1\\mapsto150\\cdot10^{-12}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto0{,}06\\ \\mathrm{m}$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=2{,}696\\cdot\\ln8{,}485\\approx5{,}77\\ \\mathrm{V}$\n\nMost a másik vezeték és a tükörképe ellentétes előjelű, ezért a $\\sqrt2$ a nevezőbe kerül. És $\\varphi_2=-\\varphi_1$."
+   },
+   {
+    "id": "c12",
+    "prompt": "d) Mekkora a hosszegységre eső főkapacitás ($C'_{12}$)?",
+    "hints": [
+     "Most $\\varphi_1-\\varphi_2=2\\varphi_1$, így $q_1=C'_{10}\\varphi_1+2C'_{12}\\varphi_1$.",
+     "$C'_{12}=\\dfrac12\\left(\\dfrac{q_1}{\\varphi_1}-C'_{10}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.18,
+     "unit": "pF/m",
+     "tol": 0.03
+    },
+    "explain": "**Képlet:** $C'_{12}=\\dfrac12\\left(\\dfrac{q_1}{\\varphi_1}-C'_{10}\\right)$\n\n**Behelyettesítés:** $q_1\\mapsto150\\ \\mathrm{pC/m}$, $\\varphi_1\\mapsto5{,}77\\ \\mathrm{V}$, $C'_{10}\\mapsto19{,}6\\ \\mathrm{pF/m}$\n\n**Számolva:** $C'_{12}=\\dfrac12\\,(26{,}00-19{,}6)\\approx3{,}18\\ \\mathrm{pF/m}$\n\nEllentétes töltéseknél $q_1=C'_{10}\\varphi_1+C'_{12}(\\varphi_1-\\varphi_2)=(C'_{10}+2C'_{12})\\varphi_1$."
+   },
+   {
+    "id": "q",
+    "prompt": "e) Az 1. vezeték földelt, a 2. potenciálja $5$ V. Mekkora töltés van a 2. vezeték $l=0{,}5$ m hosszú szakaszán ($Q$)?",
+    "hints": [
+     "A 2. vezeték egyenlete $q_2=C'_{20}\\varphi_2+C'_{12}(\\varphi_2-0)$, és szimmetria miatt $C'_{20}=C'_{10}$.",
+     "$Q=l\\,(C'_{10}+C'_{12})\\,\\varphi_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 57.1,
+     "unit": "pC",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $Q=l\\,(C'_{10}+C'_{12})\\,\\varphi_2$\n\n**Behelyettesítés:** $l\\mapsto0{,}5\\ \\mathrm{m}$, $C'_{10}\\mapsto19{,}6\\ \\mathrm{pF/m}$, $C'_{12}\\mapsto3{,}18\\ \\mathrm{pF/m}$, $\\varphi_2\\mapsto5\\ \\mathrm{V}$\n\n**Számolva:** $Q=0{,}5\\cdot(19{,}6+3{,}18)\\cdot5\\approx57{,}1\\ \\mathrm{pC}$\n\nA 2. vezeték töltését a földkapacitás és a földelt 1. vezeték felé eső főkapacitás együtt köti meg."
+   },
+   {
+    "id": "cp",
+    "prompt": "f) (IMSc) A föld $\\varepsilon_r=2{,}5$ szigetelő. Mekkora a vezetékpár hosszegységre eső kapacitása ($C'$)? A tükörtöltés aránya $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}\\approx-0{,}429$.",
+    "hints": [
+     "A tükörtöltés a valódi $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}$-szorosa. A $q_2=-q_1$ állapotot nézzük, a feszültség $2\\varphi_1$.",
+     "$C'=\\dfrac{\\pi\\varepsilon_0}{\\ln\\dfrac{2h(\\sqrt2)^{\\alpha}}{r_0}}$",
+     "$\\alpha\\approx-0{,}429$, a logaritmus argumentuma $10{,}34$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 11.9,
+     "unit": "pF/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $C'=\\dfrac{\\pi\\,\\varepsilon_0}{\\ln\\dfrac{2h\\,(\\sqrt2)^{\\alpha}}{r_0}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\ \\mathrm{pF/m}$, $h\\mapsto0{,}06\\ \\mathrm{m}$, $\\alpha\\mapsto-0{,}429$, $r_0\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $C'=\\dfrac{\\pi\\cdot8{,}854}{\\ln10{,}34}\\approx11{,}9\\ \\mathrm{pF/m}$\n\nItt $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}\\approx-0{,}429$ a tükörtöltés aránya, és ellentétes töltéseknél $C'=\\dfrac{q_1}{2\\varphi_1}$."
+   }
+  ],
+  "summary": "A B csoport kulcsában az f) részre $12{,}1$ pF/m szerepel, de az A csoporttal azonos képletből $11{,}9$ pF/m adódik. A kulcs értéke valószínűleg számolási elírás.",
+  "jelek": {
+   "\\varphi_1": "1. vezeték potenciálja",
+   "q_1": "1. vezeték vonaltöltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "h": "vezetékek magassága",
+   "r_0": "vezeték sugara",
+   "C'_{10}": "földkapacitás hosszegységre",
+   "C'_{12}": "főkapacitás hosszegységre",
+   "Q": "2. vezeték töltése",
+   "l": "szakasz hossza",
+   "\\varphi_2": "2. vezeték potenciálja",
+   "C'": "vezetékpár kapacitása hosszegységre",
+   "\\alpha": "tükörtöltés aránya"
+  }
+ },
+ {
+  "id": "emt-zh2018t-hengerkondenzator",
+  "title": "Hengerkondenzátor: kapacitás, energia, átütés, szivárgás",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-vonaltoltes",
+   "emt-energia-elektrosztatika",
+   "emt-aramlasi-analogia"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz ZH A és B, II. feladat",
+  "statement": "Egy hengerkondenzátor belső elektródájának sugara $r_1=2$ mm, külső elektródájának belső sugara $r_2=4$ mm, a hengerek hossza $l=25$ mm. A szigetelő dielektromos állandója $\\varepsilon_r=2{,}25$. A hengerek végein fellépő jelenségektől eltekintünk.\n\n- a) Mekkora a kapacitás?\n- b) Mennyi a tárolt energia $U_0=10$ V feszültségen?\n- c) Legfeljebb mekkora feszültség kapcsolható rá, ha a szigetelő átütési szilárdsága $E_{\\max}=25$ MV/m?\n- d) Mekkora szivárgási áram folyik $U_1=2$ kV feszültségen, ha a szigetelő fajlagos vezetőképessége $\\sigma=10^{-13}$ S/m?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlet adja a kondenzátor kapacitását?",
+    "hints": [
+     "Milyen szimmetriájú a tér a két elektróda között?",
+     "Gauss-tételből $E(r)$, ezt integrálva $U$, végül $C=Q/U$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_r l}{\\ln(r_2/r_1)}$",
+       "correct": true,
+       "why": "Hengerkondenzátor: a tér $1/r$ szerint csökken, integrálja logaritmus."
+      },
+      {
+       "text": "$C=\\dfrac{4\\pi\\varepsilon_0\\varepsilon_r}{\\frac1{r_1}-\\frac1{r_2}}$",
+       "why": "Gömbkondenzátor: a tér $1/r^2$ szerint csökken. Itt nem ez kell, a feladat hengerkondenzátorra vonatkozik."
+      },
+      {
+       "text": "$C=\\dfrac{\\varepsilon_0\\varepsilon_r A}{d}$",
+       "why": "Síkkondenzátor: homogén tér két párhuzamos lemez között. Itt nem ez kell, a feladat hengerkondenzátorra vonatkozik."
+      }
+     ]
+    },
+    "explain": "A Gauss-tétel a szimmetriának megfelelő felületre adja $E(r)$-t, ennek integrálja a feszültség, és $C=Q/U$. Hengerkondenzátor: a tér $1/r$ szerint csökken, integrálja logaritmus."
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a kondenzátor kapacitása ($C$)?",
+    "hints": [
+     "Gauss-tétel hengerpalástra: $E(r)=\\dfrac{q}{2\\pi\\varepsilon_0\\varepsilon_rr}$, ennek integrálja a feszültség.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_rl}{\\ln(r_2/r_1)}$",
+     "$\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2{,}25\\cdot0{,}025}{\\ln2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.51,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,\\varepsilon_r\\,l}{\\ln(r_2/r_1)}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2{,}25$, $l\\mapsto25\\ \\mathrm{mm}$, $r_2\\mapsto4\\ \\mathrm{mm}$, $r_1\\mapsto2\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2{,}25\\cdot25\\cdot10^{-3}}{0{,}6931}\\approx4{,}51\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "w",
+    "prompt": "Mennyi a tárolt energia $U_0=10$ V feszültségen ($W$)?",
+    "hints": [
+     "Kondenzátor energiája.",
+     "$W=\\frac12CU_0^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 226,
+     "unit": "pJ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $W=\\dfrac12\\,C\\,U_0^2$\n\n**Behelyettesítés:** $C\\mapsto4{,}515\\ \\mathrm{pF}$, $U_0\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $W=\\dfrac12\\cdot4{,}515\\cdot10^{-12}\\cdot10^2\\approx226\\ \\mathrm{pJ}$"
+   },
+   {
+    "id": "umax",
+    "prompt": "Legfeljebb mekkora feszültség kapcsolható a kondenzátorra átütés nélkül ($U_{\\max}$)?",
+    "hints": [
+     "A térerősség $1/r$ szerint csökken, a legnagyobb a belső elektróda felszínén.",
+     "$E(r_1)=\\dfrac{U}{r_1\\ln(r_2/r_1)}\\le E_{\\max}\\Rightarrow U_{\\max}=E_{\\max}\\,r_1\\ln\\dfrac{r_2}{r_1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 34.7,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{\\max}=E_{\\max}\\,r_1\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $E_{\\max}\\mapsto25\\ \\mathrm{MV/m}$, $r_1\\mapsto2\\ \\mathrm{mm}$, $r_2\\mapsto4\\ \\mathrm{mm}$\n\n**Számolva:** $U_{\\max}=25\\cdot10^6\\cdot2\\cdot10^{-3}\\cdot0{,}6931\\approx34{,}7\\ \\mathrm{kV}$\n\nA térerősség a belső elektróda felszínén a legnagyobb, ott éri el először az átütési szilárdságot."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora szivárgási áram folyik $U_1=2\\cdot10^{3}$ V feszültségen ($I$)?",
+    "hints": [
+     "A gyengén vezető szigetelőben az áramlási tér ugyanolyan alakú, mint az elektrosztatikus ($\\varepsilon\\leftrightarrow\\sigma$, $C\\leftrightarrow G$).",
+     "$G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$, $I=GU_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 45,
+     "unit": "pA",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2{,}25$, $C\\mapsto4{,}515\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0227\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx45{,}0\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
+   }
+  ],
+  "summary": "Itt a $\\sigma$ a fajlagos vezetőképesség, nem a felületi töltéssűrűség. A mértékegység dönt: S/m vezetőképesség, As/m$^2$ töltéssűrűség.",
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "l": "hengerek hossza",
+   "r_1": "belső elektróda sugara",
+   "r_2": "külső elektróda sugara",
+   "W": "tárolt energia",
+   "U_0": "feszültség",
+   "U_{\\max}": "legnagyobb feszültség",
+   "E_{\\max}": "átütési szilárdság",
+   "I": "szivárgási áram",
+   "\\sigma": "fajlagos vezetőképesség",
+   "U_1": "feszültség"
+  }
+ },
+ {
+  "id": "emt-zh2022-potpot-hengerkondenzator",
+  "title": "Hengerkondenzátor, r₁ = 3 mm, r₂ = 5 mm",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-vonaltoltes",
+   "emt-energia-elektrosztatika",
+   "emt-aramlasi-analogia"
+  ],
+  "ev": "2022",
+  "origin": "2022 ősz pót pótZH, II. feladat",
+  "statement": "Egy hengerkondenzátor belső elektródájának sugara $r_1=3$ mm, külső elektródájának belső sugara $r_2=5$ mm, a hengerek hossza $l=20$ mm. A szigetelő dielektromos állandója $\\varepsilon_r=3$. A hengerek végein fellépő jelenségektől eltekintünk.\n\n- a) Mekkora a kapacitás?\n- b) Mennyi a tárolt energia $U_0=10$ V feszültségen?\n- c) Legfeljebb mekkora feszültség kapcsolható rá, ha a szigetelő átütési szilárdsága $E_{\\max}=25$ MV/m?\n- d) Mekkora szivárgási áram folyik $U_1=2$ kV feszültségen, ha a szigetelő fajlagos vezetőképessége $\\sigma=10^{-13}$ S/m?",
+  "steps": [
+   {
+    "id": "c",
+    "prompt": "Mekkora a kondenzátor kapacitása ($C$)?",
+    "hints": [
+     "Gauss-tétel hengerpalástra: $E(r)=\\dfrac{q}{2\\pi\\varepsilon_0\\varepsilon_rr}$, ennek integrálja a feszültség.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_rl}{\\ln(r_2/r_1)}$",
+     "$\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot3\\cdot0{,}02}{\\ln1{,}67}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.53,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,\\varepsilon_r\\,l}{\\ln(r_2/r_1)}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$, $l\\mapsto20\\ \\mathrm{mm}$, $r_2\\mapsto5\\ \\mathrm{mm}$, $r_1\\mapsto3\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot3\\cdot20\\cdot10^{-3}}{0{,}5108}\\approx6{,}53\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "w",
+    "prompt": "Mennyi a tárolt energia $U_0=10$ V feszültségen ($W$)?",
+    "hints": [
+     "Kondenzátor energiája.",
+     "$W=\\frac12CU_0^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 327,
+     "unit": "pJ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $W=\\dfrac12\\,C\\,U_0^2$\n\n**Behelyettesítés:** $C\\mapsto6{,}534\\ \\mathrm{pF}$, $U_0\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $W=\\dfrac12\\cdot6{,}534\\cdot10^{-12}\\cdot10^2\\approx327\\ \\mathrm{pJ}$"
+   },
+   {
+    "id": "umax",
+    "prompt": "Legfeljebb mekkora feszültség kapcsolható a kondenzátorra átütés nélkül ($U_{\\max}$)?",
+    "hints": [
+     "A térerősség $1/r$ szerint csökken, a legnagyobb a belső elektróda felszínén.",
+     "$E(r_1)=\\dfrac{U}{r_1\\ln(r_2/r_1)}\\le E_{\\max}\\Rightarrow U_{\\max}=E_{\\max}\\,r_1\\ln\\dfrac{r_2}{r_1}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 38.3,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{\\max}=E_{\\max}\\,r_1\\ln\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $E_{\\max}\\mapsto25\\ \\mathrm{MV/m}$, $r_1\\mapsto3\\ \\mathrm{mm}$, $r_2\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $U_{\\max}=25\\cdot10^6\\cdot3\\cdot10^{-3}\\cdot0{,}5108\\approx38{,}3\\ \\mathrm{kV}$\n\nA térerősség a belső elektróda felszínén a legnagyobb, ott éri el először az átütési szilárdságot."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora szivárgási áram folyik $U_1=2\\cdot10^{3}$ V feszültségen ($I$)?",
+    "hints": [
+     "A gyengén vezető szigetelőben az áramlási tér ugyanolyan alakú, mint az elektrosztatikus ($\\varepsilon\\leftrightarrow\\sigma$, $C\\leftrightarrow G$).",
+     "$G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$, $I=GU_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 49,
+     "unit": "pA",
+     "tol": 0.02
+    },
+    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$, $C\\mapsto6{,}534\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0246\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx49{,}0\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
+   }
+  ],
+  "summary": "Itt a $\\sigma$ a fajlagos vezetőképesség, nem a felületi töltéssűrűség. A mértékegység dönt: S/m vezetőképesség, As/m$^2$ töltéssűrűség.",
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "l": "hengerek hossza",
+   "r_1": "belső elektróda sugara",
+   "r_2": "külső elektróda sugara",
+   "W": "tárolt energia",
+   "U_0": "feszültség",
+   "U_{\\max}": "legnagyobb feszültség",
+   "E_{\\max}": "átütési szilárdság",
+   "I": "szivárgási áram",
+   "\\sigma": "fajlagos vezetőképesség",
+   "U_1": "feszültség"
+  }
+ },
+ {
+  "id": "emt-potzh2018t-gombkondenzator",
+  "title": "Gömbkondenzátor: kapacitás, energia, átütés, szivárgás",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-ponttoltes",
+   "emt-energia-elektrosztatika",
+   "emt-aramlasi-analogia"
+  ],
+  "ev": "2018",
+  "origin": "2018 tavasz pótZH, II. feladat",
+  "statement": "Egy gömbkondenzátor belső elektródájának sugara $r_1=5$ mm, külső elektródájának belső sugara $r_2=10$ mm. A szigetelő dielektromos állandója $\\varepsilon_r=3{,}2$.\n\n- a) Mekkora a kapacitás?\n- b) Mennyi a tárolt energia $U_0=100$ V feszültségen?\n- c) Legfeljebb mekkora feszültség kapcsolható rá, ha a szigetelő átütési szilárdsága $E_{\\max}=2$ MV/m?\n- d) Mekkora szivárgási áram folyik $U_1=2$ kV feszültségen, ha a szigetelő fajlagos vezetőképessége $\\sigma=10^{-13}$ S/m?",
+  "steps": [
+   {
+    "id": "keplet",
+    "prompt": "Melyik képlet adja a kondenzátor kapacitását?",
+    "hints": [
+     "Milyen szimmetriájú a tér a két elektróda között?",
+     "Gauss-tételből $E(r)$, ezt integrálva $U$, végül $C=Q/U$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_r l}{\\ln(r_2/r_1)}$",
+       "why": "Hengerkondenzátor: a tér $1/r$ szerint csökken, integrálja logaritmus. Itt nem ez kell, a feladat gömbkondenzátorra vonatkozik."
+      },
+      {
+       "text": "$C=\\dfrac{4\\pi\\varepsilon_0\\varepsilon_r}{\\frac1{r_1}-\\frac1{r_2}}$",
+       "correct": true,
+       "why": "Gömbkondenzátor: a tér $1/r^2$ szerint csökken."
+      },
+      {
+       "text": "$C=\\dfrac{\\varepsilon_0\\varepsilon_r A}{d}$",
+       "why": "Síkkondenzátor: homogén tér két párhuzamos lemez között. Itt nem ez kell, a feladat gömbkondenzátorra vonatkozik."
+      }
+     ]
+    },
+    "explain": "A Gauss-tétel a szimmetriának megfelelő felületre adja $E(r)$-t, ennek integrálja a feszültség, és $C=Q/U$. Gömbkondenzátor: a tér $1/r^2$ szerint csökken."
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a kapacitás ($C$)?",
+    "hints": [
+     "Gauss-tétel gömbfelületre: $E(r)=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_rr^2}$.",
+     "$C=\\dfrac{4\\pi\\varepsilon_0\\varepsilon_r}{\\frac1{r_1}-\\frac1{r_2}}$",
+     "$\\dfrac{1{,}1127\\cdot10^{-10}\\cdot3{,}2}{200-100}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.56,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{4\\pi\\,\\varepsilon_0\\,\\varepsilon_r}{\\dfrac1{r_1}-\\dfrac1{r_2}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3{,}2$, $r_1\\mapsto5\\ \\mathrm{mm}$, $r_2\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{1{,}1127\\cdot10^{-10}\\cdot3{,}2}{200-100}\\approx3{,}56\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "w",
+    "prompt": "Mennyi a tárolt energia $U_0=100$ V feszültségen ($W$)?",
+    "hints": [
+     "Kondenzátor energiája.",
+     "$W=\\frac12CU_0^2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.8,
+     "unit": "nJ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $W=\\dfrac12\\,C\\,U_0^2$\n\n**Behelyettesítés:** $C\\mapsto3{,}56\\ \\mathrm{pF}$, $U_0\\mapsto100\\ \\mathrm{V}$\n\n**Számolva:** $W=\\dfrac12\\cdot3{,}56\\cdot10^{-12}\\cdot100^2\\approx17{,}8\\ \\mathrm{nJ}$"
+   },
+   {
+    "id": "umax",
+    "prompt": "Legfeljebb mekkora feszültség kapcsolható rá átütés nélkül ($U_{\\max}$)?",
+    "hints": [
+     "A térerősség $1/r^2$ szerint csökken, a legnagyobb a belső gömb felszínén.",
+     "$U_{\\max}=E_{\\max}\\,r_1^2\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)$",
+     "$2\\cdot10^6\\cdot25\\cdot10^{-6}\\cdot100$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.0,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{\\max}=E_{\\max}\\,r_1^2\\left(\\dfrac1{r_1}-\\dfrac1{r_2}\\right)$\n\n**Behelyettesítés:** $E_{\\max}\\mapsto2\\ \\mathrm{MV/m}$, $r_1\\mapsto5\\ \\mathrm{mm}$, $r_2\\mapsto10\\ \\mathrm{mm}$\n\n**Számolva:** $U_{\\max}=2\\cdot10^6\\cdot25\\cdot10^{-6}\\cdot100=5{,}0\\ \\mathrm{kV}$\n\nA térerősség a belső elektróda felszínén a legnagyobb."
+   },
+   {
+    "id": "i",
+    "prompt": "Mekkora szivárgási áram folyik $U_1=2$ kV feszültségen ($I$)?",
+    "hints": [
+     "Analógia: $\\varepsilon\\leftrightarrow\\sigma$, $C\\leftrightarrow G$.",
+     "$G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$, $I=GU_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 25,
+     "unit": "pA",
+     "tol": 0.03
+    },
+    "explain": "**Képlet:** $I=\\dfrac{\\sigma}{\\varepsilon_0\\,\\varepsilon_r}\\,C\\,U_1$\n\n**Behelyettesítés:** $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3{,}2$, $C\\mapsto3{,}56\\ \\mathrm{pF}$, $U_1\\mapsto2\\ \\mathrm{kV}$\n\n**Számolva:** $I\\approx0{,}0126\\ \\mathrm{pS}\\cdot2000\\ \\mathrm{V}\\approx25\\ \\mathrm{pA}$\n\nA vezetés és a kapacitás tere ugyanaz, ezért $G=\\dfrac{\\sigma}{\\varepsilon_0\\varepsilon_r}C$."
+   }
+  ],
+  "summary": "Itt a $\\sigma$ a fajlagos vezetőképesség, nem a felületi töltéssűrűség. A mértékegység dönt: S/m vezetőképesség, As/m$^2$ töltéssűrűség.",
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "r_1": "belső elektróda sugara",
+   "r_2": "külső elektróda sugara",
+   "W": "tárolt energia",
+   "U_0": "feszültség",
+   "U_{\\max}": "legnagyobb feszültség",
+   "E_{\\max}": "átütési szilárdság",
+   "I": "szivárgási áram",
+   "\\sigma": "fajlagos vezetőképesség",
+   "U_1": "feszültség"
+  }
+ },
+ {
+  "id": "emt-zh2021a-retegzett-hengerkondenzator",
+  "title": "Rétegzett hengerkondenzátor, kapacitás és szivárgás",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-gauss",
+   "emt-retegzett-aramlas"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz ZH A, 2. feladat",
+  "statement": "Egy keresztirányban rétegzett hengerkondenzátor méretei: $R_1=1$ mm, $R_2=3$ mm, $R_3=5$ mm és $l=3$ cm. A rétegek relatív dielektromos állandói $\\varepsilon_1$ és $\\varepsilon_2$, vezetőképességeik $\\sigma_1$ és $\\sigma_2$.\n\nElőször a két réteg tökéletes szigetelő.\n\n- a) Mekkora a kapacitás, ha $\\varepsilon_1=\\varepsilon_2=2{,}25$?\n- b) Mekkora a kapacitás, ha $\\varepsilon_1=2{,}25$ és $\\varepsilon_2=3{,}3$?\n\nLegyen ezután $\\sigma_1=10^{-12}$ S/m és $\\sigma_2=10^{-13}$ S/m.\n\n- c) A fegyverzetek közötti feszültség $U=1$ kV. Mekkora a szivárgási áram?",
+  "steps": [
+   {
+    "id": "ca",
+    "prompt": "a) Mekkora a kapacitás, ha $\\varepsilon_1=\\varepsilon_2=2{,}25$ ($C$)?",
+    "hints": [
+     "Egyforma rétegekkel ez egyszerű hengerkondenzátor $R_1$ és $R_3$ sugarakkal.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_1l}{\\ln(R_3/R_1)}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.33,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,\\varepsilon_1\\,l}{\\ln(R_3/R_1)}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $l\\mapsto0{,}03\\ \\mathrm{m}$, $R_3\\mapsto5\\ \\mathrm{mm}$, $R_1\\mapsto1\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2{,}25\\cdot0{,}03}{1{,}609}\\approx2{,}33\\ \\mathrm{pF}$\n\nAzonos rétegeknél a kondenzátor egyetlen homogén hengerkondenzátor."
+   },
+   {
+    "id": "kapcsolas",
+    "prompt": "Hogyan kapcsolódik a két réteg kapacitása?",
+    "hints": [
+     "Ugyanaz a töltés vagy ugyanaz a feszültség jut a két rétegre?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Sorosan: $\\dfrac1C=\\dfrac1{C_1}+\\dfrac1{C_2}$",
+       "correct": true,
+       "why": "A rétegeken ugyanaz a töltés ül, és a feszültségek összeadódnak."
+      },
+      {
+       "text": "Párhuzamosan: $C=C_1+C_2$",
+       "why": "Ez akkor igaz, ha a rétegek egymás mellett, ugyanarra a feszültségre kapcsolva vannak (hosszanti rétegzés)."
+      },
+      {
+       "text": "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_1l}{\\ln(R_3/R_1)}$, a második réteg nem számít",
+       "why": "Ez csak egyforma rétegeknél igaz, ahogy az a) részben."
+      }
+     ]
+    },
+    "explain": "Keresztirányú rétegzésnél ugyanaz a töltés megy át mindkét rétegen, a feszültségek összeadódnak, tehát a rétegkapacitások sorosak. A szivárgási vezetések is sorosak."
+   },
+   {
+    "id": "cb",
+    "prompt": "b) Mekkora a kapacitás, ha $\\varepsilon_1=2{,}25$ és $\\varepsilon_2=3{,}3$ ($C$)?",
+    "hints": [
+     "$D=q/(2\\pi r)$ mindkét rétegben, $E=D/(\\varepsilon_0\\varepsilon_i)$, a rétegfeszültségek összeadódnak.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0l}{\\frac1{\\varepsilon_1}\\ln\\frac{R_2}{R_1}+\\frac1{\\varepsilon_2}\\ln\\frac{R_3}{R_2}}$",
+     "$\\ln\\frac{R_2}{R_1}=1{,}099$, $\\ln\\frac{R_3}{R_2}=0{,}5108$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.6,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,l}{\\dfrac1{\\varepsilon_1}\\ln\\dfrac{R_2}{R_1}+\\dfrac1{\\varepsilon_2}\\ln\\dfrac{R_3}{R_2}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $l\\mapsto0{,}03\\ \\mathrm{m}$, $\\varepsilon_1\\mapsto2{,}25$, $\\varepsilon_2\\mapsto3{,}3$, $R_1\\mapsto1\\ \\mathrm{mm}$, $R_2\\mapsto3\\ \\mathrm{mm}$, $R_3\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot0{,}03}{0{,}4883+0{,}1548}\\approx2{,}60\\ \\mathrm{pF}$\n\nA két réteg sorba kapcsolt kondenzátor."
+   },
+   {
+    "id": "i",
+    "prompt": "c) $\\sigma_1=10^{-12}$ S/m, $\\sigma_2=10^{-13}$ S/m, $U=1000$ V. Mekkora a szivárgási áram ($I$)?",
+    "hints": [
+     "Stacionárius áramlásnál $J(r)=I/(2\\pi rl)$ mindkét rétegben, $E=J/\\sigma_i$. Ugyanaz a szerkezet, mint a b) részben, $\\varepsilon_0\\varepsilon_i$ helyett $\\sigma_i$.",
+     "$I=\\dfrac{2\\pi l\\,U}{\\frac1{\\sigma_1}\\ln\\frac{R_2}{R_1}+\\frac1{\\sigma_2}\\ln\\frac{R_3}{R_2}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30.4,
+     "unit": "pA",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $I=\\dfrac{2\\pi\\,l\\,U}{\\dfrac1{\\sigma_1}\\ln\\dfrac{R_2}{R_1}+\\dfrac1{\\sigma_2}\\ln\\dfrac{R_3}{R_2}}$\n\n**Behelyettesítés:** $l\\mapsto0{,}03\\ \\mathrm{m}$, $U\\mapsto1000\\ \\mathrm{V}$, $\\sigma_1\\mapsto10^{-12}\\ \\mathrm{S/m}$, $\\sigma_2\\mapsto10^{-13}\\ \\mathrm{S/m}$, $R_1\\mapsto1\\ \\mathrm{mm}$, $R_2\\mapsto3\\ \\mathrm{mm}$, $R_3\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $I=\\dfrac{2\\pi\\cdot0{,}03\\cdot1000}{1{,}099\\cdot10^{12}+5{,}108\\cdot10^{12}}\\approx30{,}4\\ \\mathrm{pA}$\n\nA két réteg szivárgási ellenállása sorba kapcsolódik."
+   }
+  ],
+  "summary": "A kulcs a b) részre $2{,}59$ pF-ot ad, pontosan $2{,}595$ pF, helyesen kerekítve $2{,}60$ pF. A kapacitásnál a permittivitás, a szivárgásnál a vezetőképesség dönti el, melyik réteg dominál. Itt a külső réteg vezet rosszabbul, ezért főleg az korlátozza az áramot.",
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "l": "kondenzátor hossza",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "I": "szivárgási áram",
+   "U": "fegyverzetek feszültsége",
+   "\\sigma_1": "belső réteg vezetőképessége",
+   "\\sigma_2": "külső réteg vezetőképessége"
+  }
+ },
+ {
+  "id": "emt-zh2021b-retegzett-hengerkondenzator",
+  "title": "Rétegzett hengerkondenzátor, B csoport",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-gauss",
+   "emt-retegzett-aramlas"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz ZH B, 2. feladat",
+  "statement": "Egy keresztirányban rétegzett hengerkondenzátor méretei: $R_1=1{,}5$ mm, $R_2=3{,}5$ mm, $R_3=5{,}5$ mm és $l=3{,}5$ cm. A rétegek relatív dielektromos állandói $\\varepsilon_1$ és $\\varepsilon_2$, vezetőképességeik $\\sigma_1$ és $\\sigma_2$.\n\nElőször a két réteg tökéletes szigetelő.\n\n- a) Mekkora a kapacitás, ha $\\varepsilon_1=\\varepsilon_2=2{,}25$?\n- b) Mekkora a kapacitás, ha $\\varepsilon_1=2{,}25$ és $\\varepsilon_2=3{,}3$?\n\nLegyen ezután $\\sigma_1=10^{-12}$ S/m és $\\sigma_2=10^{-13}$ S/m.\n\n- c) A fegyverzetek közötti feszültség $U=1{,}5$ kV. Mekkora a szivárgási áram?",
+  "steps": [
+   {
+    "id": "ca",
+    "prompt": "a) Mekkora a kapacitás, ha $\\varepsilon_1=\\varepsilon_2=2{,}25$ ($C$)?",
+    "hints": [
+     "Egyforma rétegekkel ez egyszerű hengerkondenzátor $R_1$ és $R_3$ sugarakkal.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0\\varepsilon_1l}{\\ln(R_3/R_1)}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.37,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,\\varepsilon_1\\,l}{\\ln(R_3/R_1)}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $l\\mapsto0{,}035\\ \\mathrm{m}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot2{,}25\\cdot0{,}035}{1{,}299}\\approx3{,}37\\ \\mathrm{pF}$\n\nAzonos rétegeknél a kondenzátor egyetlen homogén hengerkondenzátor."
+   },
+   {
+    "id": "cb",
+    "prompt": "b) Mekkora a kapacitás, ha $\\varepsilon_1=2{,}25$ és $\\varepsilon_2=3{,}3$ ($C$)?",
+    "hints": [
+     "$D=q/(2\\pi r)$ mindkét rétegben, $E=D/(\\varepsilon_0\\varepsilon_i)$, a rétegfeszültségek összeadódnak.",
+     "$C=\\dfrac{2\\pi\\varepsilon_0l}{\\frac1{\\varepsilon_1}\\ln\\frac{R_2}{R_1}+\\frac1{\\varepsilon_2}\\ln\\frac{R_3}{R_2}}$",
+     "$\\ln\\frac{R_2}{R_1}=0{,}8473$, $\\ln\\frac{R_3}{R_2}=0{,}452$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.79,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{2\\pi\\,\\varepsilon_0\\,l}{\\dfrac1{\\varepsilon_1}\\ln\\dfrac{R_2}{R_1}+\\dfrac1{\\varepsilon_2}\\ln\\dfrac{R_3}{R_2}}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $l\\mapsto0{,}035\\ \\mathrm{m}$, $\\varepsilon_1\\mapsto2{,}25$, $\\varepsilon_2\\mapsto3{,}3$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$, $R_2\\mapsto3{,}5\\ \\mathrm{mm}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $C=\\dfrac{2\\pi\\cdot8{,}854\\cdot10^{-12}\\cdot0{,}035}{0{,}3766+0{,}137}\\approx3{,}79\\ \\mathrm{pF}$\n\nA két réteg sorba kapcsolt kondenzátor."
+   },
+   {
+    "id": "i",
+    "prompt": "c) $\\sigma_1=10^{-12}$ S/m, $\\sigma_2=10^{-13}$ S/m, $U=1500$ V. Mekkora a szivárgási áram ($I$)?",
+    "hints": [
+     "Stacionárius áramlásnál $J(r)=I/(2\\pi rl)$ mindkét rétegben, $E=J/\\sigma_i$. Ugyanaz a szerkezet, mint a b) részben, $\\varepsilon_0\\varepsilon_i$ helyett $\\sigma_i$.",
+     "$I=\\dfrac{2\\pi l\\,U}{\\frac1{\\sigma_1}\\ln\\frac{R_2}{R_1}+\\frac1{\\sigma_2}\\ln\\frac{R_3}{R_2}}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 61.5,
+     "unit": "pA",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $I=\\dfrac{2\\pi\\,l\\,U}{\\dfrac1{\\sigma_1}\\ln\\dfrac{R_2}{R_1}+\\dfrac1{\\sigma_2}\\ln\\dfrac{R_3}{R_2}}$\n\n**Behelyettesítés:** $l\\mapsto0{,}035\\ \\mathrm{m}$, $U\\mapsto1500\\ \\mathrm{V}$, $\\sigma_1\\mapsto10^{-12}\\ \\mathrm{S/m}$, $\\sigma_2\\mapsto10^{-13}\\ \\mathrm{S/m}$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$, $R_2\\mapsto3{,}5\\ \\mathrm{mm}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $I=\\dfrac{2\\pi\\cdot0{,}035\\cdot1500}{8{,}473\\cdot10^{11}+4{,}52\\cdot10^{12}}\\approx61{,}5\\ \\mathrm{pA}$\n\nA két réteg szivárgási ellenállása sorba kapcsolódik."
+   }
+  ],
+  "summary": "A B csoport kulcsa a vezetéseket párhuzamosnak nevezi, de valójában sorosak: a szivárgási áram egymás után halad át a két rétegen. A kulcs képlete és végeredménye ennek megfelelően helyes.",
+  "jelek": {
+   "C": "kapacitás",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "l": "kondenzátor hossza",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "I": "szivárgási áram",
+   "U": "fegyverzetek feszültsége",
+   "\\sigma_1": "belső réteg vezetőképessége",
+   "\\sigma_2": "külső réteg vezetőképessége"
+  }
+ },
+ {
+  "id": "emt-potzh2021a-retegzett-gomb-atutes",
+  "title": "Rétegzett gömbkondenzátor: térerősség, átütés, szivárgás",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-gauss",
+   "emt-energia-elektrosztatika",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz pótZH A, 2. feladat",
+  "statement": "Egy rétegzett gömbkondenzátor méretei: $R_1=1$ mm, $R_2=3$ mm, $R_3=5$ mm. A fegyverzetek közé $U=1$ kV feszültséget kapcsolunk, ekkor a fegyverzeteken $\\pm Q$ töltés gyűlik össze, $Q=330{,}3$ pC. A rétegek tökéletes szigetelők, $\\varepsilon_1=2{,}25$ (belső) és $\\varepsilon_2=3{,}3$ (külső).\n\n- a) Adja meg a térerősség nagyságát a sugár függvényében $R_1<r<R_3$ között, a határátmeneteknél is!\n- b) Legfeljebb mekkora feszültség kapcsolható rá, ha a rétegek átütési szilárdsága $E_{1,\\mathrm{krit}}=200$ kV/cm és $E_{2,\\mathrm{krit}}=250$ kV/cm?\n- c) Ha $\\sigma_1=\\sigma_2=10^{-13}$ S/m, mekkora a szivárgási ellenállás?",
+  "steps": [
+   {
+    "id": "e1",
+    "prompt": "Mekkora a térerősség a belső fegyverzet felszínén ($r=R_1$)?",
+    "hints": [
+     "Gauss-tétel: $D(r)=\\dfrac{Q}{4\\pi r^2}$ mindkét rétegben, $E=D/(\\varepsilon_0\\varepsilon_i)$.",
+     "$E_1=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}$",
+     "$\\dfrac{2{,}969}{2{,}25\\cdot(1\\cdot10^{-3})^2}\\,\\mathrm{V/m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 13.2,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_1=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_1^2}$\n\n**Behelyettesítés:** $Q\\mapsto330{,}3\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $R_1\\mapsto1\\ \\mathrm{mm}$\n\n**Számolva:** $E_1\\approx13{,}19\\ \\mathrm{kV/cm}$"
+   },
+   {
+    "id": "e2",
+    "prompt": "Mekkora a térerősség a réteghatáron, a belső rétegben ($r=R_2^-$)?",
+    "hints": [
+     "Ugyanaz a képlet, $R_2$ sugárral és $\\varepsilon_1$-gyel.",
+     "$E_2=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_2^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.47,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_2=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_2^2}$\n\n**Behelyettesítés:** $Q\\mapsto330{,}3\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $R_2\\mapsto3\\ \\mathrm{mm}$\n\n**Számolva:** $E_2\\approx1{,}47\\ \\mathrm{kV/cm}$"
+   },
+   {
+    "id": "e2p",
+    "prompt": "Mekkora a térerősség a réteghatáron, a külső rétegben ($r=R_2^+$)?",
+    "hints": [
+     "A határon $D$ folytonos, de $E$ ugrik: $\\varepsilon_1E_2=\\varepsilon_2E_2'$.",
+     "$E_2'=\\dfrac{\\varepsilon_1}{\\varepsilon_2}E_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_2'=\\dfrac{\\varepsilon_1}{\\varepsilon_2}E_2$\n\n**Behelyettesítés:** $\\varepsilon_1\\mapsto2{,}25$, $\\varepsilon_2\\mapsto3{,}3$, $E_2\\mapsto1{,}47\\ \\mathrm{kV/cm}$\n\n**Számolva:** $E_2'=\\dfrac{2{,}25}{3{,}3}\\cdot1{,}47\\approx1{,}00\\ \\mathrm{kV/cm}$\n\nA réteghatáron az eltolás normális komponense folytonos, ezért a térerősség a permittivitások arányában ugrik."
+   },
+   {
+    "id": "umax",
+    "prompt": "Legfeljebb mekkora feszültség kapcsolható rá, ha az átütési szilárdság $E_{1,\\mathrm{krit}}=200$ kV/cm és $E_{2,\\mathrm{krit}}=250$ kV/cm ($U_{\\max}$)?",
+    "hints": [
+     "A tér a feszültséggel arányos. Mindkét rétegben a belső szélén a legnagyobb a tér, nézzük meg, melyik éri el előbb a saját kritikus értékét.",
+     "$U_{\\max,1}=\\dfrac{E_{1,\\mathrm{krit}}}{E_1}U$, $U_{\\max,2}=\\dfrac{E_{2,\\mathrm{krit}}}{E_2'}U$, a kisebbik a mértékadó."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 15.2,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{E_{1,\\mathrm{krit}}}{E_1}\\,U$\n\n**Behelyettesítés:** $E_{1,\\mathrm{krit}}\\mapsto200\\ \\mathrm{kV/cm}$, $E_1\\mapsto13{,}19\\ \\mathrm{kV/cm}$, $U\\mapsto1\\ \\mathrm{kV}$\n\n**Számolva:** $U_{\\max}=\\dfrac{200}{13{,}19}\\cdot1\\ \\mathrm{kV}\\approx15{,}2\\ \\mathrm{kV}$\n\nA térerősség a feszültséggel arányos. A külső rétegre $U_{\\max,2}=\\dfrac{250}{1{,}00}\\cdot1\\ \\mathrm{kV}\\approx250\\ \\mathrm{kV}$ adódna. A kisebbik számít, tehát a belső réteg korlátoz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.066,
+       "unit": "kV",
+       "tol": 0.05
+      },
+      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$. Ez az elírás a megoldókulcsban is szerepel."
+     }
+    ]
+   },
+   {
+    "id": "r",
+    "prompt": "$\\sigma_1=\\sigma_2=10^{-13}$ S/m. Mekkora a szivárgási ellenállás ($R$)?",
+    "hints": [
+     "Egyforma vezetőképességnél homogén gömbkondenzátor: $I=J\\cdot4\\pi r^2$, $E=J/\\sigma$.",
+     "$R=\\dfrac{\\frac1{R_1}-\\frac1{R_3}}{4\\pi\\sigma}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 637,
+     "unit": "TΩ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $R=\\dfrac{\\dfrac1{R_1}-\\dfrac1{R_3}}{4\\pi\\,\\sigma}$\n\n**Behelyettesítés:** $R_1\\mapsto1\\ \\mathrm{mm}$, $R_3\\mapsto5\\ \\mathrm{mm}$, $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$\n\n**Számolva:** $R=\\dfrac{1000-200}{4\\pi\\cdot10^{-13}}\\approx637\\ \\mathrm{T\\Omega}$\n\nAzonos vezetőképességnél a réteghatár nem számít."
+   }
+  ],
+  "summary": "A határon $D$ folytonos, $E$ ugrik. A kulcs b) részének képletében az arány fordítva szerepel, ami $66$ V-ot adna, de a kulcs végeredménye ($15{,}15$ kV) a helyes képletből jön.",
+  "jelek": {
+   "E_1": "térerősség a belső fegyverzeten",
+   "E_2": "térerősség a határon belül",
+   "E_2'": "térerősség a határon kívül",
+   "Q": "fegyverzet töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "U_{\\max}": "legnagyobb feszültség",
+   "E_{1,\\mathrm{krit}}": "belső réteg átütési szilárdsága",
+   "U": "fegyverzetek feszültsége",
+   "R": "szivárgási ellenállás",
+   "\\sigma": "fajlagos vezetőképesség"
+  }
+ },
+ {
+  "id": "emt-potzh2021b-retegzett-gomb-atutes",
+  "title": "Rétegzett gömbkondenzátor: térerősség, átütés, szivárgás, B csoport",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-gauss",
+   "emt-energia-elektrosztatika",
+   "emt-ellenallas-aramlasi"
+  ],
+  "ev": "2021",
+  "origin": "2021 ősz pótZH B, 2. feladat",
+  "statement": "Egy rétegzett gömbkondenzátor méretei: $R_1=1{,}5$ mm, $R_2=3{,}5$ mm, $R_3=5{,}5$ mm. A fegyverzetek közé $U=1{,}5$ kV feszültséget kapcsolunk, ekkor a fegyverzeteken $\\pm Q$ töltés gyűlik össze, $Q=830{,}79$ pC. A rétegek tökéletes szigetelők, $\\varepsilon_1=2{,}25$ (belső) és $\\varepsilon_2=3{,}3$ (külső).\n\n- a) Adja meg a térerősség nagyságát a sugár függvényében $R_1<r<R_3$ között, a határátmeneteknél is!\n- b) Legfeljebb mekkora feszültség kapcsolható rá, ha a rétegek átütési szilárdsága $E_{1,\\mathrm{krit}}=250$ kV/cm és $E_{2,\\mathrm{krit}}=300$ kV/cm?\n- c) Ha $\\sigma_1=\\sigma_2=10^{-13}$ S/m, mekkora a szivárgási ellenállás?",
+  "steps": [
+   {
+    "id": "e1",
+    "prompt": "Mekkora a térerősség a belső fegyverzet felszínén ($r=R_1$)?",
+    "hints": [
+     "Gauss-tétel: $D(r)=\\dfrac{Q}{4\\pi r^2}$ mindkét rétegben, $E=D/(\\varepsilon_0\\varepsilon_i)$.",
+     "$E_1=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}$",
+     "$\\dfrac{7{,}467}{2{,}25\\cdot(1{,}5\\cdot10^{-3})^2}\\,\\mathrm{V/m}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 14.7,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_1=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_1^2}$\n\n**Behelyettesítés:** $Q\\mapsto830{,}79\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $E_1\\approx14{,}75\\ \\mathrm{kV/cm}$"
+   },
+   {
+    "id": "e2",
+    "prompt": "Mekkora a térerősség a réteghatáron, a belső rétegben ($r=R_2^-$)?",
+    "hints": [
+     "Ugyanaz a képlet, $R_2$ sugárral és $\\varepsilon_1$-gyel.",
+     "$E_2=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_2^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.71,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_2=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_2^2}$\n\n**Behelyettesítés:** $Q\\mapsto830{,}79\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto2{,}25$, $R_2\\mapsto3{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $E_2\\approx2{,}71\\ \\mathrm{kV/cm}$"
+   },
+   {
+    "id": "e2p",
+    "prompt": "Mekkora a térerősség a réteghatáron, a külső rétegben ($r=R_2^+$)?",
+    "hints": [
+     "A határon $D$ folytonos, de $E$ ugrik: $\\varepsilon_1E_2=\\varepsilon_2E_2'$.",
+     "$E_2'=\\dfrac{\\varepsilon_1}{\\varepsilon_2}E_2$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.85,
+     "unit": "kV/cm",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $E_2'=\\dfrac{\\varepsilon_1}{\\varepsilon_2}E_2$\n\n**Behelyettesítés:** $\\varepsilon_1\\mapsto2{,}25$, $\\varepsilon_2\\mapsto3{,}3$, $E_2\\mapsto2{,}71\\ \\mathrm{kV/cm}$\n\n**Számolva:** $E_2'=\\dfrac{2{,}25}{3{,}3}\\cdot2{,}71\\approx1{,}85\\ \\mathrm{kV/cm}$\n\nA réteghatáron az eltolás normális komponense folytonos, ezért a térerősség a permittivitások arányában ugrik."
+   },
+   {
+    "id": "umax",
+    "prompt": "Legfeljebb mekkora feszültség kapcsolható rá, ha az átütési szilárdság $E_{1,\\mathrm{krit}}=250$ kV/cm és $E_{2,\\mathrm{krit}}=300$ kV/cm ($U_{\\max}$)?",
+    "hints": [
+     "A tér a feszültséggel arányos. Mindkét rétegben a belső szélén a legnagyobb a tér, nézzük meg, melyik éri el előbb a saját kritikus értékét.",
+     "$U_{\\max,1}=\\dfrac{E_{1,\\mathrm{krit}}}{E_1}U$, $U_{\\max,2}=\\dfrac{E_{2,\\mathrm{krit}}}{E_2'}U$, a kisebbik a mértékadó."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 25.4,
+     "unit": "kV",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $U_{\\max}=\\dfrac{E_{1,\\mathrm{krit}}}{E_1}\\,U$\n\n**Behelyettesítés:** $E_{1,\\mathrm{krit}}\\mapsto250\\ \\mathrm{kV/cm}$, $E_1\\mapsto14{,}75\\ \\mathrm{kV/cm}$, $U\\mapsto1{,}5\\ \\mathrm{kV}$\n\n**Számolva:** $U_{\\max}=\\dfrac{250}{14{,}75}\\cdot1{,}5\\ \\mathrm{kV}\\approx25{,}4\\ \\mathrm{kV}$\n\nA térerősség a feszültséggel arányos. A külső rétegre $U_{\\max,2}=\\dfrac{300}{1{,}85}\\cdot1{,}5\\ \\mathrm{kV}\\approx244\\ \\mathrm{kV}$ adódna. A kisebbik számít, tehát a belső réteg korlátoz.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0882,
+       "unit": "kV",
+       "tol": 0.05
+      },
+      "msg": "Fordított arány: $U_{\\max}=\\frac{E_{1,\\mathrm{krit}}}{E_1}U$, nem $\\frac{E_1}{E_{1,\\mathrm{krit}}}U$. Ez az elírás a megoldókulcsban is szerepel."
+     }
+    ]
+   },
+   {
+    "id": "r",
+    "prompt": "$\\sigma_1=\\sigma_2=10^{-13}$ S/m. Mekkora a szivárgási ellenállás ($R$)?",
+    "hints": [
+     "Egyforma vezetőképességnél homogén gömbkondenzátor: $I=J\\cdot4\\pi r^2$, $E=J/\\sigma$.",
+     "$R=\\dfrac{\\frac1{R_1}-\\frac1{R_3}}{4\\pi\\sigma}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 386,
+     "unit": "TΩ",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $R=\\dfrac{\\dfrac1{R_1}-\\dfrac1{R_3}}{4\\pi\\,\\sigma}$\n\n**Behelyettesítés:** $R_1\\mapsto1{,}5\\ \\mathrm{mm}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$, $\\sigma\\mapsto10^{-13}\\ \\mathrm{S/m}$\n\n**Számolva:** $R=\\dfrac{666{,}7-181{,}8}{4\\pi\\cdot10^{-13}}\\approx386\\ \\mathrm{T\\Omega}$\n\nAzonos vezetőképességnél a réteghatár nem számít."
+   }
+  ],
+  "jelek": {
+   "E_1": "térerősség a belső fegyverzeten",
+   "E_2": "térerősség a határon belül",
+   "E_2'": "térerősség a határon kívül",
+   "Q": "fegyverzet töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "U_{\\max}": "legnagyobb feszültség",
+   "E_{1,\\mathrm{krit}}": "belső réteg átütési szilárdsága",
+   "U": "fegyverzetek feszültsége",
+   "R": "szivárgási ellenállás",
+   "\\sigma": "fajlagos vezetőképesség"
+  }
+ },
+ {
+  "id": "emt-zh2023a-retegzett-gomb-potencial",
+  "title": "Rétegzett gömbkondenzátor potenciálja és kapacitása",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial",
+   "emt-gauss"
+  ],
+  "ev": "2023",
+  "origin": "2023 ősz ZH A, 2. feladat",
+  "statement": "Egy rétegzett gömbkondenzátor méretei: $R_1=1{,}5$ mm, $R_2=3{,}5$ mm, $R_3=5{,}5$ mm. A belső szigetelőréteg dielektromos állandója $\\varepsilon_1=3{,}3$, a külsőé $\\varepsilon_2=2{,}25$. A belső elektróda töltése $Q=831$ pC, a külsőé $-Q$.\n\n- a) Mekkora a potenciál $R_1$ és $R_2$ távolságban, ha $\\varphi(R_3)=0$?\n- b) Vázolja a potenciál menetét $R_1<r<R_3$ között!\n- c) Mekkora a kapacitás?\n- d) Hol lép fel a legnagyobb térerősség a szigetelőben, és mekkora?",
+  "steps": [
+   {
+    "id": "phi2",
+    "prompt": "Mekkora a potenciál $R_2$ távolságban, ha $\\varphi(R_3)=0$ ($\\varphi_2$)?",
+    "hints": [
+     "A potenciál a térerősség integrálja a vizsgált pontból az alappontig ($R_3$). $R_2$-től csak a külső réteg van közben.",
+     "$\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)$",
+     "$7{,}469\\cdot\\dfrac{103{,}9}{2{,}25}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 345,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_2=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto831\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_2\\mapsto2{,}25$, $R_2\\mapsto3{,}5\\ \\mathrm{mm}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_2=7{,}469\\cdot\\dfrac{103{,}9}{2{,}25}\\approx345\\ \\mathrm{V}$"
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora a potenciál $R_1$ távolságban ($\\varphi_1$)?",
+    "hints": [
+     "$R_1$-től mindkét réteg feszültsége összeadódik.",
+     "$\\varphi_1=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left[\\dfrac1{\\varepsilon_1}\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)+\\dfrac1{\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)\\right]$",
+     "$7{,}469\\cdot\\left(\\dfrac{381}{3{,}3}+\\dfrac{103{,}9}{2{,}25}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1207,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left[\\dfrac1{\\varepsilon_1}\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)+\\dfrac1{\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)\\right]$\n\n**Behelyettesítés:** $Q\\mapsto831\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto3{,}3$, $\\varepsilon_2\\mapsto2{,}25$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$, $R_2\\mapsto3{,}5\\ \\mathrm{mm}$, $R_3\\mapsto5{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=7{,}469\\cdot\\left(\\dfrac{381}{3{,}3}+\\dfrac{103{,}9}{2{,}25}\\right)\\approx1207\\ \\mathrm{V}$\n\nA külső réteg feszültségéhez hozzáadódik a belső rétegé."
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a kondenzátor kapacitása ($C$)?",
+    "hints": [
+     "A külső fegyverzet potenciálja nulla, így a feszültség $\\varphi_1$.",
+     "$C=Q/\\varphi_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.688,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{Q}{\\varphi_1}$\n\n**Behelyettesítés:** $Q\\mapsto831\\ \\mathrm{pC}$, $\\varphi_1\\mapsto1207\\ \\mathrm{V}$\n\n**Számolva:** $C=\\dfrac{831\\cdot10^{-12}}{1207}\\approx0{,}688\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "hely",
+    "prompt": "Hol lép fel a legnagyobb térerősség a szigetelőben?",
+    "hints": [
+     "Mindkét rétegben a belső szélen a legnagyobb a tér. Hasonlítsa össze a két jelöltet!"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A belső fegyverzet felszínén ($r=R_1$)",
+       "correct": true,
+       "why": "Mindkét rétegben a belső szélen a legnagyobb a tér, és itt $R_1$ kicsi, bár $\\varepsilon_1$ nagyobb."
+      },
+      {
+       "text": "A réteghatár külső oldalán ($r=R_2^+$)",
+       "why": "A kisebb $\\varepsilon_2$ miatt ott ugrik fel a tér, de $R_2^2$ sokkal nagyobb, így csak kb. $0{,}27$ MV/m."
+      },
+      {
+       "text": "A külső fegyverzetnél ($r=R_3$)",
+       "why": "A tér $1/r^2$ szerint csökken, kifelé gyengül."
+      }
+     ]
+    },
+    "explain": "$E(R_1)=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}\\approx1{,}01\\,\\mathrm{MV/m}$, $E(R_2^+)\\approx0{,}27\\,\\mathrm{MV/m}$, a maximum a belső fegyverzet felszínén van."
+   },
+   {
+    "id": "emax",
+    "prompt": "Mekkora a legnagyobb térerősség ($E_{\\max}$)?",
+    "hints": [
+     "A belső fegyverzet felszínén, a belső réteg anyagában.",
+     "$E_{\\max}=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.01,
+     "unit": "MV/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_1^2}$\n\n**Behelyettesítés:** $Q\\mapsto831\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto3{,}3$, $R_1\\mapsto1{,}5\\ \\mathrm{mm}$\n\n**Számolva:** $E_{\\max}\\approx1{,}01\\ \\mathrm{MV/m}$\n\nA belső fegyverzet felszínén a legnagyobb, mert ott a legkisebb a sugár, és a külső rétegben a határon sem nagyobb."
+   }
+  ],
+  "summary": "A potenciál mindkét rétegben $1/r$ szerint változik, a határon folytonos, csak a meredeksége ugrik. A kulcs d) részéből az $\\varepsilon_0$ lemaradt, a helyes alak $\\frac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}$.",
+  "jelek": {
+   "\\varphi_2": "potenciál a réteghatáron",
+   "\\varphi_1": "belső fegyverzet potenciálja",
+   "Q": "belső elektróda töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "C": "kapacitás",
+   "E_{\\max}": "legnagyobb térerősség"
+  }
+ },
+ {
+  "id": "emt-zh2023b-retegzett-gomb-potencial",
+  "title": "Rétegzett gömbkondenzátor potenciálja, B csoport",
+  "unit": "u03-elektrosztatika",
+  "tipus": "zh-feladat",
+  "tema": [
+   "emt-kapacitas",
+   "emt-potencial",
+   "emt-gauss"
+  ],
+  "ev": "2023",
+  "origin": "2023 ősz ZH B, 2. feladat",
+  "statement": "Egy rétegzett gömbkondenzátor méretei: $R_1=1$ mm, $R_2=3$ mm, $R_3=5$ mm. A belső szigetelőréteg dielektromos állandója $\\varepsilon_1=3{,}3$, a külsőé $\\varepsilon_2=2{,}25$. A belső elektróda töltése $Q=330$ pC, a külsőé $-Q$.\n\n- a) Mekkora a potenciál $R_1$ és $R_2$ távolságban, ha $\\varphi(R_3)=0$?\n- b) Vázolja a potenciál menetét $R_1<r<R_3$ között!\n- c) Mekkora a kapacitás?\n- d) Hol lép fel a legnagyobb térerősség a szigetelőben, és mekkora?",
+  "steps": [
+   {
+    "id": "phi2",
+    "prompt": "Mekkora a potenciál $R_2$ távolságban, ha $\\varphi(R_3)=0$ ($\\varphi_2$)?",
+    "hints": [
+     "A potenciál a térerősség integrálja a vizsgált pontból az alappontig ($R_3$). $R_2$-től csak a külső réteg van közben.",
+     "$\\varphi_2=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)$",
+     "$2{,}966\\cdot\\dfrac{133{,}3}{2{,}25}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 176,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_2=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)$\n\n**Behelyettesítés:** $Q\\mapsto330\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_2\\mapsto2{,}25$, $R_2\\mapsto3\\ \\mathrm{mm}$, $R_3\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_2=2{,}966\\cdot\\dfrac{133{,}3}{2{,}25}\\approx176\\ \\mathrm{V}$"
+   },
+   {
+    "id": "phi1",
+    "prompt": "Mekkora a potenciál $R_1$ távolságban ($\\varphi_1$)?",
+    "hints": [
+     "$R_1$-től mindkét réteg feszültsége összeadódik.",
+     "$\\varphi_1=\\dfrac{Q}{4\\pi\\varepsilon_0}\\left[\\dfrac1{\\varepsilon_1}\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)+\\dfrac1{\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)\\right]$",
+     "$2{,}966\\cdot\\left(\\dfrac{666{,}7}{3{,}3}+\\dfrac{133{,}3}{2{,}25}\\right)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 775,
+     "unit": "V",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $\\varphi_1=\\dfrac{Q}{4\\pi\\,\\varepsilon_0}\\left[\\dfrac1{\\varepsilon_1}\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)+\\dfrac1{\\varepsilon_2}\\left(\\dfrac1{R_2}-\\dfrac1{R_3}\\right)\\right]$\n\n**Behelyettesítés:** $Q\\mapsto330\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto3{,}3$, $\\varepsilon_2\\mapsto2{,}25$, $R_1\\mapsto1\\ \\mathrm{mm}$, $R_2\\mapsto3\\ \\mathrm{mm}$, $R_3\\mapsto5\\ \\mathrm{mm}$\n\n**Számolva:** $\\varphi_1=2{,}966\\cdot\\left(\\dfrac{666{,}7}{3{,}3}+\\dfrac{133{,}3}{2{,}25}\\right)\\approx775\\ \\mathrm{V}$\n\nA külső réteg feszültségéhez hozzáadódik a belső rétegé.",
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 775000,
+       "unit": "V",
+       "tol": 0.02
+      },
+      "msg": "Ez ezerszer túl nagy: a potenciál voltban értendő. A B csoport kulcsában is ez az elírás szerepel (kV a V helyett)."
+     }
+    ]
+   },
+   {
+    "id": "c",
+    "prompt": "Mekkora a kondenzátor kapacitása ($C$)?",
+    "hints": [
+     "A külső fegyverzet potenciálja nulla, így a feszültség $\\varphi_1$.",
+     "$C=Q/\\varphi_1$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.426,
+     "unit": "pF",
+     "tol": 0.01
+    },
+    "explain": "**Képlet:** $C=\\dfrac{Q}{\\varphi_1}$\n\n**Behelyettesítés:** $Q\\mapsto330\\ \\mathrm{pC}$, $\\varphi_1\\mapsto775\\ \\mathrm{V}$\n\n**Számolva:** $C=\\dfrac{330\\cdot10^{-12}}{775}\\approx0{,}426\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "emax",
+    "prompt": "Mekkora a legnagyobb térerősség ($E_{\\max}$)?",
+    "hints": [
+     "A belső fegyverzet felszínén, a belső réteg anyagában.",
+     "$E_{\\max}=\\dfrac{Q}{4\\pi\\varepsilon_0\\varepsilon_1R_1^2}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.9,
+     "unit": "MV/m",
+     "tol": 0.015
+    },
+    "explain": "**Képlet:** $E_{\\max}=\\dfrac{Q}{4\\pi\\,\\varepsilon_0\\,\\varepsilon_1R_1^2}$\n\n**Behelyettesítés:** $Q\\mapsto330\\ \\mathrm{pC}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_1\\mapsto3{,}3$, $R_1\\mapsto1\\ \\mathrm{mm}$\n\n**Számolva:** $E_{\\max}\\approx0{,}900\\ \\mathrm{MV/m}$\n\nA belső fegyverzet felszínén a legnagyobb, mert ott a legkisebb a sugár, és a külső rétegben a határon sem nagyobb."
+   }
+  ],
+  "summary": "A B csoport kulcsában $\\varphi_1=775$ kV áll, holott $775$ V a helyes érték. A kulcs $0{,}43$ pF kapacitása is a $775$ V-ból jön ki.",
+  "jelek": {
+   "\\varphi_2": "potenciál a réteghatáron",
+   "\\varphi_1": "belső fegyverzet potenciálja",
+   "Q": "belső elektróda töltése",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_1": "belső réteg permittivitása",
+   "\\varepsilon_2": "külső réteg permittivitása",
+   "R_1": "belső elektróda sugara",
+   "R_2": "réteghatár sugara",
+   "R_3": "külső elektróda sugara",
+   "C": "kapacitás",
+   "E_{\\max}": "legnagyobb térerősség"
+  }
+ }
+]
