@@ -65,7 +65,7 @@ Az oldal a http://localhost:4321/ címen nyílik meg, és a kód módosításait
 | `npm run dev` | fejlesztői szerver (4321) |
 | `npm run validate:content` | ellenőrzi a tartalmat |
 | `npm test` | automatikus tesztek |
-| `npm run check` | tartalom, tesztek és build együtt, feltöltés előtt futtasd |
+| `npm run check` | tartalom, build és tesztek együtt, feltöltés előtt futtasd |
 | `npm run report:guides` | számolós lépések, amelyek nem játszhatók képletkirakóként |
 | `npm run report:values` | behelyettesített értékek, amelyek forrása nem látszik |
 
