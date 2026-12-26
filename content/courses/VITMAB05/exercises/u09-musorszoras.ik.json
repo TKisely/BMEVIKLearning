@@ -44,7 +44,7 @@
       "msg": "A 38 kHz a (elnyomott) segédvivő, a sáv közepe. Az alsó oldalsáv 15 kHz-cel lejjebb kezdődik."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{S,also}=f_s-f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $23\\ \\mathrm{kHz}$. A 15 és 23 kHz között 8 kHz-es rés marad."
+    "explain": "**Képlet:** $f_\\mathrm{S,also}=f_s-f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $23\\ \\mathrm{kHz}$. A 15 és 23 kHz között 8 kHz-es rés marad.\n\nAz $S$ jel elnyomott vivőjű kétoldalsávos AM-jel, ezért egy $f$ frekvenciájú hang a $38-f$ és a $38+f$ kHz-es helyen jelenik meg. Az alsó oldalsáv alját a legmagasabb hang adja, mert az kerül a legmesszebb a segédvivőtől. A rés azért hasznos, mert az $M$ jel 15 kHz-nél véget ér, így a két sávot véges meredekségű szűrővel is szét lehet választani. Ebben a résben fér el a 19 kHz-es pilot is."
    },
    {
     "id": "a_s_felso",
@@ -77,7 +77,7 @@
       "msg": "A 38 kHz a sáv közepe (elnyomott segédvivő). A felső oldalsáv 15 kHz-cel feljebb ér véget."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{S,felso}=f_s+f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $53\\ \\mathrm{kHz}$. Az $S$ tehát $23\\ldots53$ kHz között van."
+    "explain": "**Képlet:** $f_\\mathrm{S,felso}=f_s+f_{\\max}$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_{\\max}\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $53\\ \\mathrm{kHz}$. Az $S$ tehát $23\\ldots53$ kHz között van.\n\nA felső oldalsáv az alsónak a tükörképe a 38 kHz-re, ezért a teteje is 15 kHz-re van a segédvivőtől. Az $S$ sávja így összesen $53-23=30$ kHz széles, vagyis a hangsáv kétszerese, ahogy azt egy kétoldalsávos jelnél várjuk. Az 53 kHz egyben a sztereó hangműsor legnagyobb frekvenciája az alapsávi jelben, ezért ezzel kell számolni, ha az FM-jel sávszélességét a Carson-szabállyal becsüljük."
    },
    {
     "id": "a_pilot",
@@ -214,7 +214,7 @@
       "msg": "A 9 kHz a csatorna (a két oldalsáv) szélessége. A hangsáv ennek a fele."
      }
     ],
-    "explain": "**Képlet:** $f_{\\max}=\\dfrac{B_\\mathrm{AM}}{2}$\n\n**Behelyettesítés:** $B_\\mathrm{AM}\\mapsto9\\ \\mathrm{kHz}$\n\n**Számolva:** $4{,}5\\ \\mathrm{kHz}$. Ez az FM 15 kHz-es hangsávjának kevesebb mint harmada."
+    "explain": "**Képlet:** $f_{\\max}=\\dfrac{B_\\mathrm{AM}}{2}$\n\n**Behelyettesítés:** $B_\\mathrm{AM}\\mapsto9\\ \\mathrm{kHz}$\n\n**Számolva:** $4{,}5\\ \\mathrm{kHz}$. Ez az FM 15 kHz-es hangsávjának kevesebb mint harmada.\n\nAz AM-DSB jelben a vivő két oldalán egy-egy oldalsáv van, és mindkettő olyan széles, mint maga a hangsáv. A 9 kHz-es csatorna fele jut tehát egy oldalsávra, ezért kell 2-vel osztani. Ha a hangsáv ennél szélesebb lenne, az adás átlógna a szomszédos csatornába. A 4,5 kHz beszédhez elég, a zene magas hangjai viszont elvesznek, ezért a sztereó hatás itt eleve keveset érne."
    },
    {
     "id": "c_am_sav",
@@ -307,7 +307,7 @@
       "msg": "Levontad a GI-t. A védőintervallum **meghosszabbítja** a szimbólumot: $T_u(1+GI)$."
      }
     ],
-    "explain": "**Képlet:** $T_s=T_u(1+GI)$. **Behelyettesítés:** $T_u\\mapsto896\\ \\mathrm{\\mu s}$, $GI\\mapsto1/8$. **Számolva:** $T_s=1008\\ \\mathrm{\\mu s}$."
+    "explain": "**Képlet:** $T_s=T_u(1+GI)$. **Behelyettesítés:** $T_u\\mapsto896\\ \\mathrm{\\mu s}$, $GI\\mapsto1/8$. **Számolva:** $T_s=1008\\ \\mathrm{\\mu s}$.\n\nA védőintervallum a hasznos szimbólumidő nyolcada, vagyis $896/8=112\\ \\mathrm{\\mu s}$, és ez hozzáadódik a hasznos részhez: $896+112=1008\\ \\mathrm{\\mu s}$. Az adó ennyi időnként tud új OFDM-szimbólumot küldeni, ezért a sebességeket ezzel az idővel kell számolni. A védőidő alatt új adat nem megy át, viszont ez védi a vételt a visszaverődések miatt később érkező jelektől."
    },
    {
     "id": "Rs",
@@ -333,7 +333,7 @@
       "msg": "A GI-t kihagytad ($6048/896\\ \\mathrm{\\mu s}$). $T_u(1+GI)=1008\\ \\mathrm{\\mu s}$-mal oszd."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{N}{T_u(1+GI)}$. **Behelyettesítés:** $N\\mapsto6048$, $T_u(1+GI)\\mapsto1008\\cdot10^{-6}\\ \\mathrm{s}$. **Számolva:** $R_s=6\\ \\mathrm{MBd}$."
+    "explain": "**Képlet:** $R_s=\\dfrac{N}{T_u(1+GI)}$. **Behelyettesítés:** $N\\mapsto6048$, $T_u(1+GI)\\mapsto1008\\cdot10^{-6}\\ \\mathrm{s}$. **Számolva:** $R_s=6\\ \\mathrm{MBd}$.\n\nEgy OFDM-szimbólum alatt mind a 6048 adatvivő egy-egy QAM-szimbólumot visz át, ezért az összes szimbólumsebesség a vivők számának és a teljes szimbólumidőnek a hányadosa: $6048/1008=6$ szimbólum mikroszekundumonként, vagyis másodpercenként 6 millió. Ha védőintervallum nélkül, 896 µs-mal osztanál, 6,75 MBd jönne ki, ami több a valóságosnál. Egyetlen vivőn a sebesség csak $1/T_s\\approx992$ Bd, a nagy érték a sok párhuzamos vivőből adódik."
    },
    {
     "id": "brutto",
@@ -358,7 +358,7 @@
       "msg": "$M=64$-gyel szoroztál. Egy 64QAM-szimbólum $\\log_264=6$ bitet visz."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto6\\ \\mathrm{MBd}$, $M\\mapsto64$. **Számolva:** $R_{b,\\mathrm{br}}=36\\ \\mathrm{Mbit/s}$."
+    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto6\\ \\mathrm{MBd}$, $M\\mapsto64$. **Számolva:** $R_{b,\\mathrm{br}}=36\\ \\mathrm{Mbit/s}$.\n\nA 64QAM konstellációnak 64 pontja van, és $2^6=64$, ezért egy QAM-szimbólum 6 bitet hordoz. Másodpercenként 6 millió szimbólum megy át, ez $6\\cdot6=36$ millió bit. Azért hívjuk bruttónak, mert ebben a hibajavító kódok ellenőrző bitjei is benne vannak. A műsornak ennél kevesebb jut."
    },
    {
     "id": "netto",
@@ -400,7 +400,7 @@
       "msg": "Osztottál a kódarányokkal. A nettó a **kisebb**: szorozni kell velük."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_{b,\\mathrm{br}}\\cdot r_\\mathrm{FEC}\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto36\\ \\mathrm{Mbit/s}$, $r_\\mathrm{FEC}\\mapsto0{,}8333$, $k\\mapsto223$, $n\\mapsto255$\n\n**Számolva:** $R_{b,\\mathrm{n}}=36\\cdot\\dfrac56\\cdot\\dfrac{223}{255}=30\\cdot0{,}8745\\approx26{,}24\\ \\mathrm{Mbit/s}$."
+    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_{b,\\mathrm{br}}\\cdot r_\\mathrm{FEC}\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto36\\ \\mathrm{Mbit/s}$, $r_\\mathrm{FEC}\\mapsto0{,}8333$, $k\\mapsto223$, $n\\mapsto255$\n\n**Számolva:** $R_{b,\\mathrm{n}}=36\\cdot\\dfrac56\\cdot\\dfrac{223}{255}=30\\cdot0{,}8745\\approx26{,}24\\ \\mathrm{Mbit/s}$.\n\nA két hibajavító kód egymás után dolgozik, ezért az arányaik összeszorzódnak. Az $5/6$ arányú FEC-nél minden 6 átvitt bitből 5 hasznos, így marad 30 Mbit/s. Az RS(255, 223) kód 255 szimbólumából 223 hordoz adatot, ez további 12,5% veszteség. A teljes arány $\\frac56\\cdot\\frac{223}{255}\\approx0{,}729$, tehát a bruttó sebességnek nagyjából a 73%-a jut a műsorokra. A védőintervallumot itt már nem szabad újra levonni, mert a szimbólumsebességben benne van."
    },
    {
     "id": "db",
@@ -442,7 +442,7 @@
       "msg": "A bruttó 36 Mbit/s-mal osztottál. A hibavédelem helyet foglal: a nettó 26,24 Mbit/s."
      }
     ],
-    "explain": "**Képlet:** $N_\\mathrm{m}=\\lfloor R_{b,\\mathrm{n}}/R_{b,\\mathrm{TV}}\\rfloor$. **Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto26{,}24\\ \\mathrm{Mbit/s}$, $R_{b,\\mathrm{TV}}\\mapsto2\\ \\mathrm{Mbit/s}$. **Számolva:** $\\lfloor13{,}12\\rfloor=13$ **mérkőzés**."
+    "explain": "**Képlet:** $N_\\mathrm{m}=\\lfloor R_{b,\\mathrm{n}}/R_{b,\\mathrm{TV}}\\rfloor$. **Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto26{,}24\\ \\mathrm{Mbit/s}$, $R_{b,\\mathrm{TV}}\\mapsto2\\ \\mathrm{Mbit/s}$. **Számolva:** $\\lfloor13{,}12\\rfloor=13$ **mérkőzés**.\n\nMinden mérkőzés egy külön SD-adás, amely 2 Mbit/s-ot foglal a közös nettó sebességből. A hányados 13,12, és lefelé kell kerekíteni, mert egy tört rész nem elég egy teljes adáshoz. Ellenőrzés: 13 mérkőzéshez $13\\cdot2=26$ Mbit/s kell, ez belefér a 26,24 Mbit/s-ba, a 14 mérkőzéshez szükséges 28 Mbit/s viszont már nem. A bruttó 36 Mbit/s-mal 18 jönne ki, de az hibás lenne, mert abban az ellenőrző bitek is benne vannak."
    },
    {
     "id": "mpx",
@@ -504,7 +504,7 @@
       "msg": "Ez az alt (392 Hz-es) hang felső vonala. A tenor 659,25 Hz."
      }
     ],
-    "explain": "**Képlet:** $f=f_s+f_L$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_L\\mapsto0{,}65925\\ \\mathrm{kHz}$\n\n**Számolva:** $f=38{,}65925\\ \\mathrm{kHz}$\n\nAz alsó vonal $37{,}34075$ kHz, az altéi $37{,}608$ és $38{,}392$ kHz."
+    "explain": "**Képlet:** $f=f_s+f_L$\n\n**Behelyettesítés:** $f_s\\mapsto38\\ \\mathrm{kHz}$, $f_L\\mapsto0{,}65925\\ \\mathrm{kHz}$\n\n**Számolva:** $f=38{,}65925\\ \\mathrm{kHz}$\n\nAz alsó vonal $37{,}34075$ kHz, az altéi $37{,}608$ és $38{,}392$ kHz.\n\nA tenor csak a bal mikrofonba énekel, ezért a hangja az $M=L+R$ és az $S=L-R$ jelben is benne van. Az $S$ kétoldalsávos AM-mel ül a 38 kHz-es segédvivőn, így minden hangja két vonalat ad: egyet a segédvivő alatt, egyet fölötte. A felső oldalsávban a hang frekvenciája hozzáadódik a 38 kHz-hez. Az összeadás előtt a 659,25 Hz-et kHz-re kell váltani. Az alt hangjának előjele az $S$-ben negatív, de ez csak a fázist fordítja meg, a vonalak helyét nem változtatja."
    },
    {
     "id": "darab",
@@ -545,7 +545,7 @@
       "msg": "A 19 kHz-es pilot is a multiplex jel része."
      }
     ],
-    "explain": "**Komponensek:** 392 Hz és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$). Összesen **7**; a 38 kHz nincs benne.",
+    "explain": "Vedd sorra a multiplex jel részeit. Két tiszta hang szól, és mindkettő az $M$ és az $S$ jelben is megjelenik.\n\n| rész | vonalak | darab |\n|---|---|---|\n| $M=L+R$ | 392 Hz és 659,25 Hz | 2 |\n| pilot | 19 kHz | 1 |\n| $S=L-R$, alsó oldalsáv | 37,34075 kHz és 37,608 kHz | 2 |\n| $S=L-R$, felső oldalsáv | 38,392 kHz és 38,65925 kHz | 2 |\n\nÖsszesen $2+1+2+2=7$ vonal van. Az $S$ azért ad négy vonalat, mert mindkét hang a segédvivő alatt és fölött is megjelenik. A 38 kHz-es segédvivőt nem szabad beleszámolni, mert az adó elnyomja, a vevő pedig a pilotból állítja elő.",
     "reviewed": [
      "N6"
     ]
