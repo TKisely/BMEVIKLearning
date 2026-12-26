@@ -69,7 +69,8 @@ A lesson may end with up to 3 quick check questions (`:::check <exercise-id>`), 
   "statement": "…markdown…",
   "start": "…how to start (optional)…",
   "steps": [ Step, … ],
-  "summary": "…traps, recap (optional)…"
+  "summary": "…traps, recap (optional)…",
+  "practice": [ { "id": "exercise or lesson id", "note": "…" } ]   // optional: easier tasks first, shown closed under the statement
 }
 ```
 
@@ -83,7 +84,7 @@ A lesson may end with up to 3 quick check questions (`:::check <exercise-id>`), 
 | kind | fields | UI |
 |---|---|---|
 | `choice` | `options: [{text, correct?, why?}]` (exactly one correct) | buttons, keys 1–4 |
-| `multi` | `options: [{text, correct?, why?}]` (one or more correct) | toggle chips, Enter |
+| `multi` | `options: [{text, correct?, why?}]` (one or more correct), `boxes?: true` | toggle chips, Enter. `boxes`: squares marked with X, for exam tasks printed with check boxes |
 | `number` | `value, unit, tol?` (relative, default 0.01), `alt?: number[]` | numeric field + unit shown, SI prefix accepted (`1,5k`, `3e-6`, `2 m`), comma or dot |
 | `term` | `accept: string[]`, `choices?: string[]`, `cols?: number` | `choices`: 2 to 4 hand-written options, required for words. Digits only (code words, matrices, levels): own digit keypad, `cols` shows them in matrix rows |
 | `formula` | `expr` (mathjs syntax), `vars: {name: [min,max]}`, `tex` (display form), `symTex?: {name: tex}` (how a symbol looks on its tile), `tiles?: string[]` | tile builder: tap symbol tiles in order; also accepts typed text; checked numerically at random points |

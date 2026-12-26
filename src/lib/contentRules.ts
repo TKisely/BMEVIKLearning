@@ -38,6 +38,12 @@ export function checkExercise(e: any): { errors: Finding[]; warnings: Finding[] 
   const st: string = e.statement ?? ''
   if (/\*\*(Eltérés|Pontosítás|Megjegyzés a forráshoz|Válasz formája)/.test(st)) errors.push({ rule: 'K2', msg: 'szerkesztési vagy beviteli megjegyzés a feladatkiírásban' })
   if (/(?<!ugyanazon az )ábrán|ábra alapján|mellékelt|az ábra szerint|ábrája látható/i.test(st) && !/!\[|<img|<svg|:::lenyithato/.test(st) && !/\|\s*-{3}/.test(st)) errors.push({ rule: 'K3', msg: 'ábrára hivatkozik, de sem ábra, sem leírás nincs' })
+  // printed check boxes: readable rewrite first, the original in a fold, and the steps are check boxes too
+  const BOX = /[☐□]/
+  if (BOX.test(st)) {
+    if (BOX.test(st.replace(/:::lenyithato Eredeti[^\n]*\n[\s\S]*?\n:::/g, ''))) errors.push({ rule: 'K5', msg: 'jelölőnégyzetes kiírás: átirat kell elé, az eredeti „:::lenyithato Eredeti vizsgakiírás” alá' })
+    for (const s of e.steps) if (!(s.answer.kind === 'multi' && s.answer.boxes)) errors.push({ rule: 'K5', step: s.id, msg: 'a lapon jelölőnégyzet, itt nem az (multi, boxes: true)' })
+  }
   for (const s of e.steps) {
     const a = s.answer, err = (rule: string, msg: string) => !s.reviewed?.includes(rule) && errors.push({ rule, step: s.id, msg }), warn = (rule: string, msg: string) => warnings.push({ rule, step: s.id, msg })
     const hints: string[] = s.hints ?? []

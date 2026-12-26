@@ -7,7 +7,7 @@ import '../lib/katexmacros'
 import { K, buzz, shuffled, useRound, Banner, fmtSI, type Res, type Verdict } from './labkit'
 import { calcEval, calcStr, CPF, unitOf, numberOk, checkFormula, checkSubst, fillTex, valRhs, inForm, OP_TILES, type GTask, type GStep, type GNum } from '../lib/guided'
 import { naturalOrder, formulaEquivalent, exprToTex } from '../lib/answer'
-import { FormulaInput, TermInput } from './inputs'
+import { FormulaInput, TermInput, Practice, XBox, BOX_NOTE } from './inputs'
 import { url } from './data'
 import { wordTex } from '../lib/symnames'
 import { Star, useStars } from './Star'
@@ -253,11 +253,11 @@ function ChoiceStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'choice
   })
   return (
     <>
-      {multi && <p className="g-sub">Több jó válasz is lehet. Jelöld be mindet, aztán OK.</p>}
+      {multi && <p className="g-sub">{s.boxes ? BOX_NOTE : 'Több jó válasz is lehet. Jelöld be mindet, aztán OK.'}</p>}
       <div className="full-opts">
         {opts.map((o, k) => (
           <button key={k} className={'full-opt' + (on.includes(k) && !verdict ? ' on' : '') + (verdict && o.ok ? ' ok' : '') + (verdict && on.includes(k) && !o.ok ? ' bad' : '')} onClick={() => pick(k)}>
-            <kbd>{k + 1}</kbd><span dangerouslySetInnerHTML={{ __html: o.html }} />
+            {s.boxes ? <XBox on={on.includes(k)} /> : <kbd>{k + 1}</kbd>}<span dangerouslySetInnerHTML={{ __html: o.html }} />
           </button>
         ))}
       </div>
@@ -401,6 +401,7 @@ function Run({ t, onDone, only }: { t: GTask; onDone: (r: Res[]) => void; only?:
         <details key={t.id} open={r.i === 0}>
           <summary className="muted small">{t.origin || 'Feladat'} · szöveg</summary>
           <div className="prose" dangerouslySetInnerHTML={{ __html: t.statement }} />
+          <Practice items={t.practice} />
         </details>
         {found.length > 0 && <div className="full-data">{found.map((s, k) => <span key={k} className="full-chip got">{s.lhs && <K t={s.lhs} />}{s.lhs ? ' = ' : ''}{showVal(s.value, s.unit)}</span>)}</div>}
       </div>

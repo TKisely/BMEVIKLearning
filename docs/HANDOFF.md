@@ -1,14 +1,15 @@
-# Handoff (2026-12-25)
+# Handoff (2026-12-26)
 
 State: playable site for VITMAB05 (Infokomm) and VIHVAC03 (EMT), published at github.com/TKisely/BMEVIKLearning.
 Setup and commands: `README.md`. Rules from owner feedback: `docs/PROJECT_KNOWLEDGE.md` (read it first).
 
-Content: 2 courses, 19 units, 85 lessons, 1143 exercises, 3795 steps.
+Content: 2 courses, 19 units, 85 lessons, 1144 exercises, 3800 steps.
 
 Done beyond the first build:
 - Guided number steps everywhere (formula tiles, substitution, calculator), formula in words, alternative forms.
 - Stars, "Januári lista", "Gyakran rontott", mock exam from stars, full guided exam tasks in the Játszótér.
 - Retry and restart on every finish screen, shuffled options, folds for added data.
+- Exam tasks with printed check boxes: rewrite, original in a fold, X boxes (K5). `practice` lists easier tasks (ik-v26-d6).
 - All substituted values of exam tasks reviewed for traceability.
 - Every exercise read against `docs/CONTENT_RULES.md` (about 3000 text, option and step fixes). Automatic checks:
   `validate:content`, `report:rules`, `tests/play.test.ts` (plays every step).

@@ -22,6 +22,10 @@ to **understand** the question, **really decide** the answer, and **learn why** 
   needed for the solution is there.
 - **K4** Nothing in the statement, title or a fold gives a later answer away.
 
+- **K5 [auto]** If the exam prints check boxes, the statement starts with a readable rewrite (situation, then numbered
+  questions without the options), the original text follows word for word in `:::lenyithato Eredeti vizsgakiírás`. The
+  steps are `multi` with `"boxes": true` (X in a square), and neither the prompt nor a hint says how many are right.
+
 ## Q. Question
 - **Q1** Understandable alone: every symbol and abbreviation is introduced before or in the question.
 - **Q2** Steps follow the real sub-questions, in order. a) b) labels only for real sub-questions.

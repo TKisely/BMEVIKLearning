@@ -68,8 +68,27 @@ export function NumberInput({ unit, value, onChange, onSubmit, disabled, wrong }
 }
 
 // ---------------- choice / multi ----------------
-export function ChoiceInput({ options, picked, onPick, disabled, multi, wrong }: { options: { html: string }[]; picked: number[]; onPick: (i: number) => void; disabled?: boolean; multi?: boolean; wrong?: boolean }) {
+/** paper style check box (answer.boxes): the exam asks for an X, and does not say how many are right */
+export const BOX_NOTE = 'Jelöld X-szel az összes igazat.'
+export const XBox = ({ on }: { on: boolean }) => (
+  <svg className="xbox" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="2" />
+    {on && <path d="M6 6 L18 18 M18 6 L6 18" />}
+  </svg>
+)
+
+/** easier tasks before this one (exercise.practice) */
+export const Practice = ({ items }: { items?: { h: string; t: string; note?: string }[] }) => !items?.length ? null : (
+  <details className="fold practice">
+    <summary>Gyakorolj előtte egyszerűbbeken</summary>
+    <ol>{items.map((p) => <li key={p.h}><a href={p.h}>{p.t}</a>{p.note && <span className="muted small"> · {p.note}</span>}</li>)}</ol>
+  </details>
+)
+
+export function ChoiceInput({ options, picked, onPick, disabled, multi, boxes, wrong }: { options: { html: string }[]; picked: number[]; onPick: (i: number) => void; disabled?: boolean; multi?: boolean; boxes?: boolean; wrong?: boolean }) {
   return (
+    <>
+    {boxes && !disabled && <p className="xbox-note">{BOX_NOTE}</p>}
     <div className={'choices' + (multi ? ' multi' : '')} role={multi ? 'group' : 'radiogroup'}>
       {options.map((o, i) => (
         <button
@@ -80,11 +99,12 @@ export function ChoiceInput({ options, picked, onPick, disabled, multi, wrong }:
           onClick={() => onPick(i)}
           aria-pressed={picked.includes(i)}
         >
-          <kbd>{i + 1}</kbd>
+          {boxes ? <XBox on={picked.includes(i)} /> : <kbd>{i + 1}</kbd>}
           <Html html={o.html} inline />
         </button>
       ))}
     </div>
+    </>
   )
 }
 

@@ -183,12 +183,12 @@ export type GNum = {
 export type GForm = Pick<GNum, 'rhs' | 'vars' | 'rhsCalc' | 'vals' | 'units' | 'vtiles' | 'prefill' | 'si' | 'wl' | 'wv'>
 /** the step as played in one of its forms (-1 or out of range: the main one) */
 export const inForm = (s: GNum, k: number): GNum => (k >= 0 && s.forms?.[k] ? { ...s, ...s.forms[k], forms: s.forms } : s)
-export type GChoice = { kind: 'choice' | 'multi'; prompt: string; explain: string; opts: { text?: string; html: string; ok: boolean; why?: string }[] }
+export type GChoice = { kind: 'choice' | 'multi'; boxes?: boolean; prompt: string; explain: string; opts: { text?: string; html: string; ok: boolean; why?: string }[] }
 export type GTerm = { kind: 'term'; prompt: string; explain: string; accept: string[]; display: string; choices?: string[]; bits?: boolean; keys?: string[]; cols?: number }
 export type GFormula = { kind: 'formula'; prompt: string; explain: string; expr: string; vars: Record<string, [number, number]>; symTex?: Record<string, string>; html: string }
 export type GSelf = { kind: 'self'; prompt: string; explain: string; answer: string }
 export type GStep = GNum | GChoice | GTerm | GFormula | GSelf
-export type GTask = { id: string; title: string; origin: string; group: string; statement: string; tema?: string[]; steps: (GStep & { sid?: string })[] }
+export type GTask = { id: string; title: string; origin: string; group: string; statement: string; practice?: { h: string; t: string; note?: string }[]; tema?: string[]; steps: (GStep & { sid?: string })[] }
 
 /** split at a character outside braces */
 export function splitTop(t: string, ch: string): string[] {

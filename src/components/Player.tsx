@@ -1,6 +1,6 @@
 // Exercise player: one exercise, step by step, with instant feedback, hints and keyboard shortcuts.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Html, NumberInput, ChoiceInput, TermInput, FormulaInput, active } from './inputs'
+import { Html, NumberInput, ChoiceInput, TermInput, FormulaInput, Practice, active } from './inputs'
 import katex from 'katex'
 import '../lib/katexmacros'
 import { Star } from './Star'
@@ -31,6 +31,7 @@ export interface RExercise {
   statement: string
   start: string
   summary: string
+  practice?: { h: string; t: string; note?: string }[]
   steps: RStep[]
 }
 export interface Result {
@@ -75,7 +76,7 @@ export function check(step: RStep, st: StepState): { ok: boolean | null; msg?: s
       const want = a.options.map((o: any, i: number) => (o.correct ? i : -1)).filter((i: number) => i >= 0)
       const miss = want.filter((i: number) => !st.picked.includes(i)).length
       const extra = st.picked.filter((i) => !want.includes(i)).length
-      if (!st.picked.length) return { ok: null, msg: 'Jelöld ki az összes helyeset, aztán Enter.' }
+      if (!st.picked.length) return { ok: null, msg: a.boxes ? 'Még nincs X egyik négyzetben sem.' : 'Jelöld ki az összes helyeset, aztán Enter.' }
       if (!miss && !extra) return { ok: true }
       const count = [miss && `${miss} hiányzik`, extra && `${extra} fölösleges`].filter(Boolean).join(', ') + '.'
       // a note written for exactly this set of picks, otherwise the reason of the first wrong pick
@@ -322,6 +323,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
         {ex.origin && <div className="origin">{ex.origin}</div>}
       </header>
       {ex.statement && <Html className="statement prose" html={ex.statement} />}
+      {!exam && <Practice items={ex.practice} />}
       {ex.start && !exam && (
         <div className="start">
           <button type="button" className="linkish" onClick={() => setShowStart(!showStart)}>{showStart ? '▾' : '▸'} Hogyan indulj el?</button>
@@ -442,7 +444,7 @@ function StepInput({ step, st, set, pick, pickTerm, submit, resolved, pool, orde
     {
       // options are shown shuffled: map display positions to option indices and back
       const o: number[] = order?.length === a.options.length ? order : a.options.map((_: any, k: number) => k)
-      return <ChoiceInput options={o.map((k) => a.options[k])} picked={st.picked.map((k: number) => o.indexOf(k))} onPick={(d) => pick(o[d])} disabled={resolved} multi={a.kind === 'multi'} wrong={wrong} />
+      return <ChoiceInput options={o.map((k) => a.options[k])} picked={st.picked.map((k: number) => o.indexOf(k))} onPick={(d) => pick(o[d])} disabled={resolved} multi={a.kind === 'multi'} boxes={a.boxes} wrong={wrong} />
     }
     case 'term':
       return <TermInput key={step.id} choices={a.choices} bits={a.bits} keys={a.keys} cols={a.cols} value={st.text} onChange={edit} onSubmit={submit} onPick={pickTerm} disabled={resolved} pool={pool} wrong={wrong} />

@@ -43,7 +43,7 @@ const Option = z.object({ text: z.string(), correct: z.boolean().optional(), why
 
 export const Answer: z.ZodType<any> = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('choice'), options: z.array(Option).min(2) }),
-  z.object({ kind: z.literal('multi'), options: z.array(Option).min(1), optional: z.array(z.string()).optional() }),
+  z.object({ kind: z.literal('multi'), options: z.array(Option).min(1), optional: z.array(z.string()).optional(), boxes: z.boolean().optional() }),
   z.object({ kind: z.literal('number'), value: z.number(), unit: z.string(), tol: z.number().positive().optional(), alt: z.array(z.number()).optional() }),
   z.object({ kind: z.literal('term'), accept: z.array(z.string()).min(1), display: z.string().optional(), choices: z.array(z.string()).optional(), cols: z.number().int().positive().optional() }),
   z.object({ kind: z.literal('formula'), expr: z.string(), vars: z.record(z.string(), z.tuple([z.number(), z.number()])), tex: z.string().optional(), symTex: z.record(z.string(), z.string()).optional(), tiles: z.array(z.string()).optional() }),
@@ -75,6 +75,8 @@ export const Exercise = z.object({
   summary: z.string().optional(),
   /** symbol -> concept name for the formula in words, e.g. { "M_k": "egyidejű beszélgetések egy klaszterben" } */
   jelek: z.record(z.string(), z.string()).optional(),
+  /** easier tasks and lessons to do before this one, easiest first */
+  practice: z.array(z.object({ id, note: z.string().optional() })).optional(),
 })
 export type Exercise = z.infer<typeof Exercise>
 

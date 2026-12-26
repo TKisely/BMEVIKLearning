@@ -2809,18 +2809,19 @@
   ],
   "ev": "2026",
   "origin": "2026 2. vizsga/2 · 2026, 2. vizsga, 2. feladat (a, b, c: 1-1 pont, csak a teljesen jó jelölés ér pontot) · a lap fényképe kék hallgatói és piros javítói jelölésekkel; hivatalos megoldókulcs nincs · rokon: 2013.12.16/8",
-  "statement": "Adott két különböző GSM-szolgáltató: Alfa-GSM és Beta-GSM. MS-A az Alfa hálózat előfizetője, MS-B a Beta hálózat előfizetője – és épp egymás hálózatában barangolnak („roaming”). A szavak, kifejezések előtt álló négyszögekben két egymást keresztező vonallal jelölje meg az alábbiak közül az igaz állításokat! A felsorolt elemek közül kell kiválasztani a helyeset, és 1-1 pontot csak a teljesen jó megoldás ér!\n\n- **a)** Amikor MS-A felhívja MS-B-t, akkor – a felsoroltak közül – legelőbb ☐ Alfa-BSC ☐ Beta-BSC ☐ Alfa-MSC ☐ Beta-GMSC értesül a hívásról. A hívás létrehozásához ☐ Alfa-HLR ☐ Beta-HLR ☐ semelyik HLR lekérdezése szükséges.\n- **b)** Az 5 perces hívás alatt MS-A egy távolsági buszon utazik egy autópályán, és a hívás közben cellaváltás történik. Erről a tényről tudomást szerezhetnek a következő hálózati elemek: ☐ Alfa-BSC ☐ Beta-BSC ☐ Beta-MSC ☐ Beta-HLR ☐ Beta-FNR. A hívás után tulajdonosa az MS-A-t újraindítja. Az újraindítás folyamán lekérdezésre kerül – a felsoroltak közül – ☐ Alfa-FNR ☐ Beta-VLR ☐ Beta-EIR ☐ Alfa-VLR.\n- **c)** A hívás bontása után MS-B SMS-t küld MS-A-nak, amelyről – a felsoroltak közül – értesül: ☐ Alfa-SMSC ☐ Beta-SMSC ☐ Beta-MSC ☐ Beta-HLR ☐ Alfa-EIR. Ha MS-A nem tudja fogadni az SMS-t, akkor a későbbi kézbesítés lehetőségéről ☐ Alfa-SMSC ☐ Beta-SMSC ☐ Beta-MSC ☐ Beta-BSC értesítést kérhet az Alfa-HLR berendezéstől.\n\n:::lenyithato Rövidítések\nBSC (Base Station Controller, bázisállomás-vezérlő), MSC (Mobile Switching Centre, mobilkapcsoló központ), GMSC (Gateway MSC, átjáró-kapcsolóközpont), HLR (Home Location Register, honos helyregiszter), VLR (Visitor Location Register, látogatói helyregiszter), EIR (Equipment Identity Register, készülékazonosító-regiszter), SMSC (Short Message Service Centre, SMS-központ), FNR (Flexible Number Register, számhordozhatósági adatbázis).\n:::",
+  "statement": "Két GSM-szolgáltató van, Alfa és Beta. Mindkét előfizető a másik hálózatában barangol.\n\n| készülék | előfizetője | most itt barangol |\n|---|---|---|\n| MS-A | Alfa | Beta |\n| MS-B | Beta | Alfa |\n\n**a) Hívás.** MS-A felhívja MS-B-t.\n\n1. Mely elem értesül legelőbb a hívásról?\n2. Mely HLR lekérdezése szükséges, ha kell egyáltalán?\n\n**b) Mozgás és újraindítás.** MS-A az 5 perces hívás közben buszon utazik, és cellát vált. A hívás után újraindítják.\n\n1. Mely elemek szerezhetnek tudomást a cellaváltásról?\n2. Mely elemeket kérdezik le az újraindításkor?\n\n**c) SMS.** A hívás bontása után MS-B SMS-t küld MS-A-nak.\n\n1. Mely elemek értesülnek az SMS-ről?\n2. Ha MS-A nem tudja fogadni, ki kérhet értesítést az Alfa-HLR-től a későbbi kézbesítésről?\n\nRészenként 1 pont jár, csak a teljesen jó megoldásra.\n\n:::lenyithato Eredeti vizsgakiírás\nAdott két különböző GSM-szolgáltató: Alfa-GSM és Beta-GSM. MS-A az Alfa hálózat előfizetője, MS-B a Beta hálózat előfizetője – és épp egymás hálózatában barangolnak („roaming”). A szavak, kifejezések előtt álló négyszögekben két egymást keresztező vonallal jelölje meg az alábbiak közül az igaz állításokat! A felsorolt elemek közül kell kiválasztani a helyeset, és 1-1 pontot csak a teljesen jó megoldás ér!\n\n- **a)** Amikor MS-A felhívja MS-B-t, akkor – a felsoroltak közül – legelőbb ☐ Alfa-BSC ☐ Beta-BSC ☐ Alfa-MSC ☐ Beta-GMSC értesül a hívásról. A hívás létrehozásához ☐ Alfa-HLR ☐ Beta-HLR ☐ semelyik HLR lekérdezése szükséges.\n- **b)** Az 5 perces hívás alatt MS-A egy távolsági buszon utazik egy autópályán, és a hívás közben cellaváltás történik. Erről a tényről tudomást szerezhetnek a következő hálózati elemek: ☐ Alfa-BSC ☐ Beta-BSC ☐ Beta-MSC ☐ Beta-HLR ☐ Beta-FNR. A hívás után tulajdonosa az MS-A-t újraindítja. Az újraindítás folyamán lekérdezésre kerül – a felsoroltak közül – ☐ Alfa-FNR ☐ Beta-VLR ☐ Beta-EIR ☐ Alfa-VLR.\n- **c)** A hívás bontása után MS-B SMS-t küld MS-A-nak, amelyről – a felsoroltak közül – értesül: ☐ Alfa-SMSC ☐ Beta-SMSC ☐ Beta-MSC ☐ Beta-HLR ☐ Alfa-EIR. Ha MS-A nem tudja fogadni az SMS-t, akkor a későbbi kézbesítés lehetőségéről ☐ Alfa-SMSC ☐ Beta-SMSC ☐ Beta-MSC ☐ Beta-BSC értesítést kérhet az Alfa-HLR berendezéstől.\n:::\n\n:::lenyithato Rövidítések\nBSC (Base Station Controller, bázisállomás-vezérlő), MSC (Mobile Switching Centre, mobilkapcsoló központ), GMSC (Gateway MSC, átjáró-kapcsolóközpont), HLR (Home Location Register, honos helyregiszter), VLR (Visitor Location Register, látogatói helyregiszter), EIR (Equipment Identity Register, készülékazonosító-regiszter), SMSC (Short Message Service Centre, SMS-központ), FNR (Flexible Number Register, számhordozhatósági adatbázis).\n:::",
   "start": "Először írd fel, ki hol van:\n\n| | előfizető | most itt van | kiszolgálója |\n|---|---|---|---|\n| MS-A | Alfa | Beta hálózat | Beta-BSC, Beta-MSC/VLR |\n| MS-B | Beta | Alfa hálózat | Alfa-BSC, Alfa-MSC/VLR |\n\nUtána minden négyszögnél alkalmazd a szabályt:\n| elem | hálózata |\n|---|---|\n| BTS, BSC, MSC/VLR, EIR | azé a hálózaté, ahol a készülék **éppen van** |\n| HLR, AuC | az előfizető **honos** hálózatáé |\n| SMSC | a **küldő** honos hálózatáé |\n\nHívásnál a **hívott** HLR-jét kérdezik. A tipikus tévedés: „MS-A Alfa-előfizető, tehát minden Alfa”.",
   "steps": [
    {
     "id": "a_elso",
-    "prompt": "a) A felsoroltak közül melyik értesül **legelőbb** MS-A hívásáról?",
+    "prompt": "**a1)** MS-A felhívja MS-B-t. A felsoroltak közül mi értesül **legelőbb** a hívásról?",
     "hints": [
      "MS-A a Beta hálózatban van: a hívásigénye a kiszolgáló BTS-en át fut be.",
      "A BTS nincs a listán. Melyik elem irányítja közvetlenül a BTS-t?"
     ],
     "answer": {
-     "kind": "choice",
+     "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Alfa-BSC",
@@ -2844,12 +2845,13 @@
    },
    {
     "id": "a_hlr",
-    "prompt": "a) Melyik HLR lekérdezése szükséges a hívás létrehozásához?",
+    "prompt": "**a2)** Mely HLR lekérdezése szükséges a hívás létrehozásához?",
     "hints": [
      "Kinek a helyét kell kideríteni a híváshoz, és ki az ő honos hálózata?"
     ],
     "answer": {
-     "kind": "choice",
+     "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Beta-HLR",
@@ -2857,7 +2859,7 @@
       },
       {
        "text": "Alfa-HLR",
-       "why": "Az Alfa-HLR a **hívó** MS-A honos HLR-je; a hívás irányításához nem kérdezik. A hívott MS-B Beta-előfizető."
+       "why": "Az Alfa-HLR a **hívó** MS-A honos HLR-je, a hívás irányításához nem kérdezik. A hívott MS-B Beta-előfizető."
       },
       {
        "text": "semelyik HLR",
@@ -2869,13 +2871,14 @@
    },
    {
     "id": "b_handover",
-    "prompt": "b) Mely elemek szerezhetnek tudomást a hívás közbeni cellaváltásról?",
+    "prompt": "**b1)** MS-A hívás közben cellát vált. A felsoroltak közül mi szerezhet erről tudomást?",
     "hints": [
      "Hívás közbeni cellaváltás = handover (hívásátadás). Melyik hálózat intézi?",
      "Ki méri és vezérli az átadást, ha a két cella közös vezérlőhöz tartozik, és ki akkor, ha a busz két vezérlő határát lépi át?"
     ],
     "answer": {
      "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Beta-BSC",
@@ -2977,13 +2980,14 @@
    },
    {
     "id": "b_ujraind",
-    "prompt": "b) Az újraindításkor mely elemek kerülnek lekérdezésre?",
+    "prompt": "**b2)** A hívás után MS-A-t újraindítják. A felsoroltak közül mit kérdeznek le közben?",
     "hints": [
      "Újraindításkor a készülék bejelentkezik (IMSI attach / helyzetfrissítés) abban a hálózatban, ahol van.",
-     "Két dolog történik: valaki felveszi a bejelentkezést, és valaki ellenőrzi a készülék IMEI-jét. Melyik két elem ez?"
+     "Gondold végig a bejelentkezést: ki veszi nyilvántartásba a készüléket, és ki ellenőrzi az IMEI-jét?"
     ],
     "answer": {
      "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Beta-VLR",
@@ -3049,17 +3053,18 @@
       "msg": "Az Alfa-FNR nem: bejelentkezéskor nincs hívószám-irányítás, az azonosítás IMSI/TMSI alapján megy."
      }
     ],
-    "explain": "Újraindításkor a készülék **bejelentkezik** a kiszolgáló hálózatban: a **Beta-VLR** veszi fel, és hitelesítési adatot kér az Alfa-HLR/AuC-től; a kiszolgáló MSC a **Beta-EIR**-nél ellenőrzi az IMEI-t. A valóságban a szolgáltató dönti el, mikor végez IMEI-ellenőrzést."
+    "explain": "Újraindításkor a készülék **bejelentkezik** a kiszolgáló hálózatban: a **Beta-VLR** veszi fel, és hitelesítési adatot kér az Alfa-HLR/AuC-től. A kiszolgáló MSC a **Beta-EIR**-nél ellenőrzi az IMEI-t. A valóságban a szolgáltató dönti el, mikor végez IMEI-ellenőrzést."
    },
    {
     "id": "c_sms",
-    "prompt": "c) MS-B SMS-t küld MS-A-nak. A felsoroltak közül melyek értesülnek róla?",
+    "prompt": "**c1)** MS-B SMS-t küld MS-A-nak. A felsoroltak közül mi értesül róla?",
     "hints": [
      "Az SMS-t a **küldő** honos SMSC-je fogadja. Ki a küldő?",
      "A kézbesítés azon az MSC-n át megy, amelyik a **címzettet** (MS-A) kiszolgálja. Hol van MS-A?"
     ],
     "answer": {
      "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Beta-SMSC",
@@ -3071,7 +3076,7 @@
       },
       {
        "text": "Alfa-SMSC",
-       "why": "Az SMS-t a **küldő** (MS-B, Beta-előfizető) honos SMSC-je kezeli; az, hogy MS-B az Alfa hálózatban van, ezen nem változtat."
+       "why": "Az SMS-t a **küldő** (MS-B, Beta-előfizető) honos SMSC-je kezeli. Az, hogy MS-B az Alfa hálózatban van, ezen nem változtat."
       },
       {
        "text": "Beta-HLR",
@@ -3138,19 +3143,20 @@
         }
        ]
       },
-      "msg": "Az SMS-t a **küldő** (MS-B, Beta-előfizető) honos SMSC-je kezeli; az, hogy MS-B az Alfa hálózatban van, ezen nem változtat."
+      "msg": "Az SMS-t a **küldő** (MS-B, Beta-előfizető) honos SMSC-je kezeli. Az, hogy MS-B az Alfa hálózatban van, ezen nem változtat."
      }
     ],
     "explain": "Út: MS-B (az Alfa rádiós hálózatán és Alfa-MSC-jén át) → **Beta-SMSC** (a küldő honos SMSC-je) → Alfa-HLR (a címzett HLR-je: MS-A a Beta-MSC alatt van) → **Beta-MSC** → MS-A."
    },
    {
     "id": "c_alert",
-    "prompt": "c) Ha MS-A nem tudja fogadni az SMS-t, melyik elem kérhet értesítést az Alfa-HLR-től a későbbi kézbesítés lehetőségéről?",
+    "prompt": "**c2)** MS-A nem tudja fogadni az SMS-t. Mi kérhet értesítést az Alfa-HLR-től a későbbi kézbesítés lehetőségéről?",
     "hints": [
      "Az kér értesítést, akinél az üzenet vár."
     ],
     "answer": {
-     "kind": "choice",
+     "kind": "multi",
+     "boxes": true,
      "options": [
       {
        "text": "Beta-SMSC",
@@ -3173,7 +3179,49 @@
     "explain": "Az üzenetet tároló **Beta-SMSC** kér jelzést (ReportSMDeliveryStatus), és az Alfa-HLR AlertServiceCentre üzenettel szól neki, ha MS-A újra elérhető."
    }
   ],
-  "summary": "| alkérdés | bejelölendő |\n|---|---|\n| a) legelőbb | Beta-BSC |\n| a) HLR | Beta-HLR |\n| b) cellaváltás | Beta-BSC, Beta-MSC |\n| b) újraindítás | Beta-VLR, Beta-EIR |\n| c) SMS | Beta-SMSC, Beta-MSC |\n| c) értesítést kér | Beta-SMSC |\n\n**A hallgatói jelölések hibái:** a) Alfa-BSC; b) hiányzott a Beta-BSC, és Alfa-VLR a Beta-VLR + Beta-EIR helyett; c) Alfa-EIR, és Alfa-SMSC a Beta-SMSC helyett. Tipikus tévedés: „MS-A Alfa-előfizető, tehát minden Alfa”."
+  "summary": "| alkérdés | bejelölendő |\n|---|---|\n| a1) legelőbb | Beta-BSC |\n| a2) HLR | Beta-HLR |\n| b1) cellaváltás | Beta-BSC, Beta-MSC |\n| b2) újraindítás | Beta-VLR, Beta-EIR |\n| c1) SMS | Beta-SMSC, Beta-MSC |\n| c2) értesítést kér | Beta-SMSC |\n\n**A hallgatói jelölések hibái:** a) Alfa-BSC; b) hiányzott a Beta-BSC, és Alfa-VLR a Beta-VLR + Beta-EIR helyett; c) Alfa-EIR, és Alfa-SMSC a Beta-SMSC helyett. Tipikus tévedés: „MS-A Alfa-előfizető, tehát minden Alfa”.",
+  "practice": [
+   {
+    "id": "ik-u10-gsm-halozati-elemek"
+   },
+   {
+    "id": "ik-ka-119"
+   },
+   {
+    "id": "ik-ka-121"
+   },
+   {
+    "id": "ik-ka-120"
+   },
+   {
+    "id": "ik-ka-085",
+    "note": "a2 részhez"
+   },
+   {
+    "id": "ik-ka-086",
+    "note": "b1 részhez"
+   },
+   {
+    "id": "ik-gy-ujrainditas",
+    "note": "b2 részhez"
+   },
+   {
+    "id": "ik-ka-087",
+    "note": "c2 részhez"
+   },
+   {
+    "id": "ik-ka-128",
+    "note": "két barangoló"
+   },
+   {
+    "id": "ik-tk10-03",
+    "note": "két barangoló"
+   },
+   {
+    "id": "ik-e13-8",
+    "note": "vizsgaszint"
+   }
+  ]
  },
  {
   "id": "ik-tk10-02",
@@ -7460,6 +7508,154 @@
    }
   ],
   "summary": "- Út: MS-A2 → $\\alpha$-SMSC (tárolja) → lekérdezi a címzett HLR-jét → sikertelen kézbesítés.\n- A feljegyzés helye: **$\\alpha$-HLR** (a címzett honos HLR-je); bejelentkezéskor ez szól az SMSC-nek."
+ },
+ {
+  "id": "ik-gy-ujrainditas",
+  "title": "Barangoló készülék újraindítása: mit kérdeznek le?",
+  "unit": "u10-mobil",
+  "tipus": "kartya",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Saját gyakorló kártya a 2026, 2. vizsga 2. feladatának b2 részéhez",
+  "statement": "MS-A az Alfa hálózat előfizetője, és a Beta hálózatban barangol. A készüléket kikapcsolják, majd ugyanott újra bekapcsolják.",
+  "start": "Két kérdést válassz szét. **Hol van** most a készülék? Az ottani hálózat szolgálja ki. **Kinek az előfizetője?** A titkos kulcsát csak a honos hálózata ismeri.",
+  "steps": [
+   {
+    "id": "mit_tesz",
+    "prompt": "Mit kezdeményez a készülék a hálózat felé bekapcsolás után?",
+    "hints": [
+     "A hálózat még nem tudja, hogy a készülék elérhető."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Bejelentkezést",
+       "correct": true
+      },
+      {
+       "text": "Hívásátadást",
+       "why": "A hívásátadás (handover) folyamatban lévő hívás közbeni cellaváltás. Itt nincs hívás."
+      },
+      {
+       "text": "Keresést (paging)",
+       "why": "A keresést a **hálózat** indítja a mobil felé, bejövő hívásnál vagy SMS-nél."
+      }
+     ]
+    },
+    "explain": "A készülék **bejelentkezik** (IMSI attach, illetve helyzetfrissítés). A hálózat ettől tudja, hogy újra elérhető."
+   },
+   {
+    "id": "vlr",
+    "prompt": "Melyik helyregiszter veszi nyilvántartásba a bejelentkező MS-A-t?",
+    "hints": [
+     "A látogatói helyregiszter a területén tartózkodó készülékeket tartja nyilván. Hol van MS-A?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-VLR",
+       "correct": true
+      },
+      {
+       "text": "Alfa-VLR",
+       "why": "Az Alfa-VLR az Alfa területén lévő készülékeket tartja nyilván. MS-A nincs ott."
+      },
+      {
+       "text": "Beta-HLR",
+       "why": "A Beta-HLR a Beta **előfizetőinek** adatait őrzi. MS-A Alfa-előfizető."
+      }
+     ]
+    },
+    "explain": "MS-A a Beta területén van, ezért a **Beta-VLR** kezeli a bejelentkezését. A VLR mindig ahhoz a hálózathoz tartozik, ahol a készülék éppen van."
+   },
+   {
+    "id": "auc",
+    "prompt": "A Beta-VLR-nek hitelesítési adat kell MS-A SIM-kártyájához. Melyik hálózati elem állítja elő?",
+    "hints": [
+     "Az előfizető titkos kulcsát a SIM-en kívül csak a honos hálózata ismeri."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Alfa-AuC",
+       "correct": true
+      },
+      {
+       "text": "Beta-AuC",
+       "why": "A Beta-AuC csak a Beta-előfizetők titkos kulcsát ismeri."
+      },
+      {
+       "text": "Beta-EIR",
+       "why": "Az EIR a **készülékek** azonosítóit (IMEI) tartja nyilván, a SIM hitelesítéséhez nincs köze."
+      }
+     ]
+    },
+    "explain": "A titkos kulcs az **Alfa-AuC**-ben van, a hitelesítési adat onnan az Alfa-HLR-en át jut a Beta-VLR-hez."
+   },
+   {
+    "id": "eir",
+    "prompt": "Melyik elemnél ellenőrzik, hogy MS-A készüléke (IMEI) nincs-e letiltva?",
+    "hints": [
+     "A készülék ellenőrzése a kiszolgáló hálózat dolga."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Beta-EIR",
+       "correct": true
+      },
+      {
+       "text": "Alfa-EIR",
+       "why": "A kiszolgáló MSC a **saját** hálózata EIR-jét kérdezi, és MS-A-t most a Beta szolgálja ki."
+      },
+      {
+       "text": "Alfa-HLR",
+       "why": "A HLR az előfizető adatait tárolja. A tiltott készülékek listája nem ott van."
+      }
+     ]
+    },
+    "explain": "A kiszolgáló Beta-MSC a **Beta-EIR**-től kérdezi le az IMEI állapotát. A valóságban a szolgáltató dönti el, mikor végez ilyen ellenőrzést."
+   },
+   {
+    "id": "tukor",
+    "prompt": "Fordítsuk meg: MS-B **Beta**-előfizető, és az **Alfa** hálózatban indítja újra a készülékét. A felsoroltak közül mit kérdeznek le?",
+    "hints": [
+     "Alkalmazd ugyanazt: a helyregiszter és a készülék ellenőrzése is ahhoz a hálózathoz tartozik, ahol a készülék éppen van."
+    ],
+    "answer": {
+     "kind": "multi",
+     "options": [
+      {
+       "text": "Alfa-VLR",
+       "correct": true
+      },
+      {
+       "text": "Alfa-EIR",
+       "correct": true
+      },
+      {
+       "text": "Beta-VLR",
+       "why": "MS-B most nem a Beta területén van, ezért nem a Beta-VLR kezeli."
+      },
+      {
+       "text": "Beta-EIR",
+       "why": "A kiszolgáló hálózat a saját EIR-jét kérdezi, és MS-B-t most az Alfa szolgálja ki."
+      },
+      {
+       "text": "Alfa-FNR",
+       "why": "Az FNR a hordozott hívószámok irányításához kell. Bejelentkezéskor nincs hívott szám."
+      }
+     ]
+    },
+    "explain": "MS-B az Alfa területén van, így az **Alfa-VLR** veszi nyilvántartásba, és az **Alfa-EIR** ellenőrzi a készülékét. Honos hálózati elem csak a HLR és az AuC lenne, ezek itt nincsenek felsorolva."
+   }
+  ],
+  "summary": "| teendő | elem | melyik hálózaté |\n|---|---|---|\n| bejelentkezés | VLR | ahol a készülék van |\n| készülék (IMEI) ellenőrzése | EIR | ahol a készülék van |\n| hitelesítési adat | AuC, a HLR-en át | az előfizető honos hálózata |"
  },
  {
   "id": "ik-ka-088",

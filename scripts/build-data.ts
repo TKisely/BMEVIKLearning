@@ -112,6 +112,8 @@ for (const e of exercises) seenEx.set(e.id, (seenEx.get(e.id) ?? 0) + 1)
 for (const [id, n] of seenEx) if (n > 1) (CHECK ? err : warn)(`duplikált feladat-id: ${id} (${n}×)`)
 for (const l of lists) for (const sh of l.sheets) for (const it of sh.items)
   if (!seenEx.has(it.ex)) err(`lista ${l.id}, ${sh.title} ${it.n}: ismeretlen feladat ${it.ex}`)
+const lessonIds = new Set(lessons.map((l) => l.id))
+for (const e of exercises) for (const p of e.practice ?? []) if (p.id === e.id || (!seenEx.has(p.id) && !lessonIds.has(p.id))) err(`${e.id}: ismeretlen gyakorló feladat vagy lecke: ${p.id}`)
 const seenL = new Set<string>()
 for (const l of lessons) { if (seenL.has(l.id)) err(`duplikált lecke-id: ${l.id}`); seenL.add(l.id) }
 
@@ -231,6 +233,8 @@ const symbolsFirst = (s: any): { prompt: string; explain: string } => {
   if (!m || s.answer.kind !== 'choice' || !s.answer.options.some((o: any) => o.text.includes('$'))) return s
   return { prompt: `${s.prompt}\n\n:::lenyithato Jelölések\n${m[1]}\n:::`, explain: s.explain.replace(m[0], '') }
 }
+const titleOf = new Map([...exercises, ...lessons].map((x) => [x.id, x.title]))
+const practiceOf = (e: any) => e.practice?.map((p: any) => ({ t: titleOf.get(p.id), h: lessonIds.has(p.id) ? `/lecke/${p.id}/` : `/feladat/?id=${p.id}`, note: p.note ?? (lessonIds.has(p.id) ? 'lecke' : undefined) }))
 const byUnit = new Map<string, any[]>()
 for (const e of exercises) {
   const key = e.code + '/' + e.unit
@@ -244,7 +248,7 @@ for (const e of exercises) {
   }
   const r = {
     id: e.id, title: e.title, code: e.code, unit: e.unit, tipus: e.tipus, tema: e.tema, ev: e.ev, origin: e.origin,
-    statement: render(e.statement), start: render(e.start), summary: render(e.summary),
+    statement: render(e.statement), start: render(e.start), summary: render(e.summary), practice: practiceOf(e),
     steps: e.steps.map((s, i) => ({
       id: s.id || `s${i + 1}`,
       prompt: render(symbolsFirst(s).prompt),
@@ -278,13 +282,13 @@ for (const e of exercises) {
     const explain = render(s.explain)
     const prompt = render(s.prompt)
     if (a.kind === 'number') return withWords(e, s, guideNumber(s, s.explain ?? '', collectSubs(e.steps, i, spareSymbols(e)), render))
-    if (a.kind === 'choice' || a.kind === 'multi') return { kind: a.kind, prompt, explain, opts: a.options.map((o: any) => ({ text: o.text, html: render(o.text, true), ok: !!o.correct, why: o.why ? render(o.why, true) : undefined })) }
+    if (a.kind === 'choice' || a.kind === 'multi') return { kind: a.kind, boxes: a.boxes, prompt, explain, opts: a.options.map((o: any) => ({ text: o.text, html: render(o.text, true), ok: !!o.correct, why: o.why ? render(o.why, true) : undefined })) }
     if (a.kind === 'term') { const r: any = renderAnswer(a, e.code + '/' + e.unit, e.id + s.id); return { kind: 'term', prompt, explain, accept: a.accept, display: r.display, choices: r.choices, bits: r.bits, keys: r.keys, cols: a.cols } }
     if (a.kind === 'self') return { kind: 'self', prompt, explain, answer: render(a.answer) }
     return { kind: 'formula', prompt, explain, expr: a.expr, vars: withDistractors(a, e.code + '/' + e.unit, e.id + s.id), symTex: a.symTex, html: a.tex ? render(`$${a.tex}$`, true) : '' }
   })
   const list = guided.get(e.code) ?? guided.set(e.code, []).get(e.code)!
-  list.push({ id: e.id, title: e.title, origin: e.origin ?? '', group: examGroup(e.id, e.origin), statement: render(e.statement), tema: e.tema, steps: steps.map((x, k) => ({ ...x, sid: e.steps[k].id })) })
+  list.push({ id: e.id, title: e.title, origin: e.origin ?? '', group: examGroup(e.id, e.origin), statement: render(e.statement), practice: practiceOf(e), tema: e.tema, steps: steps.map((x, k) => ({ ...x, sid: e.steps[k].id })) })
 }
 mkdirSync(join(PUB, 'guided'), { recursive: true })
 for (const [code, list] of guided) writeFileSync(join(PUB, 'guided', `${code}.json`), JSON.stringify(list))
