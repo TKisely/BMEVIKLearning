@@ -7,8 +7,10 @@
   "scripts": {
     "start": "npm run build && node scripts/serve.mjs",
     "serve": "node scripts/serve.mjs",
-    "check": "npm run validate:content && npm run build && npm test",
+    "check": "npm run validate:content && npm run build && npm run check:links && npm test",
+    "check:links": "node scripts/check-links.mjs",
     "report:guides": "tsx scripts/guide-report.ts",
+    "report:practice": "tsx scripts/practice-report.ts",
     "report:rules": "tsx scripts/rules-report.ts",
     "report:values": "tsx scripts/value-report.ts",
     "data": "tsx scripts/build-data.ts",

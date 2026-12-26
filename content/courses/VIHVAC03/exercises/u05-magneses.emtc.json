@@ -2483,5 +2483,570 @@
     "explain": "$H\\cdot2\\pi R=I\\dfrac{R^2}{r^2}\\Rightarrow H=\\dfrac{IR}{2\\pi r^2}$. $R=r$ esetén egyezik a külső képlettel, a tengelyen nulla."
    }
   ]
+ },
+ {
+  "id": "emt-gy-toroid-szelso",
+  "title": "Toroid: hol nagyobb a tér?",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-szolenoid-toroid",
+   "emt-gerjesztesi-torveny"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy toroid vasmagjának belső sugara $r_1=4$ cm, külső sugara $r_2=6$ cm, $\\mu_r=1000$. A tekercs $N=200$ menetes, árama $I=2$ A.",
+  "steps": [
+   {
+    "id": "hol",
+    "prompt": "Hol a legnagyobb a mágneses indukció a magban?",
+    "hints": [
+     "Írd fel a gerjesztési törvényt egy $r$ sugarú körre."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A belső sugárnál",
+       "correct": true
+      },
+      {
+       "text": "A külső sugárnál",
+       "why": "A külső kör hosszabb, ugyanaz a gerjesztés több méterre oszlik el."
+      },
+      {
+       "text": "A mag közepén",
+       "why": "A tér kifelé haladva végig csökken, középen nincs maximum."
+      },
+      {
+       "text": "Mindenhol ugyanakkora",
+       "why": "Ez a közelítés vékony magnál szokásos. Itt a két sugár jelentősen eltér."
+      }
+     ]
+    },
+    "explain": "$H\\cdot2\\pi r=NI$, ezért $H\\sim1/r$."
+   },
+   {
+    "id": "Bmax",
+    "prompt": "Mekkora a legnagyobb indukció ($B_{\\max}$)?",
+    "hints": [
+     "A kisebb sugarat helyettesítsd be."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B_{\\max}=\\dfrac{\\mu_0\\mu_rNI}{2\\pi r_1}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}2566\\cdot10^{-6}\\ \\mathrm{H/m}$, $\\mu_r\\mapsto1000$, $N\\mapsto200$, $I\\mapsto2\\ \\mathrm{A}$, $r_1\\mapsto0{,}04\\ \\mathrm{m}$\n\n**Számolva:** $B_{\\max}=2\\ \\mathrm{T}$"
+   },
+   {
+    "id": "Bmin",
+    "prompt": "Mekkora a legkisebb indukció ($B_{\\min}$)?",
+    "hints": [
+     "Fordított arányosság a sugárral."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.3333,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B_{\\min}=B_{\\max}\\cdot\\dfrac{r_1}{r_2}$\n\n**Behelyettesítés:** $B_{\\max}\\mapsto2\\ \\mathrm{T}$, $r_1\\mapsto0{,}04\\ \\mathrm{m}$, $r_2\\mapsto0{,}06\\ \\mathrm{m}$\n\n**Számolva:** $B_{\\min}=1{,}333\\ \\mathrm{T}$"
+   },
+   {
+    "id": "gyuru",
+    "prompt": "Egy felvágott fémgyűrű két vágott lapjára egyenfeszültséget kapcsolunk. Hol a legnagyobb benne a térerősség?",
+    "hints": [
+     "Ugyanaz a feszültség melyik körív mentén esik rövidebb úton?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A belső sugárnál",
+       "correct": true
+      },
+      {
+       "text": "A külső sugárnál",
+       "why": "Ugyanaz a feszültség ott hosszabb úton esik, a térerősség kisebb."
+      },
+      {
+       "text": "Mindenhol ugyanakkora",
+       "why": "Csak akkor lenne így, ha minden áramvonal egyforma hosszú volna."
+      }
+     ]
+    },
+    "explain": "$E\\cdot2\\pi r=U$, ezért $E=\\frac{U}{2\\pi r}$. Ugyanaz az $1/r$ függés, mint a toroidnál."
+   }
+  ],
+  "jelek": {
+   "B_{\\max}": "legnagyobb indukció",
+   "B_{\\min}": "legkisebb indukció",
+   "\\mu_0": "vákuum permeabilitása",
+   "\\mu_r": "relatív permeabilitás",
+   "N": "menetszám",
+   "I": "áram",
+   "r_1": "belső sugár",
+   "r_2": "külső sugár"
+  }
+ },
+ {
+  "id": "emt-gy-biot-savart",
+  "title": "Körvezető tere a tengelyen (Biot-Savart)",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-biot-savart"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $r=10$ cm sugarú körvezetőben $I=4$ A folyik. A tengelyén a középponttól mért távolság $h$.",
+  "steps": [
+   {
+    "id": "alak",
+    "prompt": "Melyik a Biot-Savart-törvény, ha $\\mathbf R$ az áramelemtől a vizsgált pontba mutat?",
+    "hints": [
+     "Ellenőrizd a hosszak kitevőjét: $H$ egysége A/m."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\mathbf H=\\dfrac{I}{4\\pi}\\displaystyle\\oint\\dfrac{\\mathrm d\\mathbf l\\times\\mathbf R}{R^3}$",
+       "correct": true
+      },
+      {
+       "text": "$\\mathbf H=\\dfrac{I}{4\\pi}\\displaystyle\\oint\\dfrac{\\mathbf R\\times\\mathrm d\\mathbf l}{R^3}$",
+       "why": "Fordított sorrendű vektoriális szorzat, ellentétes irányt adna."
+      },
+      {
+       "text": "$\\mathbf H=\\dfrac{I}{4\\pi}\\displaystyle\\oint\\dfrac{\\mathrm d\\mathbf l\\times\\mathbf R}{R^2}$",
+       "why": "$\\mathbf R$ nem egységvektor, ezért a nevezőben köb kell. Így lesz a távolságfüggés $1/R^2$."
+      }
+     ]
+    },
+    "explain": "Az áramelem áll elöl, a nevezőben $R^3$ van, mert a számlálóban is szerepel $\\mathbf R$."
+   },
+   {
+    "id": "H0",
+    "prompt": "Mekkora a térerősség a középpontban ($H_0$)?",
+    "hints": [
+     "Minden áramelem távolsága $r$, a kerület $2\\pi r$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 20.0,
+     "unit": "A/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 6.3662,
+       "unit": "A/m"
+      },
+      "msg": "Ez a végtelen egyenes vezető képlete, $I/(2\\pi r)$."
+     }
+    ],
+    "explain": "**Képlet:** $H_0=\\dfrac{I}{2r}$\n\n**Behelyettesítés:** $I\\mapsto4\\ \\mathrm{A}$, $r\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $H_0=20\\ \\mathrm{A/m}$"
+   },
+   {
+    "id": "Hh",
+    "prompt": "Mekkora a térerősség $h=10$ cm-nél ($H_h$)?",
+    "hints": [
+     "A távolság itt $\\sqrt{r^2+h^2}$, és csak a tengelyirányú vetület marad."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.0711,
+     "unit": "A/m"
+    },
+    "explain": "**Képlet:** $H_h=\\dfrac{Ir^2}{2(r^2+h^2)^{3/2}}$\n\n**Behelyettesítés:** $I\\mapsto4\\ \\mathrm{A}$, $r\\mapsto0{,}1\\ \\mathrm{m}$, $h\\mapsto0{,}1\\ \\mathrm{m}$\n\n**Számolva:** $H_h=7{,}071\\ \\mathrm{A/m}$\n\n$h=r$ mellett ez éppen $1/(2\\sqrt2)$-szerese a középponti értéknek."
+   }
+  ],
+  "jelek": {
+   "H_0": "térerősség a középpontban",
+   "H_h": "térerősség a tengelyen",
+   "I": "áram",
+   "r": "hurok sugara",
+   "h": "távolság a középponttól"
+  }
+ },
+ {
+  "id": "emt-gy-csatolt-energia",
+  "title": "Csatolt tekercsek energiája és soros eredője",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-energia-magneses",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Két csatolt tekercs: $L_1=4$ mH, $L_2=9$ mH, $M=2$ mH. Áramaik $I_1=2$ A és $I_2=1$ A, a fluxusaik erősítik egymást.",
+  "steps": [
+   {
+    "id": "W",
+    "prompt": "Mekkora a tárolt mágneses energia ($W$)?",
+    "hints": [
+     "A két önálló tag mellé kerül a kölcsönös tag, ½ nélkül."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0165,
+     "unit": "J"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0125,
+       "unit": "J"
+      },
+      "msg": "Kimaradt a kölcsönös tag."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0145,
+       "unit": "J"
+      },
+      "msg": "A kölcsönös tag elé nem kell ½."
+     }
+    ],
+    "explain": "**Képlet:** $W=\\dfrac{L_1I_1^2}{2}+\\dfrac{L_2I_2^2}{2}+MI_1I_2$\n\n**Behelyettesítés:** $L_1\\mapsto4\\cdot10^{-3}\\ \\mathrm{H}$, $I_1\\mapsto2\\ \\mathrm{A}$, $L_2\\mapsto9\\cdot10^{-3}\\ \\mathrm{H}$, $I_2\\mapsto1\\ \\mathrm{A}$, $M\\mapsto2\\cdot10^{-3}\\ \\mathrm{H}$\n\n**Számolva:** $W=0{,}0165\\ \\mathrm{J}$"
+   },
+   {
+    "id": "Le",
+    "prompt": "A két tekercset sorba kötjük úgy, hogy továbbra is erősítik egymást. Mekkora az eredő induktivitás ($L_e$)?",
+    "hints": [
+     "Sorosan $I_1=I_2=I$. Vesd össze az energiát ezzel: $\\frac12L_eI^2$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 17.0,
+     "unit": "mH"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 15.0,
+       "unit": "mH"
+      },
+      "msg": "A kölcsönös indukció mindkét tekercsben hat, ezért kétszer számít."
+     }
+    ],
+    "explain": "**Képlet:** $L_e=L_1+L_2+2M$\n\n**Behelyettesítés:** $L_1\\mapsto4\\ \\mathrm{mH}$, $L_2\\mapsto9\\ \\mathrm{mH}$, $M\\mapsto2\\ \\mathrm{mH}$\n\n**Számolva:** $L_e=17\\ \\mathrm{mH}$"
+   },
+   {
+    "id": "ellen",
+    "prompt": "Mi változik, ha az egyik tekercs kivezetéseit felcseréljük?",
+    "hints": [
+     "Erősítik vagy gyengítik egymást a fluxusok?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$M$ előjele, így $L_e=L_1+L_2-2M$",
+       "correct": true
+      },
+      {
+       "text": "Semmi, $L_e=L_1+L_2+2M$ marad",
+       "why": "A felcserélés után a fluxusok gyengítik egymást."
+      },
+      {
+       "text": "A csatolás megszűnik, $L_e=L_1+L_2$",
+       "why": "A tekercsek helye nem változott, a csatolás megmarad, csak az előjele más."
+      }
+     ]
+    },
+    "explain": "Itt $L_e=4+9-4=9$ mH."
+   }
+  ],
+  "jelek": {
+   "W": "mágneses energia",
+   "L_1": "első tekercs induktivitása",
+   "L_2": "második tekercs induktivitása",
+   "M": "kölcsönös induktivitás",
+   "I_1": "első tekercs árama",
+   "I_2": "második tekercs árama",
+   "L_e": "soros eredő induktivitás"
+  }
+ },
+ {
+  "id": "emt-gy-indukalt-aram",
+  "title": "Indukált áram egy zárt hurokban",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-indukcio",
+   "emt-kolcsonos-induktivitas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy hurok árama szinuszos, amplitúdója $I_1=5$ A, körfrekvenciája $\\omega=10^5$ rad/s. A mellette lévő zárt hurok ellenállása $R_2=1$ Ω, önindukciója $L_2=10$ µH, a kölcsönös induktivitás $M=2$ µH.",
+  "steps": [
+   {
+    "id": "Ui",
+    "prompt": "Mekkora a második hurokban indukált feszültség amplitúdója ($U_i$)?",
+    "hints": [
+     "$u_i=-M\\,\\mathrm di_1/\\mathrm dt$, szinuszos jelnél a deriválás $\\omega$-val szoroz."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_i=\\omega MI_1$\n\n**Behelyettesítés:** $\\omega\\mapsto10^{5}\\ \\mathrm{1/s}$, $M\\mapsto2\\cdot10^{-6}\\ \\mathrm{H}$, $I_1\\mapsto5\\ \\mathrm{A}$\n\n**Számolva:** $U_i=1\\ \\mathrm{V}$"
+   },
+   {
+    "id": "imp",
+    "prompt": "Mi korlátozza a második hurok áramát?",
+    "hints": [
+     "Számold ki $\\omega L_2$-t, és hasonlítsd $R_2$-höz."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R_2$ és $\\omega L_2$ együtt, $\\sqrt{R_2^2+(\\omega L_2)^2}$",
+       "correct": true
+      },
+      {
+       "text": "Csak $R_2$",
+       "why": "Itt $\\omega L_2=1$ Ω, ugyanakkora, mint $R_2$. Nem hanyagolható el."
+      },
+      {
+       "text": "$R_2$ és $\\omega L_2$ összege, $R_2+\\omega L_2$",
+       "why": "Az ellenállás és a reaktancia 90°-os fáziskülönbséggel ad feszültséget, ezért Pitagorasszal összegzünk."
+      }
+     ]
+    },
+    "explain": "A hurok egy soros $R$-$L$ kör, amelyet az indukált feszültség hajt."
+   },
+   {
+    "id": "I2",
+    "prompt": "Mekkora a második hurok áramának amplitúdója ($I_2$)?",
+    "hints": [
+     "Ohm törvénye az impedancia nagyságával."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.70711,
+     "unit": "A"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.0,
+       "unit": "A"
+      },
+      "msg": "Az önindukciót kihagytad."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.5,
+       "unit": "A"
+      },
+      "msg": "Az ellenállást és a reaktanciát nem lehet simán összeadni."
+     }
+    ],
+    "explain": "**Képlet:** $I_2=\\dfrac{U_i}{\\sqrt{R_2^2+(\\omega L_2)^2}}$\n\n**Behelyettesítés:** $U_i\\mapsto1\\ \\mathrm{V}$, $R_2\\mapsto1\\ \\mathrm{\\Omega}$, $\\omega\\mapsto10^{5}\\ \\mathrm{1/s}$, $L_2\\mapsto10\\cdot10^{-6}\\ \\mathrm{H}$\n\n**Számolva:** $I_2=0{,}7071\\ \\mathrm{A}$"
+   }
+  ],
+  "jelek": {
+   "U_i": "indukált feszültség",
+   "\\omega": "körfrekvencia",
+   "M": "kölcsönös induktivitás",
+   "I_1": "gerjesztő áram",
+   "I_2": "indukált áram",
+   "R_2": "hurok ellenállása",
+   "L_2": "hurok önindukciója"
+  }
+ },
+ {
+  "id": "emt-gy-magneses-ero",
+  "title": "Mágneses erő töltésre és vezetőre",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-lorentz-ero"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "a) $Q=2$ µC töltés $v_x=3$ km/s, $v_y=4$ km/s sebességgel mozog a $z$ irányú, $B=0{,}1$ T indukciójú térben. b) Levegőben két hosszú, párhuzamos vezeték távolsága $d=5$ cm, áramuk $I_1=10$ A és $I_2=20$ A.",
+  "steps": [
+   {
+    "id": "v",
+    "prompt": "a) Mekkora a sebesség nagysága ($v$)?",
+    "hints": [
+     "Két merőleges komponens: Pitagorasz."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5000.0,
+     "unit": "m/s"
+    },
+    "explain": "**Képlet:** $v=\\sqrt{v_x^2+v_y^2}$\n\n**Behelyettesítés:** $v_x\\mapsto3000\\ \\mathrm{m/s}$, $v_y\\mapsto4000\\ \\mathrm{m/s}$\n\n**Számolva:** $v=5000\\ \\mathrm{m/s}$"
+   },
+   {
+    "id": "F1",
+    "prompt": "a) Mekkora a töltésre ható erő ($F_Q$)?",
+    "hints": [
+     "$\\mathbf F=Q\\,\\mathbf v\\times\\mathbf B$, és itt $\\mathbf v$ merőleges $\\mathbf B$-re."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.001,
+     "unit": "N"
+    },
+    "explain": "**Képlet:** $F_Q=QvB$\n\n**Behelyettesítés:** $Q\\mapsto2\\cdot10^{-6}\\ \\mathrm{C}$, $v\\mapsto5000\\ \\mathrm{m/s}$, $B\\mapsto0{,}1\\ \\mathrm{T}$\n\n**Számolva:** $F_Q=1\\cdot10^{-3}\\ \\mathrm{N}$"
+   },
+   {
+    "id": "B1",
+    "prompt": "b) Mekkora indukciót hoz létre az első vezeték a második helyén ($B_1$)?",
+    "hints": [
+     "Hosszú egyenes vezető tere, gerjesztési törvényből."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4e-05,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B_1=\\dfrac{\\mu_0I_1}{2\\pi d}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}2566\\cdot10^{-6}\\ \\mathrm{H/m}$, $I_1\\mapsto10\\ \\mathrm{A}$, $d\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $B_1=4\\cdot10^{-5}\\ \\mathrm{T}$"
+   },
+   {
+    "id": "F2",
+    "prompt": "b) Mekkora erő hat a második vezeték $l=2$ m hosszú szakaszára ($F$)?",
+    "hints": [
+     "Az egyik vezeték tere hat a másik áramára."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.0016,
+     "unit": "N"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0008,
+       "unit": "N"
+      },
+      "msg": "A saját terével nem hat magára. A másik vezeték áramával szorozz."
+     }
+    ],
+    "explain": "**Képlet:** $F=B_1I_2l$\n\n**Behelyettesítés:** $B_1\\mapsto4\\cdot10^{-5}\\ \\mathrm{T}$, $I_2\\mapsto20\\ \\mathrm{A}$, $l\\mapsto2\\ \\mathrm{m}$\n\n**Számolva:** $F=1{,}6\\cdot10^{-3}\\ \\mathrm{N}$"
+   },
+   {
+    "id": "irany",
+    "prompt": "b) Milyen irányú az erő, ha a két áram ellentétes irányú?",
+    "hints": [
+     "Jobbkéz-szabály: előbb a tér iránya, aztán $I\\,\\mathbf l\\times\\mathbf B$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Taszítják egymást",
+       "correct": true
+      },
+      {
+       "text": "Vonzzák egymást",
+       "why": "Ez azonos irányú áramoknál igaz."
+      },
+      {
+       "text": "Nem hat erő",
+       "why": "Erő mindkét esetben van, csak az iránya más."
+      }
+     ]
+    },
+    "explain": "Azonos irányú áramok vonzzák, ellentétes irányúak taszítják egymást. Fordítva, mint a töltéseknél."
+   }
+  ],
+  "jelek": {
+   "v": "sebesség nagysága",
+   "v_x": "sebesség x komponense",
+   "v_y": "sebesség y komponense",
+   "F_Q": "töltésre ható erő",
+   "Q": "töltés",
+   "B": "mágneses indukció",
+   "B_1": "az első vezeték indukciója",
+   "\\mu_0": "vákuum permeabilitása",
+   "I_1": "első vezeték árama",
+   "I_2": "második vezeték árama",
+   "d": "vezetékek távolsága",
+   "F": "vezetékre ható erő",
+   "l": "szakasz hossza"
+  }
+ },
+ {
+  "id": "emt-gy-magnesezettseg",
+  "title": "Indukció mágnesezett anyagban",
+  "unit": "u05-magneses",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-magneses-anyagok"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy mágnesezett anyagban $H=300$ A/m a térerősség és $M=400$ A/m a mágnesezettség nagysága.",
+  "steps": [
+   {
+    "id": "irany",
+    "prompt": "Elég-e ennyi $B$ nagyságának kiszámításához?",
+    "hints": [
+     "Milyen mennyiségeket adunk össze, számokat vagy vektorokat?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem, kell a két vektor egymáshoz képesti iránya is",
+       "correct": true
+      },
+      {
+       "text": "Igen, $B=\\mu_0(H+M)$ mindig igaz a nagyságokra is",
+       "why": "Ez csak akkor igaz, ha a két vektor egy irányba mutat."
+      },
+      {
+       "text": "Igen, $B=\\mu_0\\sqrt{H^2+M^2}$",
+       "why": "Ez csak merőleges vektoroknál igaz."
+      }
+     ]
+    },
+    "explain": "$\\mathbf B=\\mu_0(\\mathbf H+\\mathbf M)$ vektorok összege, a nagysága az iránytól is függ."
+   },
+   {
+    "id": "B",
+    "prompt": "Mekkora az indukció, ha a két vektor egy irányba mutat ($B$)?",
+    "hints": [
+     "Egyirányú vektorok nagysága összeadódik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.00087965,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B=\\mu_0(H+M)$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}2566\\cdot10^{-6}\\ \\mathrm{H/m}$, $H\\mapsto300\\ \\mathrm{A/m}$, $M\\mapsto400\\ \\mathrm{A/m}$\n\n**Számolva:** $B=8{,}796\\cdot10^{-4}\\ \\mathrm{T}$"
+   },
+   {
+    "id": "B2",
+    "prompt": "Mekkora, ha a két vektor ellentétes irányú ($B_e$)?",
+    "hints": [
+     "Ellentétes vektoroknál a nagyságok különbsége számít."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.00012566,
+     "unit": "T"
+    },
+    "explain": "**Képlet:** $B_e=\\mu_0(M-H)$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}2566\\cdot10^{-6}\\ \\mathrm{H/m}$, $M\\mapsto400\\ \\mathrm{A/m}$, $H\\mapsto300\\ \\mathrm{A/m}$\n\n**Számolva:** $B_e=1{,}257\\cdot10^{-4}\\ \\mathrm{T}$"
+   }
+  ],
+  "jelek": {
+   "B": "indukció egyirányú esetben",
+   "B_e": "indukció ellentétes esetben",
+   "\\mu_0": "vákuum permeabilitása",
+   "H": "mágneses térerősség",
+   "M": "mágnesezettség"
+  }
  }
 ]

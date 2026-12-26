@@ -67,5 +67,16 @@ to **understand** the question, **really decide** the answer, and **learn why** 
   gyűjtemény szerint", "kiegészítés"). Give the reason itself. Notes on sources go to `summary`.
 - **E5** One symbol means one thing within an exercise, with one sign. A rule of thumb in a hint must hold for that task.
 
+## P. Practice behind exam tasks
+Goal: understanding, not memorised answers. `src/lib/practice.ts` picks the practice at build time by text similarity.
+- **P1 [auto]** Every exam or ZH task, and every question of it, has a practice button that is always visible (before and
+  after answering, right or wrong), with at least three tasks and a lesson behind it. Only the running mock exam hides it.
+- **P2 [auto]** The practice is never the same exam task again (`sameTask`, in reviewed lists the same sheet and number).
+  A variant with other data (group A and B) is fine, but late in the list. Order: short ones, longer ones, another exam task.
+- **P3** After adding exam or practice content read `npm run report:practice <id part>`. If the pick is poor, write more
+  practice for that idea and list it in `content/courses/<code>/practice.json` (hand-checked lists, best first, they replace
+  the automatic pick for a task (`all`) or a question (`steps`)).
+- **P4** `tema` names what the task is about. A wrong label sends the topic practice astray.
+
 ## L. Language
 - **L1** Natural Hungarian with BME terms. No dashes or semicolons in new or edited text.

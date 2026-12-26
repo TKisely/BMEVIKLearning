@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/base'
 import Base from '../../layouts/Base.astro'
 import StarBtn from '../../components/StarBtn.astro'
 import { StarAll } from '../../components/Star'
@@ -16,13 +17,13 @@ const exStars = exIds.map((id) => ({ key: 'f:' + id, t: first.get(id).t, h: '/fe
 const marked = exIds.filter((id) => l.sheets.some((s: any) => s.items.some((it: any) => it.ex === id && it.mark)))
 ---
 <Base title={l.title}>
-  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a> › <a href="/csillagos/">Csillagos</a></div>
+  <div class="crumbs"><a href={url('/')}>Kurzusok</a> › <a href={url(`/kurzus/${c.code}/`)}>{c.name}</a> › <a href={url('/csillagos/')}>Csillagos</a></div>
   <h1>{l.title}</h1>
   <p>{l.intro}</p>
   <p class="small"><span class="mark-chip">biztos</span> = {l.mark}</p>
   <div class="st-actions">
-    <a class="btn primary" href={`/jatszoter/#teljes-ik:@${l.id}`}>Vezetett végigjátszás ({exIds.length})</a>
-    <a class="btn" href={`/gyakorlas/?ids=${marked.join(',')}&t=${encodeURIComponent(l.title + ': biztos típusok')}`}>Csak a biztos típusok ({marked.length})</a>
+    <a class="btn primary" href={url(`/jatszoter/#teljes-ik:@${l.id}`)}>Vezetett végigjátszás ({exIds.length})</a>
+    <a class="btn" href={url(`/gyakorlas/?ids=${marked.join(',')}&t=${encodeURIComponent(l.title + ': biztos típusok')}`)}>Csak a biztos típusok ({marked.length})</a>
     <StarAll client:only="react" items={exStars} on={`Mind a ${exIds.length} feladat csillagozása`} off="Csillagok levétele a lista feladatairól" />
   </div>
   {l.sheets.map((s: any) => (
@@ -32,8 +33,9 @@ const marked = exIds.filter((id) => l.sheets.some((s: any) => s.items.some((it: 
         {s.items.map((it: any) => (
           <li>
             <span class="n">{it.n}</span>
-            <a href={`/feladat/?id=${it.ex}`}>{it.title}{it.mark && <span class="mark-chip" title="a 4 szinte biztos típus egyike">biztos</span>}</a>
-            {it.tipus === 'vizsgafeladat' && <a class="btn small play" href={`/jatszoter/#teljes-ik:${it.ex}`} title="Vezetett megoldás">▶</a>}
+            <a href={url(`/feladat/?id=${it.ex}`)}>{it.title}{it.mark && <span class="mark-chip" title="a 4 szinte biztos típus egyike">biztos</span>}</a>
+            {it.tipus === 'vizsgafeladat' && <a class="btn small play" href={url(`/jatszoter/#teljes-ik:${it.ex}`)} title="Vezetett megoldás">▶</a>}
+            <a class="btn small" href={url(`/gyakorlas/?for=${it.ex}`)} title="Gyakorló feladatok ehhez a típushoz">Gyakorlás</a>
             <StarBtn k={`f:${it.ex}`} t={it.title} h={`/feladat/?id=${it.ex}`} s={`${s.title}, ${it.n} feladat`} class="sm" />
           </li>
         ))}

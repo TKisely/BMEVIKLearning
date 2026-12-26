@@ -13867,5 +13867,1085 @@
    }
   ],
   "summary": "- $x^3u(x)=1101\\,000$\n- FCS $=001$ (hányados $1111$)\n- kódszó: $1101\\,001$\n\n**Csapda:** $r$ nulla kell (a fokszám, nem a bitszám); az FCS a maradék, nem a hányados."
+ },
+ {
+  "id": "ik-gy-dontetlen-kodszo",
+  "title": "Mi történik, ha két kódszó egyforma közel van?",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy kód két kódszóból áll: 0000 és 1111. A vevő a legközelebbi kódszóra dönt.",
+  "steps": [
+   {
+    "id": "dmin",
+    "prompt": "Mekkora a kódtávolság ($d_{\\min}$)?",
+    "hints": [
+     "Hány helyen tér el a két kódszó?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $d_{\\min}=n$\n\n**Behelyettesítés:** $n\\mapsto4$\n\n**Számolva:** $d_{\\min}=4$"
+   },
+   {
+    "id": "egy",
+    "prompt": "A vett szó 0001. Mi a döntés?",
+    "hints": [
+     "Számold meg az eltérő biteket mindkét kódszóhoz."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "0000, mert attól csak egy helyen tér el",
+       "correct": true
+      },
+      {
+       "text": "1111, mert abban is van egyes",
+       "why": "Attól három helyen tér el. Az eltérések számát kell nézni."
+      },
+      {
+       "text": "Nem dönthető el",
+       "why": "A két távolság 1 és 3, ez egyértelmű."
+      }
+     ]
+    },
+    "explain": "A távolságok: 1 és 3. A kisebbik nyer."
+   },
+   {
+    "id": "ketto",
+    "prompt": "A vett szó 0011. Mi a döntés?",
+    "hints": [
+     "Mekkora a távolság az egyik, és mekkora a másik kódszótól?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Hiba van, de nem javítható",
+       "correct": true
+      },
+      {
+       "text": "Biztosan 0000 volt az adott szó",
+       "why": "Az 1111 ugyanilyen messze, két bitre van."
+      },
+      {
+       "text": "Nem történt átviteli hiba",
+       "why": "A 0011 nem kódszó, tehát biztosan volt hiba."
+      }
+     ]
+    },
+    "explain": "Mindkét kódszó két bitre van. A döntetlen azt jelenti, hogy a vevő látja a hibát, de nem tudja kijavítani."
+   },
+   {
+    "id": "altalaban",
+    "prompt": "Páros $d_{\\min}$ mellett hány hibánál fordulhat elő először döntetlen?",
+    "hints": [
+     "Hol van a félút két legközelebbi kódszó között?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$d_{\\min}/2$",
+       "correct": true
+      },
+      {
+       "text": "$d_{\\min}$",
+       "why": "Ennyi hiba már egy másik kódszóba vihet át, ezt észre sem vesszük."
+      },
+      {
+       "text": "$d_{\\min}-1$",
+       "why": "Ennyi hiba még biztosan jelezhető, de döntetlen ennél hamarabb is lehet."
+      }
+     ]
+    },
+    "explain": "Félúton két kódszó között mindkettő $d_{\\min}/2$ távolságra van."
+   }
+  ],
+  "jelek": {
+   "d_{\\min}": "kódtávolság",
+   "n": "kódszó hossza"
+  }
+ },
+ {
+  "id": "ik-gy-ket-hiba-szindroma",
+  "title": "Két hibás bit szindrómája",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $(6,3)$ kód $\\mathbf H^T$ mátrixának sorai a bitek sorrendjében:\n\n| bit | sor |\n|---|---|\n| 1. | 110 |\n| 2. | 011 |\n| 3. | 101 |\n| 4. | 100 |\n| 5. | 010 |\n| 6. | 001 |",
+  "steps": [
+   {
+    "id": "egy",
+    "prompt": "Csak a 3. bit hibás. Mi a szindróma?",
+    "hints": [
+     "Keresd ki a 3. bit sorát."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "101",
+       "correct": true
+      },
+      {
+       "text": "011",
+       "why": "Ez a 2. bithez tartozó sor."
+      },
+      {
+       "text": "001",
+       "why": "Ez a 6. bithez tartozó sor."
+      }
+     ]
+    },
+    "explain": "Egyetlen hibánál a szindróma a hibás bithez tartozó sor."
+   },
+   {
+    "id": "ketto",
+    "prompt": "Az 1. és a 6. bit is hibás. Mi a szindróma?",
+    "hints": [
+     "A hibás helyekhez tartozó sorokat XOR-old össze."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "111",
+       "correct": true
+      },
+      {
+       "text": "110",
+       "why": "Ez csak az 1. bit sora."
+      },
+      {
+       "text": "011",
+       "why": "Hibás összeadás. Bitenként XOR kell: 110 és 001."
+      }
+     ]
+    },
+    "explain": "A hibás bitek sorainak XOR-ja: 110 ⊕ 001 = 111."
+   },
+   {
+    "id": "jelent",
+    "prompt": "A szindróma 111. Mit tudunk biztosan?",
+    "hints": [
+     "Szerepel a 111 a sorok között?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Legalább két bit hibás",
+       "correct": true
+      },
+      {
+       "text": "Pontosan egy bit hibás",
+       "why": "Egyetlen hiba csak a hat sor valamelyikét adhatná, 111 pedig nincs köztük."
+      },
+      {
+       "text": "Nincs hiba",
+       "why": "Hibátlan kódszónál a szindróma csupa nulla."
+      }
+     ]
+    },
+    "explain": "A 111 nem nulla és egyik sorral sem egyezik, ezért egy hiba nem okozhatta."
+   },
+   {
+    "id": "teves",
+    "prompt": "Az 1. és a 4. bit hibás. Mit tesz a vevő, ha egy hibát feltételezve javít?",
+    "hints": [
+     "Számold ki a szindrómát, és keresd meg a táblázatban."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az 5. bitet javítja, rosszul",
+       "correct": true
+      },
+      {
+       "text": "Kijavítja az 1. és a 4. bitet",
+       "why": "Egyetlen szindrómából egy bitet javít."
+      },
+      {
+       "text": "Jelzi, hogy két hiba van",
+       "why": "A szindróma 010, ez pontosan egy sorral egyezik, a vevő nem gyanakszik."
+      }
+     ]
+    },
+    "explain": "110 ⊕ 100 = 010, ez az 5. bit sora. A javítás egy harmadik hibát okoz."
+   }
+  ]
+ },
+ {
+  "id": "ik-gy-linearis-e",
+  "title": "Lineáris-e a kód a kódszólistája alapján?",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Három kód kódszavai: **A:** 000, 011, 101, 110. **B:** 001, 010, 100, 111. **C:** 000, 011, 101, 111.",
+  "steps": [
+   {
+    "id": "B",
+    "prompt": "Miért nem lineáris a B kód?",
+    "hints": [
+     "Mit ad a csupa nulla üzenet egy generátormátrixszal?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Hiányzik belőle a csupa nulla szó",
+       "correct": true
+      },
+      {
+       "text": "Négy kódszava van",
+       "why": "A lineáris kódnak kettőhatvány számú kódszava van, a négy ennek megfelel."
+      },
+      {
+       "text": "Páratlan hosszúak a szavai",
+       "why": "A kódszó hossza bármekkora lehet."
+      }
+     ]
+    },
+    "explain": "Lineáris kódban a csupa nulla üzenethez a csupa nulla kódszó tartozik."
+   },
+   {
+    "id": "C",
+    "prompt": "A C kódban ott a 000. Mennyi 011 ⊕ 101, és kódszó-e?",
+    "hints": [
+     "Bitenként: azonos bitekből 0, különbözőkből 1 lesz."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "110, nem kódszó",
+       "correct": true
+      },
+      {
+       "text": "110, kódszó",
+       "why": "Nézd meg a C listáját, a 110 nincs benne."
+      },
+      {
+       "text": "111, kódszó",
+       "why": "Számold újra bitenként, a két szó utolsó bitje azonos, ott 0 jön ki."
+      }
+     ]
+    },
+    "explain": "Két kódszó összege kiesett a kódból, ezért C nem lineáris."
+   },
+   {
+    "id": "A",
+    "prompt": "Mi igaz az A kódra?",
+    "hints": [
+     "Ellenőrizd a három nem nulla szó páronkénti összegét."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Lineáris, bármely két szavának összege kódszó",
+       "correct": true
+      },
+      {
+       "text": "Nem lineáris, mert nincs benne az 111",
+       "why": "Az 111-nek nem kell benne lennie. Az a feltétel, hogy az összegek ne lépjenek ki a kódból."
+      },
+      {
+       "text": "Nem dönthető el generátormátrix nélkül",
+       "why": "A kódszavak listája elég, minden párt ellenőrizni lehet."
+      }
+     ]
+    },
+    "explain": "011 ⊕ 101 = 110, 011 ⊕ 110 = 101, 101 ⊕ 110 = 011, mind kódszó."
+   },
+   {
+    "id": "dmin",
+    "prompt": "Hogyan kell $d_{\\min}$-t keresni a nem lineáris kódoknál?",
+    "hints": [
+     "Mire épül a legkisebb súly szabálya?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Minden kódszópár távolságát megnézve",
+       "correct": true
+      },
+      {
+       "text": "A legkisebb súlyú nem nulla kódszóval",
+       "why": "Ez a rövidítés csak lineáris kódnál működik."
+      },
+      {
+       "text": "A generátormátrix soraiból",
+       "why": "Nem lineáris kódnak nincs generátormátrixa."
+      }
+     ]
+    },
+    "explain": "A legkisebb súly szabálya azon alapul, hogy két kódszó különbsége is kódszó. Ez itt nem igaz."
+   }
+  ],
+  "summary": "Teszt: benne van a csupa nulla szó, és bármely két kódszó XOR-ja is kódszó."
+ },
+ {
+  "id": "ik-gy-kodszobol-matrix",
+  "title": "Mit árul el egy ismert kódszó a mátrixokról?",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy szisztematikus kód generátormátrixa $\\mathbf G=[\\mathbf I\\,|\\,\\mathbf B]$, három üzenetbittel és két paritásbittel. $\\mathbf B$ első sora 10. Tudjuk, hogy 11001 kódszó, ahol az első három bit az üzenet.",
+  "steps": [
+   {
+    "id": "felt",
+    "prompt": "Milyen feltételt ad ez $\\mathbf B$ soraira?",
+    "hints": [
+     "Az üzenet egyesei jelölik ki, mely sorokat kell összeadni."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az 1. és a 2. sor XOR-ja 01",
+       "correct": true
+      },
+      {
+       "text": "Az 1. és a 2. sor XOR-ja 11",
+       "why": "A 11 az üzenet első két bitje. A paritásrész a kódszó vége."
+      },
+      {
+       "text": "A 3. sor 01",
+       "why": "Az üzenet harmadik bitje 0, a 3. sor nem vesz részt az összegben."
+      }
+     ]
+    },
+    "explain": "Az üzenet 110, ezért az 1. és a 2. sort kell összeadni, ez adja a kódszó utolsó két bitjét."
+   },
+   {
+    "id": "b2",
+    "prompt": "Mi $\\mathbf B$ második sora?",
+    "hints": [
+     "Mit kell 10-hez adni, hogy 01 legyen?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "11",
+       "correct": true
+      },
+      {
+       "text": "01",
+       "why": "Ez a két sor összege, nem a második sor."
+      },
+      {
+       "text": "10",
+       "why": "Ez az első sor. Így az összeg 00 lenne."
+      }
+     ]
+    },
+    "explain": "10 ⊕ 11 = 01."
+   },
+   {
+    "id": "nulla",
+    "prompt": "Mit jelent, ha $\\mathbf H^T$ egyik sora csupa nulla?",
+    "hints": [
+     "Mi lesz a szindróma, ha csak az a bit hibás?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Annak a bitnek a hibája nem látszik",
+       "correct": true
+      },
+      {
+       "text": "Az a bit sosem lehet hibás",
+       "why": "A mátrix nem hat a csatornára, a hiba ugyanúgy előfordulhat."
+      },
+      {
+       "text": "A kód több hibát is ki tud javítani",
+       "why": "Éppen ellenkezőleg, már egy hibát sem jelez biztosan."
+      }
+     ]
+    },
+    "explain": "A szindróma nulla marad, tehát $d_{\\min}=1$."
+   },
+   {
+    "id": "azonos",
+    "prompt": "És ha $\\mathbf H^T$ két sora egyforma, de egyik sem nulla?",
+    "hints": [
+     "Hasonlítsd össze a két bit hibájának szindrómáját."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A két bit hibája nem különböztethető meg",
+       "correct": true
+      },
+      {
+       "text": "Ha csak az egyik bit hibás, az nem jelezhető",
+       "why": "Egyetlen hiba szindrómája itt nem nulla, tehát látszik, csak a helye nem derül ki."
+      },
+      {
+       "text": "A kód biztosan javít egy hibát",
+       "why": "Ahhoz minden sornak különbözőnek kellene lennie."
+      }
+     ]
+    },
+    "explain": "Egyforma a szindrómájuk, ezért nem javítható. A két sor XOR-ja nulla, így van két súlyú kódszó, $d_{\\min}=2$."
+   }
+  ]
+ },
+ {
+  "id": "ik-gy-gombszamlalas",
+  "title": "Gömbszámlálás bármilyen kódra",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $n=6$ bites kódnak $M=10$ kódszava van. Szeretnénk, ha bármely egyetlen hibát ki tudná javítani.",
+  "steps": [
+   {
+    "id": "gomb",
+    "prompt": "Hány szót foglal el egy kódszó az egy bittel eltérő szomszédaival együtt ($g$)?",
+    "hints": [
+     "Maga a kódszó, és minden bitjének elrontásával egy új szó."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $g=1+n$\n\n**Behelyettesítés:** $n\\mapsto6$\n\n**Számolva:** $g=7$"
+   },
+   {
+    "id": "kell",
+    "prompt": "Hány különböző szó kellene összesen ($S$)?",
+    "hints": [
+     "A gömbök nem fedhetik egymást."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 70.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $S=M\\cdot(1+n)$\n\n**Behelyettesítés:** $M\\mapsto10$, $n\\mapsto6$\n\n**Számolva:** $S=70$"
+   },
+   {
+    "id": "dont",
+    "prompt": "Mi következik ebből?",
+    "hints": [
+     "Hány 6 bites szó létezik?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem lehet egy hibát javító",
+       "correct": true
+      },
+      {
+       "text": "Lehet egy hibát javító",
+       "why": "Csak $2^6=64$ szó létezik, ennyi gömb nem fér el átfedés nélkül."
+      },
+      {
+       "text": "Csak lineáris kódként lehet egy hibát javító",
+       "why": "A gömbszámlálás minden kódra igaz, a linearitás nem ad több helyet."
+      }
+     ]
+    },
+    "explain": "$70>2^6=64$, tehát $d_{\\min}\\le2$: legfeljebb egy hiba jelezhető biztosan."
+   },
+   {
+    "id": "elegseges",
+    "prompt": "Ha $M=9$ lenne, $9\\cdot7=63\\le64$ teljesül. Mi következik ilyenkor pusztán a gömbszámlálásból?",
+    "hints": [
+     "Szükséges vagy elégséges feltétel ez?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem dönthető el belőle, hogy van-e ilyen kód",
+       "correct": true
+      },
+      {
+       "text": "Az, hogy biztosan létezik ilyen kód",
+       "why": "A feltétel szükséges, de nem elégséges. A gömböknek nemcsak darabra kell beférniük."
+      },
+      {
+       "text": "Az, hogy biztosan nem létezik ilyen kód",
+       "why": "A számlálás ezt nem mutatja ki, mert 63 szó még elférne a 64 között. Más módszerrel kellene megvizsgálni."
+      }
+     ]
+    },
+    "explain": "A gömbszámlálás csak kizárni tud."
+   }
+  ],
+  "jelek": {
+   "g": "egy gömb szavainak száma",
+   "n": "kódszó hossza",
+   "M": "kódszavak száma",
+   "S": "szükséges szavak száma"
+  }
+ },
+ {
+  "id": "ik-gy-allapotszamlalas",
+  "title": "Állapotok megszámolása kódolás előtt",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-forraskodolas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy kétrekeszes dobozba négyféle golyó kerülhet. Minden fajtából van benne, de egy fajta lehet csak a bal, csak a jobb vagy mindkét rekeszben. Azt akarjuk leírni, melyik fajta hol fordul elő.",
+  "steps": [
+   {
+    "id": "egy",
+    "prompt": "Hány lehetőség van egyetlen fajtára ($a$)?",
+    "hints": [
+     "Mindkét rekeszre igen vagy nem, de az nem lehet, hogy sehol sincs."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.0,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 4.0,
+       "unit": ""
+      },
+      "msg": "Az üres eset nem fordulhat elő, minden fajtából van a dobozban."
+     }
+    ],
+    "explain": "**Képlet:** $a=2^2-1$\n\n**Számolva:** $a=3$"
+   },
+   {
+    "id": "M",
+    "prompt": "Hány állapot van összesen ($M$)?",
+    "hints": [
+     "A fajták egymástól függetlenek, a lehetőségek szorzódnak."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 81.0,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 12.0,
+       "unit": ""
+      },
+      "msg": "A független lehetőségeket szorozni kell, nem összeadni."
+     }
+    ],
+    "explain": "**Képlet:** $M=a^4$\n\n**Behelyettesítés:** $a\\mapsto3$\n\n**Számolva:** $M=81$"
+   },
+   {
+    "id": "bit",
+    "prompt": "Hány bites egyforma hosszú kódszavak kellenek?",
+    "hints": [
+     "Keresd a legkisebb kettőhatványt, amely legalább ennyi."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "7 bites",
+       "correct": true
+      },
+      {
+       "text": "6 bites",
+       "why": "$2^6=64$ kódszó kevés 81 állapothoz."
+      },
+      {
+       "text": "8 bites",
+       "why": "Elég lenne, de rövidebb is elég: $2^7=128$."
+      }
+     ]
+    },
+    "explain": "$2^6=64<81\\le128=2^7$."
+   }
+  ],
+  "jelek": {
+   "a": "egy fajta lehetőségei",
+   "M": "állapotok száma"
+  }
+ },
+ {
+  "id": "ik-gy-sardinas-patterson",
+  "title": "Egyértelmű dekódolhatóság vizsgálata",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-huffman",
+   "ik-forraskodolas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Ellenőrizzük, hogy két kód egyértelműen dekódolható-e. Az eljárás:\n\n1. Ha egy kódszó egy másiknak az eleje, írd fel a megmaradó véget (maradék).\n2. A maradékokat vesd össze újra a kódszavakkal, és képezz új maradékokat.\n3. Ha a maradék maga is kódszó, a kód nem egyértelmű. Ha nem jön új maradék, egyértelmű.\n\n**P kód:** 0, 01, 11. **R kód:** 0, 01, 10.",
+  "steps": [
+   {
+    "id": "m1",
+    "prompt": "Mi az első maradék mindkét kódnál?",
+    "hints": [
+     "Melyik kódszó eleje egy másiknak?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "1",
+       "correct": true
+      },
+      {
+       "text": "0",
+       "why": "A 0 a közös eleje a két szónak. A maradék az, ami a végén megmarad."
+      },
+      {
+       "text": "01",
+       "why": "Ez a teljes hosszabb kódszó. Vágd le az elejéről a rövidebbet."
+      }
+     ]
+    },
+    "explain": "A 0 eleje a 01-nek, a levágás után 1 marad."
+   },
+   {
+    "id": "P",
+    "prompt": "A P kódnál az 1 eleje a 11-nek. Mi a következő maradék, és mit jelent?",
+    "hints": [
+     "Vágd le az 1-et a 11 elejéről."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Megint 1, tehát a kód egyértelmű",
+       "correct": true
+      },
+      {
+       "text": "Megint 1, tehát a kód nem egyértelmű",
+       "why": "Az ismétlődés nem baj. Baj akkor lenne, ha a maradék kódszó volna, de az 1 nem az."
+      },
+      {
+       "text": "0, tehát a kód nem egyértelmű",
+       "why": "A 11 elejéről az 1-et levágva 1 marad."
+      }
+     ]
+    },
+    "explain": "Nem keletkezik új maradék, és az 1 nem kódszó."
+   },
+   {
+    "id": "R",
+    "prompt": "Az R kódnál az 1 eleje a 10-nek. Mi a következő maradék, és mit jelent?",
+    "hints": [
+     "Kódszó-e az új maradék?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "0, tehát a kód nem egyértelmű",
+       "correct": true
+      },
+      {
+       "text": "0, tehát a kód egyértelmű",
+       "why": "A 0 kódszó. Ha a maradék kódszó, ugyanaz a bitsor kétféleképpen is felbontható."
+      },
+      {
+       "text": "1, tehát a kód egyértelmű",
+       "why": "A 10 elejéről az 1-et levágva 0 marad."
+      }
+     ]
+    },
+    "explain": "A 0 kódszó, ezért van kétféleképpen olvasható bitsor."
+   },
+   {
+    "id": "pelda",
+    "prompt": "Melyik bitsor bontható fel kétféleképpen az R kóddal?",
+    "hints": [
+     "Indulj a 01-gyel és a 0-val. A megmaradó 1-et a 10 folytatja. Mi hiányzik még a másik felbontás végéről?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "010",
+       "correct": true
+      },
+      {
+       "text": "011",
+       "why": "Ez egyik módon sem bontható fel R kódszavaira."
+      },
+      {
+       "text": "0101",
+       "why": "Csak 01, 01 lehet. Ha az első 0-t külön olvasod, a 10 után egy magányos 1 marad."
+      }
+     ]
+    },
+    "explain": "0, 10 vagy 01, 0."
+   }
+  ],
+  "summary": "A P kód nem prefix, mégis egyértelmű. A prefix tulajdonság elégséges, de nem szükséges."
+ },
+ {
+  "id": "ik-gy-prefix-hosszakbol",
+  "title": "Prefix kód szerkesztése adott hosszakból",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-huffman",
+   "ik-forraskodolas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Hat kódszó hossza 1, 3, 3, 3, 4, 4 bit. A növekvő sorrendben az $i$-edik kódszó az $S_i=\\sum_{j<i}2^{-l_j}$ összeg kettes számrendszerbeli törtrészének első $l_i$ bitje.",
+  "steps": [
+   {
+    "id": "kraft",
+    "prompt": "Mennyi a Kraft-összeg ($K$)?",
+    "hints": [
+     "Minden kódszóhoz kettő a mínusz hosszadikon tartozik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $K=2^{-1}+3\\cdot2^{-3}+2\\cdot2^{-4}$\n\n**Számolva:** $K=1$\n\nNem nagyobb 1-nél, tehát létezik ilyen prefix kód."
+   },
+   {
+    "id": "S4",
+    "prompt": "Mennyi $S_4$?",
+    "hints": [
+     "A negyedik szó előtti három szó tagjait add össze."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.75,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.875,
+       "unit": ""
+      },
+      "msg": "A negyedik szó saját tagja nem számít bele, csak az előtte lévők."
+     }
+    ],
+    "explain": "**Képlet:** $S_4=2^{-1}+2\\cdot2^{-3}$\n\n**Számolva:** $S_4=0{,}75$"
+   },
+   {
+    "id": "w4",
+    "prompt": "Mi a negyedik kódszó?",
+    "hints": [
+     "Bontsd fel: ½, ¼, ⅛."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "110",
+       "correct": true
+      },
+      {
+       "text": "011",
+       "why": "Fordított bitsorrend. Az első bit az ½ helyiértéke."
+      },
+      {
+       "text": "111",
+       "why": "Ez $0{,}875$ lenne."
+      }
+     ]
+    },
+    "explain": "$0{,}75=\\frac12+\\frac14$, tehát $0{,}110_2$, ebből három bit kell."
+   },
+   {
+    "id": "w6",
+    "prompt": "Mi a hatodik kódszó?",
+    "hints": [
+     "$S_6$ az előző öt tag összege."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "1111",
+       "correct": true
+      },
+      {
+       "text": "1110",
+       "why": "Ez az ötödik kódszó, $S_5=0{,}875$."
+      },
+      {
+       "text": "111",
+       "why": "Négy bit hosszúnak kell lennie, és így az ötödik szó eleje lenne."
+      }
+     ]
+    },
+    "explain": "$S_6=0{,}9375=0{,}1111_2$."
+   }
+  ],
+  "jelek": {
+   "K": "Kraft-összeg",
+   "S_4": "a negyedik szó előtti összeg"
+  }
+ },
+ {
+  "id": "ik-gy-futashossz",
+  "title": "Leghosszabb azonos bitsorozat prefix kódnál",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-huffman"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy prefix kód kódszavai: 01, 100, 101. A szavak bármilyen sorrendben követhetik egymást.",
+  "steps": [
+   {
+    "id": "csupa",
+    "prompt": "Miért lenne baj, ha 111 is kódszó lenne?",
+    "hints": [
+     "Mi történik, ha ez a szimbólum sokszor jön egymás után?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Bármilyen hosszú futás lehetne",
+       "correct": true
+      },
+      {
+       "text": "Nem lenne többé prefix a kód",
+       "why": "A 111 egyik szónak sem eleje, és egyik szó sem eleje neki. A prefix tulajdonság megmaradna."
+      },
+      {
+       "text": "Túl hosszú lenne a kódszó",
+       "why": "Ugyanolyan hosszú, mint a másik két három bites szó."
+      }
+     ]
+    },
+    "explain": "Csupa egyforma bitből álló kódszó mindig korlátlan futást enged meg."
+   },
+   {
+    "id": "nulla",
+    "prompt": "Legfeljebb hány nulla állhat egymás mellett ($n_0$)?",
+    "hints": [
+     "Két szó határán az előző szó végén és a következő elején álló nullák összeadódnak.",
+     "Melyik szó végződik a legtöbb nullára, és melyik kezdődik nullával?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.0,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.0,
+       "unit": ""
+      },
+      "msg": "A szóhatáron a következő szó elején is lehet nulla."
+     }
+    ],
+    "explain": "**Képlet:** $n_0=v_0+e_0$\n\n**Behelyettesítés:** $v_0\\mapsto2$, $e_0\\mapsto1$\n\n**Számolva:** $n_0=3$\n\nPéldául 100, 01."
+   },
+   {
+    "id": "egy",
+    "prompt": "Legfeljebb hány egyes állhat egymás mellett ($n_1$)?",
+    "hints": [
+     "Ugyanez az egyesekkel: szóvég és szókezdet."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $n_1=v_1+e_1$\n\n**Behelyettesítés:** $v_1\\mapsto1$, $e_1\\mapsto1$\n\n**Számolva:** $n_1=2$\n\nPéldául 01, 100."
+   }
+  ],
+  "jelek": {
+   "n_0": "leghosszabb nulla sorozat",
+   "v_0": "nullák száma egy szó végén",
+   "e_0": "nullák száma egy szó elején",
+   "n_1": "leghosszabb egyes sorozat",
+   "v_1": "egyesek száma egy szó végén",
+   "e_1": "egyesek száma egy szó elején"
+  }
+ },
+ {
+  "id": "ik-gy-huffman-darabszam",
+  "title": "Hány Huffman-kód létezik?",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-huffman"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy forrás $N=5$ szimbólumának valószínűségei olyanok, hogy a Huffman-eljárásban sosem kell azonos értékek közül választani.",
+  "steps": [
+   {
+    "id": "ossz",
+    "prompt": "Hány összevonás történik ($c$)?",
+    "hints": [
+     "Minden összevonás eggyel csökkenti a szimbólumok számát, a végén egy marad."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $c=N-1$\n\n**Behelyettesítés:** $N\\mapsto5$\n\n**Számolva:** $c=4$"
+   },
+   {
+    "id": "db",
+    "prompt": "Hány különböző Huffman-kód készíthető ($D$)?",
+    "hints": [
+     "Minden összevonásnál szabadon eldönthető, melyik ág kapja a 0-t."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 16.0,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 8.0,
+       "unit": ""
+      },
+      "msg": "Minden összevonás megduplázza a lehetőségek számát, ezért kettőhatvány kell, és a kitevő az összevonások száma."
+     }
+    ],
+    "explain": "**Képlet:** $D=2^{c}$\n\n**Behelyettesítés:** $c\\mapsto4$\n\n**Számolva:** $D=16$"
+   },
+   {
+    "id": "hossz",
+    "prompt": "Miben különböznek ezek a kódok?",
+    "hints": [
+     "Mi változik a fán, ha egy elágazásnál megcseréled a 0-t és az 1-et?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csak a bitek értékében, a hosszak azonosak",
+       "correct": true
+      },
+      {
+       "text": "Az átlagos kódszóhosszban",
+       "why": "A fa alakja ugyanaz, csak az ágak címkéje cserélődik."
+      },
+      {
+       "text": "Abban, hogy prefixek vagy sem",
+       "why": "Mind ugyanannak a fának a leveleihez tartozik, tehát mind prefix."
+      }
+     ]
+    },
+    "explain": "A 0 és az 1 felcserélése a fa alakját nem változtatja meg."
+   }
+  ],
+  "jelek": {
+   "c": "összevonások száma",
+   "N": "szimbólumok száma",
+   "D": "kódok száma"
+  }
+ },
+ {
+  "id": "ik-gy-huffman-melyseg",
+  "title": "Huffman-kód hosszai egyforma valószínűségeknél",
+  "unit": "u03-kodolas",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-huffman",
+   "ik-forraskodolas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy forrás $N=12$ szimbóluma egyformán valószínű, a forrást Huffman-kóddal kódoljuk. Ha $2^m\\le N<2^{m+1}$, akkor $2(N-2^m)$ kódszó $m+1$ bites, a többi $m$ bites.",
+  "steps": [
+   {
+    "id": "hosszu",
+    "prompt": "Hány kódszó lesz a hosszabbik fajtából ($h$)?",
+    "hints": [
+     "Melyik $m$-re igaz, hogy $2^m\\le12<2^{m+1}$?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $h=2\\cdot(N-2^m)$\n\n**Behelyettesítés:** $N\\mapsto12$, $m\\mapsto3$\n\n**Számolva:** $h=8$"
+   },
+   {
+    "id": "atlag",
+    "prompt": "Mennyi az átlagos kódszóhossz ($L$)?",
+    "hints": [
+     "Súlyozott átlag: hány szó ilyen, hány szó olyan hosszú."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.6667,
+     "unit": "bit"
+    },
+    "explain": "**Képlet:** $L=\\dfrac{h(m+1)+(N-h)m}{N}$\n\n**Behelyettesítés:** $h\\mapsto8$, $m\\mapsto3$, $N\\mapsto12$\n\n**Számolva:** $L=3{,}667\\ \\mathrm{bit}$"
+   },
+   {
+    "id": "leg",
+    "prompt": "Egy másik forrás Huffman-kódjában a legvalószínűbb szimbólum kódszava 3 bites. Legalább hány szimbólum van?",
+    "hints": [
+     "Lehet-e más szimbólumnak rövidebb kódszava, mint a legvalószínűbbnek?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "8",
+       "correct": true
+      },
+      {
+       "text": "4",
+       "why": "Négy szimbólumnál legalább egy kódszó 2 bites vagy rövidebb, és ez a legvalószínűbbé."
+      },
+      {
+       "text": "3",
+       "why": "Három szimbólumnál a legvalószínűbb 1 bites kódszót kap."
+      }
+     ]
+    },
+    "explain": "A legvalószínűbb szimbólumé a legrövidebb kódszó. Ezért minden szó legalább 3 bites, a teljes fának így legalább $2^3$ levele van."
+   }
+  ],
+  "jelek": {
+   "h": "hosszabb kódszavak száma",
+   "N": "szimbólumok száma",
+   "m": "rövidebb kódszó hossza",
+   "L": "átlagos kódszóhossz"
+  }
  }
 ]

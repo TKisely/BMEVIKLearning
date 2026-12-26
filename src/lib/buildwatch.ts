@@ -1,5 +1,6 @@
 // After a rebuild an open page keeps its old data: compare the build stamp when the tab comes back
 // into view and offer a reload. Same-origin static file only.
+import { url } from './base'
 import stamp from '../generated/build.json'
 
 export function watchBuild() {
@@ -7,7 +8,7 @@ export function watchBuild() {
   const check = async () => {
     if (shown || document.visibilityState !== 'visible') return
     try {
-      const r = await fetch(import.meta.env.BASE_URL.replace(/\/$/, '') + '/data/build.json', { cache: 'no-store' })
+      const r = await fetch(url('/data/build.json'), { cache: 'no-store' })
       const { v } = await r.json()
       if (v && v !== stamp.v) show()
     } catch { /* offline: nothing to do */ }

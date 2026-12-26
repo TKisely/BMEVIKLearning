@@ -17,6 +17,8 @@ No accounts, no server: all progress stays in the browser (IndexedDB) with expor
 - `sources/raw/` is read-only. Never edit, rename or delete anything in it.
 - `content/` is the only source of truth. Never hardcode lesson text or questions in components.
 - `legacy/` is a frozen snapshot of the old Infokomm views. Read it, never edit it.
+- Every root-relative link, fetch or image goes through `url()` in `src/lib/base.ts`: GitHub Pages serves the site under
+  `/BMEVIKLearning/`. Paths stored in progress stay unprefixed. Checked by `npm run check:links`.
 - No runtime network calls, no accounts, no analytics, no cookies.
 - All learner state goes through `src/lib/progress` only (from S05 on).
 - Textbooks (`rights: textbook-private` in MANIFEST) are reference only: never copy their text, figures or problem wording into `content/`.

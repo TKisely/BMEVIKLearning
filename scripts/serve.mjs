@@ -9,6 +9,7 @@ import { networkInterfaces } from 'node:os'
 
 const root = resolve(fileURLToPath(new URL('../dist', import.meta.url)))
 const port = Number(process.argv[2] || process.env.PORT || 4322)
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '') // same value as at build time, to try the GitHub Pages build locally
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
@@ -27,6 +28,10 @@ if (!file(join(root, 'index.html'))) {
 createServer((req, res) => {
   let path
   try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname) } catch { res.writeHead(400).end(); return }
+  if (base) {
+    if (!path.startsWith(base + '/')) { res.writeHead(404).end('404'); return }
+    path = path.slice(base.length)
+  }
   const target = normalize(join(root, path))
   if (!target.startsWith(root)) { res.writeHead(403).end(); return }
   const f = file(target) ?? file(target + '.html')

@@ -1,4 +1,5 @@
 // Mock exam ("Vizsga-boss"): timed, no feedback until the end, drawn fresh from the course's past exam tasks.
+import { PracticeBtn } from './PracticeBtn'
 import { useEffect, useMemo, useState } from 'react'
 import { Player, type RExercise, type Result } from './Player'
 import { loadUnit, shuffle, params, url, exIndex } from './data'
@@ -133,7 +134,7 @@ export default function Exam({ courses }: { courses: CourseLite[] }) {
         <ol className="exam-review">
           {items.map((e, k) => (
             <li key={e.id}>
-              <a href={url(`/feladat/?id=${e.id}`)}>{e.title}</a> <span className="muted small">{e.origin}</span>
+              <a href={url(`/feladat/?id=${e.id}`)}>{e.title}</a> <PracticeBtn id={e.id} tipus={e.tipus} className="sm" />
               <span className="exam-pts">{res[k] ? `${res[k]!.firstTry.filter(Boolean).length}/${e.steps.length}` : 'kihagyva'}</span>
             </li>
           ))}

@@ -1,6 +1,7 @@
 // Build step: validate content/, render Markdown+KaTeX, write generated data for the site.
 //   tsx scripts/build-data.ts          -> writes src/generated/* and public/data/*
 //   tsx scripts/build-data.ts --check  -> validation only, exit 1 on any error
+import { buildPractice, type PracticeFix } from '../src/lib/practice'
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -114,6 +115,17 @@ for (const l of lists) for (const sh of l.sheets) for (const it of sh.items)
   if (!seenEx.has(it.ex)) err(`lista ${l.id}, ${sh.title} ${it.n}: ismeretlen feladat ${it.ex}`)
 const lessonIds = new Set(lessons.map((l) => l.id))
 for (const e of exercises) for (const p of e.practice ?? []) if (p.id === e.id || (!seenEx.has(p.id) && !lessonIds.has(p.id))) err(`${e.id}: ismeretlen gyakorló feladat vagy lecke: ${p.id}`)
+const practiceFix: PracticeFix = {}
+for (const c of courses) {
+  const f = join(ROOT, 'content/courses', c.code, 'practice.json')
+  if (existsSync(f)) Object.assign(practiceFix, readJson(f))
+}
+for (const [id, x] of Object.entries(practiceFix)) {
+  const e = exercises.find((y) => y.id === id)
+  if (!e) { err(`practice.json: ismeretlen feladat: ${id}`); continue }
+  for (const k of Object.keys(x.steps ?? {})) if (!e.steps.some((s) => s.id === k)) err(`practice.json: ismeretlen kérdés: ${id}/${k}`)
+  for (const p of [...(x.all ?? []), ...Object.values(x.steps ?? {}).flat()]) if (p === id || !seenEx.has(p)) err(`practice.json: ismeretlen gyakorló: ${id}: ${p}`)
+}
 const seenL = new Set<string>()
 for (const l of lessons) { if (seenL.has(l.id)) err(`duplikált lecke-id: ${l.id}`); seenL.add(l.id) }
 
@@ -247,7 +259,7 @@ for (const e of exercises) {
     return { lhs, rel, rhs, vars, ftiles, rhsCalc, vals, units, vtiles, prefill, si, wl, wv, forms, orhs, oslot, ops }
   }
   const r = {
-    id: e.id, title: e.title, code: e.code, unit: e.unit, tipus: e.tipus, tema: e.tema, ev: e.ev, origin: e.origin,
+    id: e.id, title: e.title, code: e.code, unit: e.unit, tipus: e.tipus, tema: e.tema, ev: e.ev,
     statement: render(e.statement), start: render(e.start), summary: render(e.summary), practice: practiceOf(e),
     steps: e.steps.map((s, i) => ({
       id: s.id || `s${i + 1}`,
@@ -267,6 +279,10 @@ for (const [key, list] of byUnit) {
   mkdirSync(join(PUB, 'ex', code), { recursive: true })
   writeFileSync(join(PUB, 'ex', code, `${unit}.json`), JSON.stringify(list))
 }
+// practice for every exam level task and question
+const practice = buildPractice(exercises, lessons as any, practiceFix)
+mkdirSync(join(PUB, 'practice'), { recursive: true })
+for (const c of courses) writeFileSync(join(PUB, 'practice', `${c.code}.json`), JSON.stringify(Object.fromEntries(exercises.filter((e) => e.code === c.code && practice[e.id]).map((e) => [e.id, { ...practice[e.id], lessons: practice[e.id].lessons.map((id) => ({ id, t: titleOf.get(id) })) }]))))
 writeFileSync(join(PUB, 'ex-index.json'), JSON.stringify(exIndex))
 // build stamp: open pages compare it with the served one and offer a reload after a rebuild
 const stamp = { v: String(Date.now()) }
@@ -288,7 +304,7 @@ for (const e of exercises) {
     return { kind: 'formula', prompt, explain, expr: a.expr, vars: withDistractors(a, e.code + '/' + e.unit, e.id + s.id), symTex: a.symTex, html: a.tex ? render(`$${a.tex}$`, true) : '' }
   })
   const list = guided.get(e.code) ?? guided.set(e.code, []).get(e.code)!
-  list.push({ id: e.id, title: e.title, origin: e.origin ?? '', group: examGroup(e.id, e.origin), statement: render(e.statement), practice: practiceOf(e), tema: e.tema, steps: steps.map((x, k) => ({ ...x, sid: e.steps[k].id })) })
+  list.push({ id: e.id, tipus: e.tipus, title: e.title, group: examGroup(e.id, e.origin), statement: render(e.statement), practice: practiceOf(e), tema: e.tema, steps: steps.map((x, k) => ({ ...x, sid: e.steps[k].id })) })
 }
 mkdirSync(join(PUB, 'guided'), { recursive: true })
 for (const [code, list] of guided) writeFileSync(join(PUB, 'guided', `${code}.json`), JSON.stringify(list))
@@ -309,7 +325,7 @@ writeFileSync(join(GEN, 'formulas.json'), JSON.stringify(formulaOut))
 const site = {
   built: new Date().toISOString(),
   tipus: TIPUS.map((t) => ({ id: t, name: TIPUS_NAME[t] })),
-  labels: Object.fromEntries([...labels.values()].map((l) => [l.id, { name: l.name, course: l.course, unit: l.unit }])),
+  labels: Object.fromEntries([...labels.values()].map((l) => [l.id, { name: l.name, course: l.course, unit: l.unit, units: [...new Set([l.unit, ...exercises.filter((e) => e.code === l.course && e.tema.includes(l.id)).map((e) => e.unit)])].filter(Boolean) }])),
   courses: courses.map((c) => ({
     ...c,
     units: c.units.map((u) => {
@@ -319,7 +335,7 @@ const site = {
       return {
         ...u,
         lessons: lessonOut.filter((l) => l.code === c.code && l.unit === u.id).map(({ html, ...rest }) => rest),
-        skills: skills.map((id) => ({ id, name: labels.get(id)?.name ?? id, count: ex.filter((e) => e.tema[0] === id || e.tema.includes(id)).length })),
+        skills: skills.map((id) => ({ id, name: labels.get(id)?.name ?? id, count: exercises.filter((e) => e.code === c.code && e.tema.includes(id)).length })),
         counts: Object.fromEntries(TIPUS.map((t) => [t, ex.filter((e) => e.tipus === t).length]).filter(([, n]) => n)),
         exercises: ex.map((e) => ({ id: e.id, title: e.title, tipus: e.tipus, tema: e.tema, ev: e.ev, steps: e.steps.length })),
         formulas: formulaOut.filter((f) => f.code === c.code && f.unit === u.id).length,
@@ -350,7 +366,7 @@ for (const e of exercises) {
   const c = courseOf.get(e.code)!
   const st = plain(e.statement) || plain(e.steps[0].prompt)
   const full = [st, ...e.steps.map((s) => plain(s.prompt))].join(' ')
-  records.push({ i: e.id, t: e.title, k: e.tipus, c: e.code, f: c.semester, u: e.unit, m: e.tema, y: e.ev, s: (e.origin ? e.origin + ' · ' : '') + st.slice(0, 200), h: `/feladat/?id=${e.id}` })
+  records.push({ i: e.id, t: e.title, k: e.tipus, c: e.code, f: c.semester, u: e.unit, m: e.tema, y: e.ev, s: st.slice(0, 200), h: `/feladat/?id=${e.id}` })
   texts.push(fold(e.title + ' ' + full.slice(0, TXT)))
 }
 formulas.forEach((f0, n) => {

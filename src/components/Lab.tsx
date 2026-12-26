@@ -444,9 +444,9 @@ const calcHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 type Calc = { kind: 'calc'; q: string; lhs: string; unit: string; v: number; expr: string; tol?: number; mistakes?: { v: number; msg: string }[] }
 type Stage = { task: number } & ({ kind: 'choice'; q: string; opts: { t: string; ok?: boolean; why?: string }[] } | { kind: 'slots'; item: SlotItem } | Calc)
-type Task = { title: string; origin: string; text: string; data: string[] }
+type Task = { title: string; text: string; data: string[] }
 const TASKS: Task[] = [
-  { title: 'Síkkondenzátor energiája', origin: 'EMT · 40 megoldott vizsgafeladat, 37.', text: 'Légszigetelésű, kör alakú síkkondenzátor lemezei $A=100$ cm² felületűek, egymástól $d=10$ mm-re vannak. Mekkora a tér energiája, ha a feszültség $U=1$ kV?', data: ['A=100\\ \\mathrm{cm^2}', 'd=10\\ \\mathrm{mm}', 'U=1\\ \\mathrm{kV}', '\\varepsilon_0=8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}'] },
+  { title: 'Síkkondenzátor energiája', text: 'Légszigetelésű, kör alakú síkkondenzátor lemezei $A=100$ cm² felületűek, egymástól $d=10$ mm-re vannak. Mekkora a tér energiája, ha a feszültség $U=1$ kV?', data: ['A=100\\ \\mathrm{cm^2}', 'd=10\\ \\mathrm{mm}', 'U=1\\ \\mathrm{kV}', '\\varepsilon_0=8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}'] },
 ]
 const E0 = '8{,}854\\cdot10^{-12}'
 const STAGES: Stage[] = [
@@ -547,7 +547,7 @@ function FullStage({ t, i, verdict, answer }: { t: number; i: number; verdict: V
       <div className="full-task">
         <div className="full-head"><b>{task.title}</b><span className="muted small">{i + 1}/{list.length}. lépés</span></div>
         <details open={i === 0}>
-          <summary className="muted small">{task.origin} · szöveg</summary>
+          <summary className="muted small">A feladat szövege</summary>
           <p dangerouslySetInnerHTML={{ __html: md(task.text) }} />
         </details>
         <div className="full-data">

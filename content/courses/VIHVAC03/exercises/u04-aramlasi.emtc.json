@@ -2035,5 +2035,319 @@
    }
   ],
   "summary": "Ellenőrzés: $R\\to\\infty$ esetén a végtelen sík a teljes áram felét kapja. Az áram fluxusszerű mennyiség, mindig csak a felület normálisával párhuzamos komponens számít."
+ },
+ {
+  "id": "emt-gy-aramlas-alap",
+  "title": "Stacionárius áramlás: mi mikor nulla?",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-aramlasi-alapegyenletek",
+   "emt-hatarfeltetel"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vezetőben időben állandó áram folyik. A vezetőt kívülről szigetelő határolja.",
+  "steps": [
+   {
+    "id": "div",
+    "prompt": "Mi igaz a vezető belsejében, akkor is, ha a vezetőképesség helyről helyre változik?",
+    "hints": [
+     "Gondolj a folytonossági egyenletre időben állandó töltéssel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\operatorname{div}\\mathbf J=0$",
+       "correct": true
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf E=0$",
+       "why": "Ez csak állandó $\\sigma$ mellett következik. Változó $\\sigma$ esetén a vezetőben töltés halmozódik fel."
+      },
+      {
+       "text": "$\\operatorname{div}\\mathbf J=\\sigma\\operatorname{div}\\mathbf E$",
+       "why": "$\\sigma$ csak akkor emelhető ki, ha mindenhol ugyanakkora."
+      }
+     ]
+    },
+    "explain": "Stacionárius esetben a töltés nem halmozódik tovább, ezért $\\operatorname{div}\\mathbf J=0$ mindig igaz."
+   },
+   {
+    "id": "homogen",
+    "prompt": "Mikor lesz $\\operatorname{div}\\mathbf E$ is nulla?",
+    "hints": [
+     "Írd be, hogy $\\mathbf J=\\sigma\\mathbf E$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ha a vezetőképesség állandó",
+       "correct": true
+      },
+      {
+       "text": "Ha az áramsűrűség mindenhol nagy",
+       "why": "A nagyság nem számít, csak az, hogy $\\sigma$ kiemelhető-e a deriválás elé."
+      },
+      {
+       "text": "Ha a vezetőképesség nagyon nagy",
+       "why": "Nem a $\\sigma$ nagysága, hanem az állandósága számít."
+      }
+     ]
+    },
+    "explain": "$\\operatorname{div}(\\sigma\\mathbf E)=0$, és állandó $\\sigma$ kiemelhető."
+   },
+   {
+    "id": "perem",
+    "prompt": "Mi igaz a vezető szigetelővel érintkező felületén, a vezető oldalán?",
+    "hints": [
+     "Folyhat-e áram a szigetelőbe?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$J_n=0$, ezért $\\partial\\varphi/\\partial n=0$",
+       "correct": true
+      },
+      {
+       "text": "$J_t=0$, ezért $\\varphi$ állandó",
+       "why": "Ez ideális vezető elektróda felületén igaz. A szigetelő mentén az áram éppen érintő irányban folyik."
+      },
+      {
+       "text": "$J_n=J_t$, az áram ferdén lép ki",
+       "why": "A szigetelőbe nem léphet be áram, ezért nem lehet normális irányú összetevő."
+      }
+     ]
+    },
+    "explain": "A szigetelőbe nem folyhat áram, ezért a normális komponens nulla, és $J_n=-\\sigma\\,\\partial\\varphi/\\partial n$."
+   }
+  ]
+ },
+ {
+  "id": "emt-gy-toltes-tavozas",
+  "title": "Távozó töltés és kisülési időállandó",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-aramlasi-alapegyenletek",
+   "emt-toltesrelaxacio"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "a) Vezető közegben lévő, $a=10$ cm sugarú gömb töltése $\\Delta t=3$ ms alatt egyenletesen 8 nC-ról 2 nC-ra csökken. b) Egy kondenzátort $\\varepsilon_r=4$, $\\sigma=10^{-11}$ S/m anyag tölt ki.",
+  "steps": [
+   {
+    "id": "dQ",
+    "prompt": "a) Mennyi töltés távozott ($\\Delta Q$)?",
+    "hints": [
+     "A kezdeti és a végső töltés különbsége."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6e-09,
+     "unit": "C"
+    },
+    "explain": "**Képlet:** $\\Delta Q=Q_1-Q_2$\n\n**Behelyettesítés:** $Q_1\\mapsto8\\cdot10^{-9}\\ \\mathrm{C}$, $Q_2\\mapsto2\\cdot10^{-9}\\ \\mathrm{C}$\n\n**Számolva:** $\\Delta Q=6\\cdot10^{-9}\\ \\mathrm{C}$"
+   },
+   {
+    "id": "J",
+    "prompt": "a) Mekkora az áramsűrűség a gömb felületén ($J$)?",
+    "hints": [
+     "Az áram $\\Delta Q/\\Delta t$, és a gömb teljes felületén oszlik el."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.5915e-05,
+     "unit": "A/m²"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.1221e-05,
+       "unit": "A/m²"
+      },
+      "msg": "A teljes kezdeti töltéssel számoltál. Csak az eltávozott rész folyt ki."
+     }
+    ],
+    "explain": "**Képlet:** $J=\\dfrac{\\Delta Q}{4\\pi a^2\\Delta t}$\n\n**Behelyettesítés:** $\\Delta Q\\mapsto6\\cdot10^{-9}\\ \\mathrm{C}$, $a\\mapsto0{,}1\\ \\mathrm{m}$, $\\Delta t\\mapsto3\\cdot10^{-3}\\ \\mathrm{s}$\n\n**Számolva:** $J=1{,}592\\cdot10^{-5}\\ \\mathrm{A/m^2}$"
+   },
+   {
+    "id": "tau",
+    "prompt": "b) Mekkora a kisülés időállandója ($\\tau$)?",
+    "hints": [
+     "$\\tau=RC$. Szorozd össze $R$-et és $C$-t síkkondenzátorra: mi esik ki?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.5416,
+     "unit": "s"
+    },
+    "explain": "**Képlet:** $\\tau=\\dfrac{\\varepsilon_0\\varepsilon_r}{\\sigma}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto4$, $\\sigma\\mapsto10^{-11}\\ \\mathrm{S/m}$\n\n**Számolva:** $\\tau=3{,}542\\ \\mathrm{s}$\n\n$R=\\frac{d}{\\sigma A}$, $C=\\frac{\\varepsilon A}{d}$, a szorzatból a méretek kiesnek. Ez minden alakzatra igaz."
+   }
+  ],
+  "jelek": {
+   "\\Delta Q": "távozott töltés",
+   "Q_1": "kezdeti töltés",
+   "Q_2": "végső töltés",
+   "J": "áramsűrűség",
+   "a": "gömb sugara",
+   "\\Delta t": "eltelt idő",
+   "\\tau": "időállandó",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás",
+   "\\sigma": "fajlagos vezetőképesség"
+  }
+ },
+ {
+  "id": "emt-gy-huzal-ellenallas",
+  "title": "Huzal ellenállása és vesztesége",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-ellenallas-aramlasi",
+   "emt-joule-teljesitmeny"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $l=20$ m hosszú, $r_0=0{,}5$ mm sugarú rézhuzalban $I=3$ A egyenáram folyik. $\\sigma=5{,}7\\cdot10^7$ S/m.",
+  "steps": [
+   {
+    "id": "R",
+    "prompt": "Mekkora a huzal ellenállása ($R$)?",
+    "hints": [
+     "$R=\\frac{l}{\\sigma A}$, a keresztmetszet kör."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.44675,
+     "unit": "Ω"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.11169,
+       "unit": "Ω"
+      },
+      "msg": "Az átmérővel számoltál a sugár helyett."
+     }
+    ],
+    "explain": "**Képlet:** $R=\\dfrac{l}{\\sigma r_0^2\\pi}$\n\n**Behelyettesítés:** $l\\mapsto20\\ \\mathrm{m}$, $\\sigma\\mapsto5{,}7\\cdot10^{7}\\ \\mathrm{S/m}$, $r_0\\mapsto0{,}5\\cdot10^{-3}\\ \\mathrm{m}$\n\n**Számolva:** $R=0{,}4468\\ \\mathrm{\\Omega }$"
+   },
+   {
+    "id": "P",
+    "prompt": "Mekkora a hővé váló teljesítmény ($P$)?",
+    "hints": [
+     "Az áram és az ellenállás ismert, a feszültség nem."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0208,
+     "unit": "W"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.3403,
+       "unit": "W"
+      },
+      "msg": "Az áram négyzetével kell szorozni. Ez a feszültség."
+     }
+    ],
+    "explain": "**Képlet:** $P=I^2R$\n\n**Behelyettesítés:** $I\\mapsto3\\ \\mathrm{A}$, $R\\mapsto0{,}4468\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=4{,}021\\ \\mathrm{W}$"
+   }
+  ],
+  "jelek": {
+   "R": "huzal ellenállása",
+   "l": "huzal hossza",
+   "\\sigma": "fajlagos vezetőképesség",
+   "r_0": "huzal sugara",
+   "P": "veszteségi teljesítmény",
+   "I": "áramerősség"
+  }
+ },
+ {
+  "id": "emt-gy-disszipacio",
+  "title": "Disszipációsűrűség és a legnagyobb veszteség",
+  "unit": "u04-aramlasi",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-joule-teljesitmeny",
+   "emt-aramsuruseg"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $V=100$ cm³ térfogatú vezetőben $\\sigma=10^7$ S/m, az áramsűrűség mindenhol $J=2\\cdot10^5$ A/m².",
+  "steps": [
+   {
+    "id": "p",
+    "prompt": "Mekkora a disszipációsűrűség ($p$)?",
+    "hints": [
+     "$p=\\mathbf J\\cdot\\mathbf E$, és $E=J/\\sigma$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4000.0,
+     "unit": "W/m³"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.02,
+       "unit": "W/m³"
+      },
+      "msg": "Ez a térerősség, $J/\\sigma$. Szorozd még meg $J$-vel."
+     }
+    ],
+    "explain": "**Képlet:** $p=\\dfrac{J^2}{\\sigma}$\n\n**Behelyettesítés:** $J\\mapsto2\\cdot10^{5}\\ \\mathrm{A/m^2}$, $\\sigma\\mapsto10^{7}\\ \\mathrm{S/m}$\n\n**Számolva:** $p=4000\\ \\mathrm{W/m^3}$"
+   },
+   {
+    "id": "P",
+    "prompt": "Mekkora a teljes veszteség ($P$)?",
+    "hints": [
+     "Homogén eloszlásnál a sűrűséget a térfogattal szorozzuk. 1 cm³ $=10^{-6}$ m³."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.4,
+     "unit": "W"
+    },
+    "explain": "**Képlet:** $P=pV$\n\n**Behelyettesítés:** $p\\mapsto4000\\ \\mathrm{W/m^3}$, $V\\mapsto100\\cdot10^{-6}\\ \\mathrm{m^3}$\n\n**Számolva:** $P=0{,}4\\ \\mathrm{W}$"
+   },
+   {
+    "id": "becsles",
+    "prompt": "Egy másik, ugyanekkora és ugyanilyen anyagú vezetőben csak annyit tudunk, hogy az áramsűrűség sehol sem haladja meg a $J=2\\cdot10^5$ A/m² értéket. Mit mondhatunk a veszteségéről?",
+    "hints": [
+     "Ha valahol kisebb az áramsűrűség, ott mekkora a veszteség?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Legfeljebb 0,4 W",
+       "correct": true
+      },
+      {
+       "text": "Pontosan 0,4 W",
+       "why": "Ez csak akkor igaz, ha az áramsűrűség mindenhol eléri a határt."
+      },
+      {
+       "text": "Legalább 0,4 W",
+       "why": "Fordítva: ahol kisebb az áramsűrűség, ott kisebb a veszteség is."
+      }
+     ]
+    },
+    "explain": "$P=\\int\\frac{J^2}{\\sigma}\\,\\mathrm dV\\le\\frac{J_{\\max}^2}{\\sigma}V$. Egyenlőség homogén eloszlásnál van."
+   }
+  ],
+  "jelek": {
+   "p": "disszipációsűrűség",
+   "J": "áramsűrűség",
+   "\\sigma": "fajlagos vezetőképesség",
+   "P": "teljes veszteség",
+   "V": "térfogat"
+  }
  }
 ]

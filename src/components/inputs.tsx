@@ -1,4 +1,5 @@
 // Fast answer inputs. Rule: if you know the answer, giving it must take seconds.
+import { url } from '../lib/base'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import katex from 'katex'
 import '../lib/katexmacros'
@@ -81,7 +82,7 @@ export const XBox = ({ on }: { on: boolean }) => (
 export const Practice = ({ items }: { items?: { h: string; t: string; note?: string }[] }) => !items?.length ? null : (
   <details className="fold practice">
     <summary>Gyakorolj előtte egyszerűbbeken</summary>
-    <ol>{items.map((p) => <li key={p.h}><a href={p.h}>{p.t}</a>{p.note && <span className="muted small"> · {p.note}</span>}</li>)}</ol>
+    <ol>{items.map((p) => <li key={p.h}><a href={url(p.h)}>{p.t}</a>{p.note && <span className="muted small"> · {p.note}</span>}</li>)}</ol>
   </details>
 )
 

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib/base'
 import Base from '../layouts/Base.astro'
 import { SearchBox } from '../components/Search'
 import { HomeStats, CourseMastery } from '../components/Widgets'
@@ -15,11 +16,11 @@ const short: Record<string, string> = { VITMAB05: 'IK', VIHVAC03: 'EMT' }
     <p>A BME VIK BSc tárgyai egy helyen: leckék, régi vizsga- és ZH-feladatok lépésenként, gyors válaszadással. Ha tudod a választ, pár másodperc alatt megadhatod.</p>
     <SearchBox big client:load />
     <div class="examples">Próbáld:
-      <a href="/kereses/?q=heterodin">heterodin</a>
-      <a href="/kereses/?q=t%C3%BCk%C3%B6rfrekvencia">tükörfrekvencia</a>
-      <a href="/kereses/?q=l%C3%A9p%C3%A9sfesz%C3%BClts%C3%A9g">lépésfeszültség</a>
-      <a href="/kereses/?q=erlang%20tipus%3Avizsga">erlang tipus:vizsga</a>
-      <a href="/kereses/?q=kurzus%3Aemt%20tipus%3Azh">kurzus:emt tipus:zh</a>
+      <a href={url('/kereses/?q=heterodin')}>heterodin</a>
+      <a href={url('/kereses/?q=t%C3%BCk%C3%B6rfrekvencia')}>tükörfrekvencia</a>
+      <a href={url('/kereses/?q=l%C3%A9p%C3%A9sfesz%C3%BClts%C3%A9g')}>lépésfeszültség</a>
+      <a href={url('/kereses/?q=erlang%20tipus%3Avizsga')}>erlang tipus:vizsga</a>
+      <a href={url('/kereses/?q=kurzus%3Aemt%20tipus%3Azh')}>kurzus:emt tipus:zh</a>
     </div>
   </section>
   <HomeStats client:only="react" />
@@ -28,7 +29,7 @@ const short: Record<string, string> = { VITMAB05: 'IK', VIHVAC03: 'EMT' }
       <h2>{s}. félév</h2>
       <div class="course-grid">
         {bySem.get(s)!.map((c) => (
-          <a class="course-card" href={`/kurzus/${c.code}/`}>
+          <a class="course-card" href={url(`/kurzus/${c.code}/`)}>
             <div class="thumb" style={`background:${color[c.code] ?? '#1865f2'}`}>{short[c.code] ?? c.code.slice(0, 3)}</div>
             <CourseMastery client:only="react" skills={c.units.flatMap((u: any) => u.skills.map((k: any) => k.id))} />
             <h3>{c.name}</h3>

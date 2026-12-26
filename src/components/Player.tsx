@@ -4,6 +4,7 @@ import { Html, NumberInput, ChoiceInput, TermInput, FormulaInput, Practice, acti
 import katex from 'katex'
 import '../lib/katexmacros'
 import { Star } from './Star'
+import { PracticeBtn } from './PracticeBtn'
 import { recordQuestion } from '../lib/progress'
 import { FormulaFirst, filledFormula, CalcBox, WordFormula, explainFor } from './Guided'
 import { unitOf, inForm } from '../lib/guided'
@@ -27,7 +28,6 @@ export interface RExercise {
   tipus: string
   tema: string[]
   ev?: string
-  origin?: string
   statement: string
   start: string
   summary: string
@@ -319,10 +319,10 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
           {ex.ev && <span className="chip">{ex.ev}</span>}
           {labelNames && ex.tema.map((t) => <span key={t} className="chip tema">{labelNames[t] ?? t}</span>)}
         </div>
-        <div className="title-row"><h2 className="ex-title">{ex.title}</h2>{!exam && <Star k={'f:' + ex.id} t={ex.title} h={'/feladat/?id=' + ex.id} s={ex.origin?.split(' · ')[0] ?? ex.ev} />}</div>
-        {ex.origin && <div className="origin">{ex.origin}</div>}
+        <div className="title-row"><h2 className="ex-title">{ex.title}</h2>{!exam && <Star k={'f:' + ex.id} t={ex.title} h={'/feladat/?id=' + ex.id} s={ex.ev} />}</div>
       </header>
       {ex.statement && <Html className="statement prose" html={ex.statement} />}
+      {!exam && <PracticeBtn id={ex.id} tipus={ex.tipus} />}
       {!exam && <Practice items={ex.practice} />}
       {ex.start && !exam && (
         <div className="start">
@@ -343,6 +343,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
               <li key={s.id} className={'step done ' + (exam ? '' : ss.status)}>
                 {!exam && <Star className="sm step-star" k={'q:' + ex.id + '/' + s.id} t={`${i + 1}. kérdés: ${ex.title}`} h={'/feladat/?id=' + ex.id} />}
                 <Html className="prompt prose" html={s.prompt} />
+              {!exam && <PracticeBtn id={ex.id} tipus={ex.tipus} step={s.id} className="sm" />}
                 {!exam && <StepAnswer step={s} st={ss} />}
               </li>
             )
@@ -350,6 +351,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
             <li key={s.id} className="step current">
               {!exam && <Star className="sm step-star" k={'q:' + ex.id + '/' + s.id} t={`${i + 1}. kérdés: ${ex.title}`} h={'/feladat/?id=' + ex.id} />}
               <Html className="prompt prose" html={s.prompt} />
+              {!exam && <PracticeBtn id={ex.id} tipus={ex.tipus} step={s.id} className="sm" />}
               {pre ? <FormulaFirst s={s.guide} onDone={(c, k) => { setFormOf((d) => ({ ...d, [i]: k })); setPreDone((d) => ({ ...d, [i]: c ? 'tiles' : 'skip' })) }} /> : (
                 <>
               {tiles(i) && preDone[i] === 'tiles' && <><WordFormula s={gOf(i)!} /><div className="g-filled" dangerouslySetInnerHTML={{ __html: filledFormula(gOf(i)!) }} /></>}
@@ -420,6 +422,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
                 <div className="finish-again">
                   {bad > 0 && <button type="button" className="btn" onClick={() => again(true)}>↻ Próbáld újra a hibásakat ({bad})</button>}
                   <button type="button" className="btn ghost" onClick={() => again(false)}>↺ Újrakezdés</button>
+                  <PracticeBtn id={ex.id} tipus={ex.tipus} />
                 </div>
               </>
             )

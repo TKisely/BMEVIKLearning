@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/base'
 import Base from '../../layouts/Base.astro'
 import StarBtn from '../../components/StarBtn.astro'
 import LessonChecks from '../../components/LessonChecks'
@@ -15,22 +16,22 @@ const prev = u.lessons[i - 1], next = u.lessons[i + 1]
 const labels = site.labels as any
 ---
 <Base title={l.title}>
-  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a> › <a href={`/kurzus/${c.code}/${u.id}/`}>{u.title}</a></div>
+  <div class="crumbs"><a href={url('/')}>Kurzusok</a> › <a href={url(`/kurzus/${c.code}/`)}>{c.name}</a> › <a href={url(`/kurzus/${c.code}/${u.id}/`)}>{u.title}</a></div>
   <article class="lesson">
     <div class="chips">
       <span class="chip tipus t-lecke">Lecke</span>
       {l.minutes && <span class="chip">{l.minutes} perc</span>}
-      {l.tema.map((t: string) => <span class="with-star"><a class="chip tema" href={`/gyakorlas/?skill=${t}`}>{labels[t]?.name ?? t}</a><StarBtn k={`t:${t}`} t={labels[t]?.name ?? t} h={`/gyakorlas/?skill=${t}`} s={c.name} class="sm" /></span>)}
+      {l.tema.map((t: string) => <span class="with-star"><a class="chip tema" href={url(`/gyakorlas/?skill=${t}`)}>{labels[t]?.name ?? t}</a><StarBtn k={`t:${t}`} t={labels[t]?.name ?? t} h={`/gyakorlas/?skill=${t}`} s={c.name} class="sm" /></span>)}
     </div>
     <div class="title-row"><h1>{l.title}</h1><StarBtn k={`l:${l.id}`} t={l.title} h={`/lecke/${l.id}/`} s={u.title} /></div>
     <div class="prose" set:html={l.html} />
     <div class="practice-cta">
-      {l.tema.slice(0, 2).map((t: string) => <a class="btn primary" href={`/gyakorlas/?skill=${t}`}>Gyakorlás: {labels[t]?.name ?? t}</a>)}
+      {l.tema.slice(0, 2).map((t: string) => <a class="btn primary" href={url(`/gyakorlas/?skill=${t}`)}>Gyakorlás: {labels[t]?.name ?? t}</a>)}
     </div>
   </article>
   <div class="lesson-nav">
-    {prev ? <a class="btn" href={`/lecke/${prev.id}/`}>‹ {prev.title}</a> : <span />}
-    {next ? <a class="btn" href={`/lecke/${next.id}/`}>{next.title} ›</a> : <a class="btn" href={`/kurzus/${c.code}/${u.id}/`}>Vissza az egységhez</a>}
+    {prev ? <a class="btn" href={url(`/lecke/${prev.id}/`)}>‹ {prev.title}</a> : <span />}
+    {next ? <a class="btn" href={url(`/lecke/${next.id}/`)}>{next.title} ›</a> : <a class="btn" href={url(`/kurzus/${c.code}/${u.id}/`)}>Vissza az egységhez</a>}
   </div>
   <LessonChecks client:only="react" labels={labels} />
 </Base>

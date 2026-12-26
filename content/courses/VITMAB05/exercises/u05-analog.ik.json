@@ -656,9 +656,7 @@
   "unit": "u05-analog",
   "tipus": "vizsgafeladat",
   "tema": [
-   "ik-fm-pm",
-   "ik-szuperheterodin",
-   "ik-tukorfrekvencia"
+   "ik-fm-pm"
   ],
   "ev": "2014",
   "origin": "2014/1 · 2014.12.15. elővizsga, 1. feladat (VikWiki, fényképezett lap)",
@@ -4057,8 +4055,7 @@
   "tipus": "vizsgafeladat",
   "tema": [
    "ik-fm-pm",
-   "ik-am",
-   "ik-szuperheterodin"
+   "ik-am"
   ],
   "ev": "2025",
   "origin": "2025.06.13/1 · 2025.06.13, 1. feladat (pontszám a fotón nem látszik); a képet a fotóról pixelpontosan mértük le (8 + 36 + 8 = 52 periódus; az átirat „37–38”-as becslése téves)",
@@ -4434,8 +4431,7 @@
   "unit": "u05-analog",
   "tipus": "vizsgafeladat",
   "tema": [
-   "ik-am",
-   "ik-tukorfrekvencia"
+   "ik-am"
   ],
   "ev": "2024",
   "origin": "2024.06.14/4 · 2024.06.14 (2024 tavasz, 2. vizsga), 4. feladat (3 pont)",
@@ -6783,8 +6779,7 @@
   "tipus": "gyakorlo",
   "tema": [
    "ik-fm-pm",
-   "ik-am",
-   "ik-szuperheterodin"
+   "ik-am"
   ],
   "origin": "TK 5.11 · Tankönyv 5. fejezet, 11. feladat · ALL-IN 109–110., 112. oldal, aiD_5_5, aiD_5_18 (hivatalos)",
   "statement": "Egy FM rádióadóról tudjuk: ha a moduláló jel 1 V csúcsértékű, 1 ms periódusidejű szinusz, akkor a modulált jel amplitúdója 9 V, frekvencialökete 9 kHz.\n\n- a) Mekkora a fázislöket?\n- b) Mekkora a sávszélesség?\n- c) Hogyan változik a modulált jel teljesítménye, ha a moduláló jel teljesítménye kétszeresére nő?\n- d) És ha a frekvenciája duplázódik?\n- e) Milyen demodulátor használható?",
@@ -7480,8 +7475,7 @@
   "tipus": "gyakorlo",
   "tema": [
    "ik-am",
-   "ik-fm-pm",
-   "ik-szuperheterodin"
+   "ik-fm-pm"
   ],
   "origin": "TK 5.14 · Tankönyv 5. fejezet, 14. feladat · ALL-IN 111. oldal, aiD_5_9 (4.4.) (beugró, saját megoldás)",
   "statement": "Mely állítások igazak a $10\\,m(t)\\cos(2000\\pi t+40)$ modulált jelre, ha $m(t)$ 300 Hz és 3,4 kHz között tartalmaz komponenseket, és $|m(t)|\\le0{,}6$ V?\n\n- A) Burkolódetektorral demodulálható.\n- B) A modulált jel sávszélessége 3,1 kHz.\n- C) A vivő frekvenciája 2000 Hz.\n- D) A fázislökete pontosan 40 rad.",
@@ -10040,8 +10034,7 @@
   "unit": "u05-analog",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-am",
-   "ik-tukorfrekvencia"
+   "ik-am"
   ],
   "origin": "TK 5.25 · Tankönyv 5. fejezet, 25. feladat · TMIT gyakorlatanyag P.4.5, 2021. márc. 8-i gyakorlat",
   "statement": "Tanultuk, hogy kislöketű szögmodulált (fázismodulált) jelek előállításának kézenfekvő módszere a\n$$s(t)=U\\cos(2\\pi Ft+\\Phi)-U\\cdot m(t)\\sin(2\\pi Ft+\\Phi)$$\nszabály megvalósítása (AM-DSB/SC és 90 fokkal eltolt vivő). Ez a kifejezés nyilván a modulált jel kvadratúrafelbontása. Vizsgáljuk meg közelebbről, milyen is ez a modulált jel! (Számoljunk $m=0{,}1$ és $m=0{,}5$ rad szánt fáziseltéréssel.)",
@@ -10508,8 +10501,7 @@
   "unit": "u05-analog",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-pm",
-   "ik-tukorfrekvencia"
+   "ik-fm-pm"
   ],
   "origin": "TK 5.27 · Tankönyv 5. fejezet, 27. feladat · TMIT gyakorlatanyag P.4.6 (Infokom jegyzet, 39. oldal)",
   "statement": "A szögmodulált jelek demodulálásának egyik kedvelt módszere, hogy a modulált jelet és $T$-vel késleltetett származékát összeszorozzák, majd a szorzatot aluláteresztő szűrővel szűrik. Mutassuk meg, hogy ekként elő lehet állítani magát a modulációs tartalmat!",
@@ -11887,6 +11879,672 @@
    "\\Phi_D": "fázislöket",
    "f_m": "moduláló frekvencia",
    "B": "Carson-sávszélesség"
+  }
+ },
+ {
+  "id": "ik-gy-am-pillanatertek",
+  "title": "AM-jel értéke egy adott pillanatban",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-am"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy AM-jel $s(t)=U_v\\,[1+m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$, ahol $U_v=2$ V, $m=0{,}5$, $f_m=1$ kHz, $f_v=11$ kHz. A $t=0{,}5$ ms pillanatot nézzük.",
+  "steps": [
+   {
+    "id": "mod",
+    "prompt": "Hány periódust tett meg eddig a moduláló jel, és mennyi a koszinusza?",
+    "hints": [
+     "Számold ki az $f_mt$ szorzatot."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Fél periódust, $-1$",
+       "correct": true
+      },
+      {
+       "text": "Fél periódust, $0$",
+       "why": "Nulla negyed periódusnál lenne."
+      },
+      {
+       "text": "Egy egész periódust, $+1$",
+       "why": "1 kHz periódusideje 1 ms, 0,5 ms ennek a fele."
+      }
+     ]
+    },
+    "explain": "$f_mt=0{,}5$, $\\cos\\pi=-1$."
+   },
+   {
+    "id": "b",
+    "prompt": "Mekkora a burkoló értéke ($b$)?",
+    "hints": [
+     "Ebben a pillanatban a burkoló minimális."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.0,
+       "unit": "V"
+      },
+      "msg": "Ez a burkoló maximuma."
+     }
+    ],
+    "explain": "**Képlet:** $b=U_v(1-m)$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $b=1\\ \\mathrm{V}$"
+   },
+   {
+    "id": "n",
+    "prompt": "Hány periódust tett meg a vivő ($n$)?",
+    "hints": [
+     "Frekvencia szorozva idővel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $n=f_vt$\n\n**Behelyettesítés:** $f_v\\mapsto11\\ \\mathrm{kHz}$, $t\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $n=5{,}5$"
+   },
+   {
+    "id": "s",
+    "prompt": "Mekkora a jel értéke előjellel ($s$)?",
+    "hints": [
+     "Az egész periódusok nem számítanak, csak a maradék fél."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.0,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.0,
+       "unit": "V"
+      },
+      "msg": "Fél periódusnál a vivő koszinusza negatív."
+     }
+    ],
+    "explain": "**Képlet:** $s=b\\cdot\\cos(360^\\circ\\cdot n)$\n\n**Behelyettesítés:** $b\\mapsto1\\ \\mathrm{V}$, $n\\mapsto5{,}5$\n\n**Számolva:** $s=-1\\ \\mathrm{V}$"
+   }
+  ],
+  "jelek": {
+   "b": "burkoló értéke",
+   "U_v": "vivő amplitúdója",
+   "m": "modulációs mélység",
+   "n": "vivő periódusainak száma",
+   "f_v": "vivőfrekvencia",
+   "t": "idő",
+   "s": "jel pillanatértéke"
+  }
+ },
+ {
+  "id": "ik-gy-oszcilloszkop-frekvencia",
+  "title": "Frekvencia leolvasása oszcilloszkópról",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-fm-pm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy FM-jelet oszcilloszkópon nézünk, az időalap 0,5 ms/osztás. A legsűrűbb szakaszon 2 osztásra 4 periódus jut, a legritkábbon 2 osztásra 2 periódus.",
+  "steps": [
+   {
+    "id": "t",
+    "prompt": "Mennyi ideig tart 2 osztás ($t$)?",
+    "hints": [
+     "Osztások száma szorozva az időalappal."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "ms"
+    },
+    "explain": "**Képlet:** $t=n\\cdot t_o$\n\n**Behelyettesítés:** $n\\mapsto2$, $t_o\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $t=1\\ \\mathrm{ms}$"
+   },
+   {
+    "id": "fmax",
+    "prompt": "Mekkora a legnagyobb frekvencia ($f_{\\max}$)?",
+    "hints": [
+     "Ahol a legsűrűbb a jel, ott a legnagyobb a frekvencia. Periódusok száma osztva az idővel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_{\\max}=\\dfrac{N}{t}$\n\n**Behelyettesítés:** $N\\mapsto4$, $t\\mapsto1\\ \\mathrm{ms}$\n\n**Számolva:** $f_{\\max}=4\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "fmin",
+    "prompt": "Mekkora a legkisebb frekvencia ($f_{\\min}$)?",
+    "hints": [
+     "Ugyanez a legritkább szakaszra."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_{\\min}=\\dfrac{N_r}{t}$\n\n**Behelyettesítés:** $N_r\\mapsto2$, $t\\mapsto1\\ \\mathrm{ms}$\n\n**Számolva:** $f_{\\min}=2\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "fd",
+    "prompt": "Mekkora a frekvencialöket ($f_D$)?",
+    "hints": [
+     "A löket a vivőtől mért legnagyobb eltérés."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "kHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.0,
+       "unit": "kHz"
+      },
+      "msg": "Ez a teljes lökethuzam, a löket kétszerese."
+     }
+    ],
+    "explain": "**Képlet:** $f_D=\\dfrac{f_{\\max}-f_{\\min}}{2}$\n\n**Behelyettesítés:** $f_{\\max}\\mapsto4\\ \\mathrm{kHz}$, $f_{\\min}\\mapsto2\\ \\mathrm{kHz}$\n\n**Számolva:** $f_D=1\\ \\mathrm{kHz}$"
+   }
+  ],
+  "jelek": {
+   "t": "szakasz ideje",
+   "n": "osztások száma",
+   "t_o": "időalap",
+   "N": "periódusok száma a sűrű szakaszon",
+   "N_r": "periódusok száma a ritka szakaszon",
+   "f_{\\max}": "legnagyobb frekvencia",
+   "f_{\\min}": "legkisebb frekvencia",
+   "f_D": "frekvencialöket"
+  }
+ },
+ {
+  "id": "ik-gy-fm-vagy-pm",
+  "title": "FM vagy PM? És mire jó a határoló?",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-fm-pm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy szinuszos moduláló jellel szögmodulált jelet nézünk oszcilloszkópon, alatta a moduláló jel is látszik.",
+  "steps": [
+   {
+    "id": "fm",
+    "prompt": "FM-jelnél hol a legsűrűbb a modulált jel?",
+    "hints": [
+     "FM-nél mi arányos a moduláló jellel?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A moduláló jel maximumánál",
+       "correct": true
+      },
+      {
+       "text": "A moduláló jel leggyorsabb emelkedésénél",
+       "why": "Ez PM-re igaz, ahol a fázis követi a moduláló jelet, a frekvencia pedig a fázis változási sebessége."
+      },
+      {
+       "text": "A moduláló jel minimumánál",
+       "why": "Ott a legkisebb a frekvencia, ott a legritkább."
+      }
+     ]
+    },
+    "explain": "FM-nél a pillanatnyi frekvencia követi a moduláló jelet."
+   },
+   {
+    "id": "pm",
+    "prompt": "És PM-jelnél?",
+    "hints": [
+     "PM-nél a fázis arányos a moduláló jellel. A frekvencia a fázis deriváltja."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A moduláló jel leggyorsabb emelkedésénél",
+       "correct": true
+      },
+      {
+       "text": "A moduláló jel maximumánál",
+       "why": "Ott a moduláló jel deriváltja nulla, a frekvencia éppen a vivőé."
+      },
+      {
+       "text": "A moduláló jel leggyorsabb esésénél",
+       "why": "Ott a derivált negatív, a frekvencia a legkisebb."
+      }
+     ]
+    },
+    "explain": "A frekvenciaeltérés a fázis deriváltja, PM-nél tehát a moduláló jel deriváltjával arányos."
+   },
+   {
+    "id": "hat",
+    "prompt": "Miért tehető határoló az FM-vevőbe?",
+    "hints": [
+     "Mi változik egy FM-jelben a moduláló jel hatására?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az amplitúdó nem hordoz információt",
+       "correct": true
+      },
+      {
+       "text": "A határoló növeli a frekvencialöketet",
+       "why": "A határoló a frekvenciát nem változtatja meg."
+      },
+      {
+       "text": "A határoló alakítja a frekvenciát feszültséggé",
+       "why": "Ez az utána következő diszkriminátor feladata."
+      }
+     ]
+    },
+    "explain": "Az adó állandó amplitúdójú jelet sugároz. Ami ingadozás a burkolón van, az zaj, és levágható."
+   },
+   {
+    "id": "disz",
+    "prompt": "Mit csinál a deriváló fokozat a szögmodulált jellel?",
+    "hints": [
+     "Deriváld: $\\sin(2\\pi ft)$. Mi kerül elé szorzóként?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A frekvenciát amplitúdóvá alakítja",
+       "correct": true
+      },
+      {
+       "text": "A burkolóról levágja a zajt",
+       "why": "A zaj levágása a határolóé."
+      },
+      {
+       "text": "A vivőt eltávolítja a jelből",
+       "why": "A vivő megmarad, csak a burkolója lesz arányos a frekvenciával."
+      }
+     ]
+    },
+    "explain": "Szinusz deriváltjának amplitúdója arányos a frekvenciával. Ezután elég egy burkolódetektor."
+   }
+  ]
+ },
+ {
+  "id": "ik-gy-also-keveres",
+  "title": "Alsó keverés és tükörfrekvenciája",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vevő középfrekvenciája 10 MHz. a) Alsó keveréssel 15 MHz-es adót veszünk. b) A vevőt 30 és 60 MHz között kell hangolni.",
+  "steps": [
+   {
+    "id": "lo",
+    "prompt": "a) Mekkora a helyi oszcillátor frekvenciája ($f_{LO}$)?",
+    "hints": [
+     "Alsó keverésnél az oszcillátor a vett jel alatt van."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.0,
+     "unit": "MHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 25.0,
+       "unit": "MHz"
+      },
+      "msg": "Ez felső keverés lenne."
+     }
+    ],
+    "explain": "**Képlet:** $f_{LO}=f_{be}-f_{KF}$\n\n**Behelyettesítés:** $f_{be}\\mapsto15\\ \\mathrm{MHz}$, $f_{KF}\\mapsto10\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{LO}=5\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "tukor",
+    "prompt": "a) Mekkora a tükörfrekvencia ($f_t$)?",
+    "hints": [
+     "A tükör a vett jeltől kétszeres középfrekvenciányira van, az oszcillátor túloldalán.",
+     "Negatív frekvencia helyett az abszolút értékét vedd."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.0,
+     "unit": "MHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 35.0,
+       "unit": "MHz"
+      },
+      "msg": "Felső keverésnél lenne a vett jel fölött."
+     }
+    ],
+    "explain": "**Képlet:** $f_t=|f_{be}-2f_{KF}|$\n\n**Behelyettesítés:** $f_{be}\\mapsto15\\ \\mathrm{MHz}$, $f_{KF}\\mapsto10\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=5\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "ra",
+    "prompt": "b) Mekkora alsó keverésnél az oszcillátor hangolási aránya ($a$)?",
+    "hints": [
+     "Legnagyobb oszcillátorfrekvencia osztva a legkisebbel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $a=\\dfrac{f_2-f_{KF}}{f_1-f_{KF}}$\n\n**Behelyettesítés:** $f_2\\mapsto60\\ \\mathrm{MHz}$, $f_1\\mapsto30\\ \\mathrm{MHz}$, $f_{KF}\\mapsto10\\ \\mathrm{MHz}$\n\n**Számolva:** $a=2{,}5$"
+   },
+   {
+    "id": "rf",
+    "prompt": "b) És felső keverésnél ($b$)?",
+    "hints": [
+     "Itt az oszcillátor a vett jel fölött jár."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.75,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $b=\\dfrac{f_2+f_{KF}}{f_1+f_{KF}}$\n\n**Behelyettesítés:** $f_2\\mapsto60\\ \\mathrm{MHz}$, $f_1\\mapsto30\\ \\mathrm{MHz}$, $f_{KF}\\mapsto10\\ \\mathrm{MHz}$\n\n**Számolva:** $b=1{,}75$"
+   },
+   {
+    "id": "jobb",
+    "prompt": "b) Melyik a kedvezőbb, és miért?",
+    "hints": [
+     "Hasonlítsd össze a két kiszámolt arányt."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A felső keverés, mert kisebb az arány",
+       "correct": true
+      },
+      {
+       "text": "Az alsó keverés, mert kisebb frekvencián jár",
+       "why": "Kis frekvencián ugyanaz a sáv arányaiban szélesebb, nehezebb végighangolni."
+      },
+      {
+       "text": "Mindegy, a hangolt sáv mindkettőnél 30 MHz",
+       "why": "A rezgőkör hangolhatóságát az arány szabja meg, nem a különbség."
+      }
+     ]
+    },
+    "explain": "Kisebb hangolási arányhoz kisebb kapacitásváltozás kell."
+   }
+  ],
+  "jelek": {
+   "f_{LO}": "helyi oszcillátor frekvenciája",
+   "f_{be}": "vett frekvencia",
+   "f_{KF}": "középfrekvencia",
+   "f_t": "tükörfrekvencia",
+   "a": "hangolási arány alsó keverésnél",
+   "b": "hangolási arány felső keverésnél",
+   "f_1": "sáv alja",
+   "f_2": "sáv teteje"
+  }
+ },
+ {
+  "id": "ik-gy-alulatereszto-rf",
+  "title": "Tükörelnyomás aluláteresztő szűrővel",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-tukorfrekvencia",
+   "ik-szuperheterodin"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vevő bemenetén egyetlen, nem hangolható aluláteresztő szűrő van. A középfrekvencia 5 MHz, a vételi sáv teteje 30 MHz.",
+  "steps": [
+   {
+    "id": "irany",
+    "prompt": "Milyen keverés kell, hogy ez a szűrő elnyomhassa a tükröt?",
+    "hints": [
+     "Mit nyom el egy aluláteresztő szűrő?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Felső, mert ekkor a tükör a vett adó fölött van",
+       "correct": true
+      },
+      {
+       "text": "Alsó, mert ekkor a tükör a vett adó alatt van",
+       "why": "Ami a vett adó alatt van, azt az aluláteresztő szűrő átengedi."
+      },
+      {
+       "text": "Mindegy, mindkettőnél elnyomja",
+       "why": "Csak a vágási frekvencia fölötti jeleket nyomja el."
+      }
+     ]
+    },
+    "explain": "Felső keverésnél $f_t=f_{be}+2f_{KF}$."
+   },
+   {
+    "id": "fa",
+    "prompt": "Legalább mekkora lehet a vételi sáv alja, hogy a legkisebb tükör is a sáv fölött legyen ($f_a$)?",
+    "hints": [
+     "A legkisebb tükör $f_a+2f_{KF}$. Határesetben ez éppen a sáv teteje."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 20.0,
+     "unit": "MHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 25.0,
+       "unit": "MHz"
+      },
+      "msg": "A tükör kétszeres középfrekvenciányira van."
+     }
+    ],
+    "explain": "**Képlet:** $f_a=f_f-2f_{KF}$\n\n**Behelyettesítés:** $f_f\\mapsto30\\ \\mathrm{MHz}$, $f_{KF}\\mapsto5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_a=20\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "n",
+    "prompt": "Hány 0,2 MHz széles adás fér el így a sávban ($N$)?",
+    "hints": [
+     "A sáv szélessége osztva egy adás sávszélességével."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 50.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $N=\\dfrac{f_f-f_a}{B}$\n\n**Behelyettesítés:** $f_f\\mapsto30\\ \\mathrm{MHz}$, $f_a\\mapsto20\\ \\mathrm{MHz}$, $B\\mapsto0{,}2\\ \\mathrm{MHz}$\n\n**Számolva:** $N=50$"
+   }
+  ],
+  "summary": "Aluláteresztő szűrővel a vételi sáv szélessége legfeljebb a középfrekvencia kétszerese lehet.",
+  "jelek": {
+   "f_a": "sáv alja",
+   "f_f": "sáv teteje",
+   "f_{KF}": "középfrekvencia",
+   "N": "adások száma",
+   "B": "egy adás sávszélessége"
+  }
+ },
+ {
+  "id": "ik-gy-osszegkeveres",
+  "title": "Két lehetséges középfrekvencia: különbség és összeg",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vevő 100 MHz-es adót vesz, a helyi oszcillátora 110,7 MHz-en jár.",
+  "steps": [
+   {
+    "id": "k1",
+    "prompt": "Mekkora a középfrekvencia, ha a keverő után a különbségi jelet szűrjük ki ($f_1$)?",
+    "hints": [
+     "A keverő kimenetén a két frekvencia különbsége és összege is megjelenik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 10.7,
+     "unit": "MHz"
+    },
+    "explain": "**Képlet:** $f_1=f_{LO}-f_{be}$\n\n**Behelyettesítés:** $f_{LO}\\mapsto110{,}7\\ \\mathrm{MHz}$, $f_{be}\\mapsto100\\ \\mathrm{MHz}$\n\n**Számolva:** $f_1=10{,}7\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "t1",
+    "prompt": "Mekkora ekkor a tükörfrekvencia ($f_{t1}$)?",
+    "hints": [
+     "Az oszcillátortól ugyanakkora távolságra, a másik oldalon van."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 121.4,
+     "unit": "MHz"
+    },
+    "explain": "**Képlet:** $f_{t1}=f_{LO}+f_1$\n\n**Behelyettesítés:** $f_{LO}\\mapsto110{,}7\\ \\mathrm{MHz}$, $f_1\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{t1}=121{,}4\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "k2",
+    "prompt": "Mekkora a középfrekvencia, ha az összegjelet szűrjük ki ($f_2$)?",
+    "hints": [
+     "Most a másik kimeneti összetevő kell."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 210.7,
+     "unit": "MHz"
+    },
+    "explain": "**Képlet:** $f_2=f_{LO}+f_{be}$\n\n**Behelyettesítés:** $f_{LO}\\mapsto110{,}7\\ \\mathrm{MHz}$, $f_{be}\\mapsto100\\ \\mathrm{MHz}$\n\n**Számolva:** $f_2=210{,}7\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "t2",
+    "prompt": "Mekkora ekkor a tükörfrekvencia ($f_{t2}$)?",
+    "hints": [
+     "Melyik másik bemenő frekvencia ad az oszcillátorral keverve szintén ekkora középfrekvenciát?",
+     "Írd fel: $f_t-f_{LO}=f_{KF}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 321.4,
+     "unit": "MHz"
+    },
+    "explain": "**Képlet:** $f_{t2}=f_{LO}+f_2$\n\n**Behelyettesítés:** $f_{LO}\\mapsto110{,}7\\ \\mathrm{MHz}$, $f_2\\mapsto210{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_{t2}=321{,}4\\ \\mathrm{MHz}$\n\nA tükör nagyon messze van a vett adótól, könnyű kiszűrni."
+   }
+  ],
+  "jelek": {
+   "f_{LO}": "helyi oszcillátor frekvenciája",
+   "f_{be}": "vett frekvencia",
+   "f_1": "különbségi középfrekvencia",
+   "f_2": "összeg középfrekvencia",
+   "f_{t1}": "tükörfrekvencia különbségi keverésnél",
+   "f_{t2}": "tükörfrekvencia összegkeverésnél"
+  }
+ },
+ {
+  "id": "ik-gy-fm-vevo-savok",
+  "title": "Az FM-vevő fokozatainak sávszélessége",
+  "unit": "u05-analog",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-fm-pm",
+   "ik-fm-sztereo"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy FM-rádió frekvencialökete 75 kHz. A hangsáv teteje 15 kHz, a sztereó multiplex jelé 53 kHz.",
+  "steps": [
+   {
+    "id": "hf",
+    "prompt": "Mekkora sávot kell átvinnie a demodulátor utáni hangfrekvenciás erősítőnek?",
+    "hints": [
+     "Milyen jel van a demodulátor kimenetén?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Körülbelül 15 kHz-et",
+       "correct": true
+      },
+      {
+       "text": "Körülbelül 180 kHz-et",
+       "why": "Ez a modulált jel sávja. A demodulátor után már csak a hang van."
+      },
+      {
+       "text": "Körülbelül 75 kHz-et",
+       "why": "A frekvencialöket a vivő eltérése, nem a hangjel sávszélessége."
+      }
+     ]
+    },
+    "explain": "A demodulálás visszaadja az eredeti hangjelet."
+   },
+   {
+    "id": "mono",
+    "prompt": "Mekkora sávszélességű középfrekvenciás szűrő kell mono adáshoz ($B_m$)?",
+    "hints": [
+     "A szűrőnek a teljes modulált jelet át kell engednie. Carson-szabály."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 180.0,
+     "unit": "kHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 90.0,
+       "unit": "kHz"
+      },
+      "msg": "Lemaradt a kettes szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $B_m=2(f_D+f_m)$\n\n**Behelyettesítés:** $f_D\\mapsto75\\ \\mathrm{kHz}$, $f_m\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $B_m=180\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "sztereo",
+    "prompt": "És sztereó adáshoz ($B_s$)?",
+    "hints": [
+     "A moduláló jel most a multiplex jel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 256.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $B_s=2(f_D+f_x)$\n\n**Behelyettesítés:** $f_D\\mapsto75\\ \\mathrm{kHz}$, $f_x\\mapsto53\\ \\mathrm{kHz}$\n\n**Számolva:** $B_s=256\\ \\mathrm{kHz}$"
+   }
+  ],
+  "jelek": {
+   "B_m": "mono jel sávszélessége",
+   "B_s": "sztereó jel sávszélessége",
+   "f_D": "frekvencialöket",
+   "f_m": "hangsáv teteje",
+   "f_x": "multiplex jel teteje"
   }
  }
 ]

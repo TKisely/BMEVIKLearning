@@ -6950,5 +6950,331 @@
    "\\alpha": "lekerekítési tényező",
    "B": "sávszélesség"
   }
+ },
+ {
+  "id": "ik-gy-ketlepcsos-pam",
+  "title": "PAM-minták, ha az előző jel is belelóg",
+  "unit": "u06-pam",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-isi",
+   "ik-pam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy PAM-rendszer mintái $y_k=h_0d_k+h_1d_{k-1}$, ahol $h_0=1$ és $h_1=0{,}4$. Az adott szintek sorban $+1$, $-1$, $-1$, $+1$.",
+  "steps": [
+   {
+    "id": "elso",
+    "prompt": "Miért nem számolható ki az első minta?",
+    "hints": [
+     "Milyen adat kell a képletbe?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Hiányzik az előző szint",
+       "correct": true
+      },
+      {
+       "text": "Az első szint pozitív volt",
+       "why": "Az előjel nem akadály, a képletből egy adat hiányzik."
+      },
+      {
+       "text": "$h_1$ kisebb, mint $h_0$",
+       "why": "Ettől a képlet még használható."
+      }
+     ]
+    },
+    "explain": "Kellene hozzá $d_{k-1}$ értéke."
+   },
+   {
+    "id": "y2",
+    "prompt": "Mennyi a második minta ($y_2$)?",
+    "hints": [
+     "Az aktuális szint teljes, az előző 0,4-szeres súllyal számít."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.6,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": -1.4,
+       "unit": ""
+      },
+      "msg": "Az előző szint pozitív volt."
+     }
+    ],
+    "explain": "**Képlet:** $y_2=h_0d_2+h_1d_1$\n\n**Behelyettesítés:** $h_0\\mapsto1$, $d_2\\mapsto-1$, $h_1\\mapsto0{,}4$, $d_1\\mapsto1$\n\n**Számolva:** $y_2=-0{,}6$"
+   },
+   {
+    "id": "y3",
+    "prompt": "Mennyi a harmadik ($y_3$)?",
+    "hints": [
+     "Most az előző szint negatív."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.4,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $y_3=h_0d_3+h_1d_2$\n\n**Behelyettesítés:** $h_0\\mapsto1$, $d_3\\mapsto-1$, $h_1\\mapsto0{,}4$, $d_2\\mapsto-1$\n\n**Számolva:** $y_3=-1{,}4$"
+   },
+   {
+    "id": "eltol",
+    "prompt": "Négy szintnél ($\\pm1$, $\\pm3$) a küszöbök $0$ és $\\pm2$. Mikor okozhat az áthallás önmagában hibát?",
+    "hints": [
+     "Hasonlítsd össze az eltolást a szint és a küszöb távolságával."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ha az előző szint $+3$ vagy $-3$",
+       "correct": true
+      },
+      {
+       "text": "Ha az előző szint $+1$ vagy $-1$",
+       "why": "Ekkor az eltolás csak $0{,}4$, a küszöb pedig 1 távolságra van."
+      },
+      {
+       "text": "Minden esetben",
+       "why": "Kis eltolás nem viszi át a mintát a küszöbön."
+      }
+     ]
+    },
+    "explain": "Az eltolás $0{,}4\\cdot3=1{,}2$, ez nagyobb a szint és a küszöb közti 1-nél."
+   },
+   {
+    "id": "db",
+    "prompt": "A 16 lehetséges (aktuális, előző) párból hánynál lesz hibás a döntés?",
+    "hints": [
+     "Vedd az előző $+3$ esetet, és told el mind a négy szintet $1{,}2$-del."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "6",
+       "correct": true
+      },
+      {
+       "text": "8",
+       "why": "A szélső szint kifelé tolódva nem lép át küszöböt, ezek nem hibásak."
+      },
+      {
+       "text": "2",
+       "why": "Az előző szint mindkét szélső értékénél három aktuális szint hibás."
+      }
+     ]
+    },
+    "explain": "Előző $+3$ mellett a $-3$, $-1$ és $+1$ feljebb csúszik eggyel, a $+3$ helyén marad. Előző $-3$ mellett ugyanez tükrözve: $3+3=6$."
+   }
+  ],
+  "jelek": {
+   "y_2": "második minta",
+   "y_3": "harmadik minta",
+   "h_0": "főérték",
+   "h_1": "áthallás",
+   "d_1": "első szint",
+   "d_2": "második szint",
+   "d_3": "harmadik szint"
+  }
+ },
+ {
+  "id": "ik-gy-emelt-koszinusz-torespont",
+  "title": "Emelt koszinuszos spektrum töréspontjai",
+  "unit": "u06-pam",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-isi",
+   "ik-pam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Alapsávi emelt koszinuszos spektrum, $R_s=4$ kBd jelzési sebesség, $\\alpha=0{,}5$ lekerekítés.",
+  "steps": [
+   {
+    "id": "f1",
+    "prompt": "Meddig lapos a spektrum ($f_1$)?",
+    "hints": [
+     "A félértékponttól lefelé számolva kezdődik az átmenet."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "kHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.0,
+       "unit": "kHz"
+      },
+      "msg": "Ez a spektrum vége, ott pluszjel van."
+     }
+    ],
+    "explain": "**Képlet:** $f_1=\\dfrac{(1-\\alpha)R_s}{2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto4\\ \\mathrm{kBd}$\n\n**Számolva:** $f_1=1\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "ff",
+    "prompt": "Melyik frekvencián esik a felére ($f_f$)?",
+    "hints": [
+     "Ez a pont a lekerekítéstől nem függ."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_f=\\dfrac{R_s}{2}$\n\n**Behelyettesítés:** $R_s\\mapsto4\\ \\mathrm{kBd}$\n\n**Számolva:** $f_f=2\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "f2",
+    "prompt": "Hol ér véget a spektrum ($f_2$)?",
+    "hints": [
+     "Az átmenet szimmetrikus a félértékpontra."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $f_2=\\dfrac{(1+\\alpha)R_s}{2}$\n\n**Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto4\\ \\mathrm{kBd}$\n\n**Számolva:** $f_2=3\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "alfa",
+    "prompt": "Mi történik $\\alpha$ növelésekor?",
+    "hints": [
+     "Nézd meg, melyik töréspontban szerepel $\\alpha$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A spektrum szélesebb, a jel lecsengése gyorsabb",
+       "correct": true
+      },
+      {
+       "text": "A spektrum keskenyebb, a jel lecsengése lassabb",
+       "why": "Ez $\\alpha$ csökkentésekor történik."
+      },
+      {
+       "text": "Csak a félértékpont tolódik el",
+       "why": "A félértékpontot a jelzési sebesség adja, az a helyén marad."
+      }
+     ]
+    },
+    "explain": "Simább spektrumhoz gyorsabban lecsengő időfüggvény tartozik, cserébe több sáv kell."
+   }
+  ],
+  "jelek": {
+   "f_1": "lapos rész vége",
+   "f_f": "félértékpont",
+   "f_2": "spektrum vége",
+   "\\alpha": "lekerekítési tényező",
+   "R_s": "jelzési sebesség"
+  }
+ },
+ {
+  "id": "ik-gy-idozitesi-hiba",
+  "title": "Időzítési hiba emelt koszinusznál",
+  "unit": "u06-pam",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-isi"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy PAM-rendszer elemi jele $\\alpha=1$ lekerekítésű emelt koszinuszos, $h(0)=h_0=1$ V, $h(\\pm T/2)=h_0/2$, és $h$ nulla a $\\pm T,\\ \\pm\\frac{3T}2,\\ \\pm2T\\ldots$ helyeken. A szimbólumidő 2 µs, a mintavétel 1 µs-ot késik.",
+  "steps": [
+   {
+    "id": "tau",
+    "prompt": "A szimbólumidő hányad része a csúszás ($c$)?",
+    "hints": [
+     "Késés osztva a szimbólumidővel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $c=\\dfrac{\\tau}{T}$\n\n**Behelyettesítés:** $\\tau\\mapsto1\\ \\mathrm{\\mu s}$, $T\\mapsto2\\ \\mathrm{\\mu s}$\n\n**Számolva:** $c=0{,}5$"
+   },
+   {
+    "id": "minta",
+    "prompt": "Mely szimbólumok szólnak bele a csúszott mintába?",
+    "hints": [
+     "Milyen messze van a minta helye az egyes szimbólumok középpontjától?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az aktuális és egyetlen szomszédja, egyforma súllyal",
+       "correct": true
+      },
+      {
+       "text": "Csak az aktuális, fele súllyal",
+       "why": "A szomszédos szimbólum jele ebben a pillanatban szintén a felénél tart."
+      },
+      {
+       "text": "Az aktuális és mindkét szomszédja",
+       "why": "A másik szomszéd ettől a pillanattól másfél szimbólumidőre van, ott a jel nulla."
+      }
+     ]
+    },
+    "explain": "$y=\\frac{h_0}{2}(d_k+d_{k+1})$."
+   },
+   {
+    "id": "isi",
+    "prompt": "Négy szintnél ($\\pm1$, $\\pm3$) legfeljebb mekkora a szomszéd hatása ($I$)?",
+    "hints": [
+     "A legnagyobb szintű szomszéd okozza, fele súllyal."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.5,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $I=\\dfrac{(M-1)h_0}{2}$\n\n**Behelyettesítés:** $M\\mapsto4$, $h_0\\mapsto1\\ \\mathrm{V}$\n\n**Számolva:** $I=1{,}5\\ \\mathrm{V}$"
+   },
+   {
+    "id": "ket",
+    "prompt": "Két szintnél mi a gond ekkora csúszással?",
+    "hints": [
+     "Írd be: $d_k=+1$, $d_{k+1}=-1$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Ellentétes szomszédnál a minta éppen a küszöbre esik",
+       "correct": true
+      },
+      {
+       "text": "Semmi, két szintnél mindig jó a döntés",
+       "why": "Ha $d_k=+1$ és $d_{k+1}=-1$, a minta 0."
+      },
+      {
+       "text": "Minden minta előjele megfordul",
+       "why": "Azonos szomszédok esetén a minta helyes marad."
+      }
+     ]
+    },
+    "explain": "$\\frac{h_0}{2}(1-1)=0$, a döntés véletlenszerű."
+   }
+  ],
+  "jelek": {
+   "c": "relatív csúszás",
+   "\\tau": "késés",
+   "T": "szimbólumidő",
+   "I": "legnagyobb áthallás",
+   "M": "szintek száma",
+   "h_0": "elemi jel csúcsértéke"
+  }
  }
 ]

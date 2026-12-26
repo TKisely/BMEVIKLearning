@@ -6,8 +6,7 @@
   "tipus": "kartya",
   "tema": [
    "ik-fm-pm",
-   "ik-am",
-   "ik-szuperheterodin"
+   "ik-am"
   ],
   "origin": "f03 FM modulátor; kártya K043, kártya K046; f03, kártya K047, f03 FM modulátor; kártya K044",
   "statement": "Egy $100\\,\\mathrm{kHz}$-es vivőt $1\\,\\mathrm{kHz}$-es szinuszos jel frekvenciamodulál, a frekvencialöket $5\\,\\mathrm{kHz}$, a jel teljesítménye $2\\,\\mathrm{W}$.",
@@ -217,7 +216,6 @@
   "unit": "u05-analog",
   "tipus": "kartya",
   "tema": [
-   "ik-szuperheterodin",
    "ik-fm-pm"
   ],
   "origin": "f03 MSK; kidolgozás 7. FSK, f03 MSK; kártya K056, f03 MSK, b); kidolgozás 7. MSK, f03 MSK, b)",
@@ -636,6 +634,7 @@
   "unit": "u05-analog",
   "tipus": "kartya",
   "tema": [
+   "ik-szuperheterodin",
    "ik-fm-pm",
    "ik-am"
   ],
@@ -848,8 +847,7 @@
   "tipus": "kartya",
   "tema": [
    "ik-fm-pm",
-   "ik-am",
-   "ik-szuperheterodin"
+   "ik-am"
   ],
   "origin": "2025.06.06. vizsga, 1. feladat a); ugyanez a jel: 2013.12.16. elővizsga, 6. f. és a 2026.12.14-i elővizsga, 2025.06.06. vizsga, 1. feladat b), 2025.06.06. vizsga, 1. feladat c)",
   "statement": "Egy modulátor az $s_m(t)=3\\cos(3\\pi t+2)\\,\\mathrm{V}$ bemenő jelre az $s_\\mathrm{FM}(t)=5\\cos\\bigl(1000\\pi t+9+5\\sin(3\\pi t+2)\\bigr)\\,\\mathrm{V}$ modulált jelet adja; $t$ ms-ban értendő.",
@@ -1700,7 +1698,7 @@
   "unit": "u05-analog",
   "tipus": "kartya",
   "tema": [
-   "ik-szuperheterodin"
+   "ik-fm-pm"
   ],
   "origin": "f03 MSK-feladat",
   "statement": "",
@@ -1736,7 +1734,7 @@
   "unit": "u05-analog",
   "tipus": "kartya",
   "tema": [
-   "ik-szuperheterodin"
+   "ik-fm-pm"
   ],
   "origin": "kidolgozás 7. MSK",
   "statement": "",
@@ -1881,8 +1879,7 @@
   "tipus": "kartya",
   "tema": [
    "ik-am",
-   "ik-fm-pm",
-   "ik-szuperheterodin"
+   "ik-fm-pm"
   ],
   "origin": "kártya K045",
   "statement": "",

@@ -1,9 +1,10 @@
 // Runtime data access for islands: exercises are fetched per unit and cached.
 import type { RExercise } from './Player'
 
-const BASE = (import.meta as any).env?.BASE_URL?.replace(/\/$/, '') ?? ''
+import { url } from '../lib/base'
+
+export { url }
 const cache = new Map<string, Promise<RExercise[]>>()
-export const url = (p: string) => BASE + p
 
 export function loadUnit(code: string, unit: string): Promise<RExercise[]> {
   const k = code + '/' + unit

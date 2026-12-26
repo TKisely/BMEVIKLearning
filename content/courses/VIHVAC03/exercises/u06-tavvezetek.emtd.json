@@ -3011,5 +3011,323 @@
    "x": "távolság a bemenettől",
    "c": "fénysebesség"
   }
+ },
+ {
+  "id": "emt-gy-futasi-ido",
+  "title": "Terjedési sebesség és futási idő",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-tavvezetek",
+   "emt-taviro-egyenletek"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $l=100$ m hosszú, ideális kábel szigetelése $\\varepsilon_r=2{,}25$, $\\mu_r=1$. $c=3\\cdot10^8$ m/s.",
+  "steps": [
+   {
+    "id": "v",
+    "prompt": "Mekkora a terjedési sebesség a kábelen ($v$)?",
+    "hints": [
+     "$v=1/\\sqrt{L'C'}$, és ez a szigetelőbeli fénysebességgel egyenlő."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 200000000.0,
+     "unit": "m/s"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 133330000.0,
+       "unit": "m/s"
+      },
+      "msg": "A relatív permittivitás gyökével kell osztani."
+     }
+    ],
+    "explain": "**Képlet:** $v=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $\\varepsilon_r\\mapsto2{,}25$\n\n**Számolva:** $v=2\\cdot10^{8}\\ \\mathrm{m/s}$"
+   },
+   {
+    "id": "t",
+    "prompt": "Mennyi idő alatt ér végig egy jel ($t$)?",
+    "hints": [
+     "Út osztva sebességgel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.5,
+     "unit": "µs"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.33333,
+       "unit": "µs"
+      },
+      "msg": "A légvezeték sebességével számoltál."
+     }
+    ],
+    "explain": "**Képlet:** $t=\\dfrac{l}{v}$\n\n**Behelyettesítés:** $l\\mapsto100\\ \\mathrm{m}$, $v\\mapsto2\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=0{,}5\\ \\mathrm{\\mu s}$"
+   },
+   {
+    "id": "leg",
+    "prompt": "Mekkora a terjedési sebesség egy ideális légvezetéken?",
+    "hints": [
+     "Mennyi levegőben $\\varepsilon_r$?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$c$, mert a vezetékek között levegő van",
+       "correct": true
+      },
+      {
+       "text": "Kisebb $c$-nél, mert a fém lassítja a hullámot",
+       "why": "A hullám a szigetelőben halad. Ideális vezető nem lassítja."
+      },
+      {
+       "text": "A vezetékek távolságától függ",
+       "why": "A távolság $L'$-t és $C'$-t ellentétesen változtatja, a szorzatuk nem változik."
+      }
+     ]
+    },
+    "explain": "Levegőben $\\varepsilon_r=\\mu_r=1$, ezért $L'C'=1/c^2$."
+   }
+  ],
+  "jelek": {
+   "v": "terjedési sebesség",
+   "c": "fénysebesség",
+   "\\varepsilon_r": "relatív permittivitás",
+   "t": "futási idő",
+   "l": "kábel hossza"
+  }
+ },
+ {
+  "id": "emt-gy-bekapcsolas",
+  "title": "Bekapcsolási hullám nyitott végű vezetéken",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-reflexio",
+   "emt-tavvezetek"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Ideális, nyitott végű vezetékre $t=0$-kor $U_0=100$ V egyenfeszültségű ideális forrást kapcsolunk. Egy végighaladás ideje $\\tau$. A vezeték **közepén** figyeljük a feszültséget.",
+  "steps": [
+   {
+    "id": "r2",
+    "prompt": "Mekkora a feszültség reflexiós tényezője a nyitott végen?",
+    "hints": [
+     "Mekkora a lezáró impedancia?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$+1$",
+       "correct": true
+      },
+      {
+       "text": "$-1$",
+       "why": "Ez a rövidzár reflexiós tényezője."
+      },
+      {
+       "text": "$0$",
+       "why": "Ez illesztett lezárásnál van."
+      }
+     ]
+    },
+    "explain": "$r_2=\\frac{Z_2-Z_0}{Z_2+Z_0}\\to1$, ha $Z_2\\to\\infty$."
+   },
+   {
+    "id": "r1",
+    "prompt": "És a vezeték elején, az ideális feszültségforrásnál?",
+    "hints": [
+     "Mekkora az ideális feszültségforrás belső ellenállása?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-1$",
+       "correct": true
+      },
+      {
+       "text": "$+1$",
+       "why": "Az szakadásnál lenne. Az ideális feszültségforrás belső ellenállása nulla."
+      },
+      {
+       "text": "$0$",
+       "why": "Ehhez $Z_0$ belső ellenállású generátor kellene."
+      }
+     ]
+    },
+    "explain": "A visszaérkező hullám számára az ideális feszültségforrás rövidzár, mert a belső ellenállása nulla."
+   },
+   {
+    "id": "u2",
+    "prompt": "Mekkora a feszültség a közepén $t=2\\tau$-kor ($u_a$)?",
+    "hints": [
+     "Az első hullám $0{,}5\\tau$-kor, a végről visszavert $1{,}5\\tau$-kor ér középre."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 200.0,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 100.0,
+       "unit": "V"
+      },
+      "msg": "A visszavert hullám $1{,}5\\tau$-kor már odaért."
+     }
+    ],
+    "explain": "**Képlet:** $u_a=U_0+r_2U_0$\n\n**Behelyettesítés:** $U_0\\mapsto100\\ \\mathrm{V}$, $r_2\\mapsto1$\n\n**Számolva:** $u_a=200\\ \\mathrm{V}$"
+   },
+   {
+    "id": "u3",
+    "prompt": "Mekkora a feszültség a közepén $t=3\\tau$-kor ($u_b$)?",
+    "hints": [
+     "A forrásról visszavert hullám $2{,}5\\tau$-kor ér középre."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 100.0,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 300.0,
+       "unit": "V"
+      },
+      "msg": "A forrásnál a hullám előjelet vált."
+     }
+    ],
+    "explain": "**Képlet:** $u_b=u_a+r_1r_2U_0$\n\n**Behelyettesítés:** $u_a\\mapsto200\\ \\mathrm{V}$, $r_1\\mapsto-1$, $r_2\\mapsto1$, $U_0\\mapsto100\\ \\mathrm{V}$\n\n**Számolva:** $u_b=100\\ \\mathrm{V}$"
+   }
+  ],
+  "summary": "Recept: sorold fel, melyik hullám mikor ér az adott pontba, és add össze azokat, amelyek már odaértek.",
+  "jelek": {
+   "u_a": "feszültség 2τ-kor",
+   "u_b": "feszültség 3τ-kor",
+   "U_0": "forrás feszültsége",
+   "r_1": "reflexiós tényező az elején",
+   "r_2": "reflexiós tényező a végén"
+  }
+ },
+ {
+  "id": "emt-gy-veszteseges-vezetek",
+  "title": "Veszteséges vezeték paraméterei a γ és Z₀ értékéből",
+  "unit": "u06-tavvezetek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-terjedesi-egyutthato",
+   "emt-hullamimpedancia"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vezetéken $\\omega=10^6$ rad/s mellett $\\gamma=0{,}02\\,\\mathrm e^{j80^\\circ}$ 1/m és $Z_0=50\\,\\mathrm e^{-j5^\\circ}$ Ω.",
+  "steps": [
+   {
+    "id": "kulcs",
+    "prompt": "Mit ad a $\\gamma Z_0$ szorzat?",
+    "hints": [
+     "Írd egymás mellé a két gyökös képletet, és szorozd össze."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$R'+j\\omega L'$",
+       "correct": true
+      },
+      {
+       "text": "$G'+j\\omega C'$",
+       "why": "Ezt a $\\gamma/Z_0$ hányados adja."
+      },
+      {
+       "text": "$L'/C'$",
+       "why": "Ideális vezetéken ez $Z_0^2$."
+      }
+     ]
+    },
+    "explain": "$\\gamma=\\sqrt{(R'+j\\omega L')(G'+j\\omega C')}$ és $Z_0=\\sqrt{\\frac{R'+j\\omega L'}{G'+j\\omega C'}}$, a szorzatukból a nevező kiesik."
+   },
+   {
+    "id": "abs",
+    "prompt": "Mekkora a szorzat nagysága ($Z_s$)?",
+    "hints": [
+     "Komplex számok szorzásánál a nagyságok szorzódnak."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": "Ω/m"
+    },
+    "explain": "**Képlet:** $Z_s=\\gamma_a Z_a$\n\n**Behelyettesítés:** $\\gamma_a\\mapsto0{,}02\\ \\mathrm{1/m}$, $Z_a\\mapsto50\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_s=1\\ \\mathrm{\\Omega /m}$"
+   },
+   {
+    "id": "fi",
+    "prompt": "Hány fok a szorzat szöge ($\\psi$)?",
+    "hints": [
+     "Szorzásnál a szögek összeadódnak."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 75.0,
+     "unit": "°"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 85.0,
+       "unit": "°"
+      },
+      "msg": "$Z_0$ szöge negatív."
+     }
+    ],
+    "explain": "**Képlet:** $\\psi=\\psi_\\gamma+\\psi_Z$\n\n**Behelyettesítés:** $\\psi_\\gamma\\mapsto80^\\circ$, $\\psi_Z\\mapsto-5^\\circ$\n\n**Számolva:** $\\psi=75\\ \\mathrm{°}$"
+   },
+   {
+    "id": "L",
+    "prompt": "Mekkora a hosszegységre eső induktivitás ($L'$)?",
+    "hints": [
+     "A képzetes rész $\\omega L'$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.96593,
+     "unit": "µH/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.25882,
+       "unit": "µH/m"
+      },
+      "msg": "Ez a valós részből jön, az pedig $R'$."
+     }
+    ],
+    "explain": "**Képlet:** $L'=\\dfrac{Z_s\\sin\\psi}{\\omega}$\n\n**Behelyettesítés:** $Z_s\\mapsto1\\ \\mathrm{\\Omega/m}$, $\\psi\\mapsto75^\\circ$, $\\omega\\mapsto10^{6}\\ \\mathrm{1/s}$\n\n**Számolva:** $L'=0{,}9659\\ \\mathrm{\\mu H/m}$"
+   }
+  ],
+  "jelek": {
+   "Z_s": "soros impedancia nagysága",
+   "\\gamma_a": "terjedési együttható nagysága",
+   "Z_a": "hullámimpedancia nagysága",
+   "\\psi": "a szorzat szöge",
+   "\\psi_\\gamma": "terjedési együttható szöge",
+   "\\psi_Z": "hullámimpedancia szöge",
+   "L'": "hosszegységre eső induktivitás",
+   "\\omega": "körfrekvencia"
+  }
  }
 ]

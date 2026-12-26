@@ -188,7 +188,7 @@ export type GTerm = { kind: 'term'; prompt: string; explain: string; accept: str
 export type GFormula = { kind: 'formula'; prompt: string; explain: string; expr: string; vars: Record<string, [number, number]>; symTex?: Record<string, string>; html: string }
 export type GSelf = { kind: 'self'; prompt: string; explain: string; answer: string }
 export type GStep = GNum | GChoice | GTerm | GFormula | GSelf
-export type GTask = { id: string; title: string; origin: string; group: string; statement: string; practice?: { h: string; t: string; note?: string }[]; tema?: string[]; steps: (GStep & { sid?: string })[] }
+export type GTask = { id: string; tipus: string; title: string; group: string; statement: string; practice?: { h: string; t: string; note?: string }[]; tema?: string[]; steps: (GStep & { sid?: string })[] }
 
 /** split at a character outside braces */
 export function splitTop(t: string, ch: string): string[] {

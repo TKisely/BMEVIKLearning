@@ -1,4 +1,5 @@
 ---
+import { url } from '../../lib/base'
 import Base from '../../layouts/Base.astro'
 import StarBtn from '../../components/StarBtn.astro'
 import site from '../../generated/site.json'
@@ -10,7 +11,7 @@ const { c } = Astro.props as any
 const fs = (formulas as any[]).filter((f) => f.code === c.code)
 ---
 <Base title={`Képletek: ${c.name}`} wide>
-  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a></div>
+  <div class="crumbs"><a href={url('/')}>Kurzusok</a> › <a href={url(`/kurzus/${c.code}/`)}>{c.name}</a></div>
   <h1>Képletgyűjtemény</h1>
   {c.units.map((u: any) => {
     const list = fs.filter((f) => f.unit === u.id)

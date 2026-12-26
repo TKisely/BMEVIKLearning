@@ -8168,5 +8168,467 @@
    "N_k": "karakterek száma",
    "L_r": "karakterek részenként"
   }
+ },
+ {
+  "id": "ik-gy-hatszog-klaszter",
+  "title": "Hatszögrács: klaszterméret és eltolás",
+  "unit": "u10-mobil",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Hatszögrácsban a klaszter mérete $N=i^2+ij+j^2$, ahol $i$ és $j$ nemnegatív egész szám.",
+  "steps": [
+   {
+    "id": "n",
+    "prompt": "Mekkora klasztert ad $i=2$, $j=1$ ($N$)?",
+    "hints": [
+     "Három tag van, a vegyes szorzat se maradjon ki."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.0,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 5.0,
+       "unit": ""
+      },
+      "msg": "Kimaradt a vegyes szorzat."
+     }
+    ],
+    "explain": "**Képlet:** $N=i^2+ij+j^2$\n\n**Behelyettesítés:** $i\\mapsto2$, $j\\mapsto1$\n\n**Számolva:** $N=7$"
+   },
+   {
+    "id": "nem",
+    "prompt": "Melyik klaszterméret nem lehetséges?",
+    "hints": [
+     "Próbáld végig a kis számpárokat."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "5",
+       "correct": true
+      },
+      {
+       "text": "3",
+       "why": "$i=1$, $j=1$ megadja."
+      },
+      {
+       "text": "4",
+       "why": "$i=2$, $j=0$ megadja."
+      },
+      {
+       "text": "9",
+       "why": "$i=3$, $j=0$ megadja."
+      }
+     ]
+    },
+    "explain": "Nincs olyan egész számpár, amelyre 5 jönne ki."
+   },
+   {
+    "id": "tol",
+    "prompt": "Hogyan jutsz el a hét cellás klaszterben a legközelebbi azonos számú cellához?",
+    "hints": [
+     "Az $i$ és a $j$ a lépések száma."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "2 cella egyenesen, 60° fordulás, 1 cella",
+       "correct": true
+      },
+      {
+       "text": "7 cella egyenesen",
+       "why": "A klaszter mérete nem lépésszám."
+      },
+      {
+       "text": "2 cella egyenesen, 90° fordulás, 1 cella",
+       "why": "Hatszögrácsban a szomszédos irányok szöge 60°."
+      }
+     ]
+    },
+    "explain": "Először $i$, aztán fordulás után $j$ lépés."
+   },
+   {
+    "id": "d",
+    "prompt": "Hányszorosa az azonos frekvenciájú cellák távolsága a cella sugarának ($q$)?",
+    "hints": [
+     "$D=R\\sqrt{3N}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.5826,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $q=\\sqrt{3N}$\n\n**Behelyettesítés:** $N\\mapsto7$\n\n**Számolva:** $q=4{,}583$"
+   }
+  ],
+  "jelek": {
+   "N": "klaszter mérete",
+   "i": "lépések az első irányban",
+   "j": "lépések a második irányban",
+   "q": "ismétlési távolság aránya"
+  }
+ },
+ {
+  "id": "ik-gy-duplextavolsag",
+  "title": "Duplextávolság a GSM 1800 sávban",
+  "unit": "u10-mobil",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "A GSM 1800 rendszerben a telefon az 1710 és 1785 MHz közötti sávban ad, a bázisállomás az 1805 és 1880 MHz közöttiben.",
+  "steps": [
+   {
+    "id": "mi",
+    "prompt": "Mit jelent a frekvenciaosztásos duplex?",
+    "hints": [
+     "Két irányról van szó, és frekvenciában válnak szét."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A két irány egyszerre, külön frekvencián megy",
+       "correct": true
+      },
+      {
+       "text": "A két irány felváltva, azonos frekvencián megy",
+       "why": "Ez az időosztásos duplex."
+      },
+      {
+       "text": "Két beszélgetés osztozik egy frekvencián",
+       "why": "Ez a többszörös hozzáférés, nem a duplexitás kérdése."
+      }
+     ]
+    },
+    "explain": "Külön sáv kell felfelé és lefelé."
+   },
+   {
+    "id": "df",
+    "prompt": "Mekkora a duplextávolság ($\\Delta f$)?",
+    "hints": [
+     "Hasonlítsd össze a két sáv alját."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 95.0,
+     "unit": "MHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 20.0,
+       "unit": "MHz"
+      },
+      "msg": "Ez a két sáv közötti hézag. Az összetartozó vivők távolsága kell."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 75.0,
+       "unit": "MHz"
+      },
+      "msg": "Ez az egyik sáv szélessége."
+     }
+    ],
+    "explain": "**Képlet:** $\\Delta f=f_{l}-f_{f}$\n\n**Behelyettesítés:** $f_l\\mapsto1805\\ \\mathrm{MHz}$, $f_f\\mapsto1710\\ \\mathrm{MHz}$\n\n**Számolva:** $\\Delta f=95\\ \\mathrm{MHz}$"
+   },
+   {
+    "id": "dl",
+    "prompt": "A telefon 1720 MHz-en ad. Melyik frekvencián vesz ($f_v$)?",
+    "hints": [
+     "Az összetartozó vivőpár távolsága mindig a duplextávolság."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1815.0,
+     "unit": "MHz"
+    },
+    "explain": "**Képlet:** $f_v=f_a+\\Delta f$\n\n**Behelyettesítés:** $f_a\\mapsto1720\\ \\mathrm{MHz}$, $\\Delta f\\mapsto95\\ \\mathrm{MHz}$\n\n**Számolva:** $f_v=1815\\ \\mathrm{MHz}$"
+   }
+  ],
+  "jelek": {
+   "\\Delta f": "duplextávolság",
+   "f_l": "lefelé irányú sáv alja",
+   "f_f": "felfelé irányú sáv alja",
+   "f_v": "vételi frekvencia",
+   "f_a": "adási frekvencia"
+  }
+ },
+ {
+  "id": "ik-gy-komfortzaj",
+  "title": "Komfortzaj a beszédszünetekben",
+  "unit": "u10-mobil",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "GSM-hívás közben az egyik fél éppen hallgat.",
+  "steps": [
+   {
+    "id": "dtx",
+    "prompt": "Miért kapcsolja ki a telefon az adót a szünetekben?",
+    "hints": [
+     "Mire jó, ha kevesebbet sugárzunk?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kíméli az akkumulátort, és csökkenti a zavarást",
+       "correct": true
+      },
+      {
+       "text": "Hogy más használhassa az időrését",
+       "why": "Az időrés a hívás végéig lefoglalva marad."
+      },
+      {
+       "text": "Mert szünetben megszakad a hívás",
+       "why": "A kapcsolat végig él, csak a folyamatos adás marad el."
+      }
+     ]
+    },
+    "explain": "Kevesebb kisugárzott teljesítmény mellett más cellákat is kevésbé zavar."
+   },
+   {
+    "id": "miert",
+    "prompt": "Miért kell mégis zajt lejátszani a másik oldalon?",
+    "hints": [
+     "Mit gondolnál, ha beszéd közben egyszer csak néma csend lenne?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A teljes csend a hívás megszakadásának tűnne",
+       "correct": true
+      },
+      {
+       "text": "A dekóder zaj nélkül elromlana",
+       "why": "A dekóder csendet is le tudna játszani."
+      },
+      {
+       "text": "A zaj elrejti a bithibákat",
+       "why": "A szünetben nincs is beszédadat, amit el kellene rejteni."
+      }
+     ]
+    },
+    "explain": "A háttérzaj hirtelen eltűnése zavaró, azt hinnénk, hogy megszakadt a vonal."
+   },
+   {
+    "id": "hol",
+    "prompt": "Hol keletkezik a lejátszott zaj?",
+    "hints": [
+     "Mit érdemes átküldeni: a zajt vagy a jellemzőit?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A vevő oldalán, a kapott leírás alapján",
+       "correct": true
+      },
+      {
+       "text": "Az adó oldalán, folyamatosan átküldve",
+       "why": "Akkor semmit nem nyernénk az adó kikapcsolásával."
+      },
+      {
+       "text": "A rádiócsatornában",
+       "why": "A csatorna zaja nem jut el a hangszóróig, a jel digitális."
+      }
+     ]
+    },
+    "explain": "Az adó csak ritkán küld egy rövid leírást (SID keret) a háttérzaj jellemzőiről."
+   }
+  ]
+ },
+ {
+  "id": "ik-gy-barangolo-hivo",
+  "title": "Barangoló hívó: melyik hálózat kezeli a hívást?",
+  "unit": "u10-mobil",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-gsm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy magyar előfizető Olaszországban tartózkodik, és onnan hív egy német előfizetőt, aki otthon van.",
+  "steps": [
+   {
+    "id": "indul",
+    "prompt": "Melyik hálózaton indul el a hívás jelzése?",
+    "hints": [
+     "Melyik ország bázisállomásához kapcsolódik a telefon?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az olasz hálózaton",
+       "correct": true
+      },
+      {
+       "text": "A hívó magyar hálózatán",
+       "why": "A honos hálózat az előfizetés adatait tárolja. A rádiókapcsolat a helyi bázisállomással épül fel."
+      },
+      {
+       "text": "A hívott német hálózatán",
+       "why": "Oda csak később ér el a jelzés."
+      }
+     ]
+    },
+    "explain": "A telefon mindig a helyi bázisállomással beszél."
+   },
+   {
+    "id": "ut",
+    "prompt": "Milyen sorrendben halad a jelzés a kiszolgáló hálózatban?",
+    "hints": [
+     "Indulj a rádiós oldalról."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "BTS, BSC, MSC, GMSC",
+       "correct": true
+      },
+      {
+       "text": "MSC, BSC, BTS, GMSC",
+       "why": "Hívó oldalon a jelzés a telefontól a hálózat belseje felé halad."
+      },
+      {
+       "text": "BTS, MSC, BSC, GMSC",
+       "why": "A bázisállomásokat a BSC fogja össze, ő kapcsolódik a kapcsolóközponthoz."
+      }
+     ]
+    },
+    "explain": "Bázisállomás, bázisállomás-vezérlő, kapcsolóközpont, majd a kilépő átjáró."
+   },
+   {
+    "id": "hlr",
+    "prompt": "Melyik HLR tudja megmondani, hol van most a hívott?",
+    "hints": [
+     "Kinek az előfizetője a hívott?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A német hálózaté",
+       "correct": true
+      },
+      {
+       "text": "Az olasz hálózaté",
+       "why": "Az olasz hálózat a vendég hívóról tud, a hívottról nem."
+      },
+      {
+       "text": "A magyar hálózaté",
+       "why": "Ott a hívó adatai vannak."
+      }
+     ]
+    },
+    "explain": "Minden előfizető adatait a saját honos hálózatának HLR-je tárolja."
+   },
+   {
+    "id": "kelle",
+    "prompt": "Barangol-e a hívott, és számít-e ez a hívó oldalán?",
+    "hints": [
+     "Hol tartózkodik a hívott, és melyik az ő honos hálózata?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem barangol, és a hívó oldali lépések ettől függetlenek",
+       "correct": true
+      },
+      {
+       "text": "Nem barangol, ezért a hívás elkerüli a HLR-t",
+       "why": "A HLR-t akkor is le kell kérdezni, innen derül ki a hívott helye."
+      },
+      {
+       "text": "Barangol, mert külföldről hívják",
+       "why": "A barangolás azt jelenti, hogy az illető maga van idegen hálózatban."
+      }
+     ]
+    },
+    "explain": "A hívó oldali út mindig ugyanaz. A hívott helye csak a HLR válaszát változtatja meg."
+   }
+  ],
+  "summary": "Három kérdést tegyél fel: ki szolgálja ki a hívót, kié a hívott, és hol van most a hívott."
+ },
+ {
+  "id": "ik-gy-cella-terulet",
+  "title": "Cella és klaszter területe",
+  "unit": "u10-mobil",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-cellas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy szolgáltató 240 km²-es területet 80 egyforma cellával fed le, a klaszter mérete $N=7$.",
+  "steps": [
+   {
+    "id": "tc",
+    "prompt": "Mekkora egy cella területe ($T_c$)?",
+    "hints": [
+     "A teljes terület egyenlően oszlik meg."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.0,
+     "unit": "km²"
+    },
+    "explain": "**Képlet:** $T_c=\\dfrac{T}{n}$\n\n**Behelyettesítés:** $T\\mapsto240\\ \\mathrm{km^2}$, $n\\mapsto80$\n\n**Számolva:** $T_c=3\\ \\mathrm{km^2}$"
+   },
+   {
+    "id": "tk",
+    "prompt": "Mekkora egy klaszter területe ($T_k$)?",
+    "hints": [
+     "Hány cella van egy klaszterben?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 21.0,
+     "unit": "km²"
+    },
+    "explain": "**Képlet:** $T_k=NT_c$\n\n**Behelyettesítés:** $N\\mapsto7$, $T_c\\mapsto3\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=21\\ \\mathrm{km^2}$"
+   },
+   {
+    "id": "uj",
+    "prompt": "Mekkora legyen egy cella, ha 120 cellával fednék le ugyanezt ($T_u$)?",
+    "hints": [
+     "Ugyanaz a terület, több cella."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "km²"
+    },
+    "explain": "**Képlet:** $T_u=\\dfrac{T}{n_u}$\n\n**Behelyettesítés:** $T\\mapsto240\\ \\mathrm{km^2}$, $n_u\\mapsto120$\n\n**Számolva:** $T_u=2\\ \\mathrm{km^2}$"
+   }
+  ],
+  "summary": "Kisebb cellákkal ugyanaz a frekvenciakészlet többször használható fel ugyanakkora területen.",
+  "jelek": {
+   "T_c": "egy cella területe",
+   "T": "teljes terület",
+   "n": "cellák száma",
+   "T_k": "klaszter területe",
+   "N": "klaszter mérete",
+   "T_u": "új cella területe",
+   "n_u": "új cellaszám"
+  }
  }
 ]

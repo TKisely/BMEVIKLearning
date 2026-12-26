@@ -1,4 +1,5 @@
 ---
+import { url } from '../../../lib/base'
 import Base from '../../../layouts/Base.astro'
 import StarBtn from '../../../components/StarBtn.astro'
 import { CourseMastery } from '../../../components/Widgets'
@@ -10,7 +11,7 @@ const { c } = Astro.props as any
 const skills = c.units.flatMap((u: any) => u.skills.map((k: any) => k.id))
 ---
 <Base title={c.name}>
-  <div class="crumbs"><a href="/">Kurzusok</a> › {c.semester}. félév</div>
+  <div class="crumbs"><a href={url('/')}>Kurzusok</a> › {c.semester}. félév</div>
   <div class="course-head">
     <CourseMastery client:only="react" skills={skills} />
     <div>
@@ -20,15 +21,15 @@ const skills = c.units.flatMap((u: any) => u.skills.map((k: any) => k.id))
     </div>
   </div>
   <div class="actions">
-    <a class="btn primary" href={`/vizsga/?c=${c.code}`}>Próbavizsga</a>
-    <a class="btn" href={`/kepletek/${c.code}/`}>Képletgyűjtemény</a>
-    <a class="btn" href={`/kereses/?f=c:${c.code}&view=table`}>Az összes anyag táblázatban</a>
+    <a class="btn primary" href={url(`/vizsga/?c=${c.code}`)}>Próbavizsga</a>
+    <a class="btn" href={url(`/kepletek/${c.code}/`)}>Képletgyűjtemény</a>
+    <a class="btn" href={url(`/kereses/?f=c:${c.code}&view=table`)}>Az összes anyag táblázatban</a>
   </div>
   <ol class="unit-list">
     {c.units.map((u: any) => (
       <li class="unit-item">
-        <h3 class="with-star"><a href={`/kurzus/${c.code}/${u.id}/`}>{u.title}</a><StarBtn k={`u:${c.code}/${u.id}`} t={u.title} h={`/kurzus/${c.code}/${u.id}/`} s={c.name} class="sm" /></h3>
-        <a class="btn small" href={`/kurzus/${c.code}/${u.id}/`}>Megnyitás</a>
+        <h3 class="with-star"><a href={url(`/kurzus/${c.code}/${u.id}/`)}>{u.title}</a><StarBtn k={`u:${c.code}/${u.id}`} t={u.title} h={`/kurzus/${c.code}/${u.id}/`} s={c.name} class="sm" /></h3>
+        <a class="btn small" href={url(`/kurzus/${c.code}/${u.id}/`)}>Megnyitás</a>
         <div class="desc">{u.summary} · {u.lessons.length} lecke, {u.exercises.length} feladat, {u.skills.length} témakör</div>
       </li>
     ))}

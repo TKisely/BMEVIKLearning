@@ -575,7 +575,8 @@
   "unit": "u09-musorszoras",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "TK 9.1 · Tankönyv 9. fejezet, 1. feladat · ALL-IN 44., 66–67., 74., 141. oldal (ai2016_01_12_2, ai2014_01_07_5), 5-ösöm 24. oldal",
   "statement": "A CCIR-sávú FM rádióadás vételére alkalmas szuperheterodin vevő középfrekvenciája $f_\\mathrm{KF}=10{,}7\\ \\mathrm{MHz}$.\n\n- a) Felső keveréssel hová kell a helyi oszcillátort hangolni a 97,6 MHz-es adóhoz, és hol lesz a tükörfrekvencia?\n- b) Hová kell hangolni a 107 MHz-es adóhoz, és hol lesz ekkor a tükörfrekvencia?",
@@ -757,7 +758,8 @@
   "unit": "u09-musorszoras",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "TK 9.2 · Tankönyv 9. fejezet, 2. feladat · TMIT P.8.1, 2021. április 19-i gyakorlat, ALL-IN 138. oldal (aiD_9_4)",
   "statement": "Szuperheterodin vevő a 87,5…108 MHz-es CCIR FM sávhoz, a középfrekvencia 10,7 MHz.\n\n- a) Felső keverésnél milyen sávban kell hangolni a helyi oszcillátort?\n- b) Hová kell hangolni a 94,8 MHz-es adóhoz?\n- c) Hol van ekkor a tükörfrekvencia?\n- d) Miért jó a 10,7 MHz-es középfrekvencia?",
@@ -937,7 +939,8 @@
   "unit": "u09-musorszoras",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "TK 9.3 · Tankönyv 9. fejezet, 3. feladat · ALL-IN 142. oldal (aiD_9_15), 5-ösöm 24. oldal",
   "statement": "Szuperheterodin vevő 24…36 MHz közötti adókra, a középfrekvencia 18 MHz.\n\n- a) Mekkora tartományt kell átfognia a helyi oszcillátornak felső, illetve alsó keverésnél? Melyik jobb és miért?\n- b) Alsó keverésnél hová kell hangolni az oszcillátort a 25,5 MHz-es adóhoz?\n- c) Hol van ekkor a tükörfrekvencia, és mi a gond vele?",
@@ -1169,7 +1172,8 @@
   "unit": "u09-musorszoras",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "TK 9.4 · Tankönyv 9. fejezet, 4. feladat · ALL-IN 141. oldal (aiD_9_9, hivatalos)",
   "statement": "A műhold a 10,7…11,7 GHz-es sávban sugároz. Adjon meg olyan (állandó) oszcillátorfrekvenciát, amellyel a sáv a beltéri egység 1…2 GHz-es sávjába áttehető! Hol van a tükörfrekvenciák tartománya?",
@@ -3603,7 +3607,8 @@
   "unit": "u09-musorszoras",
   "tipus": "gyakorlo",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "TK 9.16 · Tankönyv 9. fejezet, 16. feladat · TMIT gyakorlatanyag P.8.2 (Infokom jegyzet, 76. oldal)",
   "statement": "Hol van a Kossuth Rádió tükörfrekvenciája? A középhullámú adó vivője 540 kHz, a szuperheterodin vevő középfrekvenciája 455 kHz. Vizsgáljuk a felső és az alsó keverést is!",
@@ -4451,7 +4456,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "K 073 · vizsga 2022.05.24., 5. a)",
   "statement": "Egy FM-adó vivőfrekvenciája $f_\\mathrm{be}=88{,}3\\,\\mathrm{MHz}$. A szuperheterodin vevő középfrekvenciája $f_\\mathrm{KF}=10{,}7\\,\\mathrm{MHz}$, és felső keverést használ.\n\n**Kérdés:** Mekkora az $f_\\mathrm{LO}$ helyi oszcillátor frekvenciája?",
@@ -4528,7 +4534,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "K 074 · vizsga 2022.05.24., 5. (kiegészítés)",
   "statement": "Egy szuperheterodin vevő az $f_\\mathrm{be}=88{,}3\\,\\mathrm{MHz}$-es adót veszi, a középfrekvencia $f_\\mathrm{KF}=10{,}7\\,\\mathrm{MHz}$, a keverés felső.\n\nElőző részből: a helyi oszcillátor frekvenciája $f_\\mathrm{LO}=99\\,\\mathrm{MHz}$.\n\n**Kérdés:** Mekkora az $f_t$ tükörfrekvencia?",
@@ -5307,7 +5314,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "K 081 · ALL-IN, Tankönyv 9.4. (műholdvevő)",
   "statement": "Egy műholdvevő a $10{,}7\\ldots11{,}7\\,\\mathrm{GHz}$-es sávot egyetlen, állandó frekvenciájú oszcillátorral keveri le az $1\\ldots2\\,\\mathrm{GHz}$-es beltéri sávba. Az oszcillátor a vett sáv alatt van (alsó keverés).\n\n**Kérdés:** Mekkora az $f_\\mathrm{LO}$ oszcillátorfrekvencia, és hol van a tükörfrekvenciák sávja?",
@@ -5412,6 +5420,86 @@
    "f_\\mathrm{KF}": "középfrekvencia",
    "f_\\mathrm{be}": "vett frekvencia",
    "f_{\\mathrm{KF},\\max}": "KF sáv felső széle"
+  }
+ },
+ {
+  "id": "ik-gy-am-csatorna",
+  "title": "Mekkora hangsáv fér egy AM-csatornába?",
+  "unit": "u09-musorszoras",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-am"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy AM-DSB rádiócsatorna szélessége 10 kHz.",
+  "steps": [
+   {
+    "id": "fm",
+    "prompt": "Legfeljebb mekkora lehet a moduláló jel legnagyobb frekvenciája ($f_m$)?",
+    "hints": [
+     "Mindkét oldalsáv olyan széles, mint a moduláló jel sávja."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5.0,
+     "unit": "kHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 10.0,
+       "unit": "kHz"
+      },
+      "msg": "Az AM-DSB két oldalsávot foglal, ezért csak a fele jut a hangra."
+     }
+    ],
+    "explain": "**Képlet:** $f_m=\\dfrac{B}{2}$\n\n**Behelyettesítés:** $B\\mapsto10\\ \\mathrm{kHz}$\n\n**Számolva:** $f_m=5\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "b",
+    "prompt": "Egy 20 kHz-ig terjedő alapsávi jelhez mekkora AM-DSB csatorna kellene ($B_2$)?",
+    "hints": [
+     "Ugyanaz az összefüggés, visszafelé."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 40.0,
+     "unit": "kHz"
+    },
+    "explain": "**Képlet:** $B_2=2f_2$\n\n**Behelyettesítés:** $f_2\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $B_2=40\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "ssb",
+    "prompt": "Melyik megoldás felezné meg a szükséges sávot?",
+    "hints": [
+     "Van-e fölösleges rész a jelben?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csak az egyik oldalsáv átvitele",
+       "correct": true
+      },
+      {
+       "text": "Kisebb modulációs mélység",
+       "why": "Az az oldalsávok nagyságát változtatja, a helyüket nem."
+      },
+      {
+       "text": "A vivő elhagyása",
+       "why": "Attól még mindkét oldalsáv megmarad."
+      }
+     ]
+    },
+    "explain": "A két oldalsáv ugyanazt az információt hordozza, az egyik elhagyható (SSB)."
+   }
+  ],
+  "jelek": {
+   "f_m": "moduláló jel legnagyobb frekvenciája",
+   "B": "csatorna szélessége",
+   "B_2": "szükséges csatorna",
+   "f_2": "alapsávi jel teteje"
   }
  }
 ]

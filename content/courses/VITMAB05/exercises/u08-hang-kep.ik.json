@@ -5893,5 +5893,289 @@
    "n_b": "bitek keretenként",
    "T_k": "keretidő"
   }
+ },
+ {
+  "id": "ik-gy-negyedhullamu-cso",
+  "title": "Egyik végén zárt cső rezonanciája",
+  "unit": "u08-hang-kep",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-hang"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $l=17$ cm hosszú cső egyik vége zárt, a másik nyitott. A hang sebessége $c=340$ m/s.",
+  "steps": [
+   {
+    "id": "lam",
+    "prompt": "Mekkora hullámhosszon rezonál először ($\\lambda$)?",
+    "hints": [
+     "A zárt végen csomópont, a nyitott végen duzzadóhely van. Hány hullámhossznyi ez a távolság?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.68,
+     "unit": "m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.34,
+       "unit": "m"
+      },
+      "msg": "Ez a mindkét végén nyitott csőre igaz."
+     }
+    ],
+    "explain": "**Képlet:** $\\lambda=4l$\n\n**Behelyettesítés:** $l\\mapsto0{,}17\\ \\mathrm{m}$\n\n**Számolva:** $\\lambda=0{,}68\\ \\mathrm{m}$"
+   },
+   {
+    "id": "f",
+    "prompt": "Mekkora ez a frekvencia ($f$)?",
+    "hints": [
+     "Sebesség osztva hullámhosszal."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 500.0,
+     "unit": "Hz"
+    },
+    "explain": "**Képlet:** $f=\\dfrac{c}{\\lambda}$\n\n**Behelyettesítés:** $c\\mapsto340\\ \\mathrm{m/s}$, $\\lambda\\mapsto0{,}68\\ \\mathrm{m}$\n\n**Számolva:** $f=500\\ \\mathrm{Hz}$"
+   },
+   {
+    "id": "rovid",
+    "prompt": "Mi történik, ha feleakkora hosszú a cső?",
+    "hints": [
+     "Egyenes vagy fordított arányosság?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A rezonanciafrekvencia kétszeres lesz",
+       "correct": true
+      },
+      {
+       "text": "A rezonanciafrekvencia feleződik",
+       "why": "Rövidebb csőbe rövidebb hullám fér, annak nagyobb a frekvenciája."
+      },
+      {
+       "text": "A rezonanciafrekvencia nem változik",
+       "why": "$f=c/(4l)$, tehát függ a hossztól."
+      }
+     ]
+    },
+    "explain": "$f=\\frac{c}{4l}$, fordított arányosság. A néhány centis hallójárat ezért néhány kilohertzen erősít."
+   }
+  ],
+  "jelek": {
+   "\\lambda": "hullámhossz",
+   "l": "cső hossza",
+   "f": "rezonanciafrekvencia",
+   "c": "hangsebesség"
+  }
+ },
+ {
+  "id": "ik-gy-izofon-leolvasas",
+  "title": "Hangosság leolvasása izofongörbékről",
+  "unit": "u08-hang-kep",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-hang"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Izofongörbékről leolvasott, kerekített értékek 100 Hz-en:\n\n| görbe | hangnyomásszint |\n|---|---|\n| hallásküszöb (0 phon) | 27 dB |\n| 20 phon | 44 dB |\n| 40 phon | 64 dB |\n| 60 phon | 79 dB |",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Mit jelent, hogy egy 100 Hz-es hang 40 phonos?",
+    "hints": [
+     "Mi a viszonyítási frekvencia?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Olyan hangos, mint egy 40 dB-es, 1 kHz-es hang",
+       "correct": true
+      },
+      {
+       "text": "A hangnyomásszintje 40 dB",
+       "why": "100 Hz-en ehhez 64 dB kell. A phon és a dB csak 1 kHz-en egyezik."
+      },
+      {
+       "text": "Negyvenszer hangosabb a hallásküszöbnél",
+       "why": "A phon logaritmikus szint, nem szorzó."
+      }
+     ]
+    },
+    "explain": "A phon az azonosan hangosnak érzett 1 kHz-es hang szintje."
+   },
+   {
+    "id": "hall",
+    "prompt": "Hallható-e egy 100 Hz-es, 20 dB-es hang?",
+    "hints": [
+     "Hasonlítsd össze a küszöbbel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem, a hallásküszöb alatt van",
+       "correct": true
+      },
+      {
+       "text": "Igen, 20 phonos",
+       "why": "A 20 phonhoz ezen a frekvencián 44 dB kellene."
+      },
+      {
+       "text": "Igen, minden 0 dB fölötti hang hallható",
+       "why": "A küszöb frekvenciafüggő, a 0 dB csak 1 kHz környékén jellemző."
+      }
+     ]
+    },
+    "explain": "100 Hz-en 27 dB kell ahhoz, hogy egyáltalán halljuk."
+   },
+   {
+    "id": "ph",
+    "prompt": "Hány phonos egy 100 Hz-es, 54 dB-es hang, ha a görbék között egyenletesen osztunk ($P$)?",
+    "hints": [
+     "Melyik két görbe közé esik? Hol tart a kettő között?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 30.0,
+     "unit": "phon"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 54.0,
+       "unit": "phon"
+      },
+      "msg": "A dB és a phon csak 1 kHz-en egyezik."
+     }
+    ],
+    "explain": "**Képlet:** $P=P_1+(P_2-P_1)\\cdot\\dfrac{L-L_1}{L_2-L_1}$\n\n**Behelyettesítés:** $P_1\\mapsto20$, $P_2\\mapsto40$, $L\\mapsto54$, $L_1\\mapsto44$, $L_2\\mapsto64$\n\n**Számolva:** $P=30\\ \\mathrm{phon}$"
+   }
+  ],
+  "jelek": {
+   "P": "hangosságszint",
+   "P_1": "alsó görbe hangosságszintje",
+   "P_2": "felső görbe hangosságszintje",
+   "L": "a hang szintje",
+   "L_1": "alsó görbe szintje",
+   "L_2": "felső görbe szintje"
+  }
+ },
+ {
+  "id": "ik-gy-egyszinu-vilagitas",
+  "title": "Azonos világosság egyetlen alapszínnel",
+  "unit": "u08-hang-kep",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-kep"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "A világosság $Y=0{,}3R+0{,}59G+0{,}11B$. A fehér fényhez $R=G=B=1$ kell, az összes intenzitás ekkor 3 egység. Most csak vörös fénnyel akarunk ugyanilyen világosságot.",
+  "steps": [
+   {
+    "id": "y",
+    "prompt": "Mekkora a fehér fény világossága ($Y$)?",
+    "hints": [
+     "A három súly összege."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto1$, $B\\mapsto1$\n\n**Számolva:** $Y=1$"
+   },
+   {
+    "id": "r",
+    "prompt": "Mekkora vörös intenzitás kell ($R_v$)?",
+    "hints": [
+     "$G=B=0$, csak a vörös tag marad."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.3333,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $R_v=\\dfrac{Y}{0{,}3}$\n\n**Behelyettesítés:** $Y\\mapsto1$\n\n**Számolva:** $R_v=3{,}333$"
+   },
+   {
+    "id": "arany",
+    "prompt": "Hányszorosa ez a fehér összes intenzitásának ($k$)?",
+    "hints": [
+     "Oszd el a fehér 3 egységével."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1.1111,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $k=\\dfrac{R_v}{3}$\n\n**Behelyettesítés:** $R_v\\mapsto3{,}333$\n\n**Számolva:** $k=1{,}111$\n\nVörössel tehát nem lehet energiát megtakarítani, több kell belőle."
+   },
+   {
+    "id": "melyik",
+    "prompt": "Melyik alapszínből kell a legkevesebb?",
+    "hints": [
+     "A szükséges intenzitás a súly reciproka."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A zöldből, mert annak a legnagyobb a súlya",
+       "correct": true
+      },
+      {
+       "text": "A kékből, mert annak a legkisebb a súlya",
+       "why": "Kis súlyhoz nagy intenzitás kell: 1/0,11 több mint 9 egység."
+      },
+      {
+       "text": "Mindegyikből ugyanannyi",
+       "why": "A súlyok különböznek, a szem a zöldre a legérzékenyebb."
+      }
+     ]
+    },
+    "explain": "$1/0{,}59\\approx1{,}69$ egység elég."
+   },
+   {
+    "id": "ara",
+    "prompt": "Mi az ára az egyszínű világításnak?",
+    "hints": [
+     "Milyen fényt ver vissza egy kék tárgy, ha csak vörös éri?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A tárgyak színe nem ismerhető fel",
+       "correct": true
+      },
+      {
+       "text": "A tárgyak körvonala eltűnik",
+       "why": "Világosságkülönbség marad, a körvonalak látszanak."
+      },
+      {
+       "text": "Kisebb lesz a világosság",
+       "why": "A világosságot éppen azonosra állítottuk be."
+      }
+     ]
+    },
+    "explain": "Minden tárgy csak ugyanazt az egy színt tudja visszaverni, legfeljebb más erősséggel."
+   }
+  ],
+  "jelek": {
+   "Y": "világosság",
+   "R": "vörös intenzitás",
+   "G": "zöld intenzitás",
+   "B": "kék intenzitás",
+   "R_v": "szükséges vörös intenzitás",
+   "k": "arány a fehérhez képest"
+  }
  }
 ]

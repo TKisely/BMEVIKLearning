@@ -3023,5 +3023,116 @@
    "b": "koszinusz együtthatója",
    "P": "átlagteljesítmény"
   }
+ },
+ {
+  "id": "ik-gy-negyszog-felharmonikus",
+  "title": "Négyszögjel felharmonikusai",
+  "unit": "u01-jelek",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-teljesitmeny",
+   "ik-fm-pm"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy szimmetrikus négyszögjel $+2$ V és $-2$ V között ugrál. A $k$ sorszámú szinuszos összetevő amplitúdója $U_k=\\dfrac{4A}{\\pi k}$, ahol $A=2$ V. A mérőműszer a 0,2 V-nál kisebb összetevőket nem látja.",
+  "steps": [
+   {
+    "id": "melyek",
+    "prompt": "Mely sorszámok fordulnak elő a jelben?",
+    "hints": [
+     "Told el a jelet fél periódussal. Mit kapsz?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Csak a páratlanok",
+       "correct": true
+      },
+      {
+       "text": "Csak a párosak",
+       "why": "Ezek éppen kiesnek, mert a jel két fele egymás ellentettje."
+      },
+      {
+       "text": "Minden egész szám",
+       "why": "A páros összetevőket a jel szimmetriája kiejti."
+      }
+     ]
+    },
+    "explain": "A jel fél periódussal eltolva az ellentettje önmagának, ilyenkor csak páratlan felharmonikus marad."
+   },
+   {
+    "id": "u3",
+    "prompt": "Mekkora a harmadik összetevő amplitúdója ($U_3$)?",
+    "hints": [
+     "Helyettesíts $k=3$-at."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.84883,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $U_3=\\dfrac{4A}{3\\pi}$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_3=0{,}8488\\ \\mathrm{V}$"
+   },
+   {
+    "id": "kmax",
+    "prompt": "Mekkora $k$-nál csökkenne az amplitúdó éppen 0,2 V-ra ($k_h$, tört is lehet)?",
+    "hints": [
+     "Rendezd a képletet $k$-ra, és a küszöböt írd $U_k$ helyére."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 12.732,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $k_h=\\dfrac{4A}{\\pi U_m}$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $U_m\\mapsto0{,}2\\ \\mathrm{V}$\n\n**Számolva:** $k_h=12{,}73$"
+   },
+   {
+    "id": "leg",
+    "prompt": "Melyik a legnagyobb sorszámú összetevő, amelyet a műszer még lát?",
+    "hints": [
+     "A határ alatti legnagyobb páratlan számot keresed."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "11",
+       "correct": true
+      },
+      {
+       "text": "12",
+       "why": "A páros sorszámú összetevő nincs a jelben."
+      },
+      {
+       "text": "13",
+       "why": "Ez már a határ fölött van, az amplitúdója kisebb a küszöbnél."
+      }
+     ]
+    },
+    "explain": "A határ $k_h\\approx12{,}73$, alatta a legnagyobb páratlan szám a 11."
+   },
+   {
+    "id": "szuro",
+    "prompt": "Egy előszűrő minden összetevőt a felére csökkent. Mennyi most a határ ($k_s$)?",
+    "hints": [
+     "Az amplitúdók feleződnek, a küszöb marad."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.3662,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $k_s=\\dfrac{4AH}{\\pi U_m}$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $H\\mapsto0{,}5$, $U_m\\mapsto0{,}2\\ \\mathrm{V}$\n\n**Számolva:** $k_s=6{,}366$\n\nÍgy az 5. összetevő az utolsó, amelyik látszik."
+   }
+  ],
+  "jelek": {
+   "U_3": "harmadik összetevő amplitúdója",
+   "A": "négyszögjel amplitúdója",
+   "k_h": "határsorszám szűrő nélkül",
+   "k_s": "határsorszám szűrővel",
+   "U_m": "legkisebb látható amplitúdó",
+   "H": "szűrő átvitele"
+  }
  }
 ]

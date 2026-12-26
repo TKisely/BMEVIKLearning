@@ -6528,5 +6528,589 @@
    }
   ],
   "summary": "| eljárás | mi szerint oszt | megjegyzés |\n|---|---|---|\n| FDMA | frekvenciasáv | védősáv kell |\n| TDMA | időrés | pontos időzítés (GSM: 8 időrés) |\n| CDMA | szórókód | egyszerre, egy sávban |\n| OFDMA | ortogonális alvivők | $1/T_0$ távolság, FFT, nincs védősáv |\n\n**Csapda:** az OFDM-alvivők spektruma átfed; az ortogonalitás miatt mégis szétválaszthatók."
+ },
+ {
+  "id": "ik-gy-fsk-bitsor",
+  "title": "Bitsor kiolvasása FSK-jelből",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-fm-pm",
+   "ik-pam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy kétállapotú FSK-jelben sorban ezek a szakaszok látszanak: magas frekvencia 2 ms, alacsony 1 ms, magas 1 ms, alacsony 3 ms. A magas frekvencia az 1-es bit.",
+  "steps": [
+   {
+    "id": "ts",
+    "prompt": "Mekkora a szimbólumidő?",
+    "hints": [
+     "Keresd a legrövidebb szakaszt."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "1 ms",
+       "correct": true
+      },
+      {
+       "text": "2 ms",
+       "why": "A rövidebb, 1 ms-os szakasz is legalább egy szimbólum."
+      },
+      {
+       "text": "7 ms",
+       "why": "Ez a teljes megfigyelt idő."
+      }
+     ]
+    },
+    "explain": "A szakaszok hossza a szimbólumidő egész számú többszöröse, a legrövidebb itt egyetlen szimbólum."
+   },
+   {
+    "id": "bit",
+    "prompt": "Mi a bitsor?",
+    "hints": [
+     "Minden szakaszt oszd el a szimbólumidővel."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "1101000",
+       "correct": true
+      },
+      {
+       "text": "1010",
+       "why": "Egy hosszabb szakasz több azonos bitet jelent."
+      },
+      {
+       "text": "0010111",
+       "why": "Felcserélted a két frekvencia jelentését."
+      }
+     ]
+    },
+    "explain": "2 ms két egyes, 1 ms egy nulla, 1 ms egy egyes, 3 ms három nulla."
+   },
+   {
+    "id": "rs",
+    "prompt": "Mekkora a jelzési sebesség ($R_s$)?",
+    "hints": [
+     "Hány szimbólum fér egy másodpercbe?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1000.0,
+     "unit": "Bd"
+    },
+    "explain": "**Képlet:** $R_s=\\dfrac{1}{T_s}$\n\n**Behelyettesítés:** $T_s\\mapsto10^{-3}\\ \\mathrm{s}$\n\n**Számolva:** $R_s=1000\\ \\mathrm{Bd}$\n\nKét frekvenciánál egy szimbólum egy bit, ezért a bitsebesség is ennyi, 1000 bit/s."
+   }
+  ],
+  "jelek": {
+   "R_s": "jelzési sebesség",
+   "T_s": "szimbólumidő"
+  }
+ },
+ {
+  "id": "ik-gy-msk-sebesseg",
+  "title": "MSK bitsebessége a két frekvenciából",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-fm-pm",
+   "ik-pam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy MSK-jel két jelzőfrekvenciája 100 kHz és 130 kHz. Az MSK feltétele $f_D\\,T=\\dfrac14$, ahol $T$ a bitidő.",
+  "steps": [
+   {
+    "id": "fd",
+    "prompt": "Mekkora a frekvencialöket ($f_D$)?",
+    "hints": [
+     "A löket a középfrekvenciától mért eltérés."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 15.0,
+     "unit": "kHz"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 30.0,
+       "unit": "kHz"
+      },
+      "msg": "Ez a két frekvencia távolsága, a löket ennek a fele."
+     }
+    ],
+    "explain": "**Képlet:** $f_D=\\dfrac{f_2-f_1}{2}$\n\n**Behelyettesítés:** $f_2\\mapsto130\\ \\mathrm{kHz}$, $f_1\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $f_D=15\\ \\mathrm{kHz}$"
+   },
+   {
+    "id": "rb",
+    "prompt": "Mekkora a bitsebesség ($R_b$)?",
+    "hints": [
+     "$R_b=1/T$, a $T$-t fejezd ki a feltételből."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 60.0,
+     "unit": "kbit/s"
+    },
+    "explain": "**Képlet:** $R_b=4f_D$\n\n**Behelyettesítés:** $f_D\\mapsto15\\ \\mathrm{kHz}$\n\n**Számolva:** $R_b=60\\ \\mathrm{kbit/s}$"
+   },
+   {
+    "id": "masik",
+    "prompt": "Mi történik a két frekvencia távolságával, ha kétszeres bitsebesség kell?",
+    "hints": [
+     "Fejezd ki $R_b$-t a két frekvencia különbségével."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Kétszeresére nő",
+       "correct": true
+      },
+      {
+       "text": "A felére csökken",
+       "why": "$R_b=2(f_2-f_1)$, egyenes arányosság."
+      },
+      {
+       "text": "Nem változik",
+       "why": "A feltétel összeköti a bitidőt és a löketet. Rövidebb bitidőhöz nagyobb löket kell."
+      }
+     ]
+    },
+    "explain": "$R_b=2(f_2-f_1)$."
+   }
+  ],
+  "jelek": {
+   "f_D": "frekvencialöket",
+   "f_1": "kisebb jelzőfrekvencia",
+   "f_2": "nagyobb jelzőfrekvencia",
+   "R_b": "bitsebesség"
+  }
+ },
+ {
+  "id": "ik-gy-netto-brutto",
+  "title": "Nettó és bruttó bitsebesség",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-dvb",
+   "ik-blokkkod"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy rendszerben a hasznos (nettó) bitsebesség 12 Mbit/s. A hibavédő kód aránya $r=3/4$.",
+  "steps": [
+   {
+    "id": "irany",
+    "prompt": "Melyik a nagyobb, és miért?",
+    "hints": [
+     "Mit tesz a hibavédő kód a bitekhez?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A bruttó, mert a kódolás biteket tesz hozzá",
+       "correct": true
+      },
+      {
+       "text": "A nettó, mert abban a hasznos bitek vannak",
+       "why": "A hasznos bitek a bruttóban is benne vannak, a védőbitekkel együtt."
+      },
+      {
+       "text": "Egyformák, a kód csak átrendezi a biteket",
+       "why": "A hibavédelemhez többletbitek kellenek."
+      }
+     ]
+    },
+    "explain": "$k$ hasznos bitből $n>k$ továbbított bit lesz."
+   },
+   {
+    "id": "br",
+    "prompt": "Mekkora a bruttó bitsebesség ($R_b$)?",
+    "hints": [
+     "A nettó a bruttó háromnegyede."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 16.0,
+     "unit": "Mbit/s"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 9.0,
+       "unit": "Mbit/s"
+      },
+      "msg": "Szorzás helyett osztani kell, a bruttónak nagyobbnak kell lennie."
+     }
+    ],
+    "explain": "**Képlet:** $R_b=\\dfrac{R_n}{r}$\n\n**Behelyettesítés:** $R_n\\mapsto12\\ \\mathrm{Mbit/s}$, $r\\mapsto0{,}75$\n\n**Számolva:** $R_b=16\\ \\mathrm{Mbit/s}$"
+   },
+   {
+    "id": "ket",
+    "prompt": "Egy második, 0,8 arányú kód is kerül rá. Mekkora most a bruttó ($R_c$)?",
+    "hints": [
+     "Az első kód kimenete a második bemenete."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 20.0,
+     "unit": "Mbit/s"
+    },
+    "explain": "**Képlet:** $R_c=\\dfrac{R_b}{r_2}$\n\n**Behelyettesítés:** $R_b\\mapsto16\\ \\mathrm{Mbit/s}$, $r_2\\mapsto0{,}8$\n\n**Számolva:** $R_c=20\\ \\mathrm{Mbit/s}$"
+   }
+  ],
+  "jelek": {
+   "R_b": "bruttó bitsebesség",
+   "R_n": "nettó bitsebesség",
+   "r": "első kódarány",
+   "r_2": "második kódarány",
+   "R_c": "bruttó bitsebesség két kóddal"
+  }
+ },
+ {
+  "id": "ik-gy-nem-negyzetes-qam",
+  "title": "8-QAM és 32-QAM konstellációja",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-qam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "A QAM-pontok koordinátái páratlan számok: $\\pm1$, $\\pm3$, $\\pm5$.",
+  "steps": [
+   {
+    "id": "nyolc",
+    "prompt": "Milyen téglalap alakú elrendezés ad 8 pontot?",
+    "hints": [
+     "Melyik két szám szorzata 8?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "4 × 2",
+       "correct": true
+      },
+      {
+       "text": "3 × 3",
+       "why": "Ez 9 pont, és páratlan oldalhosszal nem lenne szimmetrikus a páratlan szintekre."
+      },
+      {
+       "text": "8 × 8",
+       "why": "Ez a 64-QAM."
+      }
+     ]
+    },
+    "explain": "Az egyik tengelyen $\\pm1$, $\\pm3$, a másikon csak $\\pm1$."
+   },
+   {
+    "id": "e",
+    "prompt": "Mekkora ennek az átlagos energiája ($E$)?",
+    "hints": [
+     "A két tengely átlagos négyzetét külön számold, aztán add össze."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $E=\\dfrac{1^2+3^2}{2}+1^2$\n\n**Számolva:** $E=6$"
+   },
+   {
+    "id": "harminc",
+    "prompt": "Hogyan lesz a 6 × 6-os rácsból 32-QAM?",
+    "hints": [
+     "Hány ponttal több a 36 a 32-nél? Mely pontok a legdrágábbak?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A négy sarokpontot elhagyjuk",
+       "correct": true
+      },
+      {
+       "text": "A négy középső pontot elhagyjuk",
+       "why": "Azok a legkisebb energiájúak, éppen őket érdemes megtartani."
+      },
+      {
+       "text": "Egy teljes oszlopot elhagyunk",
+       "why": "Így 30 pont maradna, ráadásul nem lenne szimmetrikus."
+      }
+     ]
+    },
+    "explain": "36 − 4 = 32, és a sarkoknak a legnagyobb az energiájuk."
+   },
+   {
+    "id": "kuszob",
+    "prompt": "Hol vannak a döntési küszöbök a 32-QAM egyik tengelyén?",
+    "hints": [
+     "Hat szint között hány határ kell?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$0$, $\\pm2$, $\\pm4$",
+       "correct": true
+      },
+      {
+       "text": "$\\pm1$, $\\pm3$, $\\pm5$",
+       "why": "Ezek maguk a szintek."
+      },
+      {
+       "text": "$0$, $\\pm2$",
+       "why": "Hat szint között öt küszöb kell, a $\\pm3$ és a $\\pm5$ közötti hiányzik."
+      }
+     ]
+    },
+    "explain": "Mindig félúton a szomszédos szintek között."
+   }
+  ],
+  "jelek": {
+   "E": "átlagos energia"
+  }
+ },
+ {
+  "id": "ik-gy-psk-amplitudohiba",
+  "title": "Miért tűri jól a PSK az amplitúdóhibát?",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-psk",
+   "ik-qam"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy vevőben az erősítés pontatlan, ezért minden konstellációs pont az origótól mérve távolabb vagy közelebb kerül. Zaj egyelőre nincs.",
+  "steps": [
+   {
+    "id": "tart",
+    "prompt": "Milyen alakúak a PSK döntési tartományai?",
+    "hints": [
+     "Mi különbözteti meg egymástól a PSK pontjait?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az origóból induló körcikkek",
+       "correct": true
+      },
+      {
+       "text": "Négyzetek a pontok körül",
+       "why": "Ilyenek a QAM belső pontjainak tartományai."
+      },
+      {
+       "text": "Koncentrikus gyűrűk",
+       "why": "Azokkal az amplitúdó alapján döntenénk, a PSK pontjai viszont mind egy körön vannak."
+      }
+     ]
+    },
+    "explain": "A legközelebbi pontot a szög dönti el, a határok az origóból induló félegyenesek."
+   },
+   {
+    "id": "psk",
+    "prompt": "Mekkora amplitúdóhiba okoz hibás döntést PSK-nál, zaj nélkül?",
+    "hints": [
+     "Változik-e a pont szöge?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Semekkora",
+       "correct": true
+      },
+      {
+       "text": "Már 10%-os hiba is",
+       "why": "A sugárirányú mozgás a szöget nem változtatja meg."
+      },
+      {
+       "text": "A kétszeres erősítés",
+       "why": "Kétszer olyan messze is ugyanaz a szöge."
+      }
+     ]
+    },
+    "explain": "Az erősítés csak sugárirányban mozgat."
+   },
+   {
+    "id": "qam",
+    "prompt": "És 16-QAM-nél?",
+    "hints": [
+     "Hol vannak a QAM küszöbei?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Elég nagy hiba átviszi a pontot egy szomszédos tartományba",
+       "correct": true
+      },
+      {
+       "text": "Ott sem okoz hibát semmilyen erősítés",
+       "why": "A QAM-nél a küszöbök rögzített szinteken vannak, a pontok átléphetik őket."
+      },
+      {
+       "text": "Csak a legbelső négy pont téveszthető",
+       "why": "A külső pontok többet mozdulnak, ők is átléphetnek küszöböt."
+      }
+     ]
+    },
+    "explain": "A QAM az amplitúdóban is hordoz információt, ezért pontos erősítésszabályozás kell."
+   },
+   {
+    "id": "gyak",
+    "prompt": "Mi korlátozza a gyakorlatban mégis a PSK-t kis jelszintnél?",
+    "hints": [
+     "Mi történik az origóhoz közeli pontokkal, ha véletlenszerűen elmozdulnak?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A zaj",
+       "correct": true
+      },
+      {
+       "text": "A vevő túlvezérlése",
+       "why": "Ez túl nagy jelnél fordul elő."
+      },
+      {
+       "text": "A döntési körcikkek szűkülése",
+       "why": "A körcikkek szöge nem függ a jelszinttől."
+      }
+     ]
+    },
+    "explain": "Kis amplitúdónál a pont közel van az origóhoz, ott már kis zaj is másik körcikkbe viheti."
+   }
+  ]
+ },
+ {
+  "id": "ik-gy-psk-oszcilloszkop",
+  "title": "PSK-jel az oszcilloszkópon",
+  "unit": "u07-digmod",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-psk",
+   "ik-teljesitmeny"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy jel amplitúdója végig 4 V, a frekvenciája állandó, de a fázisa időnként ugrik. A legkisebb ugrás 45°, két ugrás között legalább 0,5 ms telik el. A terhelés 1 Ω.",
+  "steps": [
+   {
+    "id": "mod",
+    "prompt": "Melyik moduláció ez?",
+    "hints": [
+     "Amplitúdó, frekvencia, fázis: melyik változik?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "PSK",
+       "correct": true
+      },
+      {
+       "text": "FSK",
+       "why": "Ott a frekvencia változna, itt állandó."
+      },
+      {
+       "text": "ASK",
+       "why": "Ott az amplitúdó változna, itt végig 4 V."
+      }
+     ]
+    },
+    "explain": "Csak a fázis változik."
+   },
+   {
+    "id": "M",
+    "prompt": "Hány állapotú a jel, ha minden fázis egyenletesen oszlik el ($M$)?",
+    "hints": [
+     "A legkisebb ugrás a szomszédos állapotok szöge."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.0,
+     "unit": ""
+    },
+    "explain": "**Képlet:** $M=\\dfrac{360^\\circ}{\\varphi}$\n\n**Behelyettesítés:** $\\varphi\\mapsto45^\\circ$\n\n**Számolva:** $M=8$"
+   },
+   {
+    "id": "rs",
+    "prompt": "Mekkora a jelzési sebesség, ha a legrövidebb ugrásköz egy szimbólum ($R_s$)?",
+    "hints": [
+     "A szimbólumidő reciproka."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2000.0,
+     "unit": "Bd"
+    },
+    "explain": "**Képlet:** $R_s=\\dfrac{1}{T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\cdot10^{-3}\\ \\mathrm{s}$\n\n**Számolva:** $R_s=2000\\ \\mathrm{Bd}$"
+   },
+   {
+    "id": "biztos",
+    "prompt": "Kizárható-e a képből, hogy a valódi jelzési sebesség ennek kétszerese?",
+    "hints": [
+     "Mi látszik, ha kétszer jön ugyanaz a szimbólum?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem, azonos szimbólumok között nincs ugrás",
+       "correct": true
+      },
+      {
+       "text": "Igen, akkor gyakrabban látnánk ugrást",
+       "why": "Csak akkor, ha a rövidebb szimbólumok is mind különböznének."
+      },
+      {
+       "text": "Igen, a frekvencia miatt",
+       "why": "A vivőfrekvencia és a jelzési sebesség független adat."
+      }
+     ]
+    },
+    "explain": "Lehet, hogy a megfigyelt szakaszon mindig két azonos szimbólum jött egymás után."
+   },
+   {
+    "id": "p",
+    "prompt": "Mekkora az átlagteljesítmény ($P$)?",
+    "hints": [
+     "Szinuszos jelnél a négyzet átlaga a csúcsérték négyzetének fele."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 8.0,
+     "unit": "W"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 16.0,
+       "unit": "W"
+      },
+      "msg": "Ez a pillanatnyi teljesítmény legnagyobb értéke."
+     }
+    ],
+    "explain": "**Képlet:** $P=\\dfrac{A^2}{2R}$\n\n**Behelyettesítés:** $A\\mapsto4\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=8\\ \\mathrm{W}$"
+   }
+  ],
+  "jelek": {
+   "M": "állapotok száma",
+   "\\varphi": "legkisebb fázisugrás",
+   "R_s": "jelzési sebesség",
+   "T": "szimbólumidő",
+   "P": "átlagteljesítmény",
+   "A": "amplitúdó",
+   "R": "terhelő ellenállás"
+  }
  }
 ]

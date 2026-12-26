@@ -7,6 +7,7 @@ import '../lib/katexmacros'
 import { K, buzz, shuffled, useRound, Banner, fmtSI, type Res, type Verdict } from './labkit'
 import { calcEval, calcStr, CPF, unitOf, numberOk, checkFormula, checkSubst, fillTex, valRhs, inForm, OP_TILES, type GTask, type GStep, type GNum } from '../lib/guided'
 import { naturalOrder, formulaEquivalent, exprToTex } from '../lib/answer'
+import { PracticeBtn } from './PracticeBtn'
 import { FormulaInput, TermInput, Practice, XBox, BOX_NOTE } from './inputs'
 import { url } from './data'
 import { wordTex } from '../lib/symnames'
@@ -397,17 +398,19 @@ function Run({ t, onDone, only }: { t: GTask; onDone: (r: Res[]) => void; only?:
     <div className="lab-run">
       <div className="lab-dots">{stages.map((_, k) => <span key={k} className={k < r.res.length ? (r.res[k].ok ? 'ok' : 'bad') : k === r.i ? 'cur' : ''} />)}</div>
       <div className="full-task">
-        <div className="full-head"><span className="with-star"><b>{t.title}</b><Star className="sm" k={'f:' + t.id} t={t.title} h={'/jatszoter/#teljes-ik:' + t.id} s={t.origin.split(' · ')[0]} /></span><span className="muted small">{st.step + 1}/{t.steps.length}. kérdés{PART[st.part] ? ' · ' + PART[st.part] : ''}</span></div>
+        <div className="full-head"><span className="with-star"><b>{t.title}</b><Star className="sm" k={'f:' + t.id} t={t.title} h={'/jatszoter/#teljes-ik:' + t.id} s={t.group} /></span><span className="muted small">{st.step + 1}/{t.steps.length}. kérdés{PART[st.part] ? ' · ' + PART[st.part] : ''}</span></div>
         <details key={t.id} open={r.i === 0}>
-          <summary className="muted small">{t.origin || 'Feladat'} · szöveg</summary>
+          <summary className="muted small">A feladat szövege</summary>
           <div className="prose" dangerouslySetInnerHTML={{ __html: t.statement }} />
           <Practice items={t.practice} />
         </details>
+        <PracticeBtn id={t.id} tipus={t.tipus} />
         {found.length > 0 && <div className="full-data">{found.map((s, k) => <span key={k} className="full-chip got">{s.lhs && <K t={s.lhs} />}{s.lhs ? ' = ' : ''}{showVal(s.value, s.unit)}</span>)}</div>}
       </div>
       <div className="lab-q" key={r.i}>
         <Star className="sm step-star" k={'q:' + t.id + '/' + sidOf(t, st.step)} t={`${st.step + 1}. kérdés: ${t.title}`} h={'/jatszoter/#teljes-ik:' + t.id} />
         <div className={'prose lab-qtext' + (firstOfStep ? '' : ' again')} dangerouslySetInnerHTML={{ __html: step.prompt }} />
+        <PracticeBtn id={t.id} tipus={t.tipus} step={sidOf(t, st.step)} className="sm" />
         {st.part === 'formula' ? <FormulaStage s={step as GNum} verdict={r.verdict} answer={r.answer} onForm={(k) => setForms((f) => ({ ...f, [st.step]: k }))} />
           : st.part === 'subst' ? <SubstStage s={g!} verdict={r.verdict} answer={r.answer} />
           : st.part === 'calc' ? <CalcStage s={g!} verdict={r.verdict} answer={r.answer} />
@@ -491,7 +494,7 @@ export default function Guided({ code = 'VITMAB05', onFinish }: { code?: string;
     if (done) return (
       <div className="lab-done">
         <p className="lab-score">{t.title}: {done.filter((x) => x.ok).length}/{done.length} lépés elsőre jó</p>
-        <div className="row center"><Star k={'f:' + t.id} t={t.title} h={'/jatszoter/#teljes-ik:' + t.id} s={t.origin.split(' · ')[0]} label={stars.has('f:' + t.id) ? 'Csillagos' : 'Csillagozom'} /></div>
+        <div className="row center"><Star k={'f:' + t.id} t={t.title} h={'/jatszoter/#teljes-ik:' + t.id} s={t.group} label={stars.has('f:' + t.id) ? 'Csillagos' : 'Csillagozom'} /></div>
         <div className="row center">
           <button className="btn" onClick={() => open(null)}>Feladatlista</button>
           {wrong.length > 0 && <button className="btn primary" onClick={() => { setDone(null); setRedo(wrong); setRun((x) => x + 1); window.scrollTo({ top: 0 }) }}>↻ Próbáld újra a hibásakat ({wrong.length})</button>}
@@ -518,7 +521,7 @@ export default function Guided({ code = 'VITMAB05', onFinish }: { code?: string;
           <span className="g-title">{lead}<span dangerouslySetInnerHTML={{ __html: texTitle(x.title) }} /></span>
           <span className="muted small">{x.steps.length} kérdés{built ? ` · ${built} képletkirakós` : ''}{qn ? ` · ${qn} csillagos kérdés` : ''}</span>
         </button>
-        <Star k={'f:' + x.id} t={x.title} h={'/jatszoter/#teljes-ik:' + x.id} s={x.origin.split(' · ')[0]} />
+        <Star k={'f:' + x.id} t={x.title} h={'/jatszoter/#teljes-ik:' + x.id} s={x.group} />
       </div>
     )
   }

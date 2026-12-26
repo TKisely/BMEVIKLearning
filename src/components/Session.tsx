@@ -1,15 +1,17 @@
 // Practice sessions (Khan style): skill practice, unit test, daily review, custom lists, single exercise.
 import { useEffect, useMemo, useState } from 'react'
 import { Star } from './Star'
+import { framed, closePractice } from './PracticeBtn'
+import type { PracticeOf } from '../lib/practice'
 import { Player, type RExercise, type Result } from './Player'
 import { loadUnit, loadExercises, shuffle, params, getFast, setFast, url } from './data'
 import { recordAttempt, applyPractice, applyMixed, lastAttempts, reviewSkills, LEVELS, LEVEL_CLASS, getSkills } from '../lib/progress'
 
 interface Site {
-  labels: Record<string, { name: string; course: string; unit?: string }>
+  labels: Record<string, { name: string; course: string; unit?: string; units?: string[] }>
 }
 
-type Kind = 'skill' | 'unit' | 'review' | 'list' | 'single'
+type Kind = 'skill' | 'unit' | 'review' | 'list' | 'single' | 'practice'
 interface Plan {
   kind: Kind
   title: string
@@ -17,9 +19,12 @@ interface Plan {
   items: RExercise[]
   /** which skill each item tests */
   skillOf: string[]
+  lessons?: { id: string; t: string }[]
 }
 
 const PRACTICE_N = 5
+/** every exercise with this topic, also those of other units */
+const loadSkill = async (id: string, lab: Site['labels'][string]) => (await Promise.all((lab.units ?? [lab.unit!]).map((u) => loadUnit(lab.course, u)))).flat().filter((e) => e.tema.includes(id))
 
 async function makePlan(site: Site): Promise<Plan | { error: string }> {
   const p = params()
@@ -28,6 +33,23 @@ async function makePlan(site: Site): Promise<Plan | { error: string }> {
     const [ex] = await loadExercises([p.get('id')!])
     if (!ex) return { error: 'Nincs ilyen feladat.' }
     return { kind: 'single', title: ex.title, back: `/kurzus/${ex.code}/${ex.unit}/`, items: [ex], skillOf: [ex.tema[0]] }
+  }
+  if (p.get('for')) {
+    // practice for an exam task (or one of its questions): easy ones first, next round brings the ones not solved yet
+    const id = p.get('for')!, step = p.get('step')
+    const [ex] = await loadExercises([id])
+    if (!ex) return { error: 'Nincs ilyen feladat.' }
+    const all: Record<string, Omit<PracticeOf, 'lessons'> & { lessons: { id: string; t: string }[] }> = await fetch(url(`/data/practice/${ex.code}.json`)).then((r) => r.json())
+    const pr = all[id]
+    if (!pr) return { error: 'Ehhez nincs még gyakorló feladat.' }
+    const ids = (step && pr.steps[step]) || pr.all
+    const last = await lastAttempts(ids)
+    const open = ids.filter((x) => !last[x]?.correct)
+    const solved = ids.filter((x) => last[x]?.correct).sort((a, b) => last[a].at - last[b].at)
+    const pick = new Set([...open, ...solved].slice(0, step ? 3 : PRACTICE_N))
+    const items = await loadExercises(ids.filter((x) => pick.has(x)))
+    const n = step ? ex.steps.findIndex((s) => s.id === step) + 1 : 0
+    return { kind: 'practice', title: `Gyakorlás: ${ex.title}${n ? `, ${n}. kérdés` : ''}`, back: `/feladat/?id=${id}`, items, skillOf: items.map((e) => e.tema[0]), lessons: pr.lessons }
   }
   if (p.get('ids')) {
     const ids = p.get('ids')!.split(',')
@@ -38,7 +60,7 @@ async function makePlan(site: Site): Promise<Plan | { error: string }> {
     const skill = p.get('skill')!
     const lab = labelNames[skill]
     if (!lab?.unit) return { error: 'Ismeretlen témakör.' }
-    const all = (await loadUnit(lab.course, lab.unit)).filter((e) => e.tema.includes(skill))
+    const all = await loadSkill(skill, lab)
     const filt = p.get('tipus') ? all.filter((e) => e.tipus === p.get('tipus')) : all
     const last = await lastAttempts(filt.map((e) => e.id))
     // unseen first, then the ones missed last time, then the rest; short exercises are mixed in
@@ -68,7 +90,7 @@ async function makePlan(site: Site): Promise<Plan | { error: string }> {
     for (const s of due) {
       const lab = labelNames[s.id]
       if (!lab?.unit) continue
-      const pool = (await loadUnit(lab.course, lab.unit)).filter((e) => e.tema.includes(s.id))
+      const pool = await loadSkill(s.id, lab)
       const last = await lastAttempts(pool.map((e) => e.id))
       const pick = shuffle(pool).sort((a, b) => (last[a.id]?.at ?? 0) - (last[b.id]?.at ?? 0))[0]
       if (pick) { items.push(pick); skillOf.push(s.id) }
@@ -89,6 +111,12 @@ export default function Session({ site }: { site: Site }) {
   const names = useMemo(() => Object.fromEntries(Object.entries(site.labels).map(([k, v]) => [k, v.name])), [site])
 
   useEffect(() => { setFastS(getFast()); makePlan(site).then(setPlan) }, [])
+
+  useEffect(() => {
+    if (!framed()) return
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') closePractice() }
+    window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key)
+  }, [])
 
   if (!plan) return <div className="loading">Betöltés…</div>
   if ('error' in plan) return <div className="empty">{plan.error} <a href={url('/')}>Kurzusok</a></div>
@@ -146,8 +174,9 @@ export default function Session({ site }: { site: Site }) {
         <div className="actions">
           {ok < results.length && <button className="btn primary" onClick={() => replay(true)}>↻ Próbáld újra a hibásakat ({results.length - ok})</button>}
           <button className="btn" onClick={() => replay(false)}>↺ Újrakezdés</button>
-          {plan.kind === 'skill' && <button className={'btn' + (ok === results.length ? ' primary' : '')} onClick={() => location.reload()}>Új kör</button>}
-          {plan.back && <a className="btn" href={url(plan.back)}>Vissza az egységhez</a>}
+          {(plan.kind === 'skill' || plan.kind === 'practice') && <button className={'btn' + (ok === results.length ? ' primary' : '')} onClick={() => location.reload()}>Új kör</button>}
+          {plan.kind === 'practice' && framed() ? <button className="btn" onClick={closePractice}>Vissza a vizsgafeladathoz</button>
+            : plan.back && <a className="btn" href={url(plan.back)}>{plan.kind === 'practice' ? 'Vissza a vizsgafeladathoz' : 'Vissza az egységhez'}</a>}
           <a className="btn ghost" href={url('/ismetles/')}>Napi ismétlés</a>
         </div>
       </div>
@@ -169,6 +198,7 @@ export default function Session({ site }: { site: Site }) {
           <input type="checkbox" checked={fast} onChange={(e) => { setFast(e.target.checked); setFastS(e.target.checked) }} /> Gyors mód
         </label>
       </div>
+      {i === 0 && !!plan.lessons?.length && <p className="practice-lessons">Ha előbb átnéznéd az elméletet: {plan.lessons.map((l, k) => <span key={l.id}>{k > 0 && ', '}<a href={url(`/lecke/${l.id}/`)}>{l.t}</a></span>)}</p>}
       <Player key={ex.id + i + (fast ? 'f' : '') + again} ex={ex} labelNames={names} onDone={done} autoFast={fast} />
       <p className="kbd-help">Billentyűk: <kbd>1</kbd>–<kbd>4</kbd> választás · <kbd>Enter</kbd> ellenőrzés és tovább · <kbd>H</kbd> tipp · <kbd>M</kbd> megoldás · rossz válasz után csak írd át és <kbd>Enter</kbd></p>
     </div>

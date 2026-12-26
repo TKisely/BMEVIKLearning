@@ -1,4 +1,5 @@
 // Static pages: no React, one delegated listener for every [data-star] button, plus the nav counter.
+import { stripBase } from './base'
 import { loadStars, starsNow, subscribeStars, toggleStar } from './progress'
 
 export function bindStaticStars() {
@@ -22,6 +23,6 @@ export function bindStaticStars() {
     if (!b) return
     e.preventDefault()
     e.stopPropagation()
-    toggleStar({ key: b.dataset.star!, t: b.dataset.t ?? '', h: b.dataset.h ?? location.pathname, s: b.dataset.s || undefined })
+    toggleStar({ key: b.dataset.star!, t: b.dataset.t ?? '', h: b.dataset.h ?? stripBase(location.pathname), s: b.dataset.s || undefined })
   })
 }

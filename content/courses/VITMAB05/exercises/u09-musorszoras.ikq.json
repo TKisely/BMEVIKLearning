@@ -5,6 +5,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia",
    "ik-fm-sztereo"
   ],
   "origin": "2013.12.16. elővizsga, 5. feladat (app); kártya K073, kártya K073, kártya K074, 2009.12.15. elővizsga, 5. feladat (app)",
@@ -133,7 +135,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "2009.12.15. elővizsga, 5. feladat (app)",
   "statement": "Szuperheterodin vevő a $4\\ldots32\\,\\mathrm{MHz}$ sávra, a középfrekvencia $3{,}5\\,\\mathrm{MHz}$.",
@@ -238,6 +241,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia",
    "ik-fm-sztereo"
   ],
   "origin": "2026.06.02. elővizsga, 1. feladat; szó szerint a 2026.12.14-i elővizsgán is, 2026.06.02. elővizsga, 1. feladat b), 2026.06.02. elővizsga, 1. feladat c), 2026.06.02. elővizsga, 1. feladat d)",
@@ -822,7 +827,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "kártya K073",
   "statement": "",
@@ -858,7 +864,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "kártya K074",
   "statement": "",
@@ -1146,6 +1153,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia",
    "ik-fm-sztereo"
   ],
   "origin": "kártya K081",
@@ -1182,7 +1191,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "Kidolgozás 8.",
   "statement": "",
@@ -1218,7 +1228,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "kártya K074",
   "statement": "",
@@ -1254,7 +1265,8 @@
   "unit": "u09-musorszoras",
   "tipus": "kartya",
   "tema": [
-   "ik-fm-sztereo"
+   "ik-szuperheterodin",
+   "ik-tukorfrekvencia"
   ],
   "origin": "pótlás: 2024–26 vizsgák (a1, a2, a6: keverésirány a tükör helyéből), 5/8 sor",
   "statement": "Szuperheterodin vevő: adott az RF-szűrő típusa (pl. aluláteresztő), vagy az, hogy a vételi sáv fölött vagy alatt szól-e erős adó. A tükörfrekvencia $f_t=f_\\mathrm{be}\\pm2f_\\mathrm{KF}$",

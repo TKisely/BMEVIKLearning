@@ -1,4 +1,5 @@
 ---
+import { url } from '../../../lib/base'
 import Base from '../../../layouts/Base.astro'
 import StarBtn from '../../../components/StarBtn.astro'
 import { SkillBoard } from '../../../components/Session'
@@ -15,10 +16,10 @@ const groups = Object.keys(TIP).map((k) => [k, exs.filter((e) => e.tipus === k)]
 const ids = exs.map((e) => e.id)
 ---
 <Base title={u.title} wide>
-  <div class="crumbs"><a href="/">Kurzusok</a> › <a href={`/kurzus/${c.code}/`}>{c.name}</a></div>
+  <div class="crumbs"><a href={url('/')}>Kurzusok</a> › <a href={url(`/kurzus/${c.code}/`)}>{c.name}</a></div>
   <div class="side-layout">
     <nav class="side-nav">
-      {c.units.map((x: any) => <a class={x.id === u.id ? 'on' : ''} href={`/kurzus/${c.code}/${x.id}/`}>{x.title}</a>)}
+      {c.units.map((x: any) => <a class={x.id === u.id ? 'on' : ''} href={url(`/kurzus/${c.code}/${x.id}/`)}>{x.title}</a>)}
     </nav>
     <div>
       <div class="title-row"><h1>{u.title}</h1><StarBtn k={`u:${c.code}/${u.id}`} t={u.title} h={`/kurzus/${c.code}/${u.id}/`} s={c.name} /></div>
@@ -27,7 +28,7 @@ const ids = exs.map((e) => e.id)
         <section class="section card">
           <h2>Leckék</h2>
           <ul class="lesson-list">
-            {u.lessons.map((l: any) => <li class="with-star"><a href={`/lecke/${l.id}/`}>📖 {l.title} <span class="muted small">{l.minutes ? `${l.minutes} perc` : ''}</span></a><StarBtn k={`l:${l.id}`} t={l.title} h={`/lecke/${l.id}/`} s={u.title} class="sm" /></li>)}
+            {u.lessons.map((l: any) => <li class="with-star"><a href={url(`/lecke/${l.id}/`)}>📖 {l.title} <span class="muted small">{l.minutes ? `${l.minutes} perc` : ''}</span></a><StarBtn k={`l:${l.id}`} t={l.title} h={`/lecke/${l.id}/`} s={u.title} class="sm" /></li>)}
           </ul>
         </section>
       )}
@@ -41,7 +42,7 @@ const ids = exs.map((e) => e.id)
           <details open={k !== 'kartya'}>
             <summary>{TIP[k]} ({l.length})</summary>
             <ul class="ex-list">
-              {l.map((e: any) => <li class="with-star"><a data-ex={e.id} href={`/feladat/?id=${e.id}`}>{e.title}{e.ev && <span class="muted small"> · {e.ev}</span>}</a><StarBtn k={`f:${e.id}`} t={e.title} h={`/feladat/?id=${e.id}`} s={u.title} class="sm" /></li>)}
+              {l.map((e: any) => <li class="with-star"><a data-ex={e.id} href={url(`/feladat/?id=${e.id}`)}>{e.title}{e.ev && <span class="muted small"> · {e.ev}</span>}</a><StarBtn k={`f:${e.id}`} t={e.title} h={`/feladat/?id=${e.id}`} s={u.title} class="sm" /></li>)}
             </ul>
           </details>
         ))}

@@ -46,6 +46,9 @@ const tex = (s: string, display: boolean) => {
   }
 }
 
+// build-time twin of lib/base.ts: this module also runs in plain node (scripts/build-data.ts)
+const BASE_PATH = ((globalThis as any).process?.env?.BASE_PATH ?? '').replace(/\/$/, '')
+
 /** Render markdown with $...$ and $$...$$ math. Math is cut out before markdown so `_` and `*` survive. */
 export function render(src: string | undefined, inline = false): string {
   if (!src) return ''
@@ -57,7 +60,7 @@ export function render(src: string | undefined, inline = false): string {
   s = s.replace(/(^|[^\\$])\$([^$\n]+?)\$/g, (_, pre, m) => pre + put(tex(m, false)))
   let html = inline ? md.renderInline(s) : md.render(s)
   html = html.replace(/<p>\uE000(\d+)\uE000<\/p>/g, (_, i) => store[+i]).replace(/\uE000(\d+)\uE000/g, (_, i) => store[+i])
-  return html
+  return BASE_PATH ? html.replace(/ (src|href)="\/(?!\/)/g, ` $1="${BASE_PATH}/`) : html
 }
 
 /** Plain text for search snippets: drop math and markdown marks. */

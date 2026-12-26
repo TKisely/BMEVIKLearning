@@ -8849,5 +8849,279 @@
    "r_j": "jelzési sebesség",
    "b": "jelzőbitek csatornánként"
   }
+ },
+ {
+  "id": "ik-gy-lebonyolitottbol-felajanlott",
+  "title": "Felajánlott forgalom a bent lévők számából",
+  "unit": "u11-forgalom",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-erlang"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy ügyfélszolgálatra átlagosan 5 percenként érkezik valaki. Átlagosan 1,9 ember van bent, és az érkezők 5%-át el kell utasítani.",
+  "steps": [
+   {
+    "id": "mi",
+    "prompt": "Mit ad meg az átlagosan bent lévők száma?",
+    "hints": [
+     "Az elutasított emberek bent vannak?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A lebonyolított forgalmat",
+       "correct": true
+      },
+      {
+       "text": "A felajánlott forgalmat",
+       "why": "Abban az elutasítottak is benne lennének, ők viszont nincsenek bent."
+      },
+      {
+       "text": "A blokkolási valószínűséget",
+       "why": "Az 5%, külön meg van adva."
+      }
+     ]
+    },
+    "explain": "Az átlagosan foglalt kiszolgálók száma a lebonyolított forgalom Erlangban."
+   },
+   {
+    "id": "A",
+    "prompt": "Mekkora a felajánlott forgalom ($A$)?",
+    "hints": [
+     "$n=A(1-B)$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "Erl"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.805,
+       "unit": "Erl"
+      },
+      "msg": "Szoroztál osztás helyett. A felajánlott forgalom nagyobb a lebonyolítottnál."
+     }
+    ],
+    "explain": "**Képlet:** $A=\\dfrac{n}{1-B}$\n\n**Behelyettesítés:** $n\\mapsto1{,}9$, $B\\mapsto0{,}05$\n\n**Számolva:** $A=2\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "h",
+    "prompt": "Átlagosan hány percig tart egy kiszolgálás ($h$)?",
+    "hints": [
+     "$A=\\lambda h$, és $\\lambda$ az érkezések közti átlagos idő reciproka."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 10.0,
+     "unit": "min"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.4,
+       "unit": "min"
+      },
+      "msg": "Osztottál szorzás helyett. A forgalmat az érkezések közti idővel szorozni kell."
+     }
+    ],
+    "explain": "**Képlet:** $h=A\\cdot t$\n\n**Behelyettesítés:** $A\\mapsto2$, $t\\mapsto5\\ \\mathrm{min}$\n\n**Számolva:** $h=10\\ \\mathrm{min}$"
+   }
+  ],
+  "jelek": {
+   "A": "felajánlott forgalom",
+   "n": "átlagosan bent lévők száma",
+   "B": "blokkolási valószínűség",
+   "h": "átlagos kiszolgálási idő",
+   "t": "érkezések közti átlagos idő"
+  }
+ },
+ {
+  "id": "ik-gy-forgalom-tablazatbol",
+  "title": "Mértékadó forgalom mérési táblázatból",
+  "unit": "u11-forgalom",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-erlang"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy nap mérési adatai:\n\n| időszak | hívások száma | átlagos hossz |\n|---|---|---|\n| 8 és 10 óra között | 120 | 3 perc |\n| 10 és 14 óra között | 360 | 4 perc |\n| 14 és 18 óra között | 480 | 2 perc |",
+  "steps": [
+   {
+    "id": "A1",
+    "prompt": "Mekkora a forgalom az első időszakban ($A_1$)?",
+    "hints": [
+     "Hívások száma szorozva a hosszal, osztva az időszak hosszával, azonos egységben."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.0,
+     "unit": "Erl"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 180.0,
+       "unit": "Erl"
+      },
+      "msg": "Az időszakot is percben helyettesítsd be, ne órában."
+     }
+    ],
+    "explain": "**Képlet:** $A_1=\\dfrac{n_1h_1}{T_1}$\n\n**Behelyettesítés:** $n_1\\mapsto120$, $h_1\\mapsto3\\ \\mathrm{min}$, $T_1\\mapsto120\\ \\mathrm{min}$\n\n**Számolva:** $A_1=3\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "A2",
+    "prompt": "És a másodikban ($A_2$)?",
+    "hints": [
+     "Ez az időszak 4 órás."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.0,
+     "unit": "Erl"
+    },
+    "explain": "**Képlet:** $A_2=\\dfrac{n_2h_2}{T_2}$\n\n**Behelyettesítés:** $n_2\\mapsto360$, $h_2\\mapsto4\\ \\mathrm{min}$, $T_2\\mapsto240\\ \\mathrm{min}$\n\n**Számolva:** $A_2=6\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "A3",
+    "prompt": "És a harmadikban ($A_3$)?",
+    "hints": [
+     "A legtöbb hívás nem biztos, hogy a legnagyobb forgalmat jelenti."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.0,
+     "unit": "Erl"
+    },
+    "explain": "**Képlet:** $A_3=\\dfrac{n_3h_3}{T_3}$\n\n**Behelyettesítés:** $n_3\\mapsto480$, $h_3\\mapsto2\\ \\mathrm{min}$, $T_3\\mapsto240\\ \\mathrm{min}$\n\n**Számolva:** $A_3=4\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "mer",
+    "prompt": "Melyik értékre kell méretezni?",
+    "hints": [
+     "Mikor a legnehezebb a rendszernek?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A legnagyobbra, 6 Erl-re",
+       "correct": true
+      },
+      {
+       "text": "Az összegre, 13 Erl-re",
+       "why": "A három időszak nem egyszerre van."
+      },
+      {
+       "text": "Az átlagra, körülbelül 4,3 Erl-re",
+       "why": "A forgalmas időszakban ekkor a tervezettnél több hívás veszne el."
+      }
+     ]
+    },
+    "explain": "A forgalmas időszakban is teljesülnie kell a megengedett blokkolásnak."
+   }
+  ],
+  "jelek": {
+   "A_1": "első időszak forgalma",
+   "A_2": "második időszak forgalma",
+   "A_3": "harmadik időszak forgalma",
+   "n_1": "hívások az első időszakban",
+   "n_2": "hívások a második időszakban",
+   "n_3": "hívások a harmadik időszakban",
+   "h_1": "hossz az első időszakban",
+   "h_2": "hossz a második időszakban",
+   "h_3": "hossz a harmadik időszakban",
+   "T_1": "első időszak hossza",
+   "T_2": "második időszak hossza",
+   "T_3": "harmadik időszak hossza"
+  }
+ },
+ {
+  "id": "ik-gy-mi-valtoztatja-forgalmat",
+  "title": "Mi változtatja meg a felajánlott forgalmat?",
+  "unit": "u11-forgalom",
+  "tipus": "gyakorlo",
+  "tema": [
+   "ik-erlang"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy telefonos ügyfélszolgálatra óránként 30 hívás érkezik, a munkatársak átlagosan 4 percig beszélnek egy ügyféllel.",
+  "steps": [
+   {
+    "id": "A",
+    "prompt": "Mekkora a felajánlott forgalom ($A$)?",
+    "hints": [
+     "A beszélgetés hosszát és az egy órát azonos egységben írd be."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.0,
+     "unit": "Erl"
+    },
+    "explain": "**Képlet:** $A=\\dfrac{nh}{T}$\n\n**Behelyettesítés:** $n\\mapsto30$, $h\\mapsto4\\ \\mathrm{min}$, $T\\mapsto60\\ \\mathrm{min}$\n\n**Számolva:** $A=2\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "A2",
+    "prompt": "A hívások száma 20%-kal nő. Mekkora az új forgalom ($A_2$)?",
+    "hints": [
+     "A forgalom egyenesen arányos az érkezések számával."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2.4,
+     "unit": "Erl"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 2.2,
+       "unit": "Erl"
+      },
+      "msg": "20% a kettőnek 0,4, nem 0,2."
+     }
+    ],
+    "explain": "**Képlet:** $A_2=A\\cdot(1+p)$\n\n**Behelyettesítés:** $A\\mapsto2$, $p\\mapsto0{,}2$\n\n**Számolva:** $A_2=2{,}4\\ \\mathrm{Erl}$"
+   },
+   {
+    "id": "szoveg",
+    "prompt": "Minden hívás elé egyperces automatikus tájékoztatót tesznek, a munkatárs csak utána kapcsolódik be. Hogyan változik a munkatársakra jutó forgalom?",
+    "hints": [
+     "Dolgozik-e a munkatárs, amíg a gép beszél?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nem változik",
+       "correct": true
+      },
+      {
+       "text": "Negyedével nő",
+       "why": "Ez akkor lenne így, ha a munkatárs is végighallgatná a szöveget."
+      },
+      {
+       "text": "Negyedével csökken",
+       "why": "A beszélgetés hossza továbbra is 4 perc."
+      }
+     ]
+    },
+    "explain": "Csak az az idő számít, amíg a hívás munkatársat foglal."
+   }
+  ],
+  "jelek": {
+   "A": "felajánlott forgalom",
+   "n": "hívások száma egy óra alatt",
+   "h": "átlagos beszélgetési idő",
+   "T": "egy óra",
+   "A_2": "megnövekedett forgalom",
+   "p": "növekedés aránya"
+  }
  }
 ]

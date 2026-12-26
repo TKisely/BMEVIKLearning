@@ -3330,5 +3330,1029 @@
    "C": "kapacitás",
    "E_{\\max}": "legnagyobb térerősség"
   }
+ },
+ {
+  "id": "emt-gy-elektroda-energia",
+  "title": "Töltött elektródák energiája",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-energia-elektrosztatika"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Két elektróda töltése és potenciálja: $Q_1=2$ µC, $\\varphi_1=300$ V, valamint $Q_2=-1$ µC, $\\varphi_2=-100$ V.",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Miért lehet a térfogati integrál helyett elektródánként összegezni?",
+    "hints": [
+     "Milyen a potenciál egy vezető felületén?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mert egy elektródán a potenciál állandó, így kiemelhető",
+       "correct": true
+      },
+      {
+       "text": "Mert az elektródák között nincs tér",
+       "why": "Van tér, az energia éppen abban tárolódik."
+      },
+      {
+       "text": "Mert a töltések összege nulla",
+       "why": "Itt az összeg 1 µC, nem nulla. A képlethez nem is kell, hogy nulla legyen."
+      }
+     ]
+    },
+    "explain": "$W=\\frac12\\int\\varphi\\,\\mathrm dQ$. Egy vezetőn $\\varphi_k$ állandó, ezért $W=\\frac12\\sum_kQ_k\\varphi_k$."
+   },
+   {
+    "id": "W",
+    "prompt": "Mekkora az elrendezés energiája ($W$)?",
+    "hints": [
+     "Szorozd össze elektródánként a töltést a potenciállal, előjelesen."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.00035,
+     "unit": "J"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.00025,
+       "unit": "J"
+      },
+      "msg": "A második tag pozitív: negatív töltés szorozva negatív potenciállal."
+     },
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.0007,
+       "unit": "J"
+      },
+      "msg": "Lemaradt az ½ szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $W=\\dfrac{Q_1\\varphi_1+Q_2\\varphi_2}{2}$\n\n**Behelyettesítés:** $Q_1\\mapsto2\\cdot10^{-6}\\ \\mathrm{C}$, $\\varphi_1\\mapsto300\\ \\mathrm{V}$, $Q_2\\mapsto-1\\cdot10^{-6}\\ \\mathrm{C}$, $\\varphi_2\\mapsto-100\\ \\mathrm{V}$\n\n**Számolva:** $W=3{,}5\\cdot10^{-4}\\ \\mathrm{J}$"
+   },
+   {
+    "id": "pm",
+    "prompt": "Mivé egyszerűsödik $W$, ha $Q_1=Q$ és $Q_2=-Q$, a feszültség pedig $U=\\varphi_1-\\varphi_2$?",
+    "hints": [
+     "Emeld ki $Q$-t a két tagból."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$W=\\dfrac{QU}{2}$",
+       "correct": true
+      },
+      {
+       "text": "$W=QU$",
+       "why": "Ez akkor lenne igaz, ha a töltés végig a teljes feszültségen haladna át. Feltöltés közben a feszültség nulláról nő."
+      },
+      {
+       "text": "$W=0$",
+       "why": "A töltések összege nulla, de az energia nem."
+      },
+      {
+       "text": "$W=\\dfrac{Q^2U}{2}$",
+       "why": "Ennek nem energia a mértékegysége. A töltés első hatványon szerepel."
+      }
+     ]
+    },
+    "explain": "$W=\\frac12(Q\\varphi_1-Q\\varphi_2)=\\frac12QU$, a kondenzátor ismert képlete."
+   }
+  ],
+  "jelek": {
+   "W": "elektrosztatikus energia",
+   "Q_1": "első elektróda töltése",
+   "Q_2": "második elektróda töltése",
+   "\\varphi_1": "első elektróda potenciálja",
+   "\\varphi_2": "második elektróda potenciálja"
+  }
+ },
+ {
+  "id": "emt-gy-gauss-szimmetria",
+  "title": "Gauss-tétel szimmetriával: kocka és töltött sík",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-gauss",
+   "emt-feluleti-toltes"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "a) Egy kocka középpontjában $Q=12$ nC ponttöltés van. b) Levegőben egy végtelen kiterjedésű, magában álló sík felületi töltéssűrűsége $\\sigma=2$ µC/m².",
+  "steps": [
+   {
+    "id": "lap",
+    "prompt": "a) Mekkora a $\\mathbf D$ fluxusa a kocka egyetlen lapján ($\\Psi_1$)?",
+    "hints": [
+     "A teljes fluxus $Q$. Hány egyenrangú lap osztozik rajta?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2e-09,
+     "unit": "C"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.2e-08,
+       "unit": "C"
+      },
+      "msg": "Ez a teljes zárt felület fluxusa. Egy lapra csak egy rész jut."
+     }
+    ],
+    "explain": "**Képlet:** $\\Psi_1=\\dfrac{Q}{n}$\n\n**Behelyettesítés:** $Q\\mapsto12\\cdot10^{-9}\\ \\mathrm{C}$, $n\\mapsto6$\n\n**Számolva:** $\\Psi_1=2\\cdot10^{-9}\\ \\mathrm{C}$"
+   },
+   {
+    "id": "doboz",
+    "prompt": "b) A síkot közrefogó lapos dobozon hol lép ki fluxus?",
+    "hints": [
+     "Van-e különbség a sík két oldala között?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mindkét fedőlapon egyformán",
+       "correct": true
+      },
+      {
+       "text": "Csak a felső fedőlapon",
+       "why": "Ez vezető felszínénél igaz, mert a vezető belsejében nincs tér. A magában álló síknak mindkét oldalán van."
+      },
+      {
+       "text": "A doboz oldalfalain",
+       "why": "A tér merőleges a síkra, az oldalfalakkal párhuzamos, ott nincs fluxus."
+      }
+     ]
+    },
+    "explain": "A sík mindkét oldala egyenrangú, ezért $\\sigma A=2DA$."
+   },
+   {
+    "id": "E",
+    "prompt": "b) Mekkora a térerősség a sík mellett ($E$)?",
+    "hints": [
+     "$\\sigma A=2\\varepsilon_0EA$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 112940.0,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 225890.0,
+       "unit": "V/m"
+      },
+      "msg": "Ez a vezető felszínén mérhető $\\sigma/\\varepsilon_0$. Itt a fluxus két oldalra oszlik."
+     }
+    ],
+    "explain": "**Képlet:** $E=\\dfrac{\\sigma}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $\\sigma\\mapsto2\\cdot10^{-6}\\ \\mathrm{C/m^2}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $E=1{,}129\\cdot10^{5}\\ \\mathrm{V/m}$\n\nVezető felszínén a tér csak az egyik oldalon van, ott $E=\\sigma/\\varepsilon_0$."
+   }
+  ],
+  "jelek": {
+   "\\Psi_1": "egy lap fluxusa",
+   "Q": "töltés",
+   "n": "lapok száma",
+   "E": "térerősség",
+   "\\sigma": "felületi töltéssűrűség",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy-sikkondenzator",
+  "title": "Síkkondenzátor kapacitása",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-kapacitas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Síkkondenzátor lemezeinek felülete $A=50$ cm², távolságuk $d=2$ mm, a szigetelő relatív permittivitása $\\varepsilon_r=3$.",
+  "steps": [
+   {
+    "id": "C",
+    "prompt": "Mekkora a kapacitás ($C$)?",
+    "hints": [
+     "1 cm² $=10^{-4}$ m²."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 66.405,
+     "unit": "pF"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 22.135,
+       "unit": "pF"
+      },
+      "msg": "Kimaradt az $\\varepsilon_r=3$ szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $C=\\dfrac{\\varepsilon_0\\varepsilon_rA}{d}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto3$, $A\\mapsto50\\cdot10^{-4}\\ \\mathrm{m^2}$, $d\\mapsto2\\cdot10^{-3}\\ \\mathrm{m}$\n\n**Számolva:** $C=66{,}4\\ \\mathrm{pF}$"
+   },
+   {
+    "id": "d2",
+    "prompt": "Hogyan változik $C$, ha a lemezek távolságát kétszeresére növeljük?",
+    "hints": [
+     "Számlálóban vagy nevezőben van $d$?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A felére csökken",
+       "correct": true
+      },
+      {
+       "text": "A kétszeresére nő",
+       "why": "A távolság a nevezőben van."
+      },
+      {
+       "text": "A negyedére csökken",
+       "why": "Négyzetes függés nincs, $C$ az első hatvánnyal fordítottan arányos."
+      },
+      {
+       "text": "Nem változik",
+       "why": "Az csak akkor igaz, ha a felület is kétszeresére nő."
+      }
+     ]
+    },
+    "explain": "$C\\sim A/d$: kétszer akkora $d$ mellett fele akkora a kapacitás."
+   }
+  ],
+  "jelek": {
+   "C": "kapacitás",
+   "A": "lemezek felülete",
+   "d": "lemezek távolsága",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-gy-levalasztott-elektroda",
+  "title": "Leválasztott elektróda: mi marad állandó?",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-kapacitas"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Az 1-es elektródát feltöltöttük $Q_1=10$ nC-ra, majd leválasztottuk a generátorról. Részkapacitása a föld felé $C_{10}=20$ pF, a 2-es elektróda felé $C_{12}=30$ pF. Ezután a 2-es elektródát leföldeljük.",
+  "steps": [
+   {
+    "id": "allando",
+    "prompt": "Mi marad változatlan az 1-es elektródán a földelés közben?",
+    "hints": [
+     "Van-e út, amelyen töltés távozhatna róla?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A töltése",
+       "correct": true
+      },
+      {
+       "text": "A potenciálja",
+       "why": "Az akkor maradna állandó, ha a generátor rajta lenne. Leválasztva a potenciál beáll az új elrendezéshez."
+      },
+      {
+       "text": "Az energiája",
+       "why": "$W=Q^2/(2C)$, és az eredő kapacitás megváltozik."
+      }
+     ]
+    },
+    "explain": "Szigetelt elektródáról a töltés nem tud eltávozni."
+   },
+   {
+    "id": "kapcs",
+    "prompt": "Hogyan kapcsolódik $C_{10}$ és $C_{12}$ a földelés után?",
+    "hints": [
+     "Milyen potenciálon van a két kondenzátor másik vége?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Párhuzamosan",
+       "correct": true
+      },
+      {
+       "text": "Sorosan",
+       "why": "Soros kapcsolásnál a közös pontnak szigeteltnek kellene lennie. A 2-es elektróda most földön van."
+      },
+      {
+       "text": "$C_{12}$ rövidre van zárva, nem számít",
+       "why": "A 2-es és a föld közti $C_{20}$ van rövidre zárva, nem $C_{12}$."
+      }
+     ]
+    },
+    "explain": "Mindkét kapacitás az 1-es elektróda és a föld között van."
+   },
+   {
+    "id": "U",
+    "prompt": "Mekkora lesz az 1-es elektróda feszültsége a földhöz képest ($U_1$)?",
+    "hints": [
+     "$U=Q/C$, ahol $C$ a párhuzamos eredő."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 200.0,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 500.0,
+       "unit": "V"
+      },
+      "msg": "Csak $C_{10}$-zel számoltál. A földelt 2-es elektróda miatt $C_{12}$ is a földhöz kapcsolódik."
+     }
+    ],
+    "explain": "**Képlet:** $U_1=\\dfrac{Q_1}{C_{10}+C_{12}}$\n\n**Behelyettesítés:** $Q_1\\mapsto10\\cdot10^{-9}\\ \\mathrm{C}$, $C_{10}\\mapsto20\\cdot10^{-12}\\ \\mathrm{F}$, $C_{12}\\mapsto30\\cdot10^{-12}\\ \\mathrm{F}$\n\n**Számolva:** $U_1=200\\ \\mathrm{V}$"
+   }
+  ],
+  "jelek": {
+   "U_1": "az 1-es elektróda feszültsége",
+   "Q_1": "az 1-es elektróda töltése",
+   "C_{10}": "részkapacitás a föld felé",
+   "C_{12}": "részkapacitás a 2-es elektróda felé"
+  }
+ },
+ {
+  "id": "emt-gy-vezetek-fold-felett",
+  "title": "Vezeték potenciálja a föld felett",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-tukrozes",
+   "emt-vonaltoltes"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $r_0=2$ mm sugarú vezeték $h=4$ m magasan, a földdel párhuzamosan fut. Vonalmenti töltése $q=10$ nC/m. A föld potenciálja nulla.",
+  "steps": [
+   {
+    "id": "tukor",
+    "prompt": "Mivel helyettesíthető a föld hatása?",
+    "hints": [
+     "A felszínen nulla potenciálnak kell kijönnie."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-q$ vonaltöltéssel, $h$ mélyen a felszín alatt",
+       "correct": true
+      },
+      {
+       "text": "$+q$ vonaltöltéssel, $h$ mélyen a felszín alatt",
+       "why": "Azonos előjelű kép mellett a felszín nem lenne nulla potenciálú."
+      },
+      {
+       "text": "$-q$ vonaltöltéssel, $2h$ mélyen a felszín alatt",
+       "why": "A kép a felszínre szimmetrikus: ugyanolyan messze van tőle, mint az eredeti. A két vezeték távolsága $2h$."
+      }
+     ]
+    },
+    "explain": "A felszín minden pontja egyenlő távol van $q$-tól és $-q$-tól, ezért ott a potenciál nulla."
+   },
+   {
+    "id": "phi",
+    "prompt": "Mekkora a vezeték potenciálja ($\\varphi$)?",
+    "hints": [
+     "Egy pont potenciálja $\\frac{q}{2\\pi\\varepsilon_0}\\ln\\frac{r_-}{r_+}$, ahol $r_+$ a vezetéktől, $r_-$ a képtől mért távolság.",
+     "A vezeték felszínén $r_+=r_0$ és $r_-\\approx2h$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1490.9,
+     "unit": "V"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1366.3,
+       "unit": "V"
+      },
+      "msg": "A kép $2h$ távolságra van a vezetéktől, nem $h$-ra."
+     }
+    ],
+    "explain": "**Képlet:** $\\varphi=\\dfrac{q}{2\\pi\\varepsilon_0}\\cdot\\ln\\dfrac{2h}{r_0}$\n\n**Behelyettesítés:** $q\\mapsto10\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $h\\mapsto4\\ \\mathrm{m}$, $r_0\\mapsto2\\cdot10^{-3}\\ \\mathrm{m}$\n\n**Számolva:** $\\varphi=1491\\ \\mathrm{V}$"
+   }
+  ],
+  "summary": "Több vezetéknél minden vezeték és minden kép járulékát összeadod ugyanezzel a képlettel.",
+  "jelek": {
+   "\\varphi": "vezeték potenciálja",
+   "q": "vonalmenti töltés",
+   "h": "magasság a föld felett",
+   "r_0": "vezeték sugara",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy-dipolus-rud",
+  "title": "Töltött rúd dipólusmomentuma",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-ponttoltes",
+   "emt-vonaltoltes"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $l=20$ cm hosszú rúd közepe az origóban van, töltése $q(x)=q_0\\dfrac{x}{l}$ szerint oszlik el, $q_0=6$ nC/m.",
+  "steps": [
+   {
+    "id": "def",
+    "prompt": "Melyik integrál adja a dipólusmomentumot?",
+    "hints": [
+     "Két ponttöltésnél $p=Qd$: töltés szorozva távolsággal."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$p=\\displaystyle\\int_{-l/2}^{l/2}x\\,q(x)\\,\\mathrm dx$",
+       "correct": true
+      },
+      {
+       "text": "$p=\\displaystyle\\int_{-l/2}^{l/2}q(x)\\,\\mathrm dx$",
+       "why": "Ez az össztöltés, ami itt nulla."
+      },
+      {
+       "text": "$p=\\displaystyle\\int_{-l/2}^{l/2}x^2\\,q(x)\\,\\mathrm dx$",
+       "why": "A dipólusmomentumban a hely első hatványa szerepel."
+      }
+     ]
+    },
+    "explain": "$\\mathbf p=\\int\\mathbf r\\,\\mathrm dQ$, a rúdon $\\mathrm dQ=q(x)\\,\\mathrm dx$."
+   },
+   {
+    "id": "p",
+    "prompt": "Mekkora a dipólusmomentum ($p$)?",
+    "hints": [
+     "$p=\\frac{q_0}{l}\\int_{-l/2}^{l/2}x^2\\,\\mathrm dx$",
+     "$\\int_{-l/2}^{l/2}x^2\\,\\mathrm dx=\\frac{l^3}{12}$"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 2e-11,
+     "unit": "Cm"
+    },
+    "explain": "**Képlet:** $p=\\dfrac{q_0l^2}{12}$\n\n**Behelyettesítés:** $q_0\\mapsto6\\cdot10^{-9}\\ \\mathrm{C/m}$, $l\\mapsto0{,}2\\ \\mathrm{m}$\n\n**Számolva:** $p=2\\cdot10^{-11}\\ \\mathrm{Cm}$"
+   }
+  ],
+  "jelek": {
+   "p": "dipólusmomentum",
+   "q_0": "töltéssűrűség állandója",
+   "l": "rúd hossza"
+  }
+ },
+ {
+  "id": "emt-gy-racs-terero",
+  "title": "Térerősség rácspontok potenciáljából",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-potencial",
+   "emt-peremertek"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy rács pontjainak távolsága $h=2$ cm. A vizsgált pont potenciálja 10 V, a jobb oldali szomszédé 16 V, a felső szomszédé 2 V.",
+  "steps": [
+   {
+    "id": "dx",
+    "prompt": "Mennyi $\\partial\\varphi/\\partial x$ közelítése ($D_x$)?",
+    "hints": [
+     "A derivált közelítése: potenciálkülönbség osztva a távolsággal."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 300.0,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 3.0,
+       "unit": "V/m"
+      },
+      "msg": "A rácstávolságot méterben helyettesítsd be."
+     }
+    ],
+    "explain": "**Képlet:** $D_x=\\dfrac{\\varphi_j-\\varphi_0}{h}$\n\n**Behelyettesítés:** $\\varphi_j\\mapsto16\\ \\mathrm{V}$, $\\varphi_0\\mapsto10\\ \\mathrm{V}$, $h\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $D_x=300\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "dy",
+    "prompt": "Mennyi $\\partial\\varphi/\\partial y$ közelítése ($D_y$), előjellel?",
+    "hints": [
+     "Mindig a távolabbi pontból vond ki a vizsgált pontot."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -400.0,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 400.0,
+       "unit": "V/m"
+      },
+      "msg": "Fölfelé csökken a potenciál, a derivált negatív."
+     }
+    ],
+    "explain": "**Képlet:** $D_y=\\dfrac{\\varphi_f-\\varphi_0}{h}$\n\n**Behelyettesítés:** $\\varphi_f\\mapsto2\\ \\mathrm{V}$, $\\varphi_0\\mapsto10\\ \\mathrm{V}$, $h\\mapsto0{,}02\\ \\mathrm{m}$\n\n**Számolva:** $D_y=-400\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "E",
+    "prompt": "Mekkora a térerősség nagysága ($E$)?",
+    "hints": [
+     "$\\mathbf E=-\\operatorname{grad}\\varphi$, a nagysága a két komponensből Pitagorasszal jön."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 500.0,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 100.0,
+       "unit": "V/m"
+      },
+      "msg": "A komponenseket nem lehet simán összeadni, merőlegesek egymásra."
+     }
+    ],
+    "explain": "**Képlet:** $E=\\sqrt{D_x^2+D_y^2}$\n\n**Behelyettesítés:** $D_x\\mapsto300\\ \\mathrm{V/m}$, $D_y\\mapsto-400\\ \\mathrm{V/m}$\n\n**Számolva:** $E=500\\ \\mathrm{V/m}$"
+   }
+  ],
+  "jelek": {
+   "D_x": "x irányú derivált",
+   "D_y": "y irányú derivált",
+   "E": "térerősség nagysága",
+   "h": "rácstávolság",
+   "\\varphi_0": "a vizsgált pont potenciálja",
+   "\\varphi_j": "a jobb szomszéd potenciálja",
+   "\\varphi_f": "a felső szomszéd potenciálja"
+  }
+ },
+ {
+  "id": "emt-gy-poisson",
+  "title": "Töltéssűrűség a potenciálból (Poisson-egyenlet)",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-potencial",
+   "emt-peremertek"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $\\varepsilon_r=2$ szigetelőben a potenciál csak $x$-től függ: $\\varphi(x)=a\\,x^2$, ahol $a=500$ V/m².",
+  "steps": [
+   {
+    "id": "kepl",
+    "prompt": "Melyik egyenlet köti össze a potenciált a töltéssűrűséggel?",
+    "hints": [
+     "Indulj ki ebből: $\\operatorname{div}\\mathbf D=\\rho$, $\\mathbf E=-\\operatorname{grad}\\varphi$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$\\Delta\\varphi=-\\dfrac{\\rho}{\\varepsilon_0\\varepsilon_r}$",
+       "correct": true
+      },
+      {
+       "text": "$\\Delta\\varphi=\\dfrac{\\rho}{\\varepsilon_0\\varepsilon_r}$",
+       "why": "Hiányzik a mínusz, amely az $\\mathbf E=-\\operatorname{grad}\\varphi$ összefüggésből jön."
+      },
+      {
+       "text": "$\\Delta\\varphi=0$",
+       "why": "Ez a Laplace-egyenlet, töltésmentes helyen érvényes."
+      }
+     ]
+    },
+    "explain": "$\\operatorname{div}(\\varepsilon\\mathbf E)=\\rho$ és $\\mathbf E=-\\operatorname{grad}\\varphi$ együtt adja."
+   },
+   {
+    "id": "lap",
+    "prompt": "Mennyi $\\Delta\\varphi$ ($L$)?",
+    "hints": [
+     "Egyváltozós függvénynél ez a második derivált. Deriválj kétszer."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 1000.0,
+     "unit": "V/m²"
+    },
+    "explain": "**Képlet:** $L=2a$\n\n**Behelyettesítés:** $a\\mapsto500\\ \\mathrm{V/m^2}$\n\n**Számolva:** $L=1000\\ \\mathrm{V/m^2}$"
+   },
+   {
+    "id": "rho",
+    "prompt": "Mekkora a töltéssűrűség ($\\rho$), előjellel?",
+    "hints": [
+     "Rendezd az egyenletet $\\rho$-ra."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -1.7708e-08,
+     "unit": "C/m³"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1.7708e-08,
+       "unit": "C/m³"
+      },
+      "msg": "Lemaradt a mínusz előjel."
+     }
+    ],
+    "explain": "**Képlet:** $\\rho=-\\varepsilon_0\\varepsilon_rL$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $\\varepsilon_r\\mapsto2$, $L\\mapsto1000\\ \\mathrm{V/m^2}$\n\n**Számolva:** $\\rho=-1{,}771\\cdot10^{-8}\\ \\mathrm{C/m^3}$"
+   }
+  ],
+  "jelek": {
+   "\\rho": "térfogati töltéssűrűség",
+   "L": "a potenciál második deriváltja",
+   "a": "megadott állandó",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\varepsilon_r": "relatív permittivitás"
+  }
+ },
+ {
+  "id": "emt-gy-huzalhurok-kozel",
+  "title": "Töltött huzalhurok tere a huzal közelében",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-vonaltoltes"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Vékony huzalból készült, $R=0{,}5$ m sugarú hurok össztöltése $Q=10$ nC. A huzal tengelyétől $r=1$ cm-re keressük a térerősséget, levegőben.",
+  "steps": [
+   {
+    "id": "kozel",
+    "prompt": "Miért számolhatunk végtelen egyenes vonaltöltéssel?",
+    "hints": [
+     "Hasonlítsd össze a két távolságot."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Mert $r$ sokkal kisebb a hurok sugaránál",
+       "correct": true
+      },
+      {
+       "text": "Mert a hurok zárt",
+       "why": "A zártság nem elég. Távolról nézve a hurok ponttöltésnek látszik."
+      },
+      {
+       "text": "Mert a huzal vezető anyagú",
+       "why": "A közelítés a méretek arányán múlik, nem az anyagon."
+      }
+     ]
+    },
+    "explain": "1 cm-ről nézve az 50 cm sugarú ív gyakorlatilag egyenes."
+   },
+   {
+    "id": "q",
+    "prompt": "Mekkora a vonalmenti töltéssűrűség ($q$)?",
+    "hints": [
+     "Az össztöltés a kerületen oszlik el egyenletesen."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 3.1831e-09,
+     "unit": "C/m"
+    },
+    "explain": "**Képlet:** $q=\\dfrac{Q}{2\\pi R}$\n\n**Behelyettesítés:** $Q\\mapsto10\\cdot10^{-9}\\ \\mathrm{C}$, $R\\mapsto0{,}5\\ \\mathrm{m}$\n\n**Számolva:** $q=3{,}183\\cdot10^{-9}\\ \\mathrm{C/m}$"
+   },
+   {
+    "id": "E",
+    "prompt": "Mekkora a térerősség ($E$)?",
+    "hints": [
+     "Gauss-tétel $r$ sugarú, a huzallal egytengelyű hengerre."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5721.8,
+     "unit": "V/m"
+    },
+    "explain": "**Képlet:** $E=\\dfrac{q}{2\\pi\\varepsilon_0r}$\n\n**Behelyettesítés:** $q\\mapsto3{,}183\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto0{,}01\\ \\mathrm{m}$\n\n**Számolva:** $E=5722\\ \\mathrm{V/m}$"
+   }
+  ],
+  "jelek": {
+   "q": "vonalmenti töltéssűrűség",
+   "Q": "össztöltés",
+   "R": "hurok sugara",
+   "E": "térerősség",
+   "r": "távolság a huzaltól",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy-gyuru-tengely",
+  "title": "Töltött gyűrű tere a tengelyén",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-vonaltoltes",
+   "emt-potencial"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $R=10$ cm sugarú körgyűrű vonalmenti töltése $q=5$ nC/m, levegőben. A tengelyén a középponttól mért távolság $z$.",
+  "steps": [
+   {
+    "id": "phi0",
+    "prompt": "Mekkora a potenciál a középpontban ($\\varphi_0$)?",
+    "hints": [
+     "Minden töltés $R$ távolságra van: $\\varphi_0=\\frac{q\\cdot2\\pi R}{4\\pi\\varepsilon_0R}$."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 282.36,
+     "unit": "V"
+    },
+    "explain": "**Képlet:** $\\varphi_0=\\dfrac{q}{2\\varepsilon_0}$\n\n**Behelyettesítés:** $q\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $\\varphi_0=282{,}4\\ \\mathrm{V}$"
+   },
+   {
+    "id": "E0",
+    "prompt": "Mekkora a térerősség a középpontban?",
+    "hints": [
+     "Rajzold be két átellenes töltéselem terét."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Nulla",
+       "correct": true
+      },
+      {
+       "text": "Itt a legnagyobb",
+       "why": "A szemben lévő töltéselemek tere a középpontban kioltja egymást."
+      },
+      {
+       "text": "$q/(2\\varepsilon_0R)$",
+       "why": "Ennyi lenne, ha minden elem tere egy irányba mutatna. Körben viszont minden irányba mutatnak."
+      }
+     ]
+    },
+    "explain": "Szimmetria: minden töltéselem terét a vele szemben lévő elem tere kioltja. A potenciál ettől még nem nulla."
+   },
+   {
+    "id": "ez",
+    "prompt": "Mekkora a térerősség $z=10$ cm-nél ($E_z$)?",
+    "hints": [
+     "Minden elem távolsága $\\sqrt{R^2+z^2}$, és csak a tengelyirányú vetület marad meg, ez $z/\\sqrt{R^2+z^2}$ szorzó."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 998.29,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 1411.8,
+       "unit": "V/m"
+      },
+      "msg": "Kimaradt a tengelyre vetítés, a $z/\\sqrt{R^2+z^2}$ szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $E_z=\\dfrac{qRz}{2\\varepsilon_0(R^2+z^2)^{3/2}}$\n\n**Behelyettesítés:** $q\\mapsto5\\cdot10^{-9}\\ \\mathrm{C/m}$, $R\\mapsto0{,}1\\ \\mathrm{m}$, $z\\mapsto0{,}1\\ \\mathrm{m}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$\n\n**Számolva:** $E_z=998{,}3\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "max",
+    "prompt": "Hol a legnagyobb a térerősség a tengelyen?",
+    "hints": [
+     "Deriváld $z$ szerint a $z/(R^2+z^2)^{3/2}$ kifejezést."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$z=R/\\sqrt2$",
+       "correct": true
+      },
+      {
+       "text": "$z=0$",
+       "why": "A középpontban a térerősség nulla."
+      },
+      {
+       "text": "$z=R$",
+       "why": "Ott már csökken. A $z/(R^2+z^2)^{3/2}$ deriváltja korábban lesz nulla."
+      }
+     ]
+    },
+    "explain": "A $z/(R^2+z^2)^{3/2}$ deriváltja nulla: $R^2+z^2=3z^2$, ebből $z=R/\\sqrt2$."
+   }
+  ],
+  "jelek": {
+   "\\varphi_0": "potenciál a középpontban",
+   "E_z": "tengelyirányú térerősség",
+   "q": "vonalmenti töltés",
+   "R": "gyűrű sugara",
+   "z": "távolság a középponttól",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy-coulomb-komponens",
+  "title": "Coulomb-erő komponensekben",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-ponttoltes"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Levegőben $Q_1=1$ µC az origóban, $Q_2=2$ µC az $x=3$ cm, $y=4$ cm pontban van.",
+  "steps": [
+   {
+    "id": "r",
+    "prompt": "Mekkora a két töltés távolsága ($r$)?",
+    "hints": [
+     "Pitagorasz-tétel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.05,
+     "unit": "m"
+    },
+    "explain": "**Képlet:** $r=\\sqrt{x^2+y^2}$\n\n**Behelyettesítés:** $x\\mapsto0{,}03\\ \\mathrm{m}$, $y\\mapsto0{,}04\\ \\mathrm{m}$\n\n**Számolva:** $r=0{,}05\\ \\mathrm{m}$"
+   },
+   {
+    "id": "F",
+    "prompt": "Mekkora az erő nagysága ($F$)?",
+    "hints": [
+     "Coulomb-törvény, a távolság négyzetével."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 7.1902,
+     "unit": "N"
+    },
+    "explain": "**Képlet:** $F=\\dfrac{Q_1Q_2}{4\\pi\\varepsilon_0r^2}$\n\n**Behelyettesítés:** $Q_1\\mapsto1\\cdot10^{-6}\\ \\mathrm{C}$, $Q_2\\mapsto2\\cdot10^{-6}\\ \\mathrm{C}$, $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $r\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $F=7{,}19\\ \\mathrm{N}$"
+   },
+   {
+    "id": "Fx",
+    "prompt": "Mekkora a $Q_2$-re ható erő $x$ komponense ($F_x$)?",
+    "hints": [
+     "A nagyságot szorozd meg az irány $x$ szerinti arányával."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 4.3141,
+     "unit": "N"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 5.7522,
+       "unit": "N"
+      },
+      "msg": "Ez az $y$ komponens."
+     }
+    ],
+    "explain": "**Képlet:** $F_x=F\\cdot\\dfrac{x}{r}$\n\n**Behelyettesítés:** $F\\mapsto7{,}190\\ \\mathrm{N}$, $x\\mapsto0{,}03\\ \\mathrm{m}$, $r\\mapsto0{,}05\\ \\mathrm{m}$\n\n**Számolva:** $F_x=4{,}314\\ \\mathrm{N}$"
+   },
+   {
+    "id": "elojel",
+    "prompt": "Merre mutat a $Q_2$-re ható erő, ha $Q_2$ negatív?",
+    "hints": [
+     "Vonzás vagy taszítás?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$Q_1$ felé",
+       "correct": true
+      },
+      {
+       "text": "$Q_1$-től el",
+       "why": "Ez azonos előjelű töltéseknél igaz."
+      },
+      {
+       "text": "Merőlegesen az összekötő egyenesre",
+       "why": "Az elektrosztatikus erő mindig az összekötő egyenesbe esik."
+      }
+     ]
+    },
+    "explain": "Ellentétes töltések vonzzák egymást, ezért mindkét komponens előjelet vált."
+   }
+  ],
+  "summary": "Több töltésnél komponensenként add össze az erőket.",
+  "jelek": {
+   "r": "töltések távolsága",
+   "x": "x irányú távolság",
+   "y": "y irányú távolság",
+   "F": "erő nagysága",
+   "F_x": "erő x komponense",
+   "Q_1": "első töltés",
+   "Q_2": "második töltés",
+   "\\varepsilon_0": "vákuum permittivitása"
+  }
+ },
+ {
+  "id": "emt-gy-tukrozes-szigetelo",
+  "title": "Tükrözés szigetelő féltérre",
+  "unit": "u03-elektrosztatika",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-tukrozes",
+   "emt-hatarfeltetel"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Levegőben $Q=4$ nC ponttöltés van egy $\\varepsilon_r=3$ szigetelő féltér előtt. A levegőbeli teret $Q$ és az $\\alpha Q$ tükörtöltés adja.",
+  "steps": [
+   {
+    "id": "alfa",
+    "prompt": "Mekkora $\\alpha$?",
+    "hints": [
+     "A számlálóban a levegő és a szigetelő relatív permittivitásának különbsége, a nevezőben az összege áll."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -0.5,
+     "unit": ""
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.5,
+       "unit": ""
+      },
+      "msg": "A nagyobb permittivitású szigetelő vonzza a töltést, ezért $\\alpha$ negatív."
+     }
+    ],
+    "explain": "**Képlet:** $\\alpha=\\dfrac{1-\\varepsilon_r}{1+\\varepsilon_r}$\n\n**Behelyettesítés:** $\\varepsilon_r\\mapsto3$\n\n**Számolva:** $\\alpha=-0{,}5$"
+   },
+   {
+    "id": "Qt",
+    "prompt": "Mekkora a tükörtöltés ($Q_t$)?",
+    "hints": [
+     "Szorozd meg a töltést az előbbi tényezővel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": -2e-09,
+     "unit": "C"
+    },
+    "explain": "**Képlet:** $Q_t=\\alpha Q$\n\n**Behelyettesítés:** $\\alpha\\mapsto-0{,}5$, $Q\\mapsto4\\cdot10^{-9}\\ \\mathrm{C}$\n\n**Számolva:** $Q_t=-2\\cdot10^{-9}\\ \\mathrm{C}$"
+   },
+   {
+    "id": "fem",
+    "prompt": "Mihez tart $\\alpha$, ha $\\varepsilon_r$ nagyon nagy?",
+    "hints": [
+     "Az 1 elhanyagolható $\\varepsilon_r$ mellett."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "$-1$, mint a fémnél",
+       "correct": true
+      },
+      {
+       "text": "$0$, mintha nem lenne ott semmi",
+       "why": "Ez $\\varepsilon_r=1$ esetén igaz, amikor a két közeg azonos."
+      },
+      {
+       "text": "$+1$, azonos előjelű kép",
+       "why": "Pozitív $\\alpha$ akkor lenne, ha a töltés volna a nagyobb permittivitású közegben."
+      }
+     ]
+    },
+    "explain": "$\\frac{1-\\varepsilon_r}{1+\\varepsilon_r}\\to-1$: a nagy permittivitású szigetelő úgy viselkedik, mint egy fémfelület."
+   }
+  ],
+  "jelek": {
+   "\\alpha": "tükrözési tényező",
+   "\\varepsilon_r": "relatív permittivitás",
+   "Q_t": "tükörtöltés",
+   "Q": "eredeti töltés"
+  }
  }
 ]

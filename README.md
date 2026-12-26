@@ -2,7 +2,9 @@
 
 Magyar nyelvű, játékos tanulóoldal BME VIK hallgatóknak. Leckék, régi vizsga- és ZH-feladatok lépésenként, próbavizsga, ismétlés és kereshető tudástár. Két tárgy van benne: Infokommunikáció (VITMAB05) és Elektromágneses terek alapjai (VIHVAC03).
 
-Az oldal a saját gépeden fut. Nincs fiók, szerver vagy adatgyűjtés, a haladásod a böngésződben marad.
+Megnyitás bárhonnan: https://tkisely.github.io/BMEVIKLearning/
+
+A saját gépeden is futtathatod. Nincs fiók, szerver vagy adatgyűjtés, a haladásod a böngésződben marad.
 
 ## Futtatás egy új gépen
 
@@ -48,7 +50,7 @@ A haladás, a csillagok és a rontott kérdések **nincsenek a gitben**. Csak ab
 2. Vidd át a fájlt az új gépre.
 3. Ott az **Adataim** oldalon töltsd be.
 
-A `localhost` és a hálózati cím külön helynek számít, tehát külön haladást tárol.
+A `localhost`, a hálózati cím és a GitHub Pages címe külön helynek számít, tehát külön haladást tárol.
 
 ## Fejlesztés
 
@@ -66,8 +68,10 @@ Az oldal a http://localhost:4321/ címen nyílik meg, és a kód módosításait
 | `npm run validate:content` | ellenőrzi a tartalmat |
 | `npm test` | automatikus tesztek |
 | `npm run check` | tartalom, build és tesztek együtt, feltöltés előtt futtasd |
+| `npm run check:links` | minden belső hivatkozás létező oldalra mutat |
 | `npm run report:guides` | számolós lépések, amelyek nem játszhatók képletkirakóként |
 | `npm run report:rules` | feladatok, amelyek megsértik a `docs/CONTENT_RULES.md` mérhető szabályait |
+| `npm run report:practice [azonosító]` | melyik vizsgafeladat és kérdés mögé milyen gyakorló kerül |
 | `npm run report:values` | behelyettesített értékek, amelyek forrása nem látszik |
 
 ### Mi hol van
@@ -99,6 +103,8 @@ git add -A
 git commit -m "Mit változtattál"
 git push
 ```
+
+A `main` ágra küldött változtatás néhány perc múlva megjelenik a GitHub Pages oldalon is. A folyamatot a repó Actions fülén látod. Ha egy ellenőrzés hibát talál, a régi változat marad kint.
 
 Ha két gépen dolgozol, kezdéskor mindig `git pull`, befejezéskor mindig `git push`.
 

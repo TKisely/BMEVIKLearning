@@ -783,5 +783,213 @@
     "explain": "$\\mathbf D=\\varepsilon_0(1+\\chi)\\mathbf E=\\varepsilon_0\\varepsilon_r\\mathbf E$."
    }
   ]
+ },
+ {
+  "id": "emt-gy-energiasuruseg",
+  "title": "Elektromágneses tér energiasűrűsége",
+  "unit": "u02-maxwell",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-energia"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Levegőben egy pontban $E=50$ V/cm az elektromos és $H=10$ A/m a mágneses térerősség.",
+  "steps": [
+   {
+    "id": "E",
+    "prompt": "Mennyi $E$ V/m egységben?",
+    "hints": [
+     "1 V/cm azt jelenti, hogy 1 cm-en esik 1 V. Hány cm van egy méterben?"
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 5000.0,
+     "unit": "V/m"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.5,
+       "unit": "V/m"
+      },
+      "msg": "Fordítva váltottál. 1 V/cm = 100 V/m."
+     }
+    ],
+    "explain": "**Képlet:** $E=50\\cdot k$\n\n**Behelyettesítés:** $k\\mapsto100\\ \\mathrm{V/m}$\n\n**Számolva:** $E=5000\\ \\mathrm{V/m}$"
+   },
+   {
+    "id": "we",
+    "prompt": "Mekkora az elektromos energiasűrűség ($w_e$)?",
+    "hints": [
+     "$w_e=\\frac12\\varepsilon_0E^2$, SI egységekkel."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.00011067,
+     "unit": "J/m³"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.00022135,
+       "unit": "J/m³"
+      },
+      "msg": "Lemaradt az ½ szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $w_e=\\dfrac{\\varepsilon_0E^2}{2}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $E\\mapsto5000\\ \\mathrm{V/m}$\n\n**Számolva:** $w_e=1{,}107\\cdot10^{-4}\\ \\mathrm{J/m^3}$"
+   },
+   {
+    "id": "wm",
+    "prompt": "Mekkora a mágneses energiasűrűség ($w_m$)?",
+    "hints": [
+     "Ugyanaz az alak, csak a permittivitás helyére a permeabilitás, a térerősség helyére $H$ kerül."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 6.2832e-05,
+     "unit": "J/m³"
+    },
+    "mistakes": [
+     {
+      "when": {
+       "kind": "number",
+       "value": 0.00012566,
+       "unit": "J/m³"
+      },
+      "msg": "Lemaradt az ½ szorzó."
+     }
+    ],
+    "explain": "**Képlet:** $w_m=\\dfrac{\\mu_0H^2}{2}$\n\n**Behelyettesítés:** $\\mu_0\\mapsto1{,}2566\\cdot10^{-6}\\ \\mathrm{H/m}$, $H\\mapsto10\\ \\mathrm{A/m}$\n\n**Számolva:** $w_m=6{,}283\\cdot10^{-5}\\ \\mathrm{J/m^3}$"
+   },
+   {
+    "id": "w",
+    "prompt": "Mekkora a teljes energiasűrűség ($w$)?",
+    "hints": [
+     "A két tag összeadódik."
+    ],
+    "answer": {
+     "kind": "number",
+     "value": 0.00017351,
+     "unit": "J/m³"
+    },
+    "explain": "**Képlet:** $w=w_e+w_m$\n\n**Behelyettesítés:** $w_e\\mapsto1{,}107\\cdot10^{-4}\\ \\mathrm{J/m^3}$, $w_m\\mapsto6{,}283\\cdot10^{-5}\\ \\mathrm{J/m^3}$\n\n**Számolva:** $w=1{,}735\\cdot10^{-4}\\ \\mathrm{J/m^3}$"
+   }
+  ],
+  "summary": "A két tagot mindig külön számold, és előbb válts SI egységre.",
+  "jelek": {
+   "w_e": "elektromos energiasűrűség",
+   "w_m": "mágneses energiasűrűség",
+   "w": "teljes energiasűrűség",
+   "E": "elektromos térerősség",
+   "H": "mágneses térerősség",
+   "\\varepsilon_0": "vákuum permittivitása",
+   "\\mu_0": "vákuum permeabilitása",
+   "k": "váltószám"
+  }
+ },
+ {
+  "id": "emt-gy-poynting-tagok",
+  "title": "A Poynting-tétel tagjai",
+  "unit": "u02-maxwell",
+  "tipus": "gyakorlo",
+  "tema": [
+   "emt-energia",
+   "emt-maxwell"
+  ],
+  "origin": "Saját gyakorló feladat",
+  "statement": "Egy $V$ térfogat energiamérlege ($A$ a határoló felület):\n\n$$-\\frac{\\mathrm d}{\\mathrm dt}\\int_V w\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A+\\int_V\\frac{J^2}{\\sigma}\\,\\mathrm dV-\\int_V\\mathbf J\\cdot\\mathbf E_b\\,\\mathrm dV$$",
+  "steps": [
+   {
+    "id": "sugarzas",
+    "prompt": "Mit fejez ki az $\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$ tag?",
+    "hints": [
+     "$\\mathbf S$ egysége W/m², és felületre integráljuk."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A felületen kiáramló teljesítményt",
+       "correct": true
+      },
+      {
+       "text": "A vezetőben hővé váló teljesítményt",
+       "why": "Az a $\\int J^2/\\sigma\\,\\mathrm dV$ tag."
+      },
+      {
+       "text": "A térben tárolt energiát",
+       "why": "Azt a $w$ energiasűrűség térfogati integrálja adja."
+      },
+      {
+       "text": "A generátor által leadott teljesítményt",
+       "why": "Azt a beiktatott térerősséget ($\\mathbf E_b$) tartalmazó tag adja."
+      }
+     ]
+    },
+    "explain": "$\\mathbf S=\\mathbf E\\times\\mathbf H$ a teljesítménysűrűség, zárt felületre vett integrálja a felületen át távozó teljesítmény."
+   },
+   {
+    "id": "szigetelo",
+    "prompt": "A térfogatban csak ideális szigetelő van, áram nem folyik. Mely tagok maradnak meg?",
+    "hints": [
+     "Nézd meg, melyik tagban szerepel $\\mathbf J$."
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "Az energiaváltozás és a felületi tag",
+       "correct": true
+      },
+      {
+       "text": "Az energiaváltozás és a Joule-hő",
+       "why": "Joule-hő csak áram mellett van. Itt $\\mathbf J=\\mathbf 0$."
+      },
+      {
+       "text": "Csak a felületi tag",
+       "why": "A tárolt energia ettől még változhat az időben, ezt épp a felületen átáramló teljesítmény fedezi."
+      },
+      {
+       "text": "A felületi tag és a generátor tagja",
+       "why": "A generátor tagjában is ott az áramsűrűség, ami nulla."
+      }
+     ]
+    },
+    "explain": "$\\mathbf J=\\mathbf 0$ miatt mindkét áramos tag kiesik: $-\\frac{\\mathrm d}{\\mathrm dt}\\int_V w\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$."
+   },
+   {
+    "id": "stacionarius",
+    "prompt": "Időben állandó (stacionárius) a tér. Melyik tag lesz nulla?",
+    "hints": [
+     "Melyik tagban van időbeli derivált?"
+    ],
+    "answer": {
+     "kind": "choice",
+     "options": [
+      {
+       "text": "A tárolt energia időbeli változása",
+       "correct": true
+      },
+      {
+       "text": "A felületen átáramló teljesítmény",
+       "why": "Egyenáramú vezetőbe is a felületén át áramlik be a veszteséget fedező teljesítmény."
+      },
+      {
+       "text": "A Joule-hő",
+       "why": "Egyenáram is melegíti a vezetőt."
+      },
+      {
+       "text": "A generátor teljesítménye",
+       "why": "Egyenáramnál is a generátor fedezi a veszteséget."
+      }
+     ]
+    },
+    "explain": "Állandó térben $w$ nem függ az időtől, ezért a deriváltja nulla. A többi tag egyensúlyt tart."
+   }
+  ],
+  "summary": "Recept: írd fel mind a négy tagot, aztán húzd ki azt, amelyikben a feladat szerint nulla mennyiség áll."
  }
 ]
