@@ -43,7 +43,7 @@
       "msg": "Az „egyik félben sincs” nem lehetséges: a szemcsék a tartályban vannak, tehát valamelyik félben ott vannak."
      }
     ],
-    "explain": "Három lehetőség: **B** (csak bal), **J** (csak jobb), **BJ** (mindkettő). A szemcsék számát nem kell feljegyezni, csak a jelenlétet.",
+    "explain": "Egy színnél csak azt kell feljegyezned, hogy a két féltartályban jelen van-e. Három lehetőség marad: **B** (csak bal), **J** (csak jobb), **BJ** (mindkettő). A szemcsék száma nem lényeges, ezért az 5 bal oldali és az 500 bal oldali kék szemcse ugyanaz az állapot.\n\nKét féltartályra elvileg $2^2=4$ jelenléti minta volna, de a negyedik azt jelentené, hogy a szín sehol sincs. Ez nem fordulhat elő, mert a szemcsék a tartályban maradnak, legfeljebb a hártyán jutnak át.",
     "reviewed": [
      "N6"
     ]
@@ -116,7 +116,7 @@
       }
      ]
     },
-    "explain": "Bármely egyértelműen megfejthető kódra $\\bar L\\ge H$. A valószínűségek ismeretlenek; egyformát feltételezve $H=\\operatorname{ld}M$, ez a legnagyobb lehetséges entrópia, tehát bármely eloszlásra elegendő."
+    "explain": "Bármely egyértelműen megfejthető kódra $\\bar L\\ge H$, vagyis az átlagos kódszóhossz nem lehet kisebb a forrás entrópiájánál. Az entrópia az egy feljegyzésben átlagosan lévő információ, ennél kevesebb biten veszteség nélkül nem írható le.\n\nA feladat nem ad valószínűségeket. Egyforma valószínűségekkel $H=\\operatorname{ld}M$, és ez az adott állapotszám mellett a legnagyobb lehetséges entrópia. Ha az állapotok valójában nem egyformán valószínűek, az entrópia kisebb, tehát a korlát is lejjebb kerül.\n\nAz $\\lceil\\operatorname{ld}M\\rceil=4$ bit azért nem jó válasz, mert az egy megvalósítható kód hossza, nem pedig olyan érték, amely alá nem lehet menni."
    },
    {
     "id": "H",
@@ -165,7 +165,7 @@
       "msg": "Ez $\\lg9$ (tízes alapú). A bit kettes alapú logaritmust kér: osztani kell $\\lg2$-vel."
      }
     ],
-    "explain": "**Képlet:** $H=\\operatorname{ld}M$ (egyforma valószínűségek)\n\n**Behelyettesítés:** $M\\mapsto9$\n\n**Számolva:** $H=\\dfrac{\\lg9}{\\lg2}=\\dfrac{0{,}9542}{0{,}3010}=3{,}17\\ \\mathrm{bit}$\n\na) válasz: $\\bar L\\ge3{,}17$ bit/feljegyzés."
+    "explain": "**Képlet:** $H=\\operatorname{ld}M$ (egyforma valószínűségek)\n\n**Behelyettesítés:** $M\\mapsto9$\n\n**Számolva:** $H=\\dfrac{\\lg9}{\\lg2}=\\dfrac{0{,}9542}{0{,}3010}=3{,}17\\ \\mathrm{bit}$\n\na) válasz: $\\bar L\\ge3{,}17$ bit/feljegyzés.\n\nEgyforma valószínűségeknél az entrópia összegében mind a 9 tag azonos: $9\\cdot\\frac19\\operatorname{ld}9=\\operatorname{ld}9$. A számológép tízes alapú logaritmusával ezért elég egy osztás. Az eredmény hihető, mert $2^3=8<9<16=2^4$, tehát 3 és 4 bit között kell lennie, a 3-hoz közelebb. Az entrópiát nem szabad egészre kerekíteni, mert átlagról van szó, az pedig lehet tört."
    },
    {
     "id": "hosszak",
@@ -195,7 +195,7 @@
       }
      ]
     },
-    "explain": "| lépés | összevonás | új elem |\n|---|---|---|\n| 1–4 | $1/9+1/9$ négyszer | A, B, C, D ($2/9$) |\n| 5 | maradék $1/9$ + A | E ($3/9$) |\n| 6 | B + C | F ($4/9$) |\n| 7 | D + E | G ($5/9$) |\n| 8 | F + G | gyökér (1) |\n\nAz A alatti két állapot 4 mélyen, a többi hét 3 mélyen van."
+    "explain": "A Huffman-eljárás minden lépésben a két legkisebb valószínűségű elemet vonja össze. Kilenc elemből nyolc összevonás után marad egyetlen gyökér.\n\n| lépés | összevonás | új elem |\n|---|---|---|\n| 1-4 | $1/9+1/9$ négyszer | A, B, C, D ($2/9$) |\n| 5 | maradék $1/9$ + A | E ($3/9$) |\n| 6 | B + C | F ($4/9$) |\n| 7 | D + E | G ($5/9$) |\n| 8 | F + G | gyökér (1) |\n\nA kódszó hossza az, hogy hány összevonáson megy át az állapot a gyökérig. Az A alatti két állapot 4 mélyen van, mert az A, az E, a G és a gyökér összevonásában is részt vesz. A többi hét állapot 3 mélyen van.\n\nA szemlélet is ezt adja: egy 8 levelű, 3 mély fában egy levelet kettéosztasz, így 7 darab 3 bites és 2 darab 4 bites levél lesz. Egyforma valószínűségeknél a fa a lehető legkiegyensúlyozottabb."
    },
    {
     "id": "kraft",
@@ -227,7 +227,7 @@
       "msg": "Kimaradt a két 4 bites kódszó ($2\\cdot\\tfrac1{16}$)."
      }
     ],
-    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto7$, $l_1\\mapsto3$, $n_2\\mapsto2$, $l_2\\mapsto4$\n\n**Számolva:** $K=7\\cdot\\tfrac18+2\\cdot\\tfrac1{16}=\\tfrac78+\\tfrac2{16}=1$\n\nA Kraft-feltétel teljesül, és egyenlőséggel: a kód **teljes** prefix kód, a kódfában nincs szabad ág."
+    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto7$, $l_1\\mapsto3$, $n_2\\mapsto2$, $l_2\\mapsto4$\n\n**Számolva:** $K=7\\cdot\\tfrac18+2\\cdot\\tfrac1{16}=\\tfrac78+\\tfrac2{16}=1$\n\nA Kraft-feltétel teljesül, és egyenlőséggel: a kód **teljes** prefix kód, a kódfában nincs szabad ág.\n\nA $2^{-l}$ tag azt mutatja meg, hogy egy $l$ bites kódszó a kódfa mekkora részét foglalja el. Egy 3 bites szó a fa nyolcadát, egy 4 bites a tizenhatodát viszi el. A hét 3 bites szó után pontosan egy nyolcad marad, és ezt tölti ki a két 4 bites szó. Ha az összeg 1-nél kisebb lenne, valamelyik kódszót még rövidíteni lehetne, ha pedig nagyobb, akkor ilyen prefix kód nem létezne."
    },
    {
     "id": "kod",
@@ -256,7 +256,7 @@
       }
      ]
     },
-    "explain": "A hét 3 bites szó a $\\texttt{000}\\ldots\\texttt{110}$ ágakat foglalja el, a szabadon maradt $\\texttt{111}$ ágat két 4 bites szó ($\\texttt{1110}$, $\\texttt{1111}$) osztja fel. Egyik szó sem eleje a másiknak."
+    "explain": "A prefix kód feltétele, hogy egyik kódszó se legyen egy másik eleje. A hét 3 bites szó a $\\texttt{000}\\ldots\\texttt{110}$ ágakat foglalja el, így egyedül a $\\texttt{111}$ ág marad szabadon. Ezt osztja fel a két 4 bites szó, az $\\texttt{1110}$ és az $\\texttt{1111}$.\n\nAz ellenőrzéshez elég a rövidebb szavakat a hosszabbak elejével összevetned. Mindkét 4 bites szó $\\texttt{111}$-gyel kezdődik, és a $\\texttt{111}$ nem kódszó, tehát nincs ütközés. A vevő így azonnal tud dönteni: ha a három beolvasott bit nem $\\texttt{111}$, a kódszó véget ért, ha $\\texttt{111}$, akkor még egy bitet olvas. A hibás készletekben mindig egy 3 bites szó áll valamelyik 4 bites elején."
    },
    {
     "id": "atl",
@@ -367,7 +367,7 @@
       "msg": "Ez a b) rész hosszainak összege. Itt négy **4** bites kódszó van: $4\\cdot\\tfrac1{16}=\\tfrac4{16}$, nem $\\tfrac4{32}$."
      }
     ],
-    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}+n_3\\cdot2^{-l_3}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$, $n_3\\mapsto4$, $l_3\\mapsto4$\n\n**Számolva:** $K=\\dfrac{8+6+4}{16}=\\dfrac{18}{16}=1{,}125$"
+    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}+n_3\\cdot2^{-l_3}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$, $n_3\\mapsto4$, $l_3\\mapsto4$\n\n**Számolva:** $K=\\dfrac{8+6+4}{16}=\\dfrac{18}{16}=1{,}125$\n\nMinden $l$ bites kódszó a kódfa $2^{-l}$ részét foglalja le, a Kraft-összeg tehát a kódszavak együttes helyigénye. A közös nevező azért 16, mert a leghosszabb szó 4 bites. A két 2 bites szó 8, a három 3 bites 6, a négy 4 bites 4 tizenhatodot kér, ez együtt 18 a rendelkezésre álló 16 helyett. Az összeg nagyobb 1-nél, a hosszak tehát túl rövidek ennyi kódszóhoz."
    },
    {
     "id": "a_lehet",
@@ -438,7 +438,7 @@
       }
      ]
     },
-    "explain": "McMillan: minden egyértelműen megfejthető kódra $\\sum2^{-l_i}\\le1$. Kraft: ha $\\sum2^{-l_i}\\le1$, létezik ilyen hosszú prefix kód. A „nem lehet” következtetéshez McMillan kell."
+    "explain": "A két tétel két különböző irányt mond ki, ezért kell őket szétválasztani.\n\n- **McMillan:** minden egyértelműen megfejthető kódra $\\sum2^{-l_i}\\le1$. Ha tehát $K>1$, akkor semmilyen egyértelműen megfejthető kód nem létezik.\n- **Kraft:** ha $\\sum2^{-l_i}\\le1$, akkor létezik ilyen hosszú prefix kód, és minden prefix kód teljesíti is az egyenlőtlenséget.\n\nAz a) kérdés nem csak prefix kódról szól. Kraft tételéből önmagában csak az következne, hogy prefix kód nincs, és nyitva maradna, hogy egy nem prefix, de megfejthető kód létezhet-e. Ezt a lehetőséget McMillan tétele zárja ki, ezért a „nem lehet” következtetéshez rá kell hivatkoznod."
    },
    {
     "id": "b_K",
@@ -471,7 +471,7 @@
       "msg": "Kimaradtak az 5 bites kódszavak ($4\\cdot\\tfrac1{32}=\\tfrac18$)."
      }
     ],
-    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}+n_3\\cdot2^{-l_3}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$, $n_3\\mapsto4$, $l_3\\mapsto5$\n\n**Számolva:** $K=\\dfrac{16+12+4}{32}=1$"
+    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}+n_3\\cdot2^{-l_3}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$, $n_3\\mapsto4$, $l_3\\mapsto5$\n\n**Számolva:** $K=\\dfrac{16+12+4}{32}=1$\n\nA leghosszabb kódszó most 5 bites, ezért a közös nevező 32. Az a) részhez képest csak a négy leghosszabb szó változott: 4 bit helyett 5 bitesek, így együtt $4/16$ helyett csak $4/32=1/8$ részt kérnek. A 2 és 3 bites szavak után éppen ennyi, $1-\\tfrac78=\\tfrac18$ marad a kódfából. Az összeg ezért pontosan 1, a kódszavak hézag nélkül kitöltik a fát."
    },
    {
     "id": "b_letezik",
@@ -513,7 +513,7 @@
       "msg": "A Kraft-feltétel $K\\le1$; itt $K=1$, ami **teljesíti** (egyenlőséggel). Tehát létezik prefix kód."
      }
     ],
-    "explain": "$K=1\\le1$: Kraft tétele szerint létezik ilyen hosszú prefix kód, és teljes: a kódfa minden ága kódszóban végződik."
+    "explain": "Kraft tétele szerint ha $K\\le1$, akkor létezik ilyen hosszú prefix kód. Itt $K=1$, a feltétel egyenlőséggel teljesül, tehát a válasz igen. Az egyenlőség nem határeset, amelytől tartanod kellene, mert a tétel megengedi.\n\nA $K=1$ azt is jelenti, hogy a kód teljes: a kódfa minden ága kódszóban végződik, új kódszó már nem fér el benne. A tétel a létezést mondja ki, a konkrét kódot a következő lépésekben a részösszegekkel szerkeszted meg."
    },
    {
     "id": "b_S6",
@@ -546,7 +546,7 @@
       "msg": "Ez már $S_7$: a hatodik szó saját $\\tfrac1{32}$-ét nem kell hozzáadni."
      }
     ],
-    "explain": "**Képlet:** $S_6=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$\n\n**Számolva:** $S_6=0{,}5+0{,}375=0{,}875$\n\nAz első öt kódszó két 2 bites és három 3 bites, a részösszeg ezek $2^{-l}$ tagjait adja össze."
+    "explain": "**Képlet:** $S_6=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto2$, $l_1\\mapsto2$, $n_2\\mapsto3$, $l_2\\mapsto3$\n\n**Számolva:** $S_6=0{,}5+0{,}375=0{,}875$\n\nAz első öt kódszó két 2 bites és három 3 bites, a részösszeg ezek $2^{-l}$ tagjait adja össze.\n\nA részösszeg azt mutatja meg, hogy a kódfa mekkora részét foglalták el az előző kódszavak, vagyis hol kezdődik a következő szó szabad helye. A hatodik szó előtt öt szó van, ezért a saját $2^{-5}$ tagját még nem szabad hozzáadnod. A maradék $1-0{,}875=0{,}125=4\\cdot2^{-5}$, ez éppen elég a négy darab 5 bites kódszóra."
    },
    {
     "id": "b_szo6",
@@ -576,7 +576,7 @@
       }
      ]
     },
-    "explain": "$0{,}875=0{,}11100_2$, az első 5 jegy: $\\texttt{11100}$."
+    "explain": "A kódszó a részösszeg kettedes tört alakjának első $l_6=5$ jegye. A felbontás: $0{,}875=\\tfrac12+\\tfrac14+\\tfrac18$, tehát $0{,}875=0{,}111_2$. Ez csak három jegy, ezért jobbról nullákkal kell 5 jegyre kiegészítened: $0{,}11100_2$, a kódszó $\\texttt{11100}$.\n\nA nullákat azért a végére írod, mert a tört végén nem változtatnak az értéken. A $\\texttt{00111}$ más számot jelentene, és a $\\texttt{00}$ kódszóval is ütközne. Az eredmény a szabadon maradt $\\texttt{111}$ ág első 5 bites szava, így egyik korábbi kódszó sem az eleje."
    },
    {
     "id": "b_prefix",
@@ -670,7 +670,7 @@
       "msg": "Ez csak a 3. sor ($\\mathbf g_3$). A 011 üzenetben a 2. bit is 1-es: $\\mathbf g_2\\oplus\\mathbf g_3$."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf c=\\mathbf u\\mathbf G$\n\n**Behelyettesítés:** $\\mathbf u=011$ ↦ $\\mathbf g_2\\oplus\\mathbf g_3=0101001\\oplus0010110$\n\n**Számolva:** $\\mathbf c=0111111$ (súlya 6). Az első három bit maga az üzenet: a kód szisztematikus."
+    "explain": "**Képlet:** $\\mathbf c=\\mathbf u\\mathbf G$\n\n**Behelyettesítés:** $\\mathbf u=011$ ↦ $\\mathbf g_2\\oplus\\mathbf g_3=0101001\\oplus0010110$\n\n**Számolva:** $\\mathbf c=0111111$ (súlya 6). Az első három bit maga az üzenet: a kód szisztematikus.\n\nA sorvektorral való szorzás azt jelenti, hogy a $\\mathbf G$ azon sorait adod össze modulo 2, ahol az üzenetben 1 áll. A $011$ üzenetben a 2. és a 3. bit 1, ezért a második és a harmadik sor kell. Az összeadás bitenkénti XOR, átvitel nincs: ahol a két sor egyezik, ott 0, ahol eltér, ott 1 lesz. Itt csak az első bit egyezik (mindkettő 0), ezért lett a többi hat bit mind 1."
    },
    {
     "id": "c111",
@@ -708,7 +708,7 @@
       "msg": "Mod 2 kell összeadni: $1+1=0$, nem 2."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf c=\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Behelyettesítés:** $1001010\\oplus0101001\\oplus0010110$\n\n**Számolva:** $\\mathbf c=1110101$. Mind a nyolc kódszó:\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c$ | 0000000 | 0010110 | 0101001 | 0111111 | 1001010 | 1011100 | 1100011 | 1110101 |\n| $w(\\mathbf c)$ | 0 | 3 | 3 | 6 | 3 | 4 | 4 | 5 |"
+    "explain": "**Képlet:** $\\mathbf c=\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Behelyettesítés:** $1001010\\oplus0101001\\oplus0010110$\n\n**Számolva:** $\\mathbf c=1110101$. Mind a nyolc kódszó:\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c$ | 0000000 | 0010110 | 0101001 | 0111111 | 1001010 | 1011100 | 1100011 | 1110101 |\n| $w(\\mathbf c)$ | 0 | 3 | 3 | 6 | 3 | 4 | 4 | 5 |\n\nAz üzenet mindhárom bitje 1, ezért mind a három sort össze kell adnod. Gyorsabb, ha felhasználod az előző eredményt: $\\mathbf c(111)=\\mathbf c(100)\\oplus\\mathbf c(011)=1001010\\oplus0111111=1110101$. Ez a kód linearitásából következik, hiszen két kódszó összege is kódszó. Ellenőrzésnek nézd meg az első három bitet: szisztematikus kódnál ott magának az üzenetnek, tehát 111-nek kell állnia."
    },
    {
     "id": "dmin",
@@ -741,7 +741,7 @@
       "msg": "Ez a legnagyobb súly (0111111). A hibák a legközelebbi kódszavak között okoznak bajt: a **minimum** kell."
      }
     ],
-    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w(\\mathbf c)$ ↦ 3, 3, 6, 3, 4, 4, 5\n\n**Számolva:** $d_{\\min}=3$. Lineáris kódnál ez egyben a legkisebb páronkénti távolság, mert két kódszó XOR-ja is kódszó."
+    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w(\\mathbf c)$ ↦ 3, 3, 6, 3, 4, 4, 5\n\n**Számolva:** $d_{\\min}=3$. Lineáris kódnál ez egyben a legkisebb páronkénti távolság, mert két kódszó XOR-ja is kódszó.\n\nA linearitás sok munkát takarít meg. Két kódszó távolsága a XOR-juk súlya, és ez a XOR szintén kódszó. Így a 28 pár összehasonlítása helyett elég a hét nem nulla kódszó súlyát megnézned. A csupa nulla szót ki kell hagyni, mert az egy kódszó önmagától mért távolságának felel meg. A 3-as minimumot három kódszó is eléri, ezek éppen a $\\mathbf G$ sorai."
    },
    {
     "id": "t",
@@ -861,7 +861,7 @@
       "msg": "A nulla szindróma azt jelentené, hogy $\\mathbf v$ kódszó, de 1111011 nincs a nyolc kódszó között. Számold újra az XOR-t."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf s=\\mathbf v\\mathbf H^{\\mathsf T}$\n\n**Behelyettesítés:** 1., 2., 3., 4., 6., 7. sor ↦ $1010,\\ 1001,\\ 0110,\\ 1000,\\ 0010,\\ 0001$\n\n**Számolva:** $1010\\oplus1001=0011$, $\\oplus0110=0101$, $\\oplus1000=1101$, $\\oplus0010=1111$, $\\oplus0001=1110$, tehát $\\mathbf s=1110\\ne\\mathbf 0$: hiba történt."
+    "explain": "**Képlet:** $\\mathbf s=\\mathbf v\\mathbf H^{\\mathsf T}$\n\n**Behelyettesítés:** 1., 2., 3., 4., 6., 7. sor ↦ $1010,\\ 1001,\\ 0110,\\ 1000,\\ 0010,\\ 0001$\n\n**Számolva:** $1010\\oplus1001=0011$, $\\oplus0110=0101$, $\\oplus1000=1101$, $\\oplus0010=1111$, $\\oplus0001=1110$, tehát $\\mathbf s=1110\\ne\\mathbf 0$: hiba történt.\n\nA szorzásnál a $\\mathbf H^{\\mathsf T}$ azon sorait kell összeadnod, ahol a vett szóban 1 áll. Egyedül az 5. bit nulla, ezért csak az ötödik sor ($0100$) marad ki. A szindróma kizárólag a hibamintától függ, mert kódszóra $\\mathbf c\\mathbf H^{\\mathsf T}=\\mathbf 0$, így $\\mathbf s=\\mathbf e\\mathbf H^{\\mathsf T}$. Ellenőrizheted az első három bitből is: $111$ kódszava $1110101$, ennek paritásrésze $0101$, a vett paritásrész $1011$, a kettő XOR-ja szintén $1110$."
    },
    {
     "id": "egyhiba",
@@ -947,7 +947,7 @@
       "msg": "Ez az egyik, de van egy másik kódszó is ugyanilyen távolságra: $1111011\\oplus1000100=0111111$."
      }
     ],
-    "explain": "**Képlet:** $\\hat{\\mathbf c}=\\mathbf v\\oplus\\hat{\\mathbf e}$\n\n**Behelyettesítés:** $\\hat{\\mathbf e}$ ↦ 1000100, illetve 0011000\n\n**Számolva:** $1111011\\oplus1000100=0111111$ és $1111011\\oplus0011000=1100011$. A távolságok a nyolc kódszótól:\n\n| $\\mathbf c$ | 0000000 | 0010110 | 0101001 | 0111111 | 1001010 | 1011100 | 1100011 | 1110101 |\n|---|---|---|---|---|---|---|---|---|\n| $d(\\mathbf v,\\mathbf c)$ | 6 | 5 | 3 | **2** | 3 | 4 | **2** | 3 |"
+    "explain": "**Képlet:** $\\hat{\\mathbf c}=\\mathbf v\\oplus\\hat{\\mathbf e}$\n\n**Behelyettesítés:** $\\hat{\\mathbf e}$ ↦ 1000100, illetve 0011000\n\n**Számolva:** $1111011\\oplus1000100=0111111$ és $1111011\\oplus0011000=1100011$. A távolságok a nyolc kódszótól:\n\n| $\\mathbf c$ | 0000000 | 0010110 | 0101001 | 0111111 | 1001010 | 1011100 | 1100011 | 1110101 |\n|---|---|---|---|---|---|---|---|---|\n| $d(\\mathbf v,\\mathbf c)$ | 6 | 5 | 3 | **2** | 3 | 4 | **2** | 3 |\n\nA két hibamintát a szindróma adja: olyan sorpárokat kell keresned a $\\mathbf H^{\\mathsf T}$-ben, amelyek összege $1110$. Az 1. és 5. sor, valamint a 3. és 4. sor ilyen. Egybites megoldás nincs, ezért 2-nél közelebbi kódszó sem lehet.\n\nA többi felajánlott szó mind kódszó, de messzebb van. Az $1110101$ és a $0101001$ távolsága 3, az $1011100$ távolsága 4. Az $1110101$ azért csábító, mert az első három bitje egyezik a vett szóéval, de a hiba az üzenetbiteket ugyanúgy érheti, mint a paritásbiteket, ezért mind a hét bitet össze kell hasonlítanod."
    },
    {
     "id": "dontes",
@@ -1025,7 +1025,7 @@
       "msg": "Ugyanaz a két sor, de a feladat sorrendjében: így $\\mathbf G$ eleje nem egységmátrix, és $\\mathbf u\\mathbf G$ a 01 üzenetből az 1011-et adná. Első sor a 10 üzenet kódszava (1011)."
      }
     ],
-    "explain": "$$\\mathbf G=\\begin{bmatrix}1&0&1&1\\\\0&1&1&1\\end{bmatrix}=[\\mathbf I_2\\mid\\mathbf B],\\qquad \\mathbf B=\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$$\nA negyedik kódszó: $11\\mapsto1011\\oplus0111=1100$. A kód: $\\{0000,\\ 0111,\\ 1011,\\ 1100\\}$."
+    "explain": "A generátormátrix sorai az egységvektor-üzenetek kódszavai. Az első sor a $10$ üzenethez tartozó $1011$, a második a $01$ üzenethez tartozó $0111$:\n\n$$\\mathbf G=\\begin{bmatrix}1&0&1&1\\\\0&1&1&1\\end{bmatrix}=[\\mathbf I_2\\mid\\mathbf B],\\qquad \\mathbf B=\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$$\n\nA sorrendre figyelj, mert a feladat a $01$ üzenetet adja meg előbb. Ha a sorokat felcserélnéd, a bal oldalon nem egységmátrix állna. Így viszont a kód szisztematikus, a kódszó első két bitje maga az üzenet.\n\nA negyedik kódszó a két sor összege: $11\\mapsto1011\\oplus0111=1100$. A nulla üzenethez mindig a csupa nulla szó tartozik, tehát a kód $\\{0000,\\ 0111,\\ 1011,\\ 1100\\}$."
    },
    {
     "id": "d1011",
@@ -1049,7 +1049,7 @@
       "msg": "Az egyező helyeket számoltad. A Hamming-távolság az **eltérő** helyek száma: $1010\\oplus1011=0001$."
      }
     ],
-    "explain": "**Képlet:** $d(\\underline v,\\mathbf c)=w(\\underline v\\oplus\\mathbf c)$\n\n**Behelyettesítés:** $1010\\oplus1011=0001$\n\n**Számolva:** $d=1$. A négy kódszóval:\n\n| $\\mathbf c$ | 0000 | 0111 | 1011 | 1100 |\n|---|---|---|---|---|\n| $d(\\underline v,\\mathbf c)$ | 2 | 3 | **1** | 2 |"
+    "explain": "**Képlet:** $d(\\underline v,\\mathbf c)=w(\\underline v\\oplus\\mathbf c)$\n\n**Behelyettesítés:** $1010\\oplus1011=0001$\n\n**Számolva:** $d=1$. A négy kódszóval:\n\n| $\\mathbf c$ | 0000 | 0111 | 1011 | 1100 |\n|---|---|---|---|---|\n| $d(\\underline v,\\mathbf c)$ | 2 | 3 | **1** | 2 |\n\nA Hamming-távolság azt számolja meg, hány helyen tér el a két szó. A XOR éppen az eltérő helyeken ad 1-et, ezért a távolság a XOR súlya. A táblázat alapján csak az $1011$ van 1 távolságra. Ez azért fontos, mert $p<1/2$ mellett a kevesebb hiba a valószínűbb, a legközelebbi kódszó tehát a legvalószínűbb küldött szó."
    },
    {
     "id": "u",
@@ -1096,7 +1096,7 @@
       "msg": "Az 1100 kódszó 2 távolságra van, az 1011 csak 1-re."
      }
     ],
-    "explain": "$\\hat{\\mathbf c}=1011$ (csak a 4. bitben tér el), így $\\hat{\\mathbf u}=10$. Ez az egyetlen 1 távolságú kódszó."
+    "explain": "A legvalószínűbb küldött kódszó a vett szóhoz legközelebbi, mert $p<1/2$ esetén a kevesebb hiba a valószínűbb. Ez $\\hat{\\mathbf c}=1011$, amely csak a 4. bitben tér el a vett $1010$-tól, és ez az egyetlen 1 távolságú kódszó.\n\nA kérdés az üzenetre vonatkozik, nem a kódszóra. A kód szisztematikus, ezért az üzenet a kódszó első két bitje: $\\hat{\\mathbf u}=10$.\n\nA döntés csak a legvalószínűbb válasz, nem bizonyosság. Két hibával a $0000$ és az $1100$ kódszóból is $1010$ lehetett volna, de ennek kisebb a valószínűsége."
    },
    {
     "id": "HT",
@@ -1135,7 +1135,7 @@
       "msg": "Fordított sorrend: $\\mathbf B$ kerül felülre, az egységmátrix alulra."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_2]$, $\\mathbf H^{\\mathsf T}=\\begin{bmatrix}\\mathbf B\\\\\\mathbf I_2\\end{bmatrix}$\n\n$$\\mathbf H=\\begin{bmatrix}1&1&1&0\\\\1&1&0&1\\end{bmatrix},\\qquad \\mathbf H^{\\mathsf T}=\\begin{bmatrix}1&1\\\\1&1\\\\1&0\\\\0&1\\end{bmatrix}$$\nEllenőrzés: $1011\\cdot\\mathbf H^{\\mathsf T}=11\\oplus10\\oplus01=00$."
+    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_2]$, $\\mathbf H^{\\mathsf T}=\\begin{bmatrix}\\mathbf B\\\\\\mathbf I_2\\end{bmatrix}$\n\n$$\\mathbf H=\\begin{bmatrix}1&1&1&0\\\\1&1&0&1\\end{bmatrix},\\qquad \\mathbf H^{\\mathsf T}=\\begin{bmatrix}1&1\\\\1&1\\\\1&0\\\\0&1\\end{bmatrix}$$\nEllenőrzés: $1011\\cdot\\mathbf H^{\\mathsf T}=11\\oplus10\\oplus01=00$.\n\nA $\\mathbf H$ felírásához a $\\mathbf G$ jobb oldali $\\mathbf B$ részét transzponálod, és mellé írod az egységmátrixot. A $\\mathbf B$ itt szimmetrikus, ezért a transzponálás nem változtat rajta. A $\\mathbf H^{\\mathsf T}$ sorai az egybites hibák szindrómái. Az első két sor egyforma ($11$), ezért az 1. és a 2. bit hibája nem különböztethető meg egymástól. Ez már előre jelzi, hogy a kód nem tud minden egybites hibát javítani."
    },
    {
     "id": "s",
@@ -1183,7 +1183,7 @@
       "msg": "A nulla szindróma azt jelentené, hogy 1010 kódszó, pedig nincs a négy kódszó között."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf s=\\underline v\\,\\mathbf H^{\\mathsf T}$\n\n**Behelyettesítés:** 1. sor ↦ $11$, 3. sor ↦ $10$\n\n**Számolva:** $\\mathbf s=11\\oplus10=01$. Ez csak a $\\mathbf H^{\\mathsf T}$ 4. sorával egyezik: a 4. bit hibás, $1010\\oplus0001=1011$, egyezik az a) résszel."
+    "explain": "**Képlet:** $\\mathbf s=\\underline v\\,\\mathbf H^{\\mathsf T}$\n\n**Behelyettesítés:** 1. sor ↦ $11$, 3. sor ↦ $10$\n\n**Számolva:** $\\mathbf s=11\\oplus10=01$. Ez csak a $\\mathbf H^{\\mathsf T}$ 4. sorával egyezik: a 4. bit hibás, $1010\\oplus0001=1011$, egyezik az a) résszel.\n\nA vett szó 1. és 3. bitje 1, ezért a $\\mathbf H^{\\mathsf T}$ első és harmadik sorát kell összeadnod modulo 2. Az eredmény nem nulla, tehát a vett szó nem kódszó, hiba biztosan történt. A $01$ szindróma szerencsés eset, mert csak egyetlen sorral egyezik. Ha $11$ jött volna ki, az 1. és a 2. bit hibája egyformán szóba jönne, és nem tudnál dönteni."
    },
    {
     "id": "dmin",
@@ -1216,7 +1216,7 @@
       "msg": "A csupa nulla kódszó súlyát nem szabad figyelembe venni."
      }
     ],
-    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w(0111)=3$, $w(1011)=3$, $w(1100)=2$\n\n**Számolva:** $d_{\\min}=2$."
+    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w(0111)=3$, $w(1011)=3$, $w(1100)=2$\n\n**Számolva:** $d_{\\min}=2$.\n\nLineáris kódnál a kódtávolság a nem nulla kódszavak legkisebb súlya, mert két kódszó XOR-ja is kódszó. A legkisebb súlyú az $1100$, amelyet a feladat nem adott meg, csak a két ismert kódszó összegeként kaptad meg. Ha csak a megadott kódszavak súlyát néznéd, tévesen 3-at kapnál. A 2-es távolság párban is látszik: $0111\\oplus1011=1100$, a két megadott kódszó is csak két bitben tér el."
    },
    {
     "id": "jelez_javit",
@@ -1240,7 +1240,7 @@
       "msg": "Ez $d_{\\min}=3$ esetén lenne. A 1100 kódszó súlya 2, tehát $d_{\\min}=2$, és $t_d=2-1=1$."
      }
     ],
-    "explain": "**Képlet:** $t_d=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_d=2-1=1$\n\nEgy hiba egy kódszót sem visz át másikba (ahhoz 2 kellene), ezért mindig feltűnik."
+    "explain": "**Képlet:** $t_d=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_d=2-1=1$\n\nEgy hiba egy kódszót sem visz át másikba (ahhoz 2 kellene), ezért mindig feltűnik.\n\nA hiba akkor marad észrevétlen, ha a vett szó egy másik kódszó. Ehhez legalább $d_{\\min}$ bitnek kell megváltoznia, ezért $d_{\\min}-1$ hibát a kód mindig észrevesz. Két hibára ez már nem igaz: a $0000$ az első két bit hibájával $1100$ lesz, ami szintén kódszó, tehát a szindrómája nulla. Más kétbites hibákat a kód jelezhet, de a „biztosan” szó miatt csak az 1 számít."
    },
    {
     "id": "jelez_javit_2",
@@ -1272,7 +1272,7 @@
       "msg": "A hibák száma egész: $\\lfloor0{,}5\\rfloor=0$."
      }
     ],
-    "explain": "**Képlet:** $t_j=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_j=\\lfloor0{,}5\\rfloor=0$\n\nJavítani nem lehet biztosan: pl. 0000 egy hibával 1000, ez az 1100-tól is 1 távolságra van."
+    "explain": "**Képlet:** $t_j=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_j=\\lfloor0{,}5\\rfloor=0$\n\nJavítani nem lehet biztosan: pl. 0000 egy hibával 1000, ez az 1100-tól is 1 távolságra van.\n\nA javításhoz a vett szónak a küldött kódszóhoz kell a legközelebb lennie, minden másiknál közelebb. Ehhez $d_{\\min}\\ge2t_j+1$ kell, egy hibára tehát 3, és itt csak 2 áll rendelkezésre. Ez nem mond ellent az a) résznek, ahol egy hibát ki tudtál javítani. Ott a hiba a 4. bitben volt, amelynek egyedi a szindrómája. Az 1. vagy a 2. bit hibájánál viszont két egyformán jó jelölt marad."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) $\\mathbf G$ | 1011 / 0111; kódszavak 0000, 0111, 1011, 1100 |\n| a) üzenet | $\\underline v=1010$ → 1011 (távolság 1) → **10** |\n| b) $\\mathbf H$ | 1110 / 1101 ($\\mathbf H^{\\mathsf T}$: 11, 11, 10, 01) |\n| b) $\\mathbf s$ | 01 (4. bit) |\n| c) | $d_{\\min}=2$: 1 hibát detektál, 0-t javít biztosan |\n\n**Csapda:** a 11 → 1100 kódszót is számolni kell a $d_{\\min}$-hez; és az a) „javítása” szerencsés eset, nem jelenti, hogy a kód biztosan javít.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- Az adatok a képpel számjegyenként egyeznek; csak a kérdéseket pontosítottuk.\n- a) Eredetileg „Adja meg a kód generátormátrixát!”. A generátormátrix nem egyértelmű, és a megadott sorrendben felírva ($\\mathbf G=[0111;\\,1011]$) $\\mathbf u\\mathbf G$ a 01-ből 1011-et adna, ellentmondva a hozzárendelésnek. Ezért előírtuk a $\\mathbf c=\\mathbf u\\mathbf G$ konvenciót és a szisztematikus alakot.\n- b) A paritásellenőrző mátrixot is szisztematikus alakban kérjük, mert anélkül nem egyértelmű.\n- a) A „legvalószínűbb” csak csatornamodellel értelmes, ezért hozzáadtuk: bináris szimmetrikus csatorna, $p<1/2$.\n- c) A $d_{\\min}$-t külön is kérjük, mert az indoklás erre épül.\n- Egyik végeredmény sem változott; a hallgató c) válasza (K16 kép, 3/3 pont) továbbra is helyes.",
@@ -1325,7 +1325,7 @@
       "msg": "Ez $t+1$, a 2 hiba **jelzéséhez** elég. Javításhoz $2t+1$ kell."
      }
     ],
-    "explain": "**Képlet:** $d_{\\min}=2t+1$\n\n**Behelyettesítés:** $t\\mapsto2$\n\n**Számolva:** $d_{\\min}=2\\cdot2+1=5$\n\nLegalább ekkora távolság kell minden kódszópár között: $d_{\\min}\\ge2t+1$."
+    "explain": "**Képlet:** $d_{\\min}=2t+1$\n\n**Behelyettesítés:** $t\\mapsto2$\n\n**Számolva:** $d_{\\min}=2\\cdot2+1=5$\n\nLegalább ekkora távolság kell minden kódszópár között: $d_{\\min}\\ge2t+1$.\n\nKét hiba után a vett szó a küldött kódszótól legfeljebb 2 távolságra van. A biztos javításhoz minden más kódszónak ennél messzebb, legalább 3 távolságra kell lennie, így két kódszó között legalább $2+3=5$ a távolság. Szemléletesen: a kódszavak köré rajzolt 2 sugarú gömbök nem érhetnek össze. Ha a távolság csak 4 volna, két hiba után a vett szó éppen félúton lehetne két kódszó között."
    },
    {
     "id": "dab",
@@ -1349,7 +1349,7 @@
       "msg": "Az egyező helyeket számoltad. $01101110\\oplus10011010=11110100$, ebben öt egyes van."
      }
     ],
-    "explain": "**Képlet:** $d(\\mathbf a,\\mathbf b)=w(\\mathbf a\\oplus\\mathbf b)$\n\n**Behelyettesítés:** $01101110\\oplus10011010=11110100$\n\n**Számolva:** $d=5$."
+    "explain": "**Képlet:** $d(\\mathbf a,\\mathbf b)=w(\\mathbf a\\oplus\\mathbf b)$\n\n**Behelyettesítés:** $01101110\\oplus10011010=11110100$\n\n**Számolva:** $d=5$.\n\nBitenként összehasonlítva az első négy bit és a hatodik bit tér el, a másik három egyezik. Ez pontosan annyi, amennyi a két hiba javításához kell, tehát a két megadott kódszó megfelel a feltételnek, de tartalék nincs. Az eredményt kétszer is használod majd: ez korlátozza felülről a kódtávolságot, a XOR pedig a $11110100$ szó, amely a lineáris kiegészítésben a 01 üzenet kódszava volna."
    },
    {
     "id": "dmin6",
@@ -1378,7 +1378,7 @@
       }
      ]
     },
-    "explain": "$5\\le d_{\\min}\\le d(\\mathbf a,\\mathbf b)=5$, tehát $d_{\\min}=5$. Ebből a iv) válasza is következik, bármely helyes kiegészítésre."
+    "explain": "A kódtávolságot két oldalról lehet beszorítani:\n\n$$5\\le d_{\\min}\\le d(\\mathbf a,\\mathbf b)=5$$\n\nAz alsó korlát a feladat követelménye, mert két hiba javításához legalább 5 kell. A felső korlát abból jön, hogy $d_{\\min}$ az összes pár távolságának minimuma, így nem lehet nagyobb egyetlen meglévő pár távolságánál sem. A két megadott kódszó távolsága 5, ezt a hiányzó kódszavak megválasztása már nem módosítja.\n\nEzért $d_{\\min}=5$ minden helyes kiegészítésre igaz. Ebből a iv) válasza is következik, még mielőtt a konkrét kódszavakat megkeresnéd."
    },
    {
     "id": "w0b",
@@ -1402,7 +1402,7 @@
       "msg": "Az 5 a másik kódszótól (01101110) mért távolság. A 10011010-ban négy egyes van."
      }
     ],
-    "explain": "**Képlet:** $d(\\mathbf 0,\\mathbf b)=w(\\mathbf b)$\n\n**Behelyettesítés:** $\\mathbf b$ ↦ 10011010\n\n**Számolva:** $w=4$. (A másik kódszótól: $w(01101110)=5$.)"
+    "explain": "**Képlet:** $d(\\mathbf 0,\\mathbf b)=w(\\mathbf b)$\n\n**Behelyettesítés:** $\\mathbf b$ ↦ 10011010\n\n**Számolva:** $w=4$. (A másik kódszótól: $w(01101110)=5$.)\n\nA csupa nulla szótól mért távolság egyszerűen a másik szó súlya, mert a nullával végzett XOR semmin sem változtat. A $10011010$ szóban négy egyes van. Azért ezt a kódszót kell nézned, mert a másik, 5 súlyú szóval még nem volna baj. A feltételnek viszont minden párra teljesülnie kell, ezért egyetlen túl közeli kódszó is elég a kizáráshoz."
    },
    {
     "id": "nulla",
@@ -1444,7 +1444,7 @@
       "msg": "A 01101110-tól valóban 5 távolságra van, de ez nem elég. A 10011010-tól csak 4 távolságra van, ez sérti a $d_{\\min}\\ge5$ feltételt."
      }
     ],
-    "explain": "**Nem.** $d(00000000,10011010)=4<5$: négy hiba az egyiket a másikba vinné, és két hiba után a vett szó mindkettőtől 2-re kerülhetne, nem javítható biztosan."
+    "explain": "**Nem.** A kód csak akkor javít biztosan két hibát, ha bármely két kódszó távolsága legalább 5. Itt viszont $d(00000000,10011010)=4<5$.\n\nKonkrét ellenpélda: ha a $10011010$ szót küldöd, és az első két egyese hibásodik meg, a vett szó $00001010$. Ez a $00000000$-tól is és a $10011010$-tól is 2 távolságra van, a vevő tehát nem tud dönteni.\n\nA másik kódszóval nem volna gond, mert $d(00000000,01101110)=5$, de a feltételnek minden párra teljesülnie kell."
    },
    {
     "id": "linearis",
@@ -1473,7 +1473,7 @@
       }
      ]
     },
-    "explain": "Lineáris kódban $\\mathbf c\\oplus\\mathbf c=\\mathbf 0$, tehát a $00000000$ kódszó; az i) szerint viszont a 10011010-tól csak 4 távolságra van."
+    "explain": "Lineáris kódban bármely két kódszó összege is kódszó. Ha egy kódszót önmagához adsz, $\\mathbf c\\oplus\\mathbf c=\\mathbf 0$, tehát a $00000000$ minden lineáris kódnak eleme. Az i) rész szerint viszont ez a szó a $10011010$-tól csak 4 távolságra van, így nem lehet kódszó. A két követelmény ellentmond egymásnak, a kód nem lehet lineáris.\n\nA $01\\to11110100$ választás azért csábító, mert két megadott kódszó XOR-ja, és a linearitás valóban megkívánja. Ez azonban csak az egyik feltétel, a $00\\to00000000$ hozzárendelés ugyanúgy kötelező volna, és az bukik el. A kódszavak eltérő súlya viszont nem kizáró ok."
    },
    {
     "id": "hall01",
@@ -1498,7 +1498,7 @@
       "msg": "Az 5 a 10011010-tól mért távolság. A 01101110-tól: $11110100\\oplus01101110=10011010$, súlya 4."
      }
     ],
-    "explain": "**Képlet:** $d(\\mathbf a\\oplus\\mathbf b,\\mathbf a)=w(\\mathbf b)$\n\n**Behelyettesítés:** $11110100\\oplus01101110=10011010$\n\n**Számolva:** $d=4<5$. A lineáris kiegészítés (00000000, 11110100, 01101110, 10011010) tehát $d_{\\min}=4$, csak 1 hibát javít, a feltételt sérti."
+    "explain": "**Képlet:** $d(\\mathbf a\\oplus\\mathbf b,\\mathbf a)=w(\\mathbf b)$\n\n**Behelyettesítés:** $11110100\\oplus01101110=10011010$\n\n**Számolva:** $d=4<5$. A lineáris kiegészítés (00000000, 11110100, 01101110, 10011010) tehát $d_{\\min}=4$, csak 1 hibát javít, a feltételt sérti.\n\nSzámolás nélkül is látszik az eredmény, mert $(\\mathbf a\\oplus\\mathbf b)\\oplus\\mathbf a=\\mathbf b$, tehát a távolság a másik megadott kódszó súlya, vagyis 4. Ugyanaz a szó okozza a bajt, mint az i) részben. Ebből következik, hogy a lineáris kiegészítés mindkét új szavát módosítani kell, mindegyiket legalább egy bitben. A $11110100$ a másik kódszótól, a $10011010$-tól 5 távolságra van, ott tehát nincs gond."
    },
    {
     "id": "par",
@@ -1570,7 +1570,7 @@
       "msg": "5 hiba egy kódszót egy másikba vihet (pl. 01101110 → 10011010), ezt a vevő nem veszi észre. $d_{\\min}-1$."
      }
     ],
-    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto5$\n\n**Számolva:** $t_\\mathrm{jelz}=5-1=4$ bithiba."
+    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto5$\n\n**Számolva:** $t_\\mathrm{jelz}=5-1=4$ bithiba.\n\nEgy hiba akkor marad észrevétlen, ha a küldött kódszót egy másik kódszóba viszi. Ehhez legalább 5 bitnek kell megváltoznia, tehát 4 hiba után a vett szó biztosan nem kódszó. A 4 észlelhető és a 2 javítható hiba nem egyszerre érvényes. Ha a vevő minden vett szót a legközelebbi kódszóra javít, akkor 3 vagy 4 hiba után rossz kódszóra is dönthet. A 4 hiba biztos észlelése csak akkor igaz, ha a vevő nem javít, csak jelez."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| feltétel | $d_{\\min}\\ge2t+1=5$; $d(01101110,10011010)=5$ → $d_{\\min}=5$ pontosan |\n| i) | **nem**: $d(00000000,10011010)=4<5$ |\n| ii) | **nem**: lineáris kódban a $00000000$ mindig kódszó |\n| iii) | $00\\to00000001$, $01\\to11110101$ (a lineáris kiegészítéstől 2 bit eltérés; nemlineáris) |\n| iv) | $d_{\\min}-1=4$ hibát észlel (2-t javít) |\n\n**A hallgatói megoldás (1/4 pont, „0 + 0 + 1 + 0”):** i) csak az egyik kódszóhoz mért, és $d_{\\min}=6$-ot is megengedett; ii) a linearitás definícióját írta indoklás helyett; iii) lineárisan egészített ki, így $d_{\\min}=4$ lett; iv) a 4 a saját (hibás) kódjára nem igaz, az csak 3-at észlel. Ugyanez a hibás gondolatmenet a K19 kézírásos, 9 bites változatban is.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- iii) Eredetileg „Határozza meg az összes többi kódszót!”. Erre nincs egyetlen válasz: 10 megfelelő kódszópár van, mindegyik kétféle sorrendben. Ezért kiegészítettük: a lineáris kiegészítéstől (00000000, 11110100) a lehető legkevesebb bitben térjen el. Így egyetlen válasz marad, és a hat távolságot is kérjük, mert ez az ellenőrzés kritériuma.\n- Az eredeti szöveg nem mondta ki, hogy a 2 bites üzenetek miatt 4 kódszó van; ezt kiírtuk.\n- „Legfeljebb két bithibát biztos javítani képes” helyett „minden legfeljebb kétbites hibát biztosan javít” ($d_{\\min}\\ge5$). Mivel a két adott kódszó távolsága 5, az eredmény egyik olvasattól sem függ.\n- iv) „Ön által szerkesztett kód” helyett „a iii)-ban kapott kód”. A válasz (4) bármely helyes kiegészítésre ugyanaz.\n- A kódszavak a képpel számjegyenként egyeznek. Az i), ii) és iv) eredménye nem változott, és a hallgatói megoldás értékelése sem.",
@@ -1592,7 +1592,7 @@
   "ev": "2021",
   "origin": "2021/K27 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K27), pontosítva",
   "statement": "Egy memóriamentes forrás kimenetén öt különböző szimbólum (A, B, C, D és E) jelenik meg az alábbi táblázat szerinti valószínűségekkel ($p_x$ oszlop). A szimbólumokat egyenként, bináris kódszavakkal kódoljuk; négy különböző kódot készítettünk a kódolásukra ($\\alpha,\\beta,\\gamma,\\delta$).\n\n| $x$ | $p_x$ | $\\alpha$ | $\\beta$ | $\\gamma$ | $\\delta$ |\n|---|---|---|---|---|---|\n| A | 1/6 | 00 | 1111 | 00 | 0 |\n| B | 1/4 | 10 | 1110 | 10 | 01 |\n| C | 1/6 | 110 | 110 | 11 | 011 |\n| D | 1/4 | 01 | 10 | 01 | 0111 |\n| E | 1/6 | 111 | 0 | 110 | 01111 |\n\n- a) Mely kódok egyértelműen dekódolhatók, azaz melyeknél bármely kódszósorozatból kapott bitsorozat csak egyféleképpen bontható kódszavakra?\n- b) Mely kódok prefixmentesek?\n- c) Számítsa ki az a)-ban egyértelműen dekódolhatónak talált kódok átlagos kódszóhosszát (bit/szimbólum)! Melyik kódé van a legközelebb a d)-ben kiszámolt alsó korláthoz (a teoretikus minimumhoz)?\n- d) Mekkora az alsó korlát a minimális átlagos kódszóhosszra ennél a forrásnál, ha a szimbólumokat egyenként, egyértelműen dekódolható bináris kóddal kódoljuk? (bit/szimbólum, két tizedesjegyre)\n\nSegítség: $\\log_a b=\\dfrac{\\log_c b}{\\log_c a}$",
-  "start": "Négy külön kérdés, de egy sorrendben érdemes haladni:\n\n- a) Először a **Kraft-összeg** ($K=\\sum 2^{-l_x}$) minden kódra. Idézd fel, mit mond McMillan tétele az összegről, és mikor nem dönt el semmit. A prefixmentes kód biztosan jó, a nem prefixmentest a **Sardinas–Patterson-teszttel** kell eldönteni.\n- b) Prefixmentes: egyik kódszó sem eleje egy másiknak.\n- d) Az alsó korlát az entrópia, $H=\\sum p_x\\operatorname{ld}(1/p_x)$; ezt a c) előtt számold ki.\n- c) Az egyértelműen dekódolható kódok átlagos hosszát ($\\bar L=\\sum p_x l_x$) hasonlítsd $H$-hoz.",
+  "start": "Négy külön kérdés, de egy sorrendben érdemes haladni:\n\n- a) Először a **Kraft-összeg** ($K=\\sum 2^{-l_x}$) minden kódra. Idézd fel, mit mond McMillan tétele az összegről, és mikor nem dönt el semmit. A prefixmentes kód biztosan jó, a nem prefixmentest a **Sardinas-Patterson-teszttel** kell eldönteni.\n- b) Prefixmentes: egyik kódszó sem eleje egy másiknak.\n- d) Az alsó korlát az entrópia, $H=\\sum p_x\\operatorname{ld}(1/p_x)$; ezt a c) előtt számold ki.\n- c) Az egyértelműen dekódolható kódok átlagos hosszát ($\\bar L=\\sum p_x l_x$) hasonlítsd $H$-hoz.",
   "steps": [
    {
     "id": "Kgamma",
@@ -1633,7 +1633,7 @@
       "msg": "Ez a hosszak összege. A Kraft-összegben $2^{-l_x}$ tagok állnak."
      }
     ],
-    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto4$, $l_1\\mapsto2$, $n_2\\mapsto1$, $l_2\\mapsto3$\n\n**Számolva:** $K_\\gamma=4\\cdot\\tfrac1{2^2}+\\tfrac1{2^3}=\\tfrac98=1{,}125>1$\n\nA $\\gamma$ kódban négy 2 bites és egy 3 bites kódszó van.\n\n| kód | hosszak | $K$ |\n|---|---|---|\n| $\\alpha$ | 2,2,3,2,3 | 1 |\n| $\\beta$ | 4,4,3,2,1 | 1 |\n| $\\gamma$ | 2,2,2,2,3 | $9/8$ |\n| $\\delta$ | 1,2,3,4,5 | $31/32$ |"
+    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto4$, $l_1\\mapsto2$, $n_2\\mapsto1$, $l_2\\mapsto3$\n\n**Számolva:** $K_\\gamma=4\\cdot\\tfrac1{2^2}+\\tfrac1{2^3}=\\tfrac98=1{,}125>1$\n\nA $\\gamma$ kódban négy 2 bites és egy 3 bites kódszó van.\n\n| kód | hosszak | $K$ |\n|---|---|---|\n| $\\alpha$ | 2,2,3,2,3 | 1 |\n| $\\beta$ | 4,4,3,2,1 | 1 |\n| $\\gamma$ | 2,2,2,2,3 | $9/8$ |\n| $\\delta$ | 1,2,3,4,5 | $31/32$ |\n\nA Kraft-összeg a kódszavak együttes helyigénye a kódfában. A négy 2 bites szó egyenként a fa negyedét foglalja el, tehát együtt már az egészet. Az ötödik, 3 bites szónak nem marad hely, ezért lesz az összeg $1/8$-dal több 1-nél. A táblázat többi sorában $K\\le1$, de ebből még nem következik, hogy azok a kódok egyértelműen dekódolhatók. A feltétel szükséges, egy konkrét kódra viszont nem elégséges."
    },
    {
     "id": "gamma",
@@ -1691,20 +1691,20 @@
       }
      ]
     },
-    "explain": "| kód | ütközés | prefixmentes? |\n|---|---|---|\n| $\\alpha$ | nincs | igen |\n| $\\beta$ | nincs ($\\texttt{0, 10, 110, 1110, 1111}$) | igen |\n| $\\gamma$ | $\\texttt{11}$ → $\\texttt{110}$ | nem |\n| $\\delta$ | $\\texttt0$ → minden | nem |"
+    "explain": "Prefixmentes az a kód, amelyben egyik kódszó sem egy másik eleje. Az ellenőrzéshez a rövidebb szavakat kell összevetned a hosszabbak elejével, és egyetlen ütközés is elég a kizáráshoz.\n\n| kód | ütközés | prefixmentes? |\n|---|---|---|\n| $\\alpha$ | nincs | igen |\n| $\\beta$ | nincs ($\\texttt{0, 10, 110, 1110, 1111}$) | igen |\n| $\\gamma$ | $\\texttt{11}$ → $\\texttt{110}$ | nem |\n| $\\delta$ | $\\texttt0$ → minden | nem |\n\nAz $\\alpha$ két 3 bites szava $\\texttt{11}$-gyel kezdődik, és a $\\texttt{11}$ itt nem kódszó, ezért nincs ütközés. A $\\gamma$ éppen ebben más, ott a $\\texttt{11}$ a C kódszava. A prefixmentes kód azonnal dekódolható, mert a vevő a kódszó utolsó bitjénél már tudja, hogy a szó véget ért."
    },
    {
     "id": "delta",
     "prompt": "a) A $\\delta$ kód ($\\texttt{0, 01, 011, 0111, 01111}$) nem prefixmentes. Egyértelműen dekódolható-e?",
     "hints": [
-     "Nem prefixmentes ≠ nem egyértelmű. Futtasd a Sardinas–Patterson-tesztet: $S_1$ = a maradékok, ha egy kódszó egy másik eleje.",
+     "Nem prefixmentes ≠ nem egyértelmű. Futtasd a Sardinas-Patterson-tesztet: $S_1$ = a maradékok, ha egy kódszó egy másik eleje.",
      "$S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$. Lehet-e egy $\\texttt1$-gyel kezdődő maradék eleje egy $\\texttt0$-val kezdődő kódszónak?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Igen: a Sardinas–Patterson-tesztben $S_2=\\emptyset$, kódszó nem jelenik meg",
+       "text": "Igen: a Sardinas-Patterson-tesztben $S_2=\\emptyset$, kódszó nem jelenik meg",
        "correct": true
       },
       {
@@ -1721,7 +1721,7 @@
       }
      ]
     },
-    "explain": "**Sardinas–Patterson:** $S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$ ($\\texttt0\\to\\texttt{01},\\texttt{011},\\ldots$ maradékai), $S_2=\\emptyset$, mert minden kódszó $\\texttt0$-val, minden maradék $\\texttt1$-gyel kezdődik. Kódszó egyik halmazban sincs, tehát **egyértelműen dekódolható**, csak nem azonnali: $\\texttt{01}$ után csak a következő bit dönti el, hogy B volt-e, vagy C/D/E kezdete."
+    "explain": "**Sardinas-Patterson:** $S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$ ($\\texttt0\\to\\texttt{01},\\texttt{011},\\ldots$ maradékai), $S_2=\\emptyset$, mert minden kódszó $\\texttt0$-val, minden maradék $\\texttt1$-gyel kezdődik. Kódszó egyik halmazban sincs, tehát **egyértelműen dekódolható**, csak nem azonnali: $\\texttt{01}$ után csak a következő bit dönti el, hogy B volt-e, vagy C/D/E kezdete."
    },
    {
     "id": "a",
@@ -1738,7 +1738,7 @@
       },
       {
        "text": "$\\alpha,\\ \\beta,\\ \\gamma$",
-       "why": "A $K_\\gamma=9/8>1$, tehát a $\\gamma$ nem egyértelmű; a $\\delta$ viszont az (Sardinas–Patterson)."
+       "why": "A $K_\\gamma=9/8>1$, tehát a $\\gamma$ nem egyértelmű; a $\\delta$ viszont az (Sardinas-Patterson)."
       },
       {
        "text": "$\\alpha,\\ \\beta$",
@@ -1750,7 +1750,7 @@
       }
      ]
     },
-    "explain": "$\\alpha$ és $\\beta$: prefixmentes, ezért egyértelmű. $\\delta$: nem prefixmentes, de a Sardinas–Patterson-teszt szerint egyértelmű. $\\gamma$: $K=9/8>1$, nem egyértelmű."
+    "explain": "A négy kódot három különböző érvvel lehet eldönteni.\n\n- $\\alpha$ és $\\beta$ prefixmentes, és minden prefixmentes kód egyértelműen dekódolható.\n- $\\delta$ nem prefixmentes, de a Sardinas-Patterson-teszt szerint egyértelmű. Minden kódszava $\\texttt0$-val kezdődik, és több $\\texttt0$ nincs benne, ezért minden $\\texttt0$ új kódszó kezdetét jelzi.\n- $\\gamma$ nem egyértelmű, mert $K_\\gamma=9/8>1$. Ellenpélda: az $\\texttt{110110}$ sorozat CDB és EE is lehet.\n\nA leggyakoribb hiba, hogy valaki a $\\delta$-t kihagyja, mert nem prefixmentes. A prefixmentesség elégséges, de nem szükséges feltétele az egyértelmű dekódolhatóságnak."
    },
    {
     "id": "H",
@@ -1800,7 +1800,7 @@
       "msg": "Csak a három $1/6$-os tagot adtad össze; a két $1/4$-es tag ($2\\cdot\\tfrac14\\cdot2=1$ bit) kimaradt."
      }
     ],
-    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}+p_E\\operatorname{ld}\\dfrac1{p_E}$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$\n\n**Számolva:** $H=3\\cdot\\tfrac16\\operatorname{ld}6+2\\cdot\\tfrac14\\operatorname{ld}4=\\tfrac12\\cdot2{,}585+1=2{,}29\\ \\mathrm{bit}$\n\nd) válasz: $\\bar L\\ge2{,}29$ bit/szimbólum, egyértelműen dekódolható kód sem lehet ennél rövidebb."
+    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}+p_E\\operatorname{ld}\\dfrac1{p_E}$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$\n\n**Számolva:** $H=3\\cdot\\tfrac16\\operatorname{ld}6+2\\cdot\\tfrac14\\operatorname{ld}4=\\tfrac12\\cdot2{,}585+1=2{,}29\\ \\mathrm{bit}$\n\nd) válasz: $\\bar L\\ge2{,}29$ bit/szimbólum, egyértelműen dekódolható kód sem lehet ennél rövidebb.\n\nAz entrópia az egyes szimbólumok $\\operatorname{ld}(1/p)$ információjának súlyozott átlaga. A három $1/6$ valószínűségű szimbólum egyenként $\\operatorname{ld}6=2{,}585$ bitet, a két $1/4$ valószínűségű 2 bitet hordoz. Az első csoport összes valószínűsége $1/2$, a másodiké is $1/2$, ezért az eredmény a két érték közepe. Hihető az is, hogy kisebb $\\operatorname{ld}5=2{,}32$ bitnél, mert ez volna az öt egyformán valószínű szimbólum entrópiája, ami a lehető legnagyobb."
    },
    {
     "id": "la",
@@ -1834,7 +1834,7 @@
       "msg": "Ez az entrópia (alsó korlát), nem a kód átlagos hossza."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto2$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto3$\n\n**Számolva:** $\\bar L_\\alpha=\\dfrac{2+3+3}{6}+\\dfrac{2+2}{4}=\\dfrac86+1=\\dfrac73=2{,}33\\ \\mathrm{bit}$\n\nCsak 0,04 bittel több az entrópiánál."
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto2$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto3$\n\n**Számolva:** $\\bar L_\\alpha=\\dfrac{2+3+3}{6}+\\dfrac{2+2}{4}=\\dfrac86+1=\\dfrac73=2{,}33\\ \\mathrm{bit}$\n\nCsak 0,04 bittel több az entrópiánál.\n\nAz átlagos hossz valószínűséggel súlyozott átlag, nem az öt hossz egyszerű közepe. Az egyszerű közép $12/5=2{,}4$ bit volna, a valódi érték ennél kisebb, mert a két gyakoribb szimbólum, a B és a D rövid kódszót kapott. A 3 bites szavak a ritkább C-hez és E-hez tartoznak. Az $\\alpha$ kód hosszai tehát jól követik a valószínűségeket, ezért van az átlag ennyire közel az alsó korláthoz."
    },
    {
     "id": "lb",
@@ -1859,7 +1859,7 @@
       "msg": "Ez a hosszak egyszerű átlaga ($14/5$). Súlyozni kell: $\\sum p_xl_x$."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto4$, $l_B\\mapsto4$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto1$\n\n**Számolva:** $\\bar L_\\beta=\\dfrac{4+3+1}{6}+\\dfrac{4+2}{4}=\\dfrac{17}{6}=2{,}83\\ \\mathrm{bit}$\n\nA $1/4$-es B 4 bitet kap, a $1/6$-os E csak 1-et: a hosszak rosszul illeszkednek a valószínűségekhez."
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto4$, $l_B\\mapsto4$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto1$\n\n**Számolva:** $\\bar L_\\beta=\\dfrac{4+3+1}{6}+\\dfrac{4+2}{4}=\\dfrac{17}{6}=2{,}83\\ \\mathrm{bit}$\n\nA $1/4$-es B 4 bitet kap, a $1/6$-os E csak 1-et: a hosszak rosszul illeszkednek a valószínűségekhez.\n\nA számolás ugyanolyan, mint az $\\alpha$ kódnál, csak a hosszak mások. A $\\beta$ hosszainak egyszerű közepe $14/5=2{,}8$ bit, a súlyozott átlag ennél is nagyobb. Ez mutatja, hogy a gyakoribb szimbólumok átlagosan hosszabb kódszót kaptak. A kód ettől még prefixmentes és hibátlanul dekódolható. A Kraft-összege ugyanúgy 1, mint az $\\alpha$-é, tehát a dekódolhatóság és a hatékonyság két külön kérdés."
    },
    {
     "id": "c",
@@ -1888,10 +1888,10 @@
       }
      ]
     },
-    "explain": "| kód | $\\bar L$ [bit] | $\\bar L-H$ [bit] |\n|---|---|---|\n| $\\alpha$ | $7/3=2{,}33$ | 0,04 |\n| $\\beta$ | $17/6=2{,}83$ | 0,54 |\n| $\\delta$ | $3$ | 0,71 |\n\nAz $\\alpha$ optimális is: a Huffman-kód hosszai ugyanezek (2, 2, 2, 3, 3), átlaga szintén $7/3$ bit."
+    "explain": "Csak az a) részben egyértelműnek talált kódokat szabad összehasonlítanod, és azt kell nézned, melyik átlaga van a legkevésbé az entrópia felett.\n\n| kód | $\\bar L$ [bit] | $\\bar L-H$ [bit] |\n|---|---|---|\n| $\\alpha$ | $7/3=2{,}33$ | 0,04 |\n| $\\beta$ | $17/6=2{,}83$ | 0,54 |\n| $\\delta$ | $3$ | 0,71 |\n\nA $\\gamma$ a maga 2,17 bitjével a legrövidebb, de nem egyértelműen dekódolható, ezért kiesik.\n\nAz $\\alpha$ optimális is: a Huffman-kód hosszai ugyanezek (2, 2, 2, 3, 3), átlaga szintén $7/3$ bit. Szimbólumonkénti kódolással tehát ennél jobb nem érhető el. A megmaradó 0,04 bit abból adódik, hogy az $1/6$ nem kettőhatvány, így az ideális 2,585 bites hossz nem valósítható meg egész számú bittel."
    }
   ],
-  "summary": "| kérdés | eredmény |\n|---|---|\n| a) egyértelműen dekódolható | $\\alpha,\\beta,\\delta$ ($\\gamma$: $K=9/8>1$) |\n| b) prefixmentes | $\\alpha,\\beta$ |\n| c) legközelebb a minimumhoz | $\\alpha$, $\\bar L=7/3\\approx2{,}33$ bit |\n| d) alsó korlát | $H=\\tfrac12\\operatorname{ld}6+1\\approx2{,}29$ bit |\n\n**Csapdák:** a Kraft-összeg $\\le1$ csak **szükséges** feltétel (a képen a hallgató elégségesnek vette, és a $\\gamma$ összegét is rosszul, 1 alattinak írta); a nem prefixmentes kód is lehet egyértelmű ($\\delta$: vesszős kód) — ezt a Sardinas–Patterson-teszt dönti el.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A valószínűségek és mind a 20 kódszó a képpel számjegyenként egyezik (a képen elírás: „készíttettünk”). Az adatok helyesek, csak pontosítottunk.\n- Hiányzó adat: a kódábécé és a kódolás módja. Az alsó korlát csak bináris kódnál $H$ bit/szimbólum ($D$ elemű ábécénél $H/\\operatorname{ld}D$), ezért kiírtuk: bináris kód, szimbólumonkénti kódolás.\n- a) Az „egyértelműen dekódolható” jelentését kiírtuk.\n- c) A „teoretikus minimum” lehet az entrópia (2,29 bit) vagy a legjobb elérhető, Huffman-átlag (2,33 bit). Kiírtuk, hogy a d)-beli alsó korlát (az entrópia) értendő, és az átlagos hosszakat is kérjük. A válasz ($\\alpha$) egyik értelmezésben sem változik.\n- d) Egységet és pontosságot adtunk meg (bit/szimbólum, két tizedes).\n- Egyik végeredmény sem változott.",
+  "summary": "| kérdés | eredmény |\n|---|---|\n| a) egyértelműen dekódolható | $\\alpha,\\beta,\\delta$ ($\\gamma$: $K=9/8>1$) |\n| b) prefixmentes | $\\alpha,\\beta$ |\n| c) legközelebb a minimumhoz | $\\alpha$, $\\bar L=7/3\\approx2{,}33$ bit |\n| d) alsó korlát | $H=\\tfrac12\\operatorname{ld}6+1\\approx2{,}29$ bit |\n\n**Csapdák:** a Kraft-összeg $\\le1$ csak **szükséges** feltétel (a képen a hallgató elégségesnek vette, és a $\\gamma$ összegét is rosszul, 1 alattinak írta); a nem prefixmentes kód is lehet egyértelmű ($\\delta$: vesszős kód) — ezt a Sardinas-Patterson-teszt dönti el.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A valószínűségek és mind a 20 kódszó a képpel számjegyenként egyezik (a képen elírás: „készíttettünk”). Az adatok helyesek, csak pontosítottunk.\n- Hiányzó adat: a kódábécé és a kódolás módja. Az alsó korlát csak bináris kódnál $H$ bit/szimbólum ($D$ elemű ábécénél $H/\\operatorname{ld}D$), ezért kiírtuk: bináris kód, szimbólumonkénti kódolás.\n- a) Az „egyértelműen dekódolható” jelentését kiírtuk.\n- c) A „teoretikus minimum” lehet az entrópia (2,29 bit) vagy a legjobb elérhető, Huffman-átlag (2,33 bit). Kiírtuk, hogy a d)-beli alsó korlát (az entrópia) értendő, és az átlagos hosszakat is kérjük. A válasz ($\\alpha$) egyik értelmezésben sem változik.\n- d) Egységet és pontosságot adtunk meg (bit/szimbólum, két tizedes).\n- Egyik végeredmény sem változott.",
   "jelek": {
    "K": "Kraft-összeg",
    "l_x": "kódszóhossz",
@@ -1926,7 +1926,7 @@
   "ev": "2021",
   "origin": "2021/K29 · 2021-es Moodle-vizsga (Forrasok/Regi_vizsgak_kepek, K29), pontosítva",
   "statement": "Egy memóriamentes forrás kimenetén öt különböző szimbólum (A, B, C, D és E) jelenik meg az alábbi táblázat szerinti valószínűségekkel ($p_x$ oszlop). A szimbólumokat egyenként, bináris kódszavakkal kódoljuk; négy különböző kódot készítettünk a kódolásukra ($\\alpha,\\beta,\\gamma,\\delta$).\n\n| $x$ | $p_x$ | $\\alpha$ | $\\beta$ | $\\gamma$ | $\\delta$ |\n|---|---|---|---|---|---|\n| A | 1/6 | 00 | 1 | 11 | 0 |\n| B | 1/4 | 10 | 01 | 10 | 01 |\n| C | 1/6 | 111 | 001 | 00 | 011 |\n| D | 1/4 | 01 | 0001 | 01 | 0111 |\n| E | 1/6 | 110 | 0000 | 011 | 01111 |\n\n- a) Mely kódok egyértelműen dekódolhatók, azaz melyeknél bármely kódszósorozatból kapott bitsorozat csak egyféleképpen bontható kódszavakra?\n- b) Mely kódok prefixmentesek?\n- c) Számítsa ki az a)-ban egyértelműen dekódolhatónak talált kódok átlagos kódszóhosszát (bit/szimbólum)! Melyik kódé van a legközelebb a d)-ben kiszámolt alsó korláthoz (a teoretikus minimumhoz)?\n- d) Mekkora az alsó korlát a minimális átlagos kódszóhosszra ennél a forrásnál, ha a szimbólumokat egyenként, egyértelműen dekódolható bináris kóddal kódoljuk? (bit/szimbólum, két tizedesjegyre)\n\nSegítség: $\\log_a b=\\dfrac{\\log_c b}{\\log_c a}$",
-  "start": "Négy külön kérdés, de egy sorrendben érdemes haladni:\n\n- a) Először a **Kraft-összeg** ($K=\\sum 2^{-l_x}$) minden kódra. Idézd fel, mit mond McMillan tétele az összegről, és mikor nem dönt el semmit. A prefixmentes kód biztosan jó, a nem prefixmentest a **Sardinas–Patterson-teszttel** kell eldönteni.\n- b) Prefixmentes: egyik kódszó sem eleje egy másiknak.\n- d) Az alsó korlát az entrópia, $H=\\sum p_x\\operatorname{ld}(1/p_x)$; ezt a c) előtt számold ki.\n- c) Az egyértelműen dekódolható kódok átlagos hosszát ($\\bar L=\\sum p_x l_x$) hasonlítsd $H$-hoz.",
+  "start": "Négy külön kérdés, de egy sorrendben érdemes haladni:\n\n- a) Először a **Kraft-összeg** ($K=\\sum 2^{-l_x}$) minden kódra. Idézd fel, mit mond McMillan tétele az összegről, és mikor nem dönt el semmit. A prefixmentes kód biztosan jó, a nem prefixmentest a **Sardinas-Patterson-teszttel** kell eldönteni.\n- b) Prefixmentes: egyik kódszó sem eleje egy másiknak.\n- d) Az alsó korlát az entrópia, $H=\\sum p_x\\operatorname{ld}(1/p_x)$; ezt a c) előtt számold ki.\n- c) Az egyértelműen dekódolható kódok átlagos hosszát ($\\bar L=\\sum p_x l_x$) hasonlítsd $H$-hoz.",
   "steps": [
    {
     "id": "Kgamma",
@@ -1959,7 +1959,7 @@
       "msg": "Ez a hosszak összege. A Kraft-összegben $2^{-l_x}$ tagok állnak."
      }
     ],
-    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto4$, $l_1\\mapsto2$, $n_2\\mapsto1$, $l_2\\mapsto3$\n\n**Számolva:** $K_\\gamma=4\\cdot\\tfrac1{2^2}+\\tfrac1{2^3}=\\tfrac98=1{,}125>1$\n\nA $\\gamma$ kódban négy 2 bites és egy 3 bites kódszó van.\n\n| kód | hosszak | $K$ |\n|---|---|---|\n| $\\alpha$ | 2,2,3,2,3 | 1 |\n| $\\beta$ | 1,2,3,4,4 | 1 |\n| $\\gamma$ | 2,2,2,2,3 | $9/8$ |\n| $\\delta$ | 1,2,3,4,5 | $31/32$ |"
+    "explain": "**Képlet:** $K=n_1\\cdot2^{-l_1}+n_2\\cdot2^{-l_2}$\n\n**Behelyettesítés:** $n_1\\mapsto4$, $l_1\\mapsto2$, $n_2\\mapsto1$, $l_2\\mapsto3$\n\n**Számolva:** $K_\\gamma=4\\cdot\\tfrac1{2^2}+\\tfrac1{2^3}=\\tfrac98=1{,}125>1$\n\nA $\\gamma$ kódban négy 2 bites és egy 3 bites kódszó van.\n\n| kód | hosszak | $K$ |\n|---|---|---|\n| $\\alpha$ | 2,2,3,2,3 | 1 |\n| $\\beta$ | 1,2,3,4,4 | 1 |\n| $\\gamma$ | 2,2,2,2,3 | $9/8$ |\n| $\\delta$ | 1,2,3,4,5 | $31/32$ |\n\nMinden $l$ bites kódszó a kódfa $2^{-l}$ részét foglalja el. A $\\gamma$ mind a négy lehetséges 2 bites szót felhasználja, ezzel a fa betelik. Az ötödik szó, a $\\texttt{011}$ már csak egy foglalt ág, a $\\texttt{01}$ alá kerülhet, és ez adja az 1 fölötti $1/8$ többletet. McMillan tétele szerint $K>1$ esetén a kód biztosan nem egyértelműen dekódolható, a következő lépésben ehhez keresel konkrét példát."
    },
    {
     "id": "gamma",
@@ -1988,7 +1988,7 @@
       }
      ]
     },
-    "explain": "$K_\\gamma>1$ miatt biztosan nem egyértelmű; a Sardinas–Patterson-teszt is ezt adja: $S_1=\\{\\texttt1\\}$, $S_2=\\{\\texttt0,\\texttt1\\}$, $S_3=\\{\\texttt0,\\texttt1,\\texttt{11}\\}$, és $\\texttt{11}$ kódszó (A). Ellenpélda: $\\texttt{011011}=\\texttt{01|10|11}$ (DBA) $=\\texttt{011|011}$ (EE)."
+    "explain": "Az ellenpéldának olyan bitsorozatnak kell lennie, amely kétféleképpen is hiánytalanul kódszavakra bontható. A $\\texttt{011011}$ ilyen: $\\texttt{01|10|11}$ (DBA) és $\\texttt{011|011}$ (EE). Mindkét felbontásban csak érvényes kódszó áll, és bit sem marad ki. A $\\texttt{0110}$ és az $\\texttt{1100}$ azért nem jó, mert a második felbontásukban olyan darab is van, amely nem kódszó.\n\n$K_\\gamma=9/8>1$ miatt előre tudható, hogy van ilyen sorozat. A Sardinas-Patterson-teszt is ezt adja, amely az ütköző kódszavak maradékait követi:\n\n- $S_1=\\{\\texttt1\\}$, mert a $\\texttt{01}$ a $\\texttt{011}$ eleje, és $\\texttt1$ marad.\n- $S_2=\\{\\texttt0,\\texttt1\\}$, mert a $\\texttt1$ a $\\texttt{10}$ és a $\\texttt{11}$ eleje.\n- $S_3=\\{\\texttt0,\\texttt1,\\texttt{11}\\}$, és ebben a $\\texttt{11}$ kódszó (A), tehát a kód nem egyértelmű."
    },
    {
     "id": "b",
@@ -2017,20 +2017,20 @@
       }
      ]
     },
-    "explain": "| kód | ütközés | prefixmentes? |\n|---|---|---|\n| $\\alpha$ | nincs | igen |\n| $\\beta$ | nincs | igen |\n| $\\gamma$ | $\\texttt{01}$ → $\\texttt{011}$ | nem |\n| $\\delta$ | $\\texttt0$ → minden | nem |"
+    "explain": "Egy kód akkor prefixmentes, ha egyik kódszava sem egy másik eleje. A rövidebb szavakat vesd össze a hosszabbak elejével:\n\n| kód | ütközés | prefixmentes? |\n|---|---|---|\n| $\\alpha$ | nincs | igen |\n| $\\beta$ | nincs | igen |\n| $\\gamma$ | $\\texttt{01}$ → $\\texttt{011}$ | nem |\n| $\\delta$ | $\\texttt0$ → minden | nem |\n\nA $\\beta$ kódban a szavak az első $\\texttt1$-nél vagy a negyedik $\\texttt0$-nál érnek véget, ezért egyik sem folytatódhat egy másikban. A $\\delta$ szerkezete hasonlónak látszik, de ott a $\\texttt0$ a szó elején áll, nem a végén. Így a vevő a $\\texttt0$ láttán még nem tudja, milyen hosszú lesz a kódszó, csak azt, hogy új szó kezdődött."
    },
    {
     "id": "delta",
     "prompt": "a) A $\\delta$ kód ($\\texttt{0, 01, 011, 0111, 01111}$) nem prefixmentes. Egyértelműen dekódolható-e?",
     "hints": [
-     "Nem prefixmentes ≠ nem egyértelmű. Futtasd a Sardinas–Patterson-tesztet: $S_1$ = a maradékok, ha egy kódszó egy másik eleje.",
+     "Nem prefixmentes ≠ nem egyértelmű. Futtasd a Sardinas-Patterson-tesztet: $S_1$ = a maradékok, ha egy kódszó egy másik eleje.",
      "$S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$. Lehet-e egy $\\texttt1$-gyel kezdődő maradék eleje egy $\\texttt0$-val kezdődő kódszónak?"
     ],
     "answer": {
      "kind": "choice",
      "options": [
       {
-       "text": "Igen: a Sardinas–Patterson-tesztben $S_2=\\emptyset$, kódszó nem jelenik meg",
+       "text": "Igen: a Sardinas-Patterson-tesztben $S_2=\\emptyset$, kódszó nem jelenik meg",
        "correct": true
       },
       {
@@ -2047,7 +2047,7 @@
       }
      ]
     },
-    "explain": "**Sardinas–Patterson:** $S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$ ($\\texttt0\\to\\texttt{01},\\texttt{011},\\ldots$ maradékai), $S_2=\\emptyset$, mert minden kódszó $\\texttt0$-val, minden maradék $\\texttt1$-gyel kezdődik. Kódszó egyik halmazban sincs, tehát **egyértelműen dekódolható**, csak nem azonnali: a vevő csak a következő $\\texttt0$-nál tudja, hogy véget ért a kódszó."
+    "explain": "**Sardinas-Patterson:** $S_1=\\{\\texttt1,\\texttt{11},\\texttt{111},\\texttt{1111}\\}$ ($\\texttt0\\to\\texttt{01},\\texttt{011},\\ldots$ maradékai), $S_2=\\emptyset$, mert minden kódszó $\\texttt0$-val, minden maradék $\\texttt1$-gyel kezdődik. Kódszó egyik halmazban sincs, tehát **egyértelműen dekódolható**, csak nem azonnali: a vevő csak a következő $\\texttt0$-nál tudja, hogy véget ért a kódszó."
    },
    {
     "id": "a",
@@ -2076,7 +2076,7 @@
       }
      ]
     },
-    "explain": "$\\alpha$, $\\beta$: prefixmentes. $\\delta$: Sardinas–Patterson szerint egyértelmű. $\\gamma$: $K=9/8>1$, nem."
+    "explain": "Kódonként más érv dönt:\n\n- $\\alpha$ és $\\beta$ prefixmentes, ez önmagában elég az egyértelmű dekódolhatósághoz.\n- $\\delta$ nem prefixmentes, de a Sardinas-Patterson-teszt szerint egyértelmű. Minden kódszó pontosan egy $\\texttt0$-t tartalmaz, mégpedig az elején, így a $\\texttt0$ jelek kijelölik a szóhatárokat.\n- $\\gamma$ nem egyértelmű, mert $K=9/8>1$, és a $\\texttt{011011}$ sorozat DBA és EE is lehet.\n\nAz a) és a b) kérdés válasza tehát nem ugyanaz. A $\\delta$ az egyértelmű kódok közé tartozik, a prefixmentesek közé viszont nem, mert a vevőnek a következő bitre is szüksége van a döntéshez."
    },
    {
     "id": "H",
@@ -2126,7 +2126,7 @@
       "msg": "Csak a három $1/6$-os tagot adtad össze; a két $1/4$-es tag ($2\\cdot\\tfrac14\\cdot2=1$ bit) kimaradt."
      }
     ],
-    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}+p_E\\operatorname{ld}\\dfrac1{p_E}$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$\n\n**Számolva:** $H=3\\cdot\\tfrac16\\operatorname{ld}6+2\\cdot\\tfrac14\\operatorname{ld}4=\\tfrac12\\cdot2{,}585+1=2{,}29\\ \\mathrm{bit}$\n\nd) válasz: $\\bar L\\ge2{,}29$ bit/szimbólum, egyértelműen dekódolható kód sem lehet ennél rövidebb."
+    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}+p_E\\operatorname{ld}\\dfrac1{p_E}$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$\n\n**Számolva:** $H=3\\cdot\\tfrac16\\operatorname{ld}6+2\\cdot\\tfrac14\\operatorname{ld}4=\\tfrac12\\cdot2{,}585+1=2{,}29\\ \\mathrm{bit}$\n\nd) válasz: $\\bar L\\ge2{,}29$ bit/szimbólum, egyértelműen dekódolható kód sem lehet ennél rövidebb.\n\nAz entrópia csak a valószínűségektől függ, a kódszavaktól nem. Ezért mind a négy kódot ugyanahhoz a korláthoz kell hasonlítanod. A számolást gyorsítja, ha az azonos valószínűségű szimbólumokat összevonod: az A, C és E együtt $1/2$ súllyal 2,585 bitet ad, a B és a D szintén $1/2$ súllyal 2 bitet. Az átlag ezért 2 és 2,585 között pont középen van."
    },
    {
     "id": "lb",
@@ -2159,7 +2159,7 @@
       "msg": "Ez az entrópia, nem a $\\beta$ átlagos hossza."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto1$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto4$, $l_E\\mapsto4$\n\n**Számolva:** $\\bar L_\\beta=\\dfrac{1+3+4}{6}+\\dfrac{2+4}{4}=\\dfrac{17}6=2{,}83\\ \\mathrm{bit}$\n\nA $1/4$-es D 4 bitet kap: a hosszak nem illeszkednek a valószínűségekhez."
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto1$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto4$, $l_E\\mapsto4$\n\n**Számolva:** $\\bar L_\\beta=\\dfrac{1+3+4}{6}+\\dfrac{2+4}{4}=\\dfrac{17}6=2{,}83\\ \\mathrm{bit}$\n\nA $1/4$-es D 4 bitet kap: a hosszak nem illeszkednek a valószínűségekhez.\n\nMindegyik hosszt a saját szimbólumának valószínűségével kell szoroznod. A közös nevező szerint csoportosítva az A, C és E hosszainak összege 8, ezt 6-tal osztod, a B és a D hosszainak összege 6, ezt 4-gyel. A legrövidebb, 1 bites kódszó a ritkább A-hoz került, ezért az átlag 0,54 bittel az entrópia felett van. Öt szimbólumra egy egyszerű, 3 bites egyenletes kód 3 bitet adna, ehhez képest a $\\beta$ alig nyer."
    },
    {
     "id": "la",
@@ -2184,7 +2184,7 @@
       "msg": "Ez a hosszak egyszerű átlaga ($12/5$). Súlyozni kell a valószínűségekkel."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto2$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto3$\n\n**Számolva:** $\\bar L_\\alpha=\\dfrac{2+3+3}{6}+\\dfrac{2+2}{4}=\\dfrac86+1=\\dfrac73=2{,}33\\ \\mathrm{bit}$"
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D+p_E\\cdot l_E$\n\n**Behelyettesítés:** $p_A, p_C, p_E\\mapsto0{,}16667$, $p_B, p_D\\mapsto0{,}25$, $l_A\\mapsto2$, $l_B\\mapsto2$, $l_C\\mapsto3$, $l_D\\mapsto2$, $l_E\\mapsto3$\n\n**Számolva:** $\\bar L_\\alpha=\\dfrac{2+3+3}{6}+\\dfrac{2+2}{4}=\\dfrac86+1=\\dfrac73=2{,}33\\ \\mathrm{bit}$\n\nA két gyakoribb szimbólum, a B és a D 2 bites kódszót kapott, a két 3 bites szó pedig a ritkább C-hez és E-hez tartozik. Így a hosszabb szavak ritkán fordulnak elő, összesen $1/3$ valószínűséggel. Ebből gyors ellenőrzést is kapsz: minden szó legalább 2 bites, és az esetek harmadában jön hozzá még 1 bit, tehát $\\bar L_\\alpha=2+\\tfrac13=2{,}33$ bit. Ez csak 0,04 bittel több az entrópiánál."
    },
    {
     "id": "c",
@@ -2213,7 +2213,7 @@
       }
      ]
     },
-    "explain": "| kód | $\\bar L$ [bit] | $\\bar L-H$ [bit] |\n|---|---|---|\n| $\\alpha$ | $7/3=2{,}33$ | 0,04 |\n| $\\beta$ | $17/6=2{,}83$ | 0,54 |\n| $\\delta$ | $3$ | 0,71 |\n\nAz $\\alpha$ hosszai a Huffman-kódéval egyeznek, tehát optimális."
+    "explain": "A minimumhoz legközelebbi kód az, amelynél az $\\bar L-H$ különbség a legkisebb. Csak egyértelműen dekódolható kódok jöhetnek szóba:\n\n| kód | $\\bar L$ [bit] | $\\bar L-H$ [bit] |\n|---|---|---|\n| $\\alpha$ | $7/3=2{,}33$ | 0,04 |\n| $\\beta$ | $17/6=2{,}83$ | 0,54 |\n| $\\delta$ | $3$ | 0,71 |\n\nA $\\gamma$ 2,17 bites átlaga kisebb az entrópiánál. Egyértelműen dekódolható kóddal ez lehetetlen, tehát a rövidség itt nem előny, hanem a hiba jele.\n\nAz $\\alpha$ hosszai a Huffman-kódéval egyeznek, tehát a kód optimális, szimbólumonkénti kódolással nem lehet rövidebb átlagot elérni. Az entrópiát pontosan azért nem éri el, mert az $1/6$ valószínűséghez nem egész, 2,585 bites hossz tartozna."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) egyértelműen dekódolható | $\\alpha,\\beta,\\delta$ ($\\gamma$: $K=9/8>1$, $\\texttt{011011}$ = DBA = EE) |\n| b) prefixmentes | $\\alpha,\\beta$ |\n| c) legközelebb a minimumhoz | $\\alpha$, $\\bar L=7/3\\approx2{,}33$ bit |\n| d) alsó korlát | $H\\approx2{,}29$ bit |\n\n**Csapdák:** ugyanazok, mint a K27-ben: a Kraft-összeg csak szükséges feltétel (a hallgató a $\\gamma$-t is egyértelműnek vette), és a nem prefixmentes $\\delta$ is egyértelműen dekódolható.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A fénykép első sora jobbra levágva („…kódot készíttettü”). A hiányzó „nk a” a K27 szó szerint azonos bevezetőjéből pótolható; adat nem veszett el.\n- A valószínűségek és mind a 20 kódszó a képpel számjegyenként egyezik. A K27-hez képest a $\\delta$ azonos, de más az $\\alpha$ (a C és az E kódszava felcserélve: 111, 110), a $\\beta$ (1, 01, 001, 0001, 0000) és a $\\gamma$ (11, 10, 00, 01, 011). A végeredmények mégis egyeznek.\n- Hiányzó adat: a kódábécé és a kódolás módja. Az alsó korlát csak bináris kódnál $H$ bit/szimbólum ($D$ elemű ábécénél $H/\\operatorname{ld}D$), ezért kiírtuk: bináris kód, szimbólumonkénti kódolás.\n- a) Az „egyértelműen dekódolható” jelentését kiírtuk.\n- c) A „teoretikus minimum” lehet az entrópia (2,29 bit) vagy a legjobb elérhető, Huffman-átlag (2,33 bit). Kiírtuk, hogy a d)-beli alsó korlát (az entrópia) értendő, és az átlagos hosszakat is kérjük. A válasz ($\\alpha$) egyik értelmezésben sem változik.\n- d) Egységet és pontosságot adtunk meg (bit/szimbólum, két tizedes).\n- Egyik végeredmény sem változott.",
