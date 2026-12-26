@@ -52,7 +52,7 @@
       "msg": "A dB logaritmikus mérték, nem lehet egyszerűen 1/40-et venni. Használd: $H_z=10^{-a/20}$."
      }
     ],
-    "explain": "**Képlet:** $H_z=10^{-a/20}$\n\n**Behelyettesítés:** $a\\mapsto40\\ \\mathrm{dB}$\n\n**Számolva:** $H_z=10^{-2}=0{,}01$\n\nMinden 4 kHz fölötti összetevő a szűrőn a századára csökken."
+    "explain": "**Képlet:** $H_z=10^{-a/20}$\n\n**Behelyettesítés:** $a\\mapsto40\\ \\mathrm{dB}$\n\n**Számolva:** $H_z=10^{-2}=0{,}01$\n\nMinden 4 kHz fölötti összetevő a szűrőn a századára csökken.\n\nA nevezőben azért áll 20, mert a kérdés feszültségre vonatkozik. A decibel teljesítményarányra van definiálva, a teljesítmény pedig a feszültség négyzetével arányos, így $10\\lg(U_1/U_2)^2=20\\lg(U_1/U_2)$. Ha 10-zel osztanál, $10^{-4}$ jönne ki, ami a teljesítmény csökkenését adja meg. A kettő ugyanazt a szűrőt írja le, hiszen $0{,}01^2=10^{-4}$. Jegyezd meg: feszültségben 20 dB tízszeres, 40 dB százszoros arány."
    },
    {
     "id": "a_miert",
@@ -154,7 +154,7 @@
       "msg": "Kétszer csillapítottál, vagy teljesítményaránnyal ($10^{-4}$) számoltál. A képek csak a visszaállító szűrőn mennek át zárótartományban, egyszer, feszültségben 0,01-szeres szorzóval."
      }
     ],
-    "explain": "**Képlet:** $U_\\mathrm{kep}=U\\cdot H_z$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $U_\\mathrm{kep}=0{,}02\\ \\mathrm{V}=20\\ \\mathrm{mV}$\n\na) válasz: 3,5 kHz (2 V), valamint 4,5, 11,5, 12,5, 19,5 kHz és így tovább, egyenként 20 mV."
+    "explain": "**Képlet:** $U_\\mathrm{kep}=U\\cdot H_z$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $U_\\mathrm{kep}=0{,}02\\ \\mathrm{V}=20\\ \\mathrm{mV}$\n\na) válasz: 3,5 kHz (2 V), valamint 4,5, 11,5, 12,5, 19,5 kHz és így tovább, egyenként 20 mV.\n\nA mintavett jelben a képek ugyanakkorák, mint a hasznos összetevő, tehát 2 V amplitúdójúak. A 3,5 kHz-es jel változatlanul átjut az előszűrőn, a képek pedig a mintavételkor keletkeznek, ezért csak a visszaállító szűrő csillapítja őket, egyszer 40 dB-lel. Mivel mindegyik kép 4 kHz fölött van, mindegyik a századára csökken. A 20 mV nem elhanyagolható: éppen 40 dB-lel van a 2 V-os hasznos jel alatt, tehát a szűrő zárócsillapítása szabja meg a kimenet tisztaságát."
    },
    {
     "id": "b_harm",
@@ -183,7 +183,7 @@
       }
      ]
     },
-    "explain": "**Képlet:** $U_k=\\dfrac{4U}{\\pi k}$, $k=1,3,5,\\ldots$ Itt 1,5, 4,5, 7,5, 10,5 kHz és így tovább. Az alapharmonikus átmegy az előszűrőn, a 3.-tól kezdve mind 4 kHz fölött van."
+    "explain": "**Képlet:** $U_k=\\dfrac{4U}{\\pi k}$, $k=1,3,5,\\ldots$ Itt 1,5, 4,5, 7,5, 10,5 kHz és így tovább. Az alapharmonikus átmegy az előszűrőn, a 3.-tól kezdve mind 4 kHz fölött van.\n\nA páros felharmonikusok a jel szimmetriája miatt hiányoznak. A négyszögjel fél periódussal eltolva éppen az ellentettje önmagának, és ezt a tulajdonságot csak a páratlan sorszámú összetevők teljesítik.\n\nAz amplitúdók azért csökkennek lassan, $1/k$ szerint, mert a jelben ugrás van. A háromszögjel folytonos, ezért annak az összetevői gyorsabban, $1/k^2$ szerint csökkennek. A lassú csökkenés itt fontos: emiatt a magas sorszámú összetevők sem hanyagolhatók el, és a 40 dB-es előszűrő után is marad belőlük 2 mV-nál nagyobb."
    },
    {
     "id": "b_u1",
@@ -216,7 +216,7 @@
       "msg": "Kimaradt egy 2-es szorzó: $U_1=4U/\\pi$, nem $2U/\\pi$ (vagy a $\\pm2$ V-ot csúcstól csúcsig 2 V-nak vetted)."
      }
     ],
-    "explain": "**Képlet:** $U_1=\\dfrac{4U}{\\pi}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_1=8/\\pi=2{,}546\\ \\mathrm{V}$\n\nEz a hasznos 1,5 kHz-es összetevő a kimeneten (a rendszer ezen a frekvencián amplitúdóhelyes)."
+    "explain": "**Képlet:** $U_1=\\dfrac{4U}{\\pi}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_1=8/\\pi=2{,}546\\ \\mathrm{V}$\n\nEz a hasznos 1,5 kHz-es összetevő a kimeneten (a rendszer ezen a frekvencián amplitúdóhelyes).\n\nAz alapharmonikus nagyobb, mint maga a 2 V-os négyszögjel. Ez nem hiba: a felharmonikusok a csúcs környékén levonnak belőle, és az összegük adja ki a lapos 2 V-os tetőt. Az 1,5 kHz a szűrők 4 kHz-es sávhatára alatt van, ezért sem az előszűrő, sem a visszaállító szűrő nem csillapítja. A kimeneten így ez lesz a legnagyobb összetevő, a többit ehhez érdemes viszonyítani."
    },
    {
     "id": "b_u3",
@@ -299,7 +299,7 @@
       "msg": "Az $f_s/2$-re kell tükrözni, nem 4-et kivonni: $f_a=8-4{,}5$. (A 0,5 kHz az 5. felharmonikusé: $8-7{,}5$.)"
      }
     ],
-    "explain": "**Képlet:** $f_a=|k f_0-m f_s|$, ahol $m$ úgy választott, hogy $f_a\\le f_s/2$\n\n**Behelyettesítés:** $k f_0\\mapsto4{,}5\\ \\mathrm{kHz}$, $f_s\\mapsto8\\ \\mathrm{kHz}$, $m\\mapsto1$\n\n**Számolva:** $f_a=3{,}5\\ \\mathrm{kHz}$\n\n| $k$ | $k f_0$ [kHz] | $f_a$ [kHz] |\n|---|---|---|\n| 3 | 4,5 | 3,5 |\n| 5 | 7,5 | 0,5 |\n| 7 | 10,5 | 2,5 |\n| 9 | 13,5 | 2,5 |\n| 11 | 16,5 | 0,5 |\n| 13 | 19,5 | 3,5 |"
+    "explain": "**Képlet:** $f_a=|k f_0-m f_s|$, ahol $m$ úgy választott, hogy $f_a\\le f_s/2$\n\n**Behelyettesítés:** $k f_0\\mapsto4{,}5\\ \\mathrm{kHz}$, $f_s\\mapsto8\\ \\mathrm{kHz}$, $m\\mapsto1$\n\n**Számolva:** $f_a=3{,}5\\ \\mathrm{kHz}$\n\n| $k$ | $k f_0$ [kHz] | $f_a$ [kHz] |\n|---|---|---|\n| 3 | 4,5 | 3,5 |\n| 5 | 7,5 | 0,5 |\n| 7 | 10,5 | 2,5 |\n| 9 | 13,5 | 2,5 |\n| 11 | 16,5 | 0,5 |\n| 13 | 19,5 | 3,5 |\n\nA mintavételezés a frekvenciákat csak $f_s$ egész számú többszöröse erejéig különbözteti meg. A 4,5 kHz-es és a 3,5 kHz-es szinusz 8 kHz-cel mintavételezve ugyanolyan mintasorozatot ad, legfeljebb a fázisuk előjele más. A vevő ezért a 0 és 4 kHz közötti változatot állítja vissza.\n\nAz $m$ értékét úgy keresd, hogy $kf_0$-hoz a 8 kHz legközelebbi többszörösét választod. Például $k=7$ esetén a 10,5 kHz-hez a 8 kHz van közelebb, $k=9$ esetén a 13,5 kHz-hez már a 16 kHz. Így jön ki mindkettőre 2,5 kHz."
    },
    {
     "id": "b_kmax",
@@ -402,7 +402,7 @@
       "msg": "Kétszer csillapítottál. Az alapharmonikus (1,5 kHz) az előszűrőn csillapítatlanul megy át, csak a képeit csillapítja egyszer a visszaállító szűrő."
      }
     ],
-    "explain": "**Képlet:** $U=U_1\\cdot H_z$\n\n**Behelyettesítés:** $U_1\\mapsto2{,}546\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $U\\approx25{,}5\\ \\mathrm{mV}$\n\nA néhány mV-os aliasok képei viszont már csak század mV-osak (pl. $9\\ \\mathrm{mV}\\cdot0{,}01=0{,}09\\ \\mathrm{mV}$), azok 2 mV alatt maradnak."
+    "explain": "**Képlet:** $U=U_1\\cdot H_z$\n\n**Behelyettesítés:** $U_1\\mapsto2{,}546\\ \\mathrm{V}$, $H_z\\mapsto0{,}01$\n\n**Számolva:** $U\\approx25{,}5\\ \\mathrm{mV}$\n\nA néhány mV-os aliasok képei viszont már csak század mV-osak (pl. $9\\ \\mathrm{mV}\\cdot0{,}01=0{,}09\\ \\mathrm{mV}$), azok 2 mV alatt maradnak.\n\nAz alapharmonikus az előszűrőn csillapítás nélkül jut át, ezért a mintavétel után a képei is 2,546 V amplitúdójúak. Ezeket egyedül a visszaállító szűrő csökkenti a századukra. A 25,5 mV jóval nagyobb a 2 mV-os határnál, tehát a b) kérdés teljes válaszába ezek a 4 kHz fölötti összetevők is beletartoznak, nem csak az átlapolódott 0,5, 2,5 és 3,5 kHz. Jól látszik a különbség is: az aliast az előszűrő, a képeket a visszaállító szűrő csillapítja."
    },
    {
     "id": "c_miert",
@@ -553,7 +553,7 @@
       }
      ]
     },
-    "explain": "Sáváteresztő jelnél a jó $f_s$ értékek tartományokat alkotnak. A teljes jelnek egyetlen, $f_s/2$ széles Nyquist-zónába kell esnie, és $k$ ennek a zónának a sorszáma."
+    "explain": "A jel sáváteresztő: 60 kHz alatt nincs összetevője. A mintavételezés a spektrumot $f_s$ távolságonként megismétli, és a képek az üresen maradt 0 és 60 kHz közötti részre is eshetnek anélkül, hogy a hasznos jelet zavarnák. Ezért 216 kHz alatt is van jó mintavételi frekvencia.\n\nA jó értékek tartományokat alkotnak. A feltétel az, hogy a teljes jel egyetlen, $f_s/2$ széles Nyquist-zónába essen, ahol $k$ a zóna sorszáma:\n\n$$(k-1)\\frac{f_s}2\\le f_L\\quad\\text{és}\\quad f_H\\le k\\frac{f_s}2$$\n\nHa egy zónahatár a jel sávjának belsejébe esik, akkor a jel egyik része a másikra tükröződik. Ezért nem jó például a 150 kHz, ahol a határ 75 kHz-nél van."
    },
    {
     "id": "B",
@@ -585,7 +585,7 @@
       "msg": "Összeadtad a két határt. A sávszélesség a különbségük."
      }
     ],
-    "explain": "**Képlet:** $B=f_H-f_L$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $f_L\\mapsto60\\ \\mathrm{kHz}$\n\n**Számolva:** $B=48\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $B=f_H-f_L$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $f_L\\mapsto60\\ \\mathrm{kHz}$\n\n**Számolva:** $B=48\\ \\mathrm{kHz}$\n\nA sávszélesség a legnagyobb és a legkisebb frekvencia különbsége, mert sáváteresztő jelnél csak az elfoglalt sáv számít, nem a nullától mért távolság. Ez az érték adja a mintavételi frekvencia elvi alsó korlátját, amely $2B=96\\ \\mathrm{kHz}$. Összehasonlításul az alapsávi szabály $2f_H=216\\ \\mathrm{kHz}$-et kér, tehát látszik, hogy itt jelentős megtakarítás lehetséges."
    },
    {
     "id": "kmax",
@@ -617,7 +617,7 @@
       "msg": "Lefelé kell kerekíteni: $k=3$-nál a zóna (72–108 kHz) keskenyebb, mint a jel, nem fér bele."
      }
     ],
-    "explain": "**Képlet:** $k_{\\max}=\\lfloor f_H/B\\rfloor$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $B\\mapsto48\\ \\mathrm{kHz}$\n\n**Számolva:** $\\lfloor2{,}25\\rfloor=2$\n\nTehát $k=1$ és $k=2$ adhat tartományt. Mivel 2,25 nem egész, az elméleti $2B=96$ kHz-es minimum nem érhető el."
+    "explain": "**Képlet:** $k_{\\max}=\\lfloor f_H/B\\rfloor$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $B\\mapsto48\\ \\mathrm{kHz}$\n\n**Számolva:** $\\lfloor2{,}25\\rfloor=2$\n\nTehát $k=1$ és $k=2$ adhat tartományt. Mivel 2,25 nem egész, az elméleti $2B=96$ kHz-es minimum nem érhető el.\n\nA korlát abból adódik, hogy a $B$ széles jelnek bele kell férnie egy $f_s/2$ széles zónába, és a $k$-adik zóna teteje legalább $f_H$. A $k$ zóna együtt a 0 és $f_H$ közötti részt fedi le, így $B$ szélességű darabból legfeljebb $f_H/B=2{,}25$ férhet el egymás alatt. Törtszámú zóna nincs, ezért lefelé kell kerekítened. Felfelé kerekítve $k=3$ jönne ki, ahhoz viszont $3\\cdot48=144\\ \\mathrm{kHz}$-es felső frekvencia kellene."
    },
    {
     "id": "felso_kepl",
@@ -675,7 +675,7 @@
       "msg": "Kimaradt a 2-es szorzó: a zónák $f_s/2$ szélesek, ezért $f_s\\le2f_L/(k-1)$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$, $k=1$-nél a felső korlát végtelen."
+    "explain": "**Képlet:** $\\dfrac{2f_H}{k}\\le f_s\\le\\dfrac{2f_L}{k-1}$, $k=1$-nél a felső korlát végtelen.\n\nA képlet a Nyquist-zónák határaiból következik. A $k$-adik zóna $(k-1)f_s/2$ és $kf_s/2$ között van, és a teljes jelnek ezen belül kell maradnia.\n\n- A zóna alja nem lehet a jel alja fölött: $(k-1)\\dfrac{f_s}2\\le f_L$, ebből $f_s\\le\\dfrac{2f_L}{k-1}$. Ez a keresett felső korlát.\n- A zóna teteje nem lehet a jel teteje alatt: $k\\dfrac{f_s}2\\ge f_H$, ebből $f_s\\ge\\dfrac{2f_H}k$. Ez az alsó korlát.\n\nKönnyű összekeverni, melyikhez tartozik $k$ és melyikhez $k-1$. Segít, ha a $k=1$ esetet ellenőrzöd: ott az alsó zónahatár 0, tehát felső korlát nem lehet."
    },
    {
     "id": "k1",
@@ -707,7 +707,7 @@
       "msg": "Kimaradt a 2-es szorzó: $f_s\\ge2f_H$."
      }
     ],
-    "explain": "**Képlet:** $f_{s,\\min}=\\dfrac{2f_H}{k}$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $k\\mapsto1$\n\n**Számolva:** $f_{s,\\min}=216\\ \\mathrm{kHz}$, tehát $f_s\\ge216\\ \\mathrm{kHz}$ (felső korlát nincs)\n\nItt a visszaállításhoz elég egy 108 kHz-es aluláteresztő szűrő."
+    "explain": "**Képlet:** $f_{s,\\min}=\\dfrac{2f_H}{k}$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $k\\mapsto1$\n\n**Számolva:** $f_{s,\\min}=216\\ \\mathrm{kHz}$, tehát $f_s\\ge216\\ \\mathrm{kHz}$ (felső korlát nincs)\n\nItt a visszaállításhoz elég egy 108 kHz-es aluláteresztő szűrő.\n\nA $k=1$ eset a jól ismert Nyquist-feltétel: a mintavételi frekvencia legalább a legnagyobb frekvencia kétszerese. Ilyenkor a teljes jel az első zónában, 0 és $f_s/2$ között van. A legközelebbi kép alja $f_s-f_H$, ez 216 kHz-nél éppen 108 kHz, tehát a kép a jel tetejéhez ér, de nem lóg bele. Nagyobb $f_s$ a képet csak távolabb viszi, ezért nincs felső korlát."
    },
    {
     "id": "k2_also",
@@ -739,7 +739,7 @@
       "msg": "Ez a felső határ ($2f_L/(k-1)$). Az alsó határt a jel felső széle adja: $2f_H/k$."
      }
     ],
-    "explain": "**Képlet:** $f_{s,\\min}=\\dfrac{2f_H}{k}$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\min}=108\\ \\mathrm{kHz}$, tehát $f_s\\ge108\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $f_{s,\\min}=\\dfrac{2f_H}{k}$\n\n**Behelyettesítés:** $f_H\\mapsto108\\ \\mathrm{kHz}$, $k\\mapsto2$\n\n**Számolva:** $f_{s,\\min}=108\\ \\mathrm{kHz}$, tehát $f_s\\ge108\\ \\mathrm{kHz}$\n\nMost a jelnek a második zónában, $f_s/2$ és $f_s$ között kell lennie. Az alsó határt a jel teteje adja: a zóna teteje $f_s$, és ez nem lehet kisebb 108 kHz-nél. Ha ennél lassabban mintavételeznél, az $f_s$ a jel sávjába esne, és a jel felső része önmagára tükröződne. Pontosan 108 kHz-nél a következő kép alja $2f_s-f_H=108\\ \\mathrm{kHz}$, vagyis a kép épp a jel tetejéhez ér. A gyakorlatban ezért érdemes a határtól kissé távolabb választani."
    },
    {
     "id": "k2_felso",
@@ -813,7 +813,7 @@
       "msg": "$k=3$: alsó korlát $2\\cdot108/3=72$ kHz, felső $2\\cdot60/2=60$ kHz. Mivel $72>60$, a tartomány üres. (Ezt $k_{\\max}=2$ is előre jelezte.)"
      }
     ],
-    "explain": "| $k$ | alsó $2f_H/k$ | felső $2f_L/(k-1)$ | érvényes? |\n|---|---|---|---|\n| 1 | 216 kHz | $\\infty$ | igen |\n| 2 | 108 kHz | 120 kHz | igen |\n| 3 | 72 kHz | 60 kHz | **nem** |\n\na) válasz: $108\\le f_s\\le120$ kHz vagy $f_s\\ge216$ kHz."
+    "explain": "A $k=3$ esetben a két korlát ellentmond egymásnak: $f_s$ legalább $216/3=72\\ \\mathrm{kHz}$, de legfeljebb $120/2=60\\ \\mathrm{kHz}$ lehetne. Ilyen szám nincs, tehát ez a zóna nem ad tartományt.\n\n| $k$ | alsó $2f_H/k$ | felső $2f_L/(k-1)$ | érvényes? |\n|---|---|---|---|\n| 1 | 216 kHz | $\\infty$ | igen |\n| 2 | 108 kHz | 120 kHz | igen |\n| 3 | 72 kHz | 60 kHz | **nem** |\n\nUgyanezt mutatja a zóna szélessége is: 72 kHz-nél egy zóna csak 36 kHz széles, a 48 kHz-es jel ebbe nem fér bele. Nagyobb $k$-ra a zónák még keskenyebbek, ezért tovább nem kell próbálkoznod.\n\na) válasz: $108\\le f_s\\le120$ kHz vagy $f_s\\ge216$ kHz."
    },
    {
     "id": "szuro",
@@ -867,7 +867,7 @@
       }
      ]
     },
-    "explain": "A tárgy konvenciója: $\\mathrm{SNR}=6{,}02\\,n+4{,}77-20\\lg c$. Szinuszra ($c=\\sqrt2$) $4{,}77-3{,}01=1{,}76$, tehát a szokásos képletet adja."
+    "explain": "A tárgy konvenciója: $\\mathrm{SNR}=6{,}02\\,n+4{,}77-20\\lg c$. A képlet három részből áll össze.\n\n- A $6{,}02\\,n$ azt fejezi ki, hogy minden új bit felezi a kvantálási lépcsőt, tehát a zaj teljesítménye negyedére csökken.\n- A $4{,}77=10\\lg3$ a lépcsőn belül egyenletes eloszlású hiba $\\Delta^2/12$ teljesítményéből származik.\n- A $-20\\lg c$ a jel alakját veszi figyelembe. A kvantáló a csúcsot korlátozza, a teljesítményt viszont az effektív érték adja, ezért nagyobb csúcstényezőnél kisebb az SNR.\n\nSzinuszra ($c=\\sqrt2$) $4{,}77-3{,}01=1{,}76$, tehát visszakapod a közismert képletet. Az 1,76 csak szinuszra igaz, itt viszont $c=\\sqrt3$, ezért az általános alakot kell használnod."
    },
    {
     "id": "korr",
@@ -908,7 +908,7 @@
       "msg": "A $\\sqrt3$ logaritmusa: $20\\lg\\sqrt3=10\\lg3=4{,}77$ dB (nem a fele)."
      }
     ],
-    "explain": "**Képlet:** $K=10\\lg3-20\\lg c$\n\n**Behelyettesítés:** $c\\mapsto\\sqrt3$\n\n**Számolva:** $K=4{,}77-10\\lg3=4{,}77-4{,}77=0\\ \\mathrm{dB}$\n\nA 4,77 dB pontosan $10\\lg3$. $\\sqrt3$ csúcstényezőjű (pl. háromszög) jelre tehát $\\mathrm{SNR}=6{,}02\\,n$ dB."
+    "explain": "**Képlet:** $K=10\\lg3-20\\lg c$\n\n**Behelyettesítés:** $c\\mapsto\\sqrt3$\n\n**Számolva:** $K=4{,}77-10\\lg3=4{,}77-4{,}77=0\\ \\mathrm{dB}$\n\nA 4,77 dB pontosan $10\\lg3$. $\\sqrt3$ csúcstényezőjű (pl. háromszög) jelre tehát $\\mathrm{SNR}=6{,}02\\,n$ dB.\n\nA két tag azért ejti ki egymást pontosan, mert $20\\lg\\sqrt3=10\\lg3$. Ez a gyök alatti számra vonatkozó logaritmusazonosság, nem kerekítés eredménye. Az eredmény jelentése az, hogy ennél a jelnél az SNR kizárólag a bitszámtól függ. Szinuszra a korrekció 1,76 dB lenne, tehát az ugyanakkora csúcsértékű szinusz ennyivel jobb jel-zaj viszonyt ad, mert nagyobb a teljesítménye."
    },
    {
     "id": "nmin",
@@ -941,7 +941,7 @@
       "msg": "Előjelhiba: $(70+4{,}77)/6{,}02$. A korrekció $4{,}77-20\\lg\\sqrt3=0$."
      }
     ],
-    "explain": "**Képlet:** $n_{\\min}=\\dfrac{\\mathrm{SNR}_{\\min}-4{,}77+20\\lg c}{6{,}02}$\n\n**Behelyettesítés:** $\\mathrm{SNR}_{\\min}\\mapsto70\\ \\mathrm{dB}$, $c\\mapsto\\sqrt3$\n\n**Számolva:** $n_{\\min}=70/6{,}02=11{,}63$, tehát $n\\ge11{,}63$"
+    "explain": "**Képlet:** $n_{\\min}=\\dfrac{\\mathrm{SNR}_{\\min}-4{,}77+20\\lg c}{6{,}02}$\n\n**Behelyettesítés:** $\\mathrm{SNR}_{\\min}\\mapsto70\\ \\mathrm{dB}$, $c\\mapsto\\sqrt3$\n\n**Számolva:** $n_{\\min}=70/6{,}02=11{,}63$, tehát $n\\ge11{,}63$\n\nA képlet az SNR kifejezésének $n$-re rendezett alakja. Mivel a korrekciós tag most nulla, a számlálóban egyszerűen 70 marad. A 6,02 dB egy bit hatása, ezért az osztás azt adja meg, hány bit gyűjti össze a 70 dB-t. Gyors ellenőrzés: 11 bit $66{,}2\\ \\mathrm{dB}$-t ad, ez kevés, 12 bit pedig $72{,}2\\ \\mathrm{dB}$-t, ez már elég. A határ tehát valóban 11 és 12 között van."
    },
    {
     "id": "n",
