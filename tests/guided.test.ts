@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
-import { calcEval, texToCalc, checkFormula, checkSubst, numberOk, type GTask, type GNum } from '../src/lib/guided'
+import { calcEval, texToCalc, checkFormula, checkSubst, numberOk, type GTask, type GNum, displayFracs } from '../src/lib/guided'
 
 describe('calculator', () => {
   it('evaluates prefixes, functions and implicit products', () => {
@@ -49,5 +49,14 @@ describe.skipIf(!existsSync(file))('generated Infokomm exam tasks', () => {
   })
   it('choice steps have exactly one right option', () => {
     for (const t of tasks) for (const s of t.steps) if (s.kind === 'choice') expect(s.opts.filter((o) => o.ok).length, t.id).toBe(1)
+  })
+})
+
+describe('displayFracs', () => {
+  it('enlarges only the fractions display mode would draw full size', () => {
+    expect(displayFracs('a=\\frac{4\\pi b}{c}-\\frac12 d')).toBe('a=\\dfrac{4\\pi b}{c}-\\dfrac12 d')
+    expect(displayFracs('\\frac{\\frac{a}{b}}{c}+\\frac ab')).toBe('\\dfrac{\\frac{a}{b}}{c}+\\dfrac ab')
+    expect(displayFracs('10^{\\frac{a}{10}}\\sqrt{\\frac{a}{b}}')).toBe('10^{\\frac{a}{10}}\\sqrt{\\dfrac{a}{b}}')
+    expect(displayFracs('\\frac{{\\boxed{a}}}{{\\boxed{b}}}+\\frac{x}{y}')).toBe('\\dfrac{{\\boxed{a}}}{{\\boxed{b}}}+\\dfrac{x}{y}')
   })
 })

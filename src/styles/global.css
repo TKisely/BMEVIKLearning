@@ -621,6 +621,10 @@ button.chip { cursor: pointer; }
 .gs-eq [data-st='sel'] { outline-style: solid; outline-color: var(--blue); }
 .gs-eq [data-st='ready'] { outline-color: var(--blue); }
 .gs-eq { overflow-y: visible; padding: 10px 4px 14px; }
+/* the box itself scrolls, not KaTeX's inner element: that one is rebuilt on every tap and would jump back to its start */
+.gs-eq .katex-display { overflow: visible; padding: 0; }
+/* parts of a wrapped formula: room between the rows */
+.gs-eq > .katex .base { margin: 8px 0; }
 /* slot frames v3: the frame is KaTeX's \boxed (correct metrics), restyled here */
 .gs-eq [data-slot] { outline: 0; border-radius: 0; background: none; }
 .gs-eq [data-slot] .fbox { border: 2px dashed var(--muted) !important; border-radius: 6px; background: var(--bg); }

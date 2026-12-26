@@ -56,6 +56,9 @@ Read together with `CLAUDE.md` (invariants), `docs/HANDOFF.md` (state) and `docs
 
 - Nothing needs the phone keyboard in practice mode: words are options, digits have a keypad, formulas are tiles.
 - A formula question is built from tiles in every mode, also in the full guided tasks.
+- Slot formulas must be fillable on a 360 px phone: they wrap at operators (inline KaTeX, `displayFracs`), then shrink to
+  at least 60 %, and only then scroll. A tap must never reset the scroll position, so never let an element inside
+  re-rendered `innerHTML` be the scroller. Checked 2026-12-26: all 755 slot formulas fit at 360 px, empty and filled.
 
 ## Technical traps
 - `formulaEquivalent` tests at random points: every symbol needs its own test values, otherwise swapped symbols pass.

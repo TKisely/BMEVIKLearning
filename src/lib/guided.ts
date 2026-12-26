@@ -540,3 +540,25 @@ export function valRhs(rhs: string): string {
   return out
 }
 
+
+/** \frac -> \dfrac where display mode would draw it full size: not inside another fraction, an exponent or an index */
+export function displayFracs(t: string): string {
+  let out = '', small = 0, args = 0 // small > 0: inside a group drawn in a smaller style, args: arguments left of the last \frac
+  const stack: boolean[] = []
+  for (let i = 0; i < t.length; ) {
+    const cmd = t.slice(i).match(/^\\(?:[A-Za-z]+|.)/)?.[0]
+    if (cmd) {
+      const script = /[\^_]$/.test(out)
+      if (cmd === '\\frac' && !small && !script && !args) { out += '\\dfrac'; args = 2 }
+      else { out += cmd; if (args) args-- }
+      i += cmd.length
+      continue
+    }
+    const c = t[i++]
+    if (c === '{') { const s = args > 0 || /[\^_]$/.test(out); if (args) args--; stack.push(s); if (s) small++ }
+    else if (c === '}') { if (stack.pop()) small-- }
+    else if (args && c !== ' ') args--
+    out += c
+  }
+  return out
+}
