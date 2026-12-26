@@ -6,6 +6,8 @@ import '../lib/katexmacros'
 import { Star } from './Star'
 import { PracticeBtn } from './PracticeBtn'
 import { recordQuestion } from '../lib/progress'
+import { progressOf, firstTry as onFirst, type Progress } from '../lib/marks'
+import { TaskBar } from './TaskBar'
 import { FormulaFirst, filledFormula, CalcBox, calcAnswer, WordFormula, explainFor } from './Guided'
 import { unitOf, inForm } from '../lib/guided'
 import { naturalOrder, parseNumber, numberMatches, numberDiagnosis, termMatches, formulaEquivalent, formatNumber, exprToTex } from '../lib/answer'
@@ -142,7 +144,7 @@ function shuffleOrder(step: RStep): number[] {
 
 const TIPUS_NAME: Record<string, string> = { lecke: 'Lecke', gyakorlo: 'Gyakorló feladat', vizsgafeladat: 'Vizsgafeladat', 'zh-feladat': 'ZH-feladat', kartya: 'Gyors kérdés', tetel: 'Szóbeli tétel', kepletlap: 'Képlet' }
 
-export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { ex: RExercise; onDone?: (r: Result) => void; labelNames?: Record<string, string>; exam?: boolean; autoFast?: boolean; embedded?: boolean }) {
+export function Player({ ex, onDone, onProgress, labelNames, exam, autoFast, embedded }: { ex: RExercise; onProgress?: (p: Progress) => void; onDone?: (r: Result) => void; labelNames?: Record<string, string>; exam?: boolean; autoFast?: boolean; embedded?: boolean }) {
   const [cur, setCur] = useState(0)
   const [steps, setSteps] = useState<StepState[]>(() => ex.steps.map(fresh))
   const [showStart, setShowStart] = useState(false)
@@ -176,6 +178,10 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
     firstRes.current = null
     t0.current = Date.now()
   }, [ex.id])
+
+  // where the learner is inside the task: the page's progress bar shows it (a lesson's inline task has its own bar)
+  const prog = useMemo(() => progressOf(steps, cur, finished, !!exam, ex.steps.map((s) => s.answer.kind === 'self')), [steps, cur, finished, exam, ex])
+  useEffect(() => onProgress?.(prog), [prog])
 
   const step = ex.steps[cur]
   const st = steps[cur] ?? fresh()
@@ -344,6 +350,8 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
         </div>
       )}
 
+      {embedded && ex.steps.length > 1 && <div className="tb-own"><TaskBar tasks={[prog.marks]} at={0} now={prog} /></div>}
+
       <ol className="steps">
         {ex.steps.map((s, i) => {
           const ss = steps[i] ?? fresh()
@@ -353,7 +361,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
           if (ss.skipped) return <li key={s.id} className="step skipped"><span className="muted">{i + 1}. lépés átugorva</span></li>
           if (done)
             return (
-              <li key={s.id} className={'step done ' + (exam ? '' : ss.status)}>
+              <li key={s.id} className={'step done ' + (exam ? '' : ss.status + (ss.status === 'right' && !onFirst(ss) ? ' help' : ''))}>
                 {!exam && <Star className="sm step-star" k={'q:' + ex.id + '/' + s.id} t={`${i + 1}. kérdés: ${ex.title}`} h={'/feladat/?id=' + ex.id} />}
                 <Html className="prompt prose" html={s.prompt} />
               {!exam && <PracticeBtn id={ex.id} tipus={ex.tipus} step={s.id} className="sm" />}

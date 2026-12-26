@@ -4,6 +4,8 @@ import { Star } from './Star'
 import { framed, closePractice } from './PracticeBtn'
 import type { PracticeOf } from '../lib/practice'
 import { Player, type RExercise, type Result } from './Player'
+import { TaskBar } from './TaskBar'
+import type { Progress } from '../lib/marks'
 import { loadUnit, loadExercises, shuffle, params, getFast, setFast, url } from './data'
 import { recordAttempt, applyPractice, applyMixed, lastAttempts, reviewSkills, LEVELS, LEVEL_CLASS, getSkills } from '../lib/progress'
 
@@ -105,6 +107,8 @@ export default function Session({ site }: { site: Site }) {
   const [i, setI] = useState(0)
   const [results, setResults] = useState<Result[]>([])
   const [summary, setSummary] = useState<Record<string, { from: number; to: number }> | null>(null)
+  // marks of the questions, per task of the session
+  const [prog, setProg] = useState<Record<number, Progress>>({})
   const [fast, setFastS] = useState(false)
   // Újrakezdés: remount the current exercise from its first step
   const [again, setAgain] = useState(0)
@@ -151,7 +155,7 @@ export default function Session({ site }: { site: Site }) {
   const replay = (onlyWrong: boolean) => {
     const keep = plan.items.map((_, k) => k).filter((k) => !onlyWrong || !results[k]?.correct)
     setPlan({ ...plan, items: keep.map((k) => plan.items[k]), skillOf: keep.map((k) => plan.skillOf[k]) })
-    setResults([]); setSummary(null); setI(0); setAgain((x) => x + 1)
+    setResults([]); setProg({}); setSummary(null); setI(0); setAgain((x) => x + 1)
     window.scrollTo({ top: 0 })
   }
 
@@ -188,18 +192,15 @@ export default function Session({ site }: { site: Site }) {
     <div className="session">
       <div className="session-bar">
         <div className="session-title">{plan.title}{plan.kind === 'skill' && plan.skillOf[0] && <Star className="sm" k={'t:' + plan.skillOf[0]} t={plan.title.replace('Gyakorlás: ', '')} h={'/gyakorlas/?skill=' + plan.skillOf[0]} />}</div>
-        <div className="dots" aria-label={`${i + 1}. / ${plan.items.length}`}>
-          {plan.items.map((_, k) => (
-            <span key={k} className={'dot ' + (k < results.length ? (results[k].correct ? 'ok' : 'bad') : k === i ? 'cur' : '')} />
-          ))}
-        </div>
+        <TaskBar tasks={plan.items.map((e, k) => prog[k]?.marks ?? e.steps.map(() => ''))} at={i} now={prog[i]} />
         <button type="button" className="restart-btn" onClick={() => { setAgain((x) => x + 1); window.scrollTo({ top: 0 }) }} title="Ez a feladat elölről, üres válaszokkal">↺ Újrakezdés</button>
         <label className="fast-toggle" title="Többlépéses feladatnál rögtön a végeredményt kérdezi">
           <input type="checkbox" checked={fast} onChange={(e) => { setFast(e.target.checked); setFastS(e.target.checked) }} /> Gyors mód
         </label>
       </div>
       {i === 0 && !!plan.lessons?.length && <p className="practice-lessons">Ha előbb átnéznéd az elméletet: {plan.lessons.map((l, k) => <span key={l.id}>{k > 0 && ', '}<a href={url(`/lecke/${l.id}/`)}>{l.t}</a></span>)}</p>}
-      <Player key={ex.id + i + (fast ? 'f' : '') + again} ex={ex} labelNames={names} onDone={done} autoFast={fast} />
+      <Player key={ex.id + i + (fast ? 'f' : '') + again} ex={ex} labelNames={names} onDone={done} onProgress={(p) => setProg((x) => ({ ...x, [i]: p }))} autoFast={fast} />
+      <p className="tb-key"><i className="ok" /> elsőre jó <i className="help" /> tippel, javítva vagy megmutatva</p>
       <p className="kbd-help">Billentyűk: <kbd>1</kbd>–<kbd>4</kbd> választás · <kbd>Enter</kbd> ellenőrzés és tovább · <kbd>H</kbd> tipp · <kbd>M</kbd> megoldás · rossz válasz után csak írd át és <kbd>Enter</kbd></p>
     </div>
   )

@@ -430,7 +430,7 @@ function Run({ t, onDone, only }: { t: GTask; onDone: (r: Res[]) => void; only?:
   const found = t.steps.slice(0, st.step).flatMap((s) => (s.kind === 'num' ? [s] : []))
   return (
     <div className="lab-run">
-      <div className="lab-dots">{stages.map((_, k) => <span key={k} className={k < r.res.length ? (r.res[k].ok ? 'ok' : 'bad') : k === r.i ? 'cur' : ''} />)}</div>
+      <div className="lab-dots">{stages.map((x, k) => <span key={k} className={(k < r.res.length ? (r.res[k].ok ? 'ok' : 'bad') : k === r.i ? 'cur' : '') + (k && stages[k - 1].step !== x.step ? ' newq' : '')} />)}</div>
       <div className="full-task">
         <div className="full-head"><span className="with-star"><b>{t.title}</b><Star className="sm" k={'f:' + t.id} t={t.title} h={'/jatszoter/#teljes-ik:' + t.id} s={t.group} /></span><span className="muted small">{st.step + 1}/{t.steps.length}. kérdés{PART[st.part] ? ' · ' + PART[st.part] : ''}</span></div>
         <details key={t.id} open={r.i === 0}>

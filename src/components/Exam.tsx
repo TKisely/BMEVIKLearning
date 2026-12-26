@@ -3,6 +3,8 @@ import { PracticeBtn } from './PracticeBtn'
 import { useEffect, useMemo, useState } from 'react'
 import { Player, type RExercise, type Result } from './Player'
 import { loadUnit, shuffle, params, url, exIndex } from './data'
+import { TaskBar } from './TaskBar'
+import type { Progress } from '../lib/marks'
 import { useStars } from './Star'
 import { starredExIds, type RList } from '../lib/starsel'
 import { recordAttempt, applyMixed } from '../lib/progress'
@@ -19,6 +21,7 @@ export default function Exam({ courses }: { courses: CourseLite[] }) {
   const [items, setItems] = useState<RExercise[] | null>(null)
   const [i, setI] = useState(0)
   const [res, setRes] = useState<(Result | null)[]>([])
+  const [prog, setProg] = useState<Record<number, Progress>>({})
   const [end, setEnd] = useState<number>(0)
   const [now, setNow] = useState(Date.now())
   const [done, setDone] = useState(false)
@@ -154,12 +157,13 @@ export default function Exam({ courses }: { courses: CourseLite[] }) {
   return (
     <div className="exam">
       <div className="session-bar exam-bar">
-        <div className="session-title">{starMode ? '★ Csillagos próbavizsga' : 'Próbavizsga'} · {i + 1}. / {items.length} feladat · {mins} perc</div>
+        <div className="session-title">{starMode ? '★ Csillagos próbavizsga' : 'Próbavizsga'} · {mins} perc</div>
+        <TaskBar tasks={items.map((e, k) => (k < i && !res[k] ? e.steps.map(() => 'skip') : prog[k]?.marks ?? e.steps.map(() => '')))} at={i} now={prog[i]} />
         <div className={'timer' + (left < 300000 ? ' warn' : '')}>{mm}:{String(ss).padStart(2, '0')}</div>
         <button className="btn small" onClick={() => { const r = [...res]; setRes(r); i + 1 < items.length ? setI(i + 1) : finish(r) }}>Kihagyom</button>
         <button className="btn small bad" onClick={() => finish(res)}>Beadom</button>
       </div>
-      <Player key={ex.id} ex={ex} exam onDone={(r) => { const rs = [...res]; rs[i] = r; setRes(rs); if (i + 1 < items.length) { setI(i + 1); window.scrollTo({ top: 0 }) } else finish(rs) }} />
+      <Player key={ex.id} ex={ex} exam onProgress={(p) => setProg((x) => ({ ...x, [i]: p }))} onDone={(r) => { const rs = [...res]; rs[i] = r; setRes(rs); if (i + 1 < items.length) { setI(i + 1); window.scrollTo({ top: 0 }) } else finish(rs) }} />
     </div>
   )
 }

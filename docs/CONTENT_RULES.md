@@ -76,6 +76,8 @@ to **understand** the question, **really decide** the answer, and **learn why** 
   never the learner's own wrong marks (`solved()` in `Player.tsx`).
 - **E8 [auto]** A selection can be taken back and this is visible at once, on a phone too. `:hover` styles stand only inside
   `@media (hover: hover)` and never look like the selected state.
+- **E9 [auto]** Every multi question view tells at a glance which task and which question the learner is at, and how each question
+  went (`TaskBar`, marks from `src/lib/marks.ts`). The mock exam shows only what is answered, never what is right.
 - **E5** One symbol means one thing within an exercise, with one sign. A rule of thumb in a hint must hold for that task.
 
 ## P. Practice behind exam tasks

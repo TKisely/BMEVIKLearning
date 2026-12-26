@@ -253,11 +253,24 @@ button.chip { cursor: pointer; }
 /* ---------- player ---------- */
 .session-bar { position: sticky; top: 58px; z-index: 10; display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; margin-bottom: 14px; box-shadow: var(--shadow); flex-wrap: wrap; }
 .session-title { font-weight: 700; }
-.dots { display: flex; gap: 5px; flex: 1; }
-.dot { width: 22px; height: 8px; border-radius: 4px; background: var(--l0); }
-.dot.cur { background: var(--blue); }
-.dot.ok { background: var(--green); }
-.dot.bad { background: var(--red); }
+@media (max-width: 480px) { .session-bar { gap: 8px; } }
+/* progress: a group per task, a segment per question */
+.tb-text { flex: 1 1 70px; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 12px; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.tb-text span { white-space: nowrap; }
+.tb-text b { color: var(--ink); }
+.tb { order: 9; flex: 1 0 100%; display: flex; gap: 8px; }
+.tb-task { flex: 1 1 0; min-width: 0; display: flex; gap: 2px; }
+.tb-task i { flex: 1 1 0; min-width: 0; height: 6px; border-radius: 2px; background: var(--l0); }
+.tb-task.now i { height: 10px; border-radius: 3px; }
+.tb { align-items: center; }
+.tb i.cur { background: var(--blue); }
+.tb i.ok, .tb-key i.ok { background: var(--green); }
+.tb i.help, .tb-key i.help { background: var(--amber); }
+.tb i.done, .tb i.skip { background: var(--muted); }
+.tb i.skip { opacity: 0.4; }
+.tb-own { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tb-key { color: var(--muted); font-size: 0.82rem; text-align: center; margin: 12px 0 0; }
+.tb-key i { display: inline-block; width: 16px; height: 8px; border-radius: 3px; margin: 0 2px 0 8px; }
 .fast-toggle { font-size: 0.85rem; display: flex; gap: 5px; align-items: center; cursor: pointer; }
 .player { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 26px; box-shadow: var(--shadow); }
 @media (max-width: 700px) { .player { padding: 14px; } }
@@ -269,7 +282,8 @@ button.chip { cursor: pointer; }
 .step::before { content: counter(st); position: absolute; left: 0; top: 13px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; background: var(--l0); }
 .step.current::before { background: var(--blue); color: #fff; }
 .step.done.right::before { background: var(--green); color: #fff; content: '✓'; }
-.step.done.wrong::before, .step.done.shown::before { background: var(--amber); color: #fff; }
+.step.done.right.help::before { content: counter(st); }
+.step.done.right.help::before, .step.done.wrong::before, .step.done.shown::before { background: var(--amber); color: #fff; }
 .step.done .prompt { color: var(--muted); font-size: 0.95rem; }
 .step.skipped { color: var(--muted); font-size: 0.9rem; padding: 6px 0 6px 36px; }
 .step-answer { font-weight: 600; }
@@ -359,6 +373,7 @@ button.chip { cursor: pointer; }
 .lab-qtext { font-size: 1.1rem; font-weight: 600; }
 .lab-dots { display: flex; gap: 5px; margin-bottom: 10px; }
 .lab-dots span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.lab-dots .newq { margin-left: 7px; }
 .lab-dots .cur { background: var(--blue); }
 .lab-dots .ok { background: var(--green); }
 .lab-dots .bad { background: var(--red); }
