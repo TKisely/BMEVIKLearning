@@ -130,7 +130,7 @@
       "msg": "A percenkénti intenzitást (4,04) 24-gyel szoroztad. Egy napban 1440 **perc** van; a 24-gyel a hívás/**óra** értéket kell szorozni."
      }
     ],
-    "explain": "**Képlet:** $n_\\mathrm{nap}=\\lambda\\,T_\\mathrm{nap}$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}043\\ \\mathrm{1/perc}$, $T_\\mathrm{nap}\\mapsto24\\cdot60=1440\\ \\mathrm{perc}$\n\n**Számolva:** $n_\\mathrm{nap}=4{,}043\\cdot1440\\approx5823\\ \\mathrm{hívás/nap}$\n\nEnnyi hívás oszlik meg az 1 millió ügyfél között."
+    "explain": "**Képlet:** $n_\\mathrm{nap}=\\lambda\\,T_\\mathrm{nap}$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}043\\ \\mathrm{1/perc}$, $T_\\mathrm{nap}\\mapsto24\\cdot60=1440\\ \\mathrm{perc}$\n\n**Számolva:** $n_\\mathrm{nap}=4{,}043\\cdot1440\\approx5822\\ \\mathrm{hívás/nap}$\n\nEnnyi hívás oszlik meg az 1 millió ügyfél között."
    },
    {
     "id": "b_ido",
@@ -163,7 +163,7 @@
       "msg": "Ez hónapban lenne (≈ 5,6 hónap). A mező napot vár: $10^6/5823\\approx172$ nap."
      }
     ],
-    "explain": "**Képlet:** $T=\\dfrac{M}{n_\\mathrm{nap}}$\n\n**Behelyettesítés:** $M\\mapsto10^6$, $n_\\mathrm{nap}\\mapsto5823\\ \\mathrm{1/nap}$\n\n**Számolva:** $T=\\dfrac{10^6}{5823}=171{,}7\\ \\mathrm{nap}\\approx5{,}6\\ \\mathrm{hónap}$\n\nEgy ügyfél átlagosan kb. félévente hívná az ügyfélszolgálatot, ha egész nap csúcsidei forgalom volna."
+    "explain": "**Képlet:** $T=\\dfrac{M}{n_\\mathrm{nap}}$\n\n**Behelyettesítés:** $M\\mapsto10^6$, $n_\\mathrm{nap}\\mapsto5822\\ \\mathrm{1/nap}$\n\n**Számolva:** $T=\\dfrac{10^6}{5822}\\approx171{,}8\\ \\mathrm{nap}\\approx5{,}6\\ \\mathrm{hónap}$\n\nEgy ügyfél átlagosan kb. félévente hívná az ügyfélszolgálatot, ha egész nap csúcsidei forgalom volna."
    },
    {
     "id": "c_kepl",
