@@ -2279,7 +2279,7 @@
       }
      ]
     },
-    "explain": "A 111 kódszava $\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3=111\\,|\\,\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3$, ennek kell 11111-nek lennie, tehát $\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3=11$. A $000\\mapsto00000$ minden lineáris kódra automatikusan teljesül."
+    "explain": "Szisztematikus kódnál a generátormátrix sorai az egységüzenetek kódszavai. Az 111 üzenet kódszava ezért a három sor összege:\n\n$$\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3=111\\,|\\,\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3$$\n\nAz első három bit magától jó, hiszen az az üzenet. A feladat szerint a teljes kódszó 11111, ezért a paritásrésznek 11-nek kell lennie: $\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3=11$.\n\nA másik megadott pár, a $000\\mapsto00000$ nem ad új feltételt. Lineáris kódban a csupa nulla üzenet kódszava mindig csupa nulla."
    },
    {
     "id": "hamming",
@@ -2312,7 +2312,7 @@
       "msg": "Ez a jobb oldal, az összes 5 bites szó száma ($2^5$). A bal oldal a gömbök összmérete: $2^3\\cdot(1+5)$."
      }
     ],
-    "explain": "**Képlet:** $N_g=2^k\\,(1+n)\\le2^n$\n\n**Behelyettesítés:** $k\\mapsto3$, $n\\mapsto5$\n\n**Számolva:** $N_g=8\\cdot6=48>2^5=32$\n\nA nyolc gömb nem fér el egymás mellett, tehát $d_{\\min}=3$ lehetetlen."
+    "explain": "**Képlet:** $N_g=2^k\\,(1+n)\\le2^n$\n\n**Behelyettesítés:** $k\\mapsto3$, $n\\mapsto5$\n\n**Számolva:** $N_g=8\\cdot6=48>2^5=32$\n\nA nyolc gömb nem fér el egymás mellett, tehát $d_{\\min}=3$ lehetetlen.\n\nA korlát szemléletesen: ha minden egybites hibát javítani akarunk, minden kódszóhoz hozzá kell rendelnünk saját magát és az 5 szót, amely egy bitben tér el tőle. Ez kódszavanként 6 szó, és ezek a csoportok nem fedhetik át egymást. A 8 kódszóhoz 48 különböző szó kellene, de 5 bitből csak 32 képezhető."
    },
    {
     "id": "dmax",
@@ -2344,7 +2344,7 @@
       "msg": "Ez a 11111 súlya. A $d_{\\min}$ a **legkisebb** nem nulla súly, és a többi 6 kódszó súlya is számít."
      }
     ],
-    "explain": "$d_{\\min}\\le2$ a Hamming-korlátból, és a 2 elérhető (pl. a b) részbeli kóddal). Mind a 16 megengedett $\\mathbf B$-t végigpróbálva a legnagyobb $d_{\\min}$ valóban 2.",
+    "explain": "A gondolatmenet két részből áll:\n\n1. **Felső korlát.** Az előző lépés megmutatta, hogy $d_{\\min}=3$ nem lehetséges, mert a kódszavak köré rajzolt csoportok nem férnek el. Ennél nagyobb kódtávolság még több helyet kérne, tehát $d_{\\min}\\le2$.\n2. **Elérhető-e a 2?** Igen. Ha $\\mathbf B$ egyik sora sem 00, akkor az egységüzenetek kódszavainak súlya legalább 2, a többi üzenetben pedig már eleve legalább két 1-es van. Így minden nem nulla kódszó súlya legalább 2. Ilyen kódot a b) részben fel is írunk.\n\nA legnagyobb elérhető kódtávolság ezért 2.",
     "reviewed": [
      "N6"
     ]
@@ -2380,7 +2380,7 @@
       "msg": "Ez a **javítható** hibák száma. Észlelni $d_{\\min}-1=1$ hibát lehet."
      }
     ],
-    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_\\mathrm{jelz}=2-1=1$ bithiba."
+    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t_\\mathrm{jelz}=2-1=1$ bithiba.\n\nKét kódszó legalább 2 bitben különbözik. Egyetlen bit hibája ezért nem alakíthatja az egyik kódszót a másikká, és a vevő észreveszi, hogy a kapott szó nem kódszó. Két hiba viszont már átvihet egy másik kódszóba, az észrevétlen marad."
    },
    {
     "id": "javit",
@@ -2405,7 +2405,7 @@
       "msg": "Ez az észlelhető hibák száma. Javításhoz $t=\\lfloor(d_{\\min}-1)/2\\rfloor=\\lfloor0{,}5\\rfloor=0$."
      }
     ],
-    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t=\\lfloor1/2\\rfloor=0$: a kód egyetlen hibát sem javít biztosan, csak 1 hibát jelez."
+    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto2$\n\n**Számolva:** $t=\\lfloor1/2\\rfloor=0$: a kód egyetlen hibát sem javít biztosan, csak 1 hibát jelez.\n\nJavításhoz az kellene, hogy egy hiba után a küldött kódszó legyen egyedül a legközelebbi. Ha két kódszó távolsága 2, akkor van olyan szó, amely mindkettőtől 1 távolságra van, és ott nem tudunk dönteni."
    },
    {
     "id": "b1",
@@ -2434,7 +2434,7 @@
       }
      ]
     },
-    "explain": "A 011 kódszava $011\\,|\\,\\mathbf b_2\\oplus\\mathbf b_3=011\\,|\\,11\\oplus\\mathbf b_1$. Ez $\\mathbf b_1=00$ esetén 01111, tehát $\\mathbf b_1\\ne00$ kell."
+    "explain": "A 01111 első három bitje 011, tehát ha kódszó, akkor a 011 üzeneté. Nézzük meg, mi ennek a kódszava:\n\n1. A 011 kódszava a 2. és a 3. sor összege: $011\\,|\\,\\mathbf b_2\\oplus\\mathbf b_3$.\n2. A korábbi feltételből $\\mathbf b_2\\oplus\\mathbf b_3=11\\oplus\\mathbf b_1$.\n3. A kódszó akkor 01111, ha $11\\oplus\\mathbf b_1=11$, vagyis $\\mathbf b_1=00$.\n\nHa a 01111 kódszó volna, a vevő érvényesnek fogadná el, és nem venné észre a hibát. A feladat azt kéri, hogy észlelhető legyen, ezért $\\mathbf b_1\\ne00$ kell."
    },
    {
     "id": "G",
@@ -2463,7 +2463,7 @@
       }
      ]
     },
-    "explain": "$$\\mathbf G=\\begin{bmatrix}1&0&0&1&1\\\\0&1&0&1&1\\\\0&0&1&1&1\\end{bmatrix}$$\n\nA sorok paritásrészének XOR-ja 11, így a 111 kódszava 11111. A $\\mathbf b_1=11\\ne00$ miatt a 01111 nem kódszó, a hiba észlelhető. Nem ez az egyetlen jó $\\mathbf G$: bármely $\\mathbf B$ megfelel, amelyre $\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3=11$ és $\\mathbf b_1\\ne00$."
+    "explain": "$$\\mathbf G=\\begin{bmatrix}1&0&0&1&1\\\\0&1&0&1&1\\\\0&0&1&1&1\\end{bmatrix}$$\n\nEllenőrizzük a három feltételt:\n\n- **$000\\mapsto00000$:** minden lineáris kódban teljesül.\n- **$111\\mapsto11111$:** a sorok paritásrésze 11, 11 és 11, ezek összege $11\\oplus11\\oplus11=11$. Az 111 kódszava ezért 11111.\n- **A 01111 nem kódszó:** az első sor paritásrésze $\\mathbf b_1=11$, nem 00. Az előző lépés szerint ez elég.\n\nNem ez az egyetlen jó megoldás. Bármelyik $\\mathbf B$ megfelel, amelyre $\\mathbf b_1\\oplus\\mathbf b_2\\oplus\\mathbf b_3=11$ és $\\mathbf b_1\\ne00$."
    },
    {
     "id": "c011",
@@ -2500,7 +2500,7 @@
       "msg": "Ez csak a 2. sor. A 011 üzenetben a 3. bit is 1-es: $\\mathbf g_2\\oplus\\mathbf g_3$."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf c=\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Behelyettesítés:** $01011\\oplus00111$\n\n**Számolva:** $\\mathbf c=01100$. A 01111 tőle 2 bitben, a legközelebbi kódszavaktól 1 bitben tér el, de nem kódszó: a hiba észlelhető. A teljes kód ($d_{\\min}=2$):\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c$ | 00000 | 00111 | 01011 | 01100 | 10011 | 10100 | 11000 | 11111 |"
+    "explain": "**Képlet:** $\\mathbf c=\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Behelyettesítés:** $01011\\oplus00111$\n\n**Számolva:** $\\mathbf c=01100$. A 01111 tőle 2 bitben, a legközelebbi kódszavaktól 1 bitben tér el, de nem kódszó: a hiba észlelhető. A teljes kód ($d_{\\min}=2$):\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c$ | 00000 | 00111 | 01011 | 01100 | 10011 | 10100 | 11000 | 11111 |\n\nA 011 üzenetben a 2. és a 3. bit 1-es, ezért a generátormátrix 2. és 3. sorát adjuk össze bitenként. Két 1-es összege 0, ezért esnek ki az utolsó bitek."
    },
    {
     "id": "nemlin",
@@ -2529,7 +2529,7 @@
       }
      ]
     },
-    "explain": "$d_{\\min}=3$-hoz $8\\cdot(1+5)\\le2^5$ kellene, de $48>32$. Ez a számolás nem használja a linearitást, tehát semmilyen 8 szavas, 5 bites kóddal nem lehet 2 hibát biztosan észlelni. (Gépi kereséssel: 5 bites szavakból legfeljebb 4 választható páronként legalább 3 távolsággal.)"
+    "explain": "Legalább 2 hiba biztos észleléséhez $d_{\\min}=3$ kellene, mert $t_\\mathrm{jelz}=d_{\\min}-1$. A lineáris kódoknál már láttuk, hogy ez nem fér el.\n\nAz ottani számolás csak annyit használt, hogy 8 kódszó van, és mindegyikhez 6 szó tartozik: saját maga és az 5 szomszédja. Ez $8\\cdot6=48$ szó, de 5 bitből csak $2^5=32$ képezhető. A linearitást sehol nem használtuk ki, ezért az eredmény **minden** 8 kódszavas, 5 bites kódra érvényes.\n\nA nem lineáris kód tehát itt nem segít. A feladat „ha lehet” kikötése erre utal: a helyes válasz az, hogy nem lehet, és ezt a számolással kell indokolni."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $d_{\\min}\\le2$ (Hamming: $8\\cdot6=48>32$): 1 hibát észlel, 0-t javít |\n| b) | pl. $\\mathbf G$ sorai 10011, 01011, 00111; a 011 kódszava 01100, a 01111 nem kódszó |\n| c) | nem lehet: a Hamming-korlát nemlineáris kódra is $d_{\\min}\\le2$-t ad |\n\n**Csapda:** a Singleton-korlát ($n-k+1=3$) itt nem éles. A b)-ben $\\mathbf b_1=00$ (pl. sorok 00, 10, 01) esetén a 011 kódszava éppen 01111, a hiba észrevétlen.",
@@ -2583,7 +2583,7 @@
       }
      ]
     },
-    "explain": "A $\\mathbf c_{00}=1100101\\ne0000000$, és pl. $\\mathbf c_{10}\\oplus\\mathbf c_{11}=1010101$ sem kódszó: a kód **nem lineáris**. A $d_{\\min}$ itt a 6 páronkénti távolság minimuma (nem a legkisebb súly)."
+    "explain": "Lineáris kódban két dolognak mindenképp teljesülnie kell, és itt egyik sem áll:\n\n- A csupa nulla üzenet kódszava csupa nulla. Itt viszont $\\mathbf c_{00}=1100101$.\n- Két kódszó összege is kódszó. Itt például $\\mathbf c_{10}\\oplus\\mathbf c_{11}=0011110\\oplus1001011=1010101$, ez nincs a táblázatban.\n\nA kód tehát **nem lineáris**. Ezért nincs generátormátrixa, nincs szindrómája, és a kódtávolság sem a legkisebb súly. Marad az alapdefiníció: a 4 kódszó mind a 6 párjának meg kell nézni a távolságát, és a legkisebb a $d_{\\min}$."
    },
    {
     "id": "d0001x0",
@@ -2607,7 +2607,7 @@
       "msg": "Az **egyező** helyeket számoltad. A Hamming-távolság az eltérő helyek száma: $1100101\\oplus0110101=1010000$."
      }
     ],
-    "explain": "**Képlet:** $d(\\mathbf a,\\mathbf b)=w(\\mathbf a\\oplus\\mathbf b)$\n\n**Behelyettesítés:** $1100101\\oplus0110101=1010000$\n\n**Számolva:** $d=2$. X $=0$ mellett tehát $d_{\\min}\\le2$."
+    "explain": "**Képlet:** $d(\\mathbf a,\\mathbf b)=w(\\mathbf a\\oplus\\mathbf b)$\n\n**Behelyettesítés:** $1100101\\oplus0110101=1010000$\n\n**Számolva:** $d=2$. X $=0$ mellett tehát $d_{\\min}\\le2$.\n\nA két szót egymás alá írva megszámoljuk, hány helyen különböznek. A bitenkénti összeg (XOR) éppen ott ad 1-est, ahol eltérés van, ezért az összeg súlya a távolság. Itt csak az 1. és a 3. bit különbözik."
    },
    {
     "id": "d0010",
@@ -2631,7 +2631,7 @@
       "msg": "Számold újra: $1100101\\oplus0011110=1111011$, az 1., 2., 3., 4., 6. és 7. helyen tér el, ez 6."
      }
     ],
-    "explain": "**Képlet:** $d=w(\\mathbf c_{00}\\oplus\\mathbf c_{10})$\n\n**Behelyettesítés:** $1100101\\oplus0011110=1111011$\n\n**Számolva:** $d=6$. Az összes páronkénti távolság:\n\n| pár | 00 és 01 | 00 és 10 | 00 és 11 | 01 és 10 | 01 és 11 | 10 és 11 |\n|---|---|---|---|---|---|---|\n| X $=0$ | 2 | 6 | 4 | 4 | 6 | 4 |\n| X $=1$ | 3 | 6 | 4 | 3 | 5 | 4 |"
+    "explain": "**Képlet:** $d=w(\\mathbf c_{00}\\oplus\\mathbf c_{10})$\n\n**Behelyettesítés:** $1100101\\oplus0011110=1111011$\n\n**Számolva:** $d=6$. Az összes páronkénti távolság:\n\n| pár | 00 és 01 | 00 és 10 | 00 és 11 | 01 és 10 | 01 és 11 | 10 és 11 |\n|---|---|---|---|---|---|---|\n| X $=0$ | 2 | 6 | 4 | 4 | 6 | 4 |\n| X $=1$ | 3 | 6 | 4 | 3 | 5 | 4 |\n\nEz a pár nem tartalmazza a $\\mathbf c_{01}$-et, ezért X értéke nem befolyásolja. A táblázat többi távolságát ugyanígy lehet kiszámolni. Azt figyeld meg, hogy X csak a 01-es kódszót tartalmazó három párnál változtat."
    },
    {
     "id": "X",
@@ -2655,7 +2655,7 @@
       "msg": "X $=0$ mellett $d(\\mathbf c_{00},\\mathbf c_{01})=2$, így $d_{\\min}=2$, és a kód egy hibát sem javít. X $=1$ mellett $d_{\\min}=3$."
      }
     ],
-    "explain": "X $=1$: ekkor $\\mathbf c_{01}=0110111$ és $d_{\\min}=3$ (X $=0$ mellett csak 2). A „maximális bithiba javítására” a nagyobb $d_{\\min}$ kell.",
+    "explain": "A „maximális bithiba javítására törekedtek” azt jelenti, hogy a kódtávolság legyen a lehető legnagyobb, mert attól függ, hány hiba javítható. Mindkét esetben a táblázat sorának a legkisebb értéke számít:\n\n- X $=0$: a távolságok 2, 6, 4, 4, 6, 4, a legkisebb **2**. Ezzel egyetlen hiba sem javítható.\n- X $=1$: a távolságok 3, 6, 4, 3, 5, 4, a legkisebb **3**. Ezzel egy hiba javítható.\n\nA nagyobb kódtávolságot X $=1$ adja, a 01 üzenet kódszava tehát 0110111. Nem az számít, melyik sorban nagyobb az összeg vagy az átlag. A kódot mindig a két legközelebbi kódszó korlátozza.",
     "reviewed": [
      "N6"
     ]
@@ -2691,7 +2691,7 @@
       "msg": "Ez a javítható hibák száma. Jelezni $d_{\\min}-1=2$ hibát lehet."
      }
     ],
-    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto3$\n\n**Számolva:** $t_\\mathrm{jelz}=3-1=2$ bithiba."
+    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto3$\n\n**Számolva:** $t_\\mathrm{jelz}=3-1=2$ bithiba.\n\nBármely két kódszó legalább 3 bitben különbözik. Két hiba ezért még nem vihet át az egyik kódszóból a másikba, a vevő biztosan észreveszi. Három hibánál ez már előfordulhat."
    },
    {
     "id": "javit",
@@ -2716,7 +2716,7 @@
       "msg": "Ez a jelezhető hibák száma. Javítani ennek a felét lehet: $\\lfloor2/2\\rfloor=1$."
      }
     ],
-    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto3$\n\n**Számolva:** $t=1$ bithiba."
+    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto3$\n\n**Számolva:** $t=1$ bithiba.\n\nEgy hiba után a vett szó 1 távolságra van a küldött kódszótól, a többitől pedig legalább 2-re, ezért a legközelebbi kódszó a helyes. Két hibánál ez már nem biztos."
    },
    {
     "id": "legkozelebbi",
@@ -2770,7 +2770,7 @@
       "msg": "Ez az egyik, de az 1001011 is 2 távolságra van: $1000001\\oplus1001011=0001010$."
      }
     ],
-    "explain": "**Képlet:** $d(\\mathbf v,\\mathbf c)=w(\\mathbf v\\oplus\\mathbf c)$\n\n| kódszó | 1100101 | 0110111 | 0011110 | 1001011 |\n|---|---|---|---|---|\n| $\\mathbf v\\oplus\\mathbf c$ | 0100100 | 1110110 | 1011111 | 0001010 |\n| $d(\\mathbf v,\\mathbf c)$ | **2** | 5 | 6 | **2** |"
+    "explain": "**Képlet:** $d(\\mathbf v,\\mathbf c)=w(\\mathbf v\\oplus\\mathbf c)$\n\n| kódszó | 1100101 | 0110111 | 0011110 | 1001011 |\n|---|---|---|---|---|\n| $\\mathbf v\\oplus\\mathbf c$ | 0100100 | 1110110 | 1011111 | 0001010 |\n| $d(\\mathbf v,\\mathbf c)$ | **2** | 5 | 6 | **2** |\n\nA vett szót mind a négy kódszóval össze kell hasonlítani. A legkisebb távolság 2, és ez **két** kódszónál is előfordul: az 1100101-nél (00 üzenet) és az 1001011-nél (11 üzenet). A másik kettő jóval messzebb van."
    },
    {
     "id": "dontes",
@@ -2799,7 +2799,7 @@
       }
      ]
     },
-    "explain": "A $\\mathbf v$ nem kódszó, tehát a hiba **jelezhető**. Javítani a legközelebbire lehetne, de kettő van 2 távolságra ($\\mathbf c_{00}$: 2. és 5. bit, $\\mathbf c_{11}$: 4. és 6. bit hibás). Nem ellentmondás: a kód csak 1 hibát javít biztosan, itt pedig legalább 2 bit hibás."
+    "explain": "A vett szó, az 1000001, nem szerepel a kódszavak között, tehát biztosan történt hiba. Ezt **jelezni** tudjuk.\n\nA javításhoz azt a kódszót kellene választani, amelyik a legközelebb van. Itt viszont két ilyen van, mindkettő 2 távolságra:\n\n- 1100101, ha a 2. és az 5. bit romlott el\n- 1001011, ha a 4. és a 6. bit romlott el\n\nA kettő egyformán valószínű, ezért nem lehet dönteni, a szó **nem javítható**.\n\nEz nem mond ellent annak, hogy a kód 1 hibát biztosan javít. Itt minden kódszótól legalább 2 bit az eltérés, tehát legalább 2 hiba történt, arra pedig a kód már nem ad garanciát."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | X $=1$: $d_{\\min}=3$ (X $=0$-nál a 00–01 távolság csak 2) |\n| b) | 2 bithibát jelez, 1-et javít biztosan |\n| c) | nem javítható: $d(\\mathbf v,1100101)=d(\\mathbf v,1001011)=2$, csak jelezhető |\n\n**Csapda (a forrásbeli hallgatói megoldás hibái):** a kód nem lineáris (a 00 kódszava nem 0000000), ezért $\\mathbf G$, $\\mathbf H$, szindróma itt értelmetlen; a 00–10 távolság 6, nem 4; és az 1001011 nem valószínűbb, mint az 1100101.",
@@ -2853,7 +2853,7 @@
       "msg": "Ez a kódszavak száma. 2 bites üzenetből $2^2=4$ kódszó lenne; itt $2^k=2$, $k=1$."
      }
     ],
-    "explain": "**Képlet:** $k=\\operatorname{ld}M$\n\n**Behelyettesítés:** $M\\mapsto2$\n\n**Számolva:** $k=\\operatorname{ld}2=1$ bit\n\nA két kódszóhoz $2^k=2$ üzenet tartozik: $0\\mapsto000000$, $1\\mapsto111111$, a hatszoros ismétlő kód, $(6,1)$."
+    "explain": "**Képlet:** $k=\\operatorname{ld}M$\n\n**Behelyettesítés:** $M\\mapsto2$\n\n**Számolva:** $k=\\operatorname{ld}2=1$ bit\n\nA két kódszóhoz $2^k=2$ üzenet tartozik: $0\\mapsto000000$, $1\\mapsto111111$, a hatszoros ismétlő kód, $(6,1)$.\n\nA kódszavak száma mindig megegyezik a lehetséges üzenetek számával, mert minden üzenethez egy kódszó tartozik. Két kódszóhoz két üzenet kell, ehhez elég egyetlen bit: 0 vagy 1."
    },
    {
     "id": "eszlel",
@@ -2886,7 +2886,7 @@
       "msg": "Ez a **javítható** hibák száma. Észlelni $d_{\\min}-1=5$ hibát lehet."
      }
     ],
-    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto6$\n\n**Számolva:** $t_\\mathrm{jelz}=6-1=5$ bithiba.\n\nA kódtávolság a nem nulla kódszó súlya: $d_{\\min}=w(111111)=6$."
+    "explain": "**Képlet:** $t_\\mathrm{jelz}=d_{\\min}-1$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto6$\n\n**Számolva:** $t_\\mathrm{jelz}=6-1=5$ bithiba.\n\nA kódtávolság a nem nulla kódszó súlya: $d_{\\min}=w(111111)=6$.\n\nA hiba akkor marad észrevétlen, ha a küldött kódszóból éppen egy másik kódszó lesz. A két kódszó mind a 6 bitben különbözik, ezért ehhez mind a 6 bitnek el kellene romlania. Ha legfeljebb 5 bit hibás, a vett szóban 0 és 1 is van, ilyen kódszó pedig nincs, tehát a hibát biztosan észrevesszük."
    },
    {
     "id": "javit",
@@ -2919,7 +2919,7 @@
       "msg": "Ez az észlelhető hibák száma. Javítani $\\lfloor(d_{\\min}-1)/2\\rfloor=2$ hibát lehet."
      }
     ],
-    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto6$\n\n**Számolva:** $t=\\lfloor2{,}5\\rfloor=2$: többségi döntés, legfeljebb 2 hibás bitnél a többség még a küldött bit."
+    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto6$\n\n**Számolva:** $t=\\lfloor2{,}5\\rfloor=2$: többségi döntés, legfeljebb 2 hibás bitnél a többség még a küldött bit.\n\nJavításkor azt a kódszót választjuk, amelyik a vett szóhoz a legközelebb van. Két hibánál a vett szó 2 távolságra van a küldött és 4 távolságra a másik kódszótól, ezért a döntés helyes. Három hibánál a két távolság egyenlő, ott már nem tudunk dönteni."
    },
    {
     "id": "harom",
@@ -2948,7 +2948,7 @@
       }
      ]
     },
-    "explain": "A 000111 mindkét kódszótól 3 távolságra van: a hiba észlelhető, de nem dönthető el, melyik kódszót küldték. Ezért javítani csak 2 hibát lehet."
+    "explain": "A 000111 szóban három 0 és három 1 van. A 000000-tól 3 bitben tér el, és az 111111-től is 3 bitben.\n\n- **Észlelni** tudjuk a hibát, mert a 000111 nem kódszó.\n- **Javítani** nem tudjuk, mert a két kódszó egyforma távol van, és semmi nem mutatja, melyiket küldték.\n\nEzért biztosan csak 2 hiba javítható. Ez páros kódszóhossznál mindig így van: a pontosan fele-fele arány döntetlent ad."
    },
    {
     "id": "meret",
@@ -2977,7 +2977,7 @@
       }
      ]
     },
-    "explain": "$n-k=5$ paritásbit, $n=6$ bit: $\\mathbf H$ mérete $5\\times6$, $\\mathbf H^{\\mathsf T}$-é $6\\times5$."
+    "explain": "A paritásellenőrző mátrix minden sora egy ellenőrző egyenlet, minden oszlopa egy bit a kódszóban.\n\n- Sorok száma: annyi, ahány paritásbit van, vagyis $n-k=6-1=5$.\n- Oszlopok száma: annyi, ahány bites a kódszó, vagyis $n=6$.\n\nA $\\mathbf H$ tehát $5\\times6$-os, a transzponáltja $6\\times5$-ös."
    },
    {
     "id": "H",
@@ -3017,7 +3017,7 @@
       "msg": "Az egységmátrixot tetted előre. A $\\mathbf G=[\\mathbf I_k\\mid\\mathbf B]$ párja $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_{n-k}]$: a $\\mathbf B^{\\mathsf T}$ (csupa egyes oszlop) áll elöl."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_5]$, $\\mathbf B=11111$\n\n$$\\mathbf H=\\begin{bmatrix}1&1&0&0&0&0\\\\1&0&1&0&0&0\\\\1&0&0&1&0&0\\\\1&0&0&0&1&0\\\\1&0&0&0&0&1\\end{bmatrix},\\qquad \\mathbf H^{\\mathsf T}=\\begin{bmatrix}1&1&1&1&1\\\\1&0&0&0&0\\\\0&1&0&0&0\\\\0&0&1&0&0\\\\0&0&0&1&0\\\\0&0&0&0&1\\end{bmatrix}$$\n\nMinden sor azt ellenőrzi, hogy az 1. bit egyezik-e az $(i+1)$-edikkel, és $\\mathbf c\\mathbf H^{\\mathsf T}=00000$ pontosan a 000000-ra és a 111111-re teljesül."
+    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_5]$, $\\mathbf B=11111$\n\n$$\\mathbf H=\\begin{bmatrix}1&1&0&0&0&0\\\\1&0&1&0&0&0\\\\1&0&0&1&0&0\\\\1&0&0&0&1&0\\\\1&0&0&0&0&1\\end{bmatrix},\\qquad \\mathbf H^{\\mathsf T}=\\begin{bmatrix}1&1&1&1&1\\\\1&0&0&0&0\\\\0&1&0&0&0\\\\0&0&1&0&0\\\\0&0&0&1&0\\\\0&0&0&0&1\\end{bmatrix}$$\n\nMinden sor azt ellenőrzi, hogy az 1. bit egyezik-e az $(i+1)$-edikkel, és $\\mathbf c\\mathbf H^{\\mathsf T}=00000$ pontosan a 000000-ra és a 111111-re teljesül.\n\nA felírás menete: a generátormátrix egyetlen sor, $\\mathbf G=[\\,1\\mid11111\\,]$. Ebből $\\mathbf B=11111$ a paritásrész. Ennek a transzponáltja egy öt egyesből álló oszlop, ez lesz $\\mathbf H$ első oszlopa. Mellé kerül az $5\\times5$-ös egységmátrix."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $2^k=2\\Rightarrow k=1$ bit: $(6,1)$ ismétlő kód |\n| b) | $d_{\\min}=6$: 5 hibát észlel, 2-t javít |\n| c) | $\\mathbf H$ sorai 110000, 101000, 100100, 100010, 100001 |\n\n**Csapda:** nem 6 bites az üzenet (az a kódszó); $\\mathbf H$ mérete $5\\times6$, az $1\\times6$-os $[111111]$ a generátormátrix.",
@@ -3072,7 +3072,7 @@
       "msg": "Ez $2^3$, a szindrómák száma. A kódszavak száma $2^k=2^4=16$."
      }
     ],
-    "explain": "**Képlet:** $M=2^k$\n\n**Behelyettesítés:** $k\\mapsto4$\n\n**Számolva:** $M=2^4=16$ kódszó."
+    "explain": "**Képlet:** $M=2^k$\n\n**Behelyettesítés:** $k\\mapsto4$\n\n**Számolva:** $M=2^4=16$ kódszó.\n\nA $(7,4)$ jelölésben a második szám az üzenet hossza: $k=4$ bit. Négy bitből $2^4=16$ különböző üzenet képezhető, és minden üzenethez pontosan egy kódszó tartozik. A kódszó hossza ($n=7$) a darabszámot nem befolyásolja, 7 bitből 128 szó lenne, de ezeknek csak a nyolcada kódszó."
    },
    {
     "id": "szind",
@@ -3104,7 +3104,7 @@
       "msg": "Ez a kódszó hossza. A szindróma $n-k=3$ bites."
      }
     ],
-    "explain": "**Képlet:** $L_s=n-k$\n\n**Behelyettesítés:** $n\\mapsto7$, $k\\mapsto4$\n\n**Számolva:** $L_s=7-4=3$ bit."
+    "explain": "**Képlet:** $L_s=n-k$\n\n**Behelyettesítés:** $n\\mapsto7$, $k\\mapsto4$\n\n**Számolva:** $L_s=7-4=3$ bit.\n\nA 7 bites kódszóban 4 bit hordozza az üzenetet, a maradék 3 bit az ellenőrzést szolgálja (paritásbitek). Minden paritásbithez egy ellenőrző egyenlet tartozik. A szindróma azt mutatja, melyik egyenlet teljesül és melyik nem, ezért annyi bites, ahány paritásbit van."
    },
    {
     "id": "feltetel3",
@@ -3133,7 +3133,7 @@
       }
      ]
     },
-    "explain": "$d_{\\min}\\ge3$ akkor és csak akkor, ha minden egyes hiba más, nem nulla szindrómát ad: $\\mathbf H$ oszlopai nem nullák és páronként különbözők. 3 bites nem nulla vektor pontosan $2^3-1=7$ van, tehát mind a hét kell (ez a Hamming-kód; $16\\cdot(1+7)=128=2^7$, éppen kitelik)."
+    "explain": "A $d_{\\min}=3$ azt jelenti, hogy minden egybites hiba javítható. Javítani akkor tudunk, ha a szindrómából egyértelműen kiderül, melyik bit romlott el.\n\nHa csak az $i$-edik bit hibás, a szindróma éppen $\\mathbf H$ $i$-edik oszlopa. Ebből két feltétel következik:\n\n- Egyik oszlop sem lehet nulla, mert akkor azt a hibát észre sem vennénk.\n- Nem lehet két egyforma oszlop, mert akkor két különböző hiba ugyanazt a szindrómát adná.\n\nA szindróma 3 bites, ezért nem nulla értékből $2^3-1=7$ van. $\\mathbf H$-nak is éppen 7 oszlopa van, tehát mind a hét értéknek pontosan egyszer kell szerepelnie. Ez a Hamming-kód."
    },
    {
     "id": "ellentmondas",
@@ -3163,7 +3163,7 @@
       }
      ]
     },
-    "explain": "$$\\mathbf h_2\\oplus\\mathbf h_3\\oplus\\mathbf h_5\\oplus\\mathbf h_6\\oplus\\mathbf h_7=\\mathbf 0\\ \\text{ és }\\ \\bigoplus_{i=1}^7\\mathbf h_i=\\mathbf 0\\ \\Rightarrow\\ \\mathbf h_1\\oplus\\mathbf h_4=\\mathbf 0$$\n\nKét egyforma oszlop: az 1. és a 4. bit hibája ugyanazt a szindrómát adja, ellentmondás. (A Hamming-kód súlyai csak 0, 3, 4, 7 lehetnek, 5 nem.)"
+    "explain": "Egy szó akkor kódszó, ha a szindrómája nulla, vagyis $\\mathbf H$ azon oszlopainak az összege nulla, ahol a szóban 1-es áll.\n\n1. A 0110111 kódszó, 1-es a 2., 3., 5., 6. és 7. helyen van. Ezért $\\mathbf h_2\\oplus\\mathbf h_3\\oplus\\mathbf h_5\\oplus\\mathbf h_6\\oplus\\mathbf h_7=\\mathbf 0$.\n2. Ha $d_{\\min}=3$ volna, $\\mathbf H$ oszlopai a 7 különböző nem nulla vektor lennének. Ezek összege nulla, mert minden bitpozíción négy 1-es van, ami páros. Ezért $\\mathbf h_1\\oplus\\mathbf h_2\\oplus\\dots\\oplus\\mathbf h_7=\\mathbf 0$.\n3. A két egyenletet összeadva a közös tagok kiesnek, és marad $\\mathbf h_1\\oplus\\mathbf h_4=\\mathbf 0$, vagyis $\\mathbf h_1=\\mathbf h_4$.\n\nKét egyforma oszlop mellett az 1. és a 4. bit hibája ugyanazt a szindrómát adja, tehát nem különböztethető meg. Ez ellentmond annak, hogy minden egybites hiba javítható."
    },
    {
     "id": "b",
@@ -3203,7 +3203,7 @@
       "msg": "Ez a 0110111 súlya, csak felső korlát. A $d_{\\min}$ a legkisebb nem nulla súly, és $d_{\\min}=3$ sem lehetséges."
      }
     ],
-    "explain": "$d_{\\min}\\le2$, és a 2 elérhető, erre a következő lépésben találsz példát. A gép szerint a 0110111-et tartalmazó 512 szisztematikus kód közül egyiknek sincs 2-nél nagyobb $d_{\\min}$-je.",
+    "explain": "A gondolatmenet két részből áll:\n\n1. **Felső korlát.** Az előző lépés szerint $d_{\\min}=3$ lehetetlen. Ennél nagyobb még kevésbé lehet, mert a $d_{\\min}\\ge4$-hez is különböző, nem nulla oszlopok kellenének. Tehát $d_{\\min}\\le2$.\n2. **Elérhető-e?** Igen, van olyan szisztematikus kód, amelynek a 0110111 kódszava, és a kódtávolsága 2. A következő lépésben ki is választasz egyet.\n\nA legnagyobb kódtávolság ezért pontosan 2. A megadott kódszó súlya 5, de ez csak azt mondja, hogy $d_{\\min}\\le5$. A kódtávolságot mindig a legkisebb súlyú nem nulla kódszó határozza meg. Számítógépes ellenőrzés is ezt adta: a 0110111-et tartalmazó 512 szisztematikus kód egyikének sincs 2-nél nagyobb kódtávolsága.",
     "reviewed": [
      "N6"
     ]
@@ -3235,7 +3235,7 @@
       }
      ]
     },
-    "explain": "A 0110 kódszava $0110\\,|\\,110\\oplus001=0110\\,|\\,111$, a legkisebb nem nulla súly 2. A nem szisztematikus esetre példa a sorokkal 0110111, 1001000, 0000110, 0000011."
+    "explain": "Két dolgot kell ellenőrizni.\n\n**A 0110111 kódszó-e?** Szisztematikus kódnál az első 4 bit az üzenet, itt tehát 0110. Az ehhez tartozó kódszó a 2. és a 3. sor összege: $0100110\\oplus0010001=0110111$. Ez teljesül.\n\n**Mekkora a kódtávolság?** Az eleve megadott sorok közül a 0010001 súlya 2, tehát $d_{\\min}\\le2$. Súly 1 nem fordulhat elő, mert egyik sor paritásrésze sem 000, két vagy több sor összegében pedig már az üzenetrészben is legalább két 1-es van. Tehát $d_{\\min}=2$."
    },
    {
     "id": "c",
@@ -3275,7 +3275,7 @@
       "msg": "A $d_{\\min}=3$-at a 0110111 kódszó kizárja ($\\mathbf h_1=\\mathbf h_4$ következne), akár szisztematikus a kód, akár nem."
      }
     ],
-    "explain": "Az ellentmondás ($\\mathbf h_1=\\mathbf h_4$) csak $\\mathbf H$ oszlopait használta, a szisztematikusságot nem: c)-ben is $d_{\\min}\\le2$. A szisztematikusság nem változtat a kódtávolságon, mert oszlopcserével bármely lineáris kód szisztematikussá tehető, a súlyok nem változnak. (Gép: 883 nem szisztematikus kód, legnagyobb $d_{\\min}=2$.)",
+    "explain": "Az ellentmondás ($\\mathbf h_1=\\mathbf h_4$) levezetésében csak annyit használtunk, hogy a 0110111 kódszó, és hogy $\\mathbf H$ oszlopainak különbözniük kell. Azt sehol nem, hogy a kód szisztematikus. Ezért a felső korlát itt is $d_{\\min}\\le2$.\n\nA 2 el is érhető. Nem szisztematikus példa az a kód, amelynek a generátorsorai 0110111, 1001000, 0000110 és 0000011.\n\nÁltalában is igaz, hogy a szisztematikus alak nem ad jobb vagy rosszabb kódtávolságot. Az oszlopok felcserélésével bármely lineáris kód szisztematikussá tehető, és a cserétől egyetlen kódszó súlya sem változik.",
     "reviewed": [
      "N6"
     ]
@@ -3338,7 +3338,7 @@
       "msg": "Ez $\\mathbf c(011)\\oplus\\mathbf c(100)$, vagyis a 111 kódszava. A 001-hez a 010-t kell „levonni” (XOR) a 011-ből."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf g_3=\\mathbf c(011)\\oplus\\mathbf c(010)$\n\n**Behelyettesítés:** $11100100\\oplus10111110$\n\n**Számolva:** $\\mathbf g_3=01011010$, így\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c=\\mathbf u\\mathbf G$ | 00000000 | 01011010 | 10111110 | 11100100 | 11010001 | 10001011 | 01101111 | 00110101 |\n| $w(\\mathbf c)$ | 0 | 4 | 6 | 4 | 4 | 4 | 6 | 4 |"
+    "explain": "**Képlet:** $\\mathbf g_3=\\mathbf c(011)\\oplus\\mathbf c(010)$\n\n**Behelyettesítés:** $11100100\\oplus10111110$\n\n**Számolva:** $\\mathbf g_3=01011010$, így\n\n| $\\mathbf u$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |\n|---|---|---|---|---|---|---|---|---|\n| $\\mathbf c=\\mathbf u\\mathbf G$ | 00000000 | 01011010 | 10111110 | 11100100 | 11010001 | 10001011 | 01101111 | 00110101 |\n| $w(\\mathbf c)$ | 0 | 4 | 6 | 4 | 4 | 4 | 6 | 4 |\n\nA feladat a 100, a 011 és a 010 üzenet kódszavát adta meg, a 001-ét nem. A lineáris kód tulajdonsága segít: ha két üzenetet összeadunk, a kódszavaik is összeadódnak. Mivel $001=011\\oplus010$, a hiányzó kódszó a két ismert kódszó bitenkénti összege."
    },
    {
     "id": "szisz",
@@ -3367,7 +3367,7 @@
       }
      ]
     },
-    "explain": "Az első három oszlop (soronként 110, 101, 010) nem egységmátrix, tehát nem szisztematikus. Szisztematikussá sorműveletekkel tehető."
+    "explain": "Egy generátormátrix akkor szisztematikus, ha az első $k$ oszlopa egységmátrix. Ilyenkor a kódszó első bitjei maguk az üzenetbitek. Itt $k=3$, ezért az első három oszlopot kell megnézni:\n\n- 1. sor: 110, de 100 kellene\n- 2. sor: 101, de 010 kellene\n- 3. sor: 010, de 001 kellene\n\nEgyik sem egyezik, tehát a mátrix **nem szisztematikus**. A kód ettől még jó, csak a kódszóból nem olvasható le közvetlenül az üzenet."
    },
    {
     "id": "muvelet",
@@ -3396,7 +3396,7 @@
       }
      ]
     },
-    "explain": "Sorcsere és sorösszeadás (XOR) után a sorok továbbra is a kód kódszavai, és együtt ugyanazt a 8 kódszót generálják. Csak az üzenet–kódszó párosítás változik."
+    "explain": "A kódszavak a sorok összes lehetséges összegei. Két művelet ezt a halmazt nem változtatja meg:\n\n- **Sorcsere:** ugyanazokat a sorokat adjuk össze, csak más sorrendben.\n- **Egy sor hozzáadása egy másikhoz (XOR):** az új sor is kódszó, és a régi sor visszakapható belőle.\n\nA kód tehát ugyanaz a 8 kódszó marad, csak az változik, melyik üzenethez melyik tartozik. Az oszlopok felcserélése viszont a kódszavak bitjeit rendezné át, ezért az már egy másik kódot adna."
    },
    {
     "id": "Gsz",
@@ -3425,7 +3425,7 @@
       "msg": "Ez az eredeti, nem szisztematikus $\\mathbf G$. Az első 3 oszlopnak 100, 010, 001-nek kell lennie."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf g'_1=\\mathbf g_1\\oplus\\mathbf g_3$, $\\mathbf g'_2=\\mathbf g_3$, $\\mathbf g'_3=\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Számolva:** $\\mathbf g'_1=10001011$, $\\mathbf g'_2=01011010$, $\\mathbf g'_3=01101111\\oplus01011010=00110101$\n\n$$\\mathbf G_{\\mathrm{sz}}=\\begin{bmatrix}1&0&0&0&1&0&1&1\\\\0&1&0&1&1&0&1&0\\\\0&0&1&1&0&1&0&1\\end{bmatrix},\\qquad \\mathbf B\\text{ sorai: }01011,\\ 11010,\\ 10101$$\n\nUgyanaz a 8 kódszó, csak $\\mathbf G_{\\mathrm{sz}}$-nél a kódszó első 3 bitje az üzenet."
+    "explain": "**Képlet:** $\\mathbf g'_1=\\mathbf g_1\\oplus\\mathbf g_3$, $\\mathbf g'_2=\\mathbf g_3$, $\\mathbf g'_3=\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3$\n\n**Számolva:** $\\mathbf g'_1=10001011$, $\\mathbf g'_2=01011010$, $\\mathbf g'_3=01101111\\oplus01011010=00110101$\n\n$$\\mathbf G_{\\mathrm{sz}}=\\begin{bmatrix}1&0&0&0&1&0&1&1\\\\0&1&0&1&1&0&1&0\\\\0&0&1&1&0&1&0&1\\end{bmatrix},\\qquad \\mathbf B\\text{ sorai: }01011,\\ 11010,\\ 10101$$\n\nUgyanaz a 8 kódszó, csak $\\mathbf G_{\\mathrm{sz}}$-nél a kódszó első 3 bitje az üzenet.\n\nA cél, hogy az első három oszlopban egységmátrix legyen. Az első három bit a régi sorokban 110, 101 és 010. Olyan összegeket keresünk, amelyek 100-at, 010-t és 001-et adnak:\n\n- $110\\oplus010=100$, ezért $\\mathbf g'_1=\\mathbf g_1\\oplus\\mathbf g_3$\n- a $010$ már készen van, ezért $\\mathbf g'_2=\\mathbf g_3$\n- $110\\oplus101\\oplus010=001$, ezért $\\mathbf g'_3=\\mathbf g_1\\oplus\\mathbf g_2\\oplus\\mathbf g_3$"
    },
    {
     "id": "H",
@@ -3455,7 +3455,7 @@
       "msg": "Fordított sorrend: $\\mathbf G=[\\mathbf I\\mid\\mathbf B]$ esetén $\\mathbf H^{\\mathsf T}$-ban $\\mathbf B$ kerül **felülre**, $\\mathbf I_5$ alulra."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_5]$, $\\mathbf H^{\\mathsf T}=\\begin{bmatrix}\\mathbf B\\\\\\mathbf I_5\\end{bmatrix}$\n\n$$\\mathbf H=\\begin{bmatrix}0&1&1&1&0&0&0&0\\\\1&1&0&0&1&0&0&0\\\\0&0&1&0&0&1&0&0\\\\1&1&0&0&0&0&1&0\\\\1&0&1&0&0&0&0&1\\end{bmatrix}$$\n\n$\\mathbf H^{\\mathsf T}$ sorai: 01011, 11010, 10101, 10000, 01000, 00100, 00010, 00001. Ellenőrzés: mind a 8 kódszó szindrómája 00000."
+    "explain": "**Képlet:** $\\mathbf H=[\\mathbf B^{\\mathsf T}\\mid\\mathbf I_5]$, $\\mathbf H^{\\mathsf T}=\\begin{bmatrix}\\mathbf B\\\\\\mathbf I_5\\end{bmatrix}$\n\n$$\\mathbf H=\\begin{bmatrix}0&1&1&1&0&0&0&0\\\\1&1&0&0&1&0&0&0\\\\0&0&1&0&0&1&0&0\\\\1&1&0&0&0&0&1&0\\\\1&0&1&0&0&0&0&1\\end{bmatrix}$$\n\n$\\mathbf H^{\\mathsf T}$ sorai: 01011, 11010, 10101, 10000, 01000, 00100, 00010, 00001. Ellenőrzés: mind a 8 kódszó szindrómája 00000.\n\nA $\\mathbf B$ a szisztematikus generátormátrix jobb oldali, $3\\times5$-ös része. Transzponálni annyit jelent, hogy a sorai oszlopok lesznek: $\\mathbf H$ első három oszlopa rendre 01011, 11010 és 10101, felülről lefelé olvasva. Mellé kerül az $5\\times5$-ös egységmátrix, mert $n-k=5$ paritásbit van."
    },
    {
     "id": "dmin",
@@ -3487,7 +3487,7 @@
       "msg": "A csupa nulla kódszót ki kell hagyni: a nem nulla kódszavak legkisebb súlya kell."
      }
     ],
-    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w\\mapsto4,6,4,4,4,6,4$\n\n**Számolva:** $d_{\\min}=4$. $\\mathbf H$-ból ugyanez: a 8 oszlop különböző és nem nulla, és semelyik három összege sem 0."
+    "explain": "**Képlet:** $d_{\\min}=\\min_{\\mathbf c\\ne\\mathbf 0}w(\\mathbf c)$\n\n**Behelyettesítés:** $w\\mapsto4,6,4,4,4,6,4$\n\n**Számolva:** $d_{\\min}=4$. $\\mathbf H$-ból ugyanez: a 8 oszlop különböző és nem nulla, és semelyik három összege sem 0.\n\nLineáris kódnál nem kell minden párt összehasonlítani. Két kódszó összege is kódszó, és a távolságuk éppen ennek az összegnek a súlya. Ezért elég a nem nulla kódszavak súlyát megnézni, és a legkisebbet kiválasztani."
    },
    {
     "id": "t",
@@ -3520,7 +3520,7 @@
       "msg": "Ez az **észlelhető** hibák száma ($d_{\\min}-1$). Javítani $\\lfloor3/2\\rfloor=1$ hibát lehet."
      }
     ],
-    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto4$\n\n**Számolva:** $t=\\lfloor1{,}5\\rfloor=1$ (észlelni 3 hibát tud)."
+    "explain": "**Képlet:** $t=\\left\\lfloor\\dfrac{d_{\\min}-1}{2}\\right\\rfloor$\n\n**Behelyettesítés:** $d_{\\min}\\mapsto4$\n\n**Számolva:** $t=\\lfloor1{,}5\\rfloor=1$ (észlelni 3 hibát tud).\n\nHa egy hiba történik, a vett szó 1 távolságra van a küldött kódszótól, és legalább 3-ra minden mástól, ezért a javítás biztos. Két hibánál előfordulhat, hogy egy másik kódszó is 2 távolságra van, akkor már nem lehet dönteni."
    },
    {
     "id": "s",
@@ -3568,7 +3568,7 @@
       "msg": "A nulla szindróma azt jelentené, hogy $\\mathbf v$ kódszó, de 10110101 nincs a 8 kódszó között. Számold újra."
      }
     ],
-    "explain": "**Képlet:** $\\mathbf s=\\mathbf v\\mathbf H^{\\mathsf T}=\\mathbf h_1\\oplus\\mathbf h_3\\oplus\\mathbf h_4\\oplus\\mathbf h_6\\oplus\\mathbf h_8$\n\n**Behelyettesítés:** $01011\\oplus10101\\oplus10000\\oplus00100\\oplus00001$\n\n**Számolva:** $11110$, $01110$, $01010$, $01011$: $\\mathbf s=01011\\ne\\mathbf 0$, hiba történt."
+    "explain": "**Képlet:** $\\mathbf s=\\mathbf v\\mathbf H^{\\mathsf T}=\\mathbf h_1\\oplus\\mathbf h_3\\oplus\\mathbf h_4\\oplus\\mathbf h_6\\oplus\\mathbf h_8$\n\n**Behelyettesítés:** $01011\\oplus10101\\oplus10000\\oplus00100\\oplus00001$\n\n**Számolva:** $11110$, $01110$, $01010$, $01011$: $\\mathbf s=01011\\ne\\mathbf 0$, hiba történt.\n\nA $\\mathbf v=10110101$ szóban az 1., 3., 4., 6. és 8. helyen áll 1-es. A szorzás ezért $\\mathbf H^{\\mathsf T}$ ezen öt sorának összeadását jelenti. A „Számolva” sorban a részösszegek látszanak, ahogy egyenként hozzáadjuk a következő sort. Ha a vett szó kódszó volna, csupa nulla jönne ki."
    },
    {
     "id": "hely",
@@ -3592,7 +3592,7 @@
       "msg": "A szindróma nem a hiba helyének bináris sorszáma ($01011_2=11$). Azt kell nézni, $\\mathbf H^{\\mathsf T}$ melyik sorával egyezik."
      }
     ],
-    "explain": "A $\\mathbf s=01011$ éppen $\\mathbf H^{\\mathsf T}$ 1. sora: egyetlen hiba, az 1. bitben. Javítás: $\\hat{\\mathbf c}=\\mathbf v\\oplus10000000$.",
+    "explain": "A szindróma csak a hibától függ, a küldött kódszótól nem, mert a kódszó szindrómája nulla. Ha egyetlen bit hibás, a szindróma éppen $\\mathbf H^{\\mathsf T}$ azon sora, amelyik a hibás bithez tartozik.\n\nA szindróma $\\mathbf s=01011$. A $\\mathbf H^{\\mathsf T}$ sorai:\n\n| bit | 1. | 2. | 3. | 4. | 5. | 6. | 7. | 8. |\n|---|---|---|---|---|---|---|---|---|\n| sor | **01011** | 11010 | 10101 | 10000 | 01000 | 00100 | 00010 | 00001 |\n\nAz 1. sorral egyezik, tehát az **1. bit** hibás. A szindrómát nem szabad kettes számrendszerbeli sorszámnak olvasni, a helyet mindig a sorok összehasonlítása adja meg.",
     "reviewed": [
      "N6"
     ]
@@ -3642,7 +3642,7 @@
       "msg": "Az utolsó bitet fordítottad. A szindróma $\\mathbf H^{\\mathsf T}$ **1.** sorával egyezik, tehát az 1. bit hibás."
      }
     ],
-    "explain": "**Képlet:** $\\hat{\\mathbf c}=\\mathbf v\\oplus\\mathbf e$, $\\mathbf e=10000000$\n\n**Számolva:** $\\hat{\\mathbf c}=00110101$ (az eredeti $\\mathbf G$-vel a 111, $\\mathbf G_{\\mathrm{sz}}$-sel a 001 üzenet kódszava). Távolságokkal ellenőrizve: $d(\\mathbf v,\\mathbf c)$ a 8 kódszóra 1, 3, 3, 3, 5, 5, 5, 7, egyetlen kódszó van 1 távolságra."
+    "explain": "**Képlet:** $\\hat{\\mathbf c}=\\mathbf v\\oplus\\mathbf e$, $\\mathbf e=10000000$\n\n**Számolva:** $\\hat{\\mathbf c}=10110101\\oplus10000000=00110101$\n\nA hibavektorban ott van 1-es, ahol a hiba történt, itt az 1. helyen. Az összeadás ezt az egy bitet fordítja vissza.\n\n**Ellenőrzés:** a 00110101 szerepel az a) lépés táblázatában, tehát valóban kódszó. A vett szótól csak 1 bitben tér el, az összes többi kódszó legalább 3-ban. A kevesebb hiba valószínűbb, ezért ez a legvalószínűbb küldött kódszó. Az eredeti $\\mathbf G$ szerint ez a 111 üzeneté."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) $\\mathbf G$ | 11010001, 10111110, 01011010 |\n| b) $\\mathbf G_{\\mathrm{sz}}$ | nem szisztematikus; 10001011, 01011010, 00110101 |\n| c) $\\mathbf H$ | 01110000, 11001000, 00100100, 11000010, 10100001 |\n| d) | $d_{\\min}=4$: 1 hibát javít (3-at jelez) |\n| e) | $\\mathbf s=01011$ = $\\mathbf H^{\\mathsf T}$ 1. sora, $\\hat{\\mathbf c}=00110101$ |\n\n**Csapda:** a $\\mathbf G$ 3. sora nem a 011 kódszava, hanem $\\mathbf c(011)\\oplus\\mathbf c(010)$; szisztematikussá csak sorművelettel (oszlopcsere nem); a kérdés a kódszó, nem az üzenet.",
@@ -3693,7 +3693,7 @@
       }
      ]
     },
-    "explain": "C + D $=0{,}25$, ez B-vel $0{,}5$, végül A-val $1$. Az A egy, a B két, a C és a D három összevonásban vesz részt. Egy lehetséges kód: A = 0, B = 10, C = 110, D = 111."
+    "explain": "A Huffman-eljárás mindig a két legkisebb valószínűségű elemet vonja össze:\n\n1. C és D: $0{,}125+0{,}125=0{,}25$\n2. ez a csoport és B: $0{,}25+0{,}25=0{,}5$\n3. ez a csoport és A: $0{,}5+0{,}5=1$\n\nEgy szimbólum kódszava annyi bites, ahány összevonásban részt vesz. Az A csak a harmadikban szerepel, ezért 1 bites. A B a másodikban és a harmadikban, ezért 2 bites. A C és a D mindháromban, ezért 3 bites.\n\nEgy lehetséges kód: A = 0, B = 10, C = 110, D = 111. A gyakori szimbólum rövid, a ritka hosszú kódszót kap."
    },
    {
     "id": "lbar",
@@ -3726,7 +3726,7 @@
       "msg": "Ez a c) rész futáshossz-korlátos kódjáé. A sima Huffman-kód hosszai 1, 2, 3, 3."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}5$, $p_B\\mapsto0{,}25$, $p_C, p_D\\mapsto0{,}125$, $l_A\\mapsto1$, $l_B\\mapsto2$, $l_C, l_D\\mapsto3$\n\n**Számolva:** $\\bar L=0{,}5+0{,}5+0{,}375+0{,}375=1{,}75$ bit/szimbólum (A = 0, B = 10, C = 110, D = 111)."
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}5$, $p_B\\mapsto0{,}25$, $p_C, p_D\\mapsto0{,}125$, $l_A\\mapsto1$, $l_B\\mapsto2$, $l_C, l_D\\mapsto3$\n\n**Számolva:** $\\bar L=0{,}5+0{,}5+0{,}375+0{,}375=1{,}75$ bit/szimbólum (A = 0, B = 10, C = 110, D = 111).\n\nEz súlyozott átlag: minden kódszóhosszt azzal szorzunk, milyen gyakran fordul elő. Az A minden második szimbólum, ezért az ő 1 bites kódszava erősen lefelé húzza az átlagot. Fix hosszúságú kóddal minden szimbólum 2 bites volna, a Huffman-kód tehát szimbólumonként 0,25 bitet takarít meg."
    },
    {
     "id": "R",
@@ -3759,7 +3759,7 @@
       "msg": "Ez a szimbólumsebesség. Szorozni kell az átlagos kódszóhosszal (1,75 bit)."
      }
     ],
-    "explain": "**Képlet:** $R=r\\,\\bar L$\n\n**Behelyettesítés:** $r\\mapsto10\\,000\\ \\mathrm{1/s}$, $\\bar L\\mapsto1{,}75\\ \\mathrm{bit}$\n\n**Számolva:** $R=17\\,500\\ \\mathrm{bit/s}$."
+    "explain": "**Képlet:** $R=r\\,\\bar L$\n\n**Behelyettesítés:** $r\\mapsto10\\,000\\ \\mathrm{1/s}$, $\\bar L\\mapsto1{,}75\\ \\mathrm{bit}$\n\n**Számolva:** $R=17\\,500\\ \\mathrm{bit/s}$.\n\nA forrás másodpercenként 10 000 szimbólumot ad, és egy szimbólum átlagosan 1,75 bit. A kettő szorzata a bitsebesség. A „várhatóan” szó azért szerepel a feladatban, mert egy adott másodpercben a tényleges bitszám ettől kicsit eltérhet, attól függően, melyik szimbólumból mennyi jött."
    },
    {
     "id": "H",
@@ -3784,7 +3784,7 @@
       "msg": "Ez $\\operatorname{ld}4$, a négy egyforma valószínűségű szimbólum entrópiája. Súlyozni kell: $\\sum p_i\\operatorname{ld}(1/p_i)$."
      }
     ],
-    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}5$, $p_B\\mapsto0{,}25$, $p_C, p_D\\mapsto0{,}125$\n\n**Számolva:** $H=0{,}5\\cdot1+0{,}25\\cdot2+0{,}125\\cdot3+0{,}125\\cdot3=1{,}75$ bit/szimbólum, $R_{\\min}=r\\,H=17\\,500$ bit/s.\n\nMinden $p_i$ 2 egész kitevős hatványa, ezért $l_i=-\\operatorname{ld}p_i$ pontosan teljesül."
+    "explain": "**Képlet:** $H=p_A\\operatorname{ld}\\dfrac1{p_A}+p_B\\operatorname{ld}\\dfrac1{p_B}+p_C\\operatorname{ld}\\dfrac1{p_C}+p_D\\operatorname{ld}\\dfrac1{p_D}$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}5$, $p_B\\mapsto0{,}25$, $p_C, p_D\\mapsto0{,}125$\n\n**Számolva:** $H=0{,}5\\cdot1+0{,}25\\cdot2+0{,}125\\cdot3+0{,}125\\cdot3=1{,}75$ bit/szimbólum, $R_{\\min}=r\\,H=17\\,500$ bit/s.\n\nMinden $p_i$ 2 egész kitevős hatványa, ezért $l_i=-\\operatorname{ld}p_i$ pontosan teljesül.\n\nAz entrópia azt mondja meg, átlagosan hány bit információt hordoz egy szimbólum. Veszteségmentes kóddal ennél rövidebb átlagot nem lehet elérni. A ritka szimbólum több információt hordoz: a D előfordulása 3 bit, az A előfordulása csak 1 bit."
    },
    {
     "id": "eta",
@@ -3809,7 +3809,7 @@
       "msg": "Ez a c) rész kódjának hatásfoka ($1{,}75/2{,}25$). A Huffman-kódra $\\bar L=H$."
      }
     ],
-    "explain": "**Képlet:** $\\eta=H/\\bar L$\n\n**Behelyettesítés:** $H\\mapsto1{,}75$, $\\bar L\\mapsto1{,}75$\n\n**Számolva:** $\\eta=100\\,\\%$: a Huffman-kód pontosan eléri az alsó határt, 17 500 bit/s-ot."
+    "explain": "**Képlet:** $\\eta=H/\\bar L$\n\n**Behelyettesítés:** $H\\mapsto1{,}75$, $\\bar L\\mapsto1{,}75$\n\n**Számolva:** $\\eta=100\\,\\%$: a Huffman-kód pontosan eléri az alsó határt, 17 500 bit/s-ot.\n\nA hatásfok azt mutatja, az átlagos kódszóhossz mekkora része valódi információ. A 100 % azért jön ki, mert minden valószínűség a 2 hatványa ($\\frac12,\\frac14,\\frac18,\\frac18$), így a kódszóhosszak pontosan egyeznek az egyes szimbólumok információtartalmával. Más valószínűségeknél a Huffman-kód is kicsit hosszabb az entrópiánál."
    },
    {
     "id": "csupa",
@@ -3838,7 +3838,7 @@
       }
      ]
     },
-    "explain": "Csupa egyforma bitű kódszót ismételve (AAAA = 0000, DD = 111111) bármilyen hosszú futás kijöhet. Ezért minden kódszó legalább 2 bites, és 2 bites kódszó csak a 01 és a 10 lehet: a legjobb hosszkészlet 2, 2, 3, 3."
+    "explain": "A forrás bármilyen sorrendben adhatja a szimbólumokat, akár ugyanazt sokszor egymás után. Ha egy kódszó csupa egyforma bitből áll, az ismétlése tetszőlegesen hosszú egyforma sorozatot ad. Például A = 0 esetén AAAA = 0000, ez már négy nulla egymás után.\n\nEbből következik, milyen hosszak jöhetnek szóba:\n\n- 1 bites kódszó nem lehet, mert a 0 és az 1 is egyforma bitekből áll.\n- 2 bites kódszóból csak a 01 és a 10 megengedett, a 00 és a 11 nem.\n- A másik két szimbólumnak ezért legalább 3 bit kell.\n\nA legrövidebb lehetséges hosszak tehát 2, 2, 3, 3, és a rövidebbeket a két leggyakoribb szimbólum, A és B kapja."
    },
    {
     "id": "kod",
@@ -3867,7 +3867,7 @@
       }
      ]
     },
-    "explain": "A = 01, B = 10, C = 001, D = 110 prefixmentes. A határon a leghosszabb futás 0-ra $1+2=3$ (10 vagy 110 vége + 001 eleje), 1-re $1+2=3$ (01 vagy 001 vége + 110 eleje). Gépi keresés: minden legfeljebb 5 bites, 4 szavas prefix kód közül csak ez a négy kódszó éri el a 2,25 bitet."
+    "explain": "Három dolgot kell ellenőrizni.\n\n**Prefixmentes?** Igen. A 01 és a 10 egyik 3 bites kódszónak sem az eleje: a 001 a 00, a 110 az 11 bitekkel kezdődik.\n\n**Lehet-e háromnál több egyforma bit egymás után?** Egy kódszón belül legfeljebb kettő van. A határon az egyik kódszó vége és a következő eleje adódik össze:\n\n- Nullából a végén legfeljebb 1 áll (10 vagy 110), az elején legfeljebb 2 (001). Összesen $1+2=3$.\n- Egyesből a végén legfeljebb 1 áll (01 vagy 001), az elején legfeljebb 2 (110). Összesen $1+2=3$.\n\n**A legtömörebb?** Az előző lépés szerint a hosszak nem lehetnek rövidebbek, mint 2, 2, 3, 3. Ez a kód ezt eléri, az átlaga 2,25 bit."
    },
    {
     "id": "R2",
@@ -3900,7 +3900,7 @@
       "msg": "Súlyozás nélkül átlagoltad a hosszakat ($(2+2+3+3)/4=2{,}5$). A valószínűségekkel kell súlyozni: $\\bar L\\,'=2{,}25$ bit."
      }
     ],
-    "explain": "**Képlet:** $R'=\\bar L'\\cdot r$\n\n**Behelyettesítés:** $r\\mapsto10\\,000\\ \\mathrm{1/s}$, $\\bar L'\\mapsto2{,}25\\ \\mathrm{bit}$\n\n**Számolva:** $R'=10\\,000\\cdot2{,}25=22\\,500\\ \\mathrm{bit/s}$, hatásfoka $1{,}75/2{,}25=77{,}8\\,\\%$.\n\nAz új kód átlagos hossza $\\bar L'=0{,}5\\cdot2+0{,}25\\cdot2+0{,}125\\cdot3+0{,}125\\cdot3=1+0{,}5+0{,}375+0{,}375=2{,}25$ bit."
+    "explain": "**Képlet:** $R'=\\bar L'\\cdot r$\n\n**Behelyettesítés:** $r\\mapsto10\\,000\\ \\mathrm{1/s}$, $\\bar L'\\mapsto2{,}25\\ \\mathrm{bit}$\n\n**Számolva:** $R'=10\\,000\\cdot2{,}25=22\\,500\\ \\mathrm{bit/s}$, hatásfoka $1{,}75/2{,}25=77{,}8\\,\\%$.\n\nAz új kód átlagos hossza $\\bar L'=0{,}5\\cdot2+0{,}25\\cdot2+0{,}125\\cdot3+0{,}125\\cdot3=1+0{,}5+0{,}375+0{,}375=2{,}25$ bit.\n\nA Huffman-kód 17 500 bit/s-ához képest ez másodpercenként 5000 bittel több. Ennyibe kerül, hogy a vevő gyakori bitváltásokat lásson, és azokból biztosan tartani tudja a szinkront."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | A = 0, B = 10, C = 110, D = 111; $\\bar L=1{,}75$ bit, 17 500 bit/s |\n| b) | $H=1{,}75$ bit, alsó határ 17 500 bit/s: pontosan eléri (100 %) |\n| c) | A = 01, B = 10, C = 001, D = 110; $\\bar L=2{,}25$ bit, 22 500 bit/s (77,8 %) |\n\n**Csapda:** a futáskorlát a kódszavak **határán** is kell (A = 01, D = 1110: AD = 011110). Csupa egyforma bitű kódszó tilos, 2 bites csak a 01 és a 10.",
@@ -3964,7 +3964,7 @@
       }
      ]
     },
-    "explain": "(1) D + A $=0{,}25$; (2) B 0,2 + 0,25 $=0{,}45$; (3) 0,45 + C 0,55 $=1$. Holtverseny egyik lépésben sincs ($0{,}2<0{,}25$, $0{,}45<0{,}55$), ezért a hosszak egyértelműek: $l_C=1$, $l_B=2$, $l_A=l_D=3$.",
+    "explain": "A Huffman-eljárás mindig a két legkisebb valószínűségű elemet vonja össze. A négy érték növekvő sorrendben: D 0,1, A 0,15, B 0,2, C 0,55. Az első összevonás ezért D és A.\n\nA folytatás:\n\n1. D és A: $0{,}1+0{,}15=0{,}25$\n2. B és az előbbi csoport: $0{,}2+0{,}25=0{,}45$\n3. az előbbi csoport és C: $0{,}45+0{,}55=1$\n\nEgyik lépésben sincs holtverseny, ezért a kódszavak hossza egyértelmű. A C egy, a B két, az A és a D három összevonásban szerepel, így a hosszak: $l_C=1$, $l_B=2$, $l_A=l_D=3$.",
     "reviewed": [
      "V10"
     ]
@@ -4008,7 +4008,7 @@
       "msg": "Ez az entrópia, az alsó korlát. Az átlagos hossz $\\sum p_il_i=1{,}7$ bit."
      }
     ],
-    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}15$, $p_B\\mapsto0{,}2$, $p_C\\mapsto0{,}55$, $p_D\\mapsto0{,}1$, $l_A\\mapsto3$, $l_B\\mapsto2$, $l_C\\mapsto1$, $l_D\\mapsto3$\n\n**Számolva:** $\\bar L=0{,}45+0{,}4+0{,}55+0{,}3=1{,}7$ bit/szimbólum ($H=1{,}68$ bit, hatásfok 98,9 %)."
+    "explain": "**Képlet:** $\\bar L=p_A\\cdot l_A+p_B\\cdot l_B+p_C\\cdot l_C+p_D\\cdot l_D$\n\n**Behelyettesítés:** $p_A\\mapsto0{,}15$, $p_B\\mapsto0{,}2$, $p_C\\mapsto0{,}55$, $p_D\\mapsto0{,}1$, $l_A\\mapsto3$, $l_B\\mapsto2$, $l_C\\mapsto1$, $l_D\\mapsto3$\n\n**Számolva:** $\\bar L=0{,}45+0{,}4+0{,}55+0{,}3=1{,}7$ bit/szimbólum ($H=1{,}68$ bit, hatásfok 98,9 %).\n\nA valószínűségekkel súlyozott átlag azt mutatja, hosszú távon hány bit jut egy szimbólumra. Az entrópia 1,68 bit, a Huffman-kód ezt csak 0,02 bittel lépi túl. Pontosan azért nem éri el, mert a valószínűségek nem a 2 hatványai."
    },
    {
     "id": "db",
@@ -4048,7 +4048,7 @@
       "msg": "Nem csak a gyökérnél cserélhető a 0 és az 1: mindhárom összevonásnál, $2^3=8$."
      }
     ],
-    "explain": "**Képlet:** $N_H=2^{m}$\n\n**Behelyettesítés:** $m\\mapsto3$\n\n**Számolva:** $N_H=2^3=8$ kód.\n\nMindhárom összevonásnál szabadon választható, melyik ág kapja a 0-t, ezért a kódok száma $2^{\\text{összevonások száma}}$."
+    "explain": "**Képlet:** $N_H=2^{m}$\n\n**Behelyettesítés:** $m\\mapsto3$\n\n**Számolva:** $N_H=2^3=8$ kód.\n\nMindhárom összevonásnál szabadon választható, melyik ág kapja a 0-t, ezért a kódok száma $2^{\\text{összevonások száma}}$.\n\nHa egy elágazásnál felcseréljük a két ág bitjét, másik kódot kapunk, de a hosszak nem változnak. Három elágazás van, mindegyik kétféleképpen címkézhető, és ezek egymástól függetlenek: $2\\cdot2\\cdot2=8$. Ha lett volna holtverseny az összevonásoknál, még több kód létezne."
    },
    {
     "id": "melyik",
@@ -4077,7 +4077,7 @@
       }
      ]
     },
-    "explain": "A 011, 00, 1, 010 a 8 közül a 6. (a gyökérnél a C kapta az 1-et, a következő ágnál a B a 0-t, az utolsónál a D a 0-t). Hosszai 3, 2, 1, 3, prefixmentes. Mind a nyolc kód:\n\n| | 1. | 2. | 3. | 4. | 5. | 6. | 7. | 8. |\n|---|---|---|---|---|---|---|---|---|\n| A | 110 | 111 | 100 | 101 | 010 | 011 | 000 | 001 |\n| B | 10 | 10 | 11 | 11 | 00 | 00 | 01 | 01 |\n| C | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |\n| D | 111 | 110 | 101 | 100 | 011 | 010 | 001 | 000 |\n\nGéppel: ez a 8 egyben az összes 3, 2, 1, 3 hosszú prefix kód."
+    "explain": "Egy kód akkor Huffman-kód ehhez a forráshoz, ha két dolog teljesül:\n\n- **Jók a hosszak:** A 3, B 2, C 1, D 3 bit. A 011, 00, 1, 010 hosszai éppen ezek.\n- **Prefixmentes:** egyik kódszó sem a másik eleje. Az 1 csak a C kódszava, a többi 0-val kezdődik, a B a 00, az A és a D pedig a 01 kezdetű ágon van.\n\nMind a nyolc kód, amelyet az ágak címkéinek felcserélésével kapunk:\n\n| | 1. | 2. | 3. | 4. | 5. | 6. | 7. | 8. |\n|---|---|---|---|---|---|---|---|---|\n| A | 110 | 111 | 100 | 101 | 010 | 011 | 000 | 001 |\n| B | 10 | 10 | 11 | 11 | 00 | 00 | 01 | 01 |\n| C | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |\n| D | 111 | 110 | 101 | 100 | 011 | 010 | 001 | 000 |\n\nA keresett kód a táblázat 6. oszlopa."
    },
    {
     "id": "kraft",
@@ -4109,7 +4109,7 @@
       "msg": "Kimaradt az egyik 3 bites tag ($1/8$): $\\tfrac12+\\tfrac14+\\tfrac18+\\tfrac18=1$."
      }
     ],
-    "explain": "**Képlet:** $K=2^{-l_A}+2^{-l_B}+2^{-l_C}+2^{-l_D}$\n\n**Behelyettesítés:** $l_A\\mapsto3$, $l_B\\mapsto2$, $l_C\\mapsto1$, $l_D\\mapsto3$\n\n**Számolva:** $K=\\tfrac12+\\tfrac14+\\tfrac18+\\tfrac18=1$: a kódfa teljesen ki van töltve, bármelyik hosszat rövidítve $K>1$ lenne."
+    "explain": "**Képlet:** $K=2^{-l_A}+2^{-l_B}+2^{-l_C}+2^{-l_D}$\n\n**Behelyettesítés:** $l_A\\mapsto3$, $l_B\\mapsto2$, $l_C\\mapsto1$, $l_D\\mapsto3$\n\n**Számolva:** $K=\\tfrac12+\\tfrac14+\\tfrac18+\\tfrac18=1$: a kódfa teljesen ki van töltve, bármelyik hosszat rövidítve $K>1$ lenne.\n\nMinden kódszó lefoglal egy részt a kódfából: az 1 bites a felét, a 2 bites a negyedét, a 3 bites a nyolcadát. Az összeg itt pontosan 1, tehát nem maradt kihasználatlan hely. Ez a Huffman-kódra mindig igaz."
    },
    {
     "id": "tomorebb",
@@ -4138,7 +4138,7 @@
       }
      ]
     },
-    "explain": "McMillan: minden egyértelműen dekódolható kód hosszaira $\\sum2^{-l_i}\\le1$; ugyanezekkel a hosszakkal (Kraft) prefix kód is létezik, és azok közt a Huffman-kód optimális. Tehát nem lehet 1,7 bitnél rövidebb. Egyformán jó nem prefixmentes kód viszont van: a kódszavak megfordítva, pl. C = 0, B = 01, A = 011, D = 111 (hátulról olvasva egyértelmű)."
+    "explain": "Elsőre azt gondolhatnánk, hogy a prefixmentesség szigorú feltétel, és nélküle rövidebb kód is készíthető. A McMillan-tétel szerint ez nincs így:\n\n1. Minden egyértelműen dekódolható kód hosszaira igaz, hogy $\\sum2^{-l_i}\\le1$, akkor is, ha a kód nem prefixmentes.\n2. A Kraft-tétel szerint ha a hosszak ezt teljesítik, akkor ugyanezekkel a hosszakkal prefixmentes kód is létezik.\n3. A prefixmentes kódok között a Huffman-kód a legrövidebb.\n\nEzért nincs olyan egyértelműen dekódolható kód, amelynek az átlaga 1,7 bitnél kisebb.\n\n**Ugyanilyen jó** nem prefixmentes kód viszont van. Például megfordítjuk a kódszavakat: C = 0, B = 01, A = 011, D = 111. Itt a 0 a 01 eleje, mégis egyértelmű, ha hátulról olvassuk."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | D+A $=0{,}25$, B+0,25 $=0{,}45$, C+0,45 $=1$; hosszak C 1, B 2, A 3, D 3; $2^3=8$ kód; $\\bar L=1{,}7$ bit |\n| b) | nem: McMillan miatt egyértelmű kód sem lehet 1,7 bitnél rövidebb (egyformán jó nem prefixmentes van) |\n\n**Csapda:** az „összes” Huffman-kód a 0/1 címkék cseréjével kapott 8 változat; b)-nél az „igen, mert nem kell prefixmentesség” hibás.",
@@ -4202,7 +4202,7 @@
       "msg": "0 bites kódszó csak egyetlen szimbólumnál lenne. 11 szimbólumnál minden kódszó legalább 1 bites."
      }
     ],
-    "explain": "**Példa:** $p_A=0{,}5$, a többi tíz $0{,}05$.\n\n**Számolva:** a tíz kicsi összevonása $10\\cdot0{,}05=0{,}5$, az utolsó lépés $0{,}5+0{,}5$: A egy bitet kap, $l_{A,\\min}=1$.",
+    "explain": "A Huffman-eljárás mindig a két legkisebb valószínűségű elemet vonja össze, és egy szimbólum annyi bitet kap, ahány összevonásban részt vesz. A akkor kapja a legrövidebb kódszót, ha csak a legutolsó összevonásban szerepel.\n\n**Példa:** $p_A=0{,}5$, a többi tíz szimbólumé egyenként $0{,}05$.\n\n**Számolva:** az eljárás először a tíz kis valószínűségű szimbólumot vonja össze, ezek összege $10\\cdot0{,}05=0{,}5$. A legvégén marad két elem: a $0{,}5$-ös csoport és A. Ezeket egyetlen lépés kapcsolja össze, ezért A kódszava 1 bites.\n\nRövidebb nem lehet, mert 0 bites kódszó csak akkor volna, ha a forrás egyetlen szimbólumot adna.",
     "reviewed": [
      "N6"
     ]
@@ -4246,7 +4246,7 @@
       "msg": "Ehhez a mélységhez a Huffman-fában több levél kellene, mint 11, mert A fölött a testvér-részfák súlya szintenként nő."
      }
     ],
-    "explain": "$l_{A,\\max}=4$ bit. A következő lépések ezt igazolják: melyik esetben fordul elő, és miért nem lehet 5 bit. Gépi ellenőrzés: minden egész súlyozásra (1…8, A a legnagyobb), minden holtverseny-feloldással $1\\le l_A\\le4$.",
+    "explain": "A akkor kerül a legmélyebbre, ha a valószínűsége alig vagy egyáltalán nem emelkedik ki a többi közül. A szélső eset az, amikor mind a 11 szimbólum egyformán valószínű. A feladat ezt megengedi, mert csak annyit köt ki, hogy A-nál nincs nagyobb.\n\n11 levélből álló, kiegyenlített fában a levelek 3 vagy 4 mélyen vannak, mert $2^3=8<11\\le16=2^4$. Egyforma valószínűségeknél A is kerülhet a mélyebb ágra, ezért $l_A=4$ előfordulhat.\n\nAz 5 bithez olyan fa kellene, amelyben A-nál kisebb vagy egyenlő valószínűségű szimbólumokból legalább 12 levél van, de csak 11 szimbólumunk van. A következő lépések ezt a két állítást részletesen is végigveszik.",
     "reviewed": [
      "N6"
     ]
@@ -4278,7 +4278,7 @@
       }
      ]
     },
-    "explain": "Mind a 11 valószínűség $1/11$: a Huffman-fában 3 és 4 mélységű levelek is vannak. Holtversenyben bármelyik szimbólum, A is kerülhet a 4 bites ágra, és nála most sincs nagyobb valószínűségű. A „gyakoriságnál egyetlen másik sem nagyobb” megengedi az egyenlőséget: ez adja a 4-et."
+    "explain": "Ha mind a 11 valószínűség $1/11$, az összevonások egyforma elemekkel kezdődnek. A kész fában 3 és 4 mélységű levelek is vannak, mert 11 levél nem fér el 3 mélységben ($2^3=8$), de 4 mélységben már bőven ($2^4=16$).\n\nAz egyforma valószínűségek között az eljárás szabadon választ, melyik szimbólum kerül a rövidebb és melyik a hosszabb ágra. Ezért A is kaphat 4 bites kódszót.\n\nA feladat feltétele is teljesül: A-nál egyik szimbólum sem gyakoribb. A megfogalmazás nem zárja ki, hogy mások ugyanolyan gyakoriak legyenek."
    },
    {
     "id": "db4",
@@ -4310,7 +4310,7 @@
       "msg": "Ha mind a 11 kódszó 4 bites lenne, a Kraft-összeg csak $11/16<1$ volna: a Huffman-fa viszont teljes ($\\sum2^{-l_i}=1$). $a/8+b/16=1$, $a+b=11$, ebből $b=6$."
      }
     ],
-    "explain": "**Képlet:** $a\\cdot2^{-3}+b\\cdot2^{-4}=1$, $a+b=11$\n\n**Számolva:** $2a+b=16$, $a=5$, $b=6$: 5 darab 3 bites és 6 darab 4 bites kódszó."
+    "explain": "**Képlet:** $a\\cdot2^{-3}+b\\cdot2^{-4}=1$, $a+b=11$\n\n**Számolva:** $2a+b=16$, $a=5$, $b=6$: 5 darab 3 bites és 6 darab 4 bites kódszó.\n\nAz első egyenlet a Kraft-összeg: teljesen kitöltött fában a $2^{-l_i}$ tagok összege pontosan 1. Itt $a$ a 3 bites, $b$ a 4 bites kódszavak száma. A második egyenlet azt mondja, hogy összesen 11 kódszó van.\n\nAz elsőt 16-tal szorozva $2a+b=16$. Ebből kivonva az $a+b=11$ egyenletet $a=5$ marad, és így $b=6$.\n\nSzemléletesen: 3 mélységben 8 hely van, de 11 szimbólumnak kell hely. Hármat ketté kell ágaztatni, így marad $8-3=5$ rövid, és lesz $3\\cdot2=6$ hosszú kódszó."
    },
    {
     "id": "miert5",
@@ -4340,7 +4340,7 @@
       }
      ]
     },
-    "explain": "A-tól felfelé a testvér-részfák súlya:\n\n| testvér | $s_L$ | $s_{L-1}$ | $s_{L-2}$ | $s_{L-3}$ | $s_{L-4}$ |\n|---|---|---|---|---|---|\n| súlya | $>0$ | $\\ge p_A$ | $>p_A$ | $>2p_A$ | $>3p_A$ |\n| legalább ennyi levél | 1 | 1 | 2 | 3 | 4 |\n\n$L=5$: $1+1+1+2+3+4=12>11$, lehetetlen. $L=4$: $1+1+1+2+3=8\\le11$, lehetséges."
+    "explain": "Induljunk el A levelétől a gyökér felé. Minden szinten van egy testvér részfa, és meg lehet mondani, legalább mekkora a súlya:\n\n| testvér a fában | alulról az 1. | 2. | 3. | 4. | 5. |\n|---|---|---|---|---|---|\n| súlya | $>0$ | $\\ge p_A$ | $>p_A$ | $>2p_A$ | $>3p_A$ |\n| ennyi levél kell hozzá legalább | 1 | 1 | 2 | 3 | 4 |\n\nA súlyok azért nőnek, mert a Huffman-eljárás mindig a két legkisebb elemet vonja össze. Ha A csoportja már összevonódott, a kimaradó elemek nem lehettek nála kisebbek. Egyetlen szimbólum súlya legfeljebb $p_A$, ezért egy nehezebb részfához több levél kell.\n\n- $l_A=5$-höz A-val együtt $1+1+1+2+3+4=12$ szimbólum kellene. Csak 11 van, ezért ez lehetetlen.\n- $l_A=4$-hez elég $1+1+1+2+3=8$ szimbólum, ez belefér a 11-be."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | 1 bit (pl. $p_A=0{,}5$, a többi tíz $0{,}05$) |\n| b) | 4 bit (11 egyforma: 5 db 3 bites, 6 db 4 bites, A is kaphat 4 bitet); 5 nem lehet: $1+1+1+2+3+4=12>11$ |\n\n**Csapda:** nem 10 a maximum (az a legkisebb valószínűségűé lehet); a „sem nagyobb” egyenlőséget is megenged, ez adja a 4-et (szigorúan legnagyobb $p_A$-nál csak 3)."

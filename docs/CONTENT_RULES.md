@@ -69,6 +69,9 @@ to **understand** the question, **really decide** the answer, and **learn why** 
   the right answer, and the mistake can really be made with the options on the screen.
 - **E4 [auto]** Prompts, options, hints and feedback do not talk about our sources ("a hallgató ezt jelölte", "a javító", "a
   gyűjtemény szerint", "kiegészítés"). Give the reason itself. Notes on sources go to `summary`.
+- **E6** Explanations are complete, not notes. They appear after the answer, so nothing has to be kept short or secret. They say
+  why this relation or option applies, how the result comes out step by step, what it means, and for options why the tempting
+  wrong one fails. A calculated step has at least one such paragraph after **Számolva:**. Pattern: the tasks of the January list.
 - **E7 [auto]** After "Mutasd a megoldást" the screen shows only the right answer (marked options, filled slots, calculator),
   never the learner's own wrong marks (`solved()` in `Player.tsx`).
 - **E8 [auto]** A selection can be taken back and this is visible at once, on a phone too. `:hover` styles stand only inside

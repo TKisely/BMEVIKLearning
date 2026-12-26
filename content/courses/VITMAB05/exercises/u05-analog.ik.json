@@ -2706,7 +2706,7 @@
       }
      ]
     },
-    "explain": "Az aluláteresztő szűrő a határa fölött nyom el, ezért a tükörnek a vételi sáv **fölé** kell esnie. Szabály: aluláteresztő ⇒ tükör felül ⇒ felső keverés."
+    "explain": "Az aluláteresztő szűrő a határfrekvenciája alatt mindent átenged, fölötte elnyom. A vételi sávot át kell engednie, ezért a határfrekvenciája 5 MHz fölött van. Ami a vételi sáv alatt van, azt így szintén átengedi, elnyomni csak a sáv **fölötti** jeleket tudja.\n\nA tükörfrekvenciát az RF-szűrőnek kell eltávolítania, mert a keverés után már nem választható szét a hasznos jeltől. Aluláteresztő szűrővel ez csak akkor sikerül, ha a tükör a vételi sáv fölött van. Ez felső keverésnél teljesül."
    },
    {
     "id": "also_tukor",
@@ -2748,7 +2748,7 @@
       "msg": "Ez a 4 MHz-es adó tükre. A kérdés az 5 MHz-es adóé."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_v-2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=5-3=2\\ \\mathrm{MHz}$. A 4 MHz-es adóé 1 MHz, tehát alsó keverésnél a tükörsáv 1 és 2 MHz között van, a vételi sáv **alatt**."
+    "explain": "**Képlet:** $f_t=f_v-2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=5-3=2\\ \\mathrm{MHz}$. A 4 MHz-es adóé 1 MHz, tehát alsó keverésnél a tükörsáv 1 és 2 MHz között van, a vételi sáv **alatt**.\n\nAlsó keverésnél az oszcillátor a vett adó alatt van, $f_\\mathrm{KF}$ távolságra: $5-1{,}5=3{,}5\\ \\mathrm{MHz}$. A tükör az oszcillátor másik oldalán van, ugyanilyen messze: $3{,}5-1{,}5=2\\ \\mathrm{MHz}$. Ezért kell a középfrekvencia kétszeresét levonni."
    },
    {
     "id": "miert_nem",
@@ -2777,7 +2777,7 @@
       }
      ]
     },
-    "explain": "Alsó keverésnél a tükörsáv 1–2 MHz (középhullám teteje, 160 m-es sáv, erős adók). Az aluláteresztő szűrő ezt akadálytalanul átengedi, a keverő után pedig már nem választható le: **az ismerősnek nincs igaza**."
+    "explain": "Alsó keverésnél a 4 és 5 MHz közötti adók tükre az 1 és 2 MHz közötti sávba esik. Ez a vételi sáv alatt van.\n\n1. A készülék RF-szűrője aluláteresztő, ezért az 1 és 2 MHz közötti jeleket akadálytalanul átengedi.\n2. A keverő ezeket ugyanarra a középfrekvenciára teszi, mint a venni kívánt adót.\n3. A KF-szűrő már nem tudja őket szétválasztani, ezért a két adó egyszerre szólna.\n\nEgy ilyen készülék használhatatlan volna, ezért **az ismerősnek nincs igaza**. A jó minőségű aluláteresztő szűrő csak felső keverés mellett értelmes választás."
    },
    {
     "id": "lo_min",
@@ -2810,7 +2810,7 @@
       "msg": "Ez a 4 MHz-es adó tükre ($4+2\\cdot1{,}5$). Az LO-ig csak egy KF-et lépünk."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$. **Számolva:** $f_\\mathrm{LO}=5{,}5\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$. **Számolva:** $f_\\mathrm{LO}=5{,}5\\ \\mathrm{MHz}$.\n\nFelső keverésnél az oszcillátor mindig pontosan a középfrekvenciával jár a vett adó fölött. Így a különbségük állandó, 1,5 MHz, bármelyik adót választjuk. A legalacsonyabb adóhoz tartozik a legalacsonyabb oszcillátorfrekvencia."
    },
    {
     "id": "lo_max",
@@ -2842,7 +2842,7 @@
       "msg": "Ez az 5 MHz-es adó tükre. Az LO csak egy KF-nyire van az adó fölött."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$. **Számolva:** $f_\\mathrm{LO}=6{,}5\\ \\mathrm{MHz}$. Az LO-nak tehát az $5{,}5\\ldots6{,}5\\ \\mathrm{MHz}$ tartományban kell hangolhatónak lennie."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=6{,}5\\ \\mathrm{MHz}$\n\nAz oszcillátornak tehát 5,5 MHz és 6,5 MHz között kell hangolhatónak lennie. A hangolási tartomány ugyanolyan széles, mint a vételi sáv (1 MHz), csak 1,5 MHz-cel följebb van."
    },
    {
     "id": "t_min",
@@ -2875,7 +2875,7 @@
       "msg": "Ez az LO. A tükör az LO-tól még egy KF-fel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_v+2f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$. **Számolva:** $f_t=7\\ \\mathrm{MHz}$. Ez a legalsó tükör, ezt még el kell nyomnia a szűrőnek."
+    "explain": "**Képlet:** $f_t=f_v+2f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$. **Számolva:** $f_t=7\\ \\mathrm{MHz}$. Ez a legalsó tükör, ezt még el kell nyomnia a szűrőnek.\n\nA tükör az oszcillátor fölött van, ugyanolyan messze, mint alatta a vett adó. A 4 MHz-es adóhoz 5,5 MHz-es oszcillátor tartozik, a tükör ettől 1,5 MHz-cel följebb van: $5{,}5+1{,}5=7\\ \\mathrm{MHz}$."
    },
    {
     "id": "t_max",
@@ -2907,7 +2907,7 @@
       "msg": "Ez az LO. A tükör még egy KF-fel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_v+2f_\\mathrm{KF}$. **Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$. **Számolva:** $f_t=8\\ \\mathrm{MHz}$. A tükörsáv tehát $7\\ldots8\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_t=f_v+2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_v\\mapsto5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=8\\ \\mathrm{MHz}$\n\nA tükörsáv tehát 7 MHz-től 8 MHz-ig tart. Ez a teljes vételi sáv, eltolva a középfrekvencia kétszeresével, 3 MHz-cel. A két sáv között 2 MHz szabad hely marad."
    },
    {
     "id": "fh",
@@ -2936,7 +2936,7 @@
       }
      ]
     },
-    "explain": "A szűrő engedje át a vételi sávot (5 MHz-ig), és nyomja el a legalsó tükröt (7 MHz): **$5<f_h<7\\ \\mathrm{MHz}$, pl. 6 MHz**. A 2 MHz-es rés bőven elég, egy sztereó FM-csatorna fél szélessége csak kb. 128 kHz."
+    "explain": "A szűrőnek két feltételt kell teljesítenie:\n\n- A teljes vételi sávot át kell engednie, ezért $f_h>5\\ \\mathrm{MHz}$.\n- A teljes tükörsávot el kell nyomnia, ennek az alja 7 MHz, ezért $f_h<7\\ \\mathrm{MHz}$.\n\nA határfrekvencia tehát 5 és 7 MHz között lehet, a kézenfekvő választás a közepe, **6 MHz**. A valódi szűrő nem vág függőlegesen, ezért jó, ha mindkét oldalon marad hely. A szélső adó jele sem csak egyetlen frekvencia: egy sztereó FM-csatorna kb. 128 kHz-cel nyúlik túl a vivőn, ez is bőven belefér."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | alsó keverésnél $f_t=f_v-3\\ \\mathrm{MHz}=1\\ldots2$ MHz: a sáv alatt, az aluláteresztő szűrő átengedi ⇒ nem lehet alsó keverés |\n| b) | $f_\\mathrm{LO}=f_v+1{,}5=5{,}5\\ldots6{,}5$ MHz |\n| c) | $5<f_h<7$ MHz, pl. 6 MHz |\n| d) | $f_t=f_v+3=7\\ldots8$ MHz |\n\n**Csapda (a 2026.12.14-i elővizsgán ez volt a hiba):** alsó keverés. Az aluláteresztő szűrő **alul enged át**, csak a sáv fölötti tükröt fogja meg. Szabály: aluláteresztő ⇒ tükör felül ⇒ felső keverés; felüláteresztő ⇒ alsó keverés.",
@@ -2988,7 +2988,7 @@
       }
      ]
     },
-    "explain": "Aluláteresztő ⇒ a tükör a vételi sáv fölött legyen ⇒ **felső keverés**: $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$, $f_t=f_v+2f_\\mathrm{KF}$."
+    "explain": "Az RF-szűrő feladata a tükörfrekvencia elnyomása. Az aluláteresztő szűrő csak a határfrekvenciája fölötti jeleket nyomja el, ezért a tükörnek a vételi sáv fölött kell lennie.\n\n- **Felső keverésnél** az oszcillátor az adó fölött jár, $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}$, a tükör pedig még följebb van: $f_t=f_v+2f_\\mathrm{KF}$. Ezt a szűrő el tudja nyomni.\n- **Alsó keverésnél** a tükör a vételi sáv alatt volna, $f_t=f_v-2f_\\mathrm{KF}$, és a szűrő akadálytalanul átengedné.\n\nEzért csak a felső keverés jöhet szóba."
    },
    {
     "id": "ff",
@@ -3020,7 +3020,7 @@
       "msg": "Ez a 7 MHz-es adó LO-ja. A vételi sáv nem nyúlhat a szűrő vágása fölé."
      }
     ],
-    "explain": "**Képlet:** $f_f=f_h$. **Számolva:** $f_f=7\\ \\mathrm{MHz}$. A szűrő a hasznos jelet eddig engedi át."
+    "explain": "**Képlet:** $f_f=f_h$\n\n**Számolva:** $f_f=7\\ \\mathrm{MHz}$\n\nA vevő csak azt az adót tudja venni, amelyet az RF-szűrő átenged. Az aluláteresztő szűrő 7 MHz-ig enged át, ezért ennél magasabb frekvenciájú adó nem jut el a keverőig. A legnagyobb vehető frekvencia tehát maga a szűrő határfrekvenciája."
    },
    {
     "id": "fa",
@@ -3062,7 +3062,7 @@
       "msg": "Ez $f_h-4f_\\mathrm{KF}$ lenne. A tükör az adótól két KF-nyire van: $7-3{,}2$."
      }
     ],
-    "explain": "**Képlet:** $f_a=f_h-2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_h\\mapsto7\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}6\\ \\mathrm{MHz}$\n\n**Számolva:** $f_a=7-3{,}2=3{,}8\\ \\mathrm{MHz}$. Ellenőrzés: a 3,8 MHz-es adó LO-ja 5,4 MHz, tükre éppen 7,0 MHz."
+    "explain": "**Képlet:** $f_a=f_h-2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_h\\mapsto7\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto1{,}6\\ \\mathrm{MHz}$\n\n**Számolva:** $f_a=7-3{,}2=3{,}8\\ \\mathrm{MHz}$. Ellenőrzés: a 3,8 MHz-es adó LO-ja 5,4 MHz, tükre éppen 7,0 MHz.\n\nAz alsó határt a tükörfrekvencia szabja meg. A tükör mindig $2f_\\mathrm{KF}=3{,}2\\ \\mathrm{MHz}$-cel van a vett adó fölött, és nem eshet a szűrő áteresztő tartományába, tehát legalább 7 MHz-nek kell lennie: $f_a+3{,}2\\ge7$. Ebből $f_a\\ge3{,}8\\ \\mathrm{MHz}$. Alacsonyabb adónál a tükör 7 MHz alá kerülne, és a szűrő átengedné."
    },
    {
     "id": "savszel",
@@ -3086,7 +3086,7 @@
       "msg": "Ez egy KF. A sáv $2f_\\mathrm{KF}$ széles: $7-3{,}8=3{,}2\\ \\mathrm{MHz}$."
      }
     ],
-    "explain": "**Képlet:** $f_f-f_a=2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{KF}\\mapsto1{,}6\\ \\mathrm{MHz}$\n\n**Számolva:** $7-3{,}8=3{,}2\\ \\mathrm{MHz}=3200\\ \\mathrm{kHz}$. Szélesebb sávnál a legalsó adók tükre már a szűrő áteresztő tartományába esne."
+    "explain": "**Képlet:** $f_f-f_a=2f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{KF}\\mapsto1{,}6\\ \\mathrm{MHz}$\n\n**Számolva:** $7-3{,}8=3{,}2\\ \\mathrm{MHz}=3200\\ \\mathrm{kHz}$. Szélesebb sávnál a legalsó adók tükre már a szűrő áteresztő tartományába esne.\n\nÉrdekes, hogy a sáv szélessége csak a középfrekvenciától függ, a szűrő határfrekvenciája kiesik belőle. Ezért használnak széles vételi sávhoz magasabb középfrekvenciát."
    },
    {
     "id": "carson",
@@ -3127,7 +3127,7 @@
       "msg": "Ez sztereó adásra (MPX 53 kHz-ig) jönne ki. A feltevés monó, $f_m=15\\ \\mathrm{kHz}$."
      }
     ],
-    "explain": "**Képlet:** $B=2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto75\\ \\mathrm{kHz}$, $f_m\\mapsto15\\ \\mathrm{kHz}$. **Számolva:** $B=180\\ \\mathrm{kHz}$. Az $f_m$ a **hang**jel frekvenciája, nem a vivőé."
+    "explain": "**Képlet:** $B=2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto75\\ \\mathrm{kHz}$, $f_m\\mapsto15\\ \\mathrm{kHz}$. **Számolva:** $B=180\\ \\mathrm{kHz}$. Az $f_m$ a **hang**jel frekvenciája, nem a vivőé.\n\nA frekvenciamodulált jel vivője $\\pm75\\ \\mathrm{kHz}$-et mozog, és ezen felül mindkét oldalon még egy moduláló frekvenciányi helyet foglal a spektruma. Ezt az összeget kétszerezzük, mert a sáv a vivő mindkét oldalára kiterjed."
    },
    {
     "id": "N",
@@ -3168,7 +3168,7 @@
       "msg": "A sávszélességből lemaradt a 2-es szorzó (90 kHz). Carson: $2(75+15)=180\\ \\mathrm{kHz}$."
      }
     ],
-    "explain": "**Képlet:** $N=\\left\\lfloor\\dfrac{f_f-f_a}{B}\\right\\rfloor$\n\n**Behelyettesítés:** $f_f-f_a\\mapsto3200\\ \\mathrm{kHz}$, $B\\mapsto180\\ \\mathrm{kHz}$\n\n**Számolva:** $3200/180=17{,}8$ ⇒ **17 adás**. Sztereóban ($B=256\\ \\mathrm{kHz}$) 12, a szokásos 200 kHz-es raszterrel 16 lenne. Becslésnél írd le, mivel számoltál."
+    "explain": "**Képlet:** $N=\\left\\lfloor\\dfrac{f_f-f_a}{B}\\right\\rfloor$\n\n**Behelyettesítés:** $f_f-f_a\\mapsto3200\\ \\mathrm{kHz}$, $B\\mapsto180\\ \\mathrm{kHz}$\n\n**Számolva:** $3200/180=17{,}8$, ezért **17 adás** fér el\n\nLefelé kerekítünk, mert a megkezdett 18. adásnak már nem jut elég hely, a jele kilógna a sávból.\n\nA végeredmény a feltevésektől függ, ezért a vizsgán mindig írd le, mivel számoltál. Sztereó adásokkal ($B=256\\ \\mathrm{kHz}$) csak 12, a szokásos 200 kHz-es csatornakiosztással 16 adás férne el."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | csak felső keverés (aluláteresztő szűrő ⇒ tükör felül) |\n| b) | $f_f=7$ MHz, $f_a=7-2\\cdot1{,}6=3{,}8$ MHz |\n| c) | $B=2(75+15)=180$ kHz, $3200/180=17{,}8$ ⇒ **17 adás** (sztereóban 12) |\n\n**Csapdák:** a sáv pontosan $2f_\\mathrm{KF}$ széles (nem egy KF); Carsonban $f_m$ a hangjel; lefelé kerekíts; „becsülje meg”: írd le, milyen $f_m$-mel számoltál.",
@@ -3224,7 +3224,7 @@
       }
      ]
     },
-    "explain": "$f_\\mathrm{LO}>f_v$, ezért alsó keverés nem lehet. Lehet **felső keverés** (KF = különbség) vagy **összegfrekvenciás keverés** (KF = összeg)."
+    "explain": "A keverő kimenetén a két bemenő frekvencia összege és különbsége is megjelenik. Három keverési mód van:\n\n- **Alsó keverés:** az oszcillátor a vett adó alatt jár, $f_\\mathrm{LO}<f_v$.\n- **Felső keverés:** az oszcillátor az adó fölött jár, a KF a különbség, $f_\\mathrm{LO}-f_v$.\n- **Összegfrekvenciás keverés:** a KF az összeg, $f_\\mathrm{LO}+f_v$.\n\nItt $f_\\mathrm{LO}=5{,}4\\ \\mathrm{MHz}$ nagyobb, mint $f_v=3{,}8\\ \\mathrm{MHz}$, ezért az alsó keverés kiesik. A másik kettő közül a megadott adatok alapján nem lehet választani, mindkettő lehetséges. Ezért kér a feladat két középfrekvenciát."
    },
    {
     "id": "kf1",
@@ -3249,7 +3249,7 @@
       "msg": "Ez az összegfrekvencia (a másik lehetőség). Felső keverésnél a KF a különbség."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{KF,1}=f_\\mathrm{LO}-f_v$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_v\\mapsto3{,}8\\ \\mathrm{MHz}$. **Számolva:** $f_\\mathrm{KF,1}=1{,}6\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{KF,1}=f_\\mathrm{LO}-f_v$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_v\\mapsto3{,}8\\ \\mathrm{MHz}$. **Számolva:** $f_\\mathrm{KF,1}=1{,}6\\ \\mathrm{MHz}$.\n\nFelső keverésnél a különbségi frekvenciát használjuk. Az oszcillátor van följebb, ezért abból vonjuk ki a vett frekvenciát, hogy pozitív értéket kapjunk."
    },
    {
     "id": "kf2",
@@ -3273,7 +3273,7 @@
       "msg": "Ez a különbségi KF (felső keverés). Itt az összeg kell."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{KF,2}=f_\\mathrm{LO}+f_v$\n\n**Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_v\\mapsto3{,}8\\ \\mathrm{MHz}$\n\n**Számolva:** $5{,}4+3{,}8=9{,}2\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{KF,2}=f_\\mathrm{LO}+f_v$\n\n**Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_v\\mapsto3{,}8\\ \\mathrm{MHz}$\n\n**Számolva:** $5{,}4+3{,}8=9{,}2\\ \\mathrm{MHz}$.\n\nA keverő ugyanabból a két jelből az összeget is előállítja. Ha a KF-szűrőt erre a frekvenciára készítik, a vevő ezzel dolgozik, és a különbségi terméket szűri ki. Itt a középfrekvencia magasabb, mint a vett adó frekvenciája."
    },
    {
     "id": "t1",
@@ -3306,7 +3306,7 @@
       "msg": "Ez maga az LO. A tükör még egy KF-fel feljebb van."
      }
     ],
-    "explain": "**Képlet:** $f_{t,1}=f_\\mathrm{LO}+f_\\mathrm{KF,1}$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_\\mathrm{KF,1}\\mapsto1{,}6\\ \\mathrm{MHz}$. **Számolva:** $f_{t,1}=7{,}0\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_{t,1}=f_\\mathrm{LO}+f_\\mathrm{KF,1}$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_\\mathrm{KF,1}\\mapsto1{,}6\\ \\mathrm{MHz}$. **Számolva:** $f_{t,1}=7{,}0\\ \\mathrm{MHz}$.\n\nA tükörfrekvencia az a másik frekvencia, amely ugyanazzal az oszcillátorral szintén a középfrekvenciára kerül. A keverő csak az oszcillátortól mért távolságot látja, ezért a tükör az oszcillátor másik oldalán van, ugyanolyan messze.\n\nA venni kívánt adó 1,6 MHz-cel az oszcillátor alatt van ($5{,}4-1{,}6=3{,}8$), a tükör 1,6 MHz-cel fölötte ($5{,}4+1{,}6=7{,}0$). Ha 7 MHz-en is szól adó, az zavarná a vételt, ezért azt az RF-szűrőnek kell elnyomnia."
    },
    {
     "id": "t2",
@@ -3339,7 +3339,7 @@
       "msg": "Ez maga a vett adó ($3{,}8+5{,}4=9{,}2$). A tükör a **másik** bemenet, ami ugyanoda keveredik."
      }
     ],
-    "explain": "**Képlet:** $f_{t,2}=f_\\mathrm{LO}+f_\\mathrm{KF,2}$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_\\mathrm{KF,2}\\mapsto9{,}2\\ \\mathrm{MHz}$. **Számolva:** $f_{t,2}=14{,}6\\ \\mathrm{MHz}$ (ellenőrzés: $14{,}6-5{,}4=9{,}2$)."
+    "explain": "**Képlet:** $f_{t,2}=f_\\mathrm{LO}+f_\\mathrm{KF,2}$. **Behelyettesítés:** $f_\\mathrm{LO}\\mapsto5{,}4\\ \\mathrm{MHz}$, $f_\\mathrm{KF,2}\\mapsto9{,}2\\ \\mathrm{MHz}$. **Számolva:** $f_{t,2}=14{,}6\\ \\mathrm{MHz}$ (ellenőrzés: $14{,}6-5{,}4=9{,}2$).\n\nItt azt keressük, milyen másik frekvencia ad 9,2 MHz-et az 5,4 MHz-es oszcillátorral. Összegként ezt a 3,8 MHz adja, különbségként pedig az, amelyik 9,2 MHz-cel van az oszcillátor fölött: $14{,}6-5{,}4=9{,}2$.\n\nEz nagyon messze van a venni kívánt 3,8 MHz-től, ezért ezt a tükröt sokkal könnyebb kiszűrni, mint a 7 MHz-eset."
    },
    {
     "id": "s_also",
@@ -3372,7 +3372,7 @@
       "msg": "A pilotból (19 kHz) vontál le. Az $S$ jel a 38 kHz-es segédvivőt modulálja."
      }
     ],
-    "explain": "**Képlet:** $f_{S,\\min}=f_\\mathrm{seg}-f_2$\n\n**Behelyettesítés:** $f_\\mathrm{seg}\\mapsto38\\ \\mathrm{kHz}$, $f_2\\mapsto1336\\ \\mathrm{Hz}$\n\n**Számolva:** $36\\,664\\ \\mathrm{Hz}$. Az $S$-sáv a $23\\ldots53\\ \\mathrm{kHz}$-es tartományon belül marad."
+    "explain": "**Képlet:** $f_{S,\\min}=f_\\mathrm{seg}-f_2$\n\n**Behelyettesítés:** $f_\\mathrm{seg}\\mapsto38\\ \\mathrm{kHz}$, $f_2\\mapsto1336\\ \\mathrm{Hz}$\n\n**Számolva:** $36\\,664\\ \\mathrm{Hz}$. Az $S$-sáv a $23\\ldots53\\ \\mathrm{kHz}$-es tartományon belül marad.\n\nAz $S=L-R$ jelet az adó a 38 kHz-es segédvivőre ülteti. A moduláció minden hangból két összetevőt csinál: egyet a segédvivő alatt, egyet fölötte, éppen a hang frekvenciájával eltolva.\n\nA legalsó összetevőt az adja, amelyik a legmesszebb kerül lefelé. Ez a magasabb hanghoz, az 1336 Hz-hez tartozik: $38\\,000-1336=36\\,664\\ \\mathrm{Hz}$. A 697 Hz-es hang alsó összetevője 37 303 Hz, ez följebb van."
    },
    {
     "id": "mpx",
@@ -3401,7 +3401,7 @@
       }
      ]
     },
-    "explain": "**Képlet:** $M:\\ f$, pilot: $19\\ \\mathrm{kHz}$, $S:\\ 38\\ \\mathrm{kHz}\\pm f$\n\n**Behelyettesítés:** $f\\mapsto697\\ \\mathrm{Hz}$ és $1336\\ \\mathrm{Hz}$\n\n**Számolva:** $38\\,000\\pm697=37\\,303;\\ 38\\,697\\ \\mathrm{Hz}$, $38\\,000\\pm1336=36\\,664;\\ 39\\,336\\ \\mathrm{Hz}$. Az $S=-R$ előjele a frekvenciákon nem változtat."
+    "explain": "**Képlet:** $M:\\ f$, pilot: $19\\ \\mathrm{kHz}$, $S:\\ 38\\ \\mathrm{kHz}\\pm f$\n\n**Behelyettesítés:** $f\\mapsto697\\ \\mathrm{Hz}$ és $1336\\ \\mathrm{Hz}$\n\n**Számolva:** $38\\,000\\pm697=37\\,303;\\ 38\\,697\\ \\mathrm{Hz}$, $38\\,000\\pm1336=36\\,664;\\ 39\\,336\\ \\mathrm{Hz}$. Az $S=-R$ előjele a frekvenciákon nem változtat.\n\nA lista három részből áll:\n\n1. **Alapsáv, $M=L+R$:** a bal csatorna néma, ezért $M=R$. Itt a két hang az eredeti frekvenciáján jelenik meg: 697 Hz és 1336 Hz.\n2. **Pilotjel:** 19 kHz, minden sztereó adásban ott van.\n3. **Különbségi sáv, $S=L-R$:** a két hang a 38 kHz-es segédvivő két oldalán, összesen négy összetevő.\n\nMaga a 38 kHz nincs a listában, mert a segédvivőt elnyomják (DSB-SC). A vevő a 19 kHz-es pilot kétszerezésével állítja elő újra. Azzal, hogy csak az egyik oldal szól, az $S$ nem tűnik el, sőt ugyanakkora, mint az $M$."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | felső keverés (KF = 1,6 MHz) vagy összegfrekvenciás keverés (KF = 9,2 MHz); alsó nem lehet |\n| b) | KF = 1,6 MHz: $f_t=7{,}0$ MHz; KF = 9,2 MHz: $f_t=14{,}6$ MHz |\n| c) | $M$: 697, 1336 Hz; pilot 19 kHz; $S$: 36 664, 37 303, 38 697, 39 336 Hz |\n\n**Csapdák:** a 38 kHz-es segédvivő nincs a jelben (DSB-SC), a pilot mindig ott van; $L=0$ mellett $M=R\\ne0$; összegfrekvenciás KF-nél a tükör nem $f_v+2f_\\mathrm{KF}$.",
@@ -3459,7 +3459,7 @@
       }
      ]
     },
-    "explain": "A hangerősítő csak a hangot viszi a hangszóróra; az FM-műsorszórás hangsávja 30 Hz–15 kHz, tehát **$B_\\mathrm{hang}\\ge15\\ \\mathrm{kHz}$**."
+    "explain": "A hangfrekvenciás erősítő a lánc végén van, a demodulátor után. Itt már nincs vivő és nincs moduláció, csak maga a hang, amelyet a hangszóróra kell juttatni. Ezért csak azt kell tudni, milyen széles a hangjel.\n\nAz FM-műsorszórásban a hangsáv 30 Hz-től 15 kHz-ig tart, tehát az erősítőnek legalább **15 kHz**-ig kell átvinnie. Sztereó vevőnél a bal és a jobb csatornának külön erősítője van, és mindkettőre ugyanez a 15 kHz vonatkozik.\n\nA 75 kHz-es löket, az 53 kHz-es multiplex jel és a kb. 250 kHz-es sáv a korábbi fokozatokra jellemző."
    },
    {
     "id": "kf",
@@ -3488,7 +3488,7 @@
       }
      ]
     },
-    "explain": "A KF-fokozat **mindig** a középfrekvencián dolgozik, a keverés irányától és a vett adótól függetlenül: **10,7 MHz körül**. Ez a szuperheterodin elv lényege. A keverés iránya csak azt dönti el, hová kell hangolni a helyi oszcillátort: felső keverésnél $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}=116\\ \\mathrm{MHz}$, a tükör pedig $126{,}7\\ \\mathrm{MHz}$, a CCIR-sáv fölött."
+    "explain": "A szuperheterodin vevő lényege, hogy bármelyik adót is választjuk, a keverő ugyanarra a frekvenciára teszi át. Így a KF-szűrőt nem kell hangolni, egyetlen frekvenciára készíthető, ezért lehet nagyon jó minőségű. Ez a frekvencia itt **10,7 MHz**.\n\nA felső keverés csak azt dönti el, hová kell állítani a helyi oszcillátort: $f_\\mathrm{LO}=f_v+f_\\mathrm{KF}=105{,}3+10{,}7=116\\ \\mathrm{MHz}$. A keverő kimenetén a különbség jelenik meg: $116-105{,}3=10{,}7\\ \\mathrm{MHz}$. Alsó keverésnél az oszcillátor 94,6 MHz-en járna, a KF akkor is 10,7 MHz volna."
    },
    {
     "id": "bkf",
@@ -3542,7 +3542,7 @@
       "msg": "Ez a sáv fele ($\\Delta f+f_m$). A Carson-sáv a vivő két oldalára is kiterjed: $2(\\Delta f+f_m)$."
      }
     ],
-    "explain": "**Képlet:** $B_\\mathrm{KF}\\approx2(\\Delta f+f_m)$\n\n**Behelyettesítés:** $\\Delta f\\mapsto75\\ \\mathrm{kHz}$, $f_m\\mapsto53\\ \\mathrm{kHz}$\n\n**Számolva:** $B_\\mathrm{KF}\\approx256\\ \\mathrm{kHz}\\approx250\\ \\mathrm{kHz}$ ($10{,}7\\ \\mathrm{MHz}\\pm128\\ \\mathrm{kHz}$). A szokásos 10,7 MHz-es kerámia KF-szűrők kb. 150…300 kHz szélesek."
+    "explain": "**Képlet:** $B_\\mathrm{KF}\\approx2(\\Delta f+f_m)$\n\n**Behelyettesítés:** $\\Delta f\\mapsto75\\ \\mathrm{kHz}$, $f_m\\mapsto53\\ \\mathrm{kHz}$\n\n**Számolva:** $B_\\mathrm{KF}\\approx256\\ \\mathrm{kHz}\\approx250\\ \\mathrm{kHz}$ ($10{,}7\\ \\mathrm{MHz}\\pm128\\ \\mathrm{kHz}$). A szokásos 10,7 MHz-es kerámia KF-szűrők kb. 150…300 kHz szélesek.\n\nA KF-szűrőnek a teljes modulált jelet át kell engednie, ezért a sávszélességét az FM-jel sávja szabja meg. Erre való a Carson-szabály: a löketet és a legnagyobb moduláló frekvenciát összeadjuk, és kétszerezzük, mert a sáv a vivő mindkét oldalára kiterjed.\n\nSztereó adásnál a moduláló jel nem a 15 kHz-es hang, hanem az 53 kHz-ig tartó multiplex jel, ezért $f_m=53\\ \\mathrm{kHz}$. Monó adásnál $2(75+15)=180\\ \\mathrm{kHz}$ is elég volna."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | legalább 15 kHz (hangsáv 30 Hz–15 kHz) |\n| b) | 10,7 MHz körül (a KF fix, az LO 116 MHz, a tükör 126,7 MHz) |\n| c) | Carson: $2(75+53)=256\\approx250$ kHz (monóban 180 kHz) |\n\n**Csapda:** a KF nem 105,3 és nem 116 MHz, hanem 10,7 MHz a keverés irányától függetlenül. A KF-sáv nem a hangsáv, hanem egy FM-adás Carson-sávja.",

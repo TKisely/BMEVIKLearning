@@ -1786,7 +1786,7 @@
       "msg": "$0{,}5\\ \\mathrm{kHz}$-nél $\\cos^2(\\pi/8)\\approx0{,}854$. A félérték $\\cos^2(\\pi/4)=0{,}5$-nél, $f=1/(2T)=1\\ \\mathrm{kHz}$."
      }
     ],
-    "explain": "**Képlet:** $f_{1/2}=\\dfrac{1}{2T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $f_{1/2}=1\\ \\mathrm{kHz}$\n\nLéptékhelyes pontok: $H/(h_0T)=1;\\ 0{,}854;\\ 0{,}5;\\ 0{,}146;\\ 0$ a $0;\\ 0{,}5;\\ 1;\\ 1{,}5;\\ 2\\ \\mathrm{kHz}$-nél."
+    "explain": "**Képlet:** $f_{1/2}=\\dfrac{1}{2T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $f_{1/2}=1\\ \\mathrm{kHz}$\n\nLéptékhelyes pontok: $H/(h_0T)=1;\\ 0{,}854;\\ 0{,}5;\\ 0{,}146;\\ 0$ a $0;\\ 0{,}5;\\ 1;\\ 1{,}5;\\ 2\\ \\mathrm{kHz}$-nél.\n\nA félértéknél $\\cos^2\\left(\\frac\\pi2fT\\right)=\\frac12$. Ez akkor teljesül, ha a koszinusz belseje $\\pi/4$, vagyis $\\frac\\pi2fT=\\frac\\pi4$, amiből $f=\\dfrac1{2T}$. A rajznál ez a legfontosabb pont, mert a görbe erre szimmetrikus."
    },
    {
     "id": "savveg",
@@ -1819,7 +1819,7 @@
       "msg": "Ez a vivős (modulált) jel kétoldalas sávja lenne. Alapsávban csak a pozitív oldal számít, a sáv $1/T$-ig tart."
      }
     ],
-    "explain": "**Képlet:** $B=\\dfrac{1}{T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=2\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $B=\\dfrac{1}{T}$\n\n**Behelyettesítés:** $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $B=2\\ \\mathrm{kHz}$\n\nA megadott képlet szerint a spektrum csak $|f|<\\dfrac1T$ esetén nem nulla. A határon a koszinusz belseje éppen $\\pi/2$, ott $\\cos^2\\frac\\pi2=0$, tehát a görbe folytonosan, törés nélkül ér le a nullára."
    },
    {
     "id": "nyquist",
@@ -1848,7 +1848,7 @@
       }
      ]
     },
-    "explain": "**Képlet:** $H(f)+H\\left(f-\\frac1T\\right)=h_0T\\left(\\cos^2\\frac{\\pi fT}{2}+\\sin^2\\frac{\\pi fT}{2}\\right)$\n\n**Behelyettesítés:** $\\cos^2\\left(\\frac\\pi2\\left(f-\\frac1T\\right)T\\right)=\\sin^2\\left(\\frac\\pi2fT\\right)$\n\n**Számolva:** $=h_0T$ állandó, $0<f<1/T$: **elkerülhető**, $h(kT)=0$ ($k\\neq0$)."
+    "explain": "Az ISI akkor kerülhető el, ha a mintavételi időpontokban a többi szimbólum elemi jele éppen nulla. A spektrumban ezt a Nyquist-feltétel fejezi ki: a spektrumot és az $\\frac1T$-vel eltolt másolatait összeadva állandót kell kapni.\n\n**Képlet:** $H(f)+H\\left(f-\\frac1T\\right)=h_0T\\left(\\cos^2\\frac{\\pi fT}{2}+\\sin^2\\frac{\\pi fT}{2}\\right)$\n\n**Behelyettesítés:** $\\cos^2\\left(\\frac\\pi2\\left(f-\\frac1T\\right)T\\right)=\\sin^2\\left(\\frac\\pi2fT\\right)$, mert a koszinusz negyed periódussal eltolva szinusz lesz\n\n**Számolva:** a $\\cos^2$ és a $\\sin^2$ összege mindig 1, ezért az eredmény $h_0T$, ami nem függ a frekvenciától\n\nA feltétel teljesül, tehát az ISI **elkerülhető**, ha a vevő a megfelelő időpontokban vesz mintát. A rajzon ez úgy látszik, hogy a görbe szimmetrikus a félértékpontjára: amennyi az egyik oldalon hiányzik, annyi a másikon megvan."
    },
    {
     "id": "Rb",
@@ -1890,7 +1890,7 @@
       "msg": "Ez a jelzési sebesség ($R_s=1/T$, kBd-ban). 16 szintnél szimbólumonként 4 bit megy."
      }
     ],
-    "explain": "**Képlet:** $R_b=\\dfrac{\\log_2M}{T}$\n\n**Behelyettesítés:** $M\\mapsto16$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $R_b=8000\\ \\mathrm{bit/s}=8\\ \\mathrm{kbit/s}$ ($R_s=2\\ \\mathrm{kBd}$)"
+    "explain": "**Képlet:** $R_b=\\dfrac{\\log_2M}{T}$\n\n**Behelyettesítés:** $M\\mapsto16$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $R_b=8000\\ \\mathrm{bit/s}=8\\ \\mathrm{kbit/s}$ ($R_s=2\\ \\mathrm{kBd}$)\n\nEgy szimbólum $T=0{,}5\\ \\mathrm{ms}$ ideig tart, tehát másodpercenként 2000 szimbólum megy át. A 16 szint 4 bitet jelent, mert $2^4=16$. A bitsebesség ezért $2000\\cdot4=8000$ bit/s. A szintek számának növelése a sávszélességen nem változtat, csak a zajjal és az áthallással szemben lesz érzékenyebb a rendszer."
    },
    {
     "id": "szuro",
@@ -1919,7 +1919,7 @@
       }
      ]
     },
-    "explain": "$B=1/T=2\\ \\mathrm{kHz}$ = a szűrő határfrekvenciája: a szűrő után a spektrum változatlan, a Nyquist-feltétel továbbra is teljesül. Ha van ISI, azt a mintavétel csúszása okozza."
+    "explain": "Az elemi jel spektruma 2 kHz-nél ér véget. Az ideális aluláteresztő szűrő éppen 2 kHz-ig enged át mindent változatlanul. Ami e fölött van, azt levágja, de ott a jelnek nincs is összetevője.\n\nA szűrő ezért nem változtat a jelen. Ha előtte teljesült a Nyquist-feltétel, utána is teljesül, így a szűrő nem okoz ISI-t. A c) kérdésben az áthallás oka tehát csak a mintavétel elcsúszása lehet. Ha a szűrő határfrekvenciája kisebb volna 2 kHz-nél, levágna a spektrumból, és az már önmagában ISI-t okozna."
    },
    {
     "id": "tau",
@@ -1943,7 +1943,7 @@
       "msg": "Fordítva osztottál: $\\tau/T=0{,}25/0{,}5$."
      }
     ],
-    "explain": "**Képlet:** $\\tau/T$\n\n**Behelyettesítés:** $\\tau\\mapsto0{,}25\\ \\mathrm{ms}$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $\\tau=T/2$: pontosan a két mintavételi pillanat közé mintavételezünk."
+    "explain": "**Képlet:** $\\tau/T$\n\n**Behelyettesítés:** $\\tau\\mapsto0{,}25\\ \\mathrm{ms}$, $T\\mapsto0{,}5\\ \\mathrm{ms}$\n\n**Számolva:** $\\tau=T/2$: pontosan a két mintavételi pillanat közé mintavételezünk.\n\nA csúszást azért érdemes a jelzési időhöz viszonyítani, mert az számít, mennyire csúszunk el a szomszédos szimbólum felé. A fél jelzési idő a lehető legrosszabb eset: a mintavétel egyforma messze van a saját és a következő szimbólum helyes időpontjától."
    },
    {
     "id": "hT2",
@@ -2010,7 +2010,7 @@
       "msg": "Ez a bináris eset ($|d|=1$). 16 szintnél a szomszéd akár $\\pm15$."
      }
     ],
-    "explain": "**Képlet:** $I_{\\max}=h_{1/2}\\,(M-1)$\n\n**Behelyettesítés:** $h_{1/2}\\mapsto0{,}5$, $M\\mapsto16$\n\n**Számolva:** $I_{\\max}=7{,}5\\,h_0$\n\nItt $h_{1/2}=h(-T/2)/h_0=0{,}5$ az elcsúszott minta. A fél szintköz csak $\\frac{h_0}{2}\\cdot1=0{,}5\\,h_0$."
+    "explain": "**Képlet:** $I_{\\max}=h_{1/2}\\,(M-1)$\n\n**Behelyettesítés:** $h_{1/2}\\mapsto0{,}5$, $M\\mapsto16$\n\n**Számolva:** $I_{\\max}=7{,}5\\,h_0$\n\nItt $h_{1/2}=h(-T/2)/h_0=0{,}5$ az elcsúszott minta. A fél szintköz csak $\\frac{h_0}{2}\\cdot1=0{,}5\\,h_0$.\n\nA minta a saját szimbólum felét és a következő szimbólum felét tartalmazza. Az áthallás a szomszéd része, ez akkor a legnagyobb, ha a szomszéd a legnagyobb szintű: 16 szintnél ez a $\\pm15$. Ennek a fele $7{,}5$."
    },
    {
     "id": "dontes",
@@ -2039,7 +2039,7 @@
       }
      ]
     },
-    "explain": "**Van, és befolyásolja a döntést.** $y_k=\\frac{h_0}{2}(d_k+d_{k+1})$: az áthallás ($\\le7{,}5h_0$) sokszorosa a fél szintköznek ($0{,}5h_0$), a szem teljesen zárt. Már bináris jelnél is $y_k=0$ lehet."
+    "explain": "A döntés akkor hibátlan, ha az áthallás kisebb, mint a saját szint távolsága a legközelebbi küszöbtől.\n\n- **Hasznos rész:** a csúszás miatt a szintek is feleződnek. A szomszédos szintek távolsága $h_0$, ezért a küszöb $0{,}5h_0$ távolságra van.\n- **Áthallás:** a következő szimbólumtól legfeljebb $7{,}5h_0$ jön, az előző lépés szerint.\n\nAz áthallás tizenötszöröse annak, amit a döntés elvisel. A szemábra teljesen zárt, ezért **van a döntést befolyásoló ISI**.\n\nEz a csúszás már bináris jelnél is hibát okozna. Ha két egymást követő szimbólum ellentétes, a minta $\\frac{h_0}2(1-1)=0$, és ebből nem lehet dönteni."
    },
    {
     "id": "kozelit",
@@ -2068,7 +2068,7 @@
       }
      ]
     },
-    "explain": "$h_0T\\cos^2\\frac{\\pi fT}{2}=\\frac{h_0T}{2}(1+\\cos\\pi fT)$, $|f|<\\frac1T$: ez **pontosan** a 100 %-os lekerekítésű ($\\alpha=1$) emelt koszinusz, $B=1/T=2\\ \\mathrm{kHz}$."
+    "explain": "Használjuk a $\\cos^2x=\\dfrac{1+\\cos2x}{2}$ azonosságot:\n\n$$h_0T\\cos^2\\left(\\frac{\\pi fT}{2}\\right)=\\frac{h_0T}{2}\\bigl(1+\\cos\\pi fT\\bigr)$$\n\nA jobb oldal éppen az emelt koszinusz képlete, ha a lekerekítési tényező $\\alpha=1$. A név is innen jön: egy koszinuszt megemelünk 1-gyel, hogy ne legyen negatív.\n\nA két függvény tehát nem csak hasonlít, hanem **pontosan ugyanaz**. A sávszélesség is egyezik: $\\alpha=1$ mellett $(1+\\alpha)\\dfrac{1}{2T}=\\dfrac1T=2\\ \\mathrm{kHz}$."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $\\cos^2$-harang $\\pm2$ kHz között, félérték ($h_0T/2$) $\\pm1$ kHz-nél; $H(f)+H(f-1/T)=h_0T$ → **elkerülhető** az ISI |\n| b) | $R_b=\\log_2 16/T=4/0{,}5\\ \\mathrm{ms}=$ **8 kbit/s** |\n| c) | a 2 kHz-es szűrő **nem** vág ($B=1/T$); a $0{,}25\\ \\mathrm{ms}=T/2$ csúszás miatt $y_k=\\frac{h_0}{2}(d_k+d_{k+1})$: **van döntést befolyásoló ISI** ($7{,}5h_0\\gg0{,}5h_0$) |\n| d) | **pontosan** $\\alpha=1$-es emelt koszinusz |\n\n**Csapdák:** a 2 kHz-es szűrő nem vágja le a spektrumot; $R_b\\neq2/T\\cdot4$; ISI ≠ döntési hiba (itt mindkettő van); a $\\cos^2$ nem „hasonlít”, hanem azonos az $\\alpha=1$-es emelt koszinusszal.",
@@ -2129,7 +2129,7 @@
       }
      ]
     },
-    "explain": "Vivős jelnél a modulált spektrum a vivő két oldalán $(1+\\alpha)R_s/2$-ig tart, így a teljes elfoglalt sáv $B=(1+\\alpha)R_s$."
+    "explain": "Alapsávban a lekerekített spektrum 0-tól $(1+\\alpha)\\dfrac{R_s}{2}$-ig tart. A QAM vivőre ülteti a jelet, és ekkor a spektrum a vivő mindkét oldalán megjelenik. A teljes sáv ezért kétszer ekkora: $B=(1+\\alpha)R_s$.\n\nA 2-es osztó csak alapsávi jelnél (PAM) marad meg. A feladatban megadott csatorna a vivős jel teljes sávja, ezért itt az osztó nélküli képlet kell. A bitsebesség nem szerepel benne, mert a sávot az szabja meg, milyen gyorsan követik egymást a szimbólumok, nem az, hány bitet visz egy szimbólum."
    },
    {
     "id": "Rs",
@@ -2162,7 +2162,7 @@
       "msg": "Kimaradt a lekerekítés: $R_s=B/(1+\\alpha)$, $\\alpha=0{,}4$."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$\n\n**Behelyettesítés:** $B\\mapsto140\\cdot10^3\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}4$\n\n**Számolva:** $R_s=100\\ \\mathrm{kBd}$."
+    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$\n\n**Behelyettesítés:** $B\\mapsto140\\cdot10^3\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}4$\n\n**Számolva:** $R_s=100\\ \\mathrm{kBd}$.\n\nA 40 %-os lekerekítés miatt a sáv 1,4-szer akkora, mint a szimbólumsebesség. A 140 kHz-es csatornába ezért másodpercenként legfeljebb 100 ezer szimbólum fér. Kisebb lekerekítéssel több is beleférne, legfeljebb 140 ezer."
    },
    {
     "id": "brutto",
@@ -2195,7 +2195,7 @@
       "msg": "Ez a 200 kBd-ból jön, ami az alapsávi képlet hibája. $R_s=100\\ \\mathrm{kBd}$."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $M\\mapsto32$. **Számolva:** $R_{b,\\mathrm{br}}=500\\ \\mathrm{kbit/s}$."
+    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $M\\mapsto32$. **Számolva:** $R_{b,\\mathrm{br}}=500\\ \\mathrm{kbit/s}$.\n\nA 32QAM-nek 32 különböző szimbóluma van, és $2^5=32$, ezért egy szimbólum 5 bitet hordoz. Ezért ötszöröse a bitsebesség a szimbólumsebességnek."
    },
    {
     "id": "netto",
@@ -2237,7 +2237,7 @@
       "msg": "A kódarány jó, de 200 kBd-ból indultál (alapsávi képlet). $R_s=100\\ \\mathrm{kBd}$."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_s\\log_2M\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $M\\mapsto32$, $k\\mapsto188$, $n\\mapsto206$\n\n**Számolva:** $R_{b,\\mathrm{n}}=500\\cdot0{,}9126\\approx456{,}3\\ \\mathrm{kbit/s}$\n\nA „hibajelzésre” használt kód is foglal helyet."
+    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_s\\log_2M\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_s\\mapsto100\\ \\mathrm{kBd}$, $M\\mapsto32$, $k\\mapsto188$, $n\\mapsto206$\n\n**Számolva:** $R_{b,\\mathrm{n}}=500\\cdot0{,}9126\\approx456{,}3\\ \\mathrm{kbit/s}$\n\nA 206 átvitt bájtból csak 188 a felhasználóé, a maradék 18 a hibajelzéshez kell. Attól, hogy a kódot csak hibajelzésre használják és nem javításra, az ellenőrző bájtokat még ugyanúgy át kell vinni. Ezért a bruttó sebességet mindenképp szorozni kell $k/n$-nel."
    },
    {
     "id": "konst",
@@ -2266,7 +2266,7 @@
       }
      ]
     },
-    "explain": "A kereszt alakú 32QAM pontjai $I,Q\\in\\{\\pm1,\\pm3,\\pm5\\}$, a négy $(\\pm5,\\pm5)$ sarok nélkül. Azonos $d_{\\min}$ mellett ennek a legkisebb az átlag- és a csúcsteljesítménye."
+    "explain": "Két szempontot kell összehangolni:\n\n- **Jó hibatűrés:** a szomszédos pontok legyenek minél messzebb egymástól. A rácsos elrendezésben ez a távolság 2 egység.\n- **Energiatakarékosság:** a pontok legyenek minél közelebb az origóhoz, mert egy pont teljesítménye $I^2+Q^2$.\n\nA 32 nem négyzetszám, ezért négyzetes rács nem rakható ki belőle. A $6\\times6$-os rácsnak 36 pontja van, ebből négyet el kell hagyni. A négy sarokpont van a legmesszebb az origótól, ezért éppen azokat érdemes. Így kapjuk a kereszt alakot. Egy $8\\times4$-es téglalapban ugyanekkora ponttávolságnál messzebb kerülnének a szélső pontok, és nagyobb teljesítmény kellene."
    },
    {
     "id": "kuszob",
@@ -2295,7 +2295,7 @@
       }
      ]
     },
-    "explain": "Félúton a szomszédos pontok között: $0,\\pm2,\\pm4$ mindkét tengelyen. Az üres $(\\pm5,\\pm5)$ sarokba eső vett pontot az átló osztja a két szomszéd, pl. $(5,3)$ és $(3,5)$ között."
+    "explain": "A döntési küszöb mindig félúton van két szomszédos pont között, mert a vevő a legközelebbi pontra dönt. A pontok koordinátái $\\pm1$, $\\pm3$ és $\\pm5$, ezért a küszöbök mindkét tengelyen a $0$, $\\pm2$ és $\\pm4$ értéknél vannak.\n\nA sarkoknál nincs pont. Ha a vett jel az üres $(5,\\,5)$ hely közelébe esik, két jelölt van: az $(5,\\,3)$ és a $(3,\\,5)$. Ezek az átlóra szimmetrikusak, ezért a határ köztük maga az átló."
    },
    {
     "id": "P",
@@ -2329,7 +2329,7 @@
       "msg": "Ez a teljes $6\\times6$-os rács (36 pont) átlaga. A 4 sarkot el kell hagyni: $(840-200)/32$."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{S}{M}$\n\n**Behelyettesítés:** $S\\mapsto640$, $M\\mapsto32$\n\n**Számolva:** $P=640/32=20$\n\nItt $S=\\sum(I_i^2+Q_i^2)$: a $6\\times6$-os rácsé $36\\cdot2\\cdot\\frac{35}{3}=840$, ebből a négy sarok $4\\cdot50=200$, marad 640. A $8\\times4$-es rácsé 26: a kereszt $10\\lg(26/20)=1{,}14\\ \\mathrm{dB}$-lel takarékosabb."
+    "explain": "**Képlet:** $P=\\dfrac{S}{M}$\n\n**Behelyettesítés:** $S\\mapsto640$, $M\\mapsto32$\n\n**Számolva:** $P=640/32=20$\n\nItt $S=\\sum(I_i^2+Q_i^2)$: a $6\\times6$-os rácsé $36\\cdot2\\cdot\\frac{35}{3}=840$, ebből a négy sarok $4\\cdot50=200$, marad 640. A $8\\times4$-es rácsé 26: a kereszt $10\\lg(26/20)=1{,}14\\ \\mathrm{dB}$-lel takarékosabb.\n\nAz átlagteljesítmény a pontok origótól mért távolságnégyzeteinek átlaga, mert minden szimbólum egyformán gyakori. A $6\\times6$-os rács négyzetösszegéből levonjuk a négy elhagyott sarokpontét, mindegyik $5^2+5^2=50$, ezek adják a 200-at."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_s=140\\ \\mathrm{kHz}/1{,}4=100$ kBd |\n| b) | $R_{b,\\mathrm{br}}=500$ kbit/s, $R_{b,\\mathrm{n}}=500\\cdot\\frac{188}{206}\\approx456{,}3$ kbit/s |\n| c) | kereszt ($6\\times6$ sarkok nélkül), küszöbök $0,\\pm2,\\pm4$, sarokban átló; $P=20$ (a $8\\times4$-esé 26) |\n\n**Csapdák:** vivős jelnél $B=(1+\\alpha)R_s$, nem $(1+\\alpha)R_s/2$ (az 200 kBd-ot adna); a nettó a **kisebb** ($k/n<1$); a $6\\times6$-os teljes rács 36 pont.",
@@ -2386,7 +2386,7 @@
       }
      ]
     },
-    "explain": "Nettóból a bruttóhoz $n/k$-val **szorzunk** (a kódolt jel gyorsabb). Fordítva, sávból a nettóhoz $k/n$-nel."
+    "explain": "A nettó sebesség a felhasználó hasznos adata, a bruttó az, amit a csatornán ténylegesen át kell vinni. A kód 180 hasznos bithez 36 ellenőrző bitet tesz, így 216 bit megy át. A bruttó tehát nagyobb a nettónál, ezért $\\dfrac nk=\\dfrac{216}{180}=1{,}2$-del **szorzunk**.\n\nA $\\dfrac kn$ a másik irányhoz kell, amikor a csatorna sebességéből számoljuk ki, mennyi jut a felhasználónak. Gyors ellenőrzés: a bruttónak mindig nagyobbnak kell lennie a nettónál."
    },
    {
     "id": "brutto",
@@ -2419,7 +2419,7 @@
       "msg": "Ez a nettó. A kód miatt a csatornán $1{,}2$-szer több bit megy."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_{b,\\mathrm{n}}\\cdot\\dfrac{n}{k}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto40\\ \\mathrm{Mbit/s}$, $n\\mapsto216$, $k\\mapsto180$\n\n**Számolva:** $R_{b,\\mathrm{br}}=48\\ \\mathrm{Mbit/s}$"
+    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_{b,\\mathrm{n}}\\cdot\\dfrac{n}{k}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto40\\ \\mathrm{Mbit/s}$, $n\\mapsto216$, $k\\mapsto180$\n\n**Számolva:** $R_{b,\\mathrm{br}}=48\\ \\mathrm{Mbit/s}$\n\nAz ellenőrző bitek 20 %-kal növelik az átviendő adatot. A 40 Mbit/s hasznos adathoz ezért 8 Mbit/s hibavédelem adódik."
    },
    {
     "id": "Rs",
@@ -2452,7 +2452,7 @@
       "msg": "$M=8$-cal osztottál. Egy szimbólum $\\log_28=3$ bitet visz."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{R_{b,\\mathrm{br}}}{\\log_2M}$. **Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto48\\ \\mathrm{Mbit/s}$, $M\\mapsto8$. **Számolva:** $R_s=16\\ \\mathrm{MBd}$."
+    "explain": "**Képlet:** $R_s=\\dfrac{R_{b,\\mathrm{br}}}{\\log_2M}$. **Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto48\\ \\mathrm{Mbit/s}$, $M\\mapsto8$. **Számolva:** $R_s=16\\ \\mathrm{MBd}$.\n\nA 8-QAM-nek 8 különböző szimbóluma van, $2^3=8$, ezért egy szimbólum 3 bitet hordoz. A bruttó bitsebességgel kell számolni, mert az ellenőrző biteket is szimbólumok viszik át. A másodpercenkénti 48 millió bithez így 16 millió szimbólum kell."
    },
    {
     "id": "B",
@@ -2494,7 +2494,7 @@
       "msg": "Kimaradt a lekerekítés: $B=(1+\\alpha)R_s$, $\\alpha=0{,}25$."
      }
     ],
-    "explain": "**Képlet:** $B=(1+\\alpha)R_s$. **Behelyettesítés:** $\\alpha\\mapsto0{,}25$, $R_s\\mapsto16\\ \\mathrm{MBd}$. **Számolva:** $B=20\\ \\mathrm{MHz}$ (a vivő körül $\\pm10\\ \\mathrm{MHz}$)."
+    "explain": "**Képlet:** $B=(1+\\alpha)R_s$. **Behelyettesítés:** $\\alpha\\mapsto0{,}25$, $R_s\\mapsto16\\ \\mathrm{MBd}$. **Számolva:** $B=20\\ \\mathrm{MHz}$ (a vivő körül $\\pm10\\ \\mathrm{MHz}$).\n\nA vivős jel sávja lekerekítés nélkül $R_s=16\\ \\mathrm{MHz}$ volna. A 25 %-os lekerekítés ezt 4 MHz-cel szélesíti. A lekerekítés azért kell, hogy a jel megvalósítható szűrővel, szimbólumközi áthallás nélkül legyen átvihető."
    },
    {
     "id": "konst",
@@ -2523,7 +2523,7 @@
       }
      ]
     },
-    "explain": "A $4\\times2$-es téglalapnál az $I$ egy 4 szintű, a $Q$ egy 2 szintű PAM-ként dönthető, $d_{\\min}=2$. Gray-kódolással a szomszédos pontok egy bitben térnek el."
+    "explain": "A 8 pontot úgy kell elhelyezni, hogy a vevő egyszerűen dönthessen. A $4\\times2$-es téglalapnál a két irány külön kezelhető:\n\n- $I$ irányban 4 szint van ($\\pm1$, $\\pm3$), ez 2 bitet hordoz.\n- $Q$ irányban 2 szint van ($\\pm1$), ez 1 bitet hordoz.\n\nÖsszesen 3 bit, ahogy a 8-QAM-nél kell. A szomszédos pontok távolsága mindenhol 2 egység.\n\nA pontokhoz Gray-kódolással érdemes biteket rendelni, vagyis úgy, hogy a szomszédos pontok csak egy bitben különbözzenek. Így a leggyakoribb hiba, a szomszéd pontra döntés, csak egyetlen bithibát okoz."
    },
    {
     "id": "kuszob",
@@ -2552,7 +2552,7 @@
       }
      ]
     },
-    "explain": "$I$ irányban a $-3,-1,1,3$ pontok közt félúton: $I=-2,0,2$; $Q$ irányban a $\\pm1$ közt: $Q=0$."
+    "explain": "A küszöb két szomszédos szint között félúton van, mert a vevő a legközelebbi pontra dönt.\n\n- $I$ irányban a szintek $-3$, $-1$, $1$ és $3$. A felezőpontok: $-2$, $0$ és $2$.\n- $Q$ irányban a szintek $-1$ és $1$. A felezőpont: $0$.\n\nA rajzon ez három függőleges és egy vízszintes egyenes, amelyek a síkot 8 döntési tartományra osztják. Mindegyikben pontosan egy pont van."
    },
    {
     "id": "P",
@@ -2657,7 +2657,7 @@
       "msg": "Szoroztál $(1+\\alpha)$-val. $B=(1+\\alpha)R_s$, tehát $R_s=B/(1+\\alpha)$."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$. **Behelyettesítés:** $B\\mapsto300\\cdot10^6\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}2$. **Számolva:** $R_s=250\\ \\mathrm{MBd}$."
+    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$. **Behelyettesítés:** $B\\mapsto300\\cdot10^6\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}2$. **Számolva:** $R_s=250\\ \\mathrm{MBd}$.\n\nAz emelt koszinuszos jel a vivő körül $(1+\\alpha)R_s$ széles sávot foglal el. A sávszélesség adott, ezért ebből fejezzük ki a szimbólumsebességet. A 20 %-os lekerekítés miatt a 300 MHz-es sávból csak 250 millió szimbólumra futja másodpercenként, a többi a szűrő lekerekített éleire kell."
    },
    {
     "id": "brutto",
@@ -2690,7 +2690,7 @@
       "msg": "Egy bitet számoltál szimbólumonként. A 4-QAM 2 bitet visz."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto250\\ \\mathrm{MBd}$, $M\\mapsto4$. **Számolva:** $R_{b,\\mathrm{br}}=500\\ \\mathrm{Mbit/s}$."
+    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto250\\ \\mathrm{MBd}$, $M\\mapsto4$. **Számolva:** $R_{b,\\mathrm{br}}=500\\ \\mathrm{Mbit/s}$.\n\nA 4-QAM-nek 4 különböző szimbóluma van, ezért egy szimbólum $\\log_24=2$ bitet hordoz. A bitsebesség így a szimbólumsebesség kétszerese. Ez még bruttó érték: a hasznos adat mellett a hibajelző kód bájtjait is tartalmazza."
    },
    {
     "id": "netto",
@@ -2732,7 +2732,7 @@
       "msg": "A kódarány jó, de az alapsávi képletből kapott 500 MBd-dal indultál. $R_s=250\\ \\mathrm{MBd}$."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_s\\log_2M\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_s\\mapsto250\\ \\mathrm{MBd}$, $M\\mapsto4$, $k\\mapsto188$, $n\\mapsto206$\n\n**Számolva:** $R_{b,\\mathrm{n}}=500\\cdot0{,}9126\\approx456{,}3\\ \\mathrm{Mbit/s}$\n\nUgyanaz a szám, mint a 32QAM-es feladatban (ott kbit/s-ban): ott $\\frac{140}{1{,}4}\\cdot5$, itt $\\frac{300}{1{,}2}\\cdot2$ adja az 500-at."
+    "explain": "**Képlet:** $R_{b,\\mathrm{n}}=R_s\\log_2M\\cdot\\dfrac{k}{n}$\n\n**Behelyettesítés:** $R_s\\mapsto250\\ \\mathrm{MBd}$, $M\\mapsto4$, $k\\mapsto188$, $n\\mapsto206$\n\n**Számolva:** $R_{b,\\mathrm{n}}=500\\cdot0{,}9126\\approx456{,}3\\ \\mathrm{Mbit/s}$\n\nA kód 188 hasznos bájthoz 18 ellenőrző bájtot tesz, így 206 bájtot kell átvinni. A felhasználó ezért a bruttó sebességnek csak a $188/206$ részét kapja, ez kb. 91 %. A nettó sebességnek mindig kisebbnek kell lennie a bruttónál, ez gyors ellenőrzés arra, hogy jó irányba szoroztál."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_s=300\\ \\mathrm{MHz}/1{,}2=250$ MBd |\n| b) | $R_{b,\\mathrm{br}}=500$ Mbit/s, $R_{b,\\mathrm{n}}=500\\cdot\\frac{188}{206}\\approx456{,}3$ Mbit/s |\n\n**Csapdák:** az elfoglalt sáv a vivős jel teljes sávja ($R_s=B/(1+\\alpha)$, nem $2B/(1+\\alpha)$); $188/206\\approx0{,}9126$, nem $0{,}9$ (az 450 Mbit/s-ot adna).",
@@ -2792,7 +2792,7 @@
       "msg": "Ez a forrás (nettó) sebessége. A FEC miatt a csatornán $4/3$-szor több bit megy."
      }
     ],
-    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=\\dfrac{R_{b,\\mathrm{n}}}{r}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto72\\ \\mathrm{Mbit/s}$, $r\\mapsto3/4$\n\n**Számolva:** $R_{b,\\mathrm{br}}=96\\ \\mathrm{Mbit/s}$\n\nAz $r=3/4=0{,}75$ a FEC kódarány."
+    "explain": "**Képlet:** $R_{b,\\mathrm{br}}=\\dfrac{R_{b,\\mathrm{n}}}{r}$\n\n**Behelyettesítés:** $R_{b,\\mathrm{n}}\\mapsto72\\ \\mathrm{Mbit/s}$, $r\\mapsto3/4$\n\n**Számolva:** $R_{b,\\mathrm{br}}=96\\ \\mathrm{Mbit/s}$\n\nA hibavédelem minden 3 hasznos bithez hozzátesz egy ellenőrző bitet, így 4 bitet kell átvinni. A csatornán ezért több bit megy át, mint amennyi a forrásból érkezik. A 72 Mbit/s a teljes forgalom háromnegyede, a teljes tehát $72\\cdot\\dfrac43=96$. A 96-ból 24 Mbit/s a hibavédelem."
    },
    {
     "id": "Rs",
@@ -2833,7 +2833,7 @@
       "msg": "$M=64$-gyel osztottál. Egy szimbólum $\\log_264=6$ bitet visz."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{R_{b,\\mathrm{br}}}{\\log_2M}$. **Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto96\\ \\mathrm{Mbit/s}$, $M\\mapsto64$. **Számolva:** $R_s=16\\ \\mathrm{MBd}$ ($T=1/R_s=62{,}5\\ \\mathrm{ns}$)."
+    "explain": "**Képlet:** $R_s=\\dfrac{R_{b,\\mathrm{br}}}{\\log_2M}$. **Behelyettesítés:** $R_{b,\\mathrm{br}}\\mapsto96\\ \\mathrm{Mbit/s}$, $M\\mapsto64$. **Számolva:** $R_s=16\\ \\mathrm{MBd}$ ($T=1/R_s=62{,}5\\ \\mathrm{ns}$).\n\nA 64QAM-nek 64 különböző szimbóluma van, ezért egy szimbólum $\\log_2 64=6$ bitet visz át. A 96 Mbit/s-hoz így másodpercenként $96/6=16$ millió szimbólumot kell küldeni. A bruttó bitsebességgel kell számolni, mert a hibavédő biteket is szimbólumok viszik át."
    },
    {
     "id": "alfa",
@@ -2875,7 +2875,7 @@
       "msg": "Ez $B/R_s=1+\\alpha$. A lekerekítés ennél 1-gyel kisebb."
      }
     ],
-    "explain": "**Képlet:** $\\alpha_{\\max}=\\dfrac{B}{R_s}-1$\n\n**Behelyettesítés:** $B\\mapsto30\\ \\mathrm{MHz}$, $R_s\\mapsto16\\ \\mathrm{MBd}$\n\n**Számolva:** $\\alpha_{\\max}=1{,}875-1=0{,}875$\n\nA feltétel $(1+\\alpha)R_s\\le B$. Pl. $\\alpha=0{,}35$-tel a sáv $16\\cdot1{,}35=21{,}6\\ \\mathrm{MHz}$, ez belefér."
+    "explain": "**Képlet:** $\\alpha_{\\max}=\\dfrac{B}{R_s}-1$\n\n**Behelyettesítés:** $B\\mapsto30\\ \\mathrm{MHz}$, $R_s\\mapsto16\\ \\mathrm{MBd}$\n\n**Számolva:** $\\alpha_{\\max}=1{,}875-1=0{,}875$\n\nAz emelt koszinuszos jel sávja a vivő körül $(1+\\alpha)R_s$ széles. Ennek bele kell férnie a rendelkezésre álló 30 MHz-be: $(1+\\alpha)\\cdot16\\le30$. Ebből $1+\\alpha\\le1{,}875$, tehát $\\alpha\\le0{,}875$.\n\nA lekerekítés nélküli jel ($\\alpha=0$) 16 MHz-et foglalna el. A maradék 14 MHz az a tartalék, amelyet a lekerekítésre fordíthatunk: $14/16=0{,}875$."
    },
    {
     "id": "mitlehet",
@@ -2904,7 +2904,7 @@
       }
      ]
     },
-    "explain": "Az $\\alpha_{\\max}$ felső korlát, kisebb lekerekítéssel a jel keskenyebb, és szintén belefér. Az $\\alpha=0$ nem valósítható meg, így $0<\\alpha\\le0{,}875$, például $\\alpha=0{,}35$."
+    "explain": "Az előző lépésben kapott 0,875 felső korlát. Kisebb $\\alpha$ mellett a jel keskenyebb, tehát szintén belefér a 30 MHz-be.\n\nAz $\\alpha=0$ ideális, függőlegesen levágott spektrumot jelentene. Ilyen szűrő nem készíthető, és az elemi jele olyan lassan csengene le, hogy a legkisebb időzítési hiba is nagy áthallást okozna. Ezért $0<\\alpha\\le0{,}875$.\n\nPéldául $\\alpha=0{,}35$ esetén a sáv $16\\cdot1{,}35=21{,}6\\ \\mathrm{MHz}$. Nagyobb $\\alpha$ több sávot kér, cserébe könnyebb megvalósítani, és kevésbé érzékeny az időzítésre."
    },
    {
     "id": "felertek",
@@ -2937,7 +2937,7 @@
       "msg": "Ez $R_s$. A félérték a vivőtől $R_s/2$-re van mindkét oldalon."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f_{1/2}=R_s/2$. **Behelyettesítés:** $R_s\\mapsto16\\ \\mathrm{MBd}$. **Számolva:** $\\pm8\\ \\mathrm{MHz}$ a vivő körül. A rajzon: félérték $\\pm8$ MHz, sávszél $\\pm(1+\\alpha)\\cdot8$ MHz."
+    "explain": "**Képlet:** $\\Delta f_{1/2}=R_s/2$. **Behelyettesítés:** $R_s\\mapsto16\\ \\mathrm{MBd}$. **Számolva:** $\\pm8\\ \\mathrm{MHz}$ a vivő körül. A rajzon: félérték $\\pm8$ MHz, sávszél $\\pm(1+\\alpha)\\cdot8$ MHz.\n\nA lekerekített él mindig a félértékpontjára szimmetrikus, és ez a pont $\\alpha$-tól függetlenül $R_s/2$-nél van. Ez a szimmetria biztosítja, hogy ne legyen szimbólumközi áthallás (Nyquist-feltétel). A rajzot ezért ezzel a ponttal érdemes kezdeni, és csak utána kell berajzolni, meddig nyúlik ki az él."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_{b,\\mathrm{br}}=72/(3/4)=96$ Mbit/s, $R_s=96/6=16$ MBd |\n| b) | $16(1+\\alpha)\\le30\\Rightarrow\\alpha\\le0{,}875$; félérték $\\pm8$ MHz a vivő körül; pl. $\\alpha=0{,}35$ (21,6 MHz) |\n\n**Csapdák:** a FEC-arány a nettót **osztja** ($72/0{,}75=96$, nem $72\\cdot0{,}75=54$). FEC nélkül $\\alpha\\le1{,}5$ jönne ki, ami értelmetlen ($\\alpha\\le1$). Az $\\alpha=0$ nem valósítható meg.",

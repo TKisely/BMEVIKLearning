@@ -896,7 +896,7 @@
       }
      ]
     },
-    "explain": "A fekete-fehér kép csak $Y$-t jeleníti meg (itt a színkülönbségi jelek kiestek). A hang és $Y$ rendben van, a „csettenő hang” csak történet."
+    "explain": "A színes adás három jelet visz át: az $Y$ világosságjelet és két színkülönbségi jelet. A világosságjel azt mondja meg, milyen világos egy képpont, a színkülönbségi jelek pedig azt, milyen színű.\n\nEzt azért osztották így fel, hogy a régi fekete-fehér készülékek is vehessék a színes adást: ők csak az $Y$-t használják. A mi televíziónk most ugyanígy viselkedik, a színkülönbségi jelek kiestek, az $Y$ megmaradt. Ezért az a kérdés, melyik szín mekkora $Y$ értéket ad.\n\nA hang rendben van, a csettenő hang a feladat megoldásához nem kell."
    },
    {
     "id": "Y_piros",
@@ -920,7 +920,7 @@
       "msg": "A teljes fényerejű piros nem fehér: $Y=0{,}3\\cdot1=0{,}3$."
      }
     ],
-    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto0$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{piros}=0{,}3$"
+    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto0$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{piros}=0{,}3$\n\nA tiszta pirosnál csak az $R$ nem nulla, ezért az eredmény maga a piros súlya. A súlyok azt fejezik ki, mennyire érzi világosnak a szem az egyes alapszíneket. A zöldre a legérzékenyebb, a kékre a legkevésbé, a piros a kettő között van."
    },
    {
     "id": "a",
@@ -945,7 +945,7 @@
       }
      ]
     },
-    "explain": "$Y_\\text{piros}=0{,}3>Y_\\text{kék}=0{,}11$ ⇒ a **világosabb** mezben játszók a mieink. A kék fekete-fehérben szinte fekete."
+    "explain": "A két mez világosságjelét kell összehasonlítani:\n\n- piros (mieink): $Y=0{,}3$\n- kék (ellenfél): $Y=0{,}11$\n\nA 0 a fekete, az 1 a fehér, ezért a nagyobb érték a világosabb. A **mieink a világosabb** szürkében játszanak, az ellenfél meze szinte fekete.\n\nEz azért van így, mert a szem a kéket sokkal sötétebbnek érzi, mint az ugyanolyan erős pirosat, és a világosságjel ezt követi."
    },
    {
     "id": "b",
@@ -970,7 +970,7 @@
       }
      ]
     },
-    "explain": "$Y_\\text{zöld}=0{,}59>Y_\\text{piros}=0{,}3>Y_\\text{kék}=0{,}11$ ⇒ a játékvezető a **legvilágosabb**."
+    "explain": "A tiszta zöld világosságjele a zöld súlya, $Y=0{,}59$. Sorba rakva a három szereplőt:\n\n- zöld (játékvezető): $0{,}59$\n- piros (mieink): $0{,}3$\n- kék (ellenfél): $0{,}11$\n\nA játékvezető a **legvilágosabb** a három közül. A szem a zöldre a legérzékenyebb, ezért kapta a zöld a legnagyobb súlyt a képletben."
    },
    {
     "id": "Y_sarga",
@@ -1003,7 +1003,7 @@
       "msg": "Csak a piros járulékát vetted. A sárga = piros + zöld: $Y=0{,}3+0{,}59=0{,}89$."
      }
     ],
-    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto1$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{sárga}=0{,}3+0{,}59=0{,}89$, majdnem fehér."
+    "explain": "**Képlet:** $Y=0{,}3R+0{,}59G+0{,}11B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto1$, $B\\mapsto0$\n\n**Számolva:** $Y_\\text{sárga}=0{,}3+0{,}59=0{,}89$, majdnem fehér.\n\nA képernyőn a sárga a piros és a zöld fény keveréke, ezért $R$ és $G$ is 1. A két súly összeadódik, és ezek éppen a nagyobbak. A fehérhez ($Y=1$) már csak a kék $0{,}11$-e hiányzik, ezért látszik a labda majdnem fehérnek."
    },
    {
     "id": "sorrend",
@@ -1032,7 +1032,7 @@
       }
      ]
     },
-    "explain": "| szín | $(R;G;B)$ | $Y$ | szürke |\n|---|---|---|---|\n| kék (ellenfél) | $(0;0;1)$ | $0{,}11$ | legsötétebb |\n| piros (mieink) | $(1;0;0)$ | $0{,}30$ | sötétszürke |\n| zöld (játékvezető) | $(0;1;0)$ | $0{,}59$ | világosszürke |\n| sárga (labda) | $(1;1;0)$ | $0{,}89$ | majdnem fehér |"
+    "explain": "| szín | $(R,\\ G,\\ B)$ | $Y$ | szürke |\n|---|---|---|---|\n| kék (ellenfél) | $(0,\\ 0,\\ 1)$ | $0{,}11$ | legsötétebb |\n| piros (mieink) | $(1,\\ 0,\\ 0)$ | $0{,}30$ | sötétszürke |\n| zöld (játékvezető) | $(0,\\ 1,\\ 0)$ | $0{,}59$ | világosszürke |\n| sárga (labda) | $(1,\\ 1,\\ 0)$ | $0{,}89$ | majdnem fehér |\n\nA sorrendet egyedül az $Y$ értéke dönti el. A sárga azért a legvilágosabb, mert két alapszín fénye adódik össze benne. A labda ezért a fekete-fehér képen is jól követhető."
    }
   ],
   "summary": "$Y=0{,}3R+0{,}59G+0{,}11B$, fekete-fehérben csak $Y$ látszik.\n\n| kérdés | eredmény |\n|---|---|\n| a) | piros 0,3 > kék 0,11 ⇒ a **világosabb** mezesek a mieink |\n| b) | zöld 0,59 ⇒ a játékvezető a **legvilágosabb** |\n| c) | sárga = piros + zöld: 0,89 ⇒ a labda még világosabb, majdnem fehér |\n\n**Fő csapda:** a kék nem „erős” szín: fekete-fehérben szinte fekete. A szabványos 0,299/0,587/0,114-es együtthatókkal a sorrend ugyanez.",

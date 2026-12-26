@@ -754,7 +754,7 @@
       "msg": "A $h$-t órára váltottad (0,05 óra), a $\\lambda$-t percben hagytad. Azonos időegység kell."
      }
     ],
-    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto7\\ \\mathrm{1/perc}$, $h\\mapsto3\\ \\mathrm{perc}$\n\n**Számolva:** $A=21\\ \\mathrm{Erl}$\n\nÁtlagosan 21 hívás folyik egyszerre a forgalmas órában."
+    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto7\\ \\mathrm{1/perc}$, $h\\mapsto3\\ \\mathrm{perc}$\n\n**Számolva:** $A=21\\ \\mathrm{Erl}$\n\nÁtlagosan 21 hívás folyik egyszerre a forgalmas órában.\n\nA forgalom azt mondja meg, átlagosan hány hívás tart egyszerre, ha minden hívást ki tudunk szolgálni. Percenként 7 új hívás érkezik, és mindegyik 3 percig marad bent, így egy adott pillanatban az elmúlt 3 perc hívásai vannak folyamatban: $7\\cdot3=21$. A két adatot azonos időegységben kell beírni, itt mindkettő percben van."
    },
    {
     "id": "b_kepl",
@@ -783,7 +783,7 @@
       }
      ]
     },
-    "explain": "Exponenciális tartási időnél $\\mu=1/h$, és $P(t>x)=1-F(x)=e^{-x/h}$."
+    "explain": "Exponenciális eloszlásnál a hosszabb hívások egyre ritkábbak, és az arányuk az idővel exponenciálisan csökken.\n\nAz eloszlásfüggvény $F(x)=1-e^{-x/h}$, ez annak a valószínűsége, hogy a hívás **legfeljebb** $x$ ideig tart. Nekünk az ellenkezője kell, az, hogy tovább tart: $P(t>x)=1-F(x)=e^{-x/h}$.\n\nÉrdemes két értékkel ellenőrizni. Ha $x=0$, a valószínűség 1, hiszen minden hívás tart valameddig. Ha $x$ nagyon nagy, a valószínűség nullához tart."
    },
    {
     "id": "b_n",
@@ -828,7 +828,7 @@
       "msg": "Ez $100\\cdot e^{-1}$, a 3 percnél (egy átlagos tartási időnél) hosszabbak száma. A határ 6 perc: $e^{-6/3}=e^{-2}$."
      }
     ],
-    "explain": "**Képlet:** $n_{>6}=100\\cdot e^{-x/h}$\n\n**Behelyettesítés:** $x\\mapsto6\\ \\mathrm{perc}$, $h\\mapsto3\\ \\mathrm{perc}$, $e\\mapsto2{,}718$\n\n**Számolva:** $n_{>6}=100\\cdot e^{-2}=100\\cdot0{,}1353=13{,}5$\n\nSzáz hívásból kb. 13 vagy 14 tart hat percnél tovább."
+    "explain": "**Képlet:** $n_{>6}=100\\cdot e^{-x/h}$\n\n**Behelyettesítés:** $x\\mapsto6\\ \\mathrm{perc}$, $h\\mapsto3\\ \\mathrm{perc}$, $e\\mapsto2{,}718$\n\n**Számolva:** $n_{>6}=100\\cdot e^{-2}=100\\cdot0{,}1353=13{,}5$\n\nSzáz hívásból kb. 13 vagy 14 tart hat percnél tovább.\n\nA hat perc az átlagos tartási idő kétszerese, ezért a kitevő $-6/3=-2$. Annak a valószínűsége, hogy egy hívás ennél tovább tart, $e^{-2}=0{,}135$, vagyis 13,5 %. Száz hívásból ezért várhatóan ennek a százszorosa ilyen."
    },
    {
     "id": "c_N",
@@ -869,7 +869,7 @@
       "msg": "$N=A$ mellett a torlódás óriási volna (kb. 15 %). A 0,1 %-hoz sok tartalék kell: a táblázatból 36."
      }
     ],
-    "explain": "**Képlet:** $P_B(A;N)=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}\\le P_{B,\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $P_{B,\\max}\\mapsto0{,}001$\n\n**Számolva:** $P_B(21;35)=0{,}139\\%>0{,}1\\%$, $P_B(21;36)=0{,}081\\%\\le0{,}1\\%\\Rightarrow N=36$\n\nA diagramon az $A=21$ függőleges és a 0,1 % vízszintes metszéspontja a 35-ös és a 36-os görbe közé esik: a nagyobbat, 36-ot kell választani."
+    "explain": "**Képlet:** $P_B(A;N)=\\dfrac{A^N/N!}{\\sum_{k=0}^{N}A^k/k!}\\le P_{B,\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $P_{B,\\max}\\mapsto0{,}001$\n\n**Számolva:** $P_B(21;35)=0{,}139\\%>0{,}1\\%$, $P_B(21;36)=0{,}081\\%\\le0{,}1\\%\\Rightarrow N=36$\n\nA diagramon az $A=21$ függőleges és a 0,1 % vízszintes metszéspontja a 35-ös és a 36-os görbe közé esik: a nagyobbat, 36-ot kell választani.\n\nAz Erlang-B képlet azt adja meg, mekkora eséllyel talál egy új hívás minden kiszolgálót foglaltnak. Több kiszolgálóval ez az esély csökken. Azt a legkisebb $N$-et keressük, amelynél már a megengedett 0,1 % alatt van.\n\nA 35 még nem elég, mert 0,139 % nagyobb a megengedettnél. A 36 az első, amelyik teljesíti a feltételt. A 37 is jó volna, de fölöslegesen drágább."
    },
    {
     "id": "d_rho",
@@ -910,7 +910,7 @@
       "msg": "35 kiszolgálóval számoltál ($21/35$). A c) eredménye $N=36$."
      }
     ],
-    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-P_B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $P_B\\mapsto0{,}00081$, $N\\mapsto36$\n\n**Számolva:** $\\rho=\\dfrac{20{,}98}{36}=0{,}583\\approx58\\%$\n\nA kiszolgálók átlagosan az idő 58 %-ában foglaltak. A 0,1 %-os torlódáshoz ennyi tartalék kell."
+    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-P_B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $P_B\\mapsto0{,}00081$, $N\\mapsto36$\n\n**Számolva:** $\\rho=\\dfrac{20{,}98}{36}=0{,}583\\approx58\\%$\n\nA kiszolgálók átlagosan az idő 58 %-ában foglaltak. A 0,1 %-os torlódáshoz ennyi tartalék kell.\n\nA kihasználtság azt mutatja, egy kiszolgáló az idő mekkora részében dolgozik. A felajánlott 21 Erl-ből levonjuk az elutasított hívásokat, így marad a ténylegesen lebonyolított forgalom, és ezt elosztjuk a 36 kiszolgáló között. Itt a torlódás olyan kicsi, hogy az $A/N=21/36$ is ugyanezt az eredményt adja két tizedesre."
    }
   ],
   "summary": "| alkérdés | eredmény |\n|---|---|\n| a) | $A=7\\cdot3=$ **21 Erl** |\n| b) | $100\\cdot e^{-6/3}=13{,}5$, kb. **13–14** hívás |\n| c) | $P_B(21;35)=0{,}139\\%$, $P_B(21;36)=0{,}081\\%\\Rightarrow$ **36** kiszolgáló |\n| d) | $\\rho=21\\cdot(1-0{,}0008)/36\\approx$ **58 %** |\n\n**Csapdák:** a b)-ben nem 50 %, hanem $e^{-2}$. A c)-ben a 0,1 % felső korlát: 35-tel még 0,139 %, ezért 36.",

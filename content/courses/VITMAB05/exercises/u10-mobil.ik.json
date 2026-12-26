@@ -1353,7 +1353,7 @@
       "msg": "Fordítva osztottál: $85/170$ a cellasűrűség (cella/km²). A cellaterület $170/85$."
      }
     ],
-    "explain": "**Képlet:** $T_c=\\dfrac{T}{n_c}$\n\n**Behelyettesítés:** $T\\mapsto170\\ \\mathrm{km^2}$, $n_c\\mapsto85$\n\n**Számolva:** $T_c=\\dfrac{170}{85}=2\\ \\mathrm{km^2}$\n\nGyőrben egy átlagos cella 2 km²-es."
+    "explain": "**Képlet:** $T_c=\\dfrac{T}{n_c}$\n\n**Behelyettesítés:** $T\\mapsto170\\ \\mathrm{km^2}$, $n_c\\mapsto85$\n\n**Számolva:** $T_c=\\dfrac{170}{85}=2\\ \\mathrm{km^2}$\n\nGyőrben egy átlagos cella 2 km²-es.\n\nA cellák együtt lefedik az egész várost, ezért az átlagos terület a teljes terület és a cellaszám hányadosa. A valóságban a cellák eltérő méretűek: a belvárosban kisebbek, a szélén nagyobbak."
    },
    {
     "id": "a_klaszter",
@@ -1394,7 +1394,7 @@
       "msg": "Ez egy cella területe. A klaszter $N=12$ cellából áll."
      }
     ],
-    "explain": "**Képlet:** $T_k=N\\cdot T_c$\n\n**Behelyettesítés:** $N\\mapsto12$, $T_c\\mapsto2\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=12\\cdot2=24\\ \\mathrm{km^2}$\n\nEgy klaszter 12 cella, összesen 24 km², ezen a területen fordul elő minden vivő pontosan egyszer."
+    "explain": "**Képlet:** $T_k=N\\cdot T_c$\n\n**Behelyettesítés:** $N\\mapsto12$, $T_c\\mapsto2\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=12\\cdot2=24\\ \\mathrm{km^2}$\n\nEgy klaszter 12 cella, összesen 24 km², ezen a területen fordul elő minden vivő pontosan egyszer.\n\nAz FRF azt mondja meg, hány cella osztozik a teljes frekvenciakészleten. Ezek a cellák alkotnak egy klasztert, és mindegyikük más vivőket használ, hogy ne zavarják egymást. A következő klaszterben ugyanezek a vivők újra kioszthatók, mert ott már elég messze vannak."
    },
    {
     "id": "b_klaszterenkent",
@@ -1435,7 +1435,7 @@
       "msg": "Minden cellába a teljes sávot tetted ($12\\cdot992$). A klaszter lényege, hogy a 124 vivőn a 12 cella **osztozik**, a klaszter egészében egyszer szerepel mindegyik."
      }
     ],
-    "explain": "**Képlet:** $M_k=K\\cdot8$\n\n**Behelyettesítés:** $K\\mapsto124$\n\n**Számolva:** $M_k=124\\cdot8=992$\n\nEgy klaszter (minden szolgáltató együtt) legfeljebb 992 egyidejű beszélgetést visz."
+    "explain": "**Képlet:** $M_k=K\\cdot8$\n\n**Behelyettesítés:** $K\\mapsto124$\n\n**Számolva:** $M_k=124\\cdot8=992$\n\nEgy klaszter (minden szolgáltató együtt) legfeljebb 992 egyidejű beszélgetést visz.\n\nEgy vivőn 8 időrés van, és egy beszélgetés egy időrést foglal el. Egy klaszterben minden vivőt pontosan egyszer használnak, ezért a klaszter kapacitása a vivők számának nyolcszorosa. Egy kevés időrést a hálózat jelzésre tart fenn, de nagyságrendi becslésnél ezt elhanyagoljuk."
    },
    {
     "id": "b_nk",
@@ -1471,7 +1471,7 @@
       "msg": "Fordítva osztottál ($12/85$). A klaszterek száma $85/12$."
      }
     ],
-    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}=\\dfrac{T}{T_k}$\n\n**Behelyettesítés:** $n_c\\mapsto85$, $N\\mapsto12$\n\n**Számolva:** $n_k=\\dfrac{85}{12}=7{,}08\\ \\left(=\\dfrac{170}{24}\\right)$\n\nGyőr területén kb. 7 klaszter van, mindegyikben egyszer a teljes sáv."
+    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}=\\dfrac{T}{T_k}$\n\n**Behelyettesítés:** $n_c\\mapsto85$, $N\\mapsto12$\n\n**Számolva:** $n_k=\\dfrac{85}{12}=7{,}08\\ \\left(=\\dfrac{170}{24}\\right)$\n\nGyőr területén kb. 7 klaszter van, mindegyikben egyszer a teljes sáv.\n\nAzt nézzük meg, hányszor ismétlődik a 12 cellás minta a 85 cellában. Nem egész szám jön ki, mert a város szélén nem teljes klaszterek is vannak. Becsléshez a törtszámmal is számolhatunk."
    },
    {
     "id": "b_M",
@@ -1515,7 +1515,7 @@
       "msg": "Ez egy szolgáltató ($K=40$ vivő) kapacitása. A b) a városban telefonálók összességére kérdez: a teljes 124 vivővel számolj. A 40 csak a c)-hez kell."
      }
     ],
-    "explain": "**Képlet:** $M=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto7{,}08$, $K\\mapsto124$\n\n**Számolva:** $M=7{,}08\\cdot992\\approx7027$ (7 egész klaszterrel 6944)\n\nGyőrben egyszerre kb. **7000** beszélgetés folyhat. Ez az összes szolgáltató együtt, mert a 124 vivőn ők osztoznak."
+    "explain": "**Képlet:** $M=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto7{,}08$, $K\\mapsto124$\n\n**Számolva:** $M=7{,}08\\cdot992\\approx7027$ (7 egész klaszterrel 6944)\n\nGyőrben egyszerre kb. **7000** beszélgetés folyhat. Ez az összes szolgáltató együtt, mert a 124 vivőn ők osztoznak.\n\nA gondolatmenet: egy vivőn 8 beszélgetés fér el, egy klaszterben 124 vivő van, a városban pedig kb. 7 klaszter. Ezeket összeszorozzuk. A frekvenciák többszöri felhasználása a cellás rendszer lényege: ismétlés nélkül az egész városban csak 992 beszélgetés folyhatna."
    },
    {
     "id": "c_vivo",
@@ -1548,7 +1548,7 @@
       "msg": "Fordítva osztottál ($12/40$). A vivőket osztjuk szét a cellák között: $40/12$."
      }
     ],
-    "explain": "**Képlet:** $v_c=\\dfrac{K}{N}$\n\n**Behelyettesítés:** $K\\mapsto40$, $N\\mapsto12$\n\n**Számolva:** $v_c=\\dfrac{40}{12}=3{,}33$ vivő/cella\n\nÁtlagosan 3,33, de egy cellába csak egész számú vivő kerülhet: 3 vagy 4."
+    "explain": "**Képlet:** $v_c=\\dfrac{K}{N}$\n\n**Behelyettesítés:** $K\\mapsto40$, $N\\mapsto12$\n\n**Számolva:** $v_c=\\dfrac{40}{12}=3{,}33$ vivő/cella\n\nÁtlagosan 3,33, de egy cellába csak egész számú vivő kerülhet: 3 vagy 4.\n\nA szolgáltató 40 vivőjét egy klaszter 12 cellája között kell elosztani, mert egy klaszteren belül egy vivőt csak egy cella használhat. A következő klaszter ugyanezt a 40 vivőt kapja meg újra."
    },
    {
     "id": "c_M",
@@ -1597,7 +1597,7 @@
       "msg": "Ez a több vivőt kapó cellák értéke (4 vivő). Itt a kevesebb vivős cellákat kérdezem: 3 vivő."
      }
     ],
-    "explain": "**Képlet:** $M_{\\min}=\\lfloor v_c\\rfloor\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto3{,}333$\n\n**Számolva:** $M_{\\min}=3\\cdot8=24$\n\nA $40/12=3{,}33$ átlagból egész vivőkkel 8 cella 3 vivőt, 4 cella 4 vivőt kap ($8\\cdot3+4\\cdot4=40$). A 3 vivős cellákban 24 beszélgetés lehet egyszerre."
+    "explain": "**Képlet:** $M_{\\min}=\\lfloor v_c\\rfloor\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto3{,}333$\n\n**Számolva:** $M_{\\min}=3\\cdot8=24$\n\nA $40/12=3{,}33$ átlagból egész vivőkkel 8 cella 3 vivőt, 4 cella 4 vivőt kap ($8\\cdot3+4\\cdot4=40$). A 3 vivős cellákban 24 beszélgetés lehet egyszerre.\n\nA szögletes jel lefelé kerekítést jelent. Vivőt nem lehet kettévágni két cella között, ezért az átlagnál kevesebbet kapó cella 3 egész vivővel dolgozik, és vivőnként 8 beszélgetést tud kiszolgálni."
    },
    {
     "id": "c_M_2",
@@ -1646,7 +1646,7 @@
       "msg": "Ez a kevesebb vivős (3 vivős) cellák értéke, azt az előbb számoltad. Most a 4 vivős cellákat kérdezem."
      }
     ],
-    "explain": "**Képlet:** $M_{\\max}=\\lceil v_c\\rceil\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto3{,}333$\n\n**Számolva:** $M_{\\max}=4\\cdot8=32$\n\nEgy cellában ennél a szolgáltatónál 24 vagy 32 beszélgetés lehet (átlagosan kb. 27)."
+    "explain": "**Képlet:** $M_{\\max}=\\lceil v_c\\rceil\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto3{,}333$\n\n**Számolva:** $M_{\\max}=4\\cdot8=32$\n\nEgy cellában ennél a szolgáltatónál 24 vagy 32 beszélgetés lehet (átlagosan kb. 27).\n\nItt felfelé kerekítünk, mert a maradék 4 vivő további 4 cellának jut, ezek 3 helyett 4 vivőt kapnak. A szolgáltató ezeket érdemes oda tegye, ahol nagyobb a forgalom, például a belvárosba."
    }
   ],
   "summary": "| alkérdés | eredmény |\n|---|---|\n| a) cella | $170/85=2\\ \\mathrm{km^2}$ |\n| a) klaszter | $12\\cdot2=24\\ \\mathrm{km^2}$ |\n| b) | $85/12\\approx7$ klaszter $\\cdot\\,992\\approx$ **7000** beszélgetés |\n| c) | $40/12\\approx3{,}3$ vivő/cella $\\Rightarrow$ **24 vagy 32** (átlag $\\approx27$) |\n\n**Csapda:** a hallgatói megoldás 1 km²-es cellával 13 888-at kapott (kétszer túl sok). A cellaméretet számold ki: $170/85=2\\ \\mathrm{km^2}$. A 40 vivő csak a c)-hez kell.",
@@ -1702,7 +1702,7 @@
       "msg": "A 15 már a klaszterek száma ($180/12$). Előbb a cellák számát kérdezem: $180/1$."
      }
     ],
-    "explain": "**Képlet:** $n_c=\\dfrac{T}{T_c}$\n\n**Behelyettesítés:** $T\\mapsto180\\ \\mathrm{km^2}$, $T_c\\mapsto1\\ \\mathrm{km^2}$\n\n**Számolva:** $n_c=180$\n\nA fővárost 180 cella fedi le."
+    "explain": "**Képlet:** $n_c=\\dfrac{T}{T_c}$\n\n**Behelyettesítés:** $T\\mapsto180\\ \\mathrm{km^2}$, $T_c\\mapsto1\\ \\mathrm{km^2}$\n\n**Számolva:** $n_c=180$\n\nA fővárost 180 cella fedi le.\n\nMinden cella kb. 1 km²-t fed le, ezért ahány négyzetkilométer a terület, annyi cella kell."
    },
    {
     "id": "a_nk",
@@ -1735,7 +1735,7 @@
       "msg": "Szoroztál ($180\\cdot12$). Egy klaszter 12 cellából áll, ezért a klaszterek száma $180/12$."
      }
     ],
-    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}$\n\n**Behelyettesítés:** $n_c\\mapsto180$, $N\\mapsto12$\n\n**Számolva:** $n_k=15$\n\nAz A hálózatában 15 klaszter van, mindegyikben egyszer használja a 40 vivőjét."
+    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}$\n\n**Behelyettesítés:** $n_c\\mapsto180$, $N\\mapsto12$\n\n**Számolva:** $n_k=15$\n\nAz A hálózatában 15 klaszter van, mindegyikben egyszer használja a 40 vivőjét.\n\nAz A szolgáltatónál az FRF 12, tehát 12 szomszédos cella osztja el egymás között a vivőket. A 180 cella ilyen tizenkettes csoportokra bontható, és ez itt maradék nélkül kijön."
    },
    {
     "id": "a_M",
@@ -1784,7 +1784,7 @@
       "msg": "Ez $180/7\\cdot320$: a C szolgáltató FRF-jével számoltál. Az A-nál $N=12$."
      }
     ],
-    "explain": "**Képlet:** $M_A=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto15$, $K\\mapsto40$\n\n**Számolva:** $M_A=15\\cdot320=4800$\n\nAz A szolgáltatónál a fővárosban egyszerre legfeljebb 4800-an beszélhetnek."
+    "explain": "**Képlet:** $M_A=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto15$, $K\\mapsto40$\n\n**Számolva:** $M_A=15\\cdot320=4800$\n\nAz A szolgáltatónál a fővárosban egyszerre legfeljebb 4800-an beszélhetnek.\n\nEgy vivő 8 időrést ad, vagyis 8 beszélgetést. A 40 vivő így klaszterenként $40\\cdot8=320$ beszélgetés, és ezt a 15 klaszter mindegyike újra ki tudja szolgálni, mert ugyanazokat a vivőket elég nagy távolságban használják újra."
    },
    {
     "id": "b_vivo",
@@ -1817,7 +1817,7 @@
       "msg": "Fordítva osztottál ($7/20$). A vivőket osztjuk szét a cellák között: $20/7$."
      }
     ],
-    "explain": "**Képlet:** $v_c=\\dfrac{K}{N}$\n\n**Behelyettesítés:** $K\\mapsto20$, $N\\mapsto7$\n\n**Számolva:** $v_c=\\dfrac{20}{7}=2{,}86$ vivő/cella\n\nÁtlagosan 2,86, de egy cellába egész számú vivő jut: 2 vagy 3 ($20=6\\cdot3+1\\cdot2$)."
+    "explain": "**Képlet:** $v_c=\\dfrac{K}{N}$\n\n**Behelyettesítés:** $K\\mapsto20$, $N\\mapsto7$\n\n**Számolva:** $v_c=\\dfrac{20}{7}=2{,}86$ vivő/cella\n\nÁtlagosan 2,86, de egy cellába egész számú vivő jut: 2 vagy 3 ($20=6\\cdot3+1\\cdot2$).\n\nA C szolgáltatónál 7 cella osztozik a 20 vivőn, ezért itt $N=7$, nem 12. Egy klaszteren belül egy vivőt csak egy cella kaphat meg, így a vivőket el kell osztani közöttük."
    },
    {
     "id": "b_M",
@@ -1866,7 +1866,7 @@
       "msg": "Ez a több vivőt kapó cellák értéke (3 vivő). Itt a kevesebb vivős cellát kérdezem: 2 vivő."
      }
     ],
-    "explain": "**Képlet:** $M_{\\min}=\\lfloor v_c\\rfloor\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto2{,}857$\n\n**Számolva:** $M_{\\min}=2\\cdot8=16$\n\nA $20/7=2{,}86$ átlagból egész vivőkkel 6 cella 3 vivőt, 1 cella 2 vivőt kap ($6\\cdot3+1\\cdot2=20$). A 2 vivős cellában 16-an beszélhetnek egyszerre."
+    "explain": "**Képlet:** $M_{\\min}=\\lfloor v_c\\rfloor\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto2{,}857$\n\n**Számolva:** $M_{\\min}=2\\cdot8=16$\n\nA $20/7=2{,}86$ átlagból egész vivőkkel 6 cella 3 vivőt, 1 cella 2 vivőt kap ($6\\cdot3+1\\cdot2=20$). A 2 vivős cellában 16-an beszélhetnek egyszerre.\n\nLefelé kerekítünk, mert egy cella csak egész vivőt kaphat. Minden vivő 8 beszélgetést visz."
    },
    {
     "id": "b_M_2",
@@ -1915,7 +1915,7 @@
       "msg": "Ez a kevesebb vivős (2 vivős) cella értéke, azt az előbb számoltad. Most a 3 vivős cellákat kérdezem."
      }
     ],
-    "explain": "**Képlet:** $M_{\\max}=\\lceil v_c\\rceil\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto2{,}857$\n\n**Számolva:** $M_{\\max}=3\\cdot8=24$\n\nEgy cellában a C-nél 16 vagy 24-en beszélhetnek egyszerre (átlag 22,9)."
+    "explain": "**Képlet:** $M_{\\max}=\\lceil v_c\\rceil\\cdot8$\n\n**Behelyettesítés:** $v_c\\mapsto2{,}857$\n\n**Számolva:** $M_{\\max}=3\\cdot8=24$\n\nEgy cellában a C-nél 16 vagy 24-en beszélhetnek egyszerre (átlag 22,9).\n\nA 7 cellának egyenként 2 vivőt adva 14 fogy el a 20-ból. A maradék 6 vivő egy-egy további cellának jut, így hat cellában 3 vivő van. Ezért a legtöbb cellában 24 beszélgetés folyhat egyszerre."
    },
    {
     "id": "c_terulet",
@@ -1945,7 +1945,7 @@
       }
      ]
     },
-    "explain": "A VLR (Visitor Location Register, látogatói helyregiszter) az utolsó helyzetfrissítés (location update) **helyterületét** (LA) tárolja; hívásnál az MSC (Mobile Switching Centre, mobilkapcsoló központ) az LA összes cellájában keresteti a készüléket (paging). A keresett terület tehát **az LA területe**: ezt a szolgáltató tervezi (hány cellát fog össze), nem az FRF vagy a cellaméret. Nagy LA esetén ritkább a helyzetfrissítés, de nagy területen kell keresni, kicsi LA esetén fordítva. Ha például az egész főváros egy LA, akkor kb. 180 km²."
+    "explain": "A hálózat nem tudja minden pillanatban, melyik cellában van egy bekapcsolt, de nem telefonáló készülék. Ha minden cellaváltást jelenteni kellene, az túl sok jelzést és gyorsan merülő akkumulátort okozna. Ezért a szolgáltató több cellát egy **helyterületbe** (LA) fog össze:\n\n1. A készülék csak akkor jelentkezik, ha másik helyterületre ér (helyzetfrissítés). A VLR ezt a helyterületet jegyzi fel.\n2. Bejövő hívásnál az MSC a helyterület **minden cellájában** szólítja a készüléket (paging).\n3. A készülék válaszol, és ekkor derül ki, melyik cellában van.\n\nA keresett terület ezért a helyterület nagysága. Ezt a szolgáltató tervezi meg, nem az FRF, a cellaméret vagy a vivők száma határozza meg. Nagy helyterületnél ritkább a helyzetfrissítés, de több cellában kell keresni, kicsinél fordítva. Ha az egész főváros egyetlen helyterület, akkor a keresés kb. 180 km²-en folyik."
    }
   ],
   "summary": "| alkérdés | eredmény |\n|---|---|\n| (a) | 180 cella, $180/12=15$ klaszter, $15\\cdot40\\cdot8=$ **4800** |\n| (b) | $20/7\\approx2{,}86$ vivő/cella $\\Rightarrow$ **16 vagy 24** (átlag $\\approx23$) |\n| (c) | a helyterület (LA) összes cellájában; a méretét az LA-tervezés adja (pl. egy LA esetén 180 km²) |\n\n**Csapdák:** ugyanabban a feladatban az A-nál $N=12$, a C-nél $N=7$. A (c)-ben ne klaszter- vagy cellaterületet adj meg: a keresés egysége a helyterület.",
@@ -1998,7 +1998,7 @@
       "msg": "Az 1 km² nem adat, a cellaméretet itt ki kell számolni: $170/85=2\\ \\mathrm{km^2}$."
      }
     ],
-    "explain": "**Képlet:** $T_c=\\dfrac{T}{n_c}$\n\n**Behelyettesítés:** $T\\mapsto170\\ \\mathrm{km^2}$, $n_c\\mapsto85$\n\n**Számolva:** $T_c=2\\ \\mathrm{km^2}$"
+    "explain": "**Képlet:** $T_c=\\dfrac{T}{n_c}$\n\n**Behelyettesítés:** $T\\mapsto170\\ \\mathrm{km^2}$, $n_c\\mapsto85$\n\n**Számolva:** $T_c=2\\ \\mathrm{km^2}$\n\nA cellák együtt lefedik az egész területet, ezért az átlagos méretet egyszerű osztás adja."
    },
    {
     "id": "a_klaszter",
@@ -2039,7 +2039,7 @@
       "msg": "Ez $170/7$: a várost osztottad az FRF-fel. A klaszter $N$ **cellából** áll: $T_k=N\\cdot T_c$."
      }
     ],
-    "explain": "**Képlet:** $T_k=N\\cdot T_c$\n\n**Behelyettesítés:** $N\\mapsto7$, $T_c\\mapsto2\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=14\\ \\mathrm{km^2}$\n\nEgy klaszter 7 cella, összesen 14 km²."
+    "explain": "**Képlet:** $T_k=N\\cdot T_c$\n\n**Behelyettesítés:** $N\\mapsto7$, $T_c\\mapsto2\\ \\mathrm{km^2}$\n\n**Számolva:** $T_k=14\\ \\mathrm{km^2}$\n\nEgy klaszter 7 cella, összesen 14 km².\n\nAz FRF értéke 7, tehát a teljes frekvenciakészletet 7 szomszédos cella osztja el egymás között. Ez a hét cella a klaszter. Azért nem használhatják ugyanazt a vivőt, mert ilyen közel zavarnák egymást."
    },
    {
     "id": "b_nk",
@@ -2075,7 +2075,7 @@
       "msg": "Ez $170/7$: 1 km²-es cellával (7 km²-es klaszterrel) számoltál. A klaszter 14 km²: $170/14=85/7$."
      }
     ],
-    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}$\n\n**Behelyettesítés:** $n_c\\mapsto85$, $N\\mapsto7$\n\n**Számolva:** $n_k=12{,}14$"
+    "explain": "**Képlet:** $n_k=\\dfrac{n_c}{N}$\n\n**Behelyettesítés:** $n_c\\mapsto85$, $N\\mapsto7$\n\n**Számolva:** $n_k=12{,}14$\n\nA 85 cella hetes csoportokra bontva 12 teljes klasztert ad, és marad még 1 cella. A törtrész ezt az egy cellát jelenti: $1/7=0{,}14$. Minden klaszterben újra kiosztható az összes vivő."
    },
    {
     "id": "b_M",
@@ -2127,7 +2127,7 @@
       "msg": "Kimaradt a 8 időrés ($12{,}14\\cdot124$). Vivőnként 8 beszélgetés megy."
      }
     ],
-    "explain": "**Képlet:** $M=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto12{,}14$, $K\\mapsto124$\n\n**Számolva:** $M=12{,}14\\cdot992\\approx12\\,046$ (12 egész klaszterrel 11 904)\n\nLegfeljebb kb. **12 000** egyidejű beszélgetés. Cellánként ugyanez: $124/7\\cdot8\\approx141{,}7$, szorozva 85-tel."
+    "explain": "**Képlet:** $M=n_k\\cdot K\\cdot8$\n\n**Behelyettesítés:** $n_k\\mapsto12{,}14$, $K\\mapsto124$\n\n**Számolva:** $M=12{,}14\\cdot992\\approx12\\,046$ (12 egész klaszterrel 11 904)\n\nEgy vivő 8 időrésén 8 beszélgetés fér el, egy klaszterben 124 vivő van, ez $124\\cdot8=992$ beszélgetés. Ezt szorozzuk a klaszterek számával. Nagyságrendileg tehát **12 000** ember telefonálhat egyszerre.\n\nA kérdés nagyságrendi becslést kér, ezért mindegy, hogy a tört vagy az egész klaszterszámmal számolsz. Cellánként gondolkodva is ugyanez jön ki: egy cellára átlagosan $\\frac{124}{7}\\cdot8\\approx141{,}7$ beszélgetés jut, és 85 cella van."
    }
   ],
   "summary": "| alkérdés | eredmény |\n|---|---|\n| (a) | cella $170/85=2\\ \\mathrm{km^2}$, klaszter $7\\cdot2=$ **14 km²** |\n| (b) | $85/7\\approx12$ klaszter $\\cdot\\,992\\Rightarrow$ legfeljebb kb. **12 000** beszélgetés |\n\n**Csapda:** ne 12-es FRF-fel számolj (Győr), és a cella itt is 2 km², nem 1 km².",
@@ -2841,7 +2841,7 @@
       }
      ]
     },
-    "explain": "MS-A hívásigénye a kiszolgáló Beta-BTS-en át elsőként a **Beta-BSC**-hez fut, onnan a Beta-MSC-hez, a Beta-GMSC-hez, és csak a végén jut az Alfa hálózatba."
+    "explain": "MS-A éppen a Beta hálózatában tartózkodik, ezért a hívását a Beta állomásai fogadják, hiába Alfa az előfizetője. A hívásigény sorrendben ezeken az elemeken halad át:\n\n1. a Beta egyik bázisállomása (BTS), ez nincs a felsoroltak között\n2. **Beta-BSC**\n3. Beta-MSC, amely a hívott szám alapján elindítja a hívás felépítését\n4. Beta-GMSC, mert a hívott MS-B a Beta előfizetője\n5. végül az Alfa-MSC, mert MS-B most az Alfa hálózatában van\n\nA felsoroltak közül tehát a Beta-BSC értesül elsőként. Az Alfa-BSC a lánc legvégén, MS-B csöngetésekor kap szerepet."
    },
    {
     "id": "a_hlr",
@@ -2867,7 +2867,7 @@
       }
      ]
     },
-    "explain": "A **hívott** MS-B Beta-előfizető: a **Beta-HLR** tudja, hogy az Alfa VLR alatt van, és tőle kér barangolási számot (MSRN)."
+    "explain": "Mindig a **hívott** fél honos HLR-jét kérdezik le, mert a hívottat kell megtalálni. MS-B a Beta előfizetője, ezért az adatait a **Beta-HLR** tartja nyilván.\n\nA lekérdezés menete:\n\n1. A Beta-GMSC megkérdezi a Beta-HLR-t, hol van MS-B.\n2. A Beta-HLR tudja, hogy MS-B az Alfa-VLR területén van, és tőle kér egy ideiglenes barangolási számot (MSRN).\n3. Ezzel a számmal a hívás már az Alfa-MSC-hez irányítható.\n\nA hívó MS-A helye ismert, hiszen éppen ő kezdeményez. Ezért az Alfa-HLR-t nem kell megkérdezni."
    },
    {
     "id": "b_handover",
@@ -2976,7 +2976,7 @@
       "msg": "Az FNR számhordozhatósági adatbázis, a mozgáshoz nincs köze."
      }
     ],
-    "explain": "Beszélgetés közbeni cellaváltás = **handover**: a kiszolgáló (Beta) hálózat **Beta-BSC**-je méri és vezérli, BSC-k közötti váltásnál a **Beta-MSC** vezényli. HLR-hez beszélgetés közben nem megy hír."
+    "explain": "A beszélgetés közbeni cellaváltás neve **handover** (hívásátadás). MS-A a Beta hálózatában van, ezért a cellaváltást az ottani elemek intézik.\n\n- A **Beta-BSC** összegyűjti, milyen erősen hallja a készülék a saját celláját és a szomszédosakat. Ez alapján eldönti, mikor kerüljön át a hívás egy másik cellába.\n- Ha az új cella ugyanahhoz a BSC-hez tartozik, a Beta-BSC maga végzi el az átadást, és utólag értesíti az MSC-t.\n- Ha az új cella már egy másik BSC-hez tartozik, az átadást a **Beta-MSC** irányítja, mert ő látja mindkét BSC-t.\n\nA többi elem miért nem értesül:\n\n- Az Alfa-BSC egy másik hálózat része, MS-A nincs a területén.\n- A Beta-HLR a Beta előfizetőit tartja nyilván, MS-A pedig Alfa-előfizető. A hívás közbeni cellaváltásról amúgy sem értesítenek HLR-t.\n- A Beta-FNR a számhordozás adatbázisa, a készülékek mozgásával nem foglalkozik."
    },
    {
     "id": "b_ujraind",
@@ -3053,7 +3053,7 @@
       "msg": "Az Alfa-FNR nem: bejelentkezéskor nincs hívószám-irányítás, az azonosítás IMSI/TMSI alapján megy."
      }
     ],
-    "explain": "Újraindításkor a készülék **bejelentkezik** a kiszolgáló hálózatban: a **Beta-VLR** veszi fel, és hitelesítési adatot kér az Alfa-HLR/AuC-től. A kiszolgáló MSC a **Beta-EIR**-nél ellenőrzi az IMEI-t. A valóságban a szolgáltató dönti el, mikor végez IMEI-ellenőrzést."
+    "explain": "Újraindítás után a készüléknek újra be kell jelentkeznie abban a hálózatban, ahol éppen van. MS-A a Beta területén van, ezért a Beta elemei dolgoznak:\n\n1. A **Beta-VLR** megnézi, szerepel-e már nála a készülék, és nyilvántartásba veszi. A hitelesítéshez szükséges adatokat az Alfa-HLR/AuC-től kéri, mert MS-A az Alfa előfizetője.\n2. A Beta-MSC elkéri a készülék azonosítóját (IMEI), és a **Beta-EIR**-nél ellenőrzi, nincs-e letiltva, például lopás miatt.\n\nAz Alfa-VLR azért nem jó, mert az csak az Alfa területén tartózkodó készülékeket tartja nyilván. Az Alfa-FNR hívószámok irányításához kell, bejelentkezéskor viszont nincs hívott szám.\n\nA valóságban a szolgáltató dönti el, mikor végez IMEI-ellenőrzést. A vizsgán a teljes folyamatot kell feltételezni."
    },
    {
     "id": "c_sms",
@@ -3146,7 +3146,7 @@
       "msg": "Az SMS-t a **küldő** (MS-B, Beta-előfizető) honos SMSC-je kezeli. Az, hogy MS-B az Alfa hálózatban van, ezen nem változtat."
      }
     ],
-    "explain": "Út: MS-B (az Alfa rádiós hálózatán és Alfa-MSC-jén át) → **Beta-SMSC** (a küldő honos SMSC-je) → Alfa-HLR (a címzett HLR-je: MS-A a Beta-MSC alatt van) → **Beta-MSC** → MS-A."
+    "explain": "Az SMS nem közvetlenül jut el a címzetthez, hanem egy SMS-központ (SMSC) tárolja és továbbítja. Ez mindig a **küldő** honos SMSC-je, mert annak a címe van a SIM-kártyáján beállítva.\n\nAz üzenet útja:\n\n1. MS-B az Alfa hálózatában van, ezért az üzenete az Alfa rádiós hálózatán és az Alfa-MSC-n indul el.\n2. MS-B a Beta előfizetője, ezért az üzenet a **Beta-SMSC**-be kerül.\n3. A Beta-SMSC megkérdezi a címzett honos HLR-jét, az Alfa-HLR-t, hol van MS-A.\n4. A válasz szerint MS-A a Beta-MSC területén van, ezért az üzenet a **Beta-MSC**-hez megy, és az kézbesíti.\n\nA felsoroltak közül tehát a Beta-SMSC és a Beta-MSC értesül. Az Alfa-SMSC a címzett SMS-központja, annak nincs szerepe. A Beta-HLR-t sem kérdezik meg, mert a címzett Alfa-előfizető."
    },
    {
     "id": "c_alert",
@@ -3176,7 +3176,7 @@
       }
      ]
     },
-    "explain": "Az üzenetet tároló **Beta-SMSC** kér jelzést (ReportSMDeliveryStatus), és az Alfa-HLR AlertServiceCentre üzenettel szól neki, ha MS-A újra elérhető."
+    "explain": "Az üzenetet a **Beta-SMSC** tárolja, ezért neki kell tudnia, mikor próbálkozhat újra.\n\n1. A kézbesítés nem sikerül, például mert MS-A ki van kapcsolva.\n2. A Beta-SMSC ezt jelenti az Alfa-HLR-nek (ReportSMDeliveryStatus), és kéri, hogy szóljon, ha MS-A újra elérhető.\n3. Az Alfa-HLR feljegyzi, hogy üzenet vár MS-A-ra.\n4. Amikor MS-A újra bejelentkezik, az Alfa-HLR értesíti a Beta-SMSC-t (AlertServiceCentre), és az újra elküldi az üzenetet.\n\nAz Alfa-SMSC nem tud az üzenetről, a Beta-MSC és a Beta-BSC pedig csak továbbít, nem tárol SMS-t."
    }
   ],
   "summary": "| alkérdés | bejelölendő |\n|---|---|\n| a1) legelőbb | Beta-BSC |\n| a2) HLR | Beta-HLR |\n| b1) cellaváltás | Beta-BSC, Beta-MSC |\n| b2) újraindítás | Beta-VLR, Beta-EIR |\n| c1) SMS | Beta-SMSC, Beta-MSC |\n| c2) értesítést kér | Beta-SMSC |\n\n**A hallgatói jelölések hibái:** a) Alfa-BSC; b) hiányzott a Beta-BSC, és Alfa-VLR a Beta-VLR + Beta-EIR helyett; c) Alfa-EIR, és Alfa-SMSC a Beta-SMSC helyett. Tipikus tévedés: „MS-A Alfa-előfizető, tehát minden Alfa”.",
