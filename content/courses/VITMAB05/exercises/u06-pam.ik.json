@@ -82,7 +82,7 @@
       "msg": "A saját bit 1, azaz $d_2=+1$: a jel pozitív, $1{,}15-0{,}25$."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_2=1{,}15-0{,}25=0{,}9\\ \\mathrm{V}$\n\nBitváltás után az előző szimbólum farka a jel **ellen** dolgozik."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_2=1{,}15-0{,}25=0{,}9\\ \\mathrm{V}$\n\nBitváltás után az előző szimbólum farka a jel **ellen** dolgozik.\n\nA második időrésben a saját bit 1, ezért $d_2=+1$, és ez az elemi jel első lépcsőjét, $1{,}15\\ \\mathrm{V}$-ot ad. Az előző bit 0 volt, tehát $d_1=-1$, és ennek az elemi jele még tart, de már csak a második lépcsője látszik. Ez $-0{,}25\\ \\mathrm{V}$-tal járul hozzá a jelhez, ezért a két hatás kivonódik egymásból. A $0{,}9\\ \\mathrm{V}$ pozitív maradt, tehát az előző bit csökkentette a jelet, de az előjelét nem változtatta meg."
    },
    {
     "id": "a_3",
@@ -114,7 +114,7 @@
       "msg": "Kimaradt az előző szimbólum farka: $+0{,}25\\cdot d_2$."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_3=1{,}15+0{,}25=1{,}4\\ \\mathrm{V}$\n\nKét azonos bit után a farok segít, a jel nagyobb."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_3=1{,}15+0{,}25=1{,}4\\ \\mathrm{V}$\n\nKét azonos bit után a farok segít, a jel nagyobb.\n\nA harmadik időrésben a saját bit és az előző bit is 1, ezért $d_3=d_2=+1$. A saját elemi jel első lépcsője $1{,}15\\ \\mathrm{V}$, az előző elemi jel második lépcsője $0{,}25\\ \\mathrm{V}$, és a kettő azonos előjelű, tehát összeadódik. Binárisan ez a legnagyobb érték, amelyet a jel felvehet. Hasonlítsd össze a második időréssel: ott ugyanez a bit csak $0{,}9\\ \\mathrm{V}$-ot adott. A két érték közti $0{,}5\\ \\mathrm{V}$ különbség éppen $2h_1$, vagyis az áthallás hatása."
    },
    {
     "id": "a_4",
@@ -147,7 +147,7 @@
       "msg": "Előjelhiba: a saját bit 0, azaz $d_4=-1$, a jel negatív."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_4=-1{,}15+0{,}25=-0{,}9\\ \\mathrm{V}$\n\nA teljes táblázat (ez a rajz):\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_k$ | −1 | +1 | +1 | −1 | −1 | +1 |\n| $d_{k-1}$ | ? | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | ? | 0,9 | 1,4 | −0,9 | −1,4 | 0,9 |\n\nA rajz lépcsős: minden időrésben vízszintes szakasz ezzel az értékkel."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_4=-1{,}15+0{,}25=-0{,}9\\ \\mathrm{V}$\n\nA teljes táblázat (ez a rajz):\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_k$ | −1 | +1 | +1 | −1 | −1 | +1 |\n| $d_{k-1}$ | ? | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | ? | 0,9 | 1,4 | −0,9 | −1,4 | 0,9 |\n\nA rajz lépcsős: minden időrésben vízszintes szakasz ezzel az értékkel.\n\nA negyedik időrésben a saját bit 0, ezért $d_4=-1$, az előző bit viszont 1 volt, tehát $d_3=+1$. A saját elemi jel $-1{,}15\\ \\mathrm{V}$-ot ad, az előző szimbólum maradéka pedig $+0{,}25\\ \\mathrm{V}$-tal a nulla felé tolja. Ez a második időrés tükörképe: ha minden szimbólum előjelet vált, a jel is előjelet vált. Ezért binárisan összesen négy érték fordulhat elő, a $\\pm0{,}9\\ \\mathrm{V}$ és a $\\pm1{,}4\\ \\mathrm{V}$."
    },
    {
     "id": "a_1",
@@ -172,7 +172,7 @@
       }
      ]
     },
-    "explain": "$y_1=-1{,}15+0{,}25\\,d_0$: $d_0=-1$-re $-1{,}4\\ \\mathrm{V}$, $d_0=+1$-re $-0{,}9\\ \\mathrm{V}$. A rajzon ezt két szaggatott szinttel jelöld."
+    "explain": "Az első időrésben két hatás adódik össze. A saját bit 0, ezért $d_1=-1$, és ez biztosan $-1{,}15\\ \\mathrm{V}$-ot ad. Ehhez hozzáadódik az előző szimbólum elemi jelének második lépcsője, de a megadott bitsorozat elején három pont áll, tehát az előző bitet nem ismerjük:\n\n$$y_1=-1{,}15+0{,}25\\,d_0$$\n\n- Ha $d_0=-1$, akkor $y_1=-1{,}4\\ \\mathrm{V}$.\n- Ha $d_0=+1$, akkor $y_1=-0{,}9\\ \\mathrm{V}$.\n\nA rajzon ezt a két lehetőséget két szaggatott szinttel jelöld. A nulla azért nem jó válasz, mert a saját elemi jel már az időrés elején elindul. A $-1{,}15\\ \\mathrm{V}$ pedig csak akkor volna igaz, ha az első bit előtt nem küldtek volna semmit."
    },
    {
     "id": "b_kuszob",
@@ -204,7 +204,7 @@
       "msg": "Ez $h_0/2$. A két vett szint $+1{,}15$ és $-1{,}15$; ezek közepe $(1{,}15-1{,}15)/2$."
      }
     ],
-    "explain": "**Képlet:** $\\vartheta=\\dfrac{y_{+}+y_{-}}{2}$\n\n**Behelyettesítés:** $y_{+}\\mapsto1{,}15\\ \\mathrm{V}$, $y_{-}\\mapsto-1{,}15\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta=0\\ \\mathrm{V}$\n\nA küszöb a két vett szint ($+1{,}15$ és $-1{,}15\\ \\mathrm{V}$) közepe. $y>0$ → $+1$, $y<0$ → $-1$."
+    "explain": "**Képlet:** $\\vartheta=\\dfrac{y_{+}+y_{-}}{2}$\n\n**Behelyettesítés:** $y_{+}\\mapsto1{,}15\\ \\mathrm{V}$, $y_{-}\\mapsto-1{,}15\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta=0\\ \\mathrm{V}$\n\nA küszöb a két vett szint ($+1{,}15$ és $-1{,}15\\ \\mathrm{V}$) közepe. $y>0$ → $+1$, $y<0$ → $-1$.\n\nA vevő arra a szintre dönt, amelyikhez a minta közelebb van, ezért a küszöb a két szint felezőpontja. A bináris szintek egymás ellentettjei, így a felezőpont nulla. Az áthallás ezen nem változtat, mert a mintákat szimmetrikusan szórja szét: a $+1$ mintája $0{,}9$ vagy $1{,}4\\ \\mathrm{V}$, a $-1$ mintája $-0{,}9$ vagy $-1{,}4\\ \\mathrm{V}$. A két legközelebbi érték, a $0{,}9$ és a $-0{,}9\\ \\mathrm{V}$ közepe is $0\\ \\mathrm{V}$."
    },
    {
     "id": "b_isi",
@@ -271,7 +271,7 @@
       }
      ]
     },
-    "explain": "| $d_k$ | $d_{k-1}=-1$ | $d_{k-1}=+1$ | döntés ($\\vartheta=0$) |\n|---|---|---|---|\n| $+1$ | $0{,}9$ | $1{,}4$ | mindkettő $>0$: jó |\n| $-1$ | $-1{,}4$ | $-0{,}9$ | mindkettő $<0$: jó |\n\nVan ISI, de a 0,25-ös farok nem tudja az 1,15-ös jelet a 0 túloldalára vinni, mert $h_0>h_1$."
+    "explain": "Az, hogy van áthallás, még nem jelenti azt, hogy a vevő téved. Hibás döntés akkor születne, ha az előző szimbólum maradéka a mintát a küszöb másik oldalára vinné. Nézd végig mind a négy esetet:\n\n| $d_k$ | $d_{k-1}=-1$ | $d_{k-1}=+1$ | döntés ($\\vartheta=0$) |\n|---|---|---|---|\n| $+1$ | $0{,}9$ | $1{,}4$ | mindkettő $>0$: jó |\n| $-1$ | $-1{,}4$ | $-0{,}9$ | mindkettő $<0$: jó |\n\nA $0{,}25$-ös második lépcső nem tudja az $1{,}15$-ös jelet a nulla túloldalára vinni, mert $h_0>h_1$. Az áthallásnak mégis van ára: a legrosszabb esetben a minta csak $0{,}9\\ \\mathrm{V}$-ra van a küszöbtől, nem $1{,}15\\ \\mathrm{V}$-ra, ezért kisebb zaj is elég a hibához."
    },
    {
     "id": "c_kuszob_miert",
@@ -301,7 +301,7 @@
       }
      ]
     },
-    "explain": "Egy zajos minta attól a szinttől származik a legvalószínűbben, amelyikhez közelebb van, ezért a küszöb a szomszédos vett szintek **számtani közepe**: $\\vartheta_{\\pm1}=\\pm(h_0+3h_0)/2=\\pm2h_0$, $\\vartheta_0=0$."
+    "explain": "Egy zajos minta a legvalószínűbben attól a szinttől származik, amelyikhez közelebb van. A küszöböt ezért a szomszédos vett szintek számtani közepére kell tenni:\n\n$$\\vartheta_{\\pm1}=\\pm\\frac{h_0+3h_0}{2}=\\pm2h_0,\\qquad \\vartheta_0=0$$\n\nFontos, hogy a vevő nem a $d_k$ számokat látja, hanem az elemi jellel megszorzott feszültségeket. A $+1$ szimbólum szintje $h_0$, a $+3$ szimbólumé $3h_0$, és ezek felezőpontja $2h_0$. A $2\\ \\mathrm{V}$ csak $h_0=1\\ \\mathrm{V}$ esetén volna helyes. Ha a küszöb magán a $h_0$ vagy a $3h_0$ szinten volna, akkor a legkisebb zaj is hibás döntést okozhatna."
    },
    {
     "id": "c_kuszob",
@@ -342,7 +342,7 @@
       "msg": "Ez $3h_0/2$. A küszöb a $h_0$ és $3h_0$ szint közepe: $(h_0+3h_0)/2=2h_0$."
      }
     ],
-    "explain": "**Képlet:** $\\vartheta_1=\\dfrac{h_0+3h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $3h_0\\mapsto3{,}45\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta_1=4{,}6/2=2{,}3\\ \\mathrm{V}$\n\nKüszöbök: $-2{,}3$, $0$ és $+2{,}3\\ \\mathrm{V}$. A vett szint és a legközelebbi küszöb távolsága mindig $h_0=1{,}15\\ \\mathrm{V}$."
+    "explain": "**Képlet:** $\\vartheta_1=\\dfrac{h_0+3h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $3h_0\\mapsto3{,}45\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta_1=4{,}6/2=2{,}3\\ \\mathrm{V}$\n\nKüszöbök: $-2{,}3$, $0$ és $+2{,}3\\ \\mathrm{V}$. A vett szint és a legközelebbi küszöb távolsága mindig $h_0=1{,}15\\ \\mathrm{V}$.\n\nA $+1$ szimbólum $1{,}15\\ \\mathrm{V}$-os, a $+3$ szimbólum $3{,}45\\ \\mathrm{V}$-os szintet ad áthallás nélkül. A felezőpontjuk mindkettőtől ugyanakkora távolságra van: $2{,}3-1{,}15=1{,}15$ és $3{,}45-2{,}3=1{,}15$. Ez a távolság a tartalék, amelyet az áthallás és a zaj együtt felemészthet. A másik két küszöb a szimmetriából adódik, mert a négy szint a nullára szimmetrikus."
    },
    {
     "id": "c_szoros",
@@ -375,7 +375,7 @@
       "msg": "Felcserélted a szerepeket: $h_0$ a **saját** ($d_k=+1$), $h_1$ az **előző** ($d_{k-1}=-3$) szimbólumot szorozza."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-3$\n\n**Számolva:** $y_k=1{,}15-0{,}75=0{,}4\\ \\mathrm{V}>0$, tehát még helyesen $+1$-et döntünk.\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,7 | 3,2 | 3,7 | 4,2 | $y>2{,}3$ |\n| $+1$ | 0,4 | 0,9 | 1,4 | 1,9 | $0<y<2{,}3$ |\n| $-1$ | −1,9 | −1,4 | −0,9 | −0,4 | $-2{,}3<y<0$ |\n| $-3$ | −4,2 | −3,7 | −3,2 | −2,7 | $y<-2{,}3$ |\n\nA legszorosabbak: 0,4 V (a 0-tól 0,4-re) és 1,9 V (a 2,3-tól 0,4-re)."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-3$\n\n**Számolva:** $y_k=1{,}15-0{,}75=0{,}4\\ \\mathrm{V}>0$, tehát még helyesen $+1$-et döntünk.\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,7 | 3,2 | 3,7 | 4,2 | $y>2{,}3$ |\n| $+1$ | 0,4 | 0,9 | 1,4 | 1,9 | $0<y<2{,}3$ |\n| $-1$ | −1,9 | −1,4 | −0,9 | −0,4 | $-2{,}3<y<0$ |\n| $-3$ | −4,2 | −3,7 | −3,2 | −2,7 | $y<-2{,}3$ |\n\nA legszorosabbak: 0,4 V (a 0-tól 0,4-re) és 1,9 V (a 2,3-tól 0,4-re).\n\nEz azért a legszorosabb eset, mert az előző szimbólum a lehető legnagyobb amplitúdójú, és a saját szimbólummal ellentétes előjelű. A maradéka $0{,}25\\cdot3=0{,}75\\ \\mathrm{V}$, és ennyivel csökkenti az $1{,}15\\ \\mathrm{V}$-os saját jelet. A mintának $0$ és $2{,}3\\ \\mathrm{V}$ között kell maradnia, hogy a vevő $+1$-et döntsön. A $0{,}4\\ \\mathrm{V}$ ebben a sávban van, tehát a döntés helyes, de a tartalék az eredeti $1{,}15\\ \\mathrm{V}$-ról $0{,}4\\ \\mathrm{V}$-ra csökkent."
    },
    {
     "id": "c_szem_kepl",
@@ -446,7 +446,7 @@
       "msg": "A legnagyobb $\\lvert d_{k-1}\\rvert$ nem $M$, hanem $M-1$ (négy szintnél 3)."
      }
     ],
-    "explain": "Szemnyílás $=2\\big(h_0-(M-1)h_1\\big)$; a szem nyitott, ha ez pozitív, azaz $h_0>(M-1)h_1$."
+    "explain": "A szomszédos vett szintek távolsága $2h_0$, mert a $d_k$ értékek kettesével követik egymást. Az áthallás ezt a közt mindkét oldalról szűkíti.\n\n- A legnagyobb szimbólum amplitúdója $M-1$, ezért az áthallás legfeljebb $(M-1)h_1$ nagyságú.\n- A felső szint legrosszabb mintája ennyivel lejjebb, az alsó szinté ennyivel feljebb kerül.\n\nA megmaradó rés:\n\n$$2h_0-2(M-1)h_1=2\\big(h_0-(M-1)h_1\\big)$$\n\nA szem akkor nyitott, ha ez pozitív, azaz $h_0>(M-1)h_1$. A képletből látszik, hogy több szintnél ugyanaz az elemi jel kisebb szemnyílást ad."
    },
    {
     "id": "c_szem",
@@ -479,7 +479,7 @@
       "msg": "Ez kétszintű ($M=2$) szemre jönne ki. Négy szintnél $(M-1)h_1=3\\cdot0{,}25$."
      }
     ],
-    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}15-0{,}75)=0{,}8\\ \\mathrm{V}$\n\nA táblázatból is: $2{,}7-1{,}9=0{,}8\\ \\mathrm{V}$. A szemábra három, egyenként 0,8 V magas szemet mutat, a küszöbvonalak a szemek közepén futnak."
+    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}15\\ \\mathrm{V}$, $h_1\\mapsto0{,}25\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}15-0{,}75)=0{,}8\\ \\mathrm{V}$\n\nA táblázatból is: $2{,}7-1{,}9=0{,}8\\ \\mathrm{V}$. A szemábra három, egyenként 0,8 V magas szemet mutat, a küszöbvonalak a szemek közepén futnak.\n\nNégy szintnél a legnagyobb amplitúdó $3$, ezért szerepel a képletben $M-1=3$. Áthallás nélkül a szomszédos szintek között $2\\cdot1{,}15=2{,}3\\ \\mathrm{V}$ volna a rés. Az áthallás ebből felülről és alulról is elvesz $0{,}75\\ \\mathrm{V}$-ot, így marad $0{,}8\\ \\mathrm{V}$. A pozitív eredmény azt jelenti, hogy zaj nélkül minden minta a helyes sávba esik. A küszöbtől számított legkisebb távolság a nyílás fele, $0{,}4\\ \\mathrm{V}$, és ennyi marad tartaléknak a zaj ellen."
    },
    {
     "id": "c_alkalmas",
@@ -521,7 +521,7 @@
       "msg": "Nézd meg a feltételt: $1{,}15>3\\cdot0{,}25=0{,}75$ teljesül, a táblázatban 0 hibás eset van, a szem nyitott (0,8 V)."
      }
     ],
-    "explain": "**Igen, alkalmas:** $h_0=1{,}15>(M-1)h_1=0{,}75$, a szem nyitott (0,8 V). Nyolc szintre már nem volna jó: $7\\cdot0{,}25=1{,}75>1{,}15$."
+    "explain": "**Igen, alkalmas.** Azt kell megnézni, hogy a legrosszabb áthallás kisebb-e a szint és a küszöb távolságánál. A szint és a küszöb távolsága $h_0=1{,}15\\ \\mathrm{V}$, a legnagyobb áthallás négy szintnél $(M-1)h_1=3\\cdot0{,}25=0{,}75\\ \\mathrm{V}$. Mivel $1{,}15>0{,}75$, a szem nyitott, a nyílása $0{,}8\\ \\mathrm{V}$, tehát zaj nélkül mind a 16 esetben helyes a döntés.\n\nNyolc szintre ugyanez az elemi jel már nem volna jó, mert ott a legnagyobb áthallás $7\\cdot0{,}25=1{,}75\\ \\mathrm{V}$, és ez nagyobb $1{,}15\\ \\mathrm{V}$-nál."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| minta | $y_k=1{,}15\\,d_k+0{,}25\\,d_{k-1}$ V |\n| a) időrések 1–6 | (−1,4 v. −0,9); 0,9; 1,4; −0,9; −1,4; 0,9 V |\n| b) | **van ISI** (0,9 vagy 1,4 V), de hibás döntés nincs ($0{,}9>0$) |\n| c) küszöbök | $0$, $\\pm2h_0=\\pm2{,}3$ V |\n| c) szem | $1{,}15>3\\cdot0{,}25$: nyitott, 0,8 V — **alkalmas** |\n\n**Csapdák:** „nincs ISI, mert jól döntünk” — összemossa a kettőt; a négyszintű küszöb $\\pm2h_0$, nem $\\pm2$ V.",
@@ -585,7 +585,7 @@
       "msg": "Az előző szimbólum is $+1$, a farok **hozzáadódik**: $1{,}25+0{,}45$."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_k=1{,}25+0{,}45=1{,}7\\ \\mathrm{V}$\n\nA kettővel korábbi szimbólum elemi jele ($11T/4>2T$) már nulla, ezért csak két tag van."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto1$\n\n**Számolva:** $y_k=1{,}25+0{,}45=1{,}7\\ \\mathrm{V}$\n\nA kettővel korábbi szimbólum elemi jele ($11T/4>2T$) már nulla, ezért csak két tag van.\n\nA mintavétel az időrés $3T/4$-es pontjában történik. Ekkor a saját elemi jel az első lépcsőjén tart, ez $h(3T/4)=1{,}25\\ \\mathrm{V}$. Az előző szimbólum elemi jele egy $T$ idővel korábban indult, ezért az a második lépcsőjén van, $h(7T/4)=0{,}45\\ \\mathrm{V}$. Mindkét szimbólum $+1$, így a két hatás erősíti egymást. Az áthallás nélküli minta $1{,}25\\ \\mathrm{V}$ volna, a többlet teljes egészében az előző szimbólumtól származik."
    },
    {
     "id": "a_2",
@@ -618,7 +618,7 @@
       "msg": "Kimaradt az áthallás ($h_1d_1=-0{,}45$)."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_2=1{,}25-0{,}45=0{,}8\\ \\mathrm{V}$\n\nBitváltás után az előző farok a jel ellen dolgozik."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_2=1{,}25-0{,}45=0{,}8\\ \\mathrm{V}$\n\nBitváltás után az előző farok a jel ellen dolgozik.\n\nA második időrésben a saját bit 1, az első időrésben viszont 0 volt, ezért a két szimbólum előjele ellentétes. A saját elemi jel $+1{,}25\\ \\mathrm{V}$-ot ad, az előző szimbólum második lépcsője pedig $-0{,}45\\ \\mathrm{V}$-ot. Az összeg $0{,}8\\ \\mathrm{V}$, ez a legkisebb pozitív érték, amely binárisan előfordulhat. Azonos bitek után ugyanez az 1-es bit $1{,}7\\ \\mathrm{V}$-ot adna, a rajzon tehát kétféle magas szintet fogsz látni."
    },
    {
     "id": "a_5",
@@ -650,7 +650,7 @@
       "msg": "Előjelhiba: a 0 bit $d=-1$, a jel negatív."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_5=-1{,}25-0{,}45=-1{,}7\\ \\mathrm{V}$\n\nA teljes rajz értékei:\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_{k-1}$ | ±1 | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | −1,7 / −0,8 | 0,8 | 1,7 | −0,8 | −1,7 | 0,8 |\n\nAz 1. időrés két értéke azért, mert az előtte lévő bit ismeretlen (…)."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $y_5=-1{,}25-0{,}45=-1{,}7\\ \\mathrm{V}$\n\nA teljes rajz értékei:\n\n| időrés | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|\n| bit | 0 | 1 | 1 | 0 | 0 | 1 |\n| $d_{k-1}$ | ±1 | −1 | +1 | +1 | −1 | −1 |\n| $y_k$ [V] | −1,7 / −0,8 | 0,8 | 1,7 | −0,8 | −1,7 | 0,8 |\n\nAz 1. időrés két értéke azért, mert az előtte lévő bit ismeretlen (…).\n\nA negyedik és az ötödik bit is 0, ezért $d_4=d_5=-1$. A saját elemi jel első lépcsője és az előző elemi jel második lépcsője is negatív, tehát a nagyságuk összeadódik. Ez a legnegatívabb érték, amelyet a bináris jel felvehet, és a harmadik időrés $1{,}7\\ \\mathrm{V}$-jának tükörképe. A rajzon a negyedik időrésben $-0{,}8\\ \\mathrm{V}$, az ötödikben $-1{,}7\\ \\mathrm{V}$ látszik, pedig a bit mindkettőben 0. Ez a különbség maga az áthallás."
    },
    {
     "id": "b",
@@ -679,7 +679,7 @@
       }
      ]
     },
-    "explain": "| $d_k$ | $d_{k-1}=-1$ | $d_{k-1}=+1$ | döntés ($\\vartheta=0$) |\n|---|---|---|---|\n| $+1$ | $0{,}8$ | $1{,}7$ | mindkettő $>0$: jó |\n| $-1$ | $-1{,}7$ | $-0{,}8$ | mindkettő $<0$: jó |\n\n**Van** szimbólumközti áthallás, de két szintnél a 0,45-ös farok nem viszi át az 1,25-ös jelet a 0-n."
+    "explain": "Két külön kérdésre kell válaszolni: van-e áthallás, és okoz-e hibát.\n\n**Van áthallás**, mert ugyanahhoz a $d_k$ értékhez kétféle minta tartozik attól függően, hogy mi volt az előző szimbólum. Az előző elemi jel a mintavétel pillanatában még $h(7T/4)=0{,}45\\ \\mathrm{V}$.\n\n| $d_k$ | $d_{k-1}=-1$ | $d_{k-1}=+1$ | döntés ($\\vartheta=0$) |\n|---|---|---|---|\n| $+1$ | $0{,}8$ | $1{,}7$ | mindkettő $>0$: jó |\n| $-1$ | $-1{,}7$ | $-0{,}8$ | mindkettő $<0$: jó |\n\n**Hibát viszont nem okoz**, mert két szintnél a $0{,}45$-ös áthallás nem viszi át az $1{,}25$-ös jelet a nullán. A helyes döntésből tehát nem következik, hogy nincs áthallás, és az áthallásból sem következik, hogy a döntés hibás."
    },
    {
     "id": "c_kuszob_kepl",
@@ -725,7 +725,7 @@
       "msg": "A $h_0$ maga a $+1$-es vett szint. A küszöb a $+1$-es és $+3$-as szint között van."
      }
     ],
-    "explain": "$\\vartheta_1=\\dfrac{h_0+3h_0}{2}=2h_0$, mert onnan a két szomszédos vett szint egyforma messze van ($h_0$-ra). Hasonlóan $\\vartheta_0=0$, $\\vartheta_{-1}=-2h_0$."
+    "explain": "A $+1$ szimbólum vett szintje $h_0$, a $+3$ szimbólumé $3h_0$. A vevő a közelebbi szintre dönt, ezért a küszöb a kettő számtani közepe:\n\n$$\\vartheta_1=\\frac{h_0+3h_0}{2}=2h_0$$\n\nInnen a két szomszédos szint egyforma messze, $h_0$ távolságra van. Ugyanígy a $-1$ és a $+1$ szintje közötti küszöb $\\vartheta_0=0$, a $-3$ és a $-1$ szintje közötti pedig $\\vartheta_{-1}=-2h_0$. Az áthallás a szintek köré szimmetrikusan szórja a mintákat, ezért a küszöbök helyét nem tolja el."
    },
    {
     "id": "c_kuszob",
@@ -758,7 +758,7 @@
       "msg": "Ez a $+3$-as vett szint ($3h_0$), nem a küszöb."
      }
     ],
-    "explain": "**Képlet:** $\\vartheta_1=\\dfrac{h_0+3h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $3h_0\\mapsto3{,}75\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta_1=5/2=2{,}5\\ \\mathrm{V}$\n\nKüszöbök: $-2{,}5$, $0$ és $+2{,}5\\ \\mathrm{V}$. A vett szint és a legközelebbi küszöb távolsága $h_0=1{,}25\\ \\mathrm{V}$."
+    "explain": "**Képlet:** $\\vartheta_1=\\dfrac{h_0+3h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $3h_0\\mapsto3{,}75\\ \\mathrm{V}$\n\n**Számolva:** $\\vartheta_1=5/2=2{,}5\\ \\mathrm{V}$\n\nKüszöbök: $-2{,}5$, $0$ és $+2{,}5\\ \\mathrm{V}$. A vett szint és a legközelebbi küszöb távolsága $h_0=1{,}25\\ \\mathrm{V}$.\n\nAz áthallás nélküli vett szintek $1{,}25\\ \\mathrm{V}$ és $3{,}75\\ \\mathrm{V}$, ezért a felezőpontjuk $2{,}5\\ \\mathrm{V}$. Ellenőrzésként $3{,}75-2{,}5=1{,}25$ és $2{,}5-1{,}25=1{,}25$, tehát a küszöb tényleg középen van. Ez az $1{,}25\\ \\mathrm{V}$ az a tartalék, amelyet az áthallás nem léphet túl. A következő lépésekben ezért azt kell megnézni, mekkora áthallást okozhat egy $\\pm3$ amplitúdójú előző szimbólum."
    },
    {
     "id": "c_minta",
@@ -790,7 +790,7 @@
       "msg": "Felcserélted a szerepeket: $h_0$ a saját ($+1$), $h_1$ az előző ($+3$) szimbólumot szorozza: $1{,}25\\cdot1+0{,}45\\cdot3$."
      }
     ],
-    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto3$\n\n**Számolva:** $y_k=1{,}25+1{,}35=2{,}6\\ \\mathrm{V}$\n\nEz **a 2,5 V-os küszöb fölött** van: a vevő $+3$-at dönt $+1$ helyett. Hibás döntés (és csak 0,1 V-tal, nem „bőven”)."
+    "explain": "**Képlet:** $y_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $d_k\\mapsto1$, $d_{k-1}\\mapsto3$\n\n**Számolva:** $y_k=1{,}25+1{,}35=2{,}6\\ \\mathrm{V}$\n\nEz **a 2,5 V-os küszöb fölött** van: a vevő $+3$-at dönt $+1$ helyett. Hibás döntés (és csak 0,1 V-tal, nem „bőven”).\n\nAz előző szimbólum amplitúdója $3$, ezért a második lépcsője $3\\cdot0{,}45=1{,}35\\ \\mathrm{V}$-ot ad a mintához. Ez több, mint a saját szimbólum $1{,}25\\ \\mathrm{V}$-os járuléka. A $+1$ szimbólum mintájának $0$ és $2{,}5\\ \\mathrm{V}$ között kellene lennie, de az áthallás $1{,}25\\ \\mathrm{V}$-nál nagyobb, ezért kitolja a mintát ebből a sávból. A hiba zaj nélkül is minden alkalommal bekövetkezik, amikor ez a két szimbólum követi egymást."
    },
    {
     "id": "c_atlep",
@@ -819,7 +819,7 @@
       }
      ]
     },
-    "explain": "$1{,}25-1{,}35=-0{,}1<0$, ezért a vevő negatív szimbólumot dönt. Mind a 16 eset ($y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$ V):\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,4 | 3,3 | 4,2 | 5,1 | $y>2{,}5$ |\n| $+1$ | −0,1 | 0,8 | 1,7 | 2,6 | $0<y<2{,}5$ |\n| $-1$ | −2,6 | −1,7 | −0,8 | 0,1 | $-2{,}5<y<0$ |\n| $-3$ | −5,1 | −4,2 | −3,3 | −2,4 | $y<-2{,}5$ |"
+    "explain": "A nullás küszöböt akkor lépi át a minta, ha az áthallás megfordítja az előjelét. A $d_k=+1$ és $d_{k-1}=-3$ esetben $1{,}25-1{,}35=-0{,}1<0$, ezért a vevő negatív szimbólumot dönt. Mind a 16 eset ($y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$, voltban):\n\n| $d_k$ | $d_{k-1}=-3$ | $-1$ | $+1$ | $+3$ | helyes sáv |\n|---|---|---|---|---|---|\n| $+3$ | 2,4 | 3,3 | 4,2 | 5,1 | $y>2{,}5$ |\n| $+1$ | −0,1 | 0,8 | 1,7 | 2,6 | $0<y<2{,}5$ |\n| $-1$ | −2,6 | −1,7 | −0,8 | 0,1 | $-2{,}5<y<0$ |\n| $-3$ | −5,1 | −4,2 | −3,3 | −2,4 | $y<-2{,}5$ |\n\nA $+3$ után álló $-1$ ennek a tükörképe, ott a minta $+0{,}1\\ \\mathrm{V}$. A $d_k=+3$, $d_{k-1}=-3$ és a $d_k=-1$, $d_{k-1}=-3$ eset is hibás, de ott a minta a $2{,}5$, illetve a $-2{,}5\\ \\mathrm{V}$-os küszöböt lépi át. A $d_k=+1$, $d_{k-1}=-1$ esetben a döntés jó, mert a minta $0{,}8\\ \\mathrm{V}$."
    },
    {
     "id": "c_db",
@@ -859,7 +859,7 @@
       "msg": "A $+3$-as sorban felfelé nincs küszöb (és a $-3$-asban lefelé), oda a farok nem okoz hibát. A középső két sorban 2–2, a szélsőkben 1–1 hiba van."
      }
     ],
-    "explain": "**6 hibás eset:** $+1$ sorban 2 ($-0{,}1$ és $2{,}6$), $-1$ sorban 2 ($-2{,}6$ és $0{,}1$), $+3$ és $-3$ sorban 1–1 ($2{,}4$, $-2{,}4$). Minden hiba oka: $3\\cdot0{,}45=1{,}35>1{,}25$.",
+    "explain": "A táblázat minden sorában azt kell megnézni, melyik minta esik a helyes sávon kívülre.\n\n- A $+1$ sorában kettő: $-0{,}1$ és $2{,}6$.\n- A $-1$ sorában kettő: $-2{,}6$ és $0{,}1$.\n- A $+3$ sorában egy: $2{,}4$.\n- A $-3$ sorában egy: $-2{,}4$.\n\nEz összesen **6 hibás eset**. Mindegyiknek ugyanaz az oka: a $\\pm3$ amplitúdójú előző szimbólum áthallása $3\\cdot0{,}45=1{,}35\\ \\mathrm{V}$, és ez nagyobb a szint és a küszöb $1{,}25\\ \\mathrm{V}$-os távolságánál. A szélső szinteknek csak az egyik oldalán van küszöb, ezért ott csak egy irányban lehet hibázni.",
     "reviewed": [
      "N6"
     ]
@@ -903,7 +903,7 @@
       "msg": "Ez $h_0-(M-1)h_1$; a szemnyílás ennek kétszerese."
      }
     ],
-    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}25-1{,}35)=-0{,}2\\ \\mathrm{V}$\n\nA negatív nyílás: a $+3$-as csoport alja (2,4) a $+1$-es teteje (2,6) alatt van. A szemábrán a szomszédos vonalcsoportok átfednek, a küszöbvonalak átmennek rajtuk."
+    "explain": "**Képlet:** $e=2\\big(h_0-(M-1)h_1\\big)$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}25\\ \\mathrm{V}$, $h_1\\mapsto0{,}45\\ \\mathrm{V}$, $M\\mapsto4$\n\n**Számolva:** $e=2\\,(1{,}25-1{,}35)=-0{,}2\\ \\mathrm{V}$\n\nA negatív nyílás: a $+3$-as csoport alja (2,4) a $+1$-es teteje (2,6) alatt van. A szemábrán a szomszédos vonalcsoportok átfednek, a küszöbvonalak átmennek rajtuk.\n\nÁthallás nélkül a szomszédos szintek között $2\\cdot1{,}25=2{,}5\\ \\mathrm{V}$ volna a rés. A legnagyobb áthallás $3\\cdot0{,}45=1{,}35\\ \\mathrm{V}$, és ez felülről is, alulról is ennyivel szűkíti a rést, tehát összesen $2{,}7\\ \\mathrm{V}$-ot venne el a $2{,}5\\ \\mathrm{V}$-ból. Ezért lesz az eredmény negatív. A negatív szemnyílás nem valódi magasság, hanem azt mutatja meg, mennyire lapolódnak át a szomszédos szintek mintái, vagyis a szem zárt."
    },
    {
     "id": "c_alkalmas",
@@ -945,7 +945,7 @@
       "msg": "Két szintnél még jó volt, de négynél az előző $\\pm3$-as szimbólum farka $1{,}35\\ \\mathrm{V}>h_0=1{,}25\\ \\mathrm{V}$: 6 hibás eset, zárt szem."
      }
     ],
-    "explain": "**Nem alkalmas:** $h_0=1{,}25<(M-1)h_1=1{,}35$, a szem zárt, 16-ból 6 eset hibás döntést ad. (Egy 1,15/0,25-ös elemi jelnél épp fordítva: $1{,}15>0{,}75$, alkalmas.)"
+    "explain": "**Nem alkalmas.** A szint és a küszöb távolsága $h_0=1{,}25\\ \\mathrm{V}$, a legnagyobb áthallás viszont $(M-1)h_1=3\\cdot0{,}45=1{,}35\\ \\mathrm{V}$. Mivel az áthallás a nagyobb, a szem zárt, és a 16 esetből 6 már zaj nélkül is hibás döntést ad.\n\nKét szintre ugyanez az elemi jel még megfelelt, mert ott az áthallás csak $0{,}45\\ \\mathrm{V}$. Egy $1{,}15$ és $0{,}25\\ \\mathrm{V}$-os lépcsőkből álló elemi jel viszont négy szintre is alkalmas, mert ott $1{,}15>0{,}75$. A döntő tehát a két lépcső aránya: négy szinthez $h_0>3h_1$ kell."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| minta | $y_k=1{,}25\\,d_k+0{,}45\\,d_{k-1}$ V |\n| a) időrések 1–6 | (−1,7 v. −0,8); 0,8; 1,7; −0,8; −1,7; 0,8 V |\n| b) | **van ISI** (0,8 vagy 1,7 V), hibás döntés nincs ($0{,}8>0$) |\n| c) küszöbök | $0$, $\\pm2h_0=\\pm2{,}5$ V |\n| c) | 6 hibás eset a 16-ból; $1{,}25<3\\cdot0{,}45$: zárt szem — **nem alkalmas** |\n\n**Csapdák:** a küszöb $2h_0=2{,}5$ V, nem 2 V (a 2,6 csak 0,1 V-tal van fölötte); a b)-re „van ISI, csak nem okoz hibát”. Mindig a teljes táblázattal vagy a $h_0>(M-1)h_1$ feltétellel dönts.",
@@ -1015,7 +1015,7 @@
       "msg": "A mintavételi tételt fordítottad meg ($2R_s$). Nyquist szerint $R_s$ szimbólum/s ISI nélkül már $R_s/2$ sávon átvihető."
      }
     ],
-    "explain": "**Képlet:** $B_{\\min}=\\dfrac{1}{2T}=\\dfrac{R_s}{2}$\n\n**Behelyettesítés:** $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $B_{\\min}=60\\ \\mathrm{kHz}$. A gyakorlati, lekerekített szűrő ennél szélesebb."
+    "explain": "**Képlet:** $B_{\\min}=\\dfrac{1}{2T}=\\dfrac{R_s}{2}$\n\n**Behelyettesítés:** $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $B_{\\min}=60\\ \\mathrm{kHz}$. A gyakorlati, lekerekített szűrő ennél szélesebb.\n\nAz ISI-mentes átvitelhez a Nyquist-feltételnek kell teljesülnie, és a legkeskenyebb spektrum, amely ezt teljesíti, az $R_s/2$ sávhatárú ideális aluláteresztő. Másképp fogalmazva egy $B$ sávszélességű alapsávi csatornán másodpercenként legfeljebb $2B$ szimbólum vihető át áthallás nélkül. Ellenőrzésként $2\\cdot60\\ \\mathrm{kHz}$ éppen $120\\ \\mathrm{kBd}$. A bitsebesség itt nem számít, mert a sávot a szimbólumok sűrűsége határozza meg."
    },
    {
     "id": "miert",
@@ -1044,7 +1044,7 @@
       }
      ]
     },
-    "explain": "ISI-mentes az átvitel, ha $\\sum_k H(f-k/T)$ állandó. A legkeskenyebb ilyen $H(f)$ a $|f|\\le1/(2T)=R_s/2$ ideális aluláteresztő. Ennél keskenyebb szűrővel a példányok közt rés marad, ISI keletkezik."
+    "explain": "Az átvitel akkor ISI-mentes, ha a spektrum $1/T$-vel eltolt példányainak összege állandó, tehát $\\sum_k H(f-k/T)$ nem függ a frekvenciától. A példányok $1/T=R_s=120\\ \\mathrm{kHz}$ távolságra vannak egymástól. A legkeskenyebb megfelelő $H(f)$ az az ideális aluláteresztő, amely a $|f|\\le1/(2T)=R_s/2$ sávot tölti ki, mert ennek a példányai éppen hézag nélkül illeszkednek.\n\nHa a szűrő ennél keskenyebb, a példányok között rés marad. Ott az összeg nulla, máshol nem, tehát ISI keletkezik. A zajra hivatkozó válasz azért hibás, mert a keskenyebb szűrő kevesebb zajt enged át. A zaj miatt tehát inkább szűkíteni érdemes a sávot, az alsó határt az ISI szabja meg."
    },
    {
     "id": "hogyan",
@@ -1074,7 +1074,7 @@
       }
      ]
     },
-    "explain": "$R_b=R_s\\log_2M$: ha $R_s$ kötött, csak a szintszám $M$ növelésével nő a bitsebesség. Ára: sűrűbb szintek, nagyobb jel-zaj viszony kell."
+    "explain": "A bitsebesség két tényező szorzata: $R_b=R_s\\log_2M$. A jelzési sebesség a rendszer adottsága, $120\\ \\mathrm{kBd}$, ezért csak a szintszám, $M$ növelésével nőhet a bitsebesség. Binárisan $120\\ \\mathrm{kbit/s}$ menne át, az $500\\ \\mathrm{kbit/s}$ eléréséhez egy szimbólumnak több bitet kell hordoznia.\n\nEnnek ára van: ugyanakkora csúcsérték mellett a szintek sűrűbben helyezkednek el, ezért nagyobb jel-zaj viszony kell az ugyanolyan biztos döntéshez. Az $500\\ \\mathrm{kBd}$-os bináris jel azért nem megoldás, mert ahhoz legalább $250\\ \\mathrm{kHz}$-es sáv kellene. A csatornákra bontás ugyanazt a kapacitást osztja szét, a hibavédő kód pedig csökkenti a hasznos bitsebességet."
    },
    {
     "id": "bitszam",
@@ -1108,7 +1108,7 @@
       "msg": "A bitszám csak egész lehet ($M=2^k$ szint). $4{,}17$-ből felfelé kerekítve 5."
      }
     ],
-    "explain": "**Képlet:** $\\log_2M=\\left\\lceil\\dfrac{R_b}{R_s}\\right\\rceil$\n\n**Behelyettesítés:** $R_b\\mapsto500\\cdot10^3\\ \\mathrm{bit/s}$, $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $R_b/R_s=4{,}17$, felfelé kerekítve $\\log_2M=5$.\n\nA bitszám a hányados felfelé kerekítve ($\\log_2M\\ge R_b/R_s$). Négy bit nem elég (480 kbit/s)."
+    "explain": "**Képlet:** $\\log_2M=\\left\\lceil\\dfrac{R_b}{R_s}\\right\\rceil$\n\n**Behelyettesítés:** $R_b\\mapsto500\\cdot10^3\\ \\mathrm{bit/s}$, $R_s\\mapsto120\\cdot10^3\\ \\mathrm{Bd}$\n\n**Számolva:** $R_b/R_s=4{,}17$, felfelé kerekítve $\\log_2M=5$.\n\nA bitszám a hányados felfelé kerekítve ($\\log_2M\\ge R_b/R_s$). Négy bit nem elég (480 kbit/s).\n\nA hányados azt mutatja meg, hány bit jut átlagosan egy szimbólumra, ha pontosan a kért sebességet akarod elérni. Ez $4{,}17$, de a szintek számát kettő hatványának választjuk, ezért egész bitszám kell. Lefelé kerekíteni nem szabad, mert négy bittel csak $4\\cdot120=480\\ \\mathrm{kbit/s}$ menne át, és ez kevesebb a szükségesnél. Öt bittel $600\\ \\mathrm{kbit/s}$ érhető el, ez már elég."
    },
    {
     "id": "M",
@@ -1140,7 +1140,7 @@
       "msg": "Az 5 a bit/szimbólum. A szintek száma $M=2^5$."
      }
     ],
-    "explain": "**Képlet:** $M=2^{\\log_2M}$. **Behelyettesítés:** $\\log_2M\\mapsto5$. **Számolva:** $M=32$: **32 szintű PAM**. Ennyi szint kell a kért bitsebességhez."
+    "explain": "**Képlet:** $M=2^{\\log_2M}$. **Behelyettesítés:** $\\log_2M\\mapsto5$. **Számolva:** $M=32$: **32 szintű PAM**. Ennyi szint kell a kért bitsebességhez.\n\nEgy szimbólum öt bitet hordoz, és minden ötbites kombinációhoz külön amplitúdószint kell. Öt bitből $2\\cdot2\\cdot2\\cdot2\\cdot2=32$ különböző kombináció képezhető. A 16 szint kevés volna, mert az csak négy bitet jelent szimbólumonként. Figyelj arra, hogy a szintszám a bitszámmal exponenciálisan nő: egyetlen további bitért meg kell duplázni a szintek számát."
    },
    {
     "id": "Rb",
@@ -1173,7 +1173,7 @@
       "msg": "Ez 16-PAM (4 bit/szimbólum), ami kevés. 5 bittel számolj."
      }
     ],
-    "explain": "**Képlet:** $R_b=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto120\\ \\mathrm{kBd}$, $\\log_2M\\mapsto5$. **Számolva:** $R_b=600\\ \\mathrm{kbit/s}\\ge500\\ \\mathrm{kbit/s}$. A 100 kbit/s többlet pl. hibavédő kódolásra használható."
+    "explain": "**Képlet:** $R_b=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto120\\ \\mathrm{kBd}$, $\\log_2M\\mapsto5$. **Számolva:** $R_b=600\\ \\mathrm{kbit/s}\\ge500\\ \\mathrm{kbit/s}$. A 100 kbit/s többlet pl. hibavédő kódolásra használható.\n\nMásodpercenként $120$ ezer szimbólum megy át, és mindegyik öt bitet visz, ezért a szorzatuk a bitsebesség. Az eredmény nagyobb a kért $500\\ \\mathrm{kbit/s}$-nál, mert a bitszámot felfelé kellett kerekíteni. A sávszélesség közben nem változott, hiszen azt a $120\\ \\mathrm{kBd}$ jelzési sebesség szabja meg, nem a bitsebesség."
    },
    {
     "id": "elemi",
@@ -1236,7 +1236,7 @@
       "msg": "A 90 kHz a sáv vége, $(1+\\alpha)R_s/2$. A lapos rész $(1-\\alpha)R_s/2$-ig tart."
      }
     ],
-    "explain": "**Képlet:** $f_1=(1-\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $f_1=30\\ \\mathrm{kHz}$. Innen indul a koszinuszos átmenet."
+    "explain": "**Képlet:** $f_1=(1-\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $f_1=30\\ \\mathrm{kHz}$. Innen indul a koszinuszos átmenet.\n\nAz emelt koszinuszos spektrum átmenete az $R_s/2=60\\ \\mathrm{kHz}$-es pontra szimmetrikus. Az átmenet mindkét irányban $\\alpha R_s/2=30\\ \\mathrm{kHz}$ széles, ezért a lapos rész $60-30=30\\ \\mathrm{kHz}$-ig tart. Kisebb $\\alpha$ esetén a lapos rész hosszabb. Ha $\\alpha=0$, a $60\\ \\mathrm{kHz}$-es ideális aluláteresztőt kapod vissza, $\\alpha=1$ esetén pedig egyáltalán nincs lapos rész."
    },
    {
     "id": "savveg",
@@ -1270,7 +1270,7 @@
       "msg": "A 60 kHz a félérték. $\\alpha=0{,}5$-tel a sáv tovább tart, $(1+\\alpha)R_s/2$-ig."
      }
     ],
-    "explain": "**Képlet:** $B=(1+\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $B=90\\ \\mathrm{kHz}$. $\\alpha=1$-gyel 120 kHz lenne."
+    "explain": "**Képlet:** $B=(1+\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto120\\ \\mathrm{kBd}$. **Számolva:** $B=90\\ \\mathrm{kHz}$. $\\alpha=1$-gyel 120 kHz lenne.\n\nAz átmenet a $60\\ \\mathrm{kHz}$-es félértékpont fölé ugyanannyival nyúlik, amennyivel alatta kezdődik, tehát $30\\ \\mathrm{kHz}$-cel. A sáv vége ezért $60+30=90\\ \\mathrm{kHz}$. Ez másfélszerese az elméleti minimumnak, a többlet a lekerekítés ára. Cserébe a szűrő megvalósítható, és az elemi jel időben gyorsabban lecseng, ezért a mintavétel kisebb pontatlansága kevesebb áthallást okoz."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $B_{\\min}=R_s/2=60$ kHz (Nyquist, $\\alpha=0$) |\n| b) | $500/120=4{,}17\\to5$ bit: **32 szintű PAM**, $R_b=600$ kbit/s |\n| c) | emelt koszinusz: lapos 30 kHz-ig, félérték 60 kHz, vége 90 kHz ($\\alpha=0{,}5$) |\n\n**Csapdák:** alapsávi jelnél $B=(1+\\alpha)R_s/2$, nem $(1+\\alpha)R_s$; a bitszámot **felfelé** kerekítjük (16 szint kevés: 480 kbit/s); a félérték $R_s/2$-nél van (a 30 kHz-es félértékű harang nem Nyquist-jel); FDM/TDM nem válasz.",
@@ -1327,7 +1327,7 @@
       "msg": "Ez $120\\ \\mathrm{kBd}$ jelzési sebességhez tartozna. Itt $R_s=130\\ \\mathrm{kBd}$."
      }
     ],
-    "explain": "**Képlet:** $B_{\\min}=R_s/2$. **Behelyettesítés:** $R_s\\mapsto130\\cdot10^3\\ \\mathrm{Bd}$. **Számolva:** $B_{\\min}=65\\ \\mathrm{kHz}$."
+    "explain": "**Képlet:** $B_{\\min}=R_s/2$. **Behelyettesítés:** $R_s\\mapsto130\\cdot10^3\\ \\mathrm{Bd}$. **Számolva:** $B_{\\min}=65\\ \\mathrm{kHz}$.\n\nA Nyquist-feltétel szerint $B$ szélességű alapsávban másodpercenként legfeljebb $2B$ szimbólum vihető át áthallás nélkül. A $130\\ \\mathrm{kBd}$ jelzési sebességhez ezért legalább ennek a fele kell, $65\\ \\mathrm{kHz}$. Ezt a határt csak az ideális aluláteresztő éri el. Az $500\\ \\mathrm{kbit/s}$-os bitsebességgel itt nem kell számolni, mert a szükséges sáv csak a szimbólumok sűrűségétől függ."
    },
    {
     "id": "bitszam",
@@ -1360,7 +1360,7 @@
       "msg": "Lefelé kerekítettél: $3\\cdot130=390<500\\ \\mathrm{kbit/s}$. Felfelé kell kerekíteni."
      }
     ],
-    "explain": "**Képlet:** $\\log_2M=\\left\\lceil\\dfrac{R_b}{R_s}\\right\\rceil$\n\n**Behelyettesítés:** $R_b\\mapsto500\\ \\mathrm{kbit/s}$, $R_s\\mapsto130\\ \\mathrm{kBd}$\n\n**Számolva:** $R_b/R_s=3{,}85$, felfelé kerekítve $\\log_2M=4$ bit/szimbólum.\n\nA bitszám a hányados felfelé kerekítve ($\\log_2M\\ge R_b/R_s$)."
+    "explain": "**Képlet:** $\\log_2M=\\left\\lceil\\dfrac{R_b}{R_s}\\right\\rceil$\n\n**Behelyettesítés:** $R_b\\mapsto500\\ \\mathrm{kbit/s}$, $R_s\\mapsto130\\ \\mathrm{kBd}$\n\n**Számolva:** $R_b/R_s=3{,}85$, felfelé kerekítve $\\log_2M=4$ bit/szimbólum.\n\nA bitszám a hányados felfelé kerekítve ($\\log_2M\\ge R_b/R_s$).\n\nA hányados azt adja meg, hány bitet kellene egy szimbólumnak átlagosan vinnie. A $3{,}85$ nem egész, ezért a következő egész számra lépünk. Három bit kevés volna, mert azzal csak $3\\cdot130=390\\ \\mathrm{kbit/s}$ menne át. Négy bittel $520\\ \\mathrm{kbit/s}$ érhető el, ez már meghaladja az $500\\ \\mathrm{kbit/s}$-ot. Az ötödik bit fölösleges volna, és sűrűbb szinteket, tehát nagyobb jel-zaj viszonyt követelne."
    },
    {
     "id": "M",
@@ -1384,7 +1384,7 @@
       "msg": "A 32 szint 5 bitet jelent, de már 4 bit is elég: $4\\cdot130=520\\ge500$."
      }
     ],
-    "explain": "**Képlet:** $M=2^{\\log_2M}$\n\n**Behelyettesítés:** $\\log_2M\\mapsto4$\n\n**Számolva:** $M=2^4=16$: **16 szintű PAM**."
+    "explain": "**Képlet:** $M=2^{\\log_2M}$\n\n**Behelyettesítés:** $\\log_2M\\mapsto4$\n\n**Számolva:** $M=2^4=16$: **16 szintű PAM**.\n\nEgy szimbólum négy bitet visz, és minden négybites kombinációhoz külön amplitúdószintet kell rendelni. Négy bitből 16 különböző kombináció képezhető, ezért 16 szint kell. A 8 szint csak három bitet jelentene szimbólumonként, azzal pedig nem érnéd el a kért bitsebességet. Ne keverd össze a bitek számát a szintek számával, a kettő között a kettes alapú hatványozás teremt kapcsolatot."
    },
    {
     "id": "Rb",
@@ -1417,7 +1417,7 @@
       "msg": "Ez a 120 kBd-os 16-PAM. Itt $R_s=130\\ \\mathrm{kBd}$."
      }
     ],
-    "explain": "**Képlet:** $R_b=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto130\\ \\mathrm{kBd}$, $\\log_2M\\mapsto4$. **Számolva:** $R_b=520\\ \\mathrm{kbit/s}\\ge500\\ \\mathrm{kbit/s}$."
+    "explain": "**Képlet:** $R_b=R_s\\log_2M$. **Behelyettesítés:** $R_s\\mapsto130\\ \\mathrm{kBd}$, $\\log_2M\\mapsto4$. **Számolva:** $R_b=520\\ \\mathrm{kbit/s}\\ge500\\ \\mathrm{kbit/s}$.\n\nA rendszer másodpercenként $130$ ezer szimbólumot visz át, mindegyikben négy bittel, ezért a bitsebesség $130\\cdot4=520\\ \\mathrm{kbit/s}$. Ez $20\\ \\mathrm{kbit/s}$-mal több a kértnél, tehát a feltétel teljesül. A többlet abból származik, hogy a $3{,}85$-os hányadost négyre kellett kerekíteni. A sávigény közben változatlan, mert a jelzési sebesség nem nőtt."
    },
    {
     "id": "B05",
@@ -1451,7 +1451,7 @@
       "msg": "A 65 kHz az $\\alpha=0$-s határ, egyben a félérték. $\\alpha=0{,}5$-tel a sáv $(1+\\alpha)R_s/2$-ig tart."
      }
     ],
-    "explain": "**Képlet:** $B=(1+\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto130\\ \\mathrm{kBd}$. **Számolva:** $B=97{,}5\\ \\mathrm{kHz}$. A félérték 65 kHz-nél, a lapos rész 32,5 kHz-ig tart."
+    "explain": "**Képlet:** $B=(1+\\alpha)\\dfrac{R_s}{2}$. **Behelyettesítés:** $\\alpha\\mapsto0{,}5$, $R_s\\mapsto130\\ \\mathrm{kBd}$. **Számolva:** $B=97{,}5\\ \\mathrm{kHz}$. A félérték 65 kHz-nél, a lapos rész 32,5 kHz-ig tart.\n\nAz emelt koszinuszos elemi jel sávja az elméleti minimum $(1+\\alpha)$-szorosa. A minimum itt $65\\ \\mathrm{kHz}$, a lekerekítés ehhez $0{,}5\\cdot65=32{,}5\\ \\mathrm{kHz}$-et ad hozzá. Az átmenet a félértékpontra szimmetrikus, ezért lefelé is ugyanennyit nyúlik, és így kezdődik $32{,}5\\ \\mathrm{kHz}$-nél. A szűrőnek a teljes $97{,}5\\ \\mathrm{kHz}$-et át kell engednie, különben sérül a szimmetria, és ISI keletkezik."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $B_{\\min}=65$ kHz |\n| b) | $500/130=3{,}85\\to4$ bit: **16 szintű PAM**, $R_b=520$ kbit/s |\n| c) | $\\alpha=0{,}5$: $B=97{,}5$ kHz |\n\n**Csapda:** 120 kBd-dal 32 szint kellett, 130 kBd-dal már 16 elég. Mindig számold újra a hányadost.",
@@ -1517,7 +1517,7 @@
       "msg": "Ez a második lépcső magassága. A jel értéke a saját és az előző szimbólum összege: $1{,}05\\cdot1+0{,}15\\cdot(-1)$."
      }
     ],
-    "explain": "**Képlet:** $s_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $h_1\\mapsto0{,}15$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=1{,}05-0{,}15=0{,}9$"
+    "explain": "**Képlet:** $s_k=h_0\\,d_k+h_1\\,d_{k-1}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $h_1\\mapsto0{,}15$, $d_k\\mapsto1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=1{,}05-0{,}15=0{,}9$\n\nA második jelzési időben a saját bit 1, ezért $d_2=+1$, és az elemi jel első szakasza $1{,}05$-ot ad. Az előző bit 0 volt, tehát $d_1=-1$, és az ő elemi jelének második szakasza $-0{,}15$-dal adódik hozzá. A jel ezért kisebb az áthallás nélküli $1{,}05$-nál. A $0{,}9$ a teljes jelzési idő alatt állandó, mert az elemi jel mindkét szakasza vízszintes."
    },
    {
     "id": "s4",
@@ -1558,7 +1558,7 @@
       "msg": "A 0 bit $-1$ amplitúdó: az érték negatív, $-1{,}2$."
      }
     ],
-    "explain": "**Képlet:** $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$\n\n**Behelyettesítés:** $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=-1{,}2$. A teljes sor: az 1. érték $-0{,}9$ vagy $-1{,}2$ (az előtte lévő bit ismeretlen), majd $0{,}9$, $-0{,}9$, $-1{,}2$, $0{,}9$, $1{,}2$."
+    "explain": "**Képlet:** $s_k=1{,}05\\,d_k+0{,}15\\,d_{k-1}$\n\n**Behelyettesítés:** $d_k\\mapsto-1$, $d_{k-1}\\mapsto-1$\n\n**Számolva:** $s_k=-1{,}2$. A teljes sor: az 1. érték $-0{,}9$ vagy $-1{,}2$ (az előtte lévő bit ismeretlen), majd $0{,}9$, $-0{,}9$, $-1{,}2$, $0{,}9$, $1{,}2$.\n\nA negyedik bit és az előtte álló harmadik bit is 0, ezért mindkét szimbólum $-1$. A saját elemi jel $-1{,}05$-ot, az előző elemi jel második szakasza $-0{,}15$-ot ad, és az azonos előjel miatt a nagyságuk összeadódik. Ez a bináris jel legkisebb értéke. A harmadik jelzési időben ugyanez a 0 bit csak $-0{,}9$-et adott, mert ott az előző bit 1 volt."
    },
    {
     "id": "isi",
@@ -1587,7 +1587,7 @@
       }
      ]
     },
-    "explain": "$h(t)\\neq0$ a $(T,2T)$ szakaszon, tehát **van ISI**: binárisan a minták $\\pm0{,}9$ (ellentétes szomszéd) vagy $\\pm1{,}2$ (azonos szomszéd). A döntést binárisan nem rontja el ($0{,}9>0$)."
+    "explain": "Akkor van ISI, ha egy szimbólum mintájába egy másik szimbólum is beleszól. Itt $h(t)=0{,}15\\neq0$ a $(T,2T)$ szakaszon, ezért minden elemi jel belelóg a következő jelzési időbe, tehát **van ISI**. Binárisan a minták így alakulnak:\n\n- $\\pm0{,}9$, ha az előző szimbólum ellentétes előjelű,\n- $\\pm1{,}2$, ha az előző szimbólum azonos előjelű.\n\nA döntést ez binárisan nem rontja el, mert a küszöb nulla, és $0{,}9>0$. Az ISI létezése és a hibás döntés két külön dolog: az első azt jelenti, hogy a minta függ a szomszédtól, a második azt, hogy át is lépi a küszöböt. A Nyquist-feltételre hivatkozó válasz azért téves, mert az elemi jel a következő szimbólum mintavételekor nem nulla."
    },
    {
     "id": "isimax",
@@ -1629,7 +1629,7 @@
       "msg": "Ez $8\\cdot0{,}15$: a legnagyobb amplitúdó nyolc szintnél $M-1=7$ (a szintek $\\pm1\\ldots\\pm7$), nem 8."
      }
     ],
-    "explain": "**Képlet:** $I_{\\max}=(M-1)\\,h_1$\n\n**Behelyettesítés:** $M\\mapsto8$, $h_1\\mapsto0{,}15$\n\n**Számolva:** $I_{\\max}=7\\cdot0{,}15=1{,}05$"
+    "explain": "**Képlet:** $I_{\\max}=(M-1)\\,h_1$\n\n**Behelyettesítés:** $M\\mapsto8$, $h_1\\mapsto0{,}15$\n\n**Számolva:** $I_{\\max}=7\\cdot0{,}15=1{,}05$\n\nAz áthallás nagysága az előző szimbólum amplitúdójának és a második szakasz $0{,}15$-os értékének a szorzata. Akkor a legnagyobb, ha az előző szimbólum a szélső, $\\pm7$-es szint, és a legnagyobb amplitúdó mindig $M-1$. Csak egyetlen előző szimbólumot kell számításba venni, mert az elemi jel $2T$ után már nulla. Binárisan ugyanez az áthallás csak $0{,}15$ volt, a szintszám növelése tehát hétszeresére növelte."
    },
    {
     "id": "felkoz",
@@ -1662,7 +1662,7 @@
       "msg": "A $d_k$ szintek távolságának fele 1, de a vett jelben ez $1{,}05$-tel szorzódik: $1\\cdot1{,}05$."
      }
     ],
-    "explain": "**Képlet:** $\\delta=\\dfrac{2h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$\n\n**Számolva:** $\\delta=1{,}05$\n\nA szintköz $2h_0=2{,}1$, ennek fele a tartalék. A küszöbök: $0$, $\\pm2{,}1$, $\\pm4{,}2$, $\\pm6{,}3$."
+    "explain": "**Képlet:** $\\delta=\\dfrac{2h_0}{2}$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$\n\n**Számolva:** $\\delta=1{,}05$\n\nA szintköz $2h_0=2{,}1$, ennek fele a tartalék. A küszöbök: $0$, $\\pm2{,}1$, $\\pm4{,}2$, $\\pm6{,}3$.\n\nA $d_k$ értékek kettesével követik egymást, a vett szint pedig $h_0d_k$, ezért két szomszédos szint távolsága $2h_0$. A küszöb a kettő között félúton van, tehát minden szint $h_0$ távolságra esik a legközelebbi küszöbtől. Ennyivel mozdulhat el a minta, mielőtt a vevő hibásan döntene. Ez a tartalék nem függ a szintek számától, az áthallás viszont igen, ezért több szintnél az áthallás előbb-utóbb felemészti."
    },
    {
     "id": "nyilas",
@@ -1695,7 +1695,7 @@
       "msg": "Az áthallást is le kell vonni: $1{,}05-1{,}05$."
      }
     ],
-    "explain": "**Képlet:** $\\delta_{\\min}=h_0-(M-1)\\,h_1$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $M\\mapsto8$, $h_1\\mapsto0{,}15$\n\n**Számolva:** $\\delta_{\\min}=1{,}05-1{,}05=0$: a szem **pontosan** bezárul.\n\nPl. $d_k=+1$, $d_{k-1}=-7$: $s_k=0$, éppen a küszöbön."
+    "explain": "**Képlet:** $\\delta_{\\min}=h_0-(M-1)\\,h_1$\n\n**Behelyettesítés:** $h_0\\mapsto1{,}05$, $M\\mapsto8$, $h_1\\mapsto0{,}15$\n\n**Számolva:** $\\delta_{\\min}=1{,}05-1{,}05=0$: a szem **pontosan** bezárul.\n\nPl. $d_k=+1$, $d_{k-1}=-7$: $s_k=0$, éppen a küszöbön.\n\nA fél szintközből ki kell vonni a legnagyobb áthallást, mert a legrosszabb esetben az teljes egészében a küszöb felé tolja a mintát. A két érték itt pontosan egyenlő, ezért nem marad tartalék. A minta zaj nélkül is a küszöbre eshet, ahol a vevő nem tud biztosan dönteni a két szomszédos szimbólum között. Négy szintnél ugyanez a számítás $1{,}05-3\\cdot0{,}15=0{,}6$-ot ad, ott tehát a szem még nyitott."
    },
    {
     "id": "alkalmas",
