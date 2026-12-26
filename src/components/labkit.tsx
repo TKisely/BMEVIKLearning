@@ -10,17 +10,18 @@ export function shuffled<T>(a: T[]): T[] { const b = a.slice(); for (let i = b.l
 
 // ---------- shared round logic ----------
 export type Res = { ok: boolean; ms: number }
-export type Verdict = null | { ok: boolean; msg?: string }
+/** shown: the learner asked for the solution, so it is not called a wrong answer */
+export type Verdict = null | { ok: boolean; msg?: string; shown?: boolean }
 export function useRound(n: number, onFinish: (r: Res[]) => void) {
   const [i, setI] = useState(0)
   const [verdict, setVerdict] = useState<Verdict>(null)
   const [res, setRes] = useState<Res[]>([])
   const t0 = useRef(performance.now())
   useEffect(() => { t0.current = performance.now() }, [i])
-  const answer = (ok: boolean, msg?: string) => {
+  const answer = (ok: boolean, msg?: string, shown?: boolean) => {
     if (verdict) return
     const r = [...res, { ok, ms: performance.now() - t0.current }]
-    setRes(r); setVerdict({ ok, msg }); buzz(ok ? 12 : 60)
+    setRes(r); setVerdict({ ok, msg, shown }); buzz(ok ? 12 : 60)
     if (ok) setTimeout(() => next(r), msg ? 1400 : 650)
   }
   const next = (r = res) => {
@@ -39,8 +40,8 @@ export function Banner({ v, onNext }: { v: Verdict; onNext: () => void }) {
   }, [v])
   if (!v) return <div className="lab-banner" />
   return (
-    <div className={'lab-banner ' + (v.ok ? 'ok' : 'bad')}>
-      <span>{v.ok ? '✓ Helyes' : '✗ Nem ez'}{v.msg ? ' · ' : ''}{v.msg && <span dangerouslySetInnerHTML={{ __html: v.msg }} />}</span>
+    <div className={'lab-banner ' + (v.ok || v.shown ? 'ok' : 'bad')}>
+      <span>{v.ok ? '✓ Helyes' : v.shown ? 'Megoldás' : '✗ Nem ez'}{v.msg ? ' · ' : ''}{v.msg && <span dangerouslySetInnerHTML={{ __html: v.msg }} />}</span>
       {!v.ok && <button className="btn" onClick={onNext}>Tovább <kbd>Enter</kbd></button>}
     </div>
   )

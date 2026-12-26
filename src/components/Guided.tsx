@@ -26,8 +26,15 @@ const CALC_KEYS = ['7', '8', '9', '÷', '⌫', '4', '5', '6', '×', '(', '1', '2
 const calcHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\^2(?![\d,(])/g, '²').replace(/\^(−?[\d,]+)/g, '<sup>$1</sup>').replace(/\^\(([^()]*)\)/g, '<sup>$1</sup>').replace(/E(−?\d*)/g, '·10<sup>$1</sup>')
   // rounding and |x| shown as their math signs: fl(x) -> ⌊x⌋, ce(x) -> ⌈x⌉, abs(x) -> |x| (display only)
   .replace(/(fl|ce|abs)\(((?:[^()]|\([^()]*\))*)\)/g, (_, f, x) => (f === 'fl' ? '⌊' : f === 'ce' ? '⌈' : '|') + x + (f === 'fl' ? '⌋' : f === 'ce' ? '⌉' : '|'))
-export function CalcBox({ lhs, unit, prefill, verdict, onCheck }: { lhs?: string; unit: string; prefill: string; verdict: Verdict; onCheck: (v: number) => void }) {
-  const [ex, setEx] = useState(prefill)
+/** an answer as the calculator shows it: 7 MHz -> 7M */
+export function calcAnswer(value: number, unit: string): string {
+  const u = unitOf(unit), p = Object.entries(CPF).find(([, f]) => Math.abs(+f / u.f - 1) < 1e-9)
+  return u.f === 1 || !u.prefixable ? calcStr(value) : p ? calcStr(value) + p[0] : calcStr(value * u.f)
+}
+/** solution: shown instead of what the learner typed */
+export function CalcBox({ lhs, unit, prefill, verdict, solution, onCheck }: { solution?: string; lhs?: string; unit: string; prefill: string; verdict: Verdict; onCheck: (v: number) => void }) {
+  const [typed, setEx] = useState(prefill)
+  const ex = solution ?? typed
   useEffect(() => setEx(prefill), [prefill])
   const val = calcEval(ex)
   const u = unitOf(unit)
@@ -91,11 +98,14 @@ function slotAt(root: HTMLElement, x: number, y: number): number | null {
 const unitTex = (u: string) => '\\text{' + u.replace(/[{}\\]/g, '').replace(/%/g, '\\%').replace(/\^\(?(-?[\d.]+)\)?/g, '}^{$1}\\text{') + '}'
 
 // ---------------- formula / substitution slots on any TeX ----------------
-export function TexSlots({ head, rhs, n, tiles, labels, reuse, verdict, onFull }: {
+export function TexSlots({ head, rhs, n, tiles, labels, reuse, verdict, solution, onFull }: {
+  /** the right filling, shown in the slots once a wrong answer is given or the solution is asked for */
+  solution: string[]
   head: string; rhs: string; n: number; tiles: string[]; labels?: string[]; reuse?: boolean; verdict: Verdict; onFull: (fill: string[]) => void
 }) {
   const order = useMemo(() => shuffled(tiles), [tiles])
-  const [fill, setFill] = useState<(string | null)[]>(() => Array(n).fill(null))
+  const [own, setFill] = useState<(string | null)[]>(() => Array(n).fill(null))
+  const fill = verdict && !verdict.ok ? solution : own
   const [sel, setSel] = useState<string | null>(null)
   const [selBox, setSelBox] = useState<number | null>(null)
   useEffect(() => { setFill(Array(n).fill(null)); setSel(null); setSelBox(null) }, [rhs, tiles])
@@ -190,7 +200,7 @@ function FormulaStage({ s, verdict, answer, onForm }: { s: GNum; verdict: Verdic
   return (
     <>
       <p className="g-sub">Rakd ki a képletet.{all.length > 1 ? ' Több helyes alakja is van, bármelyiket elfogadom.' : ''}</p>
-      {s.orhs ? <OpSlots s={s} head={head} correct={correct[0]} verdict={verdict} answer={answer} /> : <TexSlots key={li} head={head} rhs={shown.rhs!} n={shown.vars!.length} tiles={s.ftiles!} verdict={verdict} onFull={(f) => {
+      {s.orhs ? <OpSlots s={s} head={head} correct={correct[0]} verdict={verdict} answer={answer} /> : <TexSlots key={li} head={head} rhs={shown.rhs!} n={shown.vars!.length} tiles={s.ftiles!} verdict={verdict} solution={shown.vars!} onFull={(f) => {
         const k = all.find((j) => inForm(s, j).rhs === shown.rhs && inForm(s, j).vars!.length === f.length && checkFormula(inForm(s, j), f))
         if (k !== undefined) onForm?.(k)
         answer(k !== undefined, k !== undefined ? (all.length > 1 ? 'Ez a te alakod, ezzel számolunk tovább. Így is kijönne: ' + correct.filter((_, i) => all[i] !== k).join(' vagy ') : '') : 'Helyesen: ' + correct.join(' vagy '))
@@ -203,7 +213,7 @@ function FormulaStage({ s, verdict, answer, onForm }: { s: GNum; verdict: Verdic
 /** symbols and operators both go in slots (short formulas) */
 function OpSlots({ s, head, correct, verdict, answer }: { s: GNum; head: string; correct: string; verdict: Verdict; answer: Ans }) {
   const tiles = useMemo(() => [...s.ftiles!, ...OP_TILES], [s])
-  return <TexSlots head={head} rhs={s.orhs!} n={s.oslot!.length} tiles={tiles} verdict={verdict} onFull={(f) => {
+  return <TexSlots head={head} rhs={s.orhs!} n={s.oslot!.length} tiles={tiles} verdict={verdict} solution={s.oslot!.map((k) => [...s.vars!, ...s.ops!][k])} onFull={(f) => {
     const nv = s.vars!.length
     const comb: string[] = []
     f.forEach((t, i) => { comb[s.oslot![i]] = t })
@@ -233,7 +243,7 @@ function SubstStage({ s, verdict, answer }: { s: GNum; verdict: Verdict; answer:
     <>
       <WordFormula s={s} />
       <p className="g-sub">Helyettesíts be. A képlet alatt látod, melyik dobozba milyen mértékegységben kell az érték.</p>
-      <TexSlots head={head} rhs={valRhs(s.rhs!)} n={s.vars!.length} tiles={tiles} labels={labels} reuse={reuse} verdict={verdict} onFull={(f) => {
+      <TexSlots head={head} rhs={valRhs(s.rhs!)} n={s.vars!.length} tiles={tiles} labels={labels} reuse={reuse} verdict={verdict} solution={s.vals!.map((v) => v.tex)} onFull={(f) => {
         const ok = checkSubst(s, f)
         answer(ok, ok ? '' : 'Helyesen: ' + texSlot(head + fillTex(valRhs(s.rhs!), s.vals!.map((v) => v.tex))))
       }} />
@@ -247,7 +257,7 @@ function CalcStage({ s, verdict, answer }: { s: GNum; verdict: Verdict; answer: 
     <>
       <WordFormula s={s} />
       <p className="g-sub">{s.prefill ? 'Számold ki. A behelyettesített kifejezés már bent van, SI-ben.' : 'Számold ki.'}{s.unit ? ` A válasz egysége: ${s.unit}.` : ''}</p>
-      <CalcBox lhs={s.lhs} unit={s.unit} prefill={s.prefill} verdict={verdict} onCheck={(v) => {
+      <CalcBox lhs={s.lhs} unit={s.unit} prefill={s.prefill} verdict={verdict} solution={verdict && !verdict.ok ? s.prefill || calcAnswer(s.value, s.unit) : undefined} onCheck={(v) => {
         const ok = numberOk(v, s.si, s)
         const mis = ok ? undefined : s.mistakes.find((m) => numberOk(v, s.si, { value: m.v, unit: m.unit, tol: 0.02, alt: [] }))
         answer(ok, ok ? res : (mis ? mis.msg + ' ' : '') + 'Helyesen: ' + res)
@@ -284,7 +294,7 @@ function ChoiceStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'choice
       <div className="full-opts">
         {opts.map((o, k) => (
           <button key={k} className={'full-opt' + (on.includes(k) && !verdict ? ' on' : '') + (verdict && o.ok ? ' ok' : '') + (verdict && on.includes(k) && !o.ok ? ' bad' : '')} onClick={() => pick(k)}>
-            {s.boxes ? <XBox on={on.includes(k)} /> : <kbd>{k + 1}</kbd>}<span dangerouslySetInnerHTML={{ __html: o.html }} />
+            {s.boxes ? <XBox on={verdict ? o.ok : on.includes(k)} /> : <kbd>{k + 1}</kbd>}<span dangerouslySetInnerHTML={{ __html: o.html }} />
           </button>
         ))}
       </div>
@@ -304,10 +314,10 @@ function TermStage({ s, verdict, answer }: { s: Extract<GStep, { kind: 'term' }>
   )
   return (
     s.bits ? <>
-      <TermInput bits keys={s.keys} cols={s.cols} value={v} onChange={setV} onSubmit={() => check(v)} onPick={check} disabled={!!verdict} />
+      <TermInput bits keys={s.keys} cols={s.cols} value={verdict && !verdict.ok ? s.display : v} onChange={setV} onSubmit={() => check(v)} onPick={check} disabled={!!verdict} />
       {!verdict && <div className="row center"><button className="btn primary" disabled={!v} onClick={() => check(v)}>OK</button></div>}
     </> : <div className="row">
-      <input className="g-term" value={v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') check(v) }} placeholder="Írd be" autoComplete="off" />
+      <input className="g-term" value={verdict && !verdict.ok ? s.display : v} onChange={(e) => setV(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') check(v) }} placeholder="Írd be" autoComplete="off" />
       <button className="btn primary" onClick={() => check(v)}>OK</button>
     </div>
   )
@@ -327,7 +337,7 @@ function FormulaBuild({ s, verdict, answer }: { s: Extract<GStep, { kind: 'formu
   }
   return (
     <>
-      <FormulaInput symTex={s.symTex} expr={s.expr} vars={s.vars} value={v} onChange={(x) => { setV(x); setBad('') }} onSubmit={check} disabled={!!verdict} />
+      <FormulaInput symTex={s.symTex} expr={s.expr} vars={s.vars} value={verdict && !verdict.ok ? s.expr : v} onChange={(x) => { setV(x); setBad('') }} onSubmit={check} disabled={!!verdict} />
       {bad && <p className="g-sub">{bad}</p>}
       {!verdict && <div className="row center"><button className="btn primary" disabled={!v} onClick={check}>OK</button></div>}
     </>
@@ -359,6 +369,7 @@ export function FormulaFirst({ s: s0, onDone }: { s: GNum; onDone: (completed: b
         {parts[r.i] === 'formula' ? <FormulaStage s={s0} verdict={r.verdict} answer={r.answer} onForm={setForm} /> : <SubstStage s={s} verdict={r.verdict} answer={r.answer} />}
       </div>
       <Banner v={r.verdict} onNext={r.next} />
+      {!r.verdict && <button type="button" className="linkish small" onClick={() => r.answer(false, 'A dobozokban most a helyes megoldás látszik.', true)}>Mutasd a megoldást</button>}
       <button type="button" className="linkish small" onClick={() => onDone(false, -1)}>Képlet nélkül, rögtön a számolás ⇥</button>
     </div>
   )

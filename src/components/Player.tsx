@@ -6,7 +6,7 @@ import '../lib/katexmacros'
 import { Star } from './Star'
 import { PracticeBtn } from './PracticeBtn'
 import { recordQuestion } from '../lib/progress'
-import { FormulaFirst, filledFormula, CalcBox, WordFormula, explainFor } from './Guided'
+import { FormulaFirst, filledFormula, CalcBox, calcAnswer, WordFormula, explainFor } from './Guided'
 import { unitOf, inForm } from '../lib/guided'
 import { naturalOrder, parseNumber, numberMatches, numberDiagnosis, termMatches, formulaEquivalent, formatNumber, exprToTex } from '../lib/answer'
 
@@ -103,6 +103,19 @@ export function check(step: RStep, st: StepState): { ok: boolean | null; msg?: s
       return st.self === 1 ? { ok: true } : { ok: false, msg: st.self === 2 ? 'Részben ment: nézd át a választ, később visszajön.' : 'Semmi gond, nézd át, később visszajön.' }
   }
   return { ok: null }
+}
+
+/** what the step looks like when it is solved: "Mutasd a megoldást" replaces the learner's own marks with this */
+export function solved(step: RStep): Pick<StepState, 'text' | 'picked'> {
+  const a = step.answer
+  switch (a.kind) {
+    case 'choice':
+    case 'multi': return { text: '', picked: a.options.flatMap((o: any, i: number) => (o.correct ? [i] : [])) }
+    case 'term': return { text: a.choices?.find((c: string) => termMatches(c, a.accept)) ?? solutionText(a), picked: [] }
+    case 'formula': return { text: a.expr, picked: [] }
+    case 'number': return { text: solutionText(a), picked: [] }
+    default: return { text: '', picked: [] }
+  }
 }
 
 export function solutionText(a: any): string {
@@ -207,7 +220,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
   }
   const retry = () => set({ status: 'open', feedback: undefined, picked: step.answer.kind === 'multi' ? st.picked : [] })
   const hint = () => { if (st.hints < step.hints.length && !resolved) set({ hints: st.hints + 1 }) }
-  const reveal = () => { first(false); set({ status: 'shown', tries: st.tries + 1, feedback: undefined }) }
+  const reveal = () => { first(false); set({ ...solved(step), status: 'shown', tries: st.tries + 1, feedback: undefined }) }
   const next = () => {
     const nx = redo ? redo.find((k) => k > cur) : cur < ex.steps.length - 1 ? cur + 1 : undefined
     if (nx !== undefined) { setCur(nx); return }
@@ -356,7 +369,7 @@ export function Player({ ex, onDone, labelNames, exam, autoFast, embedded }: { e
                 <>
               {tiles(i) && preDone[i] === 'tiles' && <><WordFormula s={gOf(i)!} /><div className="g-filled" dangerouslySetInnerHTML={{ __html: filledFormula(gOf(i)!) }} /></>}
               {calc ? (
-                <CalcBox lhs={s.guide?.lhs} unit={s.answer.unit ?? ''} prefill={preDone[i] === 'tiles' && gOf(i)?.prefill ? gOf(i)!.prefill : ''} verdict={resolved ? { ok: true } : null} onCheck={submitCalc} />
+                <CalcBox lhs={s.guide?.lhs} unit={s.answer.unit ?? ''} prefill={preDone[i] === 'tiles' && gOf(i)?.prefill ? gOf(i)!.prefill : ''} verdict={resolved ? { ok: true } : null} solution={ss.status === 'shown' ? gOf(i)?.prefill || calcAnswer(s.answer.value, s.answer.unit ?? '') : undefined} onCheck={submitCalc} />
               ) : <StepInput step={s} st={ss} set={set} pick={pick} order={ord[i]} pickTerm={pickTerm} submit={submit} resolved={!!resolved} pool={pool} />}
               {s.answer.kind === 'self' && !ss.self && (
                 <button type="button" className="btn primary" onClick={() => set({ self: 'show' })}>Mutasd a választ <kbd>Enter</kbd></button>
@@ -438,7 +451,7 @@ function StepInput({ step, st, set, pick, pickTerm, submit, resolved, pool, orde
   const a = step.answer
   // a wrong answer keeps the field open with the text selected: just type the fix and press Enter
   const edit = (v: string) => set({ text: v, feedback: st.status === 'wrong' ? st.feedback : undefined, status: 'open' })
-  const wrong = st.status === 'wrong'
+  const wrong = st.status === 'wrong', right = st.status === 'right' || st.status === 'shown'
   switch (a.kind) {
     case 'number':
       return <NumberInput unit={a.unit} value={st.text} onChange={edit} onSubmit={submit} disabled={resolved} wrong={wrong} />
@@ -447,10 +460,10 @@ function StepInput({ step, st, set, pick, pickTerm, submit, resolved, pool, orde
     {
       // options are shown shuffled: map display positions to option indices and back
       const o: number[] = order?.length === a.options.length ? order : a.options.map((_: any, k: number) => k)
-      return <ChoiceInput options={o.map((k) => a.options[k])} picked={st.picked.map((k: number) => o.indexOf(k))} onPick={(d) => pick(o[d])} disabled={resolved} multi={a.kind === 'multi'} boxes={a.boxes} wrong={wrong} />
+      return <ChoiceInput options={o.map((k) => a.options[k])} picked={st.picked.map((k: number) => o.indexOf(k))} onPick={(d) => pick(o[d])} disabled={resolved} multi={a.kind === 'multi'} boxes={a.boxes} wrong={wrong} right={right} />
     }
     case 'term':
-      return <TermInput key={step.id} choices={a.choices} bits={a.bits} keys={a.keys} cols={a.cols} value={st.text} onChange={edit} onSubmit={submit} onPick={pickTerm} disabled={resolved} pool={pool} wrong={wrong} />
+      return <TermInput key={step.id} choices={a.choices} bits={a.bits} keys={a.keys} cols={a.cols} value={st.text} onChange={edit} onSubmit={submit} onPick={pickTerm} disabled={resolved} pool={pool} wrong={wrong} right={right} />
     case 'formula':
       return <FormulaInput symTex={a.symTex} expr={a.expr} vars={a.vars} value={st.text} onChange={edit} onSubmit={submit} disabled={resolved} wrong={wrong} />
     default:

@@ -86,7 +86,7 @@ export const Practice = ({ items }: { items?: { h: string; t: string; note?: str
   </details>
 )
 
-export function ChoiceInput({ options, picked, onPick, disabled, multi, boxes, wrong }: { options: { html: string }[]; picked: number[]; onPick: (i: number) => void; disabled?: boolean; multi?: boolean; boxes?: boolean; wrong?: boolean }) {
+export function ChoiceInput({ options, picked, onPick, disabled, multi, boxes, wrong, right }: { right?: boolean; options: { html: string }[]; picked: number[]; onPick: (i: number) => void; disabled?: boolean; multi?: boolean; boxes?: boolean; wrong?: boolean }) {
   return (
     <>
     {boxes && !disabled && <p className="xbox-note">{BOX_NOTE}</p>}
@@ -95,7 +95,7 @@ export function ChoiceInput({ options, picked, onPick, disabled, multi, boxes, w
         <button
           key={i}
           type="button"
-          className={'choice' + (picked.includes(i) ? (wrong && !multi ? ' picked-wrong' : ' picked') : '')}
+          className={'choice' + (picked.includes(i) ? (right ? ' picked-right' : wrong && !multi ? ' picked-wrong' : ' picked') : '')}
           disabled={disabled}
           onClick={() => onPick(i)}
           aria-pressed={picked.includes(i)}
@@ -117,7 +117,7 @@ const Rows = ({ value, cols }: { value: string; cols: number }) => {
   return <pre className="bit-rows">{rows.map((r) => r.split('').join(' ')).join('\n') || ' '}</pre>
 }
 
-export function TermInput({ keys, cols, choices, bits, value, onChange, onSubmit, onPick, disabled, pool, wrong }: { keys?: string[]; cols?: number; choices?: string[]; bits?: boolean; value: string; onChange: (v: string) => void; onSubmit: () => void; onPick: (v: string) => void; disabled?: boolean; pool?: string[]; wrong?: boolean }) {
+export function TermInput({ keys, cols, choices, bits, value, onChange, onSubmit, onPick, disabled, pool, wrong, right }: { right?: boolean; keys?: string[]; cols?: number; choices?: string[]; bits?: boolean; value: string; onChange: (v: string) => void; onSubmit: () => void; onPick: (v: string) => void; disabled?: boolean; pool?: string[]; wrong?: boolean }) {
   const [typing, setTyping] = useState(!choices)
   const ref = useRef<HTMLInputElement>(null)
   useEffect(() => { if (typing && !disabled) focus(ref.current) }, [typing, disabled])
@@ -127,7 +127,7 @@ export function TermInput({ keys, cols, choices, bits, value, onChange, onSubmit
     return (
       <div className="choices chips">
         {choices.map((c, i) => (
-          <button key={c} type="button" className={'choice' + (value === c ? (wrong ? ' picked-wrong' : ' picked') : '')} disabled={disabled} onClick={() => onPick(c)}>
+          <button key={c} type="button" className={'choice' + (value === c ? (right ? ' picked-right' : wrong ? ' picked-wrong' : ' picked') : '')} disabled={disabled} onClick={() => onPick(c)}>
             <kbd>{i + 1}</kbd> {c}
           </button>
         ))}

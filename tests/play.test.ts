@@ -3,6 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { formulaEquivalent, formulaTiles, numberMatches, parseNumber, termMatches } from '../src/lib/answer'
+import { check, solved } from '../src/components/Player'
+import { calcAnswer } from '../src/components/Guided'
 import { calcEval, checkFormula, checkSubst, numberOk } from '../src/lib/guided'
 
 const all: any[] = []
@@ -13,6 +15,11 @@ const run = (kind: string, f: (x: (typeof steps)[number]) => string | false | un
   expect(bad).toEqual([])
 }
 describe('every step can be played', () => {
+  it('"Mutasd a megoldást" leaves only the right answer on the screen', () => {
+    run('', ({ s, a }) => a.kind !== 'self' && !(a.kind === 'number'
+      ? numberOk(calcEval(calcAnswer(a.value, a.unit ?? ''))!, true, { unit: a.unit ?? '', value: a.value, tol: a.tol ?? 0.01, alt: a.alt ?? [] })
+      : check(s, { text: '', picked: [], tries: 1, hints: 0, status: 'open', ...solved(s) }).ok) && 'shown solution is not the right answer')
+  })
   it('covers all kinds', () => expect(new Set(steps.map((x) => x.a.kind))).toEqual(new Set(['choice', 'multi', 'number', 'term', 'formula', 'self'])))
   it('choice and multi: something to decide', () => {
     run('choice', ({ a }) => a.options.filter((o: any) => o.correct).length !== 1 && 'not one right option')

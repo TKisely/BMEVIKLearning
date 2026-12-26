@@ -342,6 +342,7 @@ button.chip { cursor: pointer; }
 .lesson-check-inner { border: 2px dashed var(--l2); border-radius: 14px; padding: 10px; }
 .lesson-check-inner .player { box-shadow: none; margin-top: 8px; }
 .num-field.is-wrong { border-color: var(--red); }
+.choice.picked-right { border-color: var(--green); background: var(--green-soft); opacity: 1; }
 .choice.picked-wrong { border-color: var(--red); background: var(--red-soft); text-decoration: line-through; opacity: 0.75; }
 @media (max-width: 860px) { .topbar { position: static; } .session-bar { top: 0; } .player { padding: 12px; } .statement { padding: 10px; } }
 
