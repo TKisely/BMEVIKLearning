@@ -44,7 +44,7 @@
       "msg": "A decibel logaritmikus: $I=I_0\\cdot10^{85/10}$, nem $I_0\\cdot85/10$."
      }
     ],
-    "explain": "**Képlet:** $I=I_0\\cdot10^{L/10}$\n\n**Behelyettesítés:** $I_0\\mapsto10^{-12}\\ \\mathrm{W/m^2}$, $L\\mapsto85$ dB\n\n**Számolva:** $I=10^{-12}\\cdot10^{8{,}5}=3{,}16\\cdot10^{-4}\\ \\mathrm{W/m^2}$\n\nEnnyi intenzitás tartozna a 85 dB-hez levegőben, a magzatvízben ugyanehhez a hangnyomáshoz sokkal kisebb."
+    "explain": "**Képlet:** $I=I_0\\cdot10^{L/10}$\n\n**Behelyettesítés:** $I_0\\mapsto10^{-12}\\ \\mathrm{W/m^2}$, $L\\mapsto85$ dB\n\n**Számolva:** $I=10^{-12}\\cdot10^{8{,}5}=3{,}16\\cdot10^{-4}\\ \\mathrm{W/m^2}$\n\nEnnyi intenzitás tartozna a 85 dB-hez levegőben, a magzatvízben ugyanehhez a hangnyomáshoz sokkal kisebb.\n\nA hangnyomásszint logaritmikus mennyiség: azt mutatja meg, hányszorosa a hang intenzitása az $I_0$ vonatkoztatási értéknek. Visszafelé ezért tízes alapú hatványozás kell, és a $10$-zel való osztás a decibel definíciójából jön. A $10^{8{,}5}$ nagyjából $3{,}16\\cdot10^8$, vagyis a hang több mint háromszázmilliószor erősebb a vonatkoztatási szintnél. Az eredmény abszolút értékben mégis kicsi, kevesebb egy ezred watt per négyzetméternél, mert a fül rendkívül érzékeny."
    },
    {
     "id": "torveny",
@@ -73,7 +73,7 @@
       }
      ]
     },
-    "explain": "Pontforrásnál $I=P/(4\\pi r^2)$, a hangnyomás $p\\sim1/r$, ezért $L_1-L_2=20\\lg(r_2/r_1)$: távolság-tízszerezés 20 dB, felezés 6 dB."
+    "explain": "A pontforrás teljesítménye egyre nagyobb gömbfelületen oszlik el, ezért $I=P/(4\\pi r^2)$, a hangnyomás pedig $p\\sim1/r$ szerint csökken. A két távolság szintkülönbsége az intenzitások arányából:\n\n$$L_1-L_2=10\\lg\\frac{I_1}{I_2}=10\\lg\\left(\\frac{r_2}{r_1}\\right)^2=20\\lg\\frac{r_2}{r_1}$$\n\nA négyzet miatt lesz a szorzó 20, nem 10. A távolság tízszerezése $20\\ \\mathrm{dB}$, a kétszerezése $6\\ \\mathrm{dB}$ csökkenést jelent, és ugyanennyivel nő a szint, ha tizedére vagy felére csökken a távolság. Az előjelet józan ésszel is ellenőrizheted: a forráshoz közelebb a hang mindig erősebb, ezért $r_1<r_2$ esetén $L_1$ a nagyobb. A $10\\lg$ vonalszerű forrásra, például forgalmas útra volna igaz."
    },
    {
     "id": "L1",
@@ -114,7 +114,7 @@
       "msg": "A 85 dB a gyermeknél (10 m) kell; 1 m-en, tízszer közelebb, 20 dB-lel több lesz."
      }
     ],
-    "explain": "**Képlet:** $L_1=L_2+20\\lg\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $L_2\\mapsto85$ dB, $r_2\\mapsto10$ m, $r_1\\mapsto1$ m\n\n**Számolva:** $L_1=85+20\\lg10=85+20=105$ dB\n\n1 m-en 105 dB-t mérünk: ez százszoros intenzitás ($3{,}16\\cdot10^{-2}\\ \\mathrm{W/m^2}$)."
+    "explain": "**Képlet:** $L_1=L_2+20\\lg\\dfrac{r_2}{r_1}$\n\n**Behelyettesítés:** $L_2\\mapsto85$ dB, $r_2\\mapsto10$ m, $r_1\\mapsto1$ m\n\n**Számolva:** $L_1=85+20\\lg10=85+20=105$ dB\n\n1 m-en 105 dB-t mérünk: ez százszoros intenzitás ($3{,}16\\cdot10^{-2}\\ \\mathrm{W/m^2}$).\n\nA gyermek $10$ méterre van, és nála kell $85\\ \\mathrm{dB}$-nek lennie, a mikrofon viszont tízszer közelebb áll a hangsugárzóhoz. A tízszeres távolságarány százszoros intenzitásarányt jelent, ez $20\\ \\mathrm{dB}$. Ezt hozzá kell adni, mert a forráshoz közeledünk. Az eredmény jól mutatja, hogy ami távolról még megszokott hangerő, az a hangsugárzó mellett már nagyon hangos."
    },
    {
     "id": "frek",
@@ -176,7 +176,7 @@
       "msg": "Ez $c/l$. Negyedhullámú rezonátornál $l=\\lambda/4$, tehát $f=c/(4l)$."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{r}=\\dfrac{c}{4l}$\n\n**Behelyettesítés:** $c\\mapsto343$ m/s, $l\\mapsto0{,}025$ m\n\n**Számolva:** $f_\\mathrm{r}=\\dfrac{343}{4\\cdot0{,}025}=3430$ Hz $\\approx3{,}4$ kHz\n\nA hallójárat a 3 és 5 kHz közötti tartományt felerősíti, ezért ezt a sávot halljuk a fehérzajból a leghangosabbnak."
+    "explain": "**Képlet:** $f_\\mathrm{r}=\\dfrac{c}{4l}$\n\n**Behelyettesítés:** $c\\mapsto343$ m/s, $l\\mapsto0{,}025$ m\n\n**Számolva:** $f_\\mathrm{r}=\\dfrac{343}{4\\cdot0{,}025}=3430$ Hz $\\approx3{,}4$ kHz\n\nA hallójárat a 3 és 5 kHz közötti tartományt felerősíti, ezért ezt a sávot halljuk a fehérzajból a leghangosabbnak.\n\nA hallójárat a fülkagylónál nyitott, a dobhártyánál zárt. A zárt végen a levegő nem tud elmozdulni, a nyitott végen viszont a legnagyobb az elmozdulás, ezért a legkisebb rezonanciafrekvencián a cső hossza éppen negyed hullámhossz. Innen $\\lambda=4l=0{,}1\\ \\mathrm{m}$, és $f_\\mathrm{r}=c/\\lambda$. A centimétert méterre kell átváltani, különben az eredmény százszor kisebb lesz. A kapott érték a fül legérzékenyebb sávjába esik, tehát a modell egyezik a tapasztalattal."
    }
   ],
   "summary": "| | eredmény |\n|---|---|\n| a) intenzitás | $I=10^{-12}\\cdot10^{8{,}5}\\approx3{,}16\\cdot10^{-4}\\ \\mathrm{W/m^2}$ (levegőre érvényes összefüggéssel) |\n| b) 1 m-en | $L_1=85+20\\lg10=105$ dB |\n| c) leghangosabb | kb. 3–5 kHz (hallójárat-rezonancia, $c/4l=343/0{,}1\\approx3{,}4$ kHz) |\n\n**Csapdák:** távolságtörvényben $20\\lg$, nem $10\\lg$; a közelebbi ponton nagyobb a szint; a fehérzaj nem „egyformán hangos”, csak egyforma fizikai szintű.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- a) Az anyaméhben a hang folyadékban terjed; azonos hangnyomáshoz ott sokkal kisebb intenzitás tartozik ($I=p^2/(\\rho c)$, a víz $\\rho c\\approx1{,}5\\cdot10^6$ Pa·s/m, kb. 3700-szorosa a levegőének; 85 dB-hez vízben kb. $8{,}4\\cdot10^{-8}\\ \\mathrm{W/m^2}$ jönne ki). Az eredeti ezt nem kezelte. Pontosítva: a tárgy levegőre érvényes $L=10\\lg(I/I_0)$ összefüggésével számolunk. (A folyadékos megjegyzés a tárgy anyagán túli kiegészítés.)\n- b) „megszokott az élmény”: kétértelmű volt (azonos szint, hangosság vagy intenzitás?). Pontosítva: a gyermek helyén 85 dB átlagos hangnyomásszint. A terjedési feltétel hiányzott (szobában a visszaverődés miatt lassabban csökken a szint); pontosítva: pontforrás, szabad tér.\n- c) Nem volt megadva, ki hallgatja (a csecsemő hallójárata rövidebb), milyen a hangsugárzó frekvenciamenete és mekkora a szint. Pontosítva: felnőtt hallgató, egyenletes frekvenciamenet, közepes szint, a tárgy értékei ($l=2{,}5$ cm, $c=343$ m/s).\n- Az a) és b) eredmény nem változott ($3{,}16\\cdot10^{-4}\\ \\mathrm{W/m^2}$, 105 dB). A c) a tárgy anyagához igazítva: 3–4 kHz és 3400 Hz ($c=340$) helyett 3–5 kHz és 3430 Hz ($c=343$).",
@@ -256,7 +256,7 @@
       "msg": "Ez a fehér **világossága** ($Y=0{,}3+0{,}59+0{,}11=1$). A teljesítmény a három csatorna összege: $1+1+1$."
      }
     ],
-    "explain": "**Képlet:** $P_f=R+G+B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto1$, $B\\mapsto1$\n\n**Számolva:** $P_f=3$ egység, a világosság pedig $Y=0{,}3R+0{,}59G+0{,}11B=1{,}00$. A fehér lámpa 3 egységnyi teljesítményből ad 1 egységnyi világosságot."
+    "explain": "**Képlet:** $P_f=R+G+B$\n\n**Behelyettesítés:** $R\\mapsto1$, $G\\mapsto1$, $B\\mapsto1$\n\n**Számolva:** $P_f=3$ egység, a világosság pedig $Y=0{,}3R+0{,}59G+0{,}11B=1{,}00$. A fehér lámpa 3 egységnyi teljesítményből ad 1 egységnyi világosságot.\n\nA feltevés szerint mindhárom összetevő egységnyi mennyisége ugyanannyi villamos teljesítménybe kerül, ezért a teljesítményeket súlyozás nélkül kell összeadni. A $0{,}3$, a $0{,}59$ és a $0{,}11$ súly nem a fogyasztásra, hanem a szem érzékelésére vonatkozik, ezért csak a világosság számításában szerepel. Ez a különbség az ötlet lényege: a kék ugyanannyi energiát fogyaszt, mint a zöld, de sokkal kevesebb világosságérzetet ad."
    },
    {
     "id": "b_g",
@@ -290,7 +290,7 @@
       "msg": "$G=1$-gyel a világosság csak 0,59 lenne, a kórház sötétebb lesz. Azonos $Y$-hoz a zöldet $1/0{,}59$-szeresére kell növelni."
      }
     ],
-    "explain": "**Képlet:** $G'=\\dfrac{Y}{0{,}59}$\n\n**Behelyettesítés:** $Y\\mapsto1$\n\n**Számolva:** $G'=1/0{,}59\\approx1{,}695$. A zöld lámpa teljesítménye tehát $P_z\\approx1{,}695$ egység."
+    "explain": "**Képlet:** $G'=\\dfrac{Y}{0{,}59}$\n\n**Behelyettesítés:** $Y\\mapsto1$\n\n**Számolva:** $G'=1/0{,}59\\approx1{,}695$. A zöld lámpa teljesítménye tehát $P_z\\approx1{,}695$ egység.\n\nA zöld lámpánál $R=B=0$, ezért a világosság képletéből csak a $Y=0{,}59\\,G'$ tag marad. A fehér lámpa világossága $1$ volt, ennek kell a zöldnek egyedül megfelelnie, tehát osztani kell $0{,}59$-dal. Az eredmény egynél nagyobb, mert a zöldnek a hiányzó vörös és kék világosságát is pótolnia kell. Ellenőrzésként $0{,}59\\cdot1{,}695\\approx1$."
    },
    {
     "id": "b_eta",
@@ -332,7 +332,7 @@
       "msg": "Ez a zöld lámpa teljesítménye a fehérhez képest ($1{,}695/3$). A megtakarítás ennek a kiegészítése: $1-0{,}565$."
      }
     ],
-    "explain": "**Képlet:** $\\eta=1-\\dfrac{P_z}{P_f}$\n\n**Behelyettesítés:** $P_z\\mapsto1{,}695$, $P_f\\mapsto3$\n\n**Számolva:** $\\eta=1-0{,}565=0{,}435\\approx43{,}5\\,\\%$. Azonos világosság és egyforma csatornánkénti hatásfok mellett a világítási energia kb. 43,5 %-a megtakarítható."
+    "explain": "**Képlet:** $\\eta=1-\\dfrac{P_z}{P_f}$\n\n**Behelyettesítés:** $P_z\\mapsto1{,}695$, $P_f\\mapsto3$\n\n**Számolva:** $\\eta=1-0{,}565=0{,}435\\approx43{,}5\\,\\%$. Azonos világosság és egyforma csatornánkénti hatásfok mellett a világítási energia kb. 43,5 %-a megtakarítható.\n\nA megtakarítást a fehér lámpa fogyasztásához viszonyítjuk, mert azt cserélnénk le. A zöld lámpa $1{,}695$ egységet fogyaszt $3$ helyett, tehát az eredeti teljesítmény $56{,}5\\,\\%$-át. A megtakarítás a hiányzó rész, nem maga az arány, ezért kell kivonni egyből. Az eredmény csak a kiírás egyszerűsítő feltevéseivel érvényes, a valódi lámpák hatásfoka színenként eltérő."
    },
    {
     "id": "c_bizonytalan",
@@ -441,7 +441,7 @@
       }
      ]
     },
-    "explain": "1 kHz-en a phon = dB: a görbék az 1000 Hz-es függőlegest 0, 10, …, 120 dB-nél metszik. A legalsó görbe a 0 phon (hallásküszöb)."
+    "explain": "A phon definíciója az $1\\ \\mathrm{kHz}$-es hanghoz köti a skálát: egy hang annyi phon, ahány decibeles az az $1\\ \\mathrm{kHz}$-es szinusz, amelyet ugyanolyan hangosnak hallasz. Ezért $1\\ \\mathrm{kHz}$-en a két szám megegyezik, és a görbék az $1000\\ \\mathrm{Hz}$-es függőlegest $0$, $10$, …, $120\\ \\mathrm{dB}$-nél metszik. A legalsó görbe a $0$ phon, ez a hallásküszöb.\n\nA feliratozatlan görbét tehát úgy azonosítod, hogy követed $1\\ \\mathrm{kHz}$-ig, és ott leolvasod a decibelértéket. Más frekvencián ez nem működik, mert a fül érzékenysége változik: $300\\ \\mathrm{Hz}$-en például a 20 phonos görbe nagyjából $30\\ \\mathrm{dB}$-nél halad."
    },
    {
     "id": "a300",
@@ -542,7 +542,7 @@
       "msg": "Ez a 20 phonos görbe 100 Hz-en. A hallásküszöb a legalsó, 0 phonos görbe: kb. 35 dB."
      }
     ],
-    "explain": "Az ábrán a 0 phonos görbe 100 Hz-en kb. **35 dB**-nél halad (±1 dB).",
+    "explain": "A hallásküszöb az a legkisebb hangnyomásszint, amelyet az ember még éppen meghall. Az ábrán ezt a legalsó, 0 phonos görbe adja meg. Keresd meg a vízszintes tengelyen a $100\\ \\mathrm{Hz}$-et, menj fel függőlegesen a legalsó görbéig, majd onnan vízszintesen a függőleges tengelyig. Az érték kb. **35 dB**, a leolvasás pontossága $\\pm1\\ \\mathrm{dB}$.\n\nAz $1\\ \\mathrm{kHz}$-es küszöb $0\\ \\mathrm{dB}$, tehát egy mély, $100\\ \\mathrm{Hz}$-es hangnak jóval nagyobb hangnyomás kell ahhoz, hogy egyáltalán észrevedd.",
     "reviewed": [
      "N6"
     ]
@@ -574,7 +574,7 @@
       }
      ]
     },
-    "explain": "$L_p=28\\ \\mathrm{dB}<L_{\\text{küszöb}}(100\\ \\mathrm{Hz})\\approx35\\ \\mathrm{dB}$ ⇒ **nincs hangérzet**, a hang nem hallható."
+    "explain": "A hang szintjét az adott frekvencia hallásküszöbével kell összehasonlítani:\n\n$$L_p=28\\ \\mathrm{dB}<L_{\\text{küszöb}}(100\\ \\mathrm{Hz})\\approx35\\ \\mathrm{dB}$$\n\nA hang $7\\ \\mathrm{dB}$-lel a küszöb alatt marad, ezért **nincs hangérzet**, a hang nem hallható. A $28$ phon azért hibás válasz, mert a decibel és a phon csak $1\\ \\mathrm{kHz}$-en egyezik meg. Ott a $28\\ \\mathrm{dB}$-es hang valóban hallható volna, halk hangként. $100\\ \\mathrm{Hz}$-en a fül sokkal érzéketlenebb, ezért ugyanaz a hangnyomás kevés."
    },
    {
     "id": "elfedes",
@@ -671,7 +671,7 @@
       "msg": "Kivontad a színkülönbségi jelet. $R=Y+(R-Y)=0{,}745+0{,}055=0{,}8$."
      }
     ],
-    "explain": "**Képlet:** $R=Y+(R-Y)$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $R-Y\\mapsto0{,}055$\n\n**Számolva:** $R=0{,}745+0{,}055=0{,}8$"
+    "explain": "**Képlet:** $R=Y+(R-Y)$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $R-Y\\mapsto0{,}055$\n\n**Számolva:** $R=0{,}745+0{,}055=0{,}8$\n\nA színkülönbségi jel a vörös összetevő és a világosságjel különbsége, ezért a vöröset úgy kapod vissza, hogy a különbséghez hozzáadod a világosságot. A vevő ugyanezt a műveletet végzi el minden képpontra. A pozitív színkülönbség azt jelenti, hogy a vörös erősebb a világosságjelnél. Az eredménynek $0$ és $1$ közé kell esnie, és a $0{,}8$ ennek megfelel."
    },
    {
     "id": "B",
@@ -696,7 +696,7 @@
       "msg": "Előjelhiba: $B-Y=-0{,}445$ negatív, tehát $B=0{,}745-0{,}445=0{,}3$, nem $+$. (Az 1,19 ráadásul 1 fölött van, ami nem lehet.)"
      }
     ],
-    "explain": "**Képlet:** $B=Y+(B-Y)$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $B-Y\\mapsto-0{,}445$\n\n**Számolva:** $B=0{,}745-0{,}445=0{,}3$"
+    "explain": "**Képlet:** $B=Y+(B-Y)$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $B-Y\\mapsto-0{,}445$\n\n**Számolva:** $B=0{,}745-0{,}445=0{,}3$\n\nA kék összetevőt ugyanúgy kapod meg, mint a vöröset: a színkülönbségi jelhez hozzáadod a világosságot. Itt a színkülönbség negatív, ezért valójában kivonás lesz belőle. A negatív előjel azt mutatja, hogy a kék gyengébb a világosságjelnél. A nagy abszolút érték már előre jelzi, hogy a képpontból a kék nagyrészt hiányzik, tehát a szín a sárga irányába tolódik."
    },
    {
     "id": "G_kepl",
@@ -725,7 +725,7 @@
       }
      ]
     },
-    "explain": "$Y=0{,}3R+0{,}59G+0{,}11B$ ⇒ $0{,}59G=Y-0{,}3R-0{,}11B$ ⇒ $G=\\dfrac{Y-0{,}3R-0{,}11B}{0{,}59}$."
+    "explain": "A zöldhöz nem küldenek külön színkülönbségi jelet, mert a világosságjelből kiszámítható, ha a másik két összetevő már ismert. A kiindulás a világosság képlete, ezt kell $G$-re rendezni:\n\n$$Y=0{,}3R+0{,}59G+0{,}11B$$\n\n$$0{,}59G=Y-0{,}3R-0{,}11B$$\n\n$$G=\\frac{Y-0{,}3R-0{,}11B}{0{,}59}$$\n\nElőször kivonjuk a vörös és a kék súlyozott részét, ezért ezek negatív előjellel szerepelnek. Ami marad, az még csak $0{,}59G$, tehát a végén osztani kell $0{,}59$-dal. Az $Y-R-B$ alak azért rossz, mert elhagyja a súlyokat."
    },
    {
     "id": "G",
@@ -758,7 +758,7 @@
       "msg": "A rossz előjelű $B=1{,}19$-cel számoltál. $B=0{,}3$-mal: $G=(0{,}745-0{,}24-0{,}033)/0{,}59=0{,}8$."
      }
     ],
-    "explain": "**Képlet:** $G=\\dfrac{Y-0{,}3R-0{,}11B}{0{,}59}$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $R\\mapsto0{,}8$, $B\\mapsto0{,}3$\n\n**Számolva:** $G=\\dfrac{0{,}745-0{,}24-0{,}033}{0{,}59}=\\dfrac{0{,}472}{0{,}59}=0{,}8$\n\nTehát $(R;G;B)=(0{,}8;\\ 0{,}8;\\ 0{,}3)$. (A 0,299/0,587/0,114-es szabványos együtthatókkal $G=0{,}803$, a válasz ugyanaz.)"
+    "explain": "**Képlet:** $G=\\dfrac{Y-0{,}3R-0{,}11B}{0{,}59}$\n\n**Behelyettesítés:** $Y\\mapsto0{,}745$, $R\\mapsto0{,}8$, $B\\mapsto0{,}3$\n\n**Számolva:** $G=\\dfrac{0{,}745-0{,}24-0{,}033}{0{,}59}=\\dfrac{0{,}472}{0{,}59}=0{,}8$\n\nTehát $(R;G;B)=(0{,}8;\\ 0{,}8;\\ 0{,}3)$. (A 0,299/0,587/0,114-es szabványos együtthatókkal $G=0{,}803$, a válasz ugyanaz.)\n\nA számlálóban a világosságból kivonjuk a vörös $0{,}3\\cdot0{,}8=0{,}24$ és a kék $0{,}11\\cdot0{,}3=0{,}033$ nagyságú részét. A maradék $0{,}472$ a zöld járuléka, és ezt osztjuk a zöld súlyával. Ellenőrzésként tedd vissza az értékeket az eredeti képletbe: $0{,}24+0{,}472+0{,}033=0{,}745$, ez éppen a megadott $Y$. A zöld ugyanakkora, mint a vörös, és ez a szín meghatározásánál lesz fontos."
    },
    {
     "id": "szin",
@@ -788,7 +788,7 @@
       }
      ]
     },
-    "explain": "$(0{,}8;0{,}8;0{,}3)=0{,}3\\cdot(1;1;1)+0{,}5\\cdot(1;1;0)$: 0,3 fehér + 0,5 telített sárga ⇒ **világos, fakó sárga**."
+    "explain": "Bontsd a színt egy fehér és egy telített részre. A három összetevő közös része a legkisebb érték, a $0{,}3$, mert ennyi mindháromból van, és az egyenlő összetevők fehéret adnak:\n\n$$(0{,}8;0{,}8;0{,}3)=0{,}3\\cdot(1;1;1)+0{,}5\\cdot(1;1;0)$$\n\nA maradékban csak vörös és zöld van, egyenlő mennyiségben, ez pedig sárga. A képpont tehát $0{,}3$ rész fehér és $0{,}5$ rész telített sárga keveréke, vagyis **világos, fakó sárga**. A fehér rész miatt fakó. Narancssárga akkor volna, ha a vörös erősebb lenne a zöldnél, ciánhoz pedig erős kék kellene."
    },
    {
     "id": "b",
@@ -818,7 +818,7 @@
       }
      ]
     },
-    "explain": "$C_R=C_B=0$ ⇒ $R=Y$, $B=Y$, $G-Y=0$ ⇒ $R=G=B=Y$: **szürke** ($Y=0$ fekete, $Y=1$ fehér)."
+    "explain": "Ha $C_R=0$, akkor $R=Y$, és ha $C_B=0$, akkor $B=Y$. A világosság képletébe helyettesítve:\n\n$$Y=0{,}3Y+0{,}59G+0{,}11Y$$\n\nEbből $0{,}59G=0{,}59Y$, tehát $G=Y$ is teljesül. Mindhárom összetevő egyenlő, $R=G=B=Y$, ezért a képpont színtelen, vagyis **szürke**. A világosságát a színkülönbségi jelek nem árulják el, azt egyedül az $Y$ adja meg: $Y=0$ esetén fekete, $Y=1$ esetén fehér, a kettő között valamilyen szürke. A fekete és a fehér tehát csak a két szélső eset, ezért egyik sem általános válasz."
    },
    {
     "id": "metamer",
