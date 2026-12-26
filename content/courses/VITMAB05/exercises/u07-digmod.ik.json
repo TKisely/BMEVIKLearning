@@ -36,7 +36,7 @@
       "msg": "Ez a szögköz **fele** (az lesz a fázistűrés). Most a teljes szögtávolság kell: $360^\\circ/16$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi=\\dfrac{360}{M}$\n\n**Behelyettesítés:** $M\\mapsto16$\n\n**Számolva:** $\\Delta\\varphi=360^\\circ/16=22{,}5^\\circ$"
+    "explain": "**Képlet:** $\\Delta\\varphi=\\dfrac{360}{M}$\n\n**Behelyettesítés:** $M\\mapsto16$\n\n**Számolva:** $\\Delta\\varphi=360^\\circ/16=22{,}5^\\circ$\n\nA PSK pontjai egyetlen körön helyezkednek el, egyenlő szögközökkel, hogy minden szomszédos pár egyformán megkülönböztethető legyen. A teljes kör $360^\\circ$, és ezt 16 pont 16 egyenlő részre osztja. Ellenőrzésként $16\\cdot22{,}5^\\circ=360^\\circ$. Összehasonlításul a QPSK négy pontja között $90^\\circ$ a szögköz, a 16-PSK pontjai tehát négyszer sűrűbben ülnek a körön."
    },
    {
     "id": "fazistures",
@@ -69,7 +69,7 @@
       "msg": "Kétszer feleztél. A tűrés a szögköz fele: $22{,}5^\\circ/2$, és ez mindkét irányba ($\\pm$) érvényes."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi_{\\max}=\\dfrac{180}{M}$\n\n**Behelyettesítés:** $M\\mapsto16$\n\n**Számolva:** $\\Delta\\varphi_{\\max}=\\pm11{,}25^\\circ=\\pm\\pi/16\\ \\mathrm{rad}$\n\nEnnél nagyobb fáziselfordulásnál (pl. vivő-fázishiba) a pont átlép a szomszéd döntési tartományába."
+    "explain": "**Képlet:** $\\Delta\\varphi_{\\max}=\\dfrac{180}{M}$\n\n**Behelyettesítés:** $M\\mapsto16$\n\n**Számolva:** $\\Delta\\varphi_{\\max}=\\pm11{,}25^\\circ=\\pm\\pi/16\\ \\mathrm{rad}$\n\nEnnél nagyobb fáziselfordulásnál (pl. vivő-fázishiba) a pont átlép a szomszéd döntési tartományába.\n\nA vevő a legközelebbi pontra dönt, ezért a döntési határ két szomszédos pont között félúton húzódik. A tűrés így a $22{,}5^\\circ$-os szögköz fele, mindkét irányban. A gyakori hiba az, hogy valaki a teljes szögközt adja meg tűrésnek. Ha viszont a pont $22{,}5^\\circ$-kal fordulna el, akkor már pontosan a szomszéd helyén volna, tehát a vevő biztosan rosszul döntene."
    },
    {
     "id": "amplitudotures",
@@ -185,7 +185,7 @@
       "msg": "Fordítva: több bit/szimbólumnál **kevesebb** szimbólum kell másodpercenként, tehát osztani kell."
      }
     ],
-    "explain": "$R_s=\\dfrac{v}{\\log_2M}$: a 16-PSK egy szimbóluma $\\log_216=4$ bitet visz."
+    "explain": "Egy szimbólum annyi bitet visz, amennyivel az $M$ pont mindegyikének külön kódot lehet adni, ez $\\log_2M$ bit. A 16-PSK esetén $\\log_216=4$ bit. Ha másodpercenként $v$ bitet kell átvinni, akkor a szükséges szimbólumok száma ennek a bitszámmal osztott része:\n\n$$R_s=\\frac{v}{\\log_2M}$$\n\nOsztani kell, nem szorozni, mert minél több bitet visz egy szimbólum, annál kevesebb szimbólum elég. Nem $M$-mel kell osztani, mert az $M$ a pontok száma, nem a biteké."
    },
    {
     "id": "rs",
@@ -217,7 +217,7 @@
       "msg": "Ez a bitsebesség. A 16-PSK egy szimbóluma 4 bitet visz, tehát negyedannyi szimbólum kell."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{v}{\\log_2M}$\n\n**Behelyettesítés:** $v\\mapsto500\\cdot10^{3}\\ \\mathrm{bit/s}$, $M\\mapsto16$\n\n**Számolva:** $R_s=\\dfrac{500\\cdot10^{3}}{4}\\ \\mathrm{Bd}=125\\cdot10^{3}\\ \\mathrm{Bd}=125\\ \\mathrm{kBd}$"
+    "explain": "**Képlet:** $R_s=\\dfrac{v}{\\log_2M}$\n\n**Behelyettesítés:** $v\\mapsto500\\cdot10^{3}\\ \\mathrm{bit/s}$, $M\\mapsto16$\n\n**Számolva:** $R_s=\\dfrac{500\\cdot10^{3}}{4}\\ \\mathrm{Bd}=125\\cdot10^{3}\\ \\mathrm{Bd}=125\\ \\mathrm{kBd}$\n\nA 16-PSK minden szimbóluma négy bitet visz, ezért a bitek számának negyede elegendő szimbólumból. Ellenőrzésként $125\\cdot10^3$ szimbólum másodpercenként, egyenként négy bittel, éppen $500\\ \\mathrm{kbit/s}$. A szükséges sávszélességet ez a szám határozza meg, nem a bitsebesség. BPSK-val ugyanehhez $500\\ \\mathrm{kBd}$ kellene, tehát négyszer akkora sáv."
    },
    {
     "id": "alfa",
@@ -283,7 +283,7 @@
       "msg": "A bitsebességből számoltál. A sávot a **szimbólum**sebesség határozza meg (125 kBd)."
      }
     ],
-    "explain": "**Képlet:** $B_{\\min}=R_s(1+\\alpha)$\n\n**Behelyettesítés:** $R_s\\mapsto125\\cdot10^{3}\\ \\mathrm{Bd}$, $\\alpha\\mapsto0$\n\n**Számolva:** $B_{\\min}=125\\cdot10^{3}\\ \\mathrm{Hz}=125\\ \\mathrm{kHz}$\n\nAz 500 kbit/s legalább 125 kHz-es rádiócsatornát foglal (az alapsávi jel 62,5 kHz-es lenne)."
+    "explain": "**Képlet:** $B_{\\min}=R_s(1+\\alpha)$\n\n**Behelyettesítés:** $R_s\\mapsto125\\cdot10^{3}\\ \\mathrm{Bd}$, $\\alpha\\mapsto0$\n\n**Számolva:** $B_{\\min}=125\\cdot10^{3}\\ \\mathrm{Hz}=125\\ \\mathrm{kHz}$\n\nAz 500 kbit/s legalább 125 kHz-es rádiócsatornát foglal (az alapsávi jel 62,5 kHz-es lenne).\n\nA PSK vivőfrekvenciás jel, ezért a spektrumában a vivő alatt és fölött is megjelenik egy oldalsáv. Mindkettő $R_s/2=62{,}5\\ \\mathrm{kHz}$ széles, ha a lekerekítés nulla, így a teljes sáv $R_s$. A legkisebb értékhez $\\alpha=0$ tartozik, mert minden nagyobb lekerekítés szélesíti a sávot. A valóságos szűrők miatt a gyakorlatban ennél valamivel több kell, például $\\alpha=0{,}2$ esetén $150\\ \\mathrm{kHz}$."
    }
   ],
   "summary": "- a) Fázishiba-tűrés: $\\pm180^\\circ/16=\\pm11{,}25^\\circ$ ($\\pm\\pi/16$). Amplitúdóhiba-tűrés: elméletben **korlátlan**; a gyakorlatban a zaj (romló jel-zaj viszony), a vevő/A-D dinamikája és nemlinearitása korlátozza.\n- b) $R_s=125\\ \\mathrm{kBd}$, $B_{\\min}=125\\ \\mathrm{kHz}$ ($\\alpha=0$).\n\n**Csapdák:** a fázistűrés a szögköz **fele**, nem $22{,}5^\\circ$. A vivőfrekvenciás sáv $R_s(1+\\alpha)$; a 250 kHz (kétszeres duplázás) és a 62,5 kHz (alapsáv) hibás.",
@@ -349,7 +349,7 @@
       "msg": "Ez $U/2$. Szinusznál $U_\\mathrm{eff}=U/\\sqrt2$, nem $U/2$."
      }
     ],
-    "explain": "**Képlet:** $U_\\mathrm{eff}=\\dfrac{U}{\\sqrt2}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_\\mathrm{eff}=\\dfrac{2}{\\sqrt2}\\ \\mathrm{V}=\\sqrt2\\ \\mathrm{V}\\approx1{,}414\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $U_\\mathrm{eff}=\\dfrac{U}{\\sqrt2}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $U_\\mathrm{eff}=\\dfrac{2}{\\sqrt2}\\ \\mathrm{V}=\\sqrt2\\ \\mathrm{V}\\approx1{,}414\\ \\mathrm{V}$\n\nA BPSK jel minden szimbólumidőben egy $2\\ \\mathrm{V}$ amplitúdójú szinusz, csak az előjele változik a bit szerint. Az effektív érték a négyzetes átlag gyöke, és a négyzetre emelés eltünteti az előjelet. Ezért a fázisugrások nem módosítják az eredményt, és a szinusz jól ismert $U/\\sqrt2$ képlete használható. Az effektív érték kisebb a csúcsértéknél, mert a jel az idő nagy részében a csúcs alatt van."
    },
    {
     "id": "c",
@@ -390,7 +390,7 @@
       "msg": "A csúcstényező viszonyszám (csúcs/effektív), nem maga a 2 V-os csúcsérték."
      }
     ],
-    "explain": "**Képlet:** $c=\\dfrac{U}{U_\\mathrm{eff}}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $U_\\mathrm{eff}\\mapsto\\sqrt2\\ \\mathrm{V}$\n\n**Számolva:** $c=\\dfrac{2}{\\sqrt2}=\\sqrt2\\approx1{,}41$\n\nUgyanannyi, mint egy szinuszé ($20\\lg\\sqrt2\\approx3{,}01\\ \\mathrm{dB}$), az 1 kHz-es vivőfrekvencia és a 2 V-os amplitúdó értéke nem számít."
+    "explain": "**Képlet:** $c=\\dfrac{U}{U_\\mathrm{eff}}$\n\n**Behelyettesítés:** $U\\mapsto2\\ \\mathrm{V}$, $U_\\mathrm{eff}\\mapsto\\sqrt2\\ \\mathrm{V}$\n\n**Számolva:** $c=\\dfrac{2}{\\sqrt2}=\\sqrt2\\approx1{,}41$\n\nUgyanannyi, mint egy szinuszé ($20\\lg\\sqrt2\\approx3{,}01\\ \\mathrm{dB}$), az 1 kHz-es vivőfrekvencia és a 2 V-os amplitúdó értéke nem számít.\n\nA csúcstényező azt mutatja meg, hányszorosa a jel csúcsértéke az effektív értékének. Az amplitúdó a számlálóban és a nevezőben is szerepel, ezért kiesik a hányadosból. A BPSK azért viselkedik ugyanúgy, mint a modulálatlan szinusz, mert a négyszögjellel vezérelt fázisváltás sem a csúcsértéket, sem az effektív értéket nem módosítja."
    }
   ],
   "summary": "$U=2\\ \\mathrm{V}$, $U_\\mathrm{eff}=\\sqrt2\\ \\mathrm{V}$, $c=\\sqrt2\\approx1{,}41$ (3,01 dB).\n\n**Csapda:** a BPSK **burkolója** állandó (csúcstényezője 1), de a kérdés a **jelé**: a szinuszos vivő miatt $\\sqrt2$. Ez az ideális, négyszög elemi jelű BPSK-ra igaz; sávkorlátozott (emelt koszinuszos) BPSK-nál a burkoló ingadozik, a csúcstényező $\\sqrt2$-nél nagyobb.",
@@ -440,7 +440,7 @@
       }
      ]
     },
-    "explain": "Egy pont amplitúdója $d$, teljesítménye ezért $d^2$-tel arányos (az $1/2$-es szorzó az összehasonlításban közömbös): $P=\\frac18\\sum(I_i^2+Q_i^2)$, $A^2$ egységben."
+    "explain": "Az $(I,Q)$ pont az origótól $d=\\sqrt{I^2+Q^2}$ távolságra van, és ez a távolság a szimbólum amplitúdója. A teljesítmény az amplitúdó négyzetével arányos, tehát $d^2$-tel. A nyolc szimbólum egyformán valószínű, ezért az átlagteljesítmény a nyolc érték számtani közepe:\n\n$$P=\\frac18\\sum_{i=1}^{8}(I_i^2+Q_i^2)$$\n\nAz eredményt $A^2$ egységben kapod. A vivő miatti $1/2$-es szorzó mindhárom elrendezésnél ugyanaz, ezért az összehasonlításban elhagyható. Ha a távolságokat négyzetre emelés nélkül átlagolnád, az átlagos amplitúdót kapnád, a legnagyobb $d^2$ pedig a csúcsteljesítményt jellemezné."
    },
    {
     "id": "d2_sarok",
@@ -472,7 +472,7 @@
       "msg": "Csak az egyik koordinátát emelted négyzetre. $d^2=I^2+Q^2=4+4$."
      }
     ],
-    "explain": "**Képlet:** $d^2=I^2+Q^2$\n\n**Behelyettesítés:** $I\\mapsto2$, $Q\\mapsto2$ ($A$ egységben)\n\n**Számolva:** $d^2=4A^2+4A^2=8A^2$. A tengelyi pontokra (pl. $(2A,0)$): $d^2=4A^2$."
+    "explain": "**Képlet:** $d^2=I^2+Q^2$\n\n**Behelyettesítés:** $I\\mapsto2$, $Q\\mapsto2$ ($A$ egységben)\n\n**Számolva:** $d^2=4A^2+4A^2=8A^2$. A tengelyi pontokra (pl. $(2A,0)$): $d^2=4A^2$.\n\nA Pitagorasz-tétellel az origótól mért távolság négyzete a két koordináta négyzetének összege. A sarokpontnál mindkét koordináta $2A$, ezért két $4A^2$-es tag adódik össze. A négyzetgyökvonásra nincs szükség, mert a teljesítményhez éppen a távolság négyzete kell. Mind a négy sarokpont értéke ugyanennyi, mert a négyzetre emelés miatt a koordináták előjele nem számít."
    },
    {
     "id": "pa",
@@ -505,7 +505,7 @@
       "msg": "Ez a $d^2$-ek összege; még 8-cal osztani kell (átlag)."
      }
     ],
-    "explain": "**Képlet:** $P_a=\\dfrac{4d_t^2+4d_s^2}{8}$\n\n**Behelyettesítés:** $d_t^2\\mapsto4$, $d_s^2\\mapsto8$ ($A^2$ egységben)\n\n**Számolva:** $P_a=\\dfrac{16+32}{8}A^2=\\dfrac{48}{8}A^2=6A^2$"
+    "explain": "**Képlet:** $P_a=\\dfrac{4d_t^2+4d_s^2}{8}$\n\n**Behelyettesítés:** $d_t^2\\mapsto4$, $d_s^2\\mapsto8$ ($A^2$ egységben)\n\n**Számolva:** $P_a=\\dfrac{16+32}{8}A^2=\\dfrac{48}{8}A^2=6A^2$\n\nAz (a) elrendezésben kétféle pont van. Négy pont a tengelyeken ül $2A$ távolságra, ezekre $d_t^2=4A^2$. A másik négy a sarkokban van, ezekre $d_s^2=8A^2$. A négy tengelyi pont összesen $16A^2$-et, a négy sarokpont $32A^2$-et ad, és az összeget nyolccal kell osztani. Az eredmény $4A^2$ és $8A^2$ között éppen középen van, mert mindkét fajtából ugyanannyi pont van."
    },
    {
     "id": "pb",
@@ -546,7 +546,7 @@
       "msg": "Ez az (a)-é. A (b)-ben a két vízszintes tengelyi pont csak $A$ távolságra van ($d^2=A^2$, nem $4A^2$)."
      }
     ],
-    "explain": "**Képlet:** $P_b=\\dfrac{2d_I^2+2d_Q^2+4d_s^2}{8}$\n\n**Behelyettesítés:** $d_I^2\\mapsto1$, $d_Q^2\\mapsto4$, $d_s^2\\mapsto8$ ($A^2$ egységben)\n\n**Számolva:** $P_b=\\dfrac{2+8+32}{8}A^2=\\dfrac{42}{8}A^2=5{,}25A^2$\n\nA $(\\pm A,0)$ pontok egymástól még így is $2A$-ra vannak, a minimális távolság nem csökken."
+    "explain": "**Képlet:** $P_b=\\dfrac{2d_I^2+2d_Q^2+4d_s^2}{8}$\n\n**Behelyettesítés:** $d_I^2\\mapsto1$, $d_Q^2\\mapsto4$, $d_s^2\\mapsto8$ ($A^2$ egységben)\n\n**Számolva:** $P_b=\\dfrac{2+8+32}{8}A^2=\\dfrac{42}{8}A^2=5{,}25A^2$\n\nA $(\\pm A,0)$ pontok egymástól még így is $2A$-ra vannak, a minimális távolság nem csökken.\n\nItt háromféle pont van. A vízszintes tengely két pontja csak $A$ távolságra van az origótól, a függőleges tengely két pontja $2A$ távolságra, a négy sarokpont pedig ugyanott maradt, ahol az (a) elrendezésben volt. A két beljebb húzott pont négyzetes távolsága $4A^2$-ről $A^2$-re csökken, ez összesen $6A^2$ megtakarítás. Nyolc pontra átlagolva ez $0{,}75A^2$, és valóban $6-0{,}75=5{,}25$."
    },
    {
     "id": "pc",
@@ -579,7 +579,7 @@
       "msg": "A külső pontoknál $d^2=3^2+1^2=10$, nem $3^2-1^2$ vagy $(3-1)^2$. Számold újra a külső pontok $d^2$-ét."
      }
     ],
-    "explain": "**Képlet:** $P_c=\\dfrac{4d_b^2+4d_k^2}{8}$\n\n**Behelyettesítés:** $d_b^2\\mapsto2$, $d_k^2\\mapsto10$ ($A^2$ egységben)\n\n**Számolva:** $P_c=\\dfrac{8+40}{8}A^2=6A^2$"
+    "explain": "**Képlet:** $P_c=\\dfrac{4d_b^2+4d_k^2}{8}$\n\n**Behelyettesítés:** $d_b^2\\mapsto2$, $d_k^2\\mapsto10$ ($A^2$ egységben)\n\n**Számolva:** $P_c=\\dfrac{8+40}{8}A^2=6A^2$\n\nA (c) elrendezésben négy belső pont van az $(\\pm A,\\pm A)$ helyeken, ezekre $d_b^2=1+1=2$. A négy külső pont a $(\\pm3A,\\pm A)$ helyeken ül, ezekre $d_k^2=9+1=10$. A belső pontok kevés teljesítményt igényelnek, de a távoli külső pontok ezt az előnyt elviszik, mert a távolság négyzete számít. Így az átlag ugyanakkora lesz, mint az (a) elrendezésnél."
    },
    {
     "id": "legjobb",
@@ -608,7 +608,7 @@
       }
      ]
     },
-    "explain": "Azonos $d_{\\min}=2A$ mellett az a jobb, amelyik kevesebb átlagteljesítménnyel éri el: **(b)**, mert két pontja csak $A$ távolságra van az origótól. A megtakarítás $10\\lg(6/5{,}25)\\approx0{,}58\\ \\mathrm{dB}$."
+    "explain": "Az összehasonlítás azért igazságos, mert a legkisebb ponttávolság mindhárom elrendezésben $2A$, tehát a zajtűrésük lényegében azonos. Ilyenkor az a jobb, amelyik ezt kevesebb átlagteljesítménnyel éri el:\n\n| elrendezés | átlagteljesítmény |\n|---|---|\n| (a) | $6A^2$ |\n| (b) | $5{,}25A^2$ |\n| (c) | $6A^2$ |\n\nA nyertes a **(b)**, mert két pontja csak $A$ távolságra van az origótól, és egymástól még így is $2A$-ra vannak. A megtakarítás $10\\lg(6/5{,}25)\\approx0{,}58\\ \\mathrm{dB}$. Az azonos legkisebb távolságból tehát nem következik azonos teljesítmény, mert az a pontok origótól mért távolságán múlik."
    }
   ],
   "summary": "| elrendezés | $\\sum d^2$ | $P$ |\n|---|---|---|\n| (a) | 48 | $6A^2$ |\n| (b) | 42 | $5{,}25A^2$ |\n| (c) | 48 | $6A^2$ |\n\nA legenergiatakarékosabb a **(b)**, kb. 0,58 dB-lel.\n\n**Csapda:** a teljesítmény a távolság **négyzetével** arányos. A lapra írt hallgatói megoldás (és az ALL-IN) a távolságokat átlagolta (2,41A; 2,16A; 2,29A): ez az átlagos amplitúdó, a számok hibásak, a végkövetkeztetés csak véletlenül egyezik.",
@@ -667,7 +667,7 @@
       }
      ]
     },
-    "explain": "Emelt koszinuszos elemi jellel alapsávban $(1+\\alpha)R_s/2$, vivőre ültetve (két oldalsáv) $B=R_s(1+\\alpha)$."
+    "explain": "Az emelt koszinuszos elemi jel sávja alapsávban $(1+\\alpha)R_s/2$. A 64QAM azonban vivőre ültetett jel, ezért az alapsávi spektrum a vivő alatt és fölött is megjelenik. A két oldalsáv együtt kétszer akkora helyet foglal:\n\n$$B=2\\cdot\\frac{(1+\\alpha)R_s}{2}=R_s(1+\\alpha)$$\n\nA felezett képlet az alapsávi jelre igaz, a $2R_s(1+\\alpha)$ pedig kétszer számolná az oldalsávokat. A lekerekítés mindig szélesíti a sávot, ezért $(1+\\alpha)$-val szorozni kell, nem osztani. A képletben nem szerepel a 64, mert a sávot csak a szimbólumsebesség szabja meg."
    },
    {
     "id": "rs",
@@ -716,7 +716,7 @@
       "msg": "Szoroztál $1{,}15$-tel; a lekerekítés a sávot növeli, ezért a sávba férő szimbólumsebességet **csökkenti**: $R_s=B/(1+\\alpha)$."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$\n\n**Behelyettesítés:** $B\\mapsto8\\cdot10^{6}\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}15$\n\n**Számolva:** $R_s=\\dfrac{8\\cdot10^{6}}{1{,}15}\\ \\mathrm{Bd}\\approx6{,}957\\cdot10^{6}\\ \\mathrm{Bd}$\n\nEz felső korlát, felfelé kerekíteni nem szabad."
+    "explain": "**Képlet:** $R_s=\\dfrac{B}{1+\\alpha}$\n\n**Behelyettesítés:** $B\\mapsto8\\cdot10^{6}\\ \\mathrm{Hz}$, $\\alpha\\mapsto0{,}15$\n\n**Számolva:** $R_s=\\dfrac{8\\cdot10^{6}}{1{,}15}\\ \\mathrm{Bd}\\approx6{,}957\\cdot10^{6}\\ \\mathrm{Bd}$\n\nEz felső korlát, felfelé kerekíteni nem szabad.\n\nA $B=R_s(1+\\alpha)$ összefüggést kell átrendezni, mert most a sáv adott, és a szimbólumsebességet keressük. Ha a szűrő ideális volna, $8\\ \\mathrm{MBd}$ férne el a $8\\ \\mathrm{MHz}$-ben. A $15\\,\\%$-os lekerekítés miatt ennél kevesebb jut, nagyjából $7\\ \\mathrm{MBd}$. Ellenőrzésként $6{,}957\\cdot1{,}15\\approx8{,}0$, tehát a jel éppen kitölti a rasztert."
    },
    {
     "id": "vbr",
@@ -757,7 +757,7 @@
       "msg": "Ez már a nettó bitsebesség (0,9-cel szorozva). A bruttóban még a hibavédő bitek is benne vannak."
      }
     ],
-    "explain": "**Képlet:** $v_\\mathrm{br}=R_s\\log_2M$\n\n**Behelyettesítés:** $R_s\\mapsto6{,}957\\cdot10^{6}\\ \\mathrm{Bd}$, $M\\mapsto64$\n\n**Számolva:** $v_\\mathrm{br}=6{,}957\\cdot10^{6}\\cdot6\\ \\mathrm{bit/s}\\approx41{,}74\\ \\mathrm{Mbit/s}$\n\nEnnyi bitet visz a csatorna, a hibavédő bájtokkal együtt."
+    "explain": "**Képlet:** $v_\\mathrm{br}=R_s\\log_2M$\n\n**Behelyettesítés:** $R_s\\mapsto6{,}957\\cdot10^{6}\\ \\mathrm{Bd}$, $M\\mapsto64$\n\n**Számolva:** $v_\\mathrm{br}=6{,}957\\cdot10^{6}\\cdot6\\ \\mathrm{bit/s}\\approx41{,}74\\ \\mathrm{Mbit/s}$\n\nEnnyi bitet visz a csatorna, a hibavédő bájtokkal együtt.\n\nA 64QAM 64 pontjának megkülönböztetéséhez $\\log_264=6$ bit kell, ezért minden szimbólum hat bitet visz. A szimbólumsebességet ezzel kell megszorozni, nem 64-gyel. Az eredmény a bruttó sebesség, mert a csatornán átvitt összes bitet tartalmazza. A tévéműsorok bitjei ennek csak egy részét adják, ezért a csatornák számát ebből még nem szabad kiszámolni."
    },
    {
     "id": "vn",
@@ -792,7 +792,7 @@
       "msg": "Osztottál 0,9-cel. A hasznos bitek a továbbítottak 90 %-a, tehát szorozni kell."
      }
     ],
-    "explain": "**Képlet:** $v_\\mathrm{n}=\\eta\\,v_\\mathrm{br}$\n\n**Behelyettesítés:** $\\eta\\mapsto0{,}9$, $v_\\mathrm{br}\\mapsto41{,}74\\cdot10^{6}\\ \\mathrm{bit/s}$\n\n**Számolva:** $v_\\mathrm{n}=0{,}9\\cdot41{,}74\\ \\mathrm{Mbit/s}\\approx37{,}57\\ \\mathrm{Mbit/s}$"
+    "explain": "**Képlet:** $v_\\mathrm{n}=\\eta\\,v_\\mathrm{br}$\n\n**Behelyettesítés:** $\\eta\\mapsto0{,}9$, $v_\\mathrm{br}\\mapsto41{,}74\\cdot10^{6}\\ \\mathrm{bit/s}$\n\n**Számolva:** $v_\\mathrm{n}=0{,}9\\cdot41{,}74\\ \\mathrm{Mbit/s}\\approx37{,}57\\ \\mathrm{Mbit/s}$\n\nA hibavédő kód minden 188 bájthoz 16 ellenőrző bájtot ad, ezek is helyet foglalnak a csatornán, de műsort nem hordoznak. A hasznos rész a feladat szerint a bruttó sebesség $90\\,\\%$-a, ezért szorozni kell $0{,}9$-del. A maradék nagyjából $4{,}2\\ \\mathrm{Mbit/s}$ a hibavédelem és a vezérlőbitek ára. A nettó érték mindig kisebb a bruttónál, ez jó ellenőrzés a szorzás és az osztás felcserélése ellen."
    },
    {
     "id": "n",
@@ -832,7 +832,7 @@
       "msg": "Kimaradt a hibavédelem: a bruttó 41,74 Mbit/s-ból csak kb. 90 % hasznos."
      }
     ],
-    "explain": "**Képlet:** $N=\\left\\lfloor\\dfrac{v_\\mathrm{n}}{v_\\mathrm{TV}}\\right\\rfloor$\n\n**Behelyettesítés:** $v_\\mathrm{n}\\mapsto37{,}57\\cdot10^{6}\\ \\mathrm{bit/s}$, $v_\\mathrm{TV}\\mapsto1{,}5\\cdot10^{6}\\ \\mathrm{bit/s}$\n\n**Számolva:** $N=\\lfloor25{,}04\\rfloor=25$\n\nEgy 8 MHz-es kábeltévé-csatornában 25 darab 1,5 Mbit/s-os műsor fér el (a pontos $188/204$-es kódaránnyal is)."
+    "explain": "**Képlet:** $N=\\left\\lfloor\\dfrac{v_\\mathrm{n}}{v_\\mathrm{TV}}\\right\\rfloor$\n\n**Behelyettesítés:** $v_\\mathrm{n}\\mapsto37{,}57\\cdot10^{6}\\ \\mathrm{bit/s}$, $v_\\mathrm{TV}\\mapsto1{,}5\\cdot10^{6}\\ \\mathrm{bit/s}$\n\n**Számolva:** $N=\\lfloor25{,}04\\rfloor=25$\n\nEgy 8 MHz-es kábeltévé-csatornában 25 darab 1,5 Mbit/s-os műsor fér el (a pontos $188/204$-es kódaránnyal is).\n\nA hasznos bitsebességet egyenlő, $1{,}5\\ \\mathrm{Mbit/s}$-os részekre osztjuk, és csak a teljes részek számítanak, ezért lefelé kell kerekíteni. A 25 műsor $25\\cdot1{,}5=37{,}5\\ \\mathrm{Mbit/s}$-ot igényel, ez éppen belefér a $37{,}57\\ \\mathrm{Mbit/s}$-ba. A 26. műsorhoz már $39\\ \\mathrm{Mbit/s}$ kellene. Ha tévesen a bruttó sebességgel számolnál, 27 műsort kapnál, de akkor nem maradna hely a hibavédő bájtoknak."
    }
   ],
   "summary": "| mennyiség | képlet | érték |\n|---|---|---|\n| $R_s$ | $B/(1+\\alpha)$ | 6,957 MBd |\n| $v_\\text{br}$ | $R_s\\log_264$ | 41,74 Mbit/s |\n| $v_\\text{n}$ | $0{,}9\\,v_\\text{br}$ | 37,57 Mbit/s |\n| $N$ | $\\lfloor v_\\text{n}/1{,}5\\rfloor$ | **25** |\n\n**Csapdák:** a szimbólumsebességet nem szabad 7 MBd-ra kerekíteni (8,05 MHz kellene hozzá); a csatornaszámot lefelé kell kerekíteni. A lapra írt hallgatói megoldás (25 csatorna) helyes.",
@@ -884,7 +884,7 @@
       "msg": "Fordítva: a szimbólumsebesség kisebb a vivőfrekvenciánál, tehát egy szimbólum **hosszabb** egy vivőperiódusnál. $T/T_v=f_v/R_s=3/2$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $\\dfrac{T}{T_v}=\\dfrac32=1{,}5$\n\nMinden bit másfél vivőperiódusig tart."
+    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $\\dfrac{T}{T_v}=\\dfrac32=1{,}5$\n\nMinden bit másfél vivőperiódusig tart.\n\nEgy szimbólum ideje $T=1/R_s$, egy vivőperiódusé $T_v=1/f_v$, ezért a hányadosuk $f_v/R_s$. A szimbólumsebesség kisebb a vivőfrekvenciánál, tehát egy szimbólum hosszabb egy vivőperiódusnál, és az eredménynek egynél nagyobbnak kell lennie. Ha $0{,}667$-et kapnál, felcserélted a számlálót és a nevezőt. A fél periódus fontos a rajznál, mert emiatt a vivő minden bithatáron ellentétes állapotban van, mint az előzőn."
    },
    {
     "id": "osszes",
@@ -908,7 +908,7 @@
       "msg": "Ez $5\\cdot\\frac23$: a bitenkénti periódusszám fordítottjával számoltál. Egy bit 1,5 periódus."
      }
     ],
-    "explain": "**Képlet:** $n_v=\\dfrac{T}{T_v}\\,N_b$\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$, $N_b\\mapsto5$\n\n**Számolva:** $n_v=1{,}5\\cdot5=7{,}5$ vivőperiódus.\n\nA rajz vízszintes tengelyén tehát 5 bitidő = 7,5 vivőperiódus."
+    "explain": "**Képlet:** $n_v=\\dfrac{T}{T_v}\\,N_b$\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$, $N_b\\mapsto5$\n\n**Számolva:** $n_v=1{,}5\\cdot5=7{,}5$ vivőperiódus.\n\nA rajz vízszintes tengelyén tehát 5 bitidő = 7,5 vivőperiódus.\n\nMind az öt bit ugyanannyi ideig, másfél vivőperiódusig tart, ezért a teljes hossz a kettő szorzata. A rajzot érdemes ezzel kezdeni: jelölj ki öt egyenlő bitidőt, és mindegyikbe rajzolj másfél szinuszhullámot a szaggatott vivőnek. A vivő így hét teljes és egy fél periódust tesz meg. Ha a rajzodon öt vagy tíz teljes hullám van, akkor nem a megadott arányt használtad."
    },
    {
     "id": "vivo",
@@ -933,7 +933,7 @@
       }
      ]
     },
-    "explain": "A vivő **szinuszos**: $s(t)=d_kU\\cos(2\\pi f_vt)$. Az NRZ-jel ($d_k=\\pm1$) négyszög, ez szorozza a vivőt."
+    "explain": "A vivő **szinuszos**, az NRZ-jel pedig a vezérlő jel, amely az adatot hordozza. A modulátor a kettőt összeszorozza:\n\n$$s(t)=d_kU\\cos(2\\pi f_vt),\\qquad d_k=\\pm1$$\n\nAz NRZ-jel négyszög alakú, mert egy bitidőn belül végig $+1$ vagy végig $-1$. Ez a szorzás a vivő alakját és frekvenciáját nem változtatja meg, csak az előjelét. A $-1$-gyel való szorzás $180^\\circ$-os fáziseltolásnak felel meg. A négyszögjel tehát a vezérlés alakja, nem a vivőé, ezért a rajzon minden biten belül sima szinuszhullámnak kell látszania."
    },
    {
     "id": "szabaly",
@@ -1027,7 +1027,7 @@
       "msg": "Számold végig a párokat: 1→0 ($T$), 0→1 ($2T$), 1→1 ($3T$), 1→0 ($4T$). Három helyen változik a bit."
      }
     ],
-    "explain": "| határ | vivő ott | bit | $s$ előtte | $s$ utána | |\n|---|---|---|---|---|---|\n| $T$ | $-1$ | 1→0 | $-1$ | $+1$ | ugrás |\n| $2T$ | $+1$ | 0→1 | $-1$ | $+1$ | ugrás |\n| $3T$ | $-1$ | 1→1 | $-1$ | $-1$ | folytonos |\n| $4T$ | $+1$ | 1→0 | $+1$ | $-1$ | ugrás |\n\n**3** ugrás ($T$, $2T$, $4T$); mindegyik $180^\\circ$-os, és a jel értéke ott $\\pm1$ között vált.",
+    "explain": "Fázisugrás ott van, ahol a szomszédos bitek különböznek, mert ott változik meg a $d_k$ előjele. A 10110 sorozat határain sorra véve, az $1\\to0^\\circ$, $0\\to180^\\circ$ szabállyal:\n\n| határ | vivő ott | bit | $s$ előtte | $s$ utána | eredmény |\n|---|---|---|---|---|---|\n| $T$ | $-1$ | 1→0 | $-1$ | $+1$ | ugrás |\n| $2T$ | $+1$ | 0→1 | $-1$ | $+1$ | ugrás |\n| $3T$ | $-1$ | 1→1 | $-1$ | $-1$ | folytonos |\n| $4T$ | $+1$ | 1→0 | $+1$ | $-1$ | ugrás |\n\nÖsszesen **3** ugrás van, a $T$, $2T$ és $4T$ határon, és mindegyik $180^\\circ$-os. A koszinuszos vivő a határokon éppen szélsőértéken van, ezért a jel értéke ott $+1$ és $-1$ között vált. A $3T$ határon két egyes követi egymást, ezért a hullám megszakítás nélkül folytatódik.",
     "reviewed": [
      "N6"
     ]
@@ -1079,7 +1079,7 @@
       "msg": "Fordítva: ez $R_s/f_v$. A szimbólum **hosszabb** a vivőperiódusnál, mert a szimbólumsebesség kisebb a vivőfrekvenciánál: $T/T_v=f_v/R_s=3/2$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $T/T_v=3/2=1{,}5$"
+    "explain": "**Képlet:** $\\dfrac{T}{T_v}=\\dfrac{f_v}{R_s}$\n\n**Behelyettesítés:** $f_v\\mapsto1$, $R_s\\mapsto0{,}6667$ (a vivőfrekvenciához viszonyítva, mert $R_s=\\tfrac23f_v$)\n\n**Számolva:** $T/T_v=3/2=1{,}5$\n\nA szimbólumidő $1/R_s$, a vivő periódusideje $1/f_v$, a kettő hányadosa ezért $f_v/R_s$. A jelzési sebesség a vivőfrekvencia kétharmada, tehát a reciproka, $3/2$ lesz az eredmény. Egy szimbólum így egy teljes és egy fél vivőhullámot tartalmaz. Két szimbólumra pontosan három periódus jut, ezért a rajzot a legegyszerűbb három periódusonként beosztani."
    },
    {
     "id": "osszes",
@@ -1111,7 +1111,7 @@
       "msg": "Ez szimbólumonként 1 vivőperiódus lenne. Itt 1,5 jut egy szimbólumra."
      }
     ],
-    "explain": "**Képlet:** $n_v=\\dfrac{T}{T_v}\\,N_b$\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$, $N_b\\mapsto6$\n\n**Számolva:** $n_v=9$ vivőperiódus. A határok $t=0;\\ 1{,}5;\\ 3;\\ 4{,}5;\\ 6;\\ 7{,}5;\\ 9\\,T_v$-nél."
+    "explain": "**Képlet:** $n_v=\\dfrac{T}{T_v}\\,N_b$\n\n**Behelyettesítés:** $\\dfrac{T}{T_v}\\mapsto1{,}5$, $N_b\\mapsto6$\n\n**Számolva:** $n_v=9$ vivőperiódus. A határok $t=0;\\ 1{,}5;\\ 3;\\ 4{,}5;\\ 6;\\ 7{,}5;\\ 9\\,T_v$-nél.\n\nMinden szimbólum másfél periódusig tart, hat szimbólum ezért $6\\cdot1{,}5=9$ periódust foglal el. A szaggatott vivőt tehát kilenc teljes hullámmal rajzold meg, majd minden másfél hullám után húzz függőleges szimbólumhatárt. A vivő szinuszos, és $t=0$-ban nulláról indul, ezért minden határ nullátmenetre esik, felváltva lefelé és felfelé haladóra."
    },
    {
     "id": "szabaly",
@@ -1141,7 +1141,7 @@
       }
      ]
     },
-    "explain": "**Képlet:** $s(t)=d_k\\,A\\sin(2\\pi f_vt)$, $kT\\le t<(k+1)T$\n\nAz 1-es bitnél a jel egybeesik a szaggatott vivővel, a 0-snál annak ellentettje."
+    "explain": "**Képlet:** $s(t)=d_k\\,A\\sin(2\\pi f_vt)$, $kT\\le t<(k+1)T$\n\nAz 1-es bitnél a jel egybeesik a szaggatott vivővel, a 0-snál annak ellentettje.\n\nA szabály akkor egyértelmű, ha mindkét bithez megadja a teljes jelalakot. A kiírás szerint az 1-es bit azonos fázisú a vivővel, ezért $d_k=+1$. A 0-s bit $180^\\circ$-kal eltolt, és $\\sin(x+180^\\circ)=-\\sin x$, ezért $d_k=-1$. A kikapcsolt vivő amplitúdóbillentyűzés volna, a két frekvencia frekvenciabillentyűzés, a $90^\\circ$-os eltolás pedig nem adna ellentétes jelpárt."
    },
    {
     "id": "hatar",
@@ -1285,7 +1285,7 @@
       "msg": "Szoroztál osztás helyett: $f_v=1/(\\tfrac23\\cdot1{,}666\\ \\mathrm{ms})$."
      }
     ],
-    "explain": "**Képlet:** $f_v=\\dfrac{3}{2T_\\mathrm{oszt}}$\n\n**Behelyettesítés:** $T_\\mathrm{oszt}\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $T_v=\\tfrac23\\,T_\\mathrm{oszt}=1{,}111\\ \\mathrm{ms}$, $f_v=\\dfrac{1}{T_v}=900\\ \\mathrm{Hz}$\n\nA vivő periódusideje két szomszédos völgy távolsága, $T_v=\\tfrac23\\,T_\\mathrm{oszt}$, ennek reciproka a vivőfrekvencia."
+    "explain": "**Képlet:** $f_v=\\dfrac{3}{2T_\\mathrm{oszt}}$\n\n**Behelyettesítés:** $T_\\mathrm{oszt}\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $T_v=\\tfrac23\\,T_\\mathrm{oszt}=1{,}111\\ \\mathrm{ms}$, $f_v=\\dfrac{1}{T_v}=900\\ \\mathrm{Hz}$\n\nA vivő periódusideje két szomszédos völgy távolsága, $T_v=\\tfrac23\\,T_\\mathrm{oszt}$, ennek reciproka a vivőfrekvencia.\n\nA völgyek a szinusz legmélyebb pontjai, és minden periódusban pontosan egy van belőlük, ezért a távolságuk a periódusidő. Két szomszédos völgyet csak egy osztáson belül szabad mérni, mert az osztáshatáron a fázisugrás eltolja a hullámot. Az $1{,}666\\ \\mathrm{ms}$ pontosan $1/600$ másodperc, ezért $f_v=\\tfrac32\\cdot600=900\\ \\mathrm{Hz}$ kerekítési hiba nélkül kijön."
    },
    {
     "id": "modulacio",
@@ -1315,7 +1315,7 @@
       }
      ]
     },
-    "explain": "A völgy helye ($t/T_v$ törtrésze) minden osztásban nyolcadra kerek, a fázis $\\varphi_k=270^\\circ-360^\\circ\\cdot\\{t_\\text{völgy}/T_v\\}$.\n\n| osztás | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $\\varphi_k$ | 0° | 180° | 45° | 90° | 135° | 315° | 270° | 270° | 180° | 225° |\n\nAz amplitúdó és a frekvencia állandó, csak a fázis ugrik: PSK. A lépcső 45°: $M=8$."
+    "explain": "A modulációt az árulja el, hogy a jel melyik jellemzője változik szimbólumról szimbólumra.\n\n- **Amplitúdó:** minden völgy $-2\\ \\mathrm{V}$-ig ér, tehát állandó. Ez kizárja a QAM-et.\n- **Frekvencia:** egy osztáson belül a völgyek távolsága mindenütt $2/3$ osztás, tehát állandó. Ez kizárja az FSK-t.\n- **Fázis:** osztásonként más és más. A völgy helyéből $\\varphi_k=270^\\circ-360^\\circ\\cdot\\{t_\\text{völgy}/T_v\\}$, ahol a kapcsos zárójel a törtrészt jelöli, és ez a törtrész minden osztásban nyolcadra kerek.\n\n| osztás | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $\\varphi_k$ | 0° | 180° | 45° | 90° | 135° | 315° | 270° | 270° | 180° | 225° |\n\nCsak a fázis ugrik, tehát PSK. A táblázatban a $45^\\circ$ mind a nyolc többszöröse előfordul $0^\\circ$ és $315^\\circ$ között, ezért $M=8$. BPSK azért nem lehet, mert annak csak két, egymással ellentétes fázisa van."
    },
    {
     "id": "rs",
@@ -1348,7 +1348,7 @@
       "msg": "Ez a **bitsebesség** 8-PSK-val ($600\\cdot\\log_28$ bit/s). A jelzési sebesség szimbólum/s: 600 Bd."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{1}{T}$, $T=T_\\text{oszt}$\n\n**Behelyettesítés:** $T\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $R_s=600\\ \\mathrm{Bd}$\n\nEgy szimbólumra $900/600=1{,}5$ vivőperiódus jut. 8-PSK-val $R_b=600\\cdot3=1800$ bit/s."
+    "explain": "**Képlet:** $R_s=\\dfrac{1}{T}$, $T=T_\\text{oszt}$\n\n**Behelyettesítés:** $T\\mapsto1{,}666\\ \\mathrm{ms}$\n\n**Számolva:** $R_s=600\\ \\mathrm{Bd}$\n\nEgy szimbólumra $900/600=1{,}5$ vivőperiódus jut. 8-PSK-val $R_b=600\\cdot3=1800$ bit/s.\n\nA jelzési sebesség azt mondja meg, hány szimbólum követi egymást másodpercenként, ezért a szimbólumidő reciproka. A szimbólumidőt a fázisugrások helyéről lehet leolvasni, mert a fázis csak szimbólumhatáron változhat. A legkisebb távolság két ugrás között egy osztás, tehát $T=1/600\\ \\mathrm{s}$. Ne keverd össze a $900\\ \\mathrm{Hz}$-es vivőfrekvenciával, mert az a szimbólumon belüli hullámzás gyorsaságát adja meg."
    },
    {
     "id": "dupla",
@@ -1411,7 +1411,7 @@
       "msg": "Ez $A^2/R$, a pillanatnyi teljesítmény **csúcsa**. Az átlag ennek a fele."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{A^2}{2R}$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=2\\ \\mathrm{W}$\n\nUgyanez a kurzorból: $U_\\mathrm{eff}^2/R=1{,}4142^2=2$ W. A fázisugrások az átlagot nem változtatják."
+    "explain": "**Képlet:** $P=\\dfrac{A^2}{2R}$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=2\\ \\mathrm{W}$\n\nUgyanez a kurzorból: $U_\\mathrm{eff}^2/R=1{,}4142^2=2$ W. A fázisugrások az átlagot nem változtatják.\n\nEgy szinuszos jel átlagteljesítménye az effektív érték négyzete osztva az ellenállással, és $U_\\mathrm{eff}^2=A^2/2$. Az amplitúdó négyzete $4\\ \\mathrm{V^2}$, ennek a fele jut az $1\\ \\Omega$-os ellenállásra. A kettes osztó onnan ered, hogy a $\\sin^2$ átlaga egy periódusra $1/2$. Ha ezt kihagynád, $4\\ \\mathrm{W}$-ot kapnál, az pedig a pillanatnyi teljesítmény csúcsértéke."
    },
    {
     "id": "ppill",
@@ -1441,7 +1441,7 @@
       }
      ]
     },
-    "explain": "**Képlet:** $p(t)=\\dfrac{u^2(t)}{R}=\\dfrac{A^2}{R}\\sin^2(2\\pi f_vt+\\varphi_k)$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $R\\mapsto1\\ \\Omega$, $f_v\\mapsto900\\ \\mathrm{Hz}$\n\n**Számolva:** $p(t)=4\\sin^2(\\dots)=2-2\\cos(2(\\dots))$ W: 2 W körül ±2 W-tal, $2f_v=1800$ Hz-cel ingadozik."
+    "explain": "**Képlet:** $p(t)=\\dfrac{u^2(t)}{R}=\\dfrac{A^2}{R}\\sin^2(2\\pi f_vt+\\varphi_k)$\n\n**Behelyettesítés:** $A\\mapsto2\\ \\mathrm{V}$, $R\\mapsto1\\ \\Omega$, $f_v\\mapsto900\\ \\mathrm{Hz}$\n\n**Számolva:** $p(t)=4\\sin^2(\\dots)=2-2\\cos(2(\\dots))$ W: 2 W körül ±2 W-tal, $2f_v=1800$ Hz-cel ingadozik.\n\nA pillanatnyi teljesítmény minden időpontban a feszültség akkori értékéből számolható. A nullátmeneteknél $0$, a hullám csúcsain és völgyeiben $2^2/1=4\\ \\mathrm{W}$. A teljesítmény kétszeres frekvenciával változik, mert a négyzetre emelés miatt a pozitív és a negatív félhullám is egy-egy csúcsot ad. Az állandó amplitúdóból ezért csak az következik, hogy az átlag állandó $2\\ \\mathrm{W}$, a pillanatnyi érték közben $0$ és $4\\ \\mathrm{W}$ között mozog."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| i) | PSK (8-PSK): állandó amplitúdó (2 V) és frekvencia (900 Hz), 45°-os fázisugrások egész osztásoknál |\n| ii) | $T=1$ osztás $=1{,}666$ ms, $R_s=600$ Bd (8-PSK-val 1800 bit/s) |\n| iii) | nem zárható ki (azonos szimbólumpárokkal), a kép csak $R_s=k\\cdot600$ Bd-t rögzít; valószínűtlen |\n| iv) | $A=2$ V; $p(t)=4\\sin^2(2\\pi\\cdot900\\,t+\\varphi_k)$ W (0…4 W); $P=2$ W (1 Ω) |\n\n**Csapdák:** a ±1,4142 V-os kurzor az **effektív érték**, nem az amplitúdó (a völgyek −2 V-ig érnek). A hallgatói iv) ezért hibás: 1 W átlagot és állandó 2 W pillanatnyi teljesítményt adott. Az i)–iii) válaszai helyesek.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A bevezető szöveg és az ábra felső fele hiányzott, nem tudni, hol van a 0 V. A képből visszaállítva: a kurzor ($-1{,}4142$ V) 1,16 osztással (0,58 V) van az alsó keret fölött, a keret tehát −2 V. A völgyek ezt érintik, így $A=2$ V. Most a szöveg megadja a skálát.\n- A vivőfrekvencia nincs megadva; a képről egyértelműen leolvasható (900 Hz), ezért nem adtuk meg.\n- A terhelés hiányzott, pontosítva: 1 Ω.\n- „pillanatnyi teljesítmény”: jelentheti $u^2(t)/R$-t vagy a vivőperiódusra átlagolt teljesítményt. Pontosítva: $p(t)=u^2(t)/R$.\n- „Milyen modulációról lehet szó?”: a PSK és a 8-PSK is igaz. Pontosítva: $M$-et is kér.\n- „Lehet … duplája is?”: az igen és a nem is védhető volt. Pontosítva: „Kizárható-e?”, a válasz: nem.\n- Az eredmény nem változott: 8-PSK, 900 Hz, $A=2$ V, 600 Bd, $P=2$ W.",
