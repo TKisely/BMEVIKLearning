@@ -697,7 +697,7 @@
       }
      ]
     },
-    "explain": "$\\frac{\\partial^2u(z,t)}{\\partial z^2}=L'C'\\frac{\\partial^2u(z,t)}{\\partial t^2}$, az áram a két távíró-egyenletből kiesik."
+    "explain": "Az ideális vezetéket két távíró-egyenlet írja le, mindkettőben a feszültség és az áram is szerepel:\n\n$$\\frac{\\partial u}{\\partial z}=-L'\\frac{\\partial i}{\\partial t},\\qquad \\frac{\\partial i}{\\partial z}=-C'\\frac{\\partial u}{\\partial t}$$\n\nAz áramot úgy küszöbölöd ki, hogy az elsőt $z$ szerint, a másodikat $t$ szerint deriválod. Mindkettőben megjelenik a $\\frac{\\partial^2i}{\\partial z\\,\\partial t}$ vegyes derivált, és a behelyettesítés után csak a feszültség marad:\n\n$$\\frac{\\partial^2u}{\\partial z^2}=L'C'\\frac{\\partial^2u}{\\partial t^2}$$\n\nA két mínusz előjel szorzata plusz, ezért a jobb oldal pozitív. A reciprok alak csábító, de ott az $1/(L'C')$ a sebesség négyzete, és az a másik oldalra tartozna: $\\frac{\\partial^2u}{\\partial t^2}=\\frac{1}{L'C'}\\frac{\\partial^2u}{\\partial z^2}$."
    },
    {
     "id": "v",
@@ -720,7 +720,7 @@
      },
      "tex": "v=\\frac{1}{\\sqrt{L'C'}}"
     },
-    "explain": "$v=\\frac{1}{\\sqrt{L'C'}}$, légszigetelésnél ez $c$."
+    "explain": "A hullámegyenlet általános alakja $\\frac{\\partial^2u}{\\partial z^2}=\\frac{1}{v^2}\\frac{\\partial^2u}{\\partial t^2}$, ahol $v$ a terjedési sebesség. Ezt az előző egyenlettel összevetve:\n\n$$\\frac{1}{v^2}=L'C'\\quad\\Rightarrow\\quad v=\\frac{1}{\\sqrt{L'C'}}$$\n\nAz egyenletet minden $u(z,t)=f(z-vt)$ alakú függvény kielégíti, ez egy $v$ sebességgel haladó, változatlan alakú hullám. A sebesség csak a vezeték paramétereitől függ, a frekvenciától nem, ezért az ideális vezeték nem torzítja el a jelet. Légszigetelésnél $v=c$, szilárd szigetelésben ennél kisebb."
    }
   ]
  },
@@ -2367,7 +2367,7 @@
      "value": 0,
      "unit": ""
     },
-    "explain": "**Képlet:** $|r|=\\dfrac{\\sigma-1}{\\sigma+1}$\n\n**Behelyettesítés:** $\\sigma\\mapsto1$\n\n**Számolva:** $|r|=\\dfrac{1-1}{1+1}=0$\n\n$|r|=0$, a vezeték illesztett."
+    "explain": "**Képlet:** $|r|=\\dfrac{\\sigma-1}{\\sigma+1}$\n\n**Behelyettesítés:** $\\sigma\\mapsto1$\n\n**Számolva:** $|r|=\\dfrac{1-1}{1+1}=0$\n\n$|r|=0$, a vezeték illesztett.\n\nAz állóhullámarány a legnagyobb és a legkisebb feszültségamplitúdó hányadosa a vezeték mentén. Ha ez 1, akkor az amplitúdó mindenhol ugyanakkora, tehát nincs olyan visszavert hullám, amely a beesővel erősítést vagy gyengítést okozna. A lezárás a teljes érkező teljesítményt elnyeli. Mivel itt a nagyság nulla, a reflexiós tényező fázisával sem kell foglalkozni, vagyis $r=0$."
    },
    {
     "id": "z0",
@@ -2380,7 +2380,7 @@
      "value": 120,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $Z_0=Z_2\\cdot\\dfrac{1-r}{1+r}$\n\n**Behelyettesítés:** $Z_2\\mapsto120\\ \\mathrm{\\Omega}$, $r\\mapsto0$\n\n**Számolva:** $Z_0=120\\cdot\\dfrac{1-0}{1+0}=120\\ \\mathrm{\\Omega}$\n\n$Z_0=Z_2=120\\ \\Omega$."
+    "explain": "**Képlet:** $Z_0=Z_2\\cdot\\dfrac{1-r}{1+r}$\n\n**Behelyettesítés:** $Z_2\\mapsto120\\ \\mathrm{\\Omega}$, $r\\mapsto0$\n\n**Számolva:** $Z_0=120\\cdot\\dfrac{1-0}{1+0}=120\\ \\mathrm{\\Omega}$\n\n$Z_0=Z_2=120\\ \\Omega$.\n\nA képlet a reflexiós tényező $r=\\frac{Z_2-Z_0}{Z_2+Z_0}$ definíciójának $Z_0$-ra rendezett alakja. Ha $r=0$, a számláló nulla, ezért a hullámimpedancia csak a lezárással egyezhet meg. Ez a mérés gyakorlati értelme is: a lezáró ellenállást addig változtatod, amíg az állóhullám el nem tűnik, és ekkor az ellenállás értéke megadja $Z_0$-t. Ha $\\sigma$ nagyobb volna 1-nél, két lehetséges megoldás is adódna, $Z_2\\sigma$ és $Z_2/\\sigma$."
    }
   ],
   "jelek": {
@@ -2430,7 +2430,7 @@
       }
      ]
     },
-    "explain": "A forrás rövidzárként viselkedik, a nyitott végen duzzadóhely van, ezért $L=\\lambda_{\\max}/4$."
+    "explain": "A két vezetékvég viselkedéséből kell kiindulni.\n\n- Az ideális feszültségforrás belső ellenállása nulla, ezért a visszaérkező hullám számára **rövidzár**. A vezeték saját rezgésénél itt a feszültségnek csomópontja van.\n- A nyitott végen nem folyhat áram, ezért ott a feszültségnek **duzzadóhelye** van.\n\nEgy csomópont és a szomszédos duzzadóhely távolsága $\\lambda/4$, ezért a leghosszabb illeszkedő hullámra $L=\\lambda_{\\max}/4$. A legnagyobb hullámhosszhoz tartozik a legkisebb frekvencia.\n\nA bemeneti impedancia ugyanezt mutatja. Üresen járó vezetékre $Z_{be}=-jZ_0\\operatorname{ctg}\\beta L$, és ez először $\\beta L=\\pi/2$-nél, vagyis $L=\\lambda/4$-nél lesz nulla. Az $L=\\lambda/2$ feltételhez mindkét végen azonos viselkedés kellene."
    },
    {
     "id": "f",
@@ -2444,7 +2444,7 @@
      "value": 150,
      "unit": "kHz"
     },
-    "explain": "**Képlet:** $f_{\\min}=\\dfrac{c}{4L}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $L\\mapsto500\\ \\mathrm{m}$\n\n**Számolva:** $f_{\\min}=\\dfrac{3\\cdot10^{8}}{2000}=150\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$f_{\\min}=\\frac{3\\cdot10^8}{2000}=150$ kHz.",
+    "explain": "**Képlet:** $f_{\\min}=\\dfrac{c}{4L}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $L\\mapsto500\\ \\mathrm{m}$\n\n**Számolva:** $f_{\\min}=\\dfrac{3\\cdot10^{8}}{2000}=150\\cdot10^{3}\\ \\mathrm{Hz}$\n\n$f_{\\min}=\\frac{3\\cdot10^8}{2000}=150$ kHz.\n\nAz $L=\\lambda/4$ feltételből a hullámhossz $\\lambda=4\\cdot500=2000$ m, és légvezetéken a hullám fénysebességgel terjed, ezért $f=c/\\lambda$. Szemléletesen: a hullám egy irányban $500/(3\\cdot10^8)\\approx1{,}67\\ \\mathrm{\\mu s}$ alatt ér végig, és egy teljes periódus alatt négyszer futja be a vezetéket, ami 6,67 µs. Ennek a reciproka valóban 150 kHz. A további rezonanciák a páratlan többszörösöknél vannak, a következő 450 kHz-en.",
     "mistakes": [
      {
       "when": {
@@ -2487,7 +2487,7 @@
      "value": 100000000.0,
      "unit": "m/s"
     },
-    "explain": "**Képlet:** $v=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $\\varepsilon_r\\mapsto9$\n\n**Számolva:** $v=\\dfrac{3\\cdot10^{8}}{3}=10^{8}\\ \\mathrm{m/s}$\n\n$v=\\frac{3\\cdot10^8}{3}=10^8$ m/s."
+    "explain": "**Képlet:** $v=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$, $\\varepsilon_r\\mapsto9$\n\n**Számolva:** $v=\\dfrac{3\\cdot10^{8}}{3}=10^{8}\\ \\mathrm{m/s}$\n\n$v=\\frac{3\\cdot10^8}{3}=10^8$ m/s.\n\nA szigetelőanyagban a hullám lassabb, mint vákuumban, mert $v=1/\\sqrt{\\mu\\varepsilon}$. Mivel $\\mu_r=1$, csak a permittivitás lassít, mégpedig a gyökével arányosan. A $\\sqrt9=3$ miatt a sebesség a fénysebesség harmada lesz. Ha a gyököt kihagynád, és 9-cel osztanál, háromszor kisebb sebességet, és emiatt teljesen más időzítést kapnál a következő lépésekben."
    },
    {
     "id": "tau",
@@ -2500,7 +2500,7 @@
      "value": 1,
      "unit": "μs"
     },
-    "explain": "**Képlet:** $\\tau=\\dfrac{l}{v}$\n\n**Behelyettesítés:** $l\\mapsto100\\ \\mathrm{m}$, $v\\mapsto10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $\\tau=\\dfrac{100}{10^{8}}=10^{-6}\\ \\mathrm{s}$\n\n$\\tau=\\frac{100}{10^8}=1\\ \\mu$s."
+    "explain": "**Képlet:** $\\tau=\\dfrac{l}{v}$\n\n**Behelyettesítés:** $l\\mapsto100\\ \\mathrm{m}$, $v\\mapsto10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $\\tau=\\dfrac{100}{10^{8}}=10^{-6}\\ \\mathrm{s}$\n\n$\\tau=\\frac{100}{10^8}=1\\ \\mu$s.\n\nA futási idő az, amennyi idő alatt a bekapcsolási hullám a kábel elejétől a végéig ér. Minden további időpontot ehhez érdemes viszonyítani. A kábel közepét a hullám $\\tau/2=0{,}5\\ \\mathrm{\\mu s}$ alatt éri el, a végét $1\\ \\mathrm{\\mu s}$-kor, a visszavert hullám pedig $1{,}5\\ \\mathrm{\\mu s}$-kor halad át újra a középen. A kérdezett $2\\ \\mathrm{\\mu s}$ éppen $2\\tau$."
    },
    {
     "id": "refl",
@@ -2529,7 +2529,7 @@
       }
      ]
     },
-    "explain": "$r_1=-1$ (ideális feszültségforrás), $r_2=+1$ (szakadás)."
+    "explain": "Mindkét végen a $r=\\frac{Z-Z_0}{Z+Z_0}$ képletet kell használni, ahol $Z$ az adott végre kapcsolt impedancia.\n\n- **Forrás:** az ideális feszültségforrás belső ellenállása nulla, ezért $r_1=\\frac{0-Z_0}{0+Z_0}=-1$. A forrás a bemeneten rögzíti a feszültséget, ezért a visszaérkező hullámot ellentétes előjellel veri vissza.\n- **Nyitott vég:** itt $Z\\to\\infty$, ezért $r_2=+1$. A feszültséghullám azonos előjellel verődik vissza, így a végen a feszültség megkétszereződik, az áram pedig nulla lesz.\n\nA feszültségforrást könnyű illesztettnek gondolni, de $r_1=0$ csak akkor volna, ha a belső ellenállása éppen $Z_0$ lenne."
    },
    {
     "id": "u",
@@ -2543,7 +2543,7 @@
      "value": 2,
      "unit": "kV"
     },
-    "explain": "**Képlet:** $u_k=U\\cdot(1+r)$\n\n**Behelyettesítés:** $U\\mapsto1\\ \\mathrm{kV}$, $r\\mapsto1$\n\n**Számolva:** $u_k=1\\cdot(1+1)=2\\ \\mathrm{kV}$\n\n$2\\ \\mu$s-kor a beeső és a nyitott végről visszavert hullám van jelen: $1+1=2$ kV.",
+    "explain": "**Képlet:** $u_k=U\\cdot(1+r)$\n\n**Behelyettesítés:** $U\\mapsto1\\ \\mathrm{kV}$, $r\\mapsto1$\n\n**Számolva:** $u_k=1\\cdot(1+1)=2\\ \\mathrm{kV}$\n\n$2\\ \\mu$s-kor a beeső és a nyitott végről visszavert hullám van jelen: $1+1=2$ kV.\n\nKövesd végig, mi történik a kábel közepén:\n\n| időszak | hullámok a középen | feszültség |\n|---|---|---|\n| $0$ és $0{,}5\\ \\mathrm{\\mu s}$ között | még nincs | 0 |\n| $0{,}5$ és $1{,}5\\ \\mathrm{\\mu s}$ között | beeső | 1 kV |\n| $1{,}5$ és $2{,}5\\ \\mathrm{\\mu s}$ között | beeső és visszavert | 2 kV |\n\nA $2\\ \\mathrm{\\mu s}$ a harmadik időszakba esik. A visszavert hullám ekkor éri el a forrást, és az ott keletkező $-1$ kV-os hullám csak $2{,}5\\ \\mathrm{\\mu s}$-kor jut el a középig. Ezért ezt még nem szabad figyelembe venni.",
     "mistakes": [
      {
       "when": {
@@ -2590,7 +2590,7 @@
      "value": 0,
      "unit": ""
     },
-    "explain": "**Képlet:** $r=\\dfrac{Z_1/2-Z_0}{Z_1/2+Z_0}$\n\n**Behelyettesítés:** $Z_1\\mapsto200\\ \\mathrm{\\Omega}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{100-100}{100+100}=0$\n\n$200\\parallel200=100\\ \\Omega=Z_0$, ezért $r=0$, nincs visszaverődés."
+    "explain": "**Képlet:** $r=\\dfrac{Z_1/2-Z_0}{Z_1/2+Z_0}$\n\n**Behelyettesítés:** $Z_1\\mapsto200\\ \\mathrm{\\Omega}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{100-100}{100+100}=0$\n\n$200\\parallel200=100\\ \\Omega=Z_0$, ezért $r=0$, nincs visszaverődés.\n\nA csatlakozási pontban a két továbbmenő vezeték ugyanarra a feszültségre van kötve, és az áram megoszlik közöttük, ezért a beérkező hullám a két hullámellenállás párhuzamos eredőjét látja. Két egyforma vezetéknél ez az érték fele. Az eredő éppen megegyezik a 100 Ω-mal, tehát a csatlakozás illesztett. Ha csak az egyik 200 Ω-os vezetékkel számolnál, $r=1/3$ jönne ki, ami itt hibás."
    },
    {
     "id": "i",
@@ -2603,7 +2603,7 @@
      "value": 4,
      "unit": "kA"
     },
-    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto400\\ \\mathrm{kV}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{400\\cdot10^{3}}{100}=4\\cdot10^{3}\\ \\mathrm{A}$\n\n$I=\\frac{400\\ \\mathrm{kV}}{100\\ \\Omega}=4$ kA."
+    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto400\\ \\mathrm{kV}$, $Z_0\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{400\\cdot10^{3}}{100}=4\\cdot10^{3}\\ \\mathrm{A}$\n\n$I=\\frac{400\\ \\mathrm{kV}}{100\\ \\Omega}=4$ kA.\n\nAmíg nincs visszavert hullám, a vezeték minden pontján, ahová a hullám már odaért, a feszültség és az áram hányadosa a hullámellenállás. Ezért kell itt $Z_0$-lal osztani. A csatlakozási pontról nem jön vissza hullám, így ez az áram a vezetéken később is ekkora marad, amíg a két továbbmenő vezeték túlsó végéről nem érkezik visszaverődés. Mindkét 200 Ω-os vezetéken az áram fele, 2 kA halad tovább."
    },
    {
     "id": "t",
@@ -2616,7 +2616,7 @@
      "value": 20,
      "unit": "μs"
     },
-    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto6000\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{6000}{3\\cdot10^{8}}=20\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{6000}{3\\cdot10^8}=20\\ \\mu$s, tehát $i(6\\ \\mathrm{km},t)=4\\ \\mathrm{kA}\\cdot\\varepsilon(t-20\\ \\mu\\mathrm{s})$."
+    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto6000\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{6000}{3\\cdot10^{8}}=20\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{6000}{3\\cdot10^8}=20\\ \\mu$s, tehát $i(6\\ \\mathrm{km},t)=4\\ \\mathrm{kA}\\cdot\\varepsilon(t-20\\ \\mu\\mathrm{s})$.\n\nA 6 km-re lévő pontban a hullám megérkezéséig nem folyik áram, hiszen a változás legfeljebb fénysebességgel terjedhet. A megérkezéskor az áram ugrásszerűen 4 kA lesz, ezt fejezi ki a 20 µs-mal eltolt $\\varepsilon(t)$ egységugrás. A vezeték teljes hossza, a 10 km itt nem számít, mert a végén nincs visszaverődés, amely később megváltoztatná az értéket. A 6 km-t méterre váltva kell beírni."
    }
   ],
   "jelek": {
@@ -2669,7 +2669,7 @@
       }
      ]
     },
-    "explain": "A kettő szorzatából a tangens kiesik: $Z_0=\\sqrt{Z_{sz}Z_{rz}}$."
+    "explain": "A bemeneti impedancia a két szélső lezárásnál:\n\n- üresjárásban $Z_{sz}=-jZ_0\\operatorname{ctg}\\beta l$,\n- rövidzárnál $Z_{rz}=jZ_0\\operatorname{tg}\\beta l$.\n\nA kettő szorzatában a tangens és a kotangens kiejti egymást, és $(-j)\\cdot j=1$, ezért\n\n$$Z_{sz}Z_{rz}=Z_0^2\\quad\\Rightarrow\\quad Z_0=\\sqrt{Z_{sz}Z_{rz}}$$\n\nEz azért hasznos, mert sem a vezeték hosszát, sem a hullámhosszt nem kell hozzá ismerni, két mérés elég. A hányados is értékes, csak másra jó: abból $\\operatorname{tg}\\beta l$ adódik, vagyis a vezeték elektromos hossza. A $\\sqrt{L'/C'}$ képlet is igaz ideális vezetékre, de $L'$ és $C'$ itt nincs megadva."
    },
    {
     "id": "z13",
@@ -2682,7 +2682,7 @@
      "value": 50,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-25\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{25\\cdot100}=50\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{(-j25)(j100)}=\\sqrt{2500}=50\\ \\Omega$, és $\\operatorname{tg}\\beta l=2$."
+    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-25\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto100\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{25\\cdot100}=50\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{(-j25)(j100)}=\\sqrt{2500}=50\\ \\Omega$, és $\\operatorname{tg}\\beta l=2$.\n\nAz üresjárási impedancia itt kapacitív, a rövidzárási induktív, ezért a két $j$ szorzata kiesik, és valós hullámimpedanciát kapsz, ahogy azt ideális vezetéknél várod. Az eredmény a két mért nagyság mértani közepe, ezért 25 és 100 közé kell esnie. A hosszra is következtethetsz: $\\operatorname{tg}\\beta l=\\sqrt{100/25}=2$. Visszahelyettesítve $Z_{rz}=j50\\cdot2=j100\\ \\Omega$ és $Z_{sz}=-j50/2=-j25\\ \\Omega$, ami egyezik a mérésekkel."
    },
    {
     "id": "z14",
@@ -2695,7 +2695,7 @@
      "value": 30,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-30\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto30\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{30\\cdot30}=30\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{900}=30\\ \\Omega$, és $\\operatorname{tg}\\beta l=1$ (például $l=\\lambda/8$)."
+    "explain": "**Képlet:** $Z_0=\\sqrt{|X_{sz}|\\cdot X_{rz}}$\n\n**Behelyettesítés:** $X_{sz}\\mapsto-30\\ \\mathrm{\\Omega}$, $X_{rz}\\mapsto30\\ \\mathrm{\\Omega}$\n\n**Számolva:** $Z_0=\\sqrt{30\\cdot30}=30\\ \\mathrm{\\Omega}$\n\n$Z_0=\\sqrt{900}=30\\ \\Omega$, és $\\operatorname{tg}\\beta l=1$ (például $l=\\lambda/8$).\n\nA két mért reaktancia nagysága megegyezik, ezért a mértani közepük is ugyanennyi. Ez akkor fordul elő, ha a tangens és a kotangens egyenlő, vagyis $\\beta l=45^\\circ$, ami nyolcad hullámhossznyi vezetéknek felel meg. Ilyen hossznál a rövidzárási reaktancia éppen $Z_0$, ezért ezt a hosszt méréshez is kényelmes választani. A teljes megoldáshoz a hossz $\\lambda/2$ egész számú többszöröseivel nagyobb is lehet."
    }
   ],
   "jelek": {
@@ -2743,7 +2743,7 @@
       }
      ]
     },
-    "explain": "$\\gamma Z_0=\\sqrt{(R'+j\\omega L')(G'+j\\omega C')}\\cdot\\sqrt{\\frac{R'+j\\omega L'}{G'+j\\omega C'}}=R'+j\\omega L'$."
+    "explain": "A veszteséges vezeték két hullámparamétere:\n\n$$\\gamma=\\sqrt{(R'+j\\omega L')(G'+j\\omega C')},\\qquad Z_0=\\sqrt{\\frac{R'+j\\omega L'}{G'+j\\omega C'}}$$\n\nÖsszeszorozva őket a $G'+j\\omega C'$ tényező kiesik, a másik pedig kétszer szerepel a gyök alatt, ezért\n\n$$\\gamma Z_0=R'+j\\omega L'$$\n\nEnnek a képzetes része $\\omega L'$, ebből az induktivitás közvetlenül megvan. Semmit nem kellett elhanyagolni, ezért veszteséges vezetékre is pontos.\n\nA $\\sqrt{L'/C'}$ és a $\\beta=\\omega\\sqrt{L'C'}$ összefüggés csak ideális vezetékre igaz. Itt $Z_0$ szöge $-7{,}5^\\circ$, a $\\gamma$ szöge pedig nem $90^\\circ$, tehát a vezetéknek vesztesége van."
    },
    {
     "id": "abs",
@@ -2757,7 +2757,7 @@
      "value": 10.05,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $|\\gamma Z_0|=|\\gamma|\\,|Z_0|$\n\n**Behelyettesítés:** $|\\gamma|\\mapsto17{,}7\\cdot10^{-3}\\ \\mathrm{1/km}$, $|Z_0|\\mapsto568\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|\\gamma Z_0|=17{,}7\\cdot10^{-3}\\cdot568\\approx10{,}05\\ \\mathrm{\\Omega/km}$\n\n$\\gamma Z_0\\approx10{,}05\\,\\mathrm{e}^{j73{,}7^\\circ}=2{,}82+j9{,}65\\ \\Omega$/km."
+    "explain": "**Képlet:** $|\\gamma Z_0|=|\\gamma|\\,|Z_0|$\n\n**Behelyettesítés:** $|\\gamma|\\mapsto17{,}7\\cdot10^{-3}\\ \\mathrm{1/km}$, $|Z_0|\\mapsto568\\ \\mathrm{\\Omega}$\n\n**Számolva:** $|\\gamma Z_0|=17{,}7\\cdot10^{-3}\\cdot568\\approx10{,}05\\ \\mathrm{\\Omega/km}$\n\n$\\gamma Z_0\\approx10{,}05\\,\\mathrm{e}^{j73{,}7^\\circ}=2{,}82+j9{,}65\\ \\Omega$/km.\n\nKomplex számok szorzásakor a nagyságok összeszorzódnak, a szögek pedig összeadódnak. A szög $81{,}2^\\circ-7{,}5^\\circ=73{,}7^\\circ$. Az induktivitáshoz a képzetes rész kell, vagyis $10{,}05\\cdot\\sin73{,}7^\\circ\\approx9{,}65\\ \\Omega$/km. A valós rész, a $2{,}82\\ \\Omega$/km, a soros ellenállás. A teljes nagyságot azért nem szabad az induktivitás számításához használni, mert abban az ellenállás hatása is benne van."
    },
    {
     "id": "l",
@@ -2772,7 +2772,7 @@
      "unit": "mH",
      "tol": 0.02
     },
-    "explain": "**Képlet:** $L=\\dfrac{X'}{2\\pi f}$\n\n**Behelyettesítés:** $X'\\mapsto9{,}65\\ \\mathrm{\\Omega/km}$, $f\\mapsto800\\ \\mathrm{Hz}$\n\n**Számolva:** $L=\\dfrac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92\\cdot10^{-3}\\ \\mathrm{H}$\n\n$L'=\\frac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92$ mH/km, az 1 km-es szakaszé $L\\approx1{,}9$ mH.",
+    "explain": "**Képlet:** $L=\\dfrac{X'}{2\\pi f}$\n\n**Behelyettesítés:** $X'\\mapsto9{,}65\\ \\mathrm{\\Omega/km}$, $f\\mapsto800\\ \\mathrm{Hz}$\n\n**Számolva:** $L=\\dfrac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92\\cdot10^{-3}\\ \\mathrm{H}$\n\n$L'=\\frac{9{,}65}{2\\pi\\cdot800}\\approx1{,}92$ mH/km, az 1 km-es szakaszé $L\\approx1{,}9$ mH.\n\nA soros impedancia képzetes része $X'=\\omega L'$, ezért a reaktanciát az $\\omega=2\\pi\\cdot800\\approx5027\\ \\mathrm{1/s}$ körfrekvenciával kell osztani. A $\\gamma$ kilométerre vonatkozik, tehát az eredmény is kilométerenként értendő, és az 1 km-es szakaszra nem kell tovább szorozni. Ha a képzetes rész helyett a teljes $10{,}05\\ \\Omega$-mal számolnál, $2{,}0$ mH jönne ki, ami körülbelül 4%-kal több a helyes értéknél.",
     "mistakes": [
      {
       "when": {
@@ -2817,7 +2817,7 @@
      "value": 5.072,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $|Z'|=\\sqrt{R'^2+(2\\pi f L')^2}$\n\n**Behelyettesítés:** $R'\\mapsto0{,}879\\ \\mathrm{\\Omega/km}$, $f\\mapsto50\\ \\mathrm{Hz}$, $L'\\mapsto15{,}9\\cdot10^{-3}\\ \\mathrm{H/km}$\n\n**Számolva:** $|Z'|=\\sqrt{0{,}879^2+4{,}995^2}\\approx5{,}072\\ \\mathrm{\\Omega/km}$\n\n$R'+j\\omega L'=0{,}879+j4{,}995=5{,}072\\,\\mathrm{e}^{j80^\\circ}\\ \\Omega$/km."
+    "explain": "**Képlet:** $|Z'|=\\sqrt{R'^2+(2\\pi f L')^2}$\n\n**Behelyettesítés:** $R'\\mapsto0{,}879\\ \\mathrm{\\Omega/km}$, $f\\mapsto50\\ \\mathrm{Hz}$, $L'\\mapsto15{,}9\\cdot10^{-3}\\ \\mathrm{H/km}$\n\n**Számolva:** $|Z'|=\\sqrt{0{,}879^2+4{,}995^2}\\approx5{,}072\\ \\mathrm{\\Omega/km}$\n\n$R'+j\\omega L'=0{,}879+j4{,}995=5{,}072\\,\\mathrm{e}^{j80^\\circ}\\ \\Omega$/km.\n\nAz ellenállás és az induktív reaktancia között $90^\\circ$ fáziskülönbség van, ezért nem összeadni kell őket, hanem Pitagorasz-tétellel az eredő nagyságot számolni. A reaktancia $2\\pi\\cdot50\\cdot15{,}9\\cdot10^{-3}\\approx4{,}995\\ \\Omega$/km, ami jóval nagyobb az ellenállásnál, ezért az eredő alig több nála. A szög $\\operatorname{arctg}\\frac{4{,}995}{0{,}879}\\approx80^\\circ$, erre a fázisszög számításánál lesz szükség."
    },
    {
     "id": "abs",
@@ -2830,7 +2830,7 @@
      "value": 220.5,
      "unit": "Ω"
     },
-    "explain": "**Képlet:** $|Z_0|=\\dfrac{|Z'|}{|\\gamma|}$\n\n**Behelyettesítés:** $|Z'|\\mapsto5{,}072\\ \\mathrm{\\Omega/km}$, $|\\gamma|\\mapsto0{,}023\\ \\mathrm{1/km}$\n\n**Számolva:** $|Z_0|=\\dfrac{5{,}072}{0{,}023}\\approx220{,}5\\ \\mathrm{\\Omega}$\n\n$Z_0=\\frac{5{,}072\\,\\mathrm{e}^{j80^\\circ}}{0{,}023\\,\\mathrm{e}^{j85^\\circ}}\\approx220{,}5\\,\\mathrm{e}^{-j5^\\circ}\\ \\Omega$."
+    "explain": "**Képlet:** $|Z_0|=\\dfrac{|Z'|}{|\\gamma|}$\n\n**Behelyettesítés:** $|Z'|\\mapsto5{,}072\\ \\mathrm{\\Omega/km}$, $|\\gamma|\\mapsto0{,}023\\ \\mathrm{1/km}$\n\n**Számolva:** $|Z_0|=\\dfrac{5{,}072}{0{,}023}\\approx220{,}5\\ \\mathrm{\\Omega}$\n\n$Z_0=\\frac{5{,}072\\,\\mathrm{e}^{j80^\\circ}}{0{,}023\\,\\mathrm{e}^{j85^\\circ}}\\approx220{,}5\\,\\mathrm{e}^{-j5^\\circ}\\ \\Omega$.\n\nA $\\gamma Z_0=R'+j\\omega L'$ összefüggés veszteséges vezetékre is pontos, ezért a hullámimpedancia a soros impedancia és a terjedési együttható hányadosa. A kilométerek kiesnek, és tiszta ohm marad. A $G'$ és a $C'$ nincs megadva, ezért a $Z_0$ gyökös képletével nem tudnál célba érni. A néhány száz ohmos érték légvezetéknél megszokott nagyságrend, ez is azt erősíti, hogy a megadott adatok kilométerre vonatkoznak."
    },
    {
     "id": "fazis",
@@ -2843,7 +2843,7 @@
      "value": -5,
      "unit": "°"
     },
-    "explain": "**Képlet:** $\\varphi_{Z_0}=\\varphi_{Z'}-\\varphi_\\gamma$\n\n**Behelyettesítés:** $\\varphi_{Z'}\\mapsto80$°, $\\varphi_\\gamma\\mapsto85$°\n\n**Számolva:** $\\varphi_{Z_0}=80-85=-5$\n\n$\\arg Z_0=80^\\circ-85^\\circ=-5^\\circ$."
+    "explain": "**Képlet:** $\\varphi_{Z_0}=\\varphi_{Z'}-\\varphi_\\gamma$\n\n**Behelyettesítés:** $\\varphi_{Z'}\\mapsto80$°, $\\varphi_\\gamma\\mapsto85$°\n\n**Számolva:** $\\varphi_{Z_0}=80-85=-5$\n\n$\\arg Z_0=80^\\circ-85^\\circ=-5^\\circ$.\n\nKomplex számok osztásakor a szögeket kivonjuk egymásból, mégpedig a számláló szögéből a nevezőét. A negatív eredmény azt jelenti, hogy a hullámimpedancia enyhén kapacitív jellegű, vagyis egyetlen haladó hullámban a feszültség $5^\\circ$-ot késik az áramhoz képest. Ideális vezetéken mindkét szög $90^\\circ$ lenne, és $Z_0$ valós volna. A kis eltérés tehát a veszteségek következménye."
    }
   ],
   "summary": "Az eredeti feladat $R'$-t és $L'$-t „/m” egységben adja meg. Azzal következetesen $220{,}5$ k$\\Omega$ jönne ki, ami $50$ Hz-es vezetéknél irreális, ezért km-re vonatkozó értékekkel számolunk.",
@@ -2882,7 +2882,7 @@
      "value": -0.3333,
      "unit": ""
     },
-    "explain": "**Képlet:** $r=\\dfrac{Z_2-Z_0}{Z_2+Z_0}$\n\n**Behelyettesítés:** $Z_2\\mapsto300\\ \\mathrm{\\Omega}$, $Z_0\\mapsto600\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{300-600}{900}\\approx-0{,}333$\n\n$r=\\frac{300-600}{900}=-\\frac13$."
+    "explain": "**Képlet:** $r=\\dfrac{Z_2-Z_0}{Z_2+Z_0}$\n\n**Behelyettesítés:** $Z_2\\mapsto300\\ \\mathrm{\\Omega}$, $Z_0\\mapsto600\\ \\mathrm{\\Omega}$\n\n**Számolva:** $r=\\dfrac{300-600}{900}\\approx-0{,}333$\n\n$r=\\frac{300-600}{900}=-\\frac13$.\n\nA lezárás kisebb a hullámellenállásnál, ezért a számláló negatív. A negatív előjel azt jelenti, hogy a feszültség visszavert hulláma a lezárásnál ellenfázisban van a beesővel, és gyengíti azt. A nagyság szerint a beeső hullám amplitúdójának harmada verődik vissza, a teljesítménynek pedig csak a kilencede, a többit a terhelés elnyeli. A sorrendre figyelj: $Z_0-Z_2$ a számlálóban pozitív értéket adna, és a szélső értékek helyét felcserélnéd."
    },
    {
     "id": "sigma",
@@ -2895,7 +2895,7 @@
      "value": 2,
      "unit": ""
     },
-    "explain": "**Képlet:** $\\sigma=\\dfrac{1+|r|}{1-|r|}$\n\n**Behelyettesítés:** $|r|\\mapsto0{,}3333$\n\n**Számolva:** $\\sigma=\\dfrac{4/3}{2/3}=2$\n\n$\\sigma=\\frac{4/3}{2/3}=2$."
+    "explain": "**Képlet:** $\\sigma=\\dfrac{1+|r|}{1-|r|}$\n\n**Behelyettesítés:** $|r|\\mapsto0{,}3333$\n\n**Számolva:** $\\sigma=\\dfrac{4/3}{2/3}=2$\n\n$\\sigma=\\frac{4/3}{2/3}=2$.\n\nA számláló a két hullám erősítését, a nevező a gyengítését írja le, ezért a hányados a legnagyobb és a legkisebb feszültségamplitúdó aránya. A képletbe $r$ abszolút értékét kell írni, mert a negatív előjellel $1/2$ jönne ki, az állóhullámarány viszont nem lehet 1-nél kisebb. Valós lezárásnál gyors ellenőrzés a nagyobb és a kisebb ellenállás hányadosa: $600/300=2$."
    },
    {
     "id": "hol",
@@ -2925,7 +2925,7 @@
       }
      ]
     },
-    "explain": "$r<0$, ezért a lezárásnál minimum van: $U_{\\min}=U_2=120$ V."
+    "explain": "A lezáráson a beeső és a visszavert hullám összege mérhető. Itt $r=-\\frac13$, tehát a visszavert hullám ellenfázisban van a beesővel, és a lehető legjobban gyengíti. Ezért a lezárásnál **feszültségminimum** van, és\n\n$$U_{\\min}=U_2=120\\ \\mathrm{V}$$\n\nEzzel a feladat egyik kérdésére már meg is van a válasz. A maximum innen $\\lambda/4$ távolságra alakul ki, mert ott a két hullám azonos fázisba kerül.\n\nÁltalában is igaz, hogy valós lezárásnál $Z_2<Z_0$ esetén minimum, $Z_2>Z_0$ esetén maximum van a vezeték végén. Csomópont azért nincs, mert a visszavert hullám kisebb a beesőnél, így nem tudja teljesen kioltani. Ahhoz $|r|=1$ kellene."
    },
    {
     "id": "umax",
@@ -2938,7 +2938,7 @@
      "value": 240,
      "unit": "V"
     },
-    "explain": "**Képlet:** $U_{\\max}=\\sigma\\cdot U_2=|U_2^+|\\cdot(1+|r|)$\n\n**Behelyettesítés:** $\\sigma\\mapsto2$, $U_2\\mapsto120\\ \\mathrm{V}$, $|U_2^+|\\mapsto180\\ \\mathrm{V}$, $|r|\\mapsto0{,}3333$\n\n**Számolva:** $U_{\\max}=2\\cdot120=240\\ \\mathrm{V}$\n\n$U_{\\max}=2\\cdot120=240$ V, a lezárástól $\\lambda/4$-re. Ellenőrzés: $|U_2^+|=\\frac{120}{1-1/3}=180$ V, $180\\cdot\\frac43=240$ V.",
+    "explain": "**Képlet:** $U_{\\max}=\\sigma\\cdot U_2=|U_2^+|\\cdot(1+|r|)$\n\n**Behelyettesítés:** $\\sigma\\mapsto2$, $U_2\\mapsto120\\ \\mathrm{V}$, $|U_2^+|\\mapsto180\\ \\mathrm{V}$, $|r|\\mapsto0{,}3333$\n\n**Számolva:** $U_{\\max}=2\\cdot120=240\\ \\mathrm{V}$\n\n$U_{\\max}=2\\cdot120=240$ V, a lezárástól $\\lambda/4$-re. Ellenőrzés: $|U_2^+|=\\frac{120}{1-1/3}=180$ V, $180\\cdot\\frac43=240$ V.\n\nAz állóhullámarány $\\sigma=U_{\\max}/U_{\\min}$, a minimum pedig éppen a lezáráson mérhető 120 V, ezért elég a kettőt összeszorozni. A másik út a beeső hullámból indul ki. A lezáráson $U_2=U_2^+(1+r)$, ahol $r$ negatív, így a beeső amplitúdó 180 V, a visszavert pedig 60 V. Ahol erősítik egymást, ott $180+60=240$ V, ahol gyengítik, ott $180-60=120$ V az amplitúdó.",
     "mistakes": [
      {
       "when": {
@@ -2987,7 +2987,7 @@
      "value": 2,
      "unit": "A"
     },
-    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto120\\ \\mathrm{V}$, $Z_0\\mapsto60\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{120}{60}=2\\ \\mathrm{A}$\n\n$I=\\frac{120}{60}=2$ A."
+    "explain": "**Képlet:** $I=\\dfrac{U}{Z_0}$\n\n**Behelyettesítés:** $U\\mapsto120\\ \\mathrm{V}$, $Z_0\\mapsto60\\ \\mathrm{\\Omega}$\n\n**Számolva:** $I=\\dfrac{120}{60}=2\\ \\mathrm{A}$\n\n$I=\\frac{120}{60}=2$ A.\n\nA bekapcsolás után a bemenet nem látja a vezeték végét, csak a hullámellenállást, ezért az induló áramot $Z_0$ határozza meg. A lezárás is éppen 60 Ω, tehát $r=0$, és a végéről nem jön vissza hullám. Az áram így az első lépcső után végig 2 A marad. Ez az állandósult állapottal is összhangban van, hiszen egyenáramon az ideális vezeték után közvetlenül a 60 Ω-os ellenállás következik."
    },
    {
     "id": "t",
@@ -3000,7 +3000,7 @@
      "value": 0.167,
      "unit": "μs"
     },
-    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto50\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{50}{3\\cdot10^{8}}\\approx0{,}167\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{50}{3\\cdot10^8}\\approx0{,}167\\ \\mu$s, tehát $i(50\\ \\mathrm{m},t)=2\\ \\mathrm{A}\\cdot\\varepsilon(t-0{,}167\\ \\mu\\mathrm{s})$."
+    "explain": "**Képlet:** $t=\\dfrac{x}{c}$\n\n**Behelyettesítés:** $x\\mapsto50\\ \\mathrm{m}$, $c\\mapsto3\\cdot10^{8}\\ \\mathrm{m/s}$\n\n**Számolva:** $t=\\dfrac{50}{3\\cdot10^{8}}\\approx0{,}167\\cdot10^{-6}\\ \\mathrm{s}$\n\n$t=\\frac{50}{3\\cdot10^8}\\approx0{,}167\\ \\mu$s, tehát $i(50\\ \\mathrm{m},t)=2\\ \\mathrm{A}\\cdot\\varepsilon(t-0{,}167\\ \\mu\\mathrm{s})$.\n\nA légvezetéken a hullám fénysebességgel halad, ezért a távolságot $c$-vel kell osztani. Az 50 m-re lévő pontban addig nincs áram, amíg a hullám oda nem ér, utána pedig azonnal 2 A folyik. Ezt az eltolt $\\varepsilon(t)$ egységugrás írja le. A vezeték végét a hullám $250/(3\\cdot10^8)\\approx0{,}83\\ \\mathrm{\\mu s}$-kor éri el, de az illesztett lezárás miatt onnan nem indul vissza semmi, ezért az áram később sem változik."
    }
   ],
   "jelek": {
