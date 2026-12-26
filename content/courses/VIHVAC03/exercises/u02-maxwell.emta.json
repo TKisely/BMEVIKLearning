@@ -23,7 +23,7 @@
      "value": 6000,
      "unit": "km"
     },
-    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^5\\ \\mathrm{km/s}$, $f\\mapsto50\\ \\mathrm{Hz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^5}{50}=6000\\ \\mathrm{km}$\n\nA fénysebességet km/s-ban írva a hullámhossz egyből km-ben adódik. Ez $6\\cdot10^6$ m."
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^5\\ \\mathrm{km/s}$, $f\\mapsto50\\ \\mathrm{Hz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^5}{50}=6000\\ \\mathrm{km}$\n\nA fénysebességet km/s-ban írva a hullámhossz egyből km-ben adódik. Ez $6\\cdot10^6$ m.\n\nA hullámhossz az a távolság, amelyet a tér változása egy periódus alatt megtesz. Az 50 Hz-es jel periódusideje $1/50=20$ ms, és ennyi idő alatt a fény 6000 km-re jut. Azért erre a mennyiségre van szükség, mert a sztatikus modell akkor jó közelítés, ha a vizsgált tárgy sokkal kisebb a hullámhossznál. A porcelánban a hullámhossz valamivel rövidebb, de a nagyságrend ott is több ezer kilométer."
    },
    {
     "id": "dont",
@@ -50,7 +50,7 @@
       }
      ]
     },
-    "explain": "$l/\\lambda\\approx10^{-7}$, a hullámhossz sok nagyságrenddel nagyobb a méretnél, a tér minden pillanatban a sztatikus térnek felel meg."
+    "explain": "Az elektrosztatikus modell akkor használható időben változó térre, ha a vizsgált tartomány mérete sokkal kisebb a hullámhossznál. Itt\n\n$$\\frac{l}{\\lambda}=\\frac{0{,}5\\ \\mathrm{m}}{6\\cdot10^6\\ \\mathrm{m}}\\approx8\\cdot10^{-8},$$\n\nvagyis nagyságrendileg $10^{-7}$, tehát a feltétel bőven teljesül.\n\nA tér változása a szigetelő egyik végétől a másikig elhanyagolhatóan rövid idő alatt ér el, ezért a szigetelő minden pontja gyakorlatilag egyszerre követi a feszültséget. A tér minden pillanatban olyan, mint az éppen fennálló feszültséghez tartozó sztatikus tér.\n\nA permittivitás ismerete nem szükséges a döntéshez. A porcelánban a hullámhossz csak néhányszor rövidebb, és ez hét nagyságrendnyi különbség mellett nem számít."
    }
   ],
   "jelek": {
@@ -83,7 +83,7 @@
      "value": 30,
      "unit": "cm"
     },
-    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$"
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$\n\nAz 1 GHz azt jelenti, hogy a jel periódusideje 1 ns, és ennyi idő alatt a fény 30 cm-t tesz meg. A frekvenciát Hz-ben kell beírni, ezért kerül a nevezőbe $10^9$. Az 50 Hz-es hálózathoz képest a frekvencia 20 milliószor nagyobb, a hullámhossz pedig ugyanennyiszer kisebb. Ez már a hétköznapi tárgyak mérete, ezért a modell választásánál óvatosnak kell lenni."
    },
    {
     "id": "dont",
@@ -110,7 +110,7 @@
       }
      ]
     },
-    "explain": "$l/\\lambda\\approx0{,}8$, a méret összemérhető a hullámhosszal, ezért nem alkalmazható."
+    "explain": "A sztatikus modell feltétele az, hogy a méret sokkal kisebb legyen a hullámhossznál. Itt\n\n$$\\frac{l}{\\lambda}=\\frac{0{,}25\\ \\mathrm{m}}{0{,}3\\ \\mathrm{m}}\\approx0{,}83,$$\n\ntehát a két hossz összemérhető, és a feltétel nem teljesül.\n\nA hullám majdnem egy teljes periódusnyi idő alatt ér végig a szigetelőn. Ugyanabban a pillanatban ezért a szigetelő különböző pontjain a tér más fázisban van, akár ellentétes irányú is lehet. Ezt a sztatikus tér nem tudja leírni, itt a teljes Maxwell-egyenletekkel, hullámként kell számolni.\n\nA szigetelőanyag permittivitása a hullámhosszt tovább rövidíti, így a helyzet csak rosszabb lehet. A döntés tehát az értéke nélkül is egyértelmű."
    }
   ],
   "jelek": {
@@ -143,7 +143,7 @@
      "value": 30,
      "unit": "cm"
     },
-    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$"
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto1\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{10^9}=0{,}3\\ \\mathrm{m}=30\\ \\mathrm{cm}$\n\nA képletben a vákuumbeli fénysebesség szerepel, mert a feladat nem adja meg a kábel szigetelőanyagát. Szilárd szigetelésben a hullám lassabb, ezért a hullámhossz ott valamivel rövidebb, de a nagyságrendje ugyanúgy tíz centiméter körül marad. A döntéshez ez a becslés elég. A következő lépésben azt kell átgondolni, hogy a kábel melyik méretét hasonlítsd a 30 cm-hez."
    },
    {
     "id": "dont",
@@ -170,7 +170,7 @@
       }
      ]
     },
-    "explain": "A kapacitást keresztmetszetben, hosszegységre számoljuk, ott a mérvadó méret $1\\ \\text{cm}\\ll30$ cm. A kábel hossza nem számít, a keresztmetszetben a tér elektrosztatikus jellegű (TEM hullám)."
+    "explain": "A döntő kérdés az, hogy melyik méretet kell a hullámhosszhoz hasonlítani. A hosszegységre eső kapacitást a kábel **keresztmetszetében** kialakuló térből számoljuk, ezért itt az ér és a köpeny távolsága a mérvadó:\n\n$$\\frac{1\\ \\mathrm{cm}}{30\\ \\mathrm{cm}}\\approx0{,}033$$\n\nEz sokkal kisebb 1-nél, tehát a modell alkalmazható. A koaxiális kábelben TEM hullám terjed, amelynek a tere a keresztmetszetben ugyanolyan alakú, mint az elektrosztatikus tér.\n\nA 25 cm-es hossz valóban összemérhető a hullámhosszal. Emiatt a feszültség a kábel mentén helyről helyre változik, és a teljes kábelt nem lehet egyetlen kondenzátorral helyettesíteni. A hosszegységre eső kapacitást ez nem érinti, azt a távvezeték-modellben is fel lehet használni."
    }
   ],
   "jelek": {
@@ -203,7 +203,7 @@
      "value": 12.5,
      "unit": "cm"
     },
-    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto2{,}4\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{2{,}4\\cdot10^9}=0{,}125\\ \\mathrm{m}=12{,}5\\ \\mathrm{cm}$"
+    "explain": "**Képlet:** $\\lambda=\\dfrac{c}{f}$\n\n**Behelyettesítés:** $c\\mapsto3\\cdot10^8\\ \\mathrm{m/s}$, $f\\mapsto2{,}4\\ \\mathrm{GHz}$\n\n**Számolva:** $\\lambda=\\dfrac{3\\cdot10^8}{2{,}4\\cdot10^9}=0{,}125\\ \\mathrm{m}=12{,}5\\ \\mathrm{cm}$\n\nA frekvencia itt 2,4-szer nagyobb, mint 1 GHz-nél, ezért a hullámhossz ennyiszer kisebb a 30 cm-nél: $30/2{,}4=12{,}5$ cm. Ezzel fejben is gyorsan ellenőrizheted az eredményt. A számítás a vákuumbeli fénysebességgel készült, a kábel szigetelésében a hullám ennél lassabb, így a hullámhossz ott valamivel rövidebb."
    },
    {
     "id": "dont",
@@ -230,7 +230,7 @@
       }
      ]
     },
-    "explain": "A keresztmetszet mérete számít: $d=1\\ \\text{cm}\\ll\\lambda=12{,}5$ cm, ezért igen."
+    "explain": "A hosszegységre eső kapacitás a keresztmetszet teréből adódik, ezért az ér és a köpeny távolságát kell a hullámhosszhoz hasonlítani:\n\n$$\\frac{d}{\\lambda}=\\frac{1\\ \\mathrm{cm}}{12{,}5\\ \\mathrm{cm}}=0{,}08$$\n\nA távolság a hullámhossznak kevesebb mint tizede, ezért a keresztmetszetben a tér késleltetése elhanyagolható, és az elektrosztatikus modell használható.\n\nAz 1 m-es hossz megtévesztő adat. A kábelen nyolc hullámhossz fér el, tehát hosszirányban erős hullámjelenség van, és a feszültség helyről helyre változik. Ezt a távvezeték-modell írja le, amelynek viszont éppen a sztatikusan kiszámolt hosszegységre eső kapacitás az egyik bemenő adata."
    }
   ],
   "jelek": {
@@ -275,7 +275,7 @@
       }
      ]
     },
-    "explain": "A gerjesztési törvény miatt a hozzávezetés vezetési árama egyenlő a lemezek közti eltolási árammal."
+    "explain": "A lemezek között levegő van, ott töltés nem tud átfolyni, a hozzávezetésben mégis folyik áram. Az ellentmondást az **eltolási áram** oldja fel. A gerjesztési törvényben a vezetési áram mellett a $\\frac{\\partial D}{\\partial t}$ eltolási áramsűrűség is szerepel, és a kettő összege folytonos. Ezért a hozzávezetés vezetési árama ugyanakkora, mint a lemezek közötti eltolási áram:\n\n$$I=\\int_A\\frac{\\partial D}{\\partial t}\\,\\mathrm dA$$\n\nUgyanez a töltésekkel is belátható. A növekvő térhez a lemezeken egyre több töltés kell, $Q=DA$, és ezt a hozzávezetés árama szállítja oda, tehát $I=\\frac{\\mathrm dQ}{\\mathrm dt}$.\n\nAz indukciótörvény azért nem jó, mert az a változó mágneses tér elektromos hatását írja le. Itt az elektromos tér változik."
    },
    {
     "id": "I",
@@ -288,7 +288,7 @@
      "value": 16.6,
      "unit": "nA"
     },
-    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}25\\ \\mathrm{m^2}$, $\\Delta E\\mapsto15\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}25\\cdot\\dfrac{15\\cdot10^3}{2}\\approx16{,}6\\ \\mathrm{nA}$"
+    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}25\\ \\mathrm{m^2}$, $\\Delta E\\mapsto15\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}25\\cdot\\dfrac{15\\cdot10^3}{2}\\approx16{,}6\\ \\mathrm{nA}$\n\nLevegőben $D=\\varepsilon_0E$, a tér a lemezek között homogén, ezért az integrálból egyszerű szorzás lesz. A térerősség lineárisan nő, így a változási sebessége végig állandó, $7500\\ \\mathrm{V/(m\\cdot s)}$, és az áram is állandó a 2 s alatt. Az eredmény azért ilyen kicsi, mert $\\varepsilon_0$ nagyon kicsi, a tér pedig lassan változik. Ha a tér már nem nő tovább, az áram megszűnik."
    }
   ],
   "summary": "2023-as változat: a tér $5$ kV/m-ről $15$ kV/m-re nő $2{,}5$ s alatt, $0{,}5$ m$^2$ felületen, $I\\approx17{,}7$ nA.",
@@ -324,7 +324,7 @@
      "value": 4000,
      "unit": "V/(m·s)"
     },
-    "explain": "**Képlet:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{E_2-E_1}{\\Delta t}$\n\n**Behelyettesítés:** $E_2\\mapsto15\\ \\mathrm{kV/m}$, $E_1\\mapsto5\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{10\\,000}{2{,}5}=4000\\ \\mathrm{V/(m\\cdot s)}$"
+    "explain": "**Képlet:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{E_2-E_1}{\\Delta t}$\n\n**Behelyettesítés:** $E_2\\mapsto15\\ \\mathrm{kV/m}$, $E_1\\mapsto5\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $\\dfrac{\\Delta E}{\\Delta t}=\\dfrac{10\\,000}{2{,}5}=4000\\ \\mathrm{V/(m\\cdot s)}$\n\nAz eltolási áramot a térerősség **változása** hozza létre, nem a nagysága, ezért a végső értékből le kell vonni a kezdetit. Ha csak a 15 kV/m-t osztanád el az idővel, 6000 jönne ki, ami másfélszeres hiba. A növekedés lineáris, ezért a különbségi hányados pontosan megegyezik a deriválttal, és a teljes 2,5 s alatt ugyanaz az érték érvényes."
    },
    {
     "id": "I",
@@ -337,7 +337,7 @@
      "value": 17.7,
      "unit": "nA"
     },
-    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}5\\ \\mathrm{m^2}$, $\\Delta E\\mapsto10\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}5\\cdot4000\\approx17{,}7\\ \\mathrm{nA}$"
+    "explain": "**Képlet:** $I=\\varepsilon_0\\,A\\,\\dfrac{\\Delta E}{\\Delta t}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $A\\mapsto0{,}5\\ \\mathrm{m^2}$, $\\Delta E\\mapsto10\\ \\mathrm{kV/m}$, $\\Delta t\\mapsto2{,}5\\ \\mathrm{s}$\n\n**Számolva:** $I=8{,}854\\cdot10^{-12}\\cdot0{,}5\\cdot4000\\approx17{,}7\\ \\mathrm{nA}$\n\nAz eltolási áramsűrűség $\\varepsilon_0\\frac{\\Delta E}{\\Delta t}=8{,}854\\cdot10^{-12}\\cdot4000\\approx3{,}54\\cdot10^{-8}\\ \\mathrm{A/m^2}$. A tér homogén, ezért ezt csak a lemez felületével kell megszorozni. Ellenőrizheted a töltésekkel is. A lemezek töltése $\\varepsilon_0A\\,\\Delta E\\approx44{,}3$ nC-bal nő, és ez 2,5 s alatt érkezik meg, ami valóban 17,7 nA. A lemezek távolságára nincs szükség, mert a feladat a térerősséget adja meg, nem a feszültséget."
    }
   ],
   "jelek": {
@@ -387,7 +387,7 @@
       }
      ]
     },
-    "explain": "$\\int J^2/\\sigma\\,\\mathrm dV$ (Joule) és $\\int\\mathbf E_{be}\\mathbf J\\,\\mathrm dV$ eltűnik."
+    "explain": "A Poynting-tétel teljes alakja szerint a térfogatban tárolt energia csökkenése három helyre juthat: hővé alakul, a beiktatott források révén cserélődik, vagy kiáramlik a határfelületen. Itt a feltételek két tagot tüntetnek el.\n\n- **Joule-hő:** ha $\\sigma=0$, akkor nem folyik vezetési áram, $\\mathbf J=\\sigma\\mathbf E=0$, ezért nem keletkezik hő. Az $\\int J^2/\\sigma\\,\\mathrm dV$ alakba nem szabad közvetlenül $\\sigma=0$-t írni. A vele egyenértékű $\\int\\sigma E^2\\,\\mathrm dV$ alakból látszik, hogy a tag nulla.\n- **Beiktatott erők munkája:** az $\\int\\mathbf E_{be}\\mathbf J\\,\\mathrm dV$ tag eltűnik, mert $\\mathbf E_{be}=0$.\n\nA tárolt energia változása és a Poynting-vektor fluxusa megmarad, mert a szigetelőben is van tér, és a hullám szigetelőben is szállít energiát."
    },
    {
     "id": "alak",
@@ -399,7 +399,7 @@
      "kind": "self",
      "answer": "$-\\dfrac{\\mathrm d}{\\mathrm dt}\\displaystyle\\int_Vw\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$, ahol $w=\\frac12\\varepsilon E^2+\\frac12\\mu H^2$ az energiasűrűség, $\\mathbf S=\\mathbf E\\times\\mathbf H$ a Poynting-vektor. A tárolt energia csak úgy csökkenhet, hogy kiáramlik a felületen."
     },
-    "explain": "$-\\frac{\\mathrm d}{\\mathrm dt}\\int_Vw\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$"
+    "explain": "A Joule-hő és a beiktatott erők munkája kiesik, ezért csak két tag marad:\n\n$$-\\frac{\\mathrm d}{\\mathrm dt}\\int_Vw\\,\\mathrm dV=\\oint_A\\mathbf S\\,\\mathrm d\\mathbf A$$\n\n- $w=\\frac12\\varepsilon E^2+\\frac12\\mu H^2$ az elektromágneses tér energiasűrűsége, egysége $\\mathrm{J/m^3}$.\n- $\\mathbf S=\\mathbf E\\times\\mathbf H$ a Poynting-vektor, vagyis a felületegységen átáramló teljesítmény, egysége $\\mathrm{W/m^2}$.\n\nA bal oldal a tárolt energia időegységre jutó csökkenése, a jobb oldal a felületen kiáramló teljesítmény. A negatív előjel azért kell, mert az $A$ felület irányítása kifelé mutat: ha a fluxus pozitív, energia távozik, és a tárolt energia fogy. Befelé áramló energiánál mindkét oldal negatív, a tárolt energia pedig nő.\n\nAz önértékelésnél azt nézd meg, hogy szerepel-e nálad mindkét tag, helyes-e az előjel, és megadtad-e $w$ és $\\mathbf S$ jelentését."
    }
   ]
  },
@@ -426,7 +426,7 @@
      "value": 50000,
      "unit": "V/m"
     },
-    "explain": "**Képlet:** $E=\\dfrac{U}{d}$\n\n**Behelyettesítés:** $U\\mapsto500\\ \\mathrm{V}$, $d\\mapsto1\\ \\mathrm{cm}$\n\n**Számolva:** $E=\\dfrac{500}{0{,}01}=5\\cdot10^4\\ \\mathrm{V/m}$\n\nAz 500 V/cm azt jelenti, hogy 1 cm-en 500 V esik, egy méter pedig 100 cm, ezért 1 V/cm ugyanaz, mint 100 V/m.",
+    "explain": "**Képlet:** $E=\\dfrac{U}{d}$\n\n**Behelyettesítés:** $U\\mapsto500\\ \\mathrm{V}$, $d\\mapsto1\\ \\mathrm{cm}$\n\n**Számolva:** $E=\\dfrac{500}{0{,}01}=5\\cdot10^4\\ \\mathrm{V/m}$\n\nAz 500 V/cm azt jelenti, hogy 1 cm-en 500 V esik, egy méter pedig 100 cm, ezért 1 V/cm ugyanaz, mint 100 V/m.\n\nAz átváltás azért szükséges, mert az energiasűrűség képletében $\\varepsilon_0$ egysége F/m, tehát a térerősségnek is méterre kell vonatkoznia. A gyakori hiba az, hogy valaki 100-zal oszt szorzás helyett. Gondolj arra, hogy hosszabb szakaszon arányosan nagyobb feszültség esik, ezért a méterre vonatkozó szám a nagyobb. A tévesztés itt súlyos volna, mert $E$ a képletben négyzetesen szerepel.",
     "mistakes": [
      {
       "when": {
@@ -461,7 +461,7 @@
       }
      ]
     },
-    "explain": "$w=\\frac12\\varepsilon_0E^2+\\frac12\\mu_0H^2$"
+    "explain": "Az energiasűrűség az elektromos és a mágneses tér energiasűrűségének összege:\n\n$$w=\\frac12\\varepsilon_0E^2+\\frac12\\mu_0H^2$$\n\nLevegőben $\\varepsilon_r\\approx1$ és $\\mu_r\\approx1$, ezért elég $\\varepsilon_0$-lal és $\\mu_0$-lal számolni.\n\nAz $\\frac12$ szorzó onnan ered, hogy a tér felépítése közben a térerősség nulláról nő a végső értékig, így a befektetett munka a végső értékek szorzatának csak a fele. Ugyanez a szorzó szerepel a kondenzátor $\\frac12CU^2$ és a tekercs $\\frac12LI^2$ energiájában is.\n\nAz $\\mathbf S=\\mathbf E\\times\\mathbf H$ Poynting-vektor is a tér energiájáról szól, de annak áramlását adja meg $\\mathrm{W/m^2}$ egységben. A kérdés a térfogategységben tárolt energia, amelynek az egysége $\\mathrm{J/m^3}$."
    },
    {
     "id": "w",
@@ -475,7 +475,7 @@
      "value": 0.639,
      "unit": "J/m³"
     },
-    "explain": "**Képlet:** $w=\\dfrac{\\varepsilon_0E^2}{2}+\\dfrac{\\mu_0H^2}{2}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $E\\mapsto5\\cdot10^4\\ \\mathrm{V/m}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $H\\mapsto1000\\ \\mathrm{A/m}$\n\n**Számolva:** $w\\approx0{,}011+0{,}628\\approx0{,}639\\ \\mathrm{J/m^3}$\n\nA mágneses tag sokkal nagyobb."
+    "explain": "**Képlet:** $w=\\dfrac{\\varepsilon_0E^2}{2}+\\dfrac{\\mu_0H^2}{2}$\n\n**Behelyettesítés:** $\\varepsilon_0\\mapsto8{,}854\\cdot10^{-12}\\ \\mathrm{F/m}$, $E\\mapsto5\\cdot10^4\\ \\mathrm{V/m}$, $\\mu_0\\mapsto4\\pi\\cdot10^{-7}\\ \\mathrm{H/m}$, $H\\mapsto1000\\ \\mathrm{A/m}$\n\n**Számolva:** $w\\approx0{,}011+0{,}628\\approx0{,}639\\ \\mathrm{J/m^3}$\n\nA mágneses tag sokkal nagyobb.\n\nA két tagot külön érdemes kiszámolni. Az elektromos tag $\\frac12\\cdot8{,}854\\cdot10^{-12}\\cdot(5\\cdot10^4)^2\\approx0{,}0111$, a mágneses tag $\\frac12\\cdot4\\pi\\cdot10^{-7}\\cdot1000^2\\approx0{,}6283\\ \\mathrm{J/m^3}$. A mágneses rész tehát körülbelül 57-szer nagyobb, és az összeg 98%-át adja. A két tag akkor lenne egyenlő, ha az $E/H$ hányados $\\sqrt{\\mu_0/\\varepsilon_0}\\approx377\\ \\Omega$ volna, itt viszont csak $50\\ \\Omega$."
    }
   ],
   "jelek": {
