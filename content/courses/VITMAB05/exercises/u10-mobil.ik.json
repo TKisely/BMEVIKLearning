@@ -149,7 +149,7 @@
       "msg": "Ez $N(1-B)=82\\cdot0{,}99$. A blokkolás nem így függ a forgalomtól: 82 Erl-hez közeli forgalom 82 csatornán sokkal több mint 1% blokkolást adna. Az Erlang-B táblázatból kell kikeresni."
      }
     ],
-    "explain": "**Képlet:** $B(A;N)\\le0{,}01$, a legnagyobb ilyen $A$\n\n**Behelyettesítés:** $N\\mapsto82$, $B\\mapsto1\\%$\n\n**Számolva:** $B(67{,}2;82)=0{,}995\\%\\le1\\%$, $B(67{,}4;82)=1{,}042\\%>1\\%\\Rightarrow A\\approx67{,}2\\ \\mathrm{Erl}$\n\nEgy cella átlagosan 67 egyidejű beszélgetésnyi forgalmat vihet úgy, hogy a hívások legfeljebb 1%-a ütközzön foglalt csatornába."
+    "explain": "**Képlet:** $B(A;N)\\le0{,}01$, a legnagyobb ilyen $A$\n\n**Behelyettesítés:** $N\\mapsto82$, $B\\mapsto1\\%$\n\n**Számolva:** $B(67{,}2;82)=0{,}995\\%\\le1\\%$, $B(67{,}4;82)=1{,}042\\%>1\\%\\Rightarrow A\\approx67{,}2\\ \\mathrm{Erl}$\n\nEgy cella átlagosan 67 egyidejű beszélgetésnyi forgalmat vihet úgy, hogy a hívások legfeljebb 1%-a ütközzön foglalt csatornába.\n\nAz Erlang-B képletet kell használni, mert a hívások véletlenszerűen, exponenciális időközökkel érkeznek, és amelyik nem talál szabad csatornát, az elvész. A képletből $A$-t nem lehet kifejezni, ezért a táblázatból keresed ki a legnagyobb forgalmat, amely még teljesíti a feltételt. A blokkolás a forgalommal együtt nő, így a 67,2 Erl után már nem érdemes tovább nézni. A 82 csatornából átlagosan tehát csak nagyjából 67 foglalt. A maradék tartalék kell ahhoz, hogy a hívások véletlen torlódásait is ki lehessen szolgálni."
    },
    {
     "id": "lambda",
@@ -190,7 +190,7 @@
       "msg": "Ez 80 csatornával és 65 Erl forgalommal jön ki ($65\\cdot30$). A cellában 82 csatorna van, a forgalom 67,2 Erl: $67{,}2\\cdot30\\approx2016$."
      }
     ],
-    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto67{,}2\\ \\mathrm{Erl}$, $h\\mapsto2\\ \\mathrm{perc}=\\tfrac{1}{30}\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=\\dfrac{67{,}2}{2}=33{,}6\\ \\mathrm{1/perc}=33{,}6\\cdot60\\approx2016\\ \\mathrm{hívás/óra}$\n\nEgy cellában óránként kb. 2000 hívás bonyolítható le, közülük átlagosan $67{,}2\\cdot0{,}99\\approx66{,}5$ beszélgetés folyik egyszerre."
+    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto67{,}2\\ \\mathrm{Erl}$, $h\\mapsto2\\ \\mathrm{perc}=\\tfrac{1}{30}\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=\\dfrac{67{,}2}{2}=33{,}6\\ \\mathrm{1/perc}=33{,}6\\cdot60\\approx2016\\ \\mathrm{hívás/óra}$\n\nEgy cellában óránként kb. 2000 hívás bonyolítható le, közülük átlagosan $67{,}2\\cdot0{,}99\\approx66{,}5$ beszélgetés folyik egyszerre.\n\nA forgalom definíciója $A=\\lambda h$, vagyis az óránként érkező hívások száma szorozva a tartási idővel, ezért a hívásszámot osztással kapod. A két mennyiséget azonos időegységben kell beírni. Órával számolva $67{,}2:\\frac1{30}=67{,}2\\cdot30=2016$, ami ugyanaz, mint a perces számítás eredménye. Szemléletesen: egy csatorna egy óra alatt legfeljebb 30 darab kétperces hívást tudna kiszolgálni, és átlagosan 67,2 csatornányi munka van."
    }
   ],
   "summary": "| lépés | érték |\n|---|---|\n| csatorna/cella | $\\lfloor124\\cdot8/12\\rfloor=82$ |\n| forgalom ($B=1\\%$) | $A\\approx67{,}2$ Erl |\n| hívásintenzitás | $\\lambda\\approx2016\\approx2000$ hívás/óra |\n\n**Csapda:** a GSM 900-ban 124 vivő van (nem 128), és a cellára csak a vivők tizenketted része jut, vivőnként 8 időréssel. A végeredmény minden észszerű változatban kb. 2000 hívás/óra.",
@@ -259,7 +259,7 @@
       "msg": "Hiányzik az $ij$ vegyes tag. A két lépésirány $60^\\circ$-ot zár be (nem derékszöget), ezért $N=i^2+ij+j^2$."
      }
     ],
-    "explain": "$N=i^2+ij+j^2$. Ebből jönnek a megengedett klaszterméretek: $1,3,4,7,9,12,\\dots$ (pl. $i=1,j=1\\to3$; $i=2,j=0\\to4$; $i=2,j=2\\to12$)."
+    "explain": "A hatszögrácsban az azonos vivőket használó cellát úgy éred el, hogy $i$ cellát lépsz az egyik rácsirányban, majd $60^\\circ$-kal elfordulsz, és még $j$ cellát lépsz. A két lépés közötti szög miatt a koszinusztétel szerint az eltolás hossza $\\sqrt{i^2+ij+j^2}$ cellatávolság.\n\nA klaszter területe ennek a négyzetével arányos, ezért a cellák száma:\n\n$$N=i^2+ij+j^2$$\n\nMivel $i$ és $j$ egész szám, csak bizonyos klaszterméretek ismételhetők hézag nélkül: $1,3,4,7,9,12,\\dots$ Például $i=1$, $j=1$ esetén $N=3$, $i=2$, $j=0$ esetén $N=4$, $i=2$, $j=2$ esetén pedig $N=12$. Öt vagy hat cellás klaszter ezért nincs a listában."
    },
    {
     "id": "a_eltolas",
@@ -288,7 +288,7 @@
       }
      ]
     },
-    "explain": "$N=2^2+2\\cdot1+1^2=7$. A szomszéd klaszter azonos számú cellája tehát két cellával előrébb, majd $60^\\circ$-kal elfordulva még egy cellával odébb van."
+    "explain": "Az $N=i^2+ij+j^2$ képletbe helyettesítve $2^2+2\\cdot1+1^2=4+2+1=7$, tehát az $i=2$, $j=1$ eltolás tartozik a hétcellás klaszterhez.\n\nA rajzon ez így néz ki: az 1-es cellából két cellát lépsz egyenesen, majd $60^\\circ$-kal elfordulsz, és még egy cellát lépsz. Oda kerül a szomszéd klaszter 1-es cellája. Ezt a hat irányban megismételve megkapod mind a hat szomszéd klasztert.\n\nA két azonos számú cella távolsága $D=R\\sqrt{3N}=R\\sqrt{21}\\approx4{,}58R$, ahol $R$ a cella sugara. Az $i=7$, $j=0$ választás azért csábító, mert szerepel benne a 7, de az a klaszter 49 cellás lenne."
    },
    {
     "id": "a_rajz",
@@ -514,7 +514,7 @@
       "msg": "A barangolás azt jelenti, hogy MS-A idegen (béta) hálózatban van. A beszélgetés közbeni cellaváltás neve hívásátadás (handover)."
      }
     ],
-    "explain": "Beszélgetés közben **hívásátadás (handover)** van: a folyó hívást a hálózat megszakítás nélkül viszi át a következő cellába. Helyzetfrissítés csak hívás nélkül fut."
+    "explain": "Beszélgetés közben **hívásátadás (handover)** történik. A mobil folyamatosan méri a saját és a szomszédos cellák jelét, és amikor egy másik cella már jobb vételt ad, a hálózat a folyó hívást megszakítás nélkül átviszi oda.\n\nEzt könnyű összekeverni a helyzetfrissítéssel. Az akkor fut, amikor nincs hívás, és a célja az, hogy a hálózat tudja, melyik helyterületen kell keresni a készüléket. A különbség a következő kérdésnél is számít, mert a hívásátadást a rádiós elemek és az MSC intézik, a helyzetfrissítés viszont a VLR és a HLR adatait módosítja."
    },
    {
     "id": "c_elemek",
@@ -680,7 +680,7 @@
       }
      ]
     },
-    "explain": "MS-A2 a béta hálózatban van bejelentkezve, ezt tárolja a HLR$_\\alpha$. Tőle (a **VLR$_\\beta$**-tól) kér barangolási számot (MSRN), és ezt adja vissza."
+    "explain": "MS-A2 az alfa hálózat előfizetője, ezért az adatait a HLR$_\\alpha$ tartja nyilván, de most a béta hálózatban van bejelentkezve. Bejelentkezéskor a látogatott hálózat értesítette a HLR$_\\alpha$-t, amely azóta a **VLR$_\\beta$** címét tárolja MS-A2 tartózkodási helyeként.\n\nHíváskor a HLR$_\\alpha$ ettől a VLR-től kér ideiglenes barangolási számot (MSRN), és azt adja vissza a kérdezőnek. A hívást ennek a számnak az alapján lehet a béta hálózatba irányítani. A VLR$_\\alpha$ azért téves, mert az csak az alfa hálózat területén tartózkodó készülékekről tud. A HLR helye az előfizetéstől függ, a VLR-é viszont attól, hogy hol van éppen a készülék."
    },
    {
     "id": "b_msc",
@@ -1195,7 +1195,7 @@
       "msg": "Ez a két sáv közötti rés ($935-915$). A vivőpár két tagja között $935-890=45$ MHz van."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f_d=f_\\mathrm{le,min}-f_\\mathrm{fel,min}$\n\n**Behelyettesítés:** $f_\\mathrm{le,min}\\mapsto935\\ \\mathrm{MHz}$, $f_\\mathrm{fel,min}\\mapsto890\\ \\mathrm{MHz}$\n\n**Számolva:** $\\Delta f_d=45\\ \\mathrm{MHz}$. Például az 1. vivő felfelé 890,2 MHz, lefelé 935,2 MHz."
+    "explain": "**Képlet:** $\\Delta f_d=f_\\mathrm{le,min}-f_\\mathrm{fel,min}$\n\n**Behelyettesítés:** $f_\\mathrm{le,min}\\mapsto935\\ \\mathrm{MHz}$, $f_\\mathrm{fel,min}\\mapsto890\\ \\mathrm{MHz}$\n\n**Számolva:** $\\Delta f_d=45\\ \\mathrm{MHz}$. Például az 1. vivő felfelé 890,2 MHz, lefelé 935,2 MHz.\n\nA duplextávolságot a két sáv azonos helyű pontjai között kell mérni, ezért vonod ki egymásból a két alsó sávszélt. A felső szélekkel ugyanez jön ki: $960-915=45$ MHz. Minden vivőpárra ugyanekkora az érték, így elég a felfelé irányú vivőt kijelölni, a lefelé irányú párja már adódik belőle. Ne keverd össze a két sáv közötti réssel, amely $935-915=20$ MHz."
    },
    {
     "id": "iii_k",
@@ -1229,7 +1229,7 @@
       "msg": "A két irányt nem kell összeadni: egy vivő egy **frekvenciapár** (felfelé + lefelé). $K=124$."
      }
     ],
-    "explain": "**Képlet:** $K=\\dfrac{B}{\\Delta f_v}-1$\n\n**Behelyettesítés:** $B\\mapsto25\\cdot10^6\\ \\mathrm{Hz}$, $\\Delta f_v\\mapsto200\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $K=125-1=124$ vivő (frekvenciapár). Ezeket osztják szét a szolgáltatók és a cellák között."
+    "explain": "**Képlet:** $K=\\dfrac{B}{\\Delta f_v}-1$\n\n**Behelyettesítés:** $B\\mapsto25\\cdot10^6\\ \\mathrm{Hz}$, $\\Delta f_v\\mapsto200\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $K=125-1=124$ vivő (frekvenciapár). Ezeket osztják szét a szolgáltatók és a cellák között.\n\nA 25 MHz-es sávban $25/0{,}2=125$ darab 200 kHz-es hely van, de a sáv szélén egy vivőnyi hely üresen marad, hogy az adás ne zavarja a szomszédos sávot használó rendszereket. Csak az egyik irány sávját kell elosztani, mert a másik irány ugyanennyi vivője az előzőek párja. Ha a két sávot összeadnád, 50 MHz-cel számolnál, és minden vivőpárt kétszer vennél figyelembe."
    },
    {
     "id": "iii_n",
@@ -1263,7 +1263,7 @@
       "msg": "A 125 névleges vivővel számoltál. Egy vivőnyi védősáv miatt $124\\cdot8$."
      }
     ],
-    "explain": "**Képlet:** $N=K\\cdot n_\\mathrm{ir}$\n\n**Behelyettesítés:** $K\\mapsto124$, $n_\\mathrm{ir}\\mapsto8$\n\n**Számolva:** $N=992$ egyidejű beszélgetés. Egy beszélgetést egy **vivő és egy időrés** jelöl ki (keret 4,615 ms, időrés kb. 577 µs)."
+    "explain": "**Képlet:** $N=K\\cdot n_\\mathrm{ir}$\n\n**Behelyettesítés:** $K\\mapsto124$, $n_\\mathrm{ir}\\mapsto8$\n\n**Számolva:** $N=992$ egyidejű beszélgetés. Egy beszélgetést egy **vivő és egy időrés** jelöl ki (keret 4,615 ms, időrés kb. 577 µs).\n\nMinden vivőn 8 időrés ismétlődik keretenként, és teljes sebességű beszédkódolásnál minden időrés egy beszélgetést visz, ezért a két számot össze kell szorozni. Az eredmény felső korlát, mert az időrések egy részét a valóságban jelzésre használják. A 992 csatorna egy klaszter összes cellája között oszlik meg. A következő klaszterben ugyanezek a vivők újra használhatók, ezért az egész hálózatban ennél jóval több beszélgetés folyhat egyszerre."
    },
    {
     "id": "iii_fdma_tdma",
@@ -2442,7 +2442,7 @@
       }
      ]
     },
-    "explain": "Az EIR barangolásnál is a **kiszolgáló** hálózaté (azé, ahol a készülék van); az AuC és a HLR mindig a **honos** hálózaté."
+    "explain": "Az IMEI-t a **kiszolgáló (látogatott)** hálózat EIR-jénél ellenőrzik. A készülék annak a hálózatnak az MSC-jéhez kapcsolódik, ahol éppen van. Ez az MSC kéri le tőle az IMEI-t, és a saját hálózata EIR-jét kérdezi meg, hogy a készülék tiltólistán van-e.\n\nA honos hálózat azért tűnik jó válasznak, mert a hitelesítés adatai valóban onnan jönnek. Azok viszont az előfizetőhöz tartoznak, ezért vannak mindig a honos HLR-ben és AuC-ben. Az IMEI a készüléket azonosítja, és a készülék nem kötődik az előfizetéshez, hiszen a SIM bármikor áttehető egy másikba."
    },
    {
     "id": "r_imsi_hol",
@@ -2624,7 +2624,7 @@
       }
      ]
     },
-    "explain": "Az SMS-t a **küldő** (A, $\\alpha$-előfizető) honos SMSC-je, az **SMSC$_\\alpha$** fogadja (1–2), tárolja és kézbesíti (3–6)."
+    "explain": "Az SMS-t mindig a **küldő** honos SMS-központja kezeli. A küldő itt A, aki az $\\alpha$ hálózat előfizetője, ezért az ábrán az **SMSC$_\\alpha$** szerepel. A központ címe A SIM-kártyáján van beállítva, így az $\\mathrm{MSC}_A$ tudja, hová kell továbbítani az üzenetet.\n\n- Az 1. és a 2. lépésben az SMSC$_\\alpha$ átveszi az üzenetet, és ezt visszaigazolja.\n- A 3. és a 4. lépésben megkérdezi, hol van a címzett.\n- Az 5. és a 6. lépésben átadja az üzenetet az $\\mathrm{MSC}_B$-nek, amely visszaigazolja a kézbesítést.\n\nA $\\beta$ hálózat SMSC-je akkor kapna szerepet, ha B válaszolna, mert akkor ő lenne a küldő."
    },
    {
     "id": "a_hlr",
@@ -2707,7 +2707,7 @@
       }
      ]
     },
-    "explain": "Az $\\mathrm{MSC}_B$ „nem OK”-t jelez, ha B **ki van kapcsolva**, **nincs lefedettség** (nem válaszol a keresésre), vagy **megtelt az SMS-tárhelye**."
+    "explain": "Az $\\mathrm{MSC}_B$ akkor tudja átadni az üzenetet, ha B készüléke válaszol a keresésre, és el is tudja tárolni az SMS-t. Ez három okból hiúsulhat meg:\n\n- B készüléke **ki van kapcsolva**.\n- B olyan helyen van, ahol **nincs lefedettség**, például egy pincében, ezért nem válaszol a keresésre.\n- B elérhető, de **megtelt az SMS-tárhelye**.\n\nIlyenkor az $\\mathrm{MSC}_B$ a 6. lépésben „OK” helyett hibát jelez az SMSC-nek. A többi válasz közös hibája, hogy olyan helyzetet ír le, amelyben a kézbesítés rendben működik. A más szolgáltató és a barangolás csak az útvonalat változtatja meg, a küldő készülékére pedig a feladás után már nincs szükség."
    },
    {
     "id": "b_hol",
@@ -2736,7 +2736,7 @@
       }
      ]
     },
-    "explain": "Az **SMSC$_\\alpha$** megőrzi az üzenetet, és az érvényességi idő lejártáig időnként újrapróbálja. A HLR csak jelzi, hogy üzenet vár."
+    "explain": "Az üzenet a küldő SMS-központjában, az **SMSC$_\\alpha$**-ban marad. Ez a központ a 2. lépésben átvette az üzenetet, és addig felel érte, amíg a kézbesítésről visszaigazolást nem kap. Ha a kézbesítés nem sikerül, megőrzi az SMS-t, és az érvényességi idő lejártáig időnként újra próbálkozik. Ha addig sem sikerül, törli az üzenetet.\n\nA HLR$_\\beta$ is részt vesz a folyamatban, de csak feljegyzi, hogy B-re üzenet vár. Amikor B újra bejelentkezik, erről értesíti az SMSC$_\\alpha$-t, amely ekkor újra elküldi az SMS-t. Az MSC és a VLR a hívások és az előfizetők aktuális adatait kezeli, üzenetet egyik sem tárol."
    },
    {
     "id": "b_alert",
