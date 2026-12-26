@@ -200,7 +200,7 @@ export default function Session({ site }: { site: Site }) {
       </div>
       {i === 0 && !!plan.lessons?.length && <p className="practice-lessons">Ha előbb átnéznéd az elméletet: {plan.lessons.map((l, k) => <span key={l.id}>{k > 0 && ', '}<a href={url(`/lecke/${l.id}/`)}>{l.t}</a></span>)}</p>}
       <Player key={ex.id + i + (fast ? 'f' : '') + again} ex={ex} labelNames={names} onDone={done} onProgress={(p) => setProg((x) => ({ ...x, [i]: p }))} autoFast={fast} />
-      <p className="tb-key"><i className="ok" /> elsőre jó <i className="help" /> tippel, javítva vagy megmutatva</p>
+      <p className="tb-key"><i className="ok" /> elsőre jó <i className="help" /> tippel vagy javítva <i className="miss" /> megmutatva. A kész feladat színe az elsőre jó válaszok aránya: 100% zöld, 70% sárga, 40% alatt piros.</p>
       <p className="kbd-help">Billentyűk: <kbd>1</kbd>–<kbd>4</kbd> választás · <kbd>Enter</kbd> ellenőrzés és tovább · <kbd>H</kbd> tipp · <kbd>M</kbd> megoldás · rossz válasz után csak írd át és <kbd>Enter</kbd></p>
     </div>
   )

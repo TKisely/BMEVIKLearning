@@ -77,7 +77,9 @@ to **understand** the question, **really decide** the answer, and **learn why** 
 - **E8 [auto]** A selection can be taken back and this is visible at once, on a phone too. `:hover` styles stand only inside
   `@media (hover: hover)` and never look like the selected state.
 - **E9 [auto]** Every multi question view tells at a glance which task and which question the learner is at, and how each question
-  went (`TaskBar`, marks from `src/lib/marks.ts`). The mock exam shows only what is answered, never what is right.
+  went (`TaskBar`, marks from `src/lib/marks.ts`). The mock exam shows only what is answered, never what is right. A finished task
+  is coloured by the share right on the first try, on a scale (`shareHue`): 100 % green, 70 % yellow, 40 % and below red. One miss
+  never paints it red. A question: green first try, yellow with a hint or corrected, red when the solution was shown.
 - **E5** One symbol means one thing within an exercise, with one sign. A rule of thumb in a hint must hold for that task.
 
 ## P. Practice behind exam tasks
