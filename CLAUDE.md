@@ -31,6 +31,8 @@ No accounts, no server: all progress stays in the browser (IndexedDB) with expor
 - One session = one roadmap item. Start: read this file, `docs/HANDOFF.md`, `docs/PROJECT_KNOWLEDGE.md`, `docs/ROADMAP.md`.
 - End: tick the item in `docs/ROADMAP.md`, overwrite `docs/HANDOFF.md` (max 40 lines), commit with a message
   starting with the session id (e.g. "S03: ...").
+- One commit = one logical unit (one fix, one feature, one content pass) with its own rule and test. Never mix separate fixes in
+  one commit, even if they were made together: split them before pushing, and `npm run check` passes at every commit.
 
 ## Commands
 `npm ci` once, then `npm start` (build + serve on 4322), `npm run dev` (4321), `npm run check` before every push.
