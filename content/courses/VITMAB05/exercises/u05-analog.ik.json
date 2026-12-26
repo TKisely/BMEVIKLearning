@@ -69,7 +69,7 @@
       "msg": "A $2\\pi$ nem kell (a fázis integrálásakor kiesik): $\\Delta\\varphi=\\Delta f/f_m$."
      }
     ],
-    "explain": "$\\Delta\\varphi=\\beta=\\dfrac{\\Delta f}{f_m}$ (radiánban): a fázis a frekvenciaeltérés integrálja, és az integrálás $2\\pi f_m$-mel oszt."
+    "explain": "FM-nél a moduláló jel a pillanatnyi frekvenciát változtatja, a fázis pedig a frekvenciaeltérés integrálja. Szinuszos moduláló jelre a frekvenciaeltérés $\\Delta f\\cos(2\\pi f_mt)$, ebből a fázis:\n\n$$\\varphi(t)=2\\pi\\int\\Delta f\\cos(2\\pi f_mt)\\,\\mathrm{d}t=\\frac{2\\pi\\Delta f}{2\\pi f_m}\\sin(2\\pi f_mt)=\\frac{\\Delta f}{f_m}\\sin(2\\pi f_mt)$$\n\nA szinusz előtti szorzó a fázis legnagyobb kitérése, vagyis $\\Delta\\varphi=\\beta=\\dfrac{\\Delta f}{f_m}$ radiánban. A $2\\pi$ kiesik, mert a hertzről körfrekvenciára való átszámítás szorzata és az integrálás osztása éppen megszünteti egymást. A $\\beta$ jelölés a modulációs indexet jelenti, amely szinuszos modulációnál ugyanaz a szám."
    },
    {
     "id": "dphi",
@@ -110,7 +110,7 @@
       "msg": "Fordítva osztottál ($f_m/\\Delta f$). A frekvencialöket van a számlálóban."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi=\\dfrac{\\Delta f}{f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi=\\dfrac{5\\cdot10^{3}}{1\\cdot10^{3}}\\ \\mathrm{rad}=5\\ \\mathrm{rad}$\n\nA modulált jel fázisa legfeljebb $\\pm5$ radiánnal (kb. $\\pm286^\\circ$-kal) tér el a modulálatlan vivőétől: szélessávú FM ($\\beta\\gg1$)."
+    "explain": "**Képlet:** $\\Delta\\varphi=\\dfrac{\\Delta f}{f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi=\\dfrac{5\\cdot10^{3}}{1\\cdot10^{3}}\\ \\mathrm{rad}=5\\ \\mathrm{rad}$\n\nA modulált jel fázisa legfeljebb $\\pm5$ radiánnal (kb. $\\pm286^\\circ$-kal) tér el a modulálatlan vivőétől: szélessávú FM ($\\beta\\gg1$).\n\nA löketet és a moduláló frekvenciát kell elosztani egymással. A 100 kHz-es vivőfrekvencia és a 2 W teljesítmény ehhez nem kell, azok csak elterelhetik a figyelmedet. Két hertzben adott mennyiség hányadosa mértékegység nélküli szám, ezt értjük radiánban. Az 5 rad szemléletesen azt jelenti, hogy a fázis majdnem egy teljes fordulattal siet, majd ugyanennyivel késik a modulálatlan vivőhöz képest."
    },
    {
     "id": "b_df",
@@ -151,7 +151,7 @@
       "msg": "A löket az amplitúdóval **egyenesen** arányos, nem a négyzetével (az a teljesítmény lenne). Felére csökken, nem negyedére."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f_b=\\dfrac{\\Delta f}{2}$ (mert $\\Delta f=k_fU_m$, és $U_m$ feleződik)\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f_b=5/2\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz}$ (×0,5)\n\nA gyengébb moduláló jel kisebb frekvencia-„kilengést” okoz."
+    "explain": "**Képlet:** $\\Delta f_b=\\dfrac{\\Delta f}{2}$ (mert $\\Delta f=k_fU_m$, és $U_m$ feleződik)\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f_b=5/2\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz}$ (×0,5)\n\nA gyengébb moduláló jel kisebb frekvencia-„kilengést” okoz.\n\nAz effektív érték szinuszos jelnél a csúcsérték $1/\\sqrt2$-szerese, ezért ha az effektív érték feleződik, a csúcsérték is a felére csökken. A frekvenciamodulátor a bemenő feszültséggel arányosan tolja el a frekvenciát, tehát a legnagyobb eltérés is feleződik. A pillanatnyi frekvencia ezután 97,5 és 102,5 kHz között mozog a korábbi 95 és 105 kHz helyett."
    },
    {
     "id": "b_dphi",
@@ -176,7 +176,7 @@
       "msg": "A fázislöket $\\Delta f/f_m$; a számláló (frekvencialöket) feleződött, a nevező nem változott, így a fázislöket is feleződik."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi_b=\\dfrac{\\Delta f_b}{f_m}$\n\n**Behelyettesítés:** $\\Delta f_b\\mapsto2{,}5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_b=2{,}5\\ \\mathrm{rad}$ (×0,5)"
+    "explain": "**Képlet:** $\\Delta\\varphi_b=\\dfrac{\\Delta f_b}{f_m}$\n\n**Behelyettesítés:** $\\Delta f_b\\mapsto2{,}5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_b=2{,}5\\ \\mathrm{rad}$ (×0,5)\n\nA fázislöket a frekvencialöket és a moduláló frekvencia hányadosa. Most csak a számláló változott, mert a moduláló jel továbbra is 1 kHz-es, ezért a fázislöket is pontosan a felére csökken 5 rad-ról. A b) esetben tehát a frekvencialöket és a fázislöket együtt mozog. A c) részben ez már nem így lesz, mert ott a nevező változik."
    },
    {
     "id": "b_up",
@@ -205,7 +205,7 @@
       }
      ]
     },
-    "explain": "Az FM jel burkolója állandó: $U=\\sqrt{2PR}\\approx14{,}14\\ \\mathrm{V}$, $P=2\\ \\mathrm{W}$ marad. A modulációtól csak az oszlik el másképp, hogy a teljesítmény melyik Bessel-vonalra mennyi jut ($\\sum_kJ_k^2=1$)."
+    "explain": "Az FM-jel burkolója állandó, mert a moduláló jel csak a pillanatnyi frekvenciát változtatja. Az amplitúdót a modulátor kimenőteljesítménye határozza meg: $U=\\sqrt{2PR}=\\sqrt{2\\cdot2\\cdot50}\\approx14{,}14\\ \\mathrm{V}$. A teljesítmény $U^2/(2R)$, ez is marad $2\\ \\mathrm{W}$, akármekkora a moduláló jel.\n\nA gyengébb moduláló jel csak azt változtatja meg, hogy a teljesítményből melyik Bessel-vonalra mennyi jut. Az összeg nem változik, mert $\\sum_kJ_k^2(\\beta)=1$ minden $\\beta$ értékre. Az amplitúdó felezése azért csábító, mert AM-nél a moduláló jel valóban a burkolót alakítja. FM-nél viszont az információt a frekvencia hordozza."
    },
    {
     "id": "c_df",
@@ -237,7 +237,7 @@
       "msg": "FM-nél a frekvencialöket nem függ a moduláló frekvenciától, csak az amplitúdótól. Ami $f_m$-mel osztódik, az a **fázis**löket."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f_c=a_U\\,\\Delta f$ (mert $\\Delta f=k_fU_m$-ben $f_m$ nem szerepel)\n\n**Behelyettesítés:** $a_U\\mapsto1$ (a moduláló jel amplitúdója nem változik), $\\Delta f\\mapsto5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f_c=5\\ \\mathrm{kHz}$ (×1)\n\nFM-ben a frekvencialöket a moduláló frekvenciától független."
+    "explain": "**Képlet:** $\\Delta f_c=a_U\\,\\Delta f$ (mert $\\Delta f=k_fU_m$-ben $f_m$ nem szerepel)\n\n**Behelyettesítés:** $a_U\\mapsto1$ (a moduláló jel amplitúdója nem változik), $\\Delta f\\mapsto5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f_c=5\\ \\mathrm{kHz}$ (×1)\n\nFM-ben a frekvencialöket a moduláló frekvenciától független.\n\nA modulátor azt nézi, mekkora a bemenő feszültség, nem azt, milyen gyorsan változik. Az amplitúdó ugyanaz maradt, ezért a frekvencia is ugyanannyira tér ki, csak másodpercenként már 1500-szor, nem 1000-szer. A löketet könnyű összetéveszteni a kilengés ütemével. A löket a kitérés nagysága, a moduláló frekvencia pedig a kitérés gyakorisága."
    },
    {
     "id": "c_dphi",
@@ -270,7 +270,7 @@
       "msg": "A fázislöket PM-nél maradna állandó. FM-nél $\\Delta\\varphi=\\Delta f/f_m$, és $f_m$ megnőtt."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi_c=\\dfrac{\\Delta f}{1{,}5\\,f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_c=\\dfrac{5\\cdot10^{3}}{1{,}5\\cdot10^{3}}\\ \\mathrm{rad}\\approx3{,}33\\ \\mathrm{rad}$\n\nGyorsabb modulációnál ugyanakkora frekvenciaeltérésnek rövidebb idő jut a fázis felhalmozására."
+    "explain": "**Képlet:** $\\Delta\\varphi_c=\\dfrac{\\Delta f}{1{,}5\\,f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta\\varphi_c=\\dfrac{5\\cdot10^{3}}{1{,}5\\cdot10^{3}}\\ \\mathrm{rad}\\approx3{,}33\\ \\mathrm{rad}$\n\nGyorsabb modulációnál ugyanakkora frekvenciaeltérésnek rövidebb idő jut a fázis felhalmozására.\n\nA számlálóban álló löket nem változott, a nevezőben álló moduláló frekvencia viszont 1,5 kHz lett. Nagyobb nevezővel kisebb a hányados, ezért a fázislöket csökken. Ellenőrzésképpen visszafelé is kiszámolhatod: $3{,}33\\ \\mathrm{rad}\\cdot1{,}5\\ \\mathrm{kHz}=5\\ \\mathrm{kHz}$, vagyis a frekvencialöket valóban a régi."
    },
    {
     "id": "c_arany",
@@ -294,7 +294,7 @@
       "msg": "A fázislöket fordítottan arányos $f_m$-mel: ha $f_m$ ×1,5, akkor a fázislöket ×1/1,5 = ×2/3."
      }
     ],
-    "explain": "**Képlet:** $r=\\dfrac{\\Delta\\varphi_c}{\\Delta\\varphi}$\n\n**Behelyettesítés:** $\\Delta\\varphi_c\\mapsto3{,}333\\ \\mathrm{rad}$, $\\Delta\\varphi\\mapsto5\\ \\mathrm{rad}$\n\n**Számolva:** $\\dfrac{3{,}33}{5}=\\dfrac23\\approx0{,}667$, hiszen $\\dfrac{\\Delta\\varphi_c}{\\Delta\\varphi}=\\dfrac{f_m}{1{,}5f_m}$. Az amplitúdó és a teljesítmény itt is ×1, a frekvencialöket ×1: a c) esetben egyedül a fázislöket változik."
+    "explain": "**Képlet:** $r=\\dfrac{\\Delta\\varphi_c}{\\Delta\\varphi}$\n\n**Behelyettesítés:** $\\Delta\\varphi_c\\mapsto3{,}333\\ \\mathrm{rad}$, $\\Delta\\varphi\\mapsto5\\ \\mathrm{rad}$\n\n**Számolva:** $\\dfrac{3{,}33}{5}=\\dfrac23\\approx0{,}667$, hiszen $\\dfrac{\\Delta\\varphi_c}{\\Delta\\varphi}=\\dfrac{f_m}{1{,}5f_m}$. Az amplitúdó és a teljesítmény itt is ×1, a frekvencialöket ×1: a c) esetben egyedül a fázislöket változik.\n\nA fázislöket fordítva arányos a moduláló frekvenciával. Ha tehát a frekvencia $\\tfrac32$-szeresére nő, a fázislöket a $\\tfrac23$-ára csökken. Fázismodulációnál fordítva volna: ott a fázislöket maradna ugyanakkora, és a frekvencialöket nőne másfélszeresére. Ezért lehet a moduláló frekvencia változtatásával megkülönböztetni az FM-et a PM-től."
    }
   ],
   "summary": "| eset | amplitúdó | teljesítmény | fázislöket | frekvencialöket |\n|---|---|---|---|---|\n| alap (a) | 14,14 V | 2 W | 5 rad | 5 kHz |\n| b) $U_{m,\\mathrm{eff}}$ felére | ×1 | ×1 | ×0,5 (2,5 rad) | ×0,5 (2,5 kHz) |\n| c) $f_m$ ×1,5 | ×1 | ×1 | ×2/3 (3,33 rad) | ×1 (5 kHz) |\n\n**Csapdák:** az FM jel amplitúdója és teljesítménye **egyik esetben sem** változik (nem AM!). A c)-ben a frekvencialöket marad, csak a fázislöket csökken; PM-nél fordítva lenne.",
@@ -392,7 +392,7 @@
       "msg": "Csak $\\pi$-vel osztottál. $f=\\omega/(2\\pi)$: a $2$-vel is osztani kell."
      }
     ],
-    "explain": "**Képlet:** $f_v=\\dfrac{\\omega_v}{2\\pi}$\n\n**Behelyettesítés:** $\\omega_v\\mapsto1000\\pi\\ \\mathrm{rad/ms}=1000\\pi\\cdot10^{3}\\ \\mathrm{rad/s}$\n\n**Számolva:** $f_v=\\dfrac{1000\\pi\\cdot10^{3}}{2\\pi}\\ \\mathrm{Hz}=500\\cdot10^{3}\\ \\mathrm{Hz}=500\\ \\mathrm{kHz}$\n\nA jel 500 kHz körül van (a középhullámú sáv környéke)."
+    "explain": "**Képlet:** $f_v=\\dfrac{\\omega_v}{2\\pi}$\n\n**Behelyettesítés:** $\\omega_v\\mapsto1000\\pi\\ \\mathrm{rad/ms}=1000\\pi\\cdot10^{3}\\ \\mathrm{rad/s}$\n\n**Számolva:** $f_v=\\dfrac{1000\\pi\\cdot10^{3}}{2\\pi}\\ \\mathrm{Hz}=500\\cdot10^{3}\\ \\mathrm{Hz}=500\\ \\mathrm{kHz}$\n\nA jel 500 kHz körül van (a középhullámú sáv környéke).\n\nA legtöbb hiba itt az időegységből adódik. A képletben $t$ ezredmásodpercben szerepel, ezért az $1000\\pi$ együttható azt mondja meg, hány radiánt fordul a fázis egy ezredmásodperc alatt. Másodpercenként ennek ezerszerese történik. Ha a $t$-t másodpercnek vennéd, 500 Hz jönne ki, ami kisebb a moduláló jel frekvenciájánál, tehát vivőnek nyilván nem jó."
    },
    {
     "id": "dphi",
@@ -433,7 +433,7 @@
       "msg": "A 2 rad a moduláló jel kezdőfázisa, nem hordoz információt. A fázislöket a $\\sin$ előtti szorzó."
      }
     ],
-    "explain": "**Képlet:** $\\Delta\\varphi=\\max_t|\\varphi(t)|$\n\n**Behelyettesítés:** $\\varphi(t)\\mapsto5\\sin(3\\pi t+2)$, $\\max|\\sin(\\cdot)|\\mapsto1$\n\n**Számolva:** $\\Delta\\varphi=5\\cdot1\\ \\mathrm{rad}=5\\ \\mathrm{rad}$\n\nA modulált jel fázisa legfeljebb $\\pm5$ radiánnal lendül ki a vivőétől."
+    "explain": "**Képlet:** $\\Delta\\varphi=\\max_t|\\varphi(t)|$\n\n**Behelyettesítés:** $\\varphi(t)\\mapsto5\\sin(3\\pi t+2)$, $\\max|\\sin(\\cdot)|\\mapsto1$\n\n**Számolva:** $\\Delta\\varphi=5\\cdot1\\ \\mathrm{rad}=5\\ \\mathrm{rad}$\n\nA modulált jel fázisa legfeljebb $\\pm5$ radiánnal lendül ki a vivőétől.\n\nA fázisnak három része van. Az $1000\\pi t$ a vivő egyenletesen növekvő fázisa, a 9 egy állandó kezdőfázis, és csak az $5\\sin(3\\pi t+2)$ tag származik a modulációból. A fázislöket ennek a változó tagnak a csúcsértéke. A 9-et nem szabad hozzáadni, mert az nem ingadozik. A koszinusz előtti 5 V véletlenül ugyanaz a szám, de az a jel amplitúdója."
    },
    {
     "id": "fm_vagy_pm",
@@ -463,7 +463,7 @@
       }
      ]
     },
-    "explain": "A fázis $\\sin(3\\pi t+2)$, a moduláló jel integráljával arányos, ezért **FM**: a pillanatnyi frekvencia a moduláló jellel arányosan változik."
+    "explain": "Azt kell megnézni, mi áll a modulált jel fázisában a moduláló jelhez képest.\n\n- PM-nél a fázis magával a moduláló jellel arányos, tehát $\\cos(3\\pi t+2)$ szerepelne benne.\n- FM-nél a pillanatnyi frekvencia arányos a moduláló jellel, a fázis ezért a moduláló jel integráljával arányos.\n\nItt a moduláló jel $3\\cos(3\\pi t+2)$, a fázisban pedig $5\\sin(3\\pi t+2)$ áll. A koszinusz integrálja szinusz, ezért a jel **FM**. Ha a fázist deriválod, $15\\pi\\cos(3\\pi t+2)$-t kapsz, ami valóban a moduláló jellel arányos frekvenciaeltérés. Az állandó amplitúdó nem dönti el a kérdést, mert az mindkét szögmodulációra igaz."
    },
    {
     "id": "fm",
@@ -496,7 +496,7 @@
       "msg": "Csak $\\pi$-vel osztottál; $f=\\omega/(2\\pi)$."
      }
     ],
-    "explain": "**Képlet:** $f_m=\\dfrac{\\omega_m}{2\\pi}$\n\n**Behelyettesítés:** $\\omega_m\\mapsto3\\pi\\cdot10^{3}\\ \\mathrm{rad/s}$\n\n**Számolva:** $f_m=1{,}5\\cdot10^{3}\\ \\mathrm{Hz}=1{,}5\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $f_m=\\dfrac{\\omega_m}{2\\pi}$\n\n**Behelyettesítés:** $\\omega_m\\mapsto3\\pi\\cdot10^{3}\\ \\mathrm{rad/s}$\n\n**Számolva:** $f_m=1{,}5\\cdot10^{3}\\ \\mathrm{Hz}=1{,}5\\ \\mathrm{kHz}$\n\nA moduláló jel frekvenciáját ugyanúgy olvassuk ki, mint a vivőét: a $t$ együtthatóját elosztjuk $2\\pi$-vel. Itt is figyelni kell arra, hogy $t$ ezredmásodpercben szerepel, ezért kell az $10^3$-os szorzó. Az argumentumban álló $+2$ csak a kezdőfázis, a frekvenciát nem befolyásolja. Az 1,5 kHz a hangfrekvenciás tartományba esik, és jóval kisebb az 500 kHz-es vivőnél, ahogy az egy modulált jeltől várható."
    },
    {
     "id": "df",
@@ -529,7 +529,7 @@
       "msg": "Az 5 a fázislöket radiánban, nem frekvencia. A frekvencialöket $\\Delta\\varphi\\cdot f_m$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f=\\Delta\\varphi\\cdot f_m$\n\n**Behelyettesítés:** $\\Delta\\varphi\\mapsto5\\ \\mathrm{rad}$, $f_m\\mapsto1{,}5\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta f=5\\cdot1{,}5\\cdot10^{3}\\ \\mathrm{Hz}=7{,}5\\ \\mathrm{kHz}$\n\nA pillanatnyi frekvencia $500\\pm7{,}5$ kHz között leng, másodpercenként 1500-szor."
+    "explain": "**Képlet:** $\\Delta f=\\Delta\\varphi\\cdot f_m$\n\n**Behelyettesítés:** $\\Delta\\varphi\\mapsto5\\ \\mathrm{rad}$, $f_m\\mapsto1{,}5\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta f=5\\cdot1{,}5\\cdot10^{3}\\ \\mathrm{Hz}=7{,}5\\ \\mathrm{kHz}$\n\nA pillanatnyi frekvencia $500\\pm7{,}5$ kHz között leng, másodpercenként 1500-szor.\n\nA $\\Delta\\varphi=\\Delta f/f_m$ összefüggést rendezzük át, mert most a fázislöketet és a moduláló frekvenciát ismerjük. Deriválással is ugyanezt kapod: a fázis deriváltjának csúcsértéke $5\\cdot3\\pi=15\\pi\\ \\mathrm{rad/ms}$, ezt $2\\pi$-vel osztva $7{,}5\\ \\mathrm{kHz}$ adódik. A löket a vivőfrekvenciának csak 1,5 %-a."
    },
    {
     "id": "carson",
@@ -570,7 +570,7 @@
       "msg": "Ez $2f_m$, az AM-DSB sávja. FM-nél a löket is számít: $B=2(\\Delta f+f_m)$."
      }
     ],
-    "explain": "**Képlet:** $B=2(\\Delta f+f_m)$\n\n**Behelyettesítés:** $\\Delta f\\mapsto7{,}5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1{,}5\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $B=2\\cdot9\\cdot10^{3}\\ \\mathrm{Hz}=18\\ \\mathrm{kHz}$, azaz $491\\ldots509\\ \\mathrm{kHz}$\n\nEz a sáv tartalmazza a teljesítmény kb. 99 %-át."
+    "explain": "**Képlet:** $B=2(\\Delta f+f_m)$\n\n**Behelyettesítés:** $\\Delta f\\mapsto7{,}5\\cdot10^{3}\\ \\mathrm{Hz}$, $f_m\\mapsto1{,}5\\cdot10^{3}\\ \\mathrm{Hz}$\n\n**Számolva:** $B=2\\cdot9\\cdot10^{3}\\ \\mathrm{Hz}=18\\ \\mathrm{kHz}$, azaz $491\\ldots509\\ \\mathrm{kHz}$\n\nEz a sáv tartalmazza a teljesítmény kb. 99 %-át.\n\nA sávszélességben a löketen kívül a moduláló frekvencia is szerepel. Az FM-jel spektruma ugyanis a vivőtől $f_m$ többszöröseire lévő vonalakból áll, és a löketen túl is marad számottevő vonal. A csak a löketből számolt $2\\Delta f=15\\ \\mathrm{kHz}$ tehát túl keskeny volna, és torzítaná a demodulált jelet. A túl széles szűrő sem jó, mert fölöslegesen sok zajt enged be."
    },
    {
     "id": "hatarolo",
@@ -609,7 +609,7 @@
       "msg": "Az FM jel burkolója (ideálisan) állandó, a burkolódetektor még nem látna benne információt. Előbb az amplitúdóingadozást kell levágni, aztán a frekvenciát amplitúdóvá alakítani."
      }
     ],
-    "explain": "Az **amplitúdóhatároló** levágja az amplitúdóingadozást, a kimenete állandó amplitúdójú. Így a frekvenciadiszkriminátor kimenetén csak a frekvenciaváltozás látszik, a zaj okozta amplitúdóváltozás nem."
+    "explain": "Az **amplitúdóhatároló** levágja az amplitúdóingadozást, így a kimenete állandó amplitúdójú. Erre azért van szükség, mert a következő blokk, a frekvenciadiszkriminátor a frekvenciaváltozást amplitúdóváltozássá alakítja, és a burkolóból olvassa ki az információt. Ha a bemenő jel burkolója már eleve ingadozna a zaj vagy a fading miatt, az hozzákeveredne a demodulált jelhez.\n\nA levágás nem vesz el hasznos információt, mert FM-nél a moduláló jelet a frekvencia hordozza, vagyis a nullaátmenetek sűrűsége, és azt a határoló nem változtatja meg. AM-jelnél ugyanez a blokk magát az információt tüntetné el."
    },
    {
     "id": "diszkr",
@@ -686,7 +686,7 @@
       "msg": "Ez a két jelzőfrekvencia **távolsága**. A löket a vivőtől mért eltérés, ennek a fele ($\\pm1$ kHz)."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f=\\dfrac{|f_2-f_1|}{2}$\n\n**Behelyettesítés:** $f_1\\mapsto22\\,200\\ \\mathrm{Hz}$, $f_2\\mapsto24\\,200\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta f=\\dfrac{2000}{2}\\ \\mathrm{Hz}=1000\\ \\mathrm{Hz}$\n\nA vivő a két frekvencia átlaga (23,2 kHz), a jel a bitektől függően $23{,}2\\pm1$ kHz-en szól."
+    "explain": "**Képlet:** $\\Delta f=\\dfrac{|f_2-f_1|}{2}$\n\n**Behelyettesítés:** $f_1\\mapsto22\\,200\\ \\mathrm{Hz}$, $f_2\\mapsto24\\,200\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Delta f=\\dfrac{2000}{2}\\ \\mathrm{Hz}=1000\\ \\mathrm{Hz}$\n\nA vivő a két frekvencia átlaga (23,2 kHz), a jel a bitektől függően $23{,}2\\pm1$ kHz-en szól.\n\nA frekvencialöket a vivőtől mért eltérés, nem a két jelzőfrekvencia egymástól mért távolsága. A vivő középen, 23 200 Hz-en van, innen mindkét jelzőfrekvencia 1000 Hz-re esik. Ezért kell a 2000 Hz-es különbséget kettővel osztani. Ha a felezés kimarad, a következő lépésben a bitsebességre is a valódi érték kétszeresét kapod."
    },
    {
     "id": "msk_felt",
@@ -715,7 +715,7 @@
       }
      ]
     },
-    "explain": "MSK-nál a két jel fázisa egy bitidő alatt éppen $\\pi$-vel tér el: $2\\pi|f_2-f_1|T=\\pi$. Mivel $|f_2-f_1|=2\\Delta f$, ebből $h=2\\Delta f\\,T=0{,}5$."
+    "explain": "Az MSK az a frekvenciabillentyűzés, amelynél a két jelzőfrekvencia a lehető legközelebb van egymáshoz úgy, hogy a két jel koherens vételnél még ortogonális legyen. Ennek feltétele, hogy a két jel fázisa egy bitidő alatt éppen $\\pi$-vel térjen el:\n\n$$2\\pi\\lvert f_2-f_1\\rvert T=\\pi\\quad\\Rightarrow\\quad\\lvert f_2-f_1\\rvert=\\frac{1}{2T}$$\n\nMivel $\\lvert f_2-f_1\\rvert=2\\Delta f$, ebből $h=2\\Delta f\\,T=0{,}5$. A $h=1$ is ortogonális jeleket ad, de kétszer akkora frekvenciatávolsággal, ezért az nem a minimális. A $h=0{,}25$ esetén viszont a két jel már nem ortogonális."
    },
    {
     "id": "rb_kepl",
@@ -761,7 +761,7 @@
       "msg": "Ez a bitidő reciproka helyett fordítva van: $\\Delta f=\\frac{1}{4T}$, tehát $\\frac1T=4\\Delta f$."
      }
     ],
-    "explain": "$h=2\\Delta f\\,T=\\dfrac12\\ \\Rightarrow\\ \\dfrac1T=4\\Delta f=2|f_2-f_1|$."
+    "explain": "Az MSK feltételéből indulunk ki, és kifejezzük belőle a bitidő reciprokát:\n\n$$h=2\\Delta f\\,T=\\frac12\\quad\\Rightarrow\\quad T=\\frac{1}{4\\Delta f}\\quad\\Rightarrow\\quad\\frac1T=4\\Delta f$$\n\nMivel a két jelzőfrekvencia távolsága a löket kétszerese, ugyanez $\\dfrac1T=2\\lvert f_2-f_1\\rvert$ alakban is írható. A képlet azt fejezi ki, hogy gyorsabb adatátvitelhez arányosan távolabb kell tenni egymástól a két frekvenciát. Rövidebb bitidő alatt ugyanis csak nagyobb frekvenciakülönbség mellett gyűlik össze a szükséges $\\pi$ fáziskülönbség."
    },
    {
     "id": "rb",
@@ -793,7 +793,7 @@
       "msg": "Ez $1/T=|f_2-f_1|$ ($h=1$-es FSK). MSK-nál $h=0{,}5$: $1/T=2|f_2-f_1|=4\\Delta f$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac1T=4\\Delta f$\n\n**Behelyettesítés:** $\\Delta f\\mapsto1000\\ \\mathrm{Hz}$\n\n**Számolva:** $\\dfrac1T=4\\cdot1000\\ \\mathrm{bit/s}=4000\\ \\mathrm{bit/s}=4\\ \\mathrm{kbit/s}$ (egy bit $T=0{,}25$ ms)\n\nBináris jelnél egy szimbólum egy bit, ezért a szimbólumsebesség és a bitsebesség itt ugyanaz."
+    "explain": "**Képlet:** $\\dfrac1T=4\\Delta f$\n\n**Behelyettesítés:** $\\Delta f\\mapsto1000\\ \\mathrm{Hz}$\n\n**Számolva:** $\\dfrac1T=4\\cdot1000\\ \\mathrm{bit/s}=4000\\ \\mathrm{bit/s}=4\\ \\mathrm{kbit/s}$ (egy bit $T=0{,}25$ ms)\n\nBináris jelnél egy szimbólum egy bit, ezért a szimbólumsebesség és a bitsebesség itt ugyanaz.\n\nEllenőrizheted a két frekvencia távolságából is: $2\\cdot2000=4000\\ \\mathrm{bit/s}$. Egy 0,25 ms-os bitidő alatt az $f_1$ jel $22\\,200\\cdot0{,}00025=5{,}55$, az $f_2$ jel $6{,}05$ periódust tesz meg. A különbség pontosan fél periódus, vagyis $\\pi$ fáziskülönbség, tehát az MSK feltétele valóban teljesül."
    }
   ],
   "summary": "| | képlet | érték |\n|---|---|---|\n| a) löket | $|f_2-f_1|/2$ | ±1 kHz (vivő: 23,2 kHz) |\n| b) bitsebesség | $1/T=4\\Delta f$ | 4 kbit/s ($T=0{,}25$ ms) |\n\n**Csapda:** a löket nem a két frekvencia távolsága (2 kHz), hanem annak fele. 2 kHz-cel 8 kbit/s jönne ki, ami hibás.",
@@ -844,7 +844,7 @@
       }
      ]
     },
-    "explain": "A burkoló $U_v(1+m\\cos\\omega_m t)$; ennek maximuma ($\\cos=1$) $U_v(1+m)$, és itt éri el a vivő is a csúcsát. Tehát $3\\ \\mathrm{V}=U_v(1+m)$."
+    "explain": "A modulált jel $U_v(1+m\\cos\\omega_mt)\\cos\\omega_vt$ alakú. A zárójeles tag a burkoló, ez a vivő amplitúdóját lassan növeli és csökkenti. Akkor a legnagyobb, amikor $\\cos\\omega_mt=1$, ekkor az értéke $U_v(1+m)$. A $t=0$ pillanatban a vivő koszinusza is 1, tehát a jel valóban eléri ezt az értéket. A feladat adataival $3\\ \\mathrm{V}=U_v(1+m)$.\n\nA leggyakoribb hiba, hogy a 3 V-ot a vivő amplitúdójának veszik. A vivőamplitúdó azonban a burkoló középértéke, a modulált jel pedig ennél az $m$-ed résszel nagyobbra is kileng. Ha itt tévedsz, az oldalsávok amplitúdója és a teljesítmény is hibás lesz."
    },
    {
     "id": "uv_kepl",
@@ -902,7 +902,7 @@
       "msg": "Fordítva rendezted: $U_{\\max}=U_v(1+m)$-ből $U_v=U_{\\max}/(1+m)$, osztani kell."
      }
     ],
-    "explain": "$U_v=\\dfrac{U_{\\max}}{1+m}$: a csúcsérték a vivőamplitúdó $(1+m)$-szerese."
+    "explain": "A csúcsérték a burkoló maximuma, vagyis $U_{\\max}=U_v(1+m)$. Ezt kell a vivőamplitúdóra rendezni:\n\n$$U_v=\\frac{U_{\\max}}{1+m}$$\n\nMivel $m$ pozitív, a nevező nagyobb 1-nél, a vivőamplitúdó tehát mindig kisebb a csúcsértéknél. Modulálatlan jelnél, $m=0$ esetén a kettő megegyezik, 100 %-os modulációnál pedig a vivő éppen a csúcsérték fele. Ezek a szélső esetek jól használhatók a képlet gyors ellenőrzésére."
    },
    {
     "id": "uv",
@@ -943,7 +943,7 @@
       "msg": "Ez $m\\cdot3$. A csúcsérték $U_v(1+m)$, ezért $U_v=3/1{,}5$."
      }
     ],
-    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto3\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{3}{1{,}5}=2\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto3\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{3}{1{,}5}=2\\ \\mathrm{V}$\n\nAz 50 %-os modulációs mélységet a képletbe 0,5-ként kell beírni. A csúcsérték a vivőamplitúdó másfélszerese, ezért 1,5-del osztunk. Visszaellenőrizve $2\\cdot(1+0{,}5)=3\\ \\mathrm{V}$, tehát a megadott csúcsértéket kapjuk vissza. Ne a 3 V felét vedd, mert az csak 100 %-os modulációs mélységnél volna helyes."
    },
    {
     "id": "tv",
@@ -967,7 +967,7 @@
       "msg": "Ez a **moduláló** jel periódusideje ($1/20\\ \\mathrm{kHz}$). A vivő 100 kHz-es."
      }
     ],
-    "explain": "**Képlet:** $T_v=1/f_v$, $T_m=1/f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\cdot10^3\\ \\mathrm{Hz}$, $f_m\\mapsto20\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $T_v=10\\ \\mu\\mathrm{s}$, $T_m=50\\ \\mu\\mathrm{s}$\n\nAz 50 µs-os szakasz így pontosan egy burkolóperiódus."
+    "explain": "**Képlet:** $T_v=1/f_v$, $T_m=1/f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\cdot10^3\\ \\mathrm{Hz}$, $f_m\\mapsto20\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $T_v=10\\ \\mu\\mathrm{s}$, $T_m=50\\ \\mu\\mathrm{s}$\n\nAz 50 µs-os szakasz így pontosan egy burkolóperiódus.\n\nA periódusidő a frekvencia reciproka. A rajzhoz mindkét periódusidő kell: a vivőé megadja, milyen sűrűn követik egymást a hullámok, a moduláló jelé pedig azt, milyen hosszú a burkoló egy periódusa. Fejben is könnyű számolni, ha megjegyzed, hogy az $1\\ \\mathrm{MHz}$ periódusideje $1\\ \\mu\\mathrm{s}$. A 100 kHz ennek a tizede, ezért a periódusideje tízszer akkora."
    },
    {
     "id": "periodusok",
@@ -1084,7 +1084,7 @@
       "msg": "µs-ot MHz-hez kellene párosítani ($1\\ \\mathrm{MHz}\\cdot1\\ \\mu\\mathrm{s}=1$). kHz-hez ms tartozik."
      }
     ],
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért kHz-ben írt frekvenciákhoz $t$ **ms-ban** kerül a képletbe. Hz-ben írt frekvenciákkal $t$ s-ban."
+    "explain": "A koszinusz argumentumának mértékegység nélkülinek kell lennie, ezért a frekvencia és az idő szorzatában a mértékegységeknek ki kell esniük. Mivel $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, a kHz-ben írt frekvenciákhoz az időt **ms-ban** kell behelyettesíteni.\n\n| frekvencia | idő |\n|---|---|\n| Hz | s |\n| kHz | ms |\n| MHz | µs |\n\nA rajz 50 µs-os szakaszának vége tehát ebben a képletben $t=0{,}05$. Ellenőrzés: $20\\cdot0{,}05=1$, vagyis éppen egy moduláló periódus telik el."
    },
    {
     "id": "st",
@@ -1131,7 +1131,7 @@
       "msg": "Felcserélted: a **burkolóban** a moduláló (20 kHz) van, a vivő (100 kHz) szorozza a burkolót."
      }
     ],
-    "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[2+\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$, $t$ ms-ban."
+    "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[2+\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$, $t$ ms-ban.\n\nA koszinuszok argumentumába $2\\pi f$ kerül, így lesz a 20 kHz-ből $40\\pi$ és a 100 kHz-ből $200\\pi$. A vivőamplitúdóval beszorozva a zárójelet az állandó tag 2, a változó tag szorzója pedig $2\\cdot0{,}5=1$. A szögletes zárójelben tehát a burkoló áll, amely 1 és 3 V között mozog. A $t=0$ helyen a képlet 3 V-ot ad, ez a megadott csúcsérték."
    },
    {
     "id": "f_also",
@@ -1172,7 +1172,7 @@
       "msg": "Egyszer kell levonni $f_m$-et: $100-20$. (Kétszeres eltolás csak harmonikusnál lenne.)"
      }
     ],
-    "explain": "**Képlet:** $f_a=f_v-f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_a=80\\ \\mathrm{kHz}$\n\n| összetevő | frekvencia |\n|---|---|\n| alsó oldalsáv | $100-20=80\\ \\mathrm{kHz}$ |\n| vivő | $100\\ \\mathrm{kHz}$ |\n| felső oldalsáv | $100+20=120\\ \\mathrm{kHz}$ |"
+    "explain": "**Képlet:** $f_a=f_v-f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_a=80\\ \\mathrm{kHz}$\n\n| összetevő | frekvencia |\n|---|---|\n| alsó oldalsáv | $100-20=80\\ \\mathrm{kHz}$ |\n| vivő | $100\\ \\mathrm{kHz}$ |\n| felső oldalsáv | $100+20=120\\ \\mathrm{kHz}$ |\n\nA modulált jelben a moduláló és a vivő koszinuszának szorzata szerepel. Két koszinusz szorzata felbontható a különbségi és az összegfrekvenciájú koszinusz összegére, ebből lesz a két oldalsáv. Ezért a spektrumban nincs vonal 20 kHz-en, a moduláló jel saját frekvenciáján. A jel teljes sávszélessége $120-80=40\\ \\mathrm{kHz}$, ami a moduláló frekvencia kétszerese."
    },
    {
     "id": "a_oldal",
@@ -1205,7 +1205,7 @@
       "msg": "A 3 V-os csúcsból számoltál ($0{,}5\\cdot3/2$). Az oldalsáv a **vivőamplitúdóval** arányos: $mU_v/2$, $U_v=2\\ \\mathrm{V}$."
      }
     ],
-    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{m\\,U_v}{2}$\n\n**Behelyettesítés:** $m\\mapsto0{,}5$, $U_v\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=0{,}5\\ \\mathrm{V}$\n\nSpektrum: 80 kHz-en 0,5 V, 100 kHz-en 2 V, 120 kHz-en 0,5 V. Ellenőrzés: $0{,}5+2+0{,}5=3\\ \\mathrm{V}$, éppen a csúcsérték ($t=0$-ban mindhárom koszinusz 1)."
+    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{m\\,U_v}{2}$\n\n**Behelyettesítés:** $m\\mapsto0{,}5$, $U_v\\mapsto2\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=0{,}5\\ \\mathrm{V}$\n\nSpektrum: 80 kHz-en 0,5 V, 100 kHz-en 2 V, 120 kHz-en 0,5 V. Ellenőrzés: $0{,}5+2+0{,}5=3\\ \\mathrm{V}$, éppen a csúcsérték ($t=0$-ban mindhárom koszinusz 1).\n\nAz oldalsávok az $mU_v\\cos\\omega_mt\\cdot\\cos\\omega_vt$ szorzatból származnak. A $\\cos\\alpha\\cos\\beta=\\tfrac12\\big[\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)\\big]$ azonosság miatt az $mU_v=1\\ \\mathrm{V}$ két egyenlő részre oszlik, így mindkét oldalsáv 0,5 V-os. A 2-vel való osztást a leggyakoribb elfelejteni. Ilyenkor a vonalak összege 4 V lenne, és ez ellentmondana a 3 V-os csúcsértéknek."
    },
    {
     "id": "p_modszer",
@@ -1234,7 +1234,7 @@
       }
      ]
     },
-    "explain": "Különböző frekvenciájú szinuszok átlagban merőlegesek egymásra, ezért a teljesítményük összeadódik; mindegyiké $A^2/(2R)$."
+    "explain": "Egy $A$ amplitúdójú szinuszos összetevő átlagteljesítménye $A^2/(2R)$. A különböző frekvenciájú szinuszok egymásra merőlegesek, vagyis a szorzatuk hosszú időre vett átlaga nulla. Emiatt az összegük négyzetében a vegyes tagok kiesnek, és a teljesítményeket egyszerűen össze lehet adni.\n\nItt három vonal van: a vivő $U_v$ amplitúdóval, és két oldalsáv $mU_v/2$ amplitúdóval. Az amplitúdókat nem szabad összeadni a négyzetre emelés előtt, mert a három összetevő csak pillanatokra van egyszerre a csúcsán. A csúcsértékből számolt $\\hat s^2/2$ ugyanezért ad túl nagy értéket."
    },
    {
     "id": "p",
@@ -1282,7 +1282,7 @@
       "msg": "Csak egy oldalsávot vettél. Kettő van (80 és 120 kHz), mindkettő 0,125 W."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{U_v^2}{2R}+2\\cdot\\dfrac{A_\\mathrm{oldal}^2}{2R}$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $A_\\mathrm{oldal}\\mapsto0{,}5\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=2\\ \\mathrm{W}+0{,}25\\ \\mathrm{W}=2{,}25\\ \\mathrm{W}$\n\nA teljesítmény 2 W-ja a vivőé, csak 0,25 W (11 %) jut az információt hordozó oldalsávokra."
+    "explain": "**Képlet:** $P=\\dfrac{U_v^2}{2R}+2\\cdot\\dfrac{A_\\mathrm{oldal}^2}{2R}$\n\n**Behelyettesítés:** $U_v\\mapsto2\\ \\mathrm{V}$, $A_\\mathrm{oldal}\\mapsto0{,}5\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=2\\ \\mathrm{W}+0{,}25\\ \\mathrm{W}=2{,}25\\ \\mathrm{W}$\n\nA teljesítmény 2 W-ja a vivőé, csak 0,25 W (11 %) jut az információt hordozó oldalsávokra.\n\nA vivő teljesítménye $2^2/2=2\\ \\mathrm{W}$, egy oldalsávé $0{,}5^2/2=0{,}125\\ \\mathrm{W}$, és ebből kettő van. Ugyanezt adja a zárt képlet is: $P=\\tfrac{U_v^2}{2R}\\big(1+\\tfrac{m^2}{2}\\big)=2\\cdot1{,}125=2{,}25\\ \\mathrm{W}$. A csúcsértékből számolt $3^2/2=4{,}5\\ \\mathrm{W}$ pontosan a kétszerese volna, mert úgy vennénk, mintha a burkoló végig a maximumán állna."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| vivőamplitúdó | $U_v=3/1{,}5=2\\ \\mathrm{V}$ |\n| burkoló | 1 V … 3 V; 50 µs = 1 moduláló = 5 vivőperiódus |\n| időfüggvény | $s(t)=[2+\\cos(40\\pi t)]\\cos(200\\pi t)\\ \\mathrm{V}$, $t$ ms-ban |\n| spektrum | 80 kHz: 0,5 V; 100 kHz: 2 V; 120 kHz: 0,5 V |\n| átlagteljesítmény | $P=2+0{,}25=2{,}25\\ \\mathrm{W}$ (1 Ω) |\n\n**Csapdák:** a csúcsérték nem a vivő amplitúdója (osztani kell $1+m$-mel); az oldalsáv $mU_v/2$, nem $mU_v$; a teljesítmény mindhárom vonalé (2 W csak a vivő).",
@@ -1354,7 +1354,7 @@
       "msg": "Ez $m\\cdot6$. A csúcsérték $U_v(1+m)$, ezért $U_v=6/1{,}5$."
      }
     ],
-    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto6\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{6}{1{,}5}=4\\ \\mathrm{V}$\n\nA burkoló $U_v(1-m)=2\\ \\mathrm{V}$ és $U_v(1+m)=6\\ \\mathrm{V}$ között ingadozik."
+    "explain": "**Képlet:** $U_v=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto6\\ \\mathrm{V}$, $m\\mapsto0{,}5$\n\n**Számolva:** $U_v=\\dfrac{6}{1{,}5}=4\\ \\mathrm{V}$\n\nA burkoló $U_v(1-m)=2\\ \\mathrm{V}$ és $U_v(1+m)=6\\ \\mathrm{V}$ között ingadozik.\n\nA megadott 6 V a burkoló maximuma, vagyis $U_v(1+m)$, nem a vivő amplitúdója. Mivel $m=0{,}5$, a csúcs a vivőamplitúdó másfélszerese, ezért 1,5-del osztunk. Ellenőrzésképpen a burkoló két szélső értékének átlaga, $(2+6)/2=4\\ \\mathrm{V}$, valóban a vivőamplitúdó. Ha a 6 V-ot vennéd vivőamplitúdónak, a jel csúcsa 9 V lenne."
    },
    {
     "id": "periodusok",
@@ -1387,7 +1387,7 @@
       "msg": "Egy **moduláló** periódus van az 50 µs-ban; a vivőből ennél ötször több."
      }
     ],
-    "explain": "**Képlet:** $N=\\dfrac{T_m}{T_v}=\\dfrac{f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $N=5$. $T_v=10\\ \\mu\\mathrm{s}$, $T_m=50\\ \\mu\\mathrm{s}$: az 50 µs-os szakasz egy teljes burkolóperiódus öt vivőhullámmal."
+    "explain": "**Képlet:** $N=\\dfrac{T_m}{T_v}=\\dfrac{f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $N=5$. $T_v=10\\ \\mu\\mathrm{s}$, $T_m=50\\ \\mu\\mathrm{s}$: az 50 µs-os szakasz egy teljes burkolóperiódus öt vivőhullámmal.\n\nA két periódusidő aránya a frekvenciák fordított aránya, ezért elég a vivőfrekvenciát elosztani a moduláló frekvenciával. Az 5 egész szám, így az ábra szabályosan ismétlődik: minden burkolóperiódus ugyanúgy, csúccsal kezdődik. A léptékhelyes rajzon a vivő csúcsai 10 µs-onként követik egymást, és a burkolóhoz igazodva egyre kisebbek, majd ismét nagyobbak."
    },
    {
     "id": "s25",
@@ -1468,7 +1468,7 @@
       "msg": "Másodperc akkor kell, ha a frekvenciák Hz-ben vannak ($2\\pi\\cdot100\\cdot10^3t$). kHz-hez ms tartozik: $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=1$."
      }
     ],
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, így a koszinusz argumentuma mértékegység nélküli, ha $t$ ms-ban van."
+    "explain": "A koszinusz argumentuma csak mértékegység nélküli szám lehet. Mivel $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, a kHz-ben írt frekvenciák mellé az időt **ms-ban** kell beírni.\n\nHa másodpercet írnál be, az argumentum ezerszer kisebb lenne a helyesnél, és a képlet hibás jelalakot adna. Az ábra 50 µs-os szakasza tehát a képletben $t=0{,}05$-ig tart. Ha a frekvenciákat Hz-ben írnád be, akkor kellene az időt másodpercben megadni."
    },
    {
     "id": "st",
@@ -1515,7 +1515,7 @@
       "msg": "A modulációs tag $mU_v\\cos(\\ldots)=0{,}5\\cdot4\\cos(\\ldots)$, nem $0{,}5\\cos(\\ldots)$: $U_v$ az egész zárójelet szorozza."
      }
     ],
-    "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[4+2\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $s(t)=U_v\\big(1+m\\cos2\\pi f_m t\\big)\\cos2\\pi f_v t$\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $m\\mapsto0{,}5$, $f_m\\mapsto20\\ \\mathrm{kHz}$, $f_v\\mapsto100\\ \\mathrm{kHz}$\n\n**Számolva:** $s(t)=\\big[4+2\\cos(40\\pi t)\\big]\\cos(200\\pi t)\\ \\mathrm{V}$\n\nA zárójelben a burkoló áll. Az állandó tag maga a vivőamplitúdó, a változó tag szorzója $mU_v=0{,}5\\cdot4=2$. Az argumentumokban $2\\pi\\cdot20=40\\pi$ és $2\\pi\\cdot100=200\\pi$ szerepel, a $t$-t ezért ms-ban kell megadni. Gyors ellenőrzés $t=0$-ban: $(4+2)\\cdot1=6\\ \\mathrm{V}$, ami a megadott csúcsérték. A 2-es szorzó helyett sokan 0,5-öt írnak, pedig a zárójelet be kell szorozni a vivőamplitúdóval."
    },
    {
     "id": "f_felso",
@@ -1555,7 +1555,7 @@
       "msg": "Egyszer kell hozzáadni $f_m$-et: $100+20$."
      }
     ],
-    "explain": "**Képlet:** $f_f=f_v+f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_f=120\\ \\mathrm{kHz}$\n\nAz alsó oldalsáv $f_v-f_m=80\\ \\mathrm{kHz}$-en van, így a három vonal 80, 100 és 120 kHz."
+    "explain": "**Képlet:** $f_f=f_v+f_m$\n\n**Behelyettesítés:** $f_v\\mapsto100\\ \\mathrm{kHz}$, $f_m\\mapsto20\\ \\mathrm{kHz}$\n\n**Számolva:** $f_f=120\\ \\mathrm{kHz}$\n\nAz alsó oldalsáv $f_v-f_m=80\\ \\mathrm{kHz}$-en van, így a három vonal 80, 100 és 120 kHz.\n\nAz amplitúdómoduláció szorzás, és két koszinusz szorzata egy összeg- és egy különbségi frekvenciájú koszinuszra bontható. Az összegfrekvencia adja a felső oldalsávot. A két oldalsáv szimmetrikusan, a vivőtől 20 kHz-re helyezkedik el. A jel átviteléhez ezért 40 kHz széles sáv kell, kétszer akkora, mint a moduláló jel frekvenciája."
    },
    {
     "id": "a_oldal",
@@ -1596,7 +1596,7 @@
       "msg": "Ez a vivő (100 kHz) amplitúdója. A 120 kHz-es vonal oldalsáv: $mU_v/2$."
      }
     ],
-    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{m\\,U_v}{2}$\n\n**Behelyettesítés:** $m\\mapsto0{,}5$, $U_v\\mapsto4\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=1\\ \\mathrm{V}$\n\n| összetevő | frekvencia | amplitúdó |\n|---|---|---|\n| alsó oldalsáv | 80 kHz | 1 V |\n| vivő | 100 kHz | 4 V |\n| felső oldalsáv | 120 kHz | 1 V |\n\nEllenőrzés: $1+4+1=6\\ \\mathrm{V}$, a csúcsérték."
+    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{m\\,U_v}{2}$\n\n**Behelyettesítés:** $m\\mapsto0{,}5$, $U_v\\mapsto4\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=1\\ \\mathrm{V}$\n\n| összetevő | frekvencia | amplitúdó |\n|---|---|---|\n| alsó oldalsáv | 80 kHz | 1 V |\n| vivő | 100 kHz | 4 V |\n| felső oldalsáv | 120 kHz | 1 V |\n\nEllenőrzés: $1+4+1=6\\ \\mathrm{V}$, a csúcsérték.\n\nA burkoló változó részének amplitúdója $mU_v=2\\ \\mathrm{V}$, és ez a szorzat felbontásakor egyenlően oszlik meg a két oldalsáv között. Mindkettőre 1 V jut, a felsőre és az alsóra ugyanannyi. Egy oldalsáv amplitúdója 100 %-os modulációnál is legfeljebb a vivőamplitúdó fele lehet, így az 1 V a 4 V-os vivő mellett reális érték."
    },
    {
     "id": "p",
@@ -1645,7 +1645,7 @@
       "msg": "Csak egy oldalsávot vettél; kettő van (80 és 120 kHz), mindkettő 0,5 W."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{U_v^2}{2R}+2\\cdot\\dfrac{A_\\mathrm{oldal}^2}{2R}$\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $A_\\mathrm{oldal}\\mapsto1\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=8\\ \\mathrm{W}+1\\ \\mathrm{W}=9\\ \\mathrm{W}$\n\nA vivőre 8 W, a két oldalsávra együtt csak 1 W jut."
+    "explain": "**Képlet:** $P=\\dfrac{U_v^2}{2R}+2\\cdot\\dfrac{A_\\mathrm{oldal}^2}{2R}$\n\n**Behelyettesítés:** $U_v\\mapsto4\\ \\mathrm{V}$, $A_\\mathrm{oldal}\\mapsto1\\ \\mathrm{V}$, $R\\mapsto1\\ \\mathrm{\\Omega}$\n\n**Számolva:** $P=8\\ \\mathrm{W}+1\\ \\mathrm{W}=9\\ \\mathrm{W}$\n\nA vivőre 8 W, a két oldalsávra együtt csak 1 W jut.\n\nA három összetevő frekvenciája különböző, ezért a teljesítményeiket kell összeadni. A vivőé $4^2/2=8\\ \\mathrm{W}$, egy oldalsávé $1^2/2=0{,}5\\ \\mathrm{W}$. A teljes teljesítménynek így csak kb. 11 %-a hordoz információt, a többit a vivő viszi el. Ez az AM-DSB nagy hátránya, cserébe a vevőben elég egy egyszerű burkolódetektor."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| vivőamplitúdó | $U_v=6/1{,}5=4\\ \\mathrm{V}$ |\n| burkoló | 2 V … 6 V; 50 µs = 1 moduláló = 5 vivőperiódus; $s(25\\ \\mu\\mathrm{s})=-2\\ \\mathrm{V}$ |\n| időfüggvény | $s(t)=[4+2\\cos(40\\pi t)]\\cos(200\\pi t)\\ \\mathrm{V}$, $t$ ms-ban |\n| spektrum | 80 kHz: 1 V; 100 kHz: 4 V; 120 kHz: 1 V |\n| átlagteljesítmény | $P=8+1=9\\ \\mathrm{W}$ (1 Ω) |\n\n**Fő csapda:** a 8 W csak a vivőé (2 pont a 3-ból). A teljesítmény mindhárom vonalé; és a 6 V a csúcs, nem $U_v$.",
@@ -1705,7 +1705,7 @@
       }
      ]
     },
-    "explain": "Felső keverésnél $f_\\mathrm{LO}-f_\\mathrm{be}=f_\\mathrm{KF}$, vagyis $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$. A keverő különbségi terméke így pontosan a KF-re esik."
+    "explain": "A keverő a bemenő jel és a helyi oszcillátor frekvenciájának különbségét állítja elő, és ennek kell a középfrekvenciára esnie. Ezt két oszcillátorfrekvenciával is el lehet érni:\n\n- felső keverésnél az LO az adó fölött van: $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$,\n- alsó keverésnél az LO az adó alatt van: $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$.\n\nA „felső” és az „alsó” szó tehát mindig az LO helyzetére utal a vett adóhoz képest. Az eltérés mindkét esetben pontosan egy középfrekvencia. A $2f_\\mathrm{KF}$ a tükörfrekvencia képletében szerepel, azzal könnyű összekeverni."
    },
    {
     "id": "lo",
@@ -1738,7 +1738,7 @@
       "msg": "Ez a **tükörfrekvencia** (két KF-nyi lépés). Az LO-ig csak egy KF-et kell lépni."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=97{,}6+10{,}7=108{,}3\\ \\mathrm{MHz}$\n\nAz LO 108,3 MHz-en van, éppen a CCIR FM-sáv (87,5…108 MHz) teteje fölött."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=97{,}6+10{,}7=108{,}3\\ \\mathrm{MHz}$\n\nAz LO 108,3 MHz-en van, éppen a CCIR FM-sáv (87,5…108 MHz) teteje fölött.\n\nFelső keverésnél az oszcillátor az adó fölött jár, ezért a középfrekvenciát hozzáadjuk a vett frekvenciához. Ellenőrzésképpen vedd a különbséget: $108{,}3-97{,}6=10{,}7\\ \\mathrm{MHz}$, tehát a kívánt műsor valóban a középfrekvenciára kerül. Ha másik adót hallgatnál, csak az LO-t kellene áthangolni, a középfrekvenciás szűrő és erősítő változatlan maradna. Ez a szuperheterodin vevő legfőbb előnye."
    },
    {
     "id": "tukor_mi",
@@ -1767,7 +1767,7 @@
       }
      ]
     },
-    "explain": "Ez a **tükörfrekvencia** ($f_t$). Az LO-ra „tükrözve” a hasznos adó másik oldalán van, ugyanakkora (KF-nyi) távolságra."
+    "explain": "A keverő csak azt „látja”, mekkora a különbség a bemenő jel és az LO között, azt nem, hogy a bemenő jel az LO alatt vagy fölött van. Ezért két bemenő frekvencia is ugyanarra a középfrekvenciára kerül: a hasznos adóé és egy másiké, amely az LO túloldalán, ugyanakkora távolságra van. Ez utóbbi a **tükörfrekvencia** ($f_t$).\n\nA keverés után a kettőt már nem lehet szétválasztani, mert ugyanazon a frekvencián vannak. A tükörfrekvenciát ezért még a keverő előtt, a bemeneti szűrővel kell elnyomni. Az összegfrekvencia más jelenség, az a keverő kimenetén keletkezik, és a középfrekvenciás szűrő kiszűri."
    },
    {
     "id": "tukor_kepl",
@@ -1808,7 +1808,7 @@
       "msg": "Ez az alsó keverésé. Felső keverésnél az LO és a tükör is a vett adó fölött van."
      }
     ],
-    "explain": "$f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$. Alsó keverésnél: $f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$."
+    "explain": "Felső keverésnél az LO egy középfrekvenciányival van a hasznos adó fölött. A tükör az LO túloldalán van, onnan még egy középfrekvenciányira:\n\n$$f_t=f_\\mathrm{LO}+f_\\mathrm{KF}=(f_\\mathrm{be}+f_\\mathrm{KF})+f_\\mathrm{KF}=f_\\mathrm{be}+2f_\\mathrm{KF}$$\n\nAlsó keverésnél a másik irányba kell lépni, ott $f_t=|f_\\mathrm{be}-2f_\\mathrm{KF}|$. A tükör tehát mindig két középfrekvenciányira van a hasznos adótól, és az LO pontosan középen áll közöttük. Az $f_\\mathrm{be}+f_\\mathrm{KF}$ még csak az oszcillátor frekvenciája."
    },
    {
     "id": "tukor",
@@ -1849,7 +1849,7 @@
       "msg": "Ez a középfrekvencia, nem a tükör."
      }
     ],
-    "explain": "**Képlet:** $f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$ (felső keverésnél)\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=97{,}6+2\\cdot10{,}7=119{,}0\\ \\mathrm{MHz}$\n\nEllenőrzés: $f_t-f_\\mathrm{LO}=119{,}0-108{,}3=10{,}7\\ \\mathrm{MHz}$ ✓. A tükör kívül esik az FM-sávon, ezért a bemeneti szűrő elnyomhatja."
+    "explain": "**Képlet:** $f_t=f_\\mathrm{be}+2f_\\mathrm{KF}$ (felső keverésnél)\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto97{,}6\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto10{,}7\\ \\mathrm{MHz}$\n\n**Számolva:** $f_t=97{,}6+2\\cdot10{,}7=119{,}0\\ \\mathrm{MHz}$\n\nEllenőrzés: $f_t-f_\\mathrm{LO}=119{,}0-108{,}3=10{,}7\\ \\mathrm{MHz}$ ✓. A tükör kívül esik az FM-sávon, ezért a bemeneti szűrő elnyomhatja.\n\nA hasznos adótól kétszer 10,7 MHz-et, vagyis 21,4 MHz-et lépünk fölfelé. Az LO a 97,6 és a 119,0 MHz között éppen félúton van, ezért ad mindkettő 10,7 MHz-es különbséget. A CCIR FM-sáv csak 20,5 MHz széles, a tükör pedig 21,4 MHz-re esik, így egyetlen FM-adó tükörfrekvenciája sem kerülhet a sávon belülre. Ez a magyarázata a viszonylag nagy középfrekvenciának."
    }
   ],
   "summary": "| | képlet | érték |\n|---|---|---|\n| LO (felső keverés) | $f_\\mathrm{be}+f_\\mathrm{KF}$ | 108,3 MHz |\n| tükör | $f_\\mathrm{be}+2f_\\mathrm{KF}$ | 119,0 MHz |\n\n**Csapda:** a tükör nem az LO, és nem a KF. Rajzold fel a tengelyt: adó → (+KF) → LO → (+KF) → tükör.",
@@ -1895,7 +1895,7 @@
       "msg": "Ez az alsó keverésé (4 − 3,5). Felső keverésnél hozzáadjuk a KF-et."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,min}=4+3{,}5=7{,}5\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,min}=4+3{,}5=7{,}5\\ \\mathrm{MHz}$.\n\nFelső keverésnél az oszcillátornak mindig 3,5 MHz-cel a vett adó fölött kell járnia. A sáv legalsó adója 4 MHz-es, ehhez tartozik a legkisebb oszcillátorfrekvencia. Ellenőrzés: $7{,}5-4=3{,}5\\ \\mathrm{MHz}$, tehát a különbség valóban a középfrekvencia. A tartomány másik végét ugyanígy, a sáv tetejéből kapod meg."
    },
    {
     "id": "felso_max",
@@ -1908,7 +1908,7 @@
      "value": 35.5,
      "unit": "MHz"
     },
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto32\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,max}=32+3{,}5=35{,}5\\ \\mathrm{MHz}$. A felső keverés LO-tartománya tehát $7{,}5\\ldots35{,}5\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}+f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto32\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,max}=32+3{,}5=35{,}5\\ \\mathrm{MHz}$. A felső keverés LO-tartománya tehát $7{,}5\\ldots35{,}5\\ \\mathrm{MHz}$.\n\nAz eltolás a sáv tetején is ugyanaz a 3,5 MHz, mert a középfrekvencia rögzített. Emiatt az oszcillátornak ugyanakkora, 28 MHz széles tartományt kell átfognia, mint a vételi sáv, csak az egész 3,5 MHz-cel feljebb tolódik. A 28 MHz-es szélesség alsó keverésnél sem változik, ezért a két megoldást nem a tartomány szélessége, hanem a határok aránya alapján érdemes összehasonlítani."
    },
    {
     "id": "felso_r",
@@ -1922,7 +1922,7 @@
      "unit": "",
      "tol": 0.01
     },
-    "explain": "**Képlet:** $r=\\dfrac{f_\\mathrm{LO,max}}{f_\\mathrm{LO,min}}$\n\n**Behelyettesítés:** $f_\\mathrm{LO,max}\\mapsto35{,}5\\ \\mathrm{MHz}$, $f_\\mathrm{LO,min}\\mapsto7{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $r=35{,}5/7{,}5\\approx4{,}73$. Ez kisebb a vételi sáv 8-szoros arányánál (32/4)."
+    "explain": "**Képlet:** $r=\\dfrac{f_\\mathrm{LO,max}}{f_\\mathrm{LO,min}}$\n\n**Behelyettesítés:** $f_\\mathrm{LO,max}\\mapsto35{,}5\\ \\mathrm{MHz}$, $f_\\mathrm{LO,min}\\mapsto7{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $r=35{,}5/7{,}5\\approx4{,}73$. Ez kisebb a vételi sáv 8-szoros arányánál (32/4).\n\nA hangolási arány azért fontos, mert az LC-oszcillátor frekvenciája $1/\\sqrt{C}$-vel arányos. A 4,73-szoros frekvenciaarányhoz a kapacitást $4{,}73^2\\approx22$-szeresére kell tudni változtatni, ez forgókondenzátorral megoldható. Az arány azért lett kisebb 8-nál, mert a határokhoz hozzáadott 3,5 MHz a kis alsó határt arányaiban jóval jobban növeli, mint a nagy felsőt."
    },
    {
     "id": "also",
@@ -1935,7 +1935,7 @@
      "value": 0.5,
      "unit": "MHz"
     },
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,min}=4-3{,}5=0{,}5\\ \\mathrm{MHz}$, így a tartomány $0{,}5\\ldots28{,}5\\ \\mathrm{MHz}$, az arány $r=28{,}5/0{,}5=57$."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto4\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO,min}=4-3{,}5=0{,}5\\ \\mathrm{MHz}$, így a tartomány $0{,}5\\ldots28{,}5\\ \\mathrm{MHz}$, az arány $r=28{,}5/0{,}5=57$.\n\nAlsó keverésnél az oszcillátor az adó alatt jár, ezért a középfrekvenciát kivonjuk. Mivel a 4 MHz alig nagyobb a 3,5 MHz-nél, a különbség nagyon kicsi lesz, és ez rontja el a hangolási arányt. A tartomány szélessége itt is 28 MHz, de az 57-szeres frekvenciaarányhoz a kapacitást több mint háromezerszeresére kellene változtatni, ami egyetlen rezgőkörrel nem valósítható meg."
    },
    {
     "id": "jobb",
@@ -1987,7 +1987,7 @@
       "msg": "Ez felső keveréssel lenne (5,5 + 3,5). A b) rész alsó keverést kér."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5{,}5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=2\\ \\mathrm{MHz}$. Az LO most a KF **alatt** van ($2<3{,}5$), ennek a c)-ben lesz jelentősége."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=f_\\mathrm{be}-f_\\mathrm{KF}$\n\n**Behelyettesítés:** $f_\\mathrm{be}\\mapsto5{,}5\\ \\mathrm{MHz}$, $f_\\mathrm{KF}\\mapsto3{,}5\\ \\mathrm{MHz}$\n\n**Számolva:** $f_\\mathrm{LO}=2\\ \\mathrm{MHz}$. Az LO most a KF **alatt** van ($2<3{,}5$), ennek a c)-ben lesz jelentősége.\n\nAz oszcillátort egy középfrekvenciányival az adó alá hangoljuk. Ellenőrzés: $5{,}5-2=3{,}5\\ \\mathrm{MHz}$, tehát a vett jel a középfrekvenciára kerül. Azért lényeges, hogy az LO kisebb a középfrekvenciánál, mert így egy 2 MHz alatti bemenő jel különbségi terméke soha nem érheti el a 3,5 MHz-et. A tüköradót ezért majd az összegtermékből kell megkeresni."
    },
    {
     "id": "c_van",
@@ -2106,7 +2106,7 @@
       "msg": "Ennyi moduláló periódus látszik a 10 osztásos képernyőn. Egy periódus hossza osztásban: $400/100$."
      }
     ],
-    "explain": "**Képlet:** $n=\\dfrac{T_m}{T_\\mathrm{div}}=\\dfrac{1}{f_m\\,T_\\mathrm{div}}$\n\n**Behelyettesítés:** $f_m\\mapsto2{,}5\\cdot10^3\\ \\mathrm{Hz}$, $T_\\mathrm{div}\\mapsto100\\ \\mathrm{\\mu s}$\n\n**Számolva:** $T_m=1/f_m=400\\ \\mathrm{\\mu s}$, ez $n=4$ osztás.\n\nA képen is: a moduláló jel maximumai kb. 4 osztásnyira vannak, és egy moduláló periódusra $50/2{,}5=20$ vivőperiódus jut."
+    "explain": "**Képlet:** $n=\\dfrac{T_m}{T_\\mathrm{div}}=\\dfrac{1}{f_m\\,T_\\mathrm{div}}$\n\n**Behelyettesítés:** $f_m\\mapsto2{,}5\\cdot10^3\\ \\mathrm{Hz}$, $T_\\mathrm{div}\\mapsto100\\ \\mathrm{\\mu s}$\n\n**Számolva:** $T_m=1/f_m=400\\ \\mathrm{\\mu s}$, ez $n=4$ osztás.\n\nA képen is: a moduláló jel maximumai kb. 4 osztásnyira vannak, és egy moduláló periódusra $50/2{,}5=20$ vivőperiódus jut.\n\nA periódusidő a frekvencia reciproka, a képernyőn pedig minden osztás 100 µs-ot jelent, ezért a kettő hányadosa adja az osztások számát. A teljes, 10 osztásos képernyőn így két és fél moduláló periódus látszik. Ez a lépés a későbbi leolvasáshoz kell: ha tudod, hogy a maximum és az emelkedő nullátmenet távolsága egy negyed periódus, vagyis 1 osztás, akkor meg tudod különböztetni az FM-et a PM-től."
    },
    {
     "id": "fm_pm",
@@ -2169,7 +2169,7 @@
       "msg": "Ez az átlagos (vivő)frekvencia, a műszer Freq(1) értéke. A legsűrűbb helyen ennél nagyobb."
      }
     ],
-    "explain": "**Képlet:** $f_{\\max}=\\dfrac{1}{T_{\\min}}$\n\n**Behelyettesítés:** $T_{\\min}\\mapsto\\tfrac17\\cdot100\\ \\mathrm{\\mu s}=14{,}3\\cdot10^{-6}\\ \\mathrm{s}$\n\n**Számolva:** $f_{\\max}\\approx70\\ \\mathrm{kHz}$"
+    "explain": "**Képlet:** $f_{\\max}=\\dfrac{1}{T_{\\min}}$\n\n**Behelyettesítés:** $T_{\\min}\\mapsto\\tfrac17\\cdot100\\ \\mathrm{\\mu s}=14{,}3\\cdot10^{-6}\\ \\mathrm{s}$\n\n**Számolva:** $f_{\\max}\\approx70\\ \\mathrm{kHz}$\n\nA pillanatnyi frekvenciát egy rövid szakaszon úgy becsüljük, hogy megszámoljuk a periódusokat, és elosztjuk az eltelt idővel. Ez itt 7 periódus 100 µs alatt, vagyis $7/(100\\ \\mu\\mathrm{s})=70\\ \\mathrm{kHz}$. Azért kell egy rövid, a moduláló jel maximuma alatti szakaszt választani, mert ott a frekvencia alig változik. Hosszabb szakaszon átlagolnál, és a valódi csúcsnál kisebb értéket kapnál."
    },
    {
     "id": "fmin",
@@ -2194,7 +2194,7 @@
       "msg": "Egy osztás 100 µs: 3 periódus 100 µs alatt 30 kHz."
      }
     ],
-    "explain": "**Képlet:** $f_{\\min}=\\dfrac{1}{T_{\\max}}$\n\n**Behelyettesítés:** $T_{\\max}\\mapsto\\tfrac13\\cdot100\\ \\mathrm{\\mu s}=33{,}3\\cdot10^{-6}\\ \\mathrm{s}$\n\n**Számolva:** $f_{\\min}\\approx30\\ \\mathrm{kHz}$\n\nEllenőrzés: $(70+30)/2=50\\ \\mathrm{kHz}$, éppen a műszer Freq(1) értéke."
+    "explain": "**Képlet:** $f_{\\min}=\\dfrac{1}{T_{\\max}}$\n\n**Behelyettesítés:** $T_{\\max}\\mapsto\\tfrac13\\cdot100\\ \\mathrm{\\mu s}=33{,}3\\cdot10^{-6}\\ \\mathrm{s}$\n\n**Számolva:** $f_{\\min}\\approx30\\ \\mathrm{kHz}$\n\nEllenőrzés: $(70+30)/2=50\\ \\mathrm{kHz}$, éppen a műszer Freq(1) értéke.\n\nA módszer ugyanaz, mint a legnagyobb frekvenciánál, csak most a moduláló jel minimuma alatti, legritkább szakaszt nézzük. Itt 3 periódus fér 100 µs-ba. A legnagyobb és a legkisebb frekvencia átlaga azért adja vissza a vivőfrekvenciát, mert a szinuszos moduláló jel fölfelé és lefelé ugyanannyira téríti ki a frekvenciát. Ha az átlag nem 50 kHz körül lenne, az leolvasási hibára utalna."
    },
    {
     "id": "fd",
@@ -2276,7 +2276,7 @@
       "msg": "A $2\\pi$ fölösleges: $\\Phi_D=f_D/f_m$ (a $2\\pi$ az integrálásnál kiesik)."
      }
     ],
-    "explain": "**Képlet:** $\\Phi_D=\\dfrac{f_D}{f_m}$\n\n**Behelyettesítés:** $f_D\\mapsto20\\cdot10^3\\ \\mathrm{Hz}$, $f_m\\mapsto2{,}5\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Phi_D=8\\ \\mathrm{rad}$\n\nA fázis tehát kb. $\\pm1{,}3$ periódussal tér el a modulálatlan vivőétől."
+    "explain": "**Képlet:** $\\Phi_D=\\dfrac{f_D}{f_m}$\n\n**Behelyettesítés:** $f_D\\mapsto20\\cdot10^3\\ \\mathrm{Hz}$, $f_m\\mapsto2{,}5\\cdot10^3\\ \\mathrm{Hz}$\n\n**Számolva:** $\\Phi_D=8\\ \\mathrm{rad}$\n\nA fázis tehát kb. $\\pm1{,}3$ periódussal tér el a modulálatlan vivőétől.\n\nAz a) részben eldöntöttük, hogy a jel frekvenciamodulált, a szinuszos moduláló jelre pedig ilyenkor a löket és a moduláló frekvencia hányadosa adja a fázislöketet. A nevezőbe a 2,5 kHz-es moduláló frekvencia kerül, nem az 50 kHz-es vivő. A 8 rad jóval nagyobb 1-nél, tehát ez szélessávú FM. A Carson-szabállyal a sávszélessége $2\\cdot(20+2{,}5)=45\\ \\mathrm{kHz}$."
    },
    {
     "id": "demod",
@@ -2374,7 +2374,7 @@
       "msg": "Ez $16/(1-0{,}6)$: a burkoló minimumával számoltál. A 16 V a maximum: $U(1+m)$."
      }
     ],
-    "explain": "**Képlet:** $U=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto16\\ \\mathrm{V}$, $m\\mapsto0{,}6$\n\n**Számolva:** $U=16/1{,}6=10\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $U=\\dfrac{\\hat s}{1+m}$\n\n**Behelyettesítés:** $\\hat s\\mapsto16\\ \\mathrm{V}$, $m\\mapsto0{,}6$\n\n**Számolva:** $U=16/1{,}6=10\\ \\mathrm{V}$\n\nA 16 V a burkoló legnagyobb értéke, vagyis a vivőamplitúdó $(1+m)$-szerese. A modulációs mélységet tizedestörtként, 0,6-ként kell beírni, ezért 1,6-del osztunk. Visszaellenőrizve $10\\cdot1{,}6=16\\ \\mathrm{V}$. A vivő amplitúdója tehát nem a csúcsérték, hanem az az érték, amely körül a burkoló szimmetrikusan ingadozik."
    },
    {
     "id": "um",
@@ -2398,7 +2398,7 @@
       "msg": "A modulációs mélységet a **vivő** amplitúdójára kell vetíteni, nem a csúcsra: $U_m=0{,}6\\cdot10$."
      }
     ],
-    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}6$, $U\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $U_m=6\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $U_m=m\\,U$\n\n**Behelyettesítés:** $m\\mapsto0{,}6$, $U\\mapsto10\\ \\mathrm{V}$\n\n**Számolva:** $U_m=6\\ \\mathrm{V}$\n\nA modulációs mélység éppen azt adja meg, hogy a burkoló a vivőamplitúdó hányad részével tér ki. A 10 V-os vivőnek a 60 %-a 6 V. Ezt a kitérést fölfelé és lefelé is hozzá kell képzelni a 10 V-os középértékhez, ezért a burkoló 4 és 16 V között mozog. A felső határ megegyezik a megadott csúcsértékkel, tehát a számítás helyes."
    },
    {
     "id": "idoegyseg",
@@ -2427,7 +2427,7 @@
       }
      ]
     },
-    "explain": "$1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, ezért a kHz-ben írt frekvenciák mellett $t$ ms-ban értendő."
+    "explain": "A koszinusz argumentumának mértékegység nélkülinek kell lennie, ezért a frekvencia és az idő szorzatából a mértékegységeknek ki kell esniük. Mivel $1\\ \\mathrm{kHz}\\cdot1\\ \\mathrm{ms}=10^3\\cdot10^{-3}=1$, a kHz-ben írt frekvenciák mellett $t$ **ms-ban** értendő.\n\nA másodperc a Hz párja, a mikroszekundum pedig a MHz párja. Ha kHz mellé másodpercet írnál, az argumentum ezerszer kisebb lenne a helyesnél. Próbaként nézd meg egy moduláló periódus végét: $t=33{,}3\\ \\mu\\mathrm{s}=0{,}0333\\ \\mathrm{ms}$, és $30\\cdot0{,}0333\\approx1$, tehát valóban egy teljes periódus telt el."
    },
    {
     "id": "st",
@@ -2474,7 +2474,7 @@
       "msg": "Felcserélted: a burkolóban a moduláló (30 kHz), a vivőben a 240 kHz áll."
      }
     ],
-    "explain": "**Képlet:** $s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m\\mapsto6\\ \\mathrm{V}$, $f_m\\mapsto30$, $f_v\\mapsto240$ (kHz)\n\n**Számolva:** $s(t)=[10+6\\cos(60\\pi t)]\\cos(480\\pi t)\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $s(t)=[U+U_m\\cos(2\\pi f_mt)]\\cos(2\\pi f_vt)$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m\\mapsto6\\ \\mathrm{V}$, $f_m\\mapsto30$, $f_v\\mapsto240$ (kHz)\n\n**Számolva:** $s(t)=[10+6\\cos(60\\pi t)]\\cos(480\\pi t)\\ \\mathrm{V}$\n\nA zárójelben a burkoló áll, amely a 10 V-os vivőamplitúdó körül 6 V-tal ingadozik. A frekvenciákat $2\\pi$-vel szorozzuk, így lesz a 30-ból $60\\pi$ és a 240-ből $480\\pi$. Az időt ezért ms-ban kell megadni. A $t=0$ helyen mindkét koszinusz 1, a jel értéke $10+6=16\\ \\mathrm{V}$, vagyis a megadott csúcsérték. A $2\\pi$ szorzó kettesét könnyű kihagyni, ezért arra külön figyelj."
    },
    {
     "id": "oldal_a",
@@ -2507,7 +2507,7 @@
       "msg": "Kétszer feleztél. $U_m=6\\ \\mathrm{V}$, az oldalsáv ennek a fele."
      }
     ],
-    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{U_m}{2}$\n\n**Behelyettesítés:** $U_m\\mapsto6\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=3\\ \\mathrm{V}$"
+    "explain": "**Képlet:** $A_\\mathrm{oldal}=\\dfrac{U_m}{2}$\n\n**Behelyettesítés:** $U_m\\mapsto6\\ \\mathrm{V}$\n\n**Számolva:** $A_\\mathrm{oldal}=3\\ \\mathrm{V}$\n\nA $6\\cos(60\\pi t)\\cos(480\\pi t)$ szorzat két koszinusz összegére bontható, és mindkettő a 6 V felét kapja:\n\n$$6\\cos\\alpha\\cos\\beta=3\\cos(\\beta-\\alpha)+3\\cos(\\beta+\\alpha)$$\n\nA két tag az alsó és a felső oldalsáv. Ellenőrzésképpen add össze a három vonal amplitúdóját: $3+10+3=16\\ \\mathrm{V}$, ami a csúcsérték. Ha a felezést elhagynád, 22 V jönne ki."
    },
    {
     "id": "f_also",
@@ -2540,7 +2540,7 @@
       "msg": "Ez a **felső** oldalsáv ($f_v+f_m$). Az alsó $f_v-f_m$."
      }
     ],
-    "explain": "**Képlet:** $f_a=f_v-f_m$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$\n\n**Számolva:** alsó $240-30=210\\ \\mathrm{kHz}$, felső $f_v+f_m=270\\ \\mathrm{kHz}$.\n\n| frekvencia | amplitúdó |\n|---|---|\n| 210 kHz | 3 V |\n| 240 kHz | 10 V |\n| 270 kHz | 3 V |"
+    "explain": "**Képlet:** $f_a=f_v-f_m$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$\n\n**Számolva:** alsó $240-30=210\\ \\mathrm{kHz}$, felső $f_v+f_m=270\\ \\mathrm{kHz}$.\n\n| frekvencia | amplitúdó |\n|---|---|\n| 210 kHz | 3 V |\n| 240 kHz | 10 V |\n| 270 kHz | 3 V |\n\nA moduláció a moduláló jel és a vivő szorzata, ebből egy különbségi és egy összegfrekvenciájú összetevő keletkezik. Az alsó oldalsáv a különbségi. A két oldalsáv a vivőtől egyforma, 30 kHz távolságra van. A spektrumban nincs vonal magán a 30 kHz-en, mert a moduláló jel csak a szorzaton keresztül jelenik meg. A jel $270-210=60\\ \\mathrm{kHz}$ sávszélességet foglal el."
    },
    {
     "id": "periodusok",
@@ -2573,7 +2573,7 @@
       "msg": "Fordítva osztottál: $T_m/T_v=f_v/f_m=240/30$."
      }
     ],
-    "explain": "**Képlet:** $N=\\dfrac{2T_m}{T_v}=\\dfrac{2f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$ ($T_v=4{,}17\\ \\mathrm{\\mu s}$, $T_m=33{,}3\\ \\mathrm{\\mu s}$)\n\n**Számolva:** $2\\cdot8=16$ vivőhullám 66,7 µs alatt. Rajz: szaggatott burkoló $\\pm[10+6\\cos(2\\pi f_mt)]$. $t=0$-ban a csúcs 16 V, a legkisebb csúcs $t=16{,}7\\ \\mathrm{\\mu s}$-nál van."
+    "explain": "**Képlet:** $N=\\dfrac{2T_m}{T_v}=\\dfrac{2f_v}{f_m}$\n\n**Behelyettesítés:** $f_v\\mapsto240\\ \\mathrm{kHz}$, $f_m\\mapsto30\\ \\mathrm{kHz}$ ($T_v=4{,}17\\ \\mathrm{\\mu s}$, $T_m=33{,}3\\ \\mathrm{\\mu s}$)\n\n**Számolva:** $2\\cdot8=16$ vivőhullám 66,7 µs alatt. Rajz: szaggatott burkoló $\\pm[10+6\\cos(2\\pi f_mt)]$. $t=0$-ban a csúcs 16 V, a legkisebb csúcs $t=16{,}7\\ \\mathrm{\\mu s}$-nál van.\n\nEgy moduláló periódusra annyi vivőperiódus jut, ahányszor nagyobb a vivő frekvenciája a moduláló jelénél, ez itt $240/30=8$. A kért szakasz két moduláló periódus, ezért kell a 2-es szorzó. Mivel az arány egész szám, a második burkolóperiódus rajza pontosan megismétli az elsőt. A léptékhelyes ábrán így elég az első 8 hullámot gondosan megszerkeszteni."
    },
    {
     "id": "burkolo_min",
@@ -2605,7 +2605,7 @@
       "msg": "Ez $16\\cdot(1-0{,}6)$. A burkoló minimuma $U(1-m)=10\\cdot0{,}4$."
      }
     ],
-    "explain": "**Képlet:** $U_{\\min}=U-U_m$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m\\mapsto6\\ \\mathrm{V}$\n\n**Számolva:** $U_{\\min}=4\\ \\mathrm{V}$: a jel sosem megy nullára (nincs túlmoduláció)."
+    "explain": "**Képlet:** $U_{\\min}=U-U_m$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m\\mapsto6\\ \\mathrm{V}$\n\n**Számolva:** $U_{\\min}=4\\ \\mathrm{V}$: a jel sosem megy nullára (nincs túlmoduláció).\n\nA burkoló akkor a legkisebb, amikor a moduláló koszinusz $-1$. Ekkor a 10 V-os középértékből levonjuk a teljes, 6 V-os kitérést. Ugyanezt adja az $U(1-m)=10\\cdot0{,}4$ képlet is. Mivel az eredmény pozitív, a jel burkolódetektorral torzítás nélkül demodulálható. A burkoló csak 100 %-os modulációs mélységnél érné el a nullát."
    },
    {
     "id": "p",
@@ -2646,7 +2646,7 @@
       "msg": "Az oldalsávokat $U_m=6\\ \\mathrm{V}$-tal számoltad. Egy oldalsáv amplitúdója $U_m/2=3\\ \\mathrm{V}$."
      }
     ],
-    "explain": "**Képlet:** $P=\\dfrac{U^2}{2}+2\\cdot\\dfrac{(U_m/2)^2}{2}$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m/2\\mapsto3\\ \\mathrm{V}$\n\n**Számolva:** $P=50+9=59\\ \\mathrm{W}$\n\nA teljesítmény kb. 85 %-a a vivőben van, az oldalsávokban csak kb. 15 %."
+    "explain": "**Képlet:** $P=\\dfrac{U^2}{2}+2\\cdot\\dfrac{(U_m/2)^2}{2}$\n\n**Behelyettesítés:** $U\\mapsto10\\ \\mathrm{V}$, $U_m/2\\mapsto3\\ \\mathrm{V}$\n\n**Számolva:** $P=50+9=59\\ \\mathrm{W}$\n\nA teljesítmény kb. 85 %-a a vivőben van, az oldalsávokban csak kb. 15 %.\n\nEgy szinuszos összetevő átlagteljesítménye az amplitúdó négyzetének fele osztva az ellenállással, és az ellenállás itt 1 Ω. A különböző frekvenciájú összetevők teljesítménye egyszerűen összeadódik. A vivő $10^2/2=50\\ \\mathrm{W}$, egy oldalsáv $3^2/2=4{,}5\\ \\mathrm{W}$, ebből kettő van. Más úton is ez jön ki: $50\\cdot(1+0{,}6^2/2)=59\\ \\mathrm{W}$. A csúcsértékből számolt $16^2/2=128\\ \\mathrm{W}$ hibás volna, mert a jel csak pillanatokra éri el a 16 V-ot."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| vivőamplitúdó | $U=16/1{,}6=10$ V, $U_m=6$ V |\n| időfüggvény | $s(t)=[10+6\\cos(60\\pi t)]\\cos(480\\pi t)$ V, $t$ ms-ban |\n| spektrum | 210 kHz: 3 V; 240 kHz: 10 V; 270 kHz: 3 V |\n| rajz | 66,7 µs = 2 moduláló periódus, 16 vivőhullám, burkoló 4…16 V |\n| átlagteljesítmény | $P=50+9=59$ W (1 Ω) |\n\n**Csapdák:** a 16 V a csúcs, nem $U$; az oldalsáv $U_m/2$; a teljesítményt nem a csúcsból ($16^2/2$) számoljuk. A hallgatói megoldás számai helyesek, az általános képletben két elírás van, a c) rész nem látszik.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- „A modulált jel csúcsértéke 16 V!”: kétértelmű, hogy minek a csúcsa. Ha a vivő amplitúdója lenne, $U_m=9{,}6$ V, 4,8 V-os oldalsávok és 151 W jönne ki. Pontosítva: a burkoló maximuma, $U(1+m)$, a tárgy anyaga szerint.\n- A terhelés hiányzott, pontosítva: 1 Ω (a tárgy szokása).\n- A kezdőfázisok hiányoztak, pontosítva: koszinusz, nulla fázis.\n- „AM-DSB”: vivős AM, mert DSB-SC-nél nincs értelme a modulációs mélységnek.\n- „Milyen egységben kell az időt behelyettesíteni?”: a frekvencia egységétől függ; pontosítva: kHz-ben írt frekvenciákhoz.\n- „legalább 66µs” → 66,7 µs (két moduláló periódus) $t=0$-tól.\n- Az eredmény nem változott: $U=10$ V, $U_m=6$ V, 3/10/3 V-os vonalak 210/240/270 kHz-en, $P=59$ W.",
@@ -3596,7 +3596,7 @@
       }
      ]
     },
-    "explain": "A fázisban $5\\sin(3\\pi t+2)$ áll, ez a $3\\cos(3\\pi t+2)$ bemenet **integráljával** arányos: **FM**. A pillanatnyi frekvencia eltérése $7{,}5\\cos(3\\pi t+2)\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz/V}\\cdot s_m(t)$."
+    "explain": "A modulált jel fázisában $5\\sin(3\\pi t+2)$ áll, a bemenet pedig $3\\cos(3\\pi t+2)$. A koszinusz integrálja szinusz, tehát a fázis a bemenet **integráljával** arányos, ez az **FM** ismertetőjele. Fázismodulációnál maga a koszinusz jelenne meg a fázisban.\n\nEllenőrizheted deriválással is. A fázis deriváltja $15\\pi\\cos(3\\pi t+2)\\ \\mathrm{rad/ms}$, ezt $2\\pi$-vel osztva a pillanatnyi frekvencia eltérése:\n\n$$7{,}5\\cos(3\\pi t+2)\\ \\mathrm{kHz}=2{,}5\\ \\mathrm{kHz/V}\\cdot s_m(t)$$\n\nA frekvencia tehát valóban a bemenő feszültséget követi. Az állandó amplitúdó és a $+9$ kezdőfázis PM-nél is előfordulhat, ezért ezek nem döntik el a kérdést."
    },
    {
     "id": "fv",
@@ -3637,7 +3637,7 @@
       "msg": "Ez a körfrekvencia ($1000\\pi$), nem a frekvencia. Oszd el $2\\pi$-vel."
      }
     ],
-    "explain": "**Képlet:** $f_v=\\dfrac{\\omega_v}{2\\pi}$. **Behelyettesítés:** $\\omega_v\\mapsto1000\\pi\\ \\mathrm{rad/ms}$. **Számolva:** $f_v=500\\ \\mathrm{1/ms}=500\\ \\mathrm{kHz}$."
+    "explain": "**Képlet:** $f_v=\\dfrac{\\omega_v}{2\\pi}$. **Behelyettesítés:** $\\omega_v\\mapsto1000\\pi\\ \\mathrm{rad/ms}$. **Számolva:** $f_v=500\\ \\mathrm{1/ms}=500\\ \\mathrm{kHz}$.\n\nAz argumentumban az $1000\\pi t$ az egyetlen tag, amely az idővel egyenletesen nő, ezért ennek az együtthatója a vivő körfrekvenciája. A $2\\pi$-vel való osztás alakítja körfrekvenciából frekvenciává. Mivel $t$ ms-ban értendő, az eredmény $1/\\mathrm{ms}$ egységű, ami kHz-nek felel meg. Ha az egységre nem figyelsz, 500 Hz-et írsz, és ez kisebb lenne az 1,5 kHz-es moduláló frekvenciánál."
    },
    {
     "id": "phi0",
@@ -3680,7 +3680,7 @@
       "msg": "Az 5 a fázislöket (a $\\sin$ előtti szorzó), nem a kezdőfázis."
      }
     ],
-    "explain": "$\\varphi_0=9\\ \\mathrm{rad}$, ami $2\\pi$-vel csökkentve $9-2\\pi=2{,}72\\ \\mathrm{rad}\\approx155{,}7^\\circ$ (mindkettő helyes). A $+9$ nem fázislöket, a löketnél nem kell vele számolni.",
+    "explain": "A kezdőfázis az argumentumnak az az állandó tagja, amely sem az idővel, sem a moduláló jellel nem változik. Itt ez a $+9$, tehát $\\varphi_0=9\\ \\mathrm{rad}$. A koszinusz $2\\pi$ szerint periodikus, ezért ugyanezt a jelet írja le a $9-2\\pi=2{,}72\\ \\mathrm{rad}\\approx155{,}7^\\circ$ is, és mindkét válasz helyes.\n\nA 9 radiánban értendő, nem fokban. Nem szabad összekeverni a fázislökettel sem, az a szinusz előtti 5 rad. A szinusz belsejében álló $+2$ pedig a moduláló jel kezdőfázisa, nem a vivőé.",
     "reviewed": [
      "N6"
     ]
@@ -3716,7 +3716,7 @@
       "msg": "$t$ ms-ban van, tehát $1{,}5\\ \\mathrm{1/ms}=1{,}5\\ \\mathrm{kHz}$."
      }
     ],
-    "explain": "**Képlet:** $f_m=\\dfrac{\\omega_m}{2\\pi}$. **Behelyettesítés:** $\\omega_m\\mapsto3\\pi\\ \\mathrm{rad/ms}$. **Számolva:** $f_m=1{,}5\\ \\mathrm{kHz}$. Az amplitúdó duplázása ezt nem változtatja."
+    "explain": "**Képlet:** $f_m=\\dfrac{\\omega_m}{2\\pi}$. **Behelyettesítés:** $\\omega_m\\mapsto3\\pi\\ \\mathrm{rad/ms}$. **Számolva:** $f_m=1{,}5\\ \\mathrm{kHz}$. Az amplitúdó duplázása ezt nem változtatja.\n\nA moduláló jel frekvenciáját a bemenő jel argumentumából olvassuk ki, a $t$ együtthatóját $2\\pi$-vel osztva. Mivel az együttható rad/ms egységű, az eredmény közvetlenül kHz-ben adódik. Ez az érték a fázislöket képletének nevezőjébe kerül. Az amplitúdó a feszültség nagyságát adja meg, a frekvencia a változás ütemét, ezért az egyik duplázása a másikat nem befolyásolja."
    },
    {
     "id": "df2",
@@ -3748,7 +3748,7 @@
       "msg": "Az amplitúdó a duplájára nő, nem a négyszeresére: $2\\cdot7{,}5$."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f'=k\\,\\Delta f$ (mert $\\Delta f\\sim$ bemenő amplitúdó)\n\n**Behelyettesítés:** $k\\mapsto2$ (az amplitúdó duplázódik), $\\Delta f\\mapsto7{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f'=2\\cdot7{,}5=15\\ \\mathrm{kHz}$."
+    "explain": "**Képlet:** $\\Delta f'=k\\,\\Delta f$ (mert $\\Delta f\\sim$ bemenő amplitúdó)\n\n**Behelyettesítés:** $k\\mapsto2$ (az amplitúdó duplázódik), $\\Delta f\\mapsto7{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Delta f'=2\\cdot7{,}5=15\\ \\mathrm{kHz}$.\n\nA frekvenciamodulátor a bemenő feszültséggel arányosan tolja el a frekvenciát, itt voltonként 2,5 kHz-cel. A bemenő amplitúdó 3 V-ról 6 V-ra nő, ezért a löket $6\\cdot2{,}5=15\\ \\mathrm{kHz}$ lesz. A modulált jel 5 V-os amplitúdója és az 500 kHz-es vivőfrekvencia közben nem változik. A pillanatnyi frekvencia ezután 485 és 515 kHz között mozog."
    },
    {
     "id": "phid",
@@ -3789,7 +3789,7 @@
       "msg": "A $+9$ kezdőfázist is dupláztad. A kezdőfázis nem fázislöket."
      }
     ],
-    "explain": "**Képlet:** $\\Phi_D=\\dfrac{\\Delta f}{f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto15\\ \\mathrm{kHz}$, $f_m\\mapsto1{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Phi_D=10\\ \\mathrm{rad}$ (eredetileg 5 rad). PM-nél is duplázódna, de frekvenciaduplázásra FM-nél feleződne, PM-nél nem változna."
+    "explain": "**Képlet:** $\\Phi_D=\\dfrac{\\Delta f}{f_m}$\n\n**Behelyettesítés:** $\\Delta f\\mapsto15\\ \\mathrm{kHz}$, $f_m\\mapsto1{,}5\\ \\mathrm{kHz}$\n\n**Számolva:** $\\Phi_D=10\\ \\mathrm{rad}$ (eredetileg 5 rad). PM-nél is duplázódna, de frekvenciaduplázásra FM-nél feleződne, PM-nél nem változna.\n\nA löket kétszeresére nőtt, a moduláló frekvencia ugyanaz maradt, ezért a hányadosuk is kétszeres. Szemléletesen a modulált jel fázisában az $5\\sin(3\\pi t+2)$ helyére $10\\sin(3\\pi t+2)$ kerül. A $+9$ kezdőfázist nem kell hozzáadni, mert az nem a modulációból származik, és az amplitúdó duplázásakor sem változik."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | FM: a fázisban a bemenet integrálja ($\\cos\\to\\sin$) |\n| b) | $f_v=1000\\pi/(2\\pi)\\ \\mathrm{1/ms}=500$ kHz; $\\varphi_0=9$ rad ($\\equiv2{,}72$ rad) |\n| c) | $\\Delta f=15$ kHz, $f_m=1{,}5$ kHz: $\\Phi_D=10$ rad |\n\n**Csapdák:** a $+9$ a vivő kezdőfázisa, a $+2$ a moduláló jelé; $t$ ms-ban van (500 kHz, nem 500 Hz); a „miért” nélkül az a) nem ér pontot.",
@@ -3843,7 +3843,7 @@
       }
      ]
     },
-    "explain": "Az amplitúdó állandó, és a fázishoz közvetlenül $m(t)$ adódik (nem az integrálja): **PM, fázismoduláció** (szögmoduláció)."
+    "explain": "Azt kell megnézni, hol szerepel az $m(t)$ moduláló jel. Az amplitúdó állandó 5, tehát nem amplitúdómodulációról van szó. Az $m(t)$ a koszinusz argumentumában van, ezért a jel szögmodulált.\n\nA két szögmodulációt az különbözteti meg, hogy maga a moduláló jel vagy az integrálja adódik-e a fázishoz. Itt közvetlenül $m(t)$ áll a fázisban, ezért ez **PM, vagyis fázismoduláció**. FM-nél $\\int m(\\tau)\\,\\mathrm{d}\\tau$-val arányos tag szerepelne a helyén. A $\\varphi_c$ csak állandó kezdőfázis, nem ugrik, ezért PSK-ra sem utal."
    },
    {
     "id": "B",
@@ -3884,7 +3884,7 @@
       "msg": "Ez csak $2\\Delta f$. Carson: $2(\\Delta f+f_m)$."
      }
     ],
-    "explain": "**Képlet:** $B\\approx2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto9\\ \\mathrm{MHz}$, $f_m\\mapsto7\\ \\mathrm{MHz}$. **Számolva:** $B\\approx32\\ \\mathrm{MHz}$."
+    "explain": "**Képlet:** $B\\approx2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto9\\ \\mathrm{MHz}$, $f_m\\mapsto7\\ \\mathrm{MHz}$. **Számolva:** $B\\approx32\\ \\mathrm{MHz}$.\n\nEz a Carson-szabály, amely FM-re és PM-re egyaránt használható, ha ismerjük a frekvencialöketet. A löketen kívül a moduláló jel sávszélességét is hozzá kell adni, mert a spektrumvonalak a löket határán túlra is kiterjednek. A zárójelben $9+7=16\\ \\mathrm{MHz}$ áll, ennek kell a kétszerese, mert a vivő mindkét oldalán ekkora sáv kell. A csak a löketből számolt 18 MHz ezért túl kevés volna."
    },
    {
     "id": "keveres",
@@ -3946,7 +3946,7 @@
       "msg": "Ez a tükör (két KF-nyire). Az LO egy KF-nyire van a jel alatt."
      }
     ],
-    "explain": "**Képlet:** $f_\\mathrm{LO}=F_c-f_\\mathrm{KF}$. **Behelyettesítés:** $F_c\\mapsto12\\ \\mathrm{GHz}$, $f_\\mathrm{KF}\\mapsto0{,}95\\ \\mathrm{GHz}$. **Számolva:** $f_\\mathrm{LO}=11{,}05\\ \\mathrm{GHz}$."
+    "explain": "**Képlet:** $f_\\mathrm{LO}=F_c-f_\\mathrm{KF}$. **Behelyettesítés:** $F_c\\mapsto12\\ \\mathrm{GHz}$, $f_\\mathrm{KF}\\mapsto0{,}95\\ \\mathrm{GHz}$. **Számolva:** $f_\\mathrm{LO}=11{,}05\\ \\mathrm{GHz}$.\n\nAz előző részben alsó keverést választottunk, ezért az oszcillátor a vett jel alatt jár, és a középfrekvenciát le kell vonni. A számolás előtt azonos egységre kell hozni az adatokat: $950\\ \\mathrm{MHz}=0{,}95\\ \\mathrm{GHz}$. Ellenőrzés: $12-11{,}05=0{,}95\\ \\mathrm{GHz}$, tehát a keverő különbségi terméke valóban a középfrekvenciára esik. Felső keverésnél 12,95 GHz jönne ki."
    },
    {
     "id": "tukor",
@@ -3979,7 +3979,7 @@
       "msg": "Ez az LO. A tükör még egy KF-fel lejjebb van."
      }
     ],
-    "explain": "**Képlet:** $f_t=F_c-2f_\\mathrm{KF}$. **Behelyettesítés:** $F_c\\mapsto12\\ \\mathrm{GHz}$, $f_\\mathrm{KF}\\mapsto0{,}95\\ \\mathrm{GHz}$. **Számolva:** $f_t=10{,}1\\ \\mathrm{GHz}$, az üres tartományban."
+    "explain": "**Képlet:** $f_t=F_c-2f_\\mathrm{KF}$. **Behelyettesítés:** $F_c\\mapsto12\\ \\mathrm{GHz}$, $f_\\mathrm{KF}\\mapsto0{,}95\\ \\mathrm{GHz}$. **Számolva:** $f_t=10{,}1\\ \\mathrm{GHz}$, az üres tartományban.\n\nA tükör az oszcillátor túloldalán van, ugyanakkora távolságra, mint a hasznos jel. Az LO-ból kiindulva $11{,}05-0{,}95=10{,}1\\ \\mathrm{GHz}$, a hasznos jeltől számolva pedig két középfrekvencia, vagyis 1,9 GHz a távolság. Az alsó keverés éppen azért jó választás, mert itt nincs adó, amely a tükörfrekvencián zavarná a vételt. Felső keverésnél a tükör 13,9 GHz-re, a lokátorsávba kerülne."
    },
    {
     "id": "abra",
@@ -4105,7 +4105,7 @@
       "msg": "Egyetlen osztás idejével osztottál. A 8 periódus 4 osztásra esik: $8/(4\\cdot1{,}666\\ \\mathrm{ms})$."
      }
     ],
-    "explain": "**Képlet:** $f_0=\\dfrac{N_0}{t_0}$\n\n**Behelyettesítés:** $N_0\\mapsto8$, $t_0\\mapsto4\\cdot1{,}666\\ \\mathrm{ms}=6{,}664\\ \\mathrm{ms}$\n\n**Számolva:** $f_0\\approx1200\\ \\mathrm{Hz}$."
+    "explain": "**Képlet:** $f_0=\\dfrac{N_0}{t_0}$\n\n**Behelyettesítés:** $N_0\\mapsto8$, $t_0\\mapsto4\\cdot1{,}666\\ \\mathrm{ms}=6{,}664\\ \\mathrm{ms}$\n\n**Számolva:** $f_0\\approx1200\\ \\mathrm{Hz}$.\n\nA frekvencia az egységnyi idő alatt lezajló periódusok száma, ezért a megszámolt periódusokat elosztjuk a szakasz hosszával. Kényelmesebb törttel számolni: egy osztás $1/600\\ \\mathrm{s}$, ebből négy $1/150\\ \\mathrm{s}$, tehát $f_0=8\\cdot150=1200\\ \\mathrm{Hz}$ pontosan. Osztásonként két periódus látszik. Hosszabb szakaszon számolva kisebb a leolvasás hibája, ezért nem egyetlen periódust mérünk le."
    },
    {
     "id": "f1",
@@ -4138,7 +4138,7 @@
       "msg": "A 36 periódus 12 osztásra esik, nem 4-re: $36/20\\ \\mathrm{ms}$."
      }
     ],
-    "explain": "**Képlet:** $f_1=\\dfrac{N_1}{t_1}$\n\n**Behelyettesítés:** $N_1\\mapsto36$, $t_1\\mapsto12\\cdot1{,}666\\ \\mathrm{ms}=19{,}99\\ \\mathrm{ms}$\n\n**Számolva:** $f_1\\approx1800\\ \\mathrm{Hz}$."
+    "explain": "**Képlet:** $f_1=\\dfrac{N_1}{t_1}$\n\n**Behelyettesítés:** $N_1\\mapsto36$, $t_1\\mapsto12\\cdot1{,}666\\ \\mathrm{ms}=19{,}99\\ \\mathrm{ms}$\n\n**Számolva:** $f_1\\approx1800\\ \\mathrm{Hz}$.\n\nA sűrű szakasz a 4. osztástól a 16. osztásig tart, tehát 12 osztás hosszú, és ebben 36 periódus van. Osztásonként ez 3 periódus, egy osztás pedig $1/600\\ \\mathrm{s}$, így $3\\cdot600=1800\\ \\mathrm{Hz}$ adódik. Vigyázz, a szakasz hossza a két határ különbsége, nem a 16. Ha 16 osztással osztanál, 1350 Hz jönne ki."
    },
    {
     "id": "tipus",
@@ -4167,7 +4167,7 @@
       }
      ]
     },
-    "explain": "Állandó amplitúdó ($4\\cdot0{,}5=2\\ \\mathrm{V}$), két frekvencia között billegő, folytonos fázisú jel egy digitális rendszerben: **2-FSK** (Frequency Shift Keying, frekvenciabillentyűzés)."
+    "explain": "Három megfigyelésből következtethetsz a modulációra:\n\n- Az amplitúdó végig $4\\cdot0{,}5=2\\ \\mathrm{V}$, tehát nem az amplitúdó hordozza az információt.\n- A periódusidő két érték között vált, vagyis két frekvencia fordul elő, 1200 és 1800 Hz.\n- A váltásoknál a fázis nem ugrik.\n\nEgy digitális rendszerben ez **2-FSK**, vagyis bináris frekvenciabillentyűzés (Frequency Shift Keying), folytonos fázissal. BPSK-nál a frekvencia állandó maradna, és a fázis ugrana. Az MSK is folytonos fázisú FSK, de ahhoz sokkal kisebb, 37,5 Hz-es löket kellene. Az analóg FM frekvenciája pedig fokozatosan változna, nem két érték között billenne."
    },
    {
     "id": "fv",
@@ -4208,7 +4208,7 @@
       "msg": "Ez csak a ritka szakasz frekvenciája. FSK-nál a vivő a két frekvencia közepe."
      }
     ],
-    "explain": "**Képlet:** $f_v=\\dfrac{f_0+f_1}{2}$. **Behelyettesítés:** $f_0\\mapsto1200\\ \\mathrm{Hz}$, $f_1\\mapsto1800\\ \\mathrm{Hz}$. **Számolva:** $f_v=1500\\ \\mathrm{Hz}$."
+    "explain": "**Képlet:** $f_v=\\dfrac{f_0+f_1}{2}$. **Behelyettesítés:** $f_0\\mapsto1200\\ \\mathrm{Hz}$, $f_1\\mapsto1800\\ \\mathrm{Hz}$. **Számolva:** $f_v=1500\\ \\mathrm{Hz}$.\n\nBináris FSK-nál a két jelzőfrekvencia a vivőhöz képest szimmetrikusan helyezkedik el, ezért a vivő a kettő számtani közepe. A képen maga az 1500 Hz sehol nem jelenik meg, mert a jel mindig vagy a felső, vagy az alsó frekvencián szól. Az időbeli átlagfrekvencia sem ezt adná, mert a sűrű szakasz háromszor olyan hosszú, mint egy ritka."
    },
    {
     "id": "df",
@@ -4233,7 +4233,7 @@
       "msg": "Ez a teljes különbség. A löket a vivőtől mért eltérés: a különbség **fele**."
      }
     ],
-    "explain": "**Képlet:** $\\Delta f=\\dfrac{|f_1-f_0|}{2}$. **Behelyettesítés:** $f_1\\mapsto1800\\ \\mathrm{Hz}$, $f_0\\mapsto1200\\ \\mathrm{Hz}$. **Számolva:** **van**, $\\Delta f=300\\ \\mathrm{Hz}$."
+    "explain": "**Képlet:** $\\Delta f=\\dfrac{|f_1-f_0|}{2}$. **Behelyettesítés:** $f_1\\mapsto1800\\ \\mathrm{Hz}$, $f_0\\mapsto1200\\ \\mathrm{Hz}$. **Számolva:** **van**, $\\Delta f=300\\ \\mathrm{Hz}$.\n\nA löket a vivőtől mért legnagyobb frekvenciaeltérés. Azért van frekvencialökete a jelnek, mert a pillanatnyi frekvencia valóban változik. A két jelzőfrekvencia 600 Hz-re van egymástól, de a vivő középen áll, így mindkettő csak 300 Hz-re esik tőle. Ellenőrzés: $1500-300=1200\\ \\mathrm{Hz}$ és $1500+300=1800\\ \\mathrm{Hz}$. A felezést sokan elfelejtik, és 600 Hz-et adnak meg."
    },
    {
     "id": "ts",
@@ -4332,7 +4332,7 @@
       "msg": "Ez a teljes képernyő (20 osztás) reciproka. Egy szimbólum 4 osztás."
      }
     ],
-    "explain": "**Képlet:** $R_s=\\dfrac{1}{T_s}=\\dfrac{1}{4T_\\mathrm{div}}$\n\n**Behelyettesítés:** $T_\\mathrm{div}\\mapsto1{,}666\\ \\mathrm{ms}$, $T_s\\mapsto6{,}664\\ \\mathrm{ms}$\n\n**Számolva:** $R_s\\approx150\\ \\mathrm{Bd}$. Szimbólumonként $f_0T_s=8$ és $f_1T_s=12$ egész periódus: ezért folytonos a fázis."
+    "explain": "**Képlet:** $R_s=\\dfrac{1}{T_s}=\\dfrac{1}{4T_\\mathrm{div}}$\n\n**Behelyettesítés:** $T_\\mathrm{div}\\mapsto1{,}666\\ \\mathrm{ms}$, $T_s\\mapsto6{,}664\\ \\mathrm{ms}$\n\n**Számolva:** $R_s\\approx150\\ \\mathrm{Bd}$. Szimbólumonként $f_0T_s=8$ és $f_1T_s=12$ egész periódus: ezért folytonos a fázis.\n\nA szimbólumsebesség a szimbólumidő reciproka. A feltevés szerint a legrövidebb állandó frekvenciájú szakasz egy szimbólum, ez 4 osztás, vagyis $4/600=1/150\\ \\mathrm{s}$. Ennek a reciproka pontosan 150 Bd. Mivel a modulációnak két állapota van, egy szimbólum egy bitet hordoz, ezért a bitsebesség is 150 bit/s. A 12 osztásos sűrű szakasz nem egyetlen hosszú szimbólum, hanem három egyforma egymás után."
    },
    {
     "id": "phid",
@@ -4407,7 +4407,7 @@
       "msg": "Lemaradt a 2-es szorzó: $B=2(\\Delta f+f_m)$."
      }
     ],
-    "explain": "**Képlet:** $B\\approx2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto300\\ \\mathrm{Hz}$, $f_m\\mapsto75\\ \\mathrm{Hz}$. **Számolva:** $B\\approx750\\ \\mathrm{Hz}$."
+    "explain": "**Képlet:** $B\\approx2(\\Delta f+f_m)$. **Behelyettesítés:** $\\Delta f\\mapsto300\\ \\mathrm{Hz}$, $f_m\\mapsto75\\ \\mathrm{Hz}$. **Számolva:** $B\\approx750\\ \\mathrm{Hz}$.\n\nA Carson-szabályt használjuk, amelyhez a löket mellett a moduláló jel frekvenciája is kell. A leggyorsabban változó bitsorozat a 0101…, ennek egy periódusa két szimbólum, ezért az alapharmonikusa $f_m=R_s/2=75\\ \\mathrm{Hz}$. A jel így nagyjából az 1125 és 1875 Hz közötti sávot foglalja el, ebben mindkét jelzőfrekvencia benne van. Ez becslés, mert a szögletes bitjel felharmonikusait nem vettük figyelembe."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | folytonos fázisú 2-FSK, $f_0\\approx1200$ Hz, $f_1\\approx1800$ Hz, $A=2$ V; $f_v=1500$ Hz |\n| b) | van: $\\Delta f=300$ Hz |\n| c) | van: $\\Phi_D=\\Delta f/f_m=300/75=4$ rad |\n| d) | $T_s=4$ osztás $=6{,}66$ ms ⇒ $R_s\\approx150$ Bd (bitsor 0 1 1 1 0) |\n| e) | Carson: $B\\approx2(300+75)=750$ Hz |\n\n**Csapdák:** nem PSK (nincs fázisugrás) és nem MSK ($h=4$); az idő ms-ban van; a szimbólum a **legrövidebb** állandó szakasz; $f_m$ konvenciója ($R_s/2$ vagy $R_s$) számít, írd le.",
@@ -4472,7 +4472,7 @@
       "msg": "A két tag nem ellenfázisú (az $\\pi$ eltérés lenne), csak $\\pi/2$-vel tér el: $X=\\sqrt2$."
      }
     ],
-    "explain": "**Képlet:** $X=2\\cos\\beta$, mert $\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)=2\\cos\\beta\\cos\\alpha$\n\n**Behelyettesítés:** $\\beta\\mapsto45^\\circ$ ($\\pi/4$, és $\\alpha=2\\pi ft$)\n\n**Számolva:** $x(t)=\\sqrt2\\cos(2\\pi\\cdot2\\ \\mathrm{kHz}\\cdot t)$, $X=\\sqrt2\\approx1{,}414$."
+    "explain": "**Képlet:** $X=2\\cos\\beta$, mert $\\cos(\\alpha-\\beta)+\\cos(\\alpha+\\beta)=2\\cos\\beta\\cos\\alpha$\n\n**Behelyettesítés:** $\\beta\\mapsto45^\\circ$ ($\\pi/4$, és $\\alpha=2\\pi ft$)\n\n**Számolva:** $x(t)=\\sqrt2\\cos(2\\pi\\cdot2\\ \\mathrm{kHz}\\cdot t)$, $X=\\sqrt2\\approx1{,}414$.\n\nA két koszinusz frekvenciája azonos, csak a fázisuk tér el, ezért az összegük is egyetlen, ugyanilyen frekvenciájú koszinusz. Fazorokkal is látható: két egységnyi hosszú fazor $\\pm45^\\circ$-ra áll a közös iránytól, tehát egymásra merőleges, az eredőjük hossza $\\sqrt{1^2+1^2}=\\sqrt2$. Az amplitúdókat nem szabad egyszerűen összeadni, mert a két tag nem ugyanabban a pillanatban éri el a csúcsát. A 2 csak azonos fázis esetén volna helyes."
    },
    {
     "id": "tipus",
@@ -4530,7 +4530,7 @@
       }
      ]
     },
-    "explain": "A burkoló $2+x(t)\\ge2-\\sqrt2=0{,}59>0$, sosem vált előjelet ($m<1$): **burkolódetektor** (dióda + RC) és **koherens (szinkron) demodulátor** is jó. Túlmodulálásnál ($m>1$) csak a koherens működne."
+    "explain": "A jel burkolója $2+x(t)$, ahol $x(t)$ csúcsértéke $\\sqrt2$. A burkoló legkisebb értéke $2-\\sqrt2=0{,}59>0$, vagyis soha nem vált előjelet, ezért $m<1$. Emiatt kétféle demodulátor is jó:\n\n- A **burkolódetektor** (dióda és RC-tag) a burkolót követi, amelyből az egyenszint leválasztása után megmarad az $x(t)$.\n- A **koherens, vagyis szinkron demodulátor** a vivővel azonos frekvenciájú és fázisú jellel szoroz, majd aluláteresztő szűrővel választja ki az $x(t)$-t.\n\nAz első egyszerűbb, mert nem kell hozzá helyreállított vivő. Túlmodulálásnál ($m>1$) viszont a burkolódetektor torzítana, akkor csak a koherens megoldás működne. A frekvenciadiszkriminátor FM-jelhez való, itt az amplitúdó hordozza az információt."
    },
    {
     "id": "m",
@@ -4571,7 +4571,7 @@
       "msg": "Ez $1/U_0$: a két koszinusz összegének amplitúdója $\\sqrt2$, nem 1."
      }
     ],
-    "explain": "**Képlet:** $m=\\dfrac{X}{U_0}$. **Behelyettesítés:** $X\\mapsto\\sqrt2$, $U_0\\mapsto2$. **Számolva:** $m=0{,}707=70{,}7\\ \\%$."
+    "explain": "**Képlet:** $m=\\dfrac{X}{U_0}$. **Behelyettesítés:** $X\\mapsto\\sqrt2$, $U_0\\mapsto2$. **Számolva:** $m=0{,}707=70{,}7\\ \\%$.\n\nA modulációs mélység a burkoló kitérésének és a vivő amplitúdójának az aránya. A $[2+x(t)]$ tényezőben a 2 a vivőamplitúdó, a kitérés pedig az előbb kiszámolt $\\sqrt2$. A burkoló szélső értékeiből is ellenőrizheted: $\\dfrac{3{,}414-0{,}586}{3{,}414+0{,}586}=\\dfrac{2{,}828}{4}=0{,}707$. Aki $x(t)$ csúcsát 2-nek veszi, az tévesen 100 %-os modulációt kap."
    },
    {
     "id": "cf",
@@ -4612,7 +4612,7 @@
       "msg": "Ez a csúcsérték négyzete (vagy a hibás $X=2$). $CF=X/X_\\mathrm{eff}=\\sqrt2/1$."
      }
     ],
-    "explain": "**Képlet:** $CF=\\dfrac{X}{X_\\mathrm{eff}}$\n\n**Behelyettesítés:** $X\\mapsto1{,}4142$, $X_\\mathrm{eff}\\mapsto1$ ($=X/\\sqrt2$)\n\n**Számolva:** $X_\\mathrm{eff}=1$, $CF=\\sqrt2\\approx1{,}41$ (3,01 dB), minden szinuszra ennyi. A kérdés az $x$-re vonatkozik, nem az $s$-re."
+    "explain": "**Képlet:** $CF=\\dfrac{X}{X_\\mathrm{eff}}$\n\n**Behelyettesítés:** $X\\mapsto1{,}4142$, $X_\\mathrm{eff}\\mapsto1$ ($=X/\\sqrt2$)\n\n**Számolva:** $X_\\mathrm{eff}=1$, $CF=\\sqrt2\\approx1{,}41$ (3,01 dB), minden szinuszra ennyi. A kérdés az $x$-re vonatkozik, nem az $s$-re.\n\nA csúcstényező azt mutatja meg, hányszorosa a jel csúcsértéke az effektív értékének. Az $x(t)$ az összevonás után tiszta szinuszos jel, ezért az effektív értéke a csúcsérték $1/\\sqrt2$-szerese, itt éppen 1. Az amplitúdó a hányadosból kiesik, tehát bármekkora szinuszra ugyanez az érték adódik. Ha a két koszinusz frekvenciája különböző lenne, a csúcstényező is más volna, ezért fontos az összevonással kezdeni."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| előkészítés | $x=\\sqrt2\\cos(2\\pi\\cdot2\\ \\mathrm{kHz}\\cdot t)$ |\n| a) | AM-DSB vivővel (898, 900, 902 kHz); burkolódetektor ($m<1$) vagy koherens demodulátor |\n| b) | $m=\\sqrt2/2\\approx0{,}707$ |\n| c) | $CF=\\sqrt2/1\\approx1{,}41$ |\n\n**Csapda:** nem kéthangú jel; a két tag azonos frekvenciájú, fázisuk tér el, ezért $X=\\sqrt2$, nem 2.",
@@ -4666,7 +4666,7 @@
       }
      ]
     },
-    "explain": "Maximum: $\\dfrac{2\\pi h_Th_R}{\\lambda r}=(2k+1)\\dfrac{\\pi}{2}$ ⇒ $r_k=\\dfrac{4h_Th_R}{\\lambda(2k+1)}=\\dfrac{r_0}{2k+1}$. Az utolsó maximum $k=0$, a frekvencia nem is kell."
+    "explain": "A kétutas tényező ott maximális, ahol a szinusz abszolút értéke 1, vagyis ahol az argumentum $\\pi/2$ páratlan többszöröse:\n\n$$\\frac{2\\pi h_Th_R}{\\lambda r}=(2k+1)\\frac{\\pi}{2}\\quad\\Rightarrow\\quad r_k=\\frac{4h_Th_R}{\\lambda(2k+1)}=\\frac{r_0}{2k+1}$$\n\nA $k=0$ eset adja a legtávolabbi, vagyis az utolsó maximumot, ez a megadott 75 km. A többi az adóhoz közelebb van, a harmadánál, az ötödénél és így tovább. A frekvencia és az antennamagasságok nem kellenek, mert mindet magába foglalja az $r_0$. Az $r_0/2$ azért hibás, mert ott az argumentum $\\pi$, tehát kioltás van. A maximumok nem egyenközűek, mert az argumentum $1/r$-rel arányos."
    },
    {
     "id": "r1",
@@ -4714,7 +4714,7 @@
       "msg": "Ez az $1/r$-rel szorzott teljes térerősség maximuma ($\\operatorname{tg}x=-x$). A vizsga az interferenciatényező maximumát kéri: $r_0/3$."
      }
     ],
-    "explain": "**Képlet:** $r_k=\\dfrac{r_0}{2k+1}$. **Behelyettesítés:** $r_0\\mapsto75\\ \\mathrm{km}$, $k\\mapsto1$. **Számolva:** $r_1=25\\ \\mathrm{km}$ (köztük, 37,5 km-en minimum van)."
+    "explain": "**Képlet:** $r_k=\\dfrac{r_0}{2k+1}$. **Behelyettesítés:** $r_0\\mapsto75\\ \\mathrm{km}$, $k\\mapsto1$. **Számolva:** $r_1=25\\ \\mathrm{km}$ (köztük, 37,5 km-en minimum van).\n\nA 75 km-es utolsó maximumhoz $k=0$ tartozik, ezért a megelőzőhöz $k=1$, és a nevező $2\\cdot1+1=3$. Az adóhoz közeledve a szinusz argumentuma $\\pi/2$-ről $3\\pi/2$-re nő, vagyis a háromszorosára, ehhez a távolságnak a harmadára kell csökkennie. A „megelőző” szó itt azért jelent kisebb távolságot, mert a feladatban a toronytól távolodva haladunk."
    },
    {
     "id": "P",
@@ -4764,7 +4764,7 @@
       "msg": "Kétszer emeltél négyzetre. $E_0\\sim1/r$, $P\\sim E^2\\sim1/r^2$: $(75/25)^2$."
      }
     ],
-    "explain": "**Képlet:** $\\dfrac{P(r_1)}{P(r_0)}=\\left(\\dfrac{r_0}{r_1}\\right)^2$\n\n**Behelyettesítés:** $r_0\\mapsto75\\ \\mathrm{km}$, $r_1\\mapsto25\\ \\mathrm{km}$\n\n**Számolva:** $(75/25)^2=9$-szeres (9,54 dB). Az interferenciatényező mindkét helyen 2, csak a szabadtéri csillapítás különbözik."
+    "explain": "**Képlet:** $\\dfrac{P(r_1)}{P(r_0)}=\\left(\\dfrac{r_0}{r_1}\\right)^2$\n\n**Behelyettesítés:** $r_0\\mapsto75\\ \\mathrm{km}$, $r_1\\mapsto25\\ \\mathrm{km}$\n\n**Számolva:** $(75/25)^2=9$-szeres (9,54 dB). Az interferenciatényező mindkét helyen 2, csak a szabadtéri csillapítás különbözik.\n\nA két hely ugyanolyan típusú, mindkettő a kétutas tényező maximuma, ezért ez a tényező az arányból kiesik. Marad a szabadtéri terjedés, amelynél a térerősség $1/r$, a teljesítmény pedig $1/r^2$ szerint csökken. A harmadakkora távolságban a térerősség háromszoros, a teljesítmény ezért kilencszeres. A leggyakoribb hiba, hogy a négyzetre emelés elmarad, és 3 a válasz."
    },
    {
     "id": "A",
@@ -4789,7 +4789,7 @@
       "msg": "Ez a csúcsérték. A burkoló csúcsa $A(1+m)=2A$, tehát a vivő ennek a fele."
      }
     ],
-    "explain": "**Képlet:** $A=\\dfrac{U_\\mathrm{max}}{1+m}$. **Behelyettesítés:** $U_\\mathrm{max}\\mapsto0{,}04\\ \\mathrm{mV}$, $m\\mapsto1$. **Számolva:** $A=0{,}02\\ \\mathrm{mV}$."
+    "explain": "**Képlet:** $A=\\dfrac{U_\\mathrm{max}}{1+m}$. **Behelyettesítés:** $U_\\mathrm{max}\\mapsto0{,}04\\ \\mathrm{mV}$, $m\\mapsto1$. **Számolva:** $A=0{,}02\\ \\mathrm{mV}$.\n\nA mért csúcsérték a burkoló maximuma, vagyis a vivőamplitúdó $(1+m)$-szerese. A 100 %-os modulációs mélységet 1-ként kell beírni, így a nevező 2, és a vivő amplitúdója a csúcsérték fele. Ilyenkor a burkoló 0 és 0,04 mV között mozog, a középértéke valóban 0,02 mV. Ez a határeset, mert ennél nagyobb $m$ már túlmoduláció lenne."
    },
    {
     "id": "Aos",
@@ -4830,7 +4830,7 @@
       "msg": "A csúcsértéket osztottad 2-vel kétszer is. $A=0{,}02\\ \\mathrm{mV}$, $A_\\mathrm{os}=mA/2=0{,}01\\ \\mathrm{mV}$."
      }
     ],
-    "explain": "**Képlet:** $A_\\mathrm{os}=\\dfrac{m\\,A}{2}$\n\n**Behelyettesítés:** $m\\mapsto1$, $A\\mapsto0{,}02\\ \\mathrm{mV}$\n\n**Számolva:** $A_\\mathrm{os}=0{,}01\\ \\mathrm{mV}$ oldalsávonként. Ellenőrzés: $0{,}02+2\\cdot0{,}01=0{,}04\\ \\mathrm{mV}$ ✓."
+    "explain": "**Képlet:** $A_\\mathrm{os}=\\dfrac{m\\,A}{2}$\n\n**Behelyettesítés:** $m\\mapsto1$, $A\\mapsto0{,}02\\ \\mathrm{mV}$\n\n**Számolva:** $A_\\mathrm{os}=0{,}01\\ \\mathrm{mV}$ oldalsávonként. Ellenőrzés: $0{,}02+2\\cdot0{,}01=0{,}04\\ \\mathrm{mV}$ ✓.\n\nA burkoló kitérése $mA=0{,}02\\ \\mathrm{mV}$, és ez a szorzat felbontásakor fele-fele arányban oszlik meg a két oldalsáv között. Mivel $m=1$, egy oldalsáv amplitúdója éppen a vivőamplitúdó fele, ennél nagyobb túlmoduláció nélkül nem lehet. Ha a mért 0,04 mV-ot vennéd vivőamplitúdónak, oldalsávonként 0,02 mV-ot kapnál, ami a helyes érték kétszerese."
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $r_k=r_0/(2k+1)$: az előző maximum $75/3=25$ km |\n| b) | $P(25)/P(75)=(75/25)^2=9$ (9,5 dB) |\n| c) | $A=0{,}04/2=0{,}02$ mV; oldalsávonként $mA/2=0{,}01$ mV |\n\n**A füzetmegoldás mindhárom része hibás:** a) egyenközű, $\\lambda/2$-es maximumokkal számolt (74,72 km); b) ezért 1,0074-et kapott 9 helyett; c) $A_\\mathrm{max}=A+A_\\mathrm{os}$-sel 0,0133 mV-ot, holott a csúcsban mindkét oldalsáv hozzáadódik (0,01 mV).",
