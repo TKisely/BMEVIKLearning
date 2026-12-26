@@ -105,7 +105,7 @@
       "msg": "Ez $A\\cdot h=10{,}11\\cdot2{,}5$. Az $A=\\lambda h$-ból $\\lambda=A/h$: osztani kell a tartási idővel, nem szorozni."
      }
     ],
-    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $h\\mapsto2{,}5\\ \\mathrm{perc}=0{,}04167\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=\\dfrac{10{,}11}{2{,}5}=4{,}04\\ \\mathrm{1/perc}=4{,}04\\cdot60\\approx243\\ \\mathrm{hívás/óra}$\n\nA legforgalmasabb időszakban óránként kb. 243 hívás érkezik az ügyfélszolgálatra."
+    "explain": "**Képlet:** $\\lambda=\\dfrac{A}{h}$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $h\\mapsto2{,}5\\ \\mathrm{perc}=0{,}04167\\ \\mathrm{óra}$\n\n**Számolva:** $\\lambda=\\dfrac{10{,}11}{2{,}5}=4{,}04\\ \\mathrm{1/perc}=4{,}04\\cdot60\\approx243\\ \\mathrm{hívás/óra}$\n\nA legforgalmasabb időszakban óránként kb. 243 hívás érkezik az ügyfélszolgálatra.\n\nA felajánlott forgalom a hívásintenzitás és a tartási idő szorzata, $A=\\lambda h$, ezért a már ismert forgalomból osztással kapod meg az intenzitást. Órában számolva is ugyanez jön ki: $10{,}11/0{,}04167\\approx242{,}6$ hívás/óra. Ellenőrizheted józan ésszel is. Egy munkatárs folyamatos munkával óránként $60/2{,}5=24$ hívást tudna kiszolgálni, és átlagosan nagyjából 10 munkatársnyi munka érkezik, ez együtt valóban 240 hívás körül van."
    },
    {
     "id": "b_nap",
@@ -130,7 +130,7 @@
       "msg": "A percenkénti intenzitást (4,04) 24-gyel szoroztad. Egy napban 1440 **perc** van; a 24-gyel a hívás/**óra** értéket kell szorozni."
      }
     ],
-    "explain": "**Képlet:** $n_\\mathrm{nap}=\\lambda\\,T_\\mathrm{nap}$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}043\\ \\mathrm{1/perc}$, $T_\\mathrm{nap}\\mapsto24\\cdot60=1440\\ \\mathrm{perc}$\n\n**Számolva:** $n_\\mathrm{nap}=4{,}043\\cdot1440\\approx5822\\ \\mathrm{hívás/nap}$\n\nEnnyi hívás oszlik meg az 1 millió ügyfél között."
+    "explain": "**Képlet:** $n_\\mathrm{nap}=\\lambda\\,T_\\mathrm{nap}$\n\n**Behelyettesítés:** $\\lambda\\mapsto4{,}043\\ \\mathrm{1/perc}$, $T_\\mathrm{nap}\\mapsto24\\cdot60=1440\\ \\mathrm{perc}$\n\n**Számolva:** $n_\\mathrm{nap}=4{,}043\\cdot1440\\approx5822\\ \\mathrm{hívás/nap}$\n\nEnnyi hívás oszlik meg az 1 millió ügyfél között.\n\nAz intenzitás azt mondja meg, hány hívás érkezik egységnyi idő alatt, ezért a nap hosszával kell megszorozni. Órás adattal $242{,}6\\cdot24\\approx5822$ jön ki, az egy-két hívásnyi eltérés csak a kerekítésből adódik. A valóságban éjszaka jóval kevesebben telefonálnak, a feladat azonban azt kéri, hogy egész napra a csúcsidei értéket tételezd fel. A kapott szám ezért inkább felső becslés."
    },
    {
     "id": "b_ido",
@@ -163,7 +163,7 @@
       "msg": "Ez hónapban lenne (≈ 5,6 hónap). A mező napot vár: $10^6/5823\\approx172$ nap."
      }
     ],
-    "explain": "**Képlet:** $T=\\dfrac{M}{n_\\mathrm{nap}}$\n\n**Behelyettesítés:** $M\\mapsto10^6$, $n_\\mathrm{nap}\\mapsto5822\\ \\mathrm{1/nap}$\n\n**Számolva:** $T=\\dfrac{10^6}{5822}\\approx171{,}8\\ \\mathrm{nap}\\approx5{,}6\\ \\mathrm{hónap}$\n\nEgy ügyfél átlagosan kb. félévente hívná az ügyfélszolgálatot, ha egész nap csúcsidei forgalom volna."
+    "explain": "**Képlet:** $T=\\dfrac{M}{n_\\mathrm{nap}}$\n\n**Behelyettesítés:** $M\\mapsto10^6$, $n_\\mathrm{nap}\\mapsto5822\\ \\mathrm{1/nap}$\n\n**Számolva:** $T=\\dfrac{10^6}{5822}\\approx171{,}8\\ \\mathrm{nap}\\approx5{,}6\\ \\mathrm{hónap}$\n\nEgy ügyfél átlagosan kb. félévente hívná az ügyfélszolgálatot, ha egész nap csúcsidei forgalom volna.\n\nHa naponta körülbelül 5822 hívás érkezik, és egymillió ügyfél van, akkor egy ügyfélre naponta átlagosan $5822/10^6\\approx0{,}0058$ hívás jut. A két hívás között eltelő idő várható értéke ennek a reciproka, ezért kerül az ügyfelek száma a számlálóba. A fordított hányados a napi hívásszámot adná ügyfelenként, nem az időt. Mivel a valódi napi hívásszám kisebb a feltételezettnél, a valóságban két hívás között ennél több idő telik el."
    },
    {
     "id": "c_kepl",
@@ -192,7 +192,7 @@
       }
      ]
     },
-    "explain": "Az $A(1-B)$ lebonyolított forgalom az egyszerre foglalt munkatársak átlagos száma; ez oszlik meg a 21 munkatárs között: $\\rho=A(1-B)/N$."
+    "explain": "A foglaltság azt mutatja meg, hogy egy munkatárs az idő mekkora részében beszél ügyféllel. Ehhez két dolgot kell tudni.\n\n- Az érkező $A$ forgalomból a $B$ rész elvész, mert ezek a hívások foglalt rendszerbe ütköznek. A munkatársakhoz ezért csak a **lebonyolított forgalom**, vagyis $A(1-B)$ jut el. Ez egyben az egyszerre foglalt munkatársak átlagos száma.\n- Ez a munka $N$ munkatárs között oszlik meg egyenletesen.\n\nÍgy egy munkatárs foglaltsága:\n\n$$\\rho=\\dfrac{A\\,(1-B)}{N}$$\n\nAz $A/N$ alak azért csábító, mert kis blokkolásnál majdnem ugyanazt adja. Nagy blokkolásnál viszont akár 1-nél nagyobb értéket is adhatna, ami foglaltságnál lehetetlen."
    },
    {
     "id": "c_rho",
@@ -225,7 +225,7 @@
       "msg": "Ez $N/A$, fordítva osztottál. A foglaltság legfeljebb 1 (100%) lehet."
      }
     ],
-    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $B\\mapsto10^{-3}$, $N\\mapsto21$\n\n**Számolva:** $\\rho=\\dfrac{10{,}11\\cdot0{,}999}{21}=\\dfrac{10{,}10}{21}=0{,}481\\approx48\\%$\n\nCsúcsidőben is egy munkatárs az idő kevesebb mint felében beszél ügyféllel: ennyi tartalék kell a 0,1%-os blokkoláshoz."
+    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $B\\mapsto10^{-3}$, $N\\mapsto21$\n\n**Számolva:** $\\rho=\\dfrac{10{,}11\\cdot0{,}999}{21}=\\dfrac{10{,}10}{21}=0{,}481\\approx48\\%$\n\nCsúcsidőben is egy munkatárs az idő kevesebb mint felében beszél ügyféllel: ennyi tartalék kell a 0,1%-os blokkoláshoz.\n\nA számlálóban lévő 10,10 Erl azt jelenti, hogy csúcsidőben átlagosan nagyjából 10 munkatárs beszél egyszerre a 21 közül. Az 1000 hívásból csak 1 vész el, ezért az $(1-B)$ szorzó itt alig változtat az eredményen. A 48% elsőre pazarlásnak tűnik, de a hívások véletlenszerűen érkeznek, és néha sok fut be egyszerre. Ha kevesebb munkatárs dolgozna, a foglaltságuk nőne, de gyakrabban veszne el hívás."
    },
    {
     "id": "d_uj",
@@ -258,7 +258,7 @@
       "msg": "23 fő is megfelelne, de már 22-nél $0{,}046\\%\\le0{,}05\\%$. A legkisebb elég létszámot keressük: $22-21=1$."
      }
     ],
-    "explain": "**Képlet:** $B(A;N)\\le B_{\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $B_{\\max}\\mapsto5\\cdot10^{-4}$\n\n**Számolva:** $B(10{,}11;21)=0{,}100\\%>0{,}05\\%$, $B(10{,}11;22)=0{,}046\\%\\le0{,}05\\%\\Rightarrow N=22$, tehát $22-21=1$ új munkatárs.\n\nEgyetlen további munkatárs elég ahhoz, hogy a blokkolás a felére csökkenjen."
+    "explain": "**Képlet:** $B(A;N)\\le B_{\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$, $B_{\\max}\\mapsto5\\cdot10^{-4}$\n\n**Számolva:** $B(10{,}11;21)=0{,}100\\%>0{,}05\\%$, $B(10{,}11;22)=0{,}046\\%\\le0{,}05\\%\\Rightarrow N=22$, tehát $22-21=1$ új munkatárs.\n\nEgyetlen további munkatárs elég ahhoz, hogy a blokkolás a felére csökkenjen.\n\nA forgalom nem változik, csak a követelmény lesz szigorúbb, ezért a létszámot kell egyesével növelni, amíg a blokkolás a megengedett érték alá nem kerül. A legkisebb megfelelő létszámot keresed, mert a 23 fő is jó volna, de fölöslegesen sokba kerülne. Figyelj arra, hogy a kérdés az **újabb** munkatársak számára vonatkozik, nem a teljes létszámra, tehát a válasz nem 22."
    },
    {
     "id": "e_forg",
@@ -283,7 +283,7 @@
       "msg": "Ez csak a **növekmény** ($0{,}2\\cdot10{,}11$). Az új forgalom a régi plusz a növekmény: $1{,}2\\cdot10{,}11$."
      }
     ],
-    "explain": "**Képlet:** $A'=1{,}2\\,A$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$\n\n**Számolva:** $A'=1{,}2\\cdot10{,}11=12{,}13\\ \\mathrm{Erl}$"
+    "explain": "**Képlet:** $A'=1{,}2\\,A$\n\n**Behelyettesítés:** $A\\mapsto10{,}11\\ \\mathrm{Erl}$\n\n**Számolva:** $A'=1{,}2\\cdot10{,}11=12{,}13\\ \\mathrm{Erl}$\n\nA forgalom $A=\\lambda h$. Ha a tartási idő nem változik, a forgalom ugyanolyan arányban nő, mint a hívásintenzitás, ezért elég 1,2-vel szorozni. Az új intenzitás $242{,}6\\cdot1{,}2\\approx291$ hívás óránként, és ebből $291\\cdot2{,}5/60\\approx12{,}13$ Erl, tehát a két út ugyanazt adja. Átlagosan nagyjából két munkatársnyi munka jön hozzá az eddigihez."
    },
    {
     "id": "e_letszam",
@@ -324,7 +324,7 @@
       "msg": "A létszám nem arányos a forgalommal ($22\\cdot1{,}2=26{,}4\\to27$). A nagyobb rendszer jobban kihasználható; a táblázatból 25 fő is elég."
      }
     ],
-    "explain": "**Képlet:** $B(A';N)\\le B_{\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A'\\mapsto12{,}13\\ \\mathrm{Erl}$, $B_{\\max}\\mapsto5\\cdot10^{-4}$\n\n**Számolva:** $B(12{,}13;24)=0{,}090\\%>0{,}05\\%$, $B(12{,}13;25)=0{,}043\\%\\le0{,}05\\%\\Rightarrow N=25$\n\nA 20%-os forgalomnövekedéshez csak 3 fővel (kb. 14%-kal) több munkatárs kell: a nagyobb rendszer jobban kihasznált."
+    "explain": "**Képlet:** $B(A';N)\\le B_{\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A'\\mapsto12{,}13\\ \\mathrm{Erl}$, $B_{\\max}\\mapsto5\\cdot10^{-4}$\n\n**Számolva:** $B(12{,}13;24)=0{,}090\\%>0{,}05\\%$, $B(12{,}13;25)=0{,}043\\%\\le0{,}05\\%\\Rightarrow N=25$\n\nA 20%-os forgalomnövekedéshez csak 3 fővel (kb. 14%-kal) több munkatárs kell: a nagyobb rendszer jobban kihasznált.\n\nA keresés ugyanúgy megy, mint az előző pontban, csak most a megnőtt forgalommal. A 24 fő már közel jár a célhoz, de a 0,090% még majdnem kétszerese a megengedettnek, ezért 25 munkatárs kell. A foglaltságuk körülbelül $12{,}13/25\\approx0{,}485$, ami alig több az eddigi 0,481-nél, pedig a blokkolási követelmény közben kétszer olyan szigorú lett. Az a gondolatmenet, hogy 20%-kal több híváshoz 20%-kal több ember kell, 27 főt adna, ami fölösleges."
    },
    {
     "id": "f_valtozas",
@@ -407,7 +407,7 @@
       "msg": "A 10 perc az érkezések **közötti** idő ($T_a$). Az intenzitás ennek reciproka: $1/10$ vásárló percenként."
      }
     ],
-    "explain": "**Képlet:** $\\lambda=\\dfrac{1}{T_a}$\n\n**Behelyettesítés:** $T_a\\mapsto10\\ \\mathrm{perc}$\n\n**Számolva:** $\\lambda=0{,}1\\ \\mathrm{1/perc}$ (óránként 6 vásárló)"
+    "explain": "**Képlet:** $\\lambda=\\dfrac{1}{T_a}$\n\n**Behelyettesítés:** $T_a\\mapsto10\\ \\mathrm{perc}$\n\n**Számolva:** $\\lambda=0{,}1\\ \\mathrm{1/perc}$ (óránként 6 vásárló)\n\nAz érkezések közötti átlagos idő és az intenzitás egymás reciproka: ha átlagosan 10 percenként jön valaki, akkor egy percre átlagosan egytized vásárló jut. Ez átlag, a vásárlók valójában véletlen időközönként érkeznek. Az intenzitásba mindenki beleszámít, az is, akinek már nem jut hely, ezért ezzel a számmal a felajánlott forgalmat lehet összekapcsolni."
    },
    {
     "id": "mi_06",
@@ -527,7 +527,7 @@
       "msg": "Fordítva osztottál. $A=\\lambda h\\Rightarrow h=A/\\lambda$."
      }
     ],
-    "explain": "$A=\\lambda h\\ \\Rightarrow\\ h=\\dfrac{A}{\\lambda}$. Ha $\\lambda$ 1/perc egységű, $h$ percben jön ki."
+    "explain": "A felajánlott forgalom az érkezési intenzitás és az átlagos kiszolgálási idő szorzata. Ezt kell a kiszolgálási időre rendezni:\n\n$$A=\\lambda h\\quad\\Rightarrow\\quad h=\\dfrac{A}{\\lambda}$$\n\nA mértékegység is ellenőrzi a képletet. Az $A$ erlangban mért, valójában mértékegység nélküli szám, a $\\lambda$ egysége 1/perc, így a hányados percben jön ki. A $\\lambda A$ szorzat 1/perc egységű lenne, tehát nem lehet idő.\n\nAzért a felajánlott forgalmat kell beírni, mert a $\\lambda$ is minden érkező vásárlót számol, azokat is, akik nem jutnak be. A számlálónak és a nevezőnek ugyanarra a vásárlói körre kell vonatkoznia."
    },
    {
     "id": "h",
@@ -560,7 +560,7 @@
       "msg": "Ez $\\lambda/A$, fordítva osztottál. $h=A/\\lambda=0{,}6012/0{,}1$."
      }
     ],
-    "explain": "**Képlet:** $h=\\dfrac{A}{\\lambda}$\n\n**Behelyettesítés:** $A\\mapsto0{,}6012\\ \\mathrm{Erl}$, $\\lambda\\mapsto0{,}1\\ \\mathrm{1/perc}$\n\n**Számolva:** $h=\\dfrac{0{,}6012}{0{,}1}=6{,}01\\ \\mathrm{perc}\\approx361\\ \\mathrm{s}$\n\nEgy vásárló átlagosan 6 percet tölt az üzletben. (A hibás „$10\\cdot0{,}6=6$” véletlenül ugyanezt a számot adja, de rossz gondolatmenettel.)"
+    "explain": "**Képlet:** $h=\\dfrac{A}{\\lambda}$\n\n**Behelyettesítés:** $A\\mapsto0{,}6012\\ \\mathrm{Erl}$, $\\lambda\\mapsto0{,}1\\ \\mathrm{1/perc}$\n\n**Számolva:** $h=\\dfrac{0{,}6012}{0{,}1}=6{,}01\\ \\mathrm{perc}\\approx361\\ \\mathrm{s}$\n\nEgy vásárló átlagosan 6 percet tölt az üzletben. (A hibás „$10\\cdot0{,}6=6$” véletlenül ugyanezt a számot adja, de rossz gondolatmenettel.)\n\nUgyanezt a bejutó vásárlókkal is kiszámolhatod. Percenként $0{,}1\\cdot0{,}998=0{,}0998$ vásárló jut be, és átlagosan 0,6 van bent, így $h=0{,}6/0{,}0998\\approx6{,}01$ perc. A két út azért egyezik, mert az elutasított vásárlók vagy mindkét mennyiségből kimaradnak, vagy mindkettőben benne vannak. Az eredmény reális: a kiszolgálás rövidebb az érkezések közötti 10 percnél, ezért van bent átlagosan egynél kevesebb vásárló."
    }
   ],
   "summary": "| mennyiség | érték |\n|---|---|\n| $\\lambda=1/T_a$ | 0,1 1/perc |\n| $A=\\bar n/(1-B)$ | 0,601 Erl |\n| $h=A/\\lambda$ | **≈ 6 perc** (6,01 perc ≈ 361 s) |\n\n**Csapda:** „$A=h\\lambda=10\\cdot0{,}6=6$”. A 10 perc nem $\\lambda$, hanem $1/\\lambda$, a 0,6 nem idő, hanem forgalom. A szám véletlenül egyezik, a levezetés rossz.",
@@ -616,7 +616,7 @@
       "msg": "Keverted az időegységeket: $420$ hívás/óra és $3$ perc. Órában a tartási idő $0{,}05$ óra, vagy maradj percben: $7\\cdot3$."
      }
     ],
-    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto7$ hívás/perc, $h\\mapsto3$ perc\n\n**Számolva:** $A=7\\cdot3=21\\ \\mathrm{Erl}$\n\nÁtlagosan 21 hívás van egyszerre folyamatban."
+    "explain": "**Képlet:** $A=\\lambda h$\n\n**Behelyettesítés:** $\\lambda\\mapsto7$ hívás/perc, $h\\mapsto3$ perc\n\n**Számolva:** $A=7\\cdot3=21\\ \\mathrm{Erl}$\n\nÁtlagosan 21 hívás van egyszerre folyamatban.\n\nA felajánlott forgalom az időegység alatt érkező hívások száma szorozva az átlagos tartási idővel. Mindkét adat percre vonatkozik, ezért nem kell átváltani, és a perc kiesik. A 21 Erl azt jelenti, hogy ennyi vonal lenne átlagosan foglalt, ha egyetlen hívás sem veszne el. Pontosan 21 vonal azonban kevés lenne, mert a hívások véletlenszerűen torlódnak, és ilyenkor körülbelül minden hatodik elveszne."
    },
    {
     "id": "B31",
@@ -649,7 +649,7 @@
       "msg": "A nevezőből kimaradt az $A\\,B(30)$ tag: $\\dfrac{0{,}2855}{31+0{,}2855}$, nem $\\dfrac{0{,}2855}{31}$."
      }
     ],
-    "explain": "**Képlet:** $B_N=\\dfrac{A\\,B_{N-1}}{N+A\\,B_{N-1}}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $B_{N-1}\\mapsto0{,}01359$, $N\\mapsto31$\n\n**Számolva:** $B_{31}=\\dfrac{0{,}2855}{31{,}2855}=0{,}00912=0{,}91\\,\\%$"
+    "explain": "**Képlet:** $B_N=\\dfrac{A\\,B_{N-1}}{N+A\\,B_{N-1}}$\n\n**Behelyettesítés:** $A\\mapsto21\\ \\mathrm{Erl}$, $B_{N-1}\\mapsto0{,}01359$, $N\\mapsto31$\n\n**Számolva:** $B_{31}=\\dfrac{0{,}2855}{31{,}2855}=0{,}00912=0{,}91\\,\\%$\n\nA rekurzió azért hasznos, mert nem kell hozzá nagy faktoriálisokkal számolni, az eggyel kevesebb vonalra kapott értékből egy lépésben megvan a következő. Először az $A\\,B_{30}=21\\cdot0{,}01359\\approx0{,}2855$ szorzatot számold ki, mert ez a számlálóban és a nevezőben is szerepel. A blokkolást arányként kell beírni, nem százalékban. Az eredmény kisebb $B_{30}$-nál, ahogy annak lennie is kell, hiszen eggyel több vonalnál ritkábban foglalt mindegyik."
    },
    {
     "id": "N",
@@ -690,7 +690,7 @@
       "msg": "32 vonallal is teljesül a feltétel, de nem ez a legkisebb: már $B(31)=0{,}91\\,\\%\\le1\\,\\%$."
      }
     ],
-    "explain": "**Képlet:** $N=\\min\\{N:\\ A_{\\max}(N)\\ge A\\}$\n\n**Behelyettesítés:** $A\\mapsto21$ Erl, $A_{\\max}(30)\\mapsto20{,}34$ Erl, $A_{\\max}(31)\\mapsto21{,}19$ Erl\n\n**Számolva:** $20{,}34<21\\le21{,}19$ → $N=31$\n\nRekurzióval ugyanez: $B(30)=1{,}36\\,\\%>1\\,\\%$, $B(31)=0{,}91\\,\\%\\le1\\,\\%$.\n\n| $N$ | $B(N;\\,21\\ \\mathrm{Erl})$ | $\\le1\\,\\%$? |\n|---|---|---|\n| 29 | 1,97 % | nem |\n| 30 | 1,36 % | nem |\n| 31 | 0,91 % | igen |\n| 32 | 0,60 % | igen |"
+    "explain": "**Képlet:** $N=\\min\\{N:\\ A_{\\max}(N)\\ge A\\}$\n\n**Behelyettesítés:** $A\\mapsto21$ Erl, $A_{\\max}(30)\\mapsto20{,}34$ Erl, $A_{\\max}(31)\\mapsto21{,}19$ Erl\n\n**Számolva:** $20{,}34<21\\le21{,}19$ → $N=31$\n\nRekurzióval ugyanez: $B(30)=1{,}36\\,\\%>1\\,\\%$, $B(31)=0{,}91\\,\\%\\le1\\,\\%$.\n\n| $N$ | $B(N;\\,21\\ \\mathrm{Erl})$ | $\\le1\\,\\%$? |\n|---|---|---|\n| 29 | 1,97 % | nem |\n| 30 | 1,36 % | nem |\n| 31 | 0,91 % | igen |\n| 32 | 0,60 % | igen |\n\nAz a legkisebb vonalszám kell, amelynél a rendszer 1%-os torlódás mellett legalább 21 Erl forgalmat elvisel. A 30 vonal csak 20,34 Erl-re elég, a 31 már 21,19 Erl-re, ezért itt kell megállni. A 32 vonal is teljesítené a feltételt, de a feladat a legkevesebbet kéri. A 21 Erl forgalomhoz képest 10 vonal a tartalék, ez fogadja a véletlen csúcsokat."
    }
   ],
   "summary": "| | eredmény |\n|---|---|\n| a) felajánlott forgalom | $A=7\\cdot3=21$ Erl |\n| b) kiszolgálók | $N=31$ ($B(31)=0{,}91\\,\\%$, $B(30)=1{,}36\\,\\%$) |\n\n**Csapdák:** a forgalom szorzat ($\\lambda h$), azonos időegységgel; a feltételt teljesítő **legkisebb** $N$ kell, és 30 vonal még kevés. A képen látható hallgatói megoldás (21 Erl, 31 kiszolgáló) helyes.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A b)-hez az egyetlen adat a diagram volt, de a forgalomtengely számai olvashatatlanok. A görbék alapján a tengely kb. 0–30 Erl, 1 Erl-es rácsokkal; a döntéshez viszont 0,2 Erl pontosság kellene ($A_{\\max}(30)=20{,}34$, $A_{\\max}(31)=21{,}19$ Erl, a forgalom 21 Erl). Pontosítva: a feladat megadja az 1 %-os táblázatsort (Erlang-B rekurzióval számolva), a diagram tájékoztatásul marad.\n- A modell nem volt kimondva. Pontosítva: veszteséges rendszer, Poisson-beérkezés, Erlang-B.\n- „percenként hét hívást kapnak”: pontosítva átlagosan, a forgalmas órában; „kiszolgáló egység”: pontosítva „legalább hány kiszolgáló”, mert a legkisebb megfelelő szám a kérdés.\n- A végeredmény nem változott (21 Erl, 31 kiszolgáló).",
@@ -966,7 +966,7 @@
       }
      ]
     },
-    "explain": "$\\lambda_i=n_i/T_i$ és $A_i=\\lambda_i h_i$, tehát $A_i=\\dfrac{n_i h_i}{T_i}$: az időszakban hívásokkal töltött idő osztva az időszak hosszával."
+    "explain": "A forgalom azt adja meg, hogy átlagosan hány hívás van egyszerre folyamatban. Két lépésben jutsz el hozzá:\n\n1. A hívásintenzitás az időegységre jutó hívások száma: $\\lambda_i=\\dfrac{n_i}{T_i}$.\n2. A forgalom az intenzitás és az átlagos tartási idő szorzata: $A_i=\\lambda_i h_i=\\dfrac{n_i\\,h_i}{T_i}$.\n\nA számlálóban lévő $n_i h_i$ az összes hívással töltött idő, a nevezőben az időszak hossza áll. Ha például 120 perc alatt összesen 1200 percnyi beszélgetés zajlik, akkor átlagosan 10 hívásnak kell egyszerre folynia.\n\nAz $n_i h_i$ szorzat önmagában még perc egységű, tehát nem lehet forgalom. A $T_i$-t és a $h_i$-t ugyanabban az egységben kell beírni, itt mindkettőt percben."
    },
    {
     "id": "a_A1",
@@ -1007,7 +1007,7 @@
       "msg": "Kimaradt a tartási idő ($400/120$ a hívásintenzitás, 1/perc). Szorozd a 3 perccel."
      }
     ],
-    "explain": "**Képlet:** $A_1=\\dfrac{n_1 h_1}{T_1}$\n\n**Behelyettesítés:** $n_1\\mapsto400$, $h_1\\mapsto3\\ \\mathrm{perc}$, $T_1\\mapsto120\\ \\mathrm{perc}$\n\n**Számolva:** $A_1=\\dfrac{1200}{120}=10\\ \\mathrm{Erl}$\n\nA másik három időszak ugyanígy számolható."
+    "explain": "**Képlet:** $A_1=\\dfrac{n_1 h_1}{T_1}$\n\n**Behelyettesítés:** $n_1\\mapsto400$, $h_1\\mapsto3\\ \\mathrm{perc}$, $T_1\\mapsto120\\ \\mathrm{perc}$\n\n**Számolva:** $A_1=\\dfrac{1200}{120}=10\\ \\mathrm{Erl}$\n\nA másik három időszak ugyanígy számolható.\n\nKét óra alatt 400 hívás érkezik, és mindegyik átlagosan 3 percig tart, ez összesen 1200 percnyi beszélgetés. Ez csak úgy fér bele 120 percbe, ha átlagosan 10 hívás folyik egyszerre. A 9:00 és 11:00 közötti két órát percre kell váltani, mert a hívások hossza is percben van megadva. Ha 2-vel osztanál 120 helyett, 600 jönne ki, ami láthatóan irreális lenne."
    },
    {
     "id": "a_A",
@@ -1105,7 +1105,7 @@
       "msg": "Ez az átlagos 15,33 Erl-re méretezett érték; a csúcsban 10,2 % lenne a torlódás. $A=24$ Erl-re kell méretezni."
      }
     ],
-    "explain": "**Képlet:** $P_B(A;N)\\le P_{B,\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto24\\ \\mathrm{Erl}$, $P_{B,\\max}\\mapsto0{,}005$\n\n**Számolva:** $P_B(24;35)=0{,}751\\%$, $P_B(24;36)=0{,}498\\%\\le0{,}5\\%\\Rightarrow N=36$\n\nA diagramon a metszéspont gyakorlatilag a 36-os görbén van (kicsivel 0,5 % alatt). Bizonytalan leolvasásnál a nagyobb görbét választjuk."
+    "explain": "**Képlet:** $P_B(A;N)\\le P_{B,\\max}$, a legkisebb ilyen $N$\n\n**Behelyettesítés:** $A\\mapsto24\\ \\mathrm{Erl}$, $P_{B,\\max}\\mapsto0{,}005$\n\n**Számolva:** $P_B(24;35)=0{,}751\\%$, $P_B(24;36)=0{,}498\\%\\le0{,}5\\%\\Rightarrow N=36$\n\nA diagramon a metszéspont gyakorlatilag a 36-os görbén van (kicsivel 0,5 % alatt). Bizonytalan leolvasásnál a nagyobb görbét választjuk.\n\nA blokkolás a vonalszám növelésével csökken, ezért addig kell a táblázatban jobbra lépni, amíg az érték először 0,5% alá nem kerül. A 35 vonal még nem elég, a 36 viszont éppen megfelel. A diagramon a 24 Erl-hez és a 0,5%-hoz húzott segédvonalak metszéspontját kell keresni. A 36 vonal a 24 Erl átlagos forgalom másfélszerese, a különbség a véletlen torlódások miatt szükséges tartalék."
    },
    {
     "id": "c_rho",
@@ -1146,7 +1146,7 @@
       "msg": "Ez $1-\\rho$, a szabad idő aránya."
      }
     ],
-    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-P_B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto24\\ \\mathrm{Erl}$, $P_B\\mapsto0{,}00498$, $N\\mapsto36$\n\n**Számolva:** $\\rho=\\dfrac{23{,}88}{36}=0{,}663\\approx66\\%$\n\nA csúcsidőszakban a vonalak átlagosan 66 %-ban foglaltak."
+    "explain": "**Képlet:** $\\rho=\\dfrac{A\\,(1-P_B)}{N}$\n\n**Behelyettesítés:** $A\\mapsto24\\ \\mathrm{Erl}$, $P_B\\mapsto0{,}00498$, $N\\mapsto36$\n\n**Számolva:** $\\rho=\\dfrac{23{,}88}{36}=0{,}663\\approx66\\%$\n\nA csúcsidőszakban a vonalak átlagosan 66 %-ban foglaltak.\n\nA vonalakat csak a lebonyolított forgalom foglalja, ezért a felajánlott 24 Erl-ből le kell vonni az elvesző részt: $24\\cdot0{,}99502\\approx23{,}88$ Erl. Átlagosan tehát közel 24 vonal foglalt a 36 közül, ami kétharmad körüli arány. Ez a legforgalmasabb időszakra igaz. A többi időszakban ugyanennyi vonalra kevesebb hívás jut, ezért ott a kihasználtság is kisebb."
    }
   ],
   "summary": "| alkérdés | eredmény |\n|---|---|\n| (a) | $A_i=10;\\ 20;\\ 24;\\ 7{,}33$ Erl, a csúcs (13–15 h): **24 Erl** |\n| (b) | $P_B(24;35)=0{,}751\\%$, $P_B(24;36)=0{,}498\\%\\Rightarrow$ **36** vonal |\n| (c) | $\\rho=24\\cdot(1-0{,}005)/36\\approx$ **66 %** |\n\n**Csapdák:** ne a nyolcórás átlaggal (15,33 Erl) méretezz; a 2 órás időszak 120 perc; a full-duplex vonal mindkét irányt viszi (nem kell kétszer annyi).",
