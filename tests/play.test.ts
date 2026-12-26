@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { formulaEquivalent, formulaTiles, numberMatches, parseNumber, termMatches } from '../src/lib/answer'
 import { check, solved } from '../src/components/Player'
 import { calcAnswer } from '../src/components/Guided'
-import { calcEval, checkFormula, checkSubst, numberOk } from '../src/lib/guided'
+import { calcEval, checkFormula, checkOps, checkSubst, numberOk } from '../src/lib/guided'
 
 const all: any[] = []
 for (const c of readdirSync('public/data/ex')) for (const f of readdirSync(`public/data/ex/${c}`)) all.push(...JSON.parse(readFileSync(`public/data/ex/${c}/${f}`, 'utf8')))
@@ -52,6 +52,7 @@ describe('every step can be played', () => {
       const g = s.guide
       if (!g?.rhs) return
       if (!checkFormula(g, g.vars)) return 'right formula refused'
+      if (g.orhs && !checkOps(g, g.oslot.map((k: number) => [...g.vars, ...g.ops][k]))) return 'right formula refused with operator slots'
       if (g.vals && !checkSubst(g, g.vals.map((v: any) => v.tex))) return 'right substitution refused'
       if (g.ftiles?.every((t: string) => g.vars.includes(t))) return 'no wrong symbol among the tiles'
       if (g.prefill && !numberOk(calcEval(g.prefill)!, true, { unit: a.unit, value: a.value, tol: a.tol ?? 0.01, alt: a.alt ?? [] })) return 'calculation gives another result'

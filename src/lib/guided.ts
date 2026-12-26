@@ -492,6 +492,13 @@ export function checkFormula(s: GNum, fill: string[]): boolean {
     return want !== null && got !== null && same(got, want)
   })
 }
+/** symbols and operators in slots; a symbol that occurs twice has two slots, and both must hold the same tile */
+export function checkOps(s: GNum, fill: string[]): boolean {
+  const comb: string[] = []
+  for (const [i, t] of fill.entries()) { const k = s.oslot![i]; if (comb[k] !== undefined && comb[k] !== t) return false; comb[k] = t }
+  const nv = s.vars!.length
+  return s.ops!.every((o, j) => comb[nv + j] === o) && checkFormula(s, comb.slice(0, nv))
+}
 /** substitution slots filled with value tiles */
 export function checkSubst(s: GNum, fill: string[]): boolean {
   if (fill.every((t, k) => t === s.vals![k].tex)) return true

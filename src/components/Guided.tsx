@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import katex from 'katex'
 import '../lib/katexmacros'
 import { K, buzz, shuffled, useRound, Banner, fmtSI, type Res, type Verdict } from './labkit'
-import { calcEval, calcStr, CPF, unitOf, numberOk, checkFormula, checkSubst, fillTex, valRhs, inForm, displayFracs, OP_TILES, type GTask, type GStep, type GNum } from '../lib/guided'
+import { calcEval, calcStr, CPF, unitOf, numberOk, checkFormula, checkOps, checkSubst, fillTex, valRhs, inForm, displayFracs, OP_TILES, type GTask, type GStep, type GNum } from '../lib/guided'
 import { naturalOrder, formulaEquivalent, exprToTex } from '../lib/answer'
 import { PracticeBtn } from './PracticeBtn'
 import { FormulaInput, TermInput, Practice, XBox, BOX_NOTE } from './inputs'
@@ -213,11 +213,8 @@ function FormulaStage({ s, verdict, answer, onForm }: { s: GNum; verdict: Verdic
 /** symbols and operators both go in slots (short formulas) */
 function OpSlots({ s, head, correct, verdict, answer }: { s: GNum; head: string; correct: string; verdict: Verdict; answer: Ans }) {
   const tiles = useMemo(() => [...s.ftiles!, ...OP_TILES], [s])
-  return <TexSlots head={head} rhs={s.orhs!} n={s.oslot!.length} tiles={tiles} verdict={verdict} solution={s.oslot!.map((k) => [...s.vars!, ...s.ops!][k])} onFull={(f) => {
-    const nv = s.vars!.length
-    const comb: string[] = []
-    f.forEach((t, i) => { comb[s.oslot![i]] = t })
-    const ok = s.ops!.every((o, j) => comb[nv + j] === o) && checkFormula(s, comb.slice(0, nv))
+  return <TexSlots head={head} rhs={s.orhs!} n={s.oslot!.length} tiles={tiles} reuse={new Set(s.oslot).size < s.oslot!.length} verdict={verdict} solution={s.oslot!.map((k) => [...s.vars!, ...s.ops!][k])} onFull={(f) => {
+    const ok = checkOps(s, f)
     answer(ok, ok ? '' : 'Helyesen: ' + correct)
   }} />
 }
