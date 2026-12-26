@@ -65,6 +65,8 @@ to **understand** the question, **really decide** the answer, and **learn why** 
   the right answer, and the mistake can really be made with the options on the screen.
 - **E4 [auto]** Prompts, options, hints and feedback do not talk about our sources ("a hallgató ezt jelölte", "a javító", "a
   gyűjtemény szerint", "kiegészítés"). Give the reason itself. Notes on sources go to `summary`.
+- **E8 [auto]** A selection can be taken back and this is visible at once, on a phone too. `:hover` styles stand only inside
+  `@media (hover: hover)` and never look like the selected state.
 - **E5** One symbol means one thing within an exercise, with one sign. A rule of thumb in a hint must hold for that task.
 
 ## P. Practice behind exam tasks

@@ -60,3 +60,13 @@ describe('every step can be played', () => {
     expect(bad).toEqual([])
   })
 })
+
+describe('touch screens', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8').split('\n').filter((l) => l.includes(':hover'))
+  it('hover styles apply only where there is a real pointer (on a phone they stick to the last tapped element)', () => {
+    expect(css.filter((l) => !/^@media \(hover: hover\)/.test(l))).toEqual([])
+  })
+  it('an option under the pointer does not look like a selected one', () => {
+    expect(css.filter((l) => /\.(choice|full-opt|star):hover/.test(l) && /--blue-soft|--star\)/.test(l))).toEqual([])
+  })
+})
