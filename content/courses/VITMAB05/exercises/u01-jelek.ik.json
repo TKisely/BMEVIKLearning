@@ -44,7 +44,7 @@
       "msg": "Ez $\\sqrt2$, a két effektív érték összege vagy egy szinusz csúcstényezője. A csúcsérték a jel legnagyobb pillanatértéke: $s(0)=2$."
      }
     ],
-    "explain": "**Képlet:** $s_{\\max}=A_1+A_2$, mert $t=0$-ban mindkét tag egyszerre maximális\n\n**Behelyettesítés:** $A_1\\mapsto1$, $A_2\\mapsto1$\n\n**Számolva:** $s_{\\max}=s(0)=1+1=2$\n\n$t=1/f_0$-nál pedig $\\cos\\pi+\\cos3\\pi=-2$, tehát a jel $-2$ és $+2$ között változik."
+    "explain": "**Képlet:** $s_{\\max}=A_1+A_2$, mert $t=0$-ban mindkét tag egyszerre maximális\n\n**Behelyettesítés:** $A_1\\mapsto1$, $A_2\\mapsto1$\n\n**Számolva:** $s_{\\max}=s(0)=1+1=2$\n\n$t=1/f_0$-nál pedig $\\cos\\pi+\\cos3\\pi=-2$, tehát a jel $-2$ és $+2$ között változik.\n\nA felső korlát abból jön, hogy egy koszinusz abszolút értéke soha nem nagyobb 1-nél, ezért $|s(t)|\\le|\\cos(\\pi f_0t)|+|\\cos(3\\pi f_0t)|\\le1+1=2$. Ez önmagában még csak becslés. Csúcsértékké attól válik, hogy a jel egy konkrét időpontban, például $t=0$-ban el is éri. A teljes indokláshoz tehát két dolgot kell leírnod: a korlátot és az időpontot, amelyben egyenlőség áll fenn."
    },
    {
     "id": "miert_a",
@@ -73,7 +73,7 @@
       }
      ]
     },
-    "explain": "Az összeg legfeljebb $1+1=2$ lehet, és $t=0$-ban el is éri, mert mindkét tag nulla fázisú koszinusz."
+    "explain": "Az összeg legfeljebb $1+1=2$ lehet, mert egyik koszinusz sem lehet nagyobb 1-nél. Ezt a korlátot a jel csak akkor éri el, ha van olyan időpont, amelyben mindkét tag egyszerre 1. Itt $t=0$ ilyen, mert mindkét tag nulla fázisú koszinusz, és $\\cos0=1$.\n\nA frekvenciák egész számú aránya ehhez nem elég, az csak azt biztosítja, hogy az összeg periodikus. A $\\cos x+\\sin3x$ jelnél például ugyanez a frekvenciaarány, mégsem éri el a 2-t: ahol $\\cos x=\\pm1$, ott $\\sin3x=0$. A csúcsértékek összeadását ezért mindig indokolni kell a fázisokkal."
    },
    {
     "id": "ortog",
@@ -102,7 +102,7 @@
       }
      ]
     },
-    "explain": "$s^2$ átlagában a $2\\cos(\\pi f_0t)\\cos(3\\pi f_0t)$ keresztszorzat átlaga egy közös periódusra ($2/f_0$) nulla, mert a frekvenciák különböznek (ortogonálisak). Így $\\overline{s^2}=\\tfrac{A_1^2}2+\\tfrac{A_2^2}2$."
+    "explain": "A jel négyzete három tagból áll:\n\n$$s^2(t)=\\cos^2(\\pi f_0t)+\\cos^2(3\\pi f_0t)+2\\cos(\\pi f_0t)\\cos(3\\pi f_0t)$$\n\nA keresztszorzat a szorzatból összeget adó azonossággal $\\cos(2\\pi f_0t)+\\cos(4\\pi f_0t)$. A közös periódus $2/f_0$, ez alatt az első tag 2, a második 4 teljes periódust fut be, ezért mindkettő átlaga nulla. Ezt nevezzük ortogonalitásnak.\n\nA megmaradó két négyzetes tag átlaga adja a teljesítményt: $\\overline{s^2}=\\tfrac{A_1^2}2+\\tfrac{A_2^2}2$. A keresztszorzat azért tűnik el, mert a két frekvencia különbözik. Az amplitúdóktól és a kezdőfázisoktól ez nem függ."
    },
    {
     "id": "seff",
@@ -151,7 +151,7 @@
       "msg": "Ez a csúcsérték. Az effektív érték a négyzetes közép gyöke."
      }
     ],
-    "explain": "**Képlet:** $S_\\mathrm{eff}=\\sqrt{\\dfrac{A_1^2}2+\\dfrac{A_2^2}2}$\n\n**Behelyettesítés:** $A_1\\mapsto1$, $A_2\\mapsto1$\n\n**Számolva:** $S_\\mathrm{eff}=\\sqrt{0{,}5+0{,}5}=1$\n\nA csúcstényező így $2/1=2$, nagyobb, mint egyetlen szinuszé ($\\sqrt2$)."
+    "explain": "**Képlet:** $S_\\mathrm{eff}=\\sqrt{\\dfrac{A_1^2}2+\\dfrac{A_2^2}2}$\n\n**Behelyettesítés:** $A_1\\mapsto1$, $A_2\\mapsto1$\n\n**Számolva:** $S_\\mathrm{eff}=\\sqrt{0{,}5+0{,}5}=1$\n\nA csúcstényező így $2/1=2$, nagyobb, mint egyetlen szinuszé ($\\sqrt2$).\n\nEgy $A$ amplitúdójú koszinusz négyzetének átlaga $A^2/2$, ezért mindkét tag 0,5 teljesítményt ad. Ezeket azért szabad összeadni, mert a két frekvencia különbözik. Gyököt csak a végén, az összegből vonj. Ha a két effektív értéket adnád össze, $0{,}707+0{,}707\\approx1{,}41$ jönne ki, ami hibás. Az eredmény jelentése: ez a jel egy ellenálláson átlagosan ugyanannyi hőt termel, mint egy 1 értékű állandó jel."
    }
   ],
   "summary": "| | eredmény |\n|---|---|\n| a) csúcsérték | $s_{\\max}=2$ ($t=0$-ban mindkét tag 1) |\n| b) effektív érték | $S_\\mathrm{eff}=\\sqrt{1/2+1/2}=1$ |\n\n**Csapda:** az effektív értékek nem adódnak össze ($1{,}414$ hibás); különböző frekvenciáknál a teljesítmények adódnak. A képen látható hallgatói megoldás (2 és 1) helyes.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- „csúcsértéke?”: kétértelmű volt (legnagyobb pillanatérték 2, vagy csúcstól csúcsig 4). Pontosítva: $|s(t)|$ legnagyobb értéke, ahogy a tárgy a csúcsértéket (csúcstényezőt) használja.\n- „effektív értéke?”: az átlagolás ideje hiányzott. Pontosítva: egy teljes közös periódus ($2/f_0$).\n- A $\\pi f_0t$-ből hiányzik a szokásos 2-es szorzó (az összetevők $f_0/2$ és $3f_0/2$ frekvenciájúak). Lehet elírás, de az eredményt nem befolyásolja, ezért maradt.\n- A mértékegység hiányzott; pontosítva: dimenzió nélküli. A végeredmény nem változott (2 és 1).",
