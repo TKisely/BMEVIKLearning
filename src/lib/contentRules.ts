@@ -75,6 +75,8 @@ export function checkExercise(e: any): { errors: Finding[]; warnings: Finding[] 
         if (a.kind === 'choice' && t.length > 6 && strip(s.prompt).includes(t) && !wrong.some((w: any) => strip(s.prompt).includes(strip(w.text)))) err('Q4', `a kérdés tartalmazza a választ: ${o.text}`)
       }
     }
+    // a bare number with no relation behind it is a guess: lead up to it, or a reader confirms it is a plain count or reading
+    if (a.kind === 'number' && ['vizsgafeladat', 'zh-feladat'].includes(e.tipus) && !/\*\*Képlet:\*\*/.test(s.explain ?? '')) err('N6', 'szám a semmiből: nincs képlet, amiből kijön (rávezető lépés kell)')
     if (a.kind === 'number' && Math.abs(a.value) > 10) {
       const v = String(a.value).replace('.', ',').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       const re = new RegExp(`(?:=|\\\\approx)\\s*-?${v}(?![\\d,])`)

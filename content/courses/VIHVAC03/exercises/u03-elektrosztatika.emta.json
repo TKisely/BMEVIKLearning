@@ -203,7 +203,10 @@
      "value": 2,
      "unit": ""
     },
-    "explain": "$\\phi$ $x$-től és $y$-tól függ, a $z$ szerinti derivált nulla."
+    "explain": "$\\phi$ $x$-től és $y$-tól függ, a $z$ szerinti derivált nulla.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "E",
@@ -1639,7 +1642,10 @@
      "value": 2,
      "unit": "nC"
     },
-    "explain": "$\\oint_A\\mathbf D\\,\\mathrm d\\mathbf A=Q=2$ nC."
+    "explain": "$\\oint_A\\mathbf D\\,\\mathrm d\\mathbf A=Q=2$ nC.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "lap",

@@ -1027,7 +1027,10 @@
       "msg": "Számold végig a párokat: 1→0 ($T$), 0→1 ($2T$), 1→1 ($3T$), 1→0 ($4T$). Három helyen változik a bit."
      }
     ],
-    "explain": "| határ | vivő ott | bit | $s$ előtte | $s$ utána | |\n|---|---|---|---|---|---|\n| $T$ | $-1$ | 1→0 | $-1$ | $+1$ | ugrás |\n| $2T$ | $+1$ | 0→1 | $-1$ | $+1$ | ugrás |\n| $3T$ | $-1$ | 1→1 | $-1$ | $-1$ | folytonos |\n| $4T$ | $+1$ | 1→0 | $+1$ | $-1$ | ugrás |\n\n**3** ugrás ($T$, $2T$, $4T$); mindegyik $180^\\circ$-os, és a jel értéke ott $\\pm1$ között vált."
+    "explain": "| határ | vivő ott | bit | $s$ előtte | $s$ utána | |\n|---|---|---|---|---|---|\n| $T$ | $-1$ | 1→0 | $-1$ | $+1$ | ugrás |\n| $2T$ | $+1$ | 0→1 | $-1$ | $+1$ | ugrás |\n| $3T$ | $-1$ | 1→1 | $-1$ | $-1$ | folytonos |\n| $4T$ | $+1$ | 1→0 | $+1$ | $-1$ | ugrás |\n\n**3** ugrás ($T$, $2T$, $4T$); mindegyik $180^\\circ$-os, és a jel értéke ott $\\pm1$ között vált.",
+    "reviewed": [
+     "N6"
+    ]
    }
   ],
   "summary": "- a) $T=1{,}5\\,T_v$, összesen 7,5 vivőperiódus; a szinuszos jel a $T$, $2T$, $4T$ bithatáron $180^\\circ$-ot ugrik, $3T$-nél (1→1) folytonos. Szaggatva a végig $+\\cos$ vivő: 1-es biteknél fedi a jelet, 0-soknál annak ellentettje.\n- b) $1\\to+U\\cos(2\\pi f_vt)$ ($0^\\circ$), $0\\to-U\\cos(2\\pi f_vt)$ ($180^\\circ$); a fordított is jó, ha egyértelmű.\n\n**Csapdák:** a vivő **szinuszos**, nem négyszög (az csak a vezérlőjel). A bithatár 1,5 periódusonként felváltva völgyre és csúcsra esik.",
@@ -1196,7 +1199,10 @@
       "msg": "Hat bit között csak öt határ van, és ugrás csak ott, ahol a bit változik."
      }
     ],
-    "explain": "| szimbólum | bit | $d_k$ | idő ($T_v$) | a vivőhöz képest | a jel indul |\n|---|---|---|---|---|---|\n| 1 | 0 | −1 | 0–1,5 | ellentétes | lefelé |\n| 2 | 0 | −1 | 1,5–3 | ellentétes | felfelé |\n| 3 | 1 | +1 | 3–4,5 | egybeesik | felfelé (törés) |\n| 4 | 1 | +1 | 4,5–6 | egybeesik | lefelé |\n| 5 | 0 | −1 | 6–7,5 | ellentétes | lefelé (törés) |\n| 6 | 1 | +1 | 7,5–9 | egybeesik | lefelé (törés) |\n\nTörések: $t=3T_v$, $6T_v$ és $7{,}5T_v$-nél."
+    "explain": "| szimbólum | bit | $d_k$ | idő ($T_v$) | a vivőhöz képest | a jel indul |\n|---|---|---|---|---|---|\n| 1 | 0 | −1 | 0–1,5 | ellentétes | lefelé |\n| 2 | 0 | −1 | 1,5–3 | ellentétes | felfelé |\n| 3 | 1 | +1 | 3–4,5 | egybeesik | felfelé (törés) |\n| 4 | 1 | +1 | 4,5–6 | egybeesik | lefelé |\n| 5 | 0 | −1 | 6–7,5 | ellentétes | lefelé (törés) |\n| 6 | 1 | +1 | 7,5–9 | egybeesik | lefelé (törés) |\n\nTörések: $t=3T_v$, $6T_v$ és $7{,}5T_v$-nél.",
+    "reviewed": [
+     "N6"
+    ]
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) lépték | $T=1{,}5\\,T_v$, a 6 bit 9 vivőperiódus |\n| a) határok | a vivő nullátmeneteinél; törés a bitváltásoknál ($3T_v$, $6T_v$, $7{,}5T_v$) |\n| b) szabály | $s(t)=d_kA\\sin(2\\pi f_vt)$; $1\\mapsto+A\\sin$, $0\\mapsto-A\\sin$ |\n\n**Csapdák:** $T/T_v=f_v/R_s=1{,}5$ (nem 2/3); a szabályt egyértelműen, egyféleképpen kell megadni (a K09 lapon a mondat és a képlet ellentmond egymásnak); a jel a határokon folytonos, mert azok nullátmenetek.\n\n**Eltérés az eredeti (2021-es) szövegtől:**\n- A vivő alakja és kezdőfázisa hiányzott, pedig a rajz ettől függ. $A\\sin$ vivővel a szimbólumhatárok nullátmenetek, és a jel folytonos. $A\\cos$ vivővel a bitváltásnál $+A$-ból $-A$-ba ugrana. Pontosítva: $A\\sin(2\\pi f_vt)$, az első bit $t=0$-ban kezdődik (mint a K09 lapon).\n- „Definiálja … az alkalmazott összerendelési szabályt”: a szabályt a megoldóra bízta, így két helyes rajz volt. Pontosítva: 1 ↔ azonos fázis, 0 ↔ ellentétes fázis (a K09 lap bekeretezett szabálya). A b) így a képletes felírást kéri.\n- „NRZ (négyszög)jel”: unipoláris jellel OOK lenne, nem BPSK. Pontosítva: bipoláris (±1).\n- A bitsorrend hiányzott, pontosítva: balról jobbra.\n- Az eredmény nem változott: $T=1{,}5\\,T_v$, 9 vivőperiódus, fázisugrás $3T_v$-nél, $6T_v$-nél és $7{,}5T_v$-nél.",

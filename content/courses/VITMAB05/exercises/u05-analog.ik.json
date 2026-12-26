@@ -3680,7 +3680,10 @@
       "msg": "Az 5 a fázislöket (a $\\sin$ előtti szorzó), nem a kezdőfázis."
      }
     ],
-    "explain": "$\\varphi_0=9\\ \\mathrm{rad}$, ami $2\\pi$-vel csökkentve $9-2\\pi=2{,}72\\ \\mathrm{rad}\\approx155{,}7^\\circ$ (mindkettő helyes). A $+9$ nem fázislöket, a löketnél nem kell vele számolni."
+    "explain": "$\\varphi_0=9\\ \\mathrm{rad}$, ami $2\\pi$-vel csökkentve $9-2\\pi=2{,}72\\ \\mathrm{rad}\\approx155{,}7^\\circ$ (mindkettő helyes). A $+9$ nem fázislöket, a löketnél nem kell vele számolni.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "fm",

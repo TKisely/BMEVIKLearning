@@ -859,7 +859,10 @@
       "msg": "A $+3$-as sorban felfelé nincs küszöb (és a $-3$-asban lefelé), oda a farok nem okoz hibát. A középső két sorban 2–2, a szélsőkben 1–1 hiba van."
      }
     ],
-    "explain": "**6 hibás eset:** $+1$ sorban 2 ($-0{,}1$ és $2{,}6$), $-1$ sorban 2 ($-2{,}6$ és $0{,}1$), $+3$ és $-3$ sorban 1–1 ($2{,}4$, $-2{,}4$). Minden hiba oka: $3\\cdot0{,}45=1{,}35>1{,}25$."
+    "explain": "**6 hibás eset:** $+1$ sorban 2 ($-0{,}1$ és $2{,}6$), $-1$ sorban 2 ($-2{,}6$ és $0{,}1$), $+3$ és $-3$ sorban 1–1 ($2{,}4$, $-2{,}4$). Minden hiba oka: $3\\cdot0{,}45=1{,}35>1{,}25$.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "c_szem",

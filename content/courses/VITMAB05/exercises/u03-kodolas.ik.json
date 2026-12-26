@@ -43,7 +43,10 @@
       "msg": "Az „egyik félben sincs” nem lehetséges: a szemcsék a tartályban vannak, tehát valamelyik félben ott vannak."
      }
     ],
-    "explain": "Három lehetőség: **B** (csak bal), **J** (csak jobb), **BJ** (mindkettő). A szemcsék számát nem kell feljegyezni, csak a jelenlétet."
+    "explain": "Három lehetőség: **B** (csak bal), **J** (csak jobb), **BJ** (mindkettő). A szemcsék számát nem kell feljegyezni, csak a jelenlétet.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "M",
@@ -2341,7 +2344,10 @@
       "msg": "Ez a 11111 súlya. A $d_{\\min}$ a **legkisebb** nem nulla súly, és a többi 6 kódszó súlya is számít."
      }
     ],
-    "explain": "$d_{\\min}\\le2$ a Hamming-korlátból, és a 2 elérhető (pl. a b) részbeli kóddal). Mind a 16 megengedett $\\mathbf B$-t végigpróbálva a legnagyobb $d_{\\min}$ valóban 2."
+    "explain": "$d_{\\min}\\le2$ a Hamming-korlátból, és a 2 elérhető (pl. a b) részbeli kóddal). Mind a 16 megengedett $\\mathbf B$-t végigpróbálva a legnagyobb $d_{\\min}$ valóban 2.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "eszlel",
@@ -2649,7 +2655,10 @@
       "msg": "X $=0$ mellett $d(\\mathbf c_{00},\\mathbf c_{01})=2$, így $d_{\\min}=2$, és a kód egy hibát sem javít. X $=1$ mellett $d_{\\min}=3$."
      }
     ],
-    "explain": "X $=1$: ekkor $\\mathbf c_{01}=0110111$ és $d_{\\min}=3$ (X $=0$ mellett csak 2). A „maximális bithiba javítására” a nagyobb $d_{\\min}$ kell."
+    "explain": "X $=1$: ekkor $\\mathbf c_{01}=0110111$ és $d_{\\min}=3$ (X $=0$ mellett csak 2). A „maximális bithiba javítására” a nagyobb $d_{\\min}$ kell.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "jelez",
@@ -3194,7 +3203,10 @@
       "msg": "Ez a 0110111 súlya, csak felső korlát. A $d_{\\min}$ a legkisebb nem nulla súly, és $d_{\\min}=3$ sem lehetséges."
      }
     ],
-    "explain": "$d_{\\min}\\le2$, és a 2 elérhető, erre a következő lépésben találsz példát. A gép szerint a 0110111-et tartalmazó 512 szisztematikus kód közül egyiknek sincs 2-nél nagyobb $d_{\\min}$-je."
+    "explain": "$d_{\\min}\\le2$, és a 2 elérhető, erre a következő lépésben találsz példát. A gép szerint a 0110111-et tartalmazó 512 szisztematikus kód közül egyiknek sincs 2-nél nagyobb $d_{\\min}$-je.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "Gsys",
@@ -3263,7 +3275,10 @@
       "msg": "A $d_{\\min}=3$-at a 0110111 kódszó kizárja ($\\mathbf h_1=\\mathbf h_4$ következne), akár szisztematikus a kód, akár nem."
      }
     ],
-    "explain": "Az ellentmondás ($\\mathbf h_1=\\mathbf h_4$) csak $\\mathbf H$ oszlopait használta, a szisztematikusságot nem: c)-ben is $d_{\\min}\\le2$. A szisztematikusság nem változtat a kódtávolságon, mert oszlopcserével bármely lineáris kód szisztematikussá tehető, a súlyok nem változnak. (Gép: 883 nem szisztematikus kód, legnagyobb $d_{\\min}=2$.)"
+    "explain": "Az ellentmondás ($\\mathbf h_1=\\mathbf h_4$) csak $\\mathbf H$ oszlopait használta, a szisztematikusságot nem: c)-ben is $d_{\\min}\\le2$. A szisztematikusság nem változtat a kódtávolságon, mert oszlopcserével bármely lineáris kód szisztematikussá tehető, a súlyok nem változnak. (Gép: 883 nem szisztematikus kód, legnagyobb $d_{\\min}=2$.)",
+    "reviewed": [
+     "N6"
+    ]
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $2^4=16$ kódszó, $7-4=3$ bites szindróma |\n| b) | $d_{\\min}\\le2$ (példa: sorok 1000111, 0100110, 0010001, 0001111) |\n| c) | $d_{\\min}\\le2$ (példa: sorok 0110111, 1001000, 0000110, 0000011) |\n\n**Csapda:** a naiv Singleton-korlát ($n-k+1=4$) és a kódszósúly (5) egyike sem érhető el. $d_{\\min}=3$-hoz $\\mathbf H$ oszlopai a 7 nem nulla vektor lennének, ezek összege 0, és a 0110111-ből $\\mathbf h_1=\\mathbf h_4$ következne.",
@@ -3577,7 +3592,10 @@
       "msg": "A szindróma nem a hiba helyének bináris sorszáma ($01011_2=11$). Azt kell nézni, $\\mathbf H^{\\mathsf T}$ melyik sorával egyezik."
      }
     ],
-    "explain": "A $\\mathbf s=01011$ éppen $\\mathbf H^{\\mathsf T}$ 1. sora: egyetlen hiba, az 1. bitben. Javítás: $\\hat{\\mathbf c}=\\mathbf v\\oplus10000000$."
+    "explain": "A $\\mathbf s=01011$ éppen $\\mathbf H^{\\mathsf T}$ 1. sora: egyetlen hiba, az 1. bitben. Javítás: $\\hat{\\mathbf c}=\\mathbf v\\oplus10000000$.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "chat",
@@ -4184,7 +4202,10 @@
       "msg": "0 bites kódszó csak egyetlen szimbólumnál lenne. 11 szimbólumnál minden kódszó legalább 1 bites."
      }
     ],
-    "explain": "**Példa:** $p_A=0{,}5$, a többi tíz $0{,}05$.\n\n**Számolva:** a tíz kicsi összevonása $10\\cdot0{,}05=0{,}5$, az utolsó lépés $0{,}5+0{,}5$: A egy bitet kap, $l_{A,\\min}=1$."
+    "explain": "**Példa:** $p_A=0{,}5$, a többi tíz $0{,}05$.\n\n**Számolva:** a tíz kicsi összevonása $10\\cdot0{,}05=0{,}5$, az utolsó lépés $0{,}5+0{,}5$: A egy bitet kap, $l_{A,\\min}=1$.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "max",
@@ -4225,7 +4246,10 @@
       "msg": "Ehhez a mélységhez a Huffman-fában több levél kellene, mint 11, mert A fölött a testvér-részfák súlya szintenként nő."
      }
     ],
-    "explain": "$l_{A,\\max}=4$ bit. A következő lépések ezt igazolják: melyik esetben fordul elő, és miért nem lehet 5 bit. Gépi ellenőrzés: minden egész súlyozásra (1…8, A a legnagyobb), minden holtverseny-feloldással $1\\le l_A\\le4$."
+    "explain": "$l_{A,\\max}=4$ bit. A következő lépések ezt igazolják: melyik esetben fordul elő, és miért nem lehet 5 bit. Gépi ellenőrzés: minden egész súlyozásra (1…8, A a legnagyobb), minden holtverseny-feloldással $1\\le l_A\\le4$.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "pelda4",

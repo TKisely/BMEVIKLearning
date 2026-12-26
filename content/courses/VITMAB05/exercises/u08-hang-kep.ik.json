@@ -474,7 +474,10 @@
       "msg": "Ez a legalsó (0 phonos) görbe 300 Hz-en. A 20 phonos görbe az 1 kHz-en 20 dB-nél átmenő (alulról a harmadik)."
      }
     ],
-    "explain": "300 Hz-en a 20 phonos görbe $L_p\\approx29{,}4\\ \\mathrm{dB}\\approx30\\ \\mathrm{dB}$. Az ábrán: a 300 Hz-es függőleges és a görbe metszéspontjából vízszintes segédvonal a dB-tengelyre, és a görbét 1 kHz-ig követve a 20 phon felirat. A leolvasás pontossága kb. ±1 dB, ezért 28–32 dB közötti válasz elfogadható."
+    "explain": "300 Hz-en a 20 phonos görbe $L_p\\approx29{,}4\\ \\mathrm{dB}\\approx30\\ \\mathrm{dB}$. Az ábrán: a 300 Hz-es függőleges és a görbe metszéspontjából vízszintes segédvonal a dB-tengelyre, és a görbét 1 kHz-ig követve a 20 phon felirat. A leolvasás pontossága kb. ±1 dB, ezért 28–32 dB közötti válasz elfogadható.",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "a6k",
@@ -539,7 +542,10 @@
       "msg": "Ez a 20 phonos görbe 100 Hz-en. A hallásküszöb a legalsó, 0 phonos görbe: kb. 35 dB."
      }
     ],
-    "explain": "Az ábrán a 0 phonos görbe 100 Hz-en kb. **35 dB**-nél halad (±1 dB)."
+    "explain": "Az ábrán a 0 phonos görbe 100 Hz-en kb. **35 dB**-nél halad (±1 dB).",
+    "reviewed": [
+     "N6"
+    ]
    },
    {
     "id": "erzet",

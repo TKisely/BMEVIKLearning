@@ -57,6 +57,10 @@ to **understand** the question, **really decide** the answer, and **learn why** 
 - **N3** Every symbol has a Hungarian name in `jelek`.
 - **N4** Every equivalent correct way is accepted (other formula, other rounding within tolerance).
 - **N5 [auto]** Formula, substitution and stored answer agree.
+- **N6 [auto]** No number out of nowhere in an exam or ZH task: a number step has a formula. A count that follows from a
+  formula is split: first calculate the quantity (k = 2.53), then a `choice` asks what it means (how many whole numbers were
+  passed). Plain counts and readings from a table are marked `"reviewed": ["N6"]` after checking that the earlier steps lead there.
+- **N7** The explanation uses exactly the values of the question. If the question says 79 m, it does not calculate with 80 m.
 
 ## E. Hints, feedback, explanation
 - **E1 [auto]** Every step has an explanation. Every step of an exam, ZH or practice task has a hint.

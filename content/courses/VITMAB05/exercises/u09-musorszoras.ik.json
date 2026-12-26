@@ -545,7 +545,10 @@
       "msg": "A 19 kHz-es pilot is a multiplex jel része."
      }
     ],
-    "explain": "**Komponensek:** 392 Hz és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$). Összesen **7**; a 38 kHz nincs benne."
+    "explain": "**Komponensek:** 392 Hz és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$). Összesen **7**; a 38 kHz nincs benne.",
+    "reviewed": [
+     "N6"
+    ]
    }
   ],
   "summary": "| kérdés | eredmény |\n|---|---|\n| a) | $R_s=\\frac{6048}{1008\\ \\mathrm{\\mu s}}=6$ MBd; $36$ Mbit/s bruttó; $36\\cdot\\frac56\\cdot\\frac{223}{255}\\approx26{,}24$ Mbit/s; $\\lfloor26{,}24/2\\rfloor=$ **13 mérkőzés** |\n| b) | 392 és 659,25 Hz ($L+R$); 19 kHz (pilot); 37,34075; 37,608; 38,392; 38,65925 kHz ($L-R$); a 38 kHz nincs |\n\n**Csapdák:** a GI a szimbólumot **hosszabbítja** ($T_u(1+GI)$-vel osztunk); 13,12-ből 13 (lefelé); a 38 kHz-es segédvivő nincs a jelben; az RDS (57 kHz) nem a sztereó jel része.",
