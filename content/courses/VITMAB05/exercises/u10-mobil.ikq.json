@@ -576,7 +576,7 @@
    },
    {
     "id": "s4",
-    "prompt": "A hívás bontása után MS-B küld SMS-t MS-A-nak. Melyik elem tárolja és kézbesíti?",
+    "prompt": "A hívás bontása után MS-B küld SMS-t MS-A-nak. Melyik elem tárolja és kézbesíti az üzenetet?",
     "hints": [],
     "answer": {
      "kind": "choice",
@@ -1343,7 +1343,7 @@
       }
      ]
     },
-    "explain": "Beszélgetés közbeni cellaváltás = handover: a kiszolgáló (Beta) BSC méri a jelszinteket és vezérli, BSC-k közötti váltásnál a Beta-MSC vezényel (BSC-n belülinél utólag értesítik). HLR-hez beszélgetés közben nem megy hír."
+    "explain": "A beszélgetés közbeni cellaváltás neve handover (hívásátadás). A Beta-BSC figyeli a mérési eredményeket, és dönt a cellaváltásról. Ha az új cella egy másik BSC-hez tartozik, az átadást a Beta-MSC irányítja. Egy BSC-n belüli váltásról a Beta-MSC utólag kap értesítést. A HLR a beszélgetés közbeni cellaváltásról nem értesül."
    },
    {
     "id": "s4",
@@ -1366,11 +1366,11 @@
       }
      ]
     },
-    "explain": "Újraindításkor a készülék bejelentkezik (IMSI attach, helyzetfrissítés) a kiszolgáló hálózatban: a Beta-VLR veszi fel, és ő kér hitelesítési adatot az Alfa-HLR/AuC-től; a Beta-MSC a készülék IMEI-jét a saját hálózata EIR-jénél ellenőrzi."
+    "explain": "Újraindításkor a készülék bejelentkezik (IMSI attach, helyzetfrissítés) a kiszolgáló hálózatban: a Beta-VLR nyilvántartásba veszi a készüléket, és hitelesítési adatot kér az Alfa-HLR/AuC-től; a Beta-MSC a készülék IMEI-jét a saját hálózata EIR-jénél ellenőrzi."
    },
    {
     "id": "s5",
-    "prompt": "MS-B SMS-t küld MS-A-nak, aki nem tudja fogadni. Melyik SMSC kapja, és ki kér később értesítést az Alfa-HLR-től?",
+    "prompt": "MS-B SMS-t küld MS-A-nak, aki nem tudja fogadni. Melyik SMSC kapja az üzenetet, és ki kér később értesítést az Alfa-HLR-től?",
     "hints": [],
     "answer": {
      "kind": "choice",

@@ -2874,7 +2874,7 @@
     "prompt": "**b1)** MS-A hívás közben cellát vált. A felsoroltak közül mi szerezhet erről tudomást?",
     "hints": [
      "Hívás közbeni cellaváltás = handover (hívásátadás). Melyik hálózat intézi?",
-     "Ki méri és vezérli az átadást, ha a két cella közös vezérlőhöz tartozik, és ki akkor, ha a busz két vezérlő határát lépi át?"
+     "Ki irányítja az átadást, ha a két cella közös vezérlőhöz tartozik, és ki akkor, ha a busz két vezérlő határát lépi át?"
     ],
     "answer": {
      "kind": "multi",
@@ -3003,7 +3003,7 @@
       },
       {
        "text": "Alfa-VLR",
-       "why": "MS-A nem az Alfa területén van: a bejelentkezést a **Beta-VLR** veszi fel (az Alfa-HLR frissülhet, a VLR-je nem), és a Beta-EIR ellenőrzi a készüléket."
+       "why": "MS-A nem az Alfa területén van: a készüléket a **Beta-VLR** veszi nyilvántartásba (az Alfa-HLR adata frissülhet, az Alfa-VLR-é nem), és a Beta-EIR ellenőrzi a készüléket."
       }
      ]
     },
@@ -3018,7 +3018,7 @@
         }
        ]
       },
-      "msg": "MS-A nem az Alfa területén van: a bejelentkezést a **Beta-VLR** veszi fel (az Alfa-HLR frissülhet, a VLR-je nem), és a Beta-EIR ellenőrzi a készüléket."
+      "msg": "MS-A nem az Alfa területén van: a készüléket a **Beta-VLR** veszi nyilvántartásba (az Alfa-HLR adata frissülhet, az Alfa-VLR-é nem), és a Beta-EIR ellenőrzi a készüléket."
      },
      {
       "when": {
@@ -4375,7 +4375,7 @@
    "ik-gsm"
   ],
   "origin": "TK 10.8 · Tankönyv 10. fejezet, 8. feladat · 5-ösöm 27. oldal (5o_27_1)",
-  "statement": "Az ábrán két GSM-szolgáltató (alfa, béta) elemei láthatók, mindkét oldalon AuC, HLR, FNR, EIR, GMSC, VLR, MSC, SMSC, BSC, BTS. MS-A az alfa, MS-B a béta előfizetője, és mindketten roamingolnak: MS-A a bétánál, MS-B az alfánál.\n\nMS-A felhívja MS-B-t.\n- a) Melyik HLR kerül lekérdezésre?\n- b) Melyik elem kerül lekérdezésre a hívó készülék letiltásával kapcsolatban?\n\nMS-B kézzel bontja a hívást.\n- c) Melyik hálózati elem értesül erről először?\n- d) Mely elemek értesülnek a bontásról?\n\nMS-A SMS-t küld MS-B-nek.\n- e) Melyik SMSC-nek adja fel?\n- f) Melyik SMSC próbálja kézbesíteni?\n\n:::lenyithato Az ábra elemei\nMindkét hálózatban (alfa és béta) ezek az elemek szerepelnek: AuC, HLR, FNR, EIR, GMSC, VLR, MSC, SMSC, BSC, BTS. A két hálózat a GMSC-ken át kapcsolódik.\n:::",
+  "statement": "Az ábrán két GSM-szolgáltató (alfa, béta) elemei láthatók, mindkét oldalon AuC, HLR, FNR, EIR, GMSC, VLR, MSC, SMSC, BSC, BTS. MS-A az alfa, MS-B a béta előfizetője, és mindketten roamingolnak: MS-A a bétánál, MS-B az alfánál.\n\nMS-A felhívja MS-B-t.\n- a) Melyik HLR kerül lekérdezésre?\n- b) Melyik elem kerül lekérdezésre a hívó készülék letiltásával kapcsolatban?\n\nMS-B kézzel bontja a hívást.\n- c) Melyik hálózati elem értesül erről először?\n- d) Mely elemek értesülnek a bontásról?\n\nMS-A SMS-t küld MS-B-nek.\n- e) Melyik SMSC-nek adja fel az üzenetet?\n- f) Melyik SMSC próbálja kézbesíteni?\n\n:::lenyithato Az ábra elemei\nMindkét hálózatban (alfa és béta) ezek az elemek szerepelnek: AuC, HLR, FNR, EIR, GMSC, VLR, MSC, SMSC, BSC, BTS. A két hálózat a GMSC-ken át kapcsolódik.\n:::",
   "start": "Írd fel: MS-A ($\\alpha$-előfizető) a $\\beta$-ban van, MS-B ($\\beta$-előfizető) az $\\alpha$-ban. Rajzold fel a hívás útját a hívó rádiós oldalától a hívottig.\n\n| elem | hálózata |\n|---|---|\n| HLR, AuC, SMSC (küldéskor) | mindig az előfizető **honos** hálózatáé (hívásnál a hívotté, SMS-nél a küldőé) |\n| BTS, BSC, MSC/VLR, EIR | mindig azé a hálózaté, ahol a készülék **éppen van** |\n\nA bontásnál: egy eseményről először az a BTS tud, amellyel a kezdeményező közvetlenül beszél; a bontás aztán a teljes összeköttetésen végigfut.",
   "steps": [
    {
@@ -4601,7 +4601,7 @@
    },
    {
     "id": "e_felad",
-    "prompt": "e) MS-A SMS-t küld MS-B-nek. Melyik SMSC-nek adja fel?",
+    "prompt": "e) MS-A SMS-t küld MS-B-nek. Melyik SMSC-nek adja fel az üzenetet?",
     "hints": [
      "A küldő SIM-jén a **honos** SMSC címe van beállítva."
     ],
@@ -4625,10 +4625,10 @@
        ],
        "display": "SMSC beta"
       },
-      "msg": "Az SMSC$_\\beta$ a címzett honos SMSC-je, és annak a hálózatnak az SMSC-je is, ahol MS-A van. Egyik sem számít: a **küldő** honos SMSC-je kapja."
+      "msg": "Az SMSC$_\\beta$ a címzett honos SMSC-je, és annak a hálózatnak az SMSC-je is, ahol MS-A van. Egyik sem számít: az üzenetet a **küldő** honos SMSC-je kapja."
      }
     ],
-    "explain": "A küldő MS-A $\\alpha$-előfizető: az **SMSC$_\\alpha$**-nak adja fel, akárhol van is."
+    "explain": "A küldő MS-A $\\alpha$-előfizető: az **SMSC$_\\alpha$**-nak adja fel az üzenetet, akárhol van is."
    },
    {
     "id": "f_kezb",
@@ -4645,11 +4645,11 @@
       },
       {
        "text": "$\\mathrm{SMSC}_\\beta$, a címzett honos SMSC-je",
-       "why": "A címzett SMSC-je semmilyen szerepet nem kap. A küldő SMSC-je kikérdezi a HLR$_\\beta$-t, és közvetlenül a kiszolgáló MSC-nek küldi."
+       "why": "A címzett SMSC-je semmilyen szerepet nem kap. A küldő SMSC-je kikérdezi a HLR$_\\beta$-t, és közvetlenül a kiszolgáló MSC-nek küldi az üzenetet."
       },
       {
        "text": "Mindkettő: $\\mathrm{SMSC}_\\alpha$ átadja $\\mathrm{SMSC}_\\beta$-nak, az kézbesít",
-       "why": "Az üzenet nem megy át másik SMSC-be. A küldő SMSC-je lekérdezi a címzett HLR-jét, és közvetlenül a kiszolgáló MSC-nek küldi."
+       "why": "Az üzenet nem megy át másik SMSC-be. A küldő SMSC-je lekérdezi a címzett HLR-jét, és közvetlenül a kiszolgáló MSC-nek küldi az üzenetet."
       },
       {
        "text": "Egyik sem: az MSC$_\\beta$ közvetlenül kézbesíti",
@@ -5806,7 +5806,7 @@
       },
       {
        "text": "Az osztrák szolgáltató SMSC-jének",
-       "why": "A kiszolgáló (osztrák) hálózat SMSC-je nem kap szerepet: az MSC a küldő **honos** SMSC-jének adja."
+       "why": "A kiszolgáló (osztrák) hálózat SMSC-je nem kap szerepet: az MSC a küldő **honos** SMSC-jének adja át az üzenetet."
       },
       {
        "text": "A Telenor (P) SMSC-jének",
@@ -6454,7 +6454,7 @@
   "steps": [
    {
     "id": "intra_bts",
-    "prompt": "Intra-BTS átadás (másik cella, azonos BTS): melyik elem vezérli?",
+    "prompt": "Intra-BTS átadás (másik cella, azonos BTS): melyik elem vezérli az átadást?",
     "hints": [
      "A BTS csak rádiós adó-vevő, nem dönt; ki van fölötte?"
     ],
@@ -6487,14 +6487,14 @@
        ],
        "display": "BTS"
       },
-      "msg": "A BTS csak rádiós adó-vevő, a méréseket a **BSC** értékeli és a váltást is az vezérli."
+      "msg": "A BTS csak rádiós adó-vevő, a méréseket a **BSC** értékeli, és a cellaváltást is a BSC vezérli."
      }
     ],
     "explain": "Intra-BTS: **BSC**. A BTS nem vezérel, a BSC dönti el a cellaváltást."
    },
    {
     "id": "intra_bsc",
-    "prompt": "Intra-BSC átadás (másik BTS, azonos BSC): melyik elem vezérli?",
+    "prompt": "Intra-BSC átadás (másik BTS, azonos BSC): melyik elem vezérli az átadást?",
     "hints": [
      "A legalacsonyabb közös elem."
     ],
@@ -6526,14 +6526,14 @@
        ],
        "display": "MSC"
       },
-      "msg": "Mindkét BTS ugyanahhoz a BSC-hez tartozik, így az MSC-ig nem kell felmenni: a **BSC** vezérli."
+      "msg": "Mindkét BTS ugyanahhoz a BSC-hez tartozik, így az MSC-ig nem kell felmenni: az átadást a **BSC** vezérli."
      }
     ],
     "explain": "Intra-BSC: **BSC**, mert a régi és az új BTS is az alárendeltje."
    },
    {
     "id": "intra_msc",
-    "prompt": "Intra-MSC átadás (másik BSC, azonos MSC): melyik elem vezérli?",
+    "prompt": "Intra-MSC átadás (másik BSC, azonos MSC): melyik elem vezérli az átadást?",
     "hints": [
      "A két BSC közös felettese."
     ],
@@ -6565,14 +6565,14 @@
        ],
        "display": "BSC"
       },
-      "msg": "Két különböző BSC között egyik BSC sem dönthet; a közös felettes **MSC** vezérli (a méréseket a BSC értékeli)."
+      "msg": "Két különböző BSC között egyik BSC sem dönthet; az átadást a közös felettes **MSC** vezérli (a méréseket a BSC értékeli)."
      }
     ],
     "explain": "Intra-MSC: **MSC**. A fogadó BSC erőforrásai alapján engedélyezi a váltást."
    },
    {
     "id": "inter_msc",
-    "prompt": "Inter-MSC átadás (másik MSC): ki vezérli?",
+    "prompt": "Inter-MSC átadás (másik MSC): ki vezérli az átadást?",
     "hints": [
      "Nincs közös felettes MSC."
     ],

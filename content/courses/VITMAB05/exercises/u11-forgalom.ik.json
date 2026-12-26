@@ -94,7 +94,7 @@
        "value": 4.043,
        "unit": "hívás/óra"
       },
-      "msg": "A 4,04 hívás/**perc**-ben van (mert $h$ percben volt). A kérdés hívás/órában kéri, ezért szorozd 60-nal."
+      "msg": "A 4,04 hívás/**perc**-ben van (mert $h$ percben volt). A kérdés hívás/órában kéri az eredményt, ezért szorozd 60-nal."
      },
      {
       "when": {
@@ -2736,7 +2736,7 @@
        "value": 3.03,
        "unit": "hívás/s"
       },
-      "msg": "Ez hívás/**perc** (a 200 s-ot percre váltottad). A kérdés hívás/másodpercben kéri, ezért hagyd a tartási időt másodpercben."
+      "msg": "Ez hívás/**perc** (a 200 s-ot percre váltottad). A kérdés hívás/másodpercben kéri az eredményt, ezért hagyd a tartási időt másodpercben."
      }
     ],
     "explain": "**Képlet:** $\\lambda=A/h$\n\n**Behelyettesítés:** $A\\mapsto10{,}1\\ \\mathrm{Erl}$, $h\\mapsto200\\ \\mathrm{s}$\n\n**Számolva:** $\\lambda=0{,}0505\\ \\tfrac1{\\mathrm s}\\approx182\\ \\text{hívás/óra}$"
@@ -6986,7 +6986,7 @@
       "msg": "Pagingre csak akkor van szükség, ha a hálózat nem tudja a cellát. Hívás közben tudja; itt a hívást kell átadni (HO)."
      }
     ],
-    "explain": "A **hívásátadás** (handover) folyamatban lévő hívásnál cellaváltáskor történik, a hívás nem szakad meg. A BSC és az MSC intézi (BSC-k közötti átadásnál az MSC)."
+    "explain": "A **hívásátadás** (handover) folyamatban lévő hívásnál cellaváltáskor történik, a hívás nem szakad meg. Az átadást a BSC intézi, két BSC között pedig az MSC."
    },
    {
     "id": "paging",
@@ -7738,7 +7738,7 @@
       "msg": "A GMSC egy **különleges** MSC: a kívülről érkező hívások kapuja. Az általános kapcsolóközpont, mellette a VLR-rel, az **MSC**."
      }
     ],
-    "explain": "Az **MSC** kapcsolja és irányítja a hívásokat; a VLR mellette működik, és a BSC-k közötti átadást is ő intézi."
+    "explain": "Az **MSC** kapcsolja és irányítja a hívásokat; a BSC-k közötti átadást is az MSC intézi. A VLR az MSC mellett működik."
    },
    {
     "id": "gmsc",

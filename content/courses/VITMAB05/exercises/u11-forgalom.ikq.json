@@ -2704,7 +2704,7 @@
       }
      ]
     },
-    "explain": "A HO aktív hívást visz át egyik cellából a másikba. A BSC és az MSC intézi."
+    "explain": "Hívásátadáskor (HO) a folyamatban lévő hívás egyik cellából a másikba kerül. Az átadást a BSC intézi, két BSC között pedig az MSC."
    }
   ]
  },

@@ -88,3 +88,5 @@ Goal: understanding, not memorised answers. `src/lib/practice.ts` picks the prac
 
 ## L. Language
 - **L1** Natural Hungarian with BME terms. No dashes or semicolons in new or edited text.
+- **L2** Full sentences: every verb has its subject and object (who does what to what). Not "a BSC méri és vezérli" but "a BSC
+  vezérli az átadást". The object may be left out only if the sentence before names it. No telegram style ("X = Y: ...").
